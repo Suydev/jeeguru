@@ -1,0 +1,2302 @@
+{
+ "chapter": {
+  "chapter": "Dielectrics",
+  "covered": true,
+  "given": "Physics · Dielectrics",
+  "find": "Polarisation, Bound Charge and Gauss's Law in Dielectrics",
+  "sources": [
+   {
+    "n": 1,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 4,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 6,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 7,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/12.png"
+   },
+   {
+    "n": 8,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 9,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 10,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/15.png"
+   },
+   {
+    "n": 11,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/22.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\vec P = \\lim_{\\Delta V \\to 0} \\frac{1}{\\Delta V} \\sum_{i=1}^{n\\Delta V} \\vec p_i = \\frac{\\vec p_{net}}{\\Delta V}",
+    "label": "Polarisation vector — net dipole moment per unit volume",
+    "source": 2
+   },
+   {
+    "tex": "\\vec P = \\chi \\epsilon_0 \\vec E",
+    "label": "Susceptibility — polarisation per unit field",
+    "source": 3
+   },
+   {
+    "tex": "K = 1 + \\chi",
+    "label": "Dielectric constant",
+    "source": 3
+   },
+   {
+    "tex": "\\oint K \\vec E \\cdot d\\vec S = \\frac{Q_{free}}{\\epsilon_0}",
+    "label": "Gauss's law for dielectrics — only free charge counts",
+    "source": 4
+   },
+   {
+    "tex": "\\sigma_b = \\vec P \\cdot \\hat n",
+    "label": "Surface bound charge density from local polarisation",
+    "source": 4
+   },
+   {
+    "tex": "\\vec\\nabla \\cdot \\vec P = -\\rho_b",
+    "label": "Volume bound charge density from polarisation",
+    "source": 5
+   },
+   {
+    "tex": "\\sigma_b = -\\sigma \\left(1 - \\frac{1}{K}\\right)",
+    "label": "Bound charge at a metal–dielectric boundary (always holds there)",
+    "source": 5
+   },
+   {
+    "tex": "C' = KC = \\frac{\\epsilon_0 K A}{d}",
+    "label": "Parallel-plate capacitor completely filled with dielectric",
+    "source": 7
+   },
+   {
+    "tex": "C_{eff} = \\frac{\\epsilon_0 A}{\\frac{t_1}{K_1} + \\frac{t_2}{K_2} + \\frac{t_3}{K_3}}",
+    "label": "Slabs stacked parallel to the plates — series combination",
+    "source": 8
+   },
+   {
+    "tex": "F = \\frac{1}{2} V^2 \\frac{dC}{dx}",
+    "label": "Suction force pulling a dielectric slab into a capacitor",
+    "source": 11
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "P",
+    "meaning": "polarisation vector"
+   },
+   {
+    "symbol": "p_i",
+    "meaning": "dipole moment of molecule i"
+   },
+   {
+    "symbol": "E",
+    "meaning": "net electric field inside the dielectric"
+   },
+   {
+    "symbol": "\\chi",
+    "meaning": "electric susceptibility"
+   },
+   {
+    "symbol": "K",
+    "meaning": "dielectric constant"
+   },
+   {
+    "symbol": "Q_{free}",
+    "meaning": "extraneous (free) charge enclosed"
+   },
+   {
+    "symbol": "\\sigma_b",
+    "meaning": "surface bound charge density"
+   },
+   {
+    "symbol": "\\rho_b",
+    "meaning": "volume bound charge density"
+   },
+   {
+    "symbol": "\\sigma",
+    "meaning": "free charge density on the metal"
+   },
+   {
+    "symbol": "A",
+    "meaning": "plate area"
+   },
+   {
+    "symbol": "C",
+    "meaning": "capacitance without dielectric"
+   },
+   {
+    "symbol": "d",
+    "meaning": "plate separation"
+   },
+   {
+    "symbol": "K_i",
+    "meaning": "dielectric constant of slab i"
+   },
+   {
+    "symbol": "t_i",
+    "meaning": "thickness of slab i"
+   },
+   {
+    "symbol": "V",
+    "meaning": "instantaneous voltage across the capacitor"
+   },
+   {
+    "symbol": "x",
+    "meaning": "depth of insertion"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "An external field separates the positive and negative charge centres of a non-polar molecule by $d$, inducing a dipole moment $qd$. In a homogeneous dielectric the net effect is only positive and negative surface bound charge — the material stays neutral overall.",
+    "source": 1
+   },
+   {
+    "text": "Polar dielectrics ($H_2O$, $NH_3$) already carry permanent dipoles; the field torques them into alignment against random thermal motion, so their polarisation is much stronger and falls as temperature rises.",
+    "source": 2
+   },
+   {
+    "text": "Polarisation $\\vec P$ is the net dipole moment per unit volume. For a net field $\\vec E$ inside the dielectric, $\\vec P = \\chi\\epsilon_0\\vec E$, and the factor $1+\\chi$ that keeps appearing is named the dielectric constant $K$.",
+    "source": 3
+   },
+   {
+    "text": "Gauss's law in a dielectric counts only free charge on the right side: the bound charge is already absorbed into $K$. A homogeneous dielectric can therefore have no volume bound charge — only surface bound charge, $\\sigma_b = \\vec P \\cdot \\hat n$.",
+    "source": 4
+   },
+   {
+    "text": "Fully filling a parallel-plate capacitor multiplies capacitance by $K$: at the same plate charge the bound charge cuts the field to $E_0/K$, so the potential difference falls by $K$ and $C' = KC$.",
+    "source": 7
+   }
+  ],
+  "core": [
+   {
+    "text": "An external field separates the positive and negative charge centres of a non-polar molecule by $d$, inducing a dipole moment $qd$. In a homogeneous dielectric the net effect is only positive and negative surface bound charge — the material stays neutral overall.",
+    "marks": [
+     "surface bound charge"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Polarisation and Bound Charge",
+      "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "Polar dielectrics ($H_2O$, $NH_3$) already carry permanent dipoles; the field torques them into alignment against random thermal motion, so their polarisation is much stronger and falls as temperature rises.",
+    "marks": [
+     "permanent dipoles",
+     "falls as temperature rises"
+    ],
+    "page": 2
+   },
+   {
+    "text": "Polarisation $\\vec P$ is the net dipole moment per unit volume. For a net field $\\vec E$ inside the dielectric, $\\vec P = \\chi\\epsilon_0\\vec E$, and the factor $1+\\chi$ that keeps appearing is named the dielectric constant $K$.",
+    "marks": [
+     "net dipole moment per unit volume",
+     "dielectric constant $K$"
+    ],
+    "page": 4
+   },
+   {
+    "text": "Gauss's law in a dielectric counts only free charge on the right side: the bound charge is already absorbed into $K$. A homogeneous dielectric can therefore have no volume bound charge — only surface bound charge, $\\sigma_b = \\vec P \\cdot \\hat n$.",
+    "marks": [
+     "only free charge",
+     "no volume bound charge"
+    ],
+    "page": 5
+   },
+   {
+    "text": "Fully filling a parallel-plate capacitor multiplies capacitance by $K$: at the same plate charge the bound charge cuts the field to $E_0/K$, so the potential difference falls by $K$ and $C' = KC$.",
+    "marks": [
+     "$C' = KC$",
+     "field to $E_0/K$"
+    ],
+    "page": 12
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Slice only along equipotential surfaces — the plates M and N qualify, an internal dielectric boundary T does not.",
+    "A horizontal slice through stacked dielectrics is wrong slicing, unless a metal plate already sits on that boundary."
+   ],
+   "title": "The Slicing Test"
+  },
+  "patterns": [
+   {
+    "pattern": "Free charge embedded in a dielectric body — point charge at the centre of a dielectric ball, or charge spread through it",
+    "move": "Apply Gauss's law for dielectrics with $Q_{free}$ only to get $E(r)$, then $\\vec P = \\chi\\epsilon_0\\vec E$ and $q_b = -\\oint \\vec P \\cdot d\\vec S$; outside the body use ordinary Gauss's law.",
+    "page": 7
+   },
+   {
+    "pattern": "Field given in vacuum at an angle to a dielectric surface; field inside, its angle, or $\\sigma_b$ asked",
+    "move": "Split into components: tangential field is continuous, normal field obeys $K_1E_{1N} = K_2E_{2N}$, so $\\tan\\alpha = K\\tan\\alpha_0$; finish with $\\sigma_b = P_N = \\chi\\epsilon_0 E_N$.",
+    "page": 9
+   },
+   {
+    "pattern": "Several dielectric slabs fill a parallel-plate capacitor, stacked or side by side",
+    "move": "Stacked slabs (full plate area) are in series, side-by-side slabs (full gap) are in parallel — stacking order never matters; for $K$ varying continuously, slice into infinitesimal series layers and integrate $d(1/C)$.",
+    "page": 13
+   },
+   {
+    "pattern": "A mixed two-dimensional dielectric arrangement must be reduced to a capacitor network",
+    "move": "Draw vertical slicing planes from equipotential plate to equipotential plate to make parallel branches; never slice along an internal boundary that is not an equipotential.",
+    "page": 14
+   },
+   {
+    "pattern": "Concentric spherical or cylindrical shells with one or more dielectric layers",
+    "move": "Imagine a thin metallic shell at each dielectric interface — it changes neither $Q$ nor $V$ — and combine the layer capacitors in series; a completely filled shell simply scales $C$ by $K$.",
+    "page": 15
+   },
+   {
+    "pattern": "A dielectric slab partly inserted, pulled between two capacitors, or asked to balance or oscillate",
+    "move": "Write $C(x)$ for the inserted depth as a parallel combination, then use the energy route $F = \\frac{1}{2}V^2\\,dC/dx$; balance the two pulling forces for equilibrium.",
+    "page": 22
+   }
+  ],
+  "remember": [
+   "A homogeneous dielectric has no volume bound charge — do not invent one; bound charge lives only on its surfaces.",
+   "At a metal–dielectric boundary $\\sigma_b = -\\sigma(1 - 1/K)$ always; and where a Gaussian surface passes through metal, that part of the integral is zero.",
+   "Slicing along a non-equipotential dielectric boundary gives a wrong network — that cut is valid only if a metal plate already lies there.",
+   "Battery connected means $V$ stays constant, battery removed means $q$ stays constant — the suction-force result is the same, but the energy bookkeeping is not.",
+   "Pressure at the same level inside and outside a charged liquid-dielectric capacitor is not equal: there is always an excess pressure $\\frac{\\sigma^2}{2\\epsilon_0}(1 - 1/K)$ inside."
+  ],
+  "subject": "Physics",
+  "topic": "Polarisation and Bound Charge",
+  "title": "Polarisation, Bound Charge and Gauss's Law in Dielectrics",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Polarisation: Induced and Permanent Dipoles",
+    "title": "Fields create dipoles in non-polar matter and align them in polar matter",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Bound Charge and Gauss's Law in Dielectrics",
+    "title": "Bound charge is bookkeeping — Gauss's law in a dielectric counts free charge only",
+    "counts": {
+     "core": 8,
+     "formulas": 6,
+     "patterns": 3,
+     "remember": 2
+    },
+    "pyqCount": 46
+   },
+   {
+    "name": "Dielectric in a Parallel Plate Capacitor",
+    "title": "Full fill multiplies C by K; partial fills are series or parallel — if you slice legally",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 46
+   },
+   {
+    "name": "Dielectrics in Spherical and Cylindrical Capacitors",
+    "title": "Curved capacitors: a full fill just scales C by K, layers go in series",
+    "counts": {
+     "core": 3,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 46
+   },
+   {
+    "name": "Suction Force, Energy Density and Excess Pressure",
+    "title": "Fringing fields pull dielectrics in — and squeeze liquid dielectrics",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 46
+   }
+  ]
+ },
+ "topics": {
+  "Polarisation: Induced and Permanent Dipoles": {
+   "chapter": "Dielectrics",
+   "covered": true,
+   "given": "Physics · Dielectrics",
+   "find": "Fields create dipoles in non-polar matter and align them in polar matter",
+   "sources": [
+    {
+     "n": 1,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/2.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec P = \\lim_{\\Delta V \\to 0} \\frac{1}{\\Delta V} \\sum_{i=1}^{n\\Delta V} \\vec p_i = \\frac{\\vec p_{net}}{\\Delta V}",
+     "label": "Polarisation vector — net dipole moment per unit volume",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "P",
+     "meaning": "polarisation vector"
+    },
+    {
+     "symbol": "p_i",
+     "meaning": "dipole moment of molecule i"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "An external field separates the positive and negative charge centres of a non-polar molecule by $d$, inducing a dipole moment $qd$. In a homogeneous dielectric the net effect is only positive and negative surface bound charge — the material stays neutral overall.",
+     "source": 1
+    },
+    {
+     "text": "For a typical molecule the induced dipole moment is proportional to the applied electric field. Polarizability is a measure of this: the dipole moment produced per unit applied electric field. (Books differ on whether the field meant is the local microscopic field, but all definitions differ only by a multiplied constant.)",
+     "source": 1
+    },
+    {
+     "text": "Polar dielectrics ($H_2O$, $NH_3$) already carry permanent dipoles; the field torques them into alignment against random thermal motion, so their polarisation is much stronger and falls as temperature rises.",
+     "source": 2
+    },
+    {
+     "text": "Polarisation $\\vec P$ is the net dipole moment per unit volume: if there are $n$ dipoles per unit volume, $\\vec P$ is the vector sum of their dipole moments divided by the volume. We treat $\\vec P$ at the macroscopic level as a continuous quantity, though at the microscopic level — inside an atom, say — it may not be defined; the volume element must be very small yet still large enough to contain enough dipoles for statistical averaging.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "An external field separates the positive and negative charge centres of a non-polar molecule by $d$, inducing a dipole moment $qd$. In a homogeneous dielectric the net effect is only positive and negative surface bound charge — the material stays neutral overall.",
+     "marks": [
+      "surface bound charge"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Polarisation: Induced and Permanent Dipoles",
+       "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "For a typical molecule the induced dipole moment is proportional to the applied electric field. Polarizability is a measure of this: the dipole moment produced per unit applied electric field. (Books differ on whether the field meant is the local microscopic field, but all definitions differ only by a multiplied constant.)",
+     "marks": [
+      "proportional to the applied electric field",
+      "per unit applied electric field"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Polar dielectrics ($H_2O$, $NH_3$) already carry permanent dipoles; the field torques them into alignment against random thermal motion, so their polarisation is much stronger and falls as temperature rises.",
+     "marks": [
+      "permanent dipoles",
+      "falls as temperature rises"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Polarisation $\\vec P$ is the net dipole moment per unit volume: if there are $n$ dipoles per unit volume, $\\vec P$ is the vector sum of their dipole moments divided by the volume. We treat $\\vec P$ at the macroscopic level as a continuous quantity, though at the microscopic level — inside an atom, say — it may not be defined; the volume element must be very small yet still large enough to contain enough dipoles for statistical averaging.",
+     "marks": [
+      "net dipole moment per unit volume",
+      "continuous quantity"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Polarisation: Induced and Permanent Dipoles",
+       "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "The clean surface-only picture belongs to homogeneous dielectrics: in a non-homogeneous dielectric there may also be net bound charge in the volume."
+   ],
+   "subject": "Physics",
+   "topic": "Polarisation: Induced and Permanent Dipoles",
+   "title": "Fields create dipoles in non-polar matter and align them in polar matter",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Bound Charge and Gauss's Law in Dielectrics": {
+   "chapter": "Dielectrics",
+   "covered": true,
+   "given": "Physics · Dielectrics",
+   "find": "Bound charge is bookkeeping — Gauss's law in a dielectric counts free charge only",
+   "sources": [
+    {
+     "n": 1,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 4,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 5,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 6,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 7,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/31.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec P = \\chi \\epsilon_0 \\vec E",
+     "label": "Susceptibility — polarisation per unit field",
+     "source": 2
+    },
+    {
+     "tex": "K = 1 + \\chi",
+     "label": "Dielectric constant",
+     "source": 2
+    },
+    {
+     "tex": "\\oint K \\vec E \\cdot d\\vec S = \\frac{Q_{free}}{\\epsilon_0}",
+     "label": "Gauss's law for dielectrics — only free charge counts",
+     "source": 3
+    },
+    {
+     "tex": "\\sigma_b = \\vec P \\cdot \\hat n",
+     "label": "Surface bound charge density from local polarisation",
+     "source": 3
+    },
+    {
+     "tex": "\\vec\\nabla \\cdot \\vec P = -\\rho_b",
+     "label": "Volume bound charge density from polarisation",
+     "source": 5
+    },
+    {
+     "tex": "\\sigma_b = -\\sigma \\left(1 - \\frac{1}{K}\\right)",
+     "label": "Bound charge at a metal–dielectric boundary (always holds there)",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "E",
+     "meaning": "net electric field inside the dielectric"
+    },
+    {
+     "symbol": "\\chi",
+     "meaning": "electric susceptibility"
+    },
+    {
+     "symbol": "K",
+     "meaning": "dielectric constant"
+    },
+    {
+     "symbol": "Q_{free}",
+     "meaning": "extraneous (free) charge enclosed"
+    },
+    {
+     "symbol": "P",
+     "meaning": "polarisation"
+    },
+    {
+     "symbol": "\\sigma_b",
+     "meaning": "surface bound charge density"
+    },
+    {
+     "symbol": "\\rho_b",
+     "meaning": "volume bound charge density"
+    },
+    {
+     "symbol": "\\sigma",
+     "meaning": "free charge density on the metal"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Any charge not capable of large macroscopic movement, due to being paired with a charge of opposite polarity — as in all dielectric materials — is called bound charge. If such charge sits in a volume it is volume bound charge; if it sits on a surface it is surface bound charge.",
+     "source": 1
+    },
+    {
+     "text": "When a field is applied to a dielectric, positive charge crosses any internal surface patch upwards and negative charge crosses downwards. Counting the molecules within a distance $d$ of the patch (only they can cross it) shows the net algebraic charge crossing outwards is $\\vec P \\cdot \\hat n$ per unit area of the patch — this is where $\\sigma_b = \\vec P \\cdot \\hat n$ comes from.",
+     "source": 1
+    },
+    {
+     "text": "Whenever there is a net electric field $\\vec E$ inside a dielectric material, the polarisation is directly proportional to $\\vec E$: $\\vec P = \\chi\\epsilon_0\\vec E$. Susceptibility $\\chi$ is a measure of polarisation produced per unit electric field and is a material property. Polar dielectrics have higher susceptibility, and the susceptibility of polar molecules decreases with temperature.",
+     "source": 2
+    },
+    {
+     "text": "In many expressions in the study of dielectrics we come across the factor $1 + \\chi$, and we give it a name: the dielectric constant $K$. So $K = 1 + \\chi$, and $K$ is the factor by which a dielectric scales down fields and scales up capacitances throughout this chapter.",
+     "source": 2
+    },
+    {
+     "text": "Gauss's law in a dielectric counts only free charge on the right side: the bound charge is already absorbed into $K$. Here $Q_{free}$ means any extraneous charge embedded in the dielectric, like charged metallic particles. For a homogeneous dielectric $K$ can be taken outside the integral; and if a Gaussian surface passes through metal, the flux through that part is taken as zero, since the field inside metal vanishes.",
+     "source": 3
+    },
+    {
+     "text": "A homogeneous dielectric can have no volume bound charge: applying Gauss's law for dielectrics and $\\vec P = \\chi\\epsilon_0\\vec E$ to the same surface forces $\\oint \\vec P \\cdot d\\vec S = 0$ for every closed surface, so $\\rho_b = 0$ everywhere inside. A homogeneous dielectric can only have surface bound charge, $\\sigma_b = \\vec P \\cdot \\hat n$.",
+     "source": 3
+    },
+    {
+     "text": "At a boundary between two dielectrics carrying no free charge, a pill-shaped Gaussian surface gives the boundary condition for the normal field: $K_1E_{1N} = K_2E_{2N}$. A thin closed loop straddling the boundary gives the second condition: the net work done along the loop must be zero, so the tangential field is continuous, $E_{1t} = E_{2t}$. Field lines therefore refract at a dielectric boundary.",
+     "source": 4
+    },
+    {
+     "text": "At a metal–dielectric boundary, if $\\sigma$ is the free charge density on the metal, the bound charge density on the dielectric is $\\sigma_b = -\\sigma(1 - 1/K)$ — this always holds at a metal–dielectric boundary. The local form of the charge-crossing argument is the differential relation $\\vec\\nabla \\cdot \\vec P = -\\rho_b$, which again shows that a uniformly polarised substance ($\\vec\\nabla\\cdot\\vec P = 0$) has no volume bound charge.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Any charge not capable of large macroscopic movement, due to being paired with a charge of opposite polarity — as in all dielectric materials — is called bound charge. If such charge sits in a volume it is volume bound charge; if it sits on a surface it is surface bound charge.",
+     "marks": [
+      "not capable of large macroscopic movement",
+      "is called bound charge"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Bound Charge and Gauss's Law in Dielectrics",
+       "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "When a field is applied to a dielectric, positive charge crosses any internal surface patch upwards and negative charge crosses downwards. Counting the molecules within a distance $d$ of the patch (only they can cross it) shows the net algebraic charge crossing outwards is $\\vec P \\cdot \\hat n$ per unit area of the patch — this is where $\\sigma_b = \\vec P \\cdot \\hat n$ comes from.",
+     "marks": [
+      "charge crossing outwards",
+      "$\\vec P \\cdot \\hat n$ per unit area"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Whenever there is a net electric field $\\vec E$ inside a dielectric material, the polarisation is directly proportional to $\\vec E$: $\\vec P = \\chi\\epsilon_0\\vec E$. Susceptibility $\\chi$ is a measure of polarisation produced per unit electric field and is a material property. Polar dielectrics have higher susceptibility, and the susceptibility of polar molecules decreases with temperature.",
+     "marks": [
+      "directly proportional",
+      "a material property"
+     ],
+     "page": 4
+    },
+    {
+     "text": "In many expressions in the study of dielectrics we come across the factor $1 + \\chi$, and we give it a name: the dielectric constant $K$. So $K = 1 + \\chi$, and $K$ is the factor by which a dielectric scales down fields and scales up capacitances throughout this chapter.",
+     "marks": [
+      "dielectric constant $K$"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Gauss's law in a dielectric counts only free charge on the right side: the bound charge is already absorbed into $K$. Here $Q_{free}$ means any extraneous charge embedded in the dielectric, like charged metallic particles. For a homogeneous dielectric $K$ can be taken outside the integral; and if a Gaussian surface passes through metal, the flux through that part is taken as zero, since the field inside metal vanishes.",
+     "marks": [
+      "only free charge"
+     ],
+     "page": 5
+    },
+    {
+     "text": "A homogeneous dielectric can have no volume bound charge: applying Gauss's law for dielectrics and $\\vec P = \\chi\\epsilon_0\\vec E$ to the same surface forces $\\oint \\vec P \\cdot d\\vec S = 0$ for every closed surface, so $\\rho_b = 0$ everywhere inside. A homogeneous dielectric can only have surface bound charge, $\\sigma_b = \\vec P \\cdot \\hat n$.",
+     "marks": [
+      "no volume bound charge"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — Bound Charge and Gauss's Law in Dielectrics",
+       "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "text": "At a boundary between two dielectrics carrying no free charge, a pill-shaped Gaussian surface gives the boundary condition for the normal field: $K_1E_{1N} = K_2E_{2N}$. A thin closed loop straddling the boundary gives the second condition: the net work done along the loop must be zero, so the tangential field is continuous, $E_{1t} = E_{2t}$. Field lines therefore refract at a dielectric boundary.",
+     "marks": [
+      "$K_1E_{1N} = K_2E_{2N}$",
+      "tangential field is continuous"
+     ],
+     "page": 6
+    },
+    {
+     "text": "At a metal–dielectric boundary, if $\\sigma$ is the free charge density on the metal, the bound charge density on the dielectric is $\\sigma_b = -\\sigma(1 - 1/K)$ — this always holds at a metal–dielectric boundary. The local form of the charge-crossing argument is the differential relation $\\vec\\nabla \\cdot \\vec P = -\\rho_b$, which again shows that a uniformly polarised substance ($\\vec\\nabla\\cdot\\vec P = 0$) has no volume bound charge.",
+     "marks": [
+      "always holds at a metal–dielectric boundary",
+      "$\\vec\\nabla \\cdot \\vec P = -\\rho_b$"
+     ],
+     "page": 7
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Free charge embedded in a dielectric body — point charge at the centre of a dielectric ball, or charge spread through it",
+     "move": "Apply Gauss's law for dielectrics with $Q_{free}$ only to get $E(r)$, then $\\vec P = \\chi\\epsilon_0\\vec E$ and $q_b = -\\oint \\vec P \\cdot d\\vec S$; outside the body use ordinary Gauss's law.",
+     "page": 7
+    },
+    {
+     "pattern": "Field given in vacuum at an angle to a dielectric surface; field inside, its angle, or $\\sigma_b$ asked",
+     "move": "Split into components: tangential field is continuous, normal field obeys $K_1E_{1N} = K_2E_{2N}$, so $\\tan\\alpha = K\\tan\\alpha_0$; finish with $\\sigma_b = P_N = \\chi\\epsilon_0 E_N$.",
+     "page": 9
+    },
+    {
+     "pattern": "A statically (permanently) polarised sphere with uniform $\\vec P$ — field inside and outside asked",
+     "move": "Uniform $\\vec P$ means $\\vec\\nabla\\cdot\\vec P = 0$, so there is no volume bound charge; the surface carries $\\sigma_b = P\\cos\\theta$. Model it as two slightly displaced uniformly charged spheres: inside, the field is uniform, and outside the sphere behaves as a point dipole whose moment is $\\vec P$ times the sphere's volume.",
+     "page": 31
+    }
+   ],
+   "remember": [
+    "A homogeneous dielectric has no volume bound charge — do not invent one; bound charge lives only on its surfaces.",
+    "At a metal–dielectric boundary $\\sigma_b = -\\sigma(1 - 1/K)$ always; and where a Gaussian surface passes through metal, that part of the integral is zero."
+   ],
+   "subject": "Physics",
+   "topic": "Bound Charge and Gauss's Law in Dielectrics",
+   "title": "Bound charge is bookkeeping — Gauss's law in a dielectric counts free charge only",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+   "bankTopic": "Capacitors with Dielectric",
+   "pyqs": [
+    {
+     "qid": "ml89h6u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p6pg",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk3zgu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbk94",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9doh010",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ej6s0x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnurcp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erj61",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3veewk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb2acle",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtzqz7i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugmb5c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws56c5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvs3ne8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh26bx37",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liipib6p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547ofns",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hr0iv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59maqgz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2k9oc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6koe6ga",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nrkg0z",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7eko5nc",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krujwtkb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw932h9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryuv6nc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks180mvi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbocpt5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqamls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2kLDoXW2nmibBlsIyh1kmkrvbcb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EYiu0hIf5D4ntdlTFE1kmipv6lt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "keWX4d3EehQ4aRsXhq1kmhoh7pt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "QH8rxhAsavOKu3h89djgy2xukfl3zjob",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "kz747Ju66OhfUbpOVe7k9k2k5dtgzil",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Hqztj32RwUv4gdbjQCirt",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q6Zn8be4nhNHOsXg9hLxr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ws750gZXbfcNAbVTbt2LD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "dy8aF4YP9lT15A4WROHI7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uoLfysmohE845tfWlh3rsa0w2w9jx3ff4dg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vP0XhVtnogVRDnetKtpAr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xbp6HGKNkllEQXwKNxCoM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fvaGJwNGLcoazjij",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "Do8uNl62T269hDBsbgDlI",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "VEiWsvpSiNjUwlN9Zt1klmjcvj1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "ulbGmZh0T43KcyaH",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "yv9bwg3OJELXJL4K",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Dielectric in a Parallel Plate Capacitor": {
+   "chapter": "Dielectrics",
+   "covered": true,
+   "given": "Physics · Dielectrics",
+   "find": "Full fill multiplies C by K; partial fills are series or parallel — if you slice legally",
+   "sources": [
+    {
+     "n": 1,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 2,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 3,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 4,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 5,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/18.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "C' = KC = \\frac{\\epsilon_0 K A}{d}",
+     "label": "Parallel-plate capacitor completely filled with dielectric",
+     "source": 1
+    },
+    {
+     "tex": "C_{eff} = \\frac{\\epsilon_0 A}{\\frac{t_1}{K_1} + \\frac{t_2}{K_2} + \\frac{t_3}{K_3}}",
+     "label": "Slabs stacked parallel to the plates — series combination",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "A",
+     "meaning": "plate area"
+    },
+    {
+     "symbol": "C",
+     "meaning": "capacitance without dielectric"
+    },
+    {
+     "symbol": "d",
+     "meaning": "plate separation"
+    },
+    {
+     "symbol": "K_i",
+     "meaning": "dielectric constant of slab i"
+    },
+    {
+     "symbol": "t_i",
+     "meaning": "thickness of slab i"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Fully filling a parallel-plate capacitor multiplies capacitance by $K$: at the same plate charge the bound charge cuts the field to $E_0/K$, so the potential difference falls by $K$ and $C' = KC$. The mechanism is the metal–dielectric boundary result: the dielectric's surface bound charge $\\sigma_b = \\sigma(1 - 1/K)$ cancels part of the plates' free charge, leaving an effective charge density $\\sigma/K$ to produce the field.",
+     "source": 1
+    },
+    {
+     "text": "When multiple slabs are stacked perpendicular to the plates, each spanning the full plate area, the system can be broken into multiple capacitors in series: imagine inserting a thin metal sheet at the dielectric boundaries and use the trifurcation technique. An air or vacuum slab is included by using the same formula with $K = 1$. It can be readily seen that the order of stacking does not matter — for that matter, if all slabs were sliced vertically and the pieces shuffled, the net capacitance would still remain the same.",
+     "source": 2
+    },
+    {
+     "text": "When multiple slabs are put in a parallel-plate capacitor with their planes parallel to the capacitor plates (side by side, each spanning the full gap), the system is treated as a parallel combination of multiple capacitors, since the potential difference is the same across all the dielectrics. The electric field $V/d$ is then the same in all the dielectrics, and to have the same field in all of them the charge densities on the conductor must be proportional to the dielectric constant of the slab they face.",
+     "source": 2
+    },
+    {
+     "text": "Slicing must respect equipotentials. The total work done in going from plate $M$ to plate $N$ is the same by any path, but the work done in going from $M$ to an internal dielectric boundary $T$ through one dielectric need not equal that through another — the boundary $T$ is not an equipotential, so partitioning along it gives a wrong simplification. The first partition would have been correct if there were already a metal plate at that boundary. Since $M$ and $N$ are equipotential surfaces, we can draw as many vertical planes between them for partitioning as we like, creating parallel capacitor systems.",
+     "source": 3
+    },
+    {
+     "text": "If $K$ varies continuously through the gap, consider the capacitor to be made of several capacitors of infinitesimal thickness connected in series: for a strip of thickness $dx$ at position $x$, write its $d(1/C)$ with the local $K(x)$ and integrate across the gap. Once the charge $q$ is known, the local field at any layer follows from $E = \\sigma/(K\\epsilon_0)$ with the local $K$, and $\\sigma_b$ follows from $\\vec P = \\chi\\epsilon_0\\vec E$.",
+     "source": 4
+    },
+    {
+     "text": "If the electric field in a dielectric becomes sufficiently high, electrons start getting ripped off from their bonds and the dielectric starts behaving like a conductor due to the presence of free electrons. The field at which this phenomenon starts is called the dielectric breakdown strength, usually specified in volts per metre. In a cylindrical capacitor the field declines as $1/r$, so if breakdown happens it should happen at the innermost layers of the dielectrics — that layer sets the maximum allowable charge.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Fully filling a parallel-plate capacitor multiplies capacitance by $K$: at the same plate charge the bound charge cuts the field to $E_0/K$, so the potential difference falls by $K$ and $C' = KC$. The mechanism is the metal–dielectric boundary result: the dielectric's surface bound charge $\\sigma_b = \\sigma(1 - 1/K)$ cancels part of the plates' free charge, leaving an effective charge density $\\sigma/K$ to produce the field.",
+     "marks": [
+      "$C' = KC$",
+      "field to $E_0/K$"
+     ],
+     "page": 12
+    },
+    {
+     "text": "When multiple slabs are stacked perpendicular to the plates, each spanning the full plate area, the system can be broken into multiple capacitors in series: imagine inserting a thin metal sheet at the dielectric boundaries and use the trifurcation technique. An air or vacuum slab is included by using the same formula with $K = 1$. It can be readily seen that the order of stacking does not matter — for that matter, if all slabs were sliced vertically and the pieces shuffled, the net capacitance would still remain the same.",
+     "marks": [
+      "thin metal sheet at the dielectric boundaries",
+      "order of stacking does not matter"
+     ],
+     "page": 13
+    },
+    {
+     "text": "When multiple slabs are put in a parallel-plate capacitor with their planes parallel to the capacitor plates (side by side, each spanning the full gap), the system is treated as a parallel combination of multiple capacitors, since the potential difference is the same across all the dielectrics. The electric field $V/d$ is then the same in all the dielectrics, and to have the same field in all of them the charge densities on the conductor must be proportional to the dielectric constant of the slab they face.",
+     "marks": [
+      "treated as a parallel combination",
+      "charge densities on the conductor must be proportional to the dielectric constant"
+     ],
+     "page": 13,
+     "figures": [
+      {
+       "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p13_1.png",
+       "alt": "Notes diagram — Dielectric in a Parallel Plate Capacitor",
+       "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.13",
+       "page": 13
+      }
+     ]
+    },
+    {
+     "text": "Slicing must respect equipotentials. The total work done in going from plate $M$ to plate $N$ is the same by any path, but the work done in going from $M$ to an internal dielectric boundary $T$ through one dielectric need not equal that through another — the boundary $T$ is not an equipotential, so partitioning along it gives a wrong simplification. The first partition would have been correct if there were already a metal plate at that boundary. Since $M$ and $N$ are equipotential surfaces, we can draw as many vertical planes between them for partitioning as we like, creating parallel capacitor systems.",
+     "marks": [
+      "boundary $T$ is not an equipotential"
+     ],
+     "page": 14,
+     "figures": [
+      {
+       "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p14_1.png",
+       "alt": "Notes diagram — Dielectric in a Parallel Plate Capacitor",
+       "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.14",
+       "page": 14
+      }
+     ]
+    },
+    {
+     "text": "If $K$ varies continuously through the gap, consider the capacitor to be made of several capacitors of infinitesimal thickness connected in series: for a strip of thickness $dx$ at position $x$, write its $d(1/C)$ with the local $K(x)$ and integrate across the gap. Once the charge $q$ is known, the local field at any layer follows from $E = \\sigma/(K\\epsilon_0)$ with the local $K$, and $\\sigma_b$ follows from $\\vec P = \\chi\\epsilon_0\\vec E$.",
+     "marks": [
+      "capacitors of infinitesimal thickness connected in series",
+      "integrate"
+     ],
+     "page": 17
+    },
+    {
+     "text": "If the electric field in a dielectric becomes sufficiently high, electrons start getting ripped off from their bonds and the dielectric starts behaving like a conductor due to the presence of free electrons. The field at which this phenomenon starts is called the dielectric breakdown strength, usually specified in volts per metre. In a cylindrical capacitor the field declines as $1/r$, so if breakdown happens it should happen at the innermost layers of the dielectrics — that layer sets the maximum allowable charge.",
+     "marks": [
+      "dielectric breakdown strength",
+      "behaving like a conductor"
+     ],
+     "page": 18
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Slice only along equipotential surfaces — the plates M and N qualify, an internal dielectric boundary T does not.",
+     "A horizontal slice through stacked dielectrics is wrong slicing, unless a metal plate already sits on that boundary."
+    ],
+    "title": "The Slicing Test"
+   },
+   "patterns": [
+    {
+     "pattern": "Several dielectric slabs fill a parallel-plate capacitor, stacked or side by side",
+     "move": "Stacked slabs (full plate area) are in series, side-by-side slabs (full gap) are in parallel — stacking order never matters; for $K$ varying continuously, slice into infinitesimal series layers and integrate $d(1/C)$.",
+     "page": 13
+    },
+    {
+     "pattern": "A mixed two-dimensional dielectric arrangement must be reduced to a capacitor network",
+     "move": "Draw vertical slicing planes from equipotential plate to equipotential plate to make parallel branches; never slice along an internal boundary that is not an equipotential.",
+     "page": 14
+    }
+   ],
+   "remember": [
+    "Slicing along a non-equipotential dielectric boundary gives a wrong network — that cut is valid only if a metal plate already lies there."
+   ],
+   "subject": "Physics",
+   "topic": "Dielectric in a Parallel Plate Capacitor",
+   "title": "Full fill multiplies C by K; partial fills are series or parallel — if you slice legally",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+   "bankTopic": "Capacitors with Dielectric",
+   "pyqs": [
+    {
+     "qid": "ml89h6u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p6pg",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk3zgu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbk94",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9doh010",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ej6s0x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnurcp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erj61",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3veewk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb2acle",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtzqz7i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugmb5c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws56c5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvs3ne8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh26bx37",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liipib6p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547ofns",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hr0iv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59maqgz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2k9oc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6koe6ga",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nrkg0z",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7eko5nc",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krujwtkb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw932h9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryuv6nc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks180mvi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbocpt5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqamls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2kLDoXW2nmibBlsIyh1kmkrvbcb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EYiu0hIf5D4ntdlTFE1kmipv6lt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "keWX4d3EehQ4aRsXhq1kmhoh7pt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "QH8rxhAsavOKu3h89djgy2xukfl3zjob",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "kz747Ju66OhfUbpOVe7k9k2k5dtgzil",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Hqztj32RwUv4gdbjQCirt",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q6Zn8be4nhNHOsXg9hLxr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ws750gZXbfcNAbVTbt2LD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "dy8aF4YP9lT15A4WROHI7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uoLfysmohE845tfWlh3rsa0w2w9jx3ff4dg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vP0XhVtnogVRDnetKtpAr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xbp6HGKNkllEQXwKNxCoM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fvaGJwNGLcoazjij",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "Do8uNl62T269hDBsbgDlI",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "VEiWsvpSiNjUwlN9Zt1klmjcvj1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "ulbGmZh0T43KcyaH",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "yv9bwg3OJELXJL4K",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Dielectrics in Spherical and Cylindrical Capacitors": {
+   "chapter": "Dielectrics",
+   "covered": true,
+   "given": "Physics · Dielectrics",
+   "find": "Curved capacitors: a full fill just scales C by K, layers go in series",
+   "sources": [
+    {
+     "n": 1,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 2,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/15.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "If a dielectric completely fills the region between two concentric shells, then by Gauss's law for dielectrics the electric field, and hence the potential difference for the same charge, gets scaled down by a factor of $K$ — so the capacitance gets scaled up by the same factor: $C' = KC$, for spherical and cylindrical shell capacitors alike.",
+     "source": 2
+    },
+    {
+     "text": "If there are several concentric dielectrics, we can imagine a metallic thin shell at each dielectric interface to find the effective capacitance: introducing the metal shell changes neither charge $Q$ nor $V$, so the system becomes a series combination of layer capacitors, one per dielectric layer, each computed with its own $K$.",
+     "source": 2
+    },
+    {
+     "text": "For a charge at the centre of a dielectric ball, Gauss's law for dielectrics gives the field inside the ball and ordinary Gauss's law gives it outside; there is a sudden jump in the field just after crossing the dielectric–vacuum boundary at $r = R$. The potential, obtained by integrating the field, is continuous at $R$ but shows a sudden change in slope there, because of the abrupt change in $E$.",
+     "source": 1
+    }
+   ],
+   "core": [
+    {
+     "text": "If a dielectric completely fills the region between two concentric shells, then by Gauss's law for dielectrics the electric field, and hence the potential difference for the same charge, gets scaled down by a factor of $K$ — so the capacitance gets scaled up by the same factor: $C' = KC$, for spherical and cylindrical shell capacitors alike.",
+     "marks": [
+      "scaled down by a factor of $K$",
+      "$C' = KC$"
+     ],
+     "page": 15
+    },
+    {
+     "text": "If there are several concentric dielectrics, we can imagine a metallic thin shell at each dielectric interface to find the effective capacitance: introducing the metal shell changes neither charge $Q$ nor $V$, so the system becomes a series combination of layer capacitors, one per dielectric layer, each computed with its own $K$.",
+     "marks": [
+      "metallic thin shell at each dielectric interface",
+      "neither charge $Q$ nor $V$"
+     ],
+     "page": 15
+    },
+    {
+     "text": "For a charge at the centre of a dielectric ball, Gauss's law for dielectrics gives the field inside the ball and ordinary Gauss's law gives it outside; there is a sudden jump in the field just after crossing the dielectric–vacuum boundary at $r = R$. The potential, obtained by integrating the field, is continuous at $R$ but shows a sudden change in slope there, because of the abrupt change in $E$.",
+     "marks": [
+      "sudden jump in the field",
+      "change in slope"
+     ],
+     "page": 10
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Concentric spherical or cylindrical shells with one or more dielectric layers",
+     "move": "Imagine a thin metallic shell at each dielectric interface — it changes neither $Q$ nor $V$ — and combine the layer capacitors in series; a completely filled shell simply scales $C$ by $K$.",
+     "page": 15
+    }
+   ],
+   "remember": [
+    "A completely filled shell capacitor simply scales by $K$ — do not redo the field integral; only layered or partial fills need the series-layer treatment."
+   ],
+   "subject": "Physics",
+   "topic": "Dielectrics in Spherical and Cylindrical Capacitors",
+   "title": "Curved capacitors: a full fill just scales C by K, layers go in series",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+   "bankTopic": "Capacitors with Dielectric",
+   "pyqs": [
+    {
+     "qid": "ml89h6u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p6pg",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk3zgu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbk94",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9doh010",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ej6s0x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnurcp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erj61",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3veewk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb2acle",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtzqz7i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugmb5c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws56c5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvs3ne8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh26bx37",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liipib6p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547ofns",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hr0iv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59maqgz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2k9oc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6koe6ga",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nrkg0z",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7eko5nc",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krujwtkb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw932h9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryuv6nc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks180mvi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbocpt5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqamls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2kLDoXW2nmibBlsIyh1kmkrvbcb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EYiu0hIf5D4ntdlTFE1kmipv6lt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "keWX4d3EehQ4aRsXhq1kmhoh7pt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "QH8rxhAsavOKu3h89djgy2xukfl3zjob",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "kz747Ju66OhfUbpOVe7k9k2k5dtgzil",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Hqztj32RwUv4gdbjQCirt",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q6Zn8be4nhNHOsXg9hLxr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ws750gZXbfcNAbVTbt2LD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "dy8aF4YP9lT15A4WROHI7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uoLfysmohE845tfWlh3rsa0w2w9jx3ff4dg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vP0XhVtnogVRDnetKtpAr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xbp6HGKNkllEQXwKNxCoM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fvaGJwNGLcoazjij",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "Do8uNl62T269hDBsbgDlI",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "VEiWsvpSiNjUwlN9Zt1klmjcvj1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "ulbGmZh0T43KcyaH",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "yv9bwg3OJELXJL4K",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Suction Force, Energy Density and Excess Pressure": {
+   "chapter": "Dielectrics",
+   "covered": true,
+   "given": "Physics · Dielectrics",
+   "find": "Fringing fields pull dielectrics in — and squeeze liquid dielectrics",
+   "sources": [
+    {
+     "n": 1,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 2,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 3,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 4,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/26.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "F = \\frac{1}{2} V^2 \\frac{dC}{dx}",
+     "label": "Suction force pulling a dielectric slab into a capacitor",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "V",
+     "meaning": "instantaneous voltage across the capacitor"
+    },
+    {
+     "symbol": "x",
+     "meaning": "depth of insertion"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The stored energy of a dielectric-filled parallel plate capacitor, $U = \\frac{1}{2}CV^2$ with $C = K\\epsilon_0 A/d$ and $V = Ed$, gives on dividing by the volume $Ad$ the energy density in the presence of a dielectric: $u = \\frac{1}{2}K\\epsilon_0 E^2$.",
+     "source": 1
+    },
+    {
+     "text": "Recall that near the end of a parallel plate capacitor the field lines are not parallel to the plates — they fringe out. A dielectric dipole placed in this fringing field experiences a net inward force, and thus has a tendency to get sucked into the capacitor due to this electrostatic pressure. Similarly, if the capacitor is immersed in a liquid dielectric, the capacitor pulls the liquid inwards, increasing the hydrostatic pressure in the region between the plates.",
+     "source": 1
+    },
+    {
+     "text": "For a dielectric slab being sucked into a capacitor at constant charge: if we wish to slowly insert the slab without acceleration, we will need to apply an equal and opposite force using an external agent, and the work done by the external agent must be equal to the change in potential energy stored in the capacitor, $U = q^2/2C(x)$. Differentiating with respect to the inserted depth $x$ gives the suction force.",
+     "source": 2
+    },
+    {
+     "text": "Here $V$ is the instantaneous voltage across the capacitor: if the battery is connected, $V$ remains constant; if the battery is not connected, $q$ remains constant. Since the force only depends on the total charge on the capacitor, it does not matter whether the battery is connected or disconnected — the result for the force, $F = \\frac{1}{2}V^2\\,dC/dx$, must be the same in both cases, though the energy bookkeeping differs. There is no heat loss in this derivation because the charges flow slowly.",
+     "source": 3
+    },
+    {
+     "text": "Where a liquid dielectric meets a metal plate there is always an excess hydrostatic pressure — the pressure over and above the pressure at the same level in the region outside the capacitor — of $\\frac{\\sigma^2}{2\\epsilon_0}(1 - 1/K)$. Because of it, the net force between the plates of a liquid-filled capacitor is reduced by a factor of $K$ compared with the pure electrostatic attraction: the electrostatic force is partly cancelled by the pressure force.",
+     "source": 4
+    },
+    {
+     "text": "In the case of solid dielectric slabs, the same effect appears as electrostriction: the slab gets compressed in the direction parallel to the capacitor plates and stretched in the direction perpendicular to the plates if there is clearance; otherwise the normal reaction increases if there is no clearance.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "The stored energy of a dielectric-filled parallel plate capacitor, $U = \\frac{1}{2}CV^2$ with $C = K\\epsilon_0 A/d$ and $V = Ed$, gives on dividing by the volume $Ad$ the energy density in the presence of a dielectric: $u = \\frac{1}{2}K\\epsilon_0 E^2$.",
+     "marks": [
+      "energy density in the presence of a dielectric"
+     ],
+     "page": 20,
+     "figures": [
+      {
+       "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p20_1.png",
+       "alt": "Notes diagram — Suction Force, Energy Density and Excess Pressure",
+       "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.20",
+       "page": 20
+      }
+     ]
+    },
+    {
+     "text": "Recall that near the end of a parallel plate capacitor the field lines are not parallel to the plates — they fringe out. A dielectric dipole placed in this fringing field experiences a net inward force, and thus has a tendency to get sucked into the capacitor due to this electrostatic pressure. Similarly, if the capacitor is immersed in a liquid dielectric, the capacitor pulls the liquid inwards, increasing the hydrostatic pressure in the region between the plates.",
+     "marks": [
+      "net inward force",
+      "tendency to get sucked in"
+     ],
+     "page": 20
+    },
+    {
+     "text": "For a dielectric slab being sucked into a capacitor at constant charge: if we wish to slowly insert the slab without acceleration, we will need to apply an equal and opposite force using an external agent, and the work done by the external agent must be equal to the change in potential energy stored in the capacitor, $U = q^2/2C(x)$. Differentiating with respect to the inserted depth $x$ gives the suction force.",
+     "marks": [
+      "without acceleration",
+      "change in potential energy stored"
+     ],
+     "page": 21,
+     "figures": [
+      {
+       "src": "/diagrams/49_DIELECTRICS_LECTURE_NOTES_T24J1_min/p21_1.png",
+       "alt": "Notes diagram — Suction Force, Energy Density and Excess Pressure",
+       "title": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf · p.21",
+       "page": 21
+      }
+     ]
+    },
+    {
+     "text": "Here $V$ is the instantaneous voltage across the capacitor: if the battery is connected, $V$ remains constant; if the battery is not connected, $q$ remains constant. Since the force only depends on the total charge on the capacitor, it does not matter whether the battery is connected or disconnected — the result for the force, $F = \\frac{1}{2}V^2\\,dC/dx$, must be the same in both cases, though the energy bookkeeping differs. There is no heat loss in this derivation because the charges flow slowly.",
+     "marks": [
+      "does not matter whether the battery is connected or disconnected",
+      "no heat loss"
+     ],
+     "page": 22
+    },
+    {
+     "text": "Where a liquid dielectric meets a metal plate there is always an excess hydrostatic pressure — the pressure over and above the pressure at the same level in the region outside the capacitor — of $\\frac{\\sigma^2}{2\\epsilon_0}(1 - 1/K)$. Because of it, the net force between the plates of a liquid-filled capacitor is reduced by a factor of $K$ compared with the pure electrostatic attraction: the electrostatic force is partly cancelled by the pressure force.",
+     "marks": [
+      "excess hydrostatic pressure"
+     ],
+     "page": 26
+    },
+    {
+     "text": "In the case of solid dielectric slabs, the same effect appears as electrostriction: the slab gets compressed in the direction parallel to the capacitor plates and stretched in the direction perpendicular to the plates if there is clearance; otherwise the normal reaction increases if there is no clearance.",
+     "marks": [
+      "electrostriction"
+     ],
+     "page": 26
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A dielectric slab partly inserted, pulled between two capacitors, or asked to balance or oscillate",
+     "move": "Write $C(x)$ for the inserted depth as a parallel combination, then use the energy route $F = \\frac{1}{2}V^2\\,dC/dx$; balance the two pulling forces for equilibrium.",
+     "page": 22
+    }
+   ],
+   "remember": [
+    "Battery connected means $V$ stays constant, battery removed means $q$ stays constant — the suction-force result is the same, but the energy bookkeeping is not.",
+    "Pressure at the same level inside and outside a charged liquid-dielectric capacitor is not equal: there is always an excess pressure $\\frac{\\sigma^2}{2\\epsilon_0}(1 - 1/K)$ inside."
+   ],
+   "subject": "Physics",
+   "topic": "Suction Force, Energy Density and Excess Pressure",
+   "title": "Fringing fields pull dielectrics in — and squeeze liquid dielectrics",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+   "bankTopic": "Capacitors with Dielectric",
+   "pyqs": [
+    {
+     "qid": "ml89h6u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p6pg",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk3zgu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbk94",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9doh010",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ej6s0x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnurcp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erj61",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3veewk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb2acle",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtzqz7i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugmb5c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws56c5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvs3ne8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh26bx37",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liipib6p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547ofns",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hr0iv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59maqgz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2k9oc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6koe6ga",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nrkg0z",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7eko5nc",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krujwtkb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw932h9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryuv6nc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks180mvi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbocpt5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqamls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2kLDoXW2nmibBlsIyh1kmkrvbcb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EYiu0hIf5D4ntdlTFE1kmipv6lt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "keWX4d3EehQ4aRsXhq1kmhoh7pt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "QH8rxhAsavOKu3h89djgy2xukfl3zjob",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "kz747Ju66OhfUbpOVe7k9k2k5dtgzil",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Hqztj32RwUv4gdbjQCirt",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q6Zn8be4nhNHOsXg9hLxr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ws750gZXbfcNAbVTbt2LD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "dy8aF4YP9lT15A4WROHI7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uoLfysmohE845tfWlh3rsa0w2w9jx3ff4dg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vP0XhVtnogVRDnetKtpAr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xbp6HGKNkllEQXwKNxCoM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fvaGJwNGLcoazjij",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "Do8uNl62T269hDBsbgDlI",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "VEiWsvpSiNjUwlN9Zt1klmjcvj1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "ulbGmZh0T43KcyaH",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "yv9bwg3OJELXJL4K",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,4019 @@
+{
+ "chapter": {
+  "chapter": "Surface Tension",
+  "covered": true,
+  "given": "Physics · Surface Tension",
+  "find": "Surface Tension, Excess Pressure and Capillary Rise",
+  "sources": [
+   {
+    "n": 1,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 4,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 7,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 8,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 9,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 10,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 11,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/12.png"
+   },
+   {
+    "n": 12,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 13,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 14,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 15,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 16,
+    "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/23.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "T = \\frac{F}{l}",
+    "label": "Surface tension: force per unit length along a line on the surface",
+    "source": 2
+   },
+   {
+    "tex": "u = T",
+    "label": "Surface energy per unit area equals surface tension",
+    "source": 3
+   },
+   {
+    "tex": "\\Delta P = \\frac{T}{r_1} + \\frac{T}{r_2}",
+    "label": "Young–Laplace equation: excess pressure across a curved liquid–air interface",
+    "source": 5
+   },
+   {
+    "tex": "\\Delta P = \\frac{2T}{R}",
+    "label": "Excess pressure inside a liquid drop (one surface)",
+    "source": 5
+   },
+   {
+    "tex": "\\Delta P = \\frac{4T}{R}",
+    "label": "Excess pressure inside a soap bubble (two surfaces)",
+    "source": 6
+   },
+   {
+    "tex": "h = \\frac{2T\\cos\\theta}{r\\rho g}",
+    "label": "Capillary rise by force balance; negative h (obtuse θ) means capillary fall",
+    "source": 8
+   },
+   {
+    "tex": "h = \\frac{2T}{\\rho g r} - \\frac{r}{3}",
+    "label": "Capillary rise corrected for the hemispherical meniscus (θ = 0, water in glass)",
+    "source": 9
+   },
+   {
+    "tex": "h = \\frac{2T}{\\rho g r}",
+    "label": "Maximum water level a vessel with a hole of radius r can hold before leaking",
+    "source": 11
+   },
+   {
+    "tex": "h = \\sqrt{\\frac{2T(1-\\cos\\theta)}{\\rho g}}",
+    "label": "Height of a large puddle (or thin layer left on a surface)",
+    "source": 12
+   },
+   {
+    "tex": "\\cos\\theta = \\frac{T_{sg} - T_{sl}}{T}",
+    "label": "Young–Dupré: contact angle from interfacial tensions at a solid surface",
+    "source": 14
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "F",
+    "meaning": "force with which one side of the line pulls the other"
+   },
+   {
+    "symbol": "l",
+    "meaning": "length of the line"
+   },
+   {
+    "symbol": "u",
+    "meaning": "surface energy per unit area"
+   },
+   {
+    "symbol": "r_1, r_2",
+    "meaning": "two mutually perpendicular radii of curvature"
+   },
+   {
+    "symbol": "R",
+    "meaning": "radius of the drop"
+   },
+   {
+    "symbol": "\\rho",
+    "meaning": "liquid density"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "angle of contact"
+   },
+   {
+    "symbol": "r",
+    "meaning": "capillary radius"
+   },
+   {
+    "symbol": "T",
+    "meaning": "liquid–gas surface tension"
+   },
+   {
+    "symbol": "T_{sg}",
+    "meaning": "solid–gas interfacial tension"
+   },
+   {
+    "symbol": "T_{sl}",
+    "meaning": "solid–liquid interfacial tension"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "A molecule inside the liquid is pulled equally from all sides, but a surface molecule feels a net downward pull from the cohesive forces. Bringing it to the surface costs work, so surface molecules carry higher potential energy — and every liquid shrinks to the least possible surface area, which is why drops are spherical.",
+    "source": 1
+   },
+   {
+    "text": "With no molecules above to bond with, surface molecules bond more strongly among themselves, so the surface behaves like a stretched membrane. Surface tension $T$ is the force per unit length acting along any line drawn on the surface, the two sides of the line pulling each other.",
+    "source": 2
+   },
+   {
+    "text": "Stretching a film takes work against the cohesive pull, and that work is stored as surface energy. Surface tension is numerically the surface energy per unit area, $u = T$, so the energy cost of any area change is simply $\\Delta U = T\\,\\Delta A$.",
+    "source": 3
+   },
+   {
+    "text": "On a curved surface the tension forces on a small patch have a net inward pull, balanced by excess pressure on the concave side (Young–Laplace). Count the liquid–air interfaces: one for a drop, two for a soap bubble — the excess pressure doubles with them.",
+    "source": 5
+   },
+   {
+    "text": "The meniscus shape is set by the contest between adhesive forces (liquid–solid) and cohesive forces (liquid–liquid): adhesion winning gives an acute contact angle and a concave meniscus, cohesion winning gives an obtuse angle and a convex one. The same balance drives capillary rise — or capillary fall when the angle is obtuse.",
+    "source": 7
+   }
+  ],
+  "core": [
+   {
+    "text": "A molecule inside the liquid is pulled equally from all sides, but a surface molecule feels a net downward pull from the cohesive forces. Bringing it to the surface costs work, so surface molecules carry higher potential energy — and every liquid shrinks to the least possible surface area, which is why drops are spherical.",
+    "marks": [
+     "net downward pull",
+     "least possible surface area"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Surface Energy and Capillarity",
+      "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "With no molecules above to bond with, surface molecules bond more strongly among themselves, so the surface behaves like a stretched membrane. Surface tension $T$ is the force per unit length acting along any line drawn on the surface, the two sides of the line pulling each other.",
+    "marks": [
+     "stretched membrane",
+     "force per unit length"
+    ],
+    "page": 2
+   },
+   {
+    "text": "Stretching a film takes work against the cohesive pull, and that work is stored as surface energy. Surface tension is numerically the surface energy per unit area, $u = T$, so the energy cost of any area change is simply $\\Delta U = T\\,\\Delta A$.",
+    "marks": [
+     "surface energy per unit area",
+     "$\\Delta U = T\\,\\Delta A$"
+    ],
+    "page": 4,
+    "figures": [
+     {
+      "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p4_1.png",
+      "alt": "Notes diagram — Surface Energy and Capillarity",
+      "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.4",
+      "page": 4
+     }
+    ]
+   },
+   {
+    "text": "On a curved surface the tension forces on a small patch have a net inward pull, balanced by excess pressure on the concave side (Young–Laplace). Count the liquid–air interfaces: one for a drop, two for a soap bubble — the excess pressure doubles with them.",
+    "marks": [
+     "excess pressure on the concave side",
+     "Count the liquid–air interfaces"
+    ],
+    "page": 6
+   },
+   {
+    "text": "The meniscus shape is set by the contest between adhesive forces (liquid–solid) and cohesive forces (liquid–liquid): adhesion winning gives an acute contact angle and a concave meniscus, cohesion winning gives an obtuse angle and a convex one. The same balance drives capillary rise — or capillary fall when the angle is obtuse.",
+    "marks": [
+     "adhesive forces",
+     "capillary rise"
+    ],
+    "page": 8
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Liquid drop: 1 surface → ΔP = 2T/R",
+    "Soap bubble: 2 surfaces → ΔP = 4T/R",
+    "Air bubble inside water: 1 surface → ΔP = 2T/R"
+   ],
+   "title": "Count the Interfaces"
+  },
+  "patterns": [
+   {
+    "pattern": "A drop is broken into n equal droplets (or droplets merge): find the change in surface energy",
+    "move": "Conserve volume first to get the small radius, $r = R/n^{1/3}$, then ΔU = T × (total final area − initial area); splitting always costs energy, merging releases it",
+    "page": 5
+   },
+   {
+    "pattern": "Two soap bubbles coalesce isothermally into one bubble: find T",
+    "move": "Conserve moles, not volume: use P = p_0 + 4T/r inside each bubble in PV/θ, add the moles, and solve for T",
+    "page": 14
+   },
+   {
+    "pattern": "Radius of curvature of the common film in a double bubble",
+    "move": "Walk the pressure across each surface with ΔP = 4T/R, concave side higher; equating the two routes gives R = R_1 R_2/(R_1 − R_2)",
+    "page": 14
+   },
+   {
+    "pattern": "Capillary with a twist — conical tube, sealed top, or a wedge between plates",
+    "move": "Find the meniscus radius of curvature from the geometry, R = r sec(effective angle), then balance excess pressure 2T/R against ρgh; for a sealed tube add isothermal compression of the trapped air",
+    "page": 21
+   },
+   {
+    "pattern": "Maximum height of water in a vessel with a small hole",
+    "move": "The bulge at the hole grows until it is hemispherical, where its radius of curvature is minimum; set 2T/r = ρgh at that limit — beyond it no equilibrium exists and leaking starts",
+    "page": 11
+   },
+   {
+    "pattern": "Force needed to hold or pull out a tube, plate or slide touching a liquid",
+    "move": "Draw the FBD and put a tension force T along every contact line (inner and outer edges of a thin-walled tube), take its component along the pull using the contact angle, and balance against weight",
+    "page": 23
+   }
+  ],
+  "remember": [
+   "A film or soap bubble has two surfaces — force, energy and excess pressure all double; forgetting this is the classic error.",
+   "Obtuse contact angle makes cos θ negative: the formula then gives a capillary fall, not a rise (mercury in glass).",
+   "A capillary shorter than the rise height never overflows — the liquid reaches the top and the contact angle adjusts instead; steady overflow would violate energy conservation.",
+   "Excess pressure is always on the concave side; for an anticlastic (saddle) surface the two radii subtract, ΔP = T/R_1 − T/R_2.",
+   "T falls as temperature rises and falls with detergents, but a highly soluble salt like NaCl raises the surface tension of water."
+  ],
+  "subject": "Physics",
+  "topic": "Surface Energy and Capillarity",
+  "title": "Surface Tension, Excess Pressure and Capillary Rise",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Origin of Surface Tension",
+    "title": "Surface molecules are pulled down and hold each other tighter — the surface is a stretched membrane",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 76
+   },
+   {
+    "name": "Surface Energy",
+    "title": "Surface tension is surface energy per unit area — area changes are energy changes",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 76
+   },
+   {
+    "name": "Excess Pressure: The Young–Laplace Equation",
+    "title": "The concave side always carries the higher pressure — count the interfaces for the factor",
+    "counts": {
+     "core": 4,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 76
+   },
+   {
+    "name": "Angle of Contact and Capillary Rise",
+    "title": "Adhesion versus cohesion sets the meniscus — and the meniscus lifts or drops the column",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 76
+   },
+   {
+    "name": "Surface-Tension Limits: Leaking Holes, Puddles and Film Junctions",
+    "title": "Equilibrium ends where the radius of curvature bottoms out",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 76
+   },
+   {
+    "name": "Interfacial Tension, Wetting and Pull-Off Forces",
+    "title": "Every interface pulls — balance the three tensions and the contact angle falls out",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 76
+   }
+  ]
+ },
+ "topics": {
+  "Origin of Surface Tension": {
+   "chapter": "Surface Tension",
+   "covered": true,
+   "given": "Physics · Surface Tension",
+   "find": "Surface molecules are pulled down and hold each other tighter — the surface is a stretched membrane",
+   "sources": [
+    {
+     "n": 1,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/4.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "T = \\frac{F}{l}",
+     "label": "Surface tension: force per unit length along a line on the surface",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "F",
+     "meaning": "force with which one side of the line pulls the other"
+    },
+    {
+     "symbol": "l",
+     "meaning": "length of the line"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A molecule inside the liquid is pulled equally from all sides, but a surface molecule feels a net downward pull from the cohesive forces. Bringing it to the surface costs work, so surface molecules carry higher potential energy — and every liquid shrinks to the least possible surface area, which is why drops are spherical.",
+     "source": 1
+    },
+    {
+     "text": "Cohesive forces are the attractive forces between molecules of the same type. Increasing the surface area means moving surface molecules away from each other against this cohesive pull, so the work done by the cohesive forces is negative and the surface energy increases — the microscopic bill that every surface-tension calculation in this chapter pays.",
+     "source": 1
+    },
+    {
+     "text": "With no molecules above to bond with, surface molecules bond more strongly among themselves, so the surface behaves like a stretched membrane. Surface tension $T$ is the force per unit length acting along any line drawn on the surface, the two sides of the line pulling each other.",
+     "source": 2
+    },
+    {
+     "text": "Temperature, salt and detergents move $T$ in readable directions: increasing temperature increases the random thermal motion, reduces the effective bonding forces and so reduces surface tension. A highly soluble salt like NaCl raises the surface tension of water — it breaks into ions that form stronger bonds with the water molecules. Detergents lower it: their hydrophilic part stays deep, surrounded by water, while the hydrophobic part stays on the surface to avoid water, weakening the surface layer.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "A molecule inside the liquid is pulled equally from all sides, but a surface molecule feels a net downward pull from the cohesive forces. Bringing it to the surface costs work, so surface molecules carry higher potential energy — and every liquid shrinks to the least possible surface area, which is why drops are spherical.",
+     "marks": [
+      "net downward pull",
+      "least possible surface area"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Origin of Surface Tension",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "Cohesive forces are the attractive forces between molecules of the same type. Increasing the surface area means moving surface molecules away from each other against this cohesive pull, so the work done by the cohesive forces is negative and the surface energy increases — the microscopic bill that every surface-tension calculation in this chapter pays.",
+     "marks": [
+      "cohesive forces",
+      "surface energy increases"
+     ],
+     "page": 1
+    },
+    {
+     "text": "With no molecules above to bond with, surface molecules bond more strongly among themselves, so the surface behaves like a stretched membrane. Surface tension $T$ is the force per unit length acting along any line drawn on the surface, the two sides of the line pulling each other.",
+     "marks": [
+      "stretched membrane",
+      "force per unit length"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Origin of Surface Tension",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "Temperature, salt and detergents move $T$ in readable directions: increasing temperature increases the random thermal motion, reduces the effective bonding forces and so reduces surface tension. A highly soluble salt like NaCl raises the surface tension of water — it breaks into ions that form stronger bonds with the water molecules. Detergents lower it: their hydrophilic part stays deep, surrounded by water, while the hydrophobic part stays on the surface to avoid water, weakening the surface layer.",
+     "marks": [
+      "reduces surface tension",
+      "NaCl",
+      "hydrophobic part stays on the surface"
+     ],
+     "page": 3
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Force exerted by a liquid surface (or a film) across a line such as the diameter of a ring",
+     "move": "Use $F = Tl$ for one surface; if the surface is a film with two liquid–air interfaces, the tension force acts on both and the force doubles.",
+     "page": 4
+    }
+   ],
+   "remember": [
+    "T falls as temperature rises and falls with detergents, but a highly soluble salt like NaCl raises the surface tension of water."
+   ],
+   "subject": "Physics",
+   "topic": "Origin of Surface Tension",
+   "title": "Surface molecules are pulled down and hold each other tighter — the surface is a stretched membrane",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+   "bankTopic": "Surface Tension, Excess Pressure and Capillarity",
+   "pyqs": [
+    {
+     "qid": "ml7s95nz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h5jp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl0yf0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqw3xm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb12x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xvrd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdvr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvpjn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8t5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e55nyj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j39g",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmen",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeqz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg6x2hg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2ulli",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1inbp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflhccd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamqzfu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwe3fy",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy08y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es16x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsxzs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v3oh5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29ehp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nse",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldogkwe0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr0udq1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldso6nz9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldu03enh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugs59u",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwrq11a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1n52c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjt3pi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgswvd5r",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxhh3a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh00rp0f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02n5xi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnz4koo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiq0pu7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5690g3o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w3gurb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmwos9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kohktn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4d4b7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga0s4v",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqdlzso",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9i5jn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta95ui1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaggvkf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9PMEpoC49IEQPypIur1kmj1q3c8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JzEmdvixnuKKnFjwmV1klthg4fm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fUNNYvnWQKSB9ierCT1kmkbzfai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "JYidkRMzBiSkcHPhByjgy2xukf256blz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "KT45MD8WR7QJGtcT1Mjgy2xukfnfsi1q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "WCbuQ6qzqUleoGJsCRjgy2xukf16b0fg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "XVXC9Lo2BAsuewvfurjgy2xukexyd31v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ay8zb98JpEnVWbL9Jr7k9k2k5l21i38",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ufjKFMGYOAxNVLgSybjgy2xukfnfcmp5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "RKRHNK8a2zSJnr3btU18hoxe66ijvztv1aj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "X8d7gDPjt3Dv2pV5kF1kjbc20jf",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cUGhY12csjJJqT3L5I6fk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h2ksQg8poRTZ5YzJ2h8du",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "myMILWWHHssYn5at",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17iq85q",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2251ws8",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "aEVEi303RlWoi8YE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "54ZzikycKGksDTj6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "9bcTVagaPVKeNtq6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "Abj3HYwF3voZVtbo",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo4pki1",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfurt971",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqkm9s",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bp681fyqk3nkIjzr",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4dri6w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "RochDBwLIGJ7tkF5",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "KmsyQpLUo41ombZ4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Surface Energy": {
+   "chapter": "Surface Tension",
+   "covered": true,
+   "given": "Physics · Surface Tension",
+   "find": "Surface tension is surface energy per unit area — area changes are energy changes",
+   "sources": [
+    {
+     "n": 1,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "u = T",
+     "label": "Surface energy per unit area equals surface tension",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "u",
+     "meaning": "surface energy per unit area"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Stretching a film takes work against the cohesive pull, and that work is stored as surface energy. Surface tension is numerically the surface energy per unit area, $u = T$, so the energy cost of any area change is simply $\\Delta U = T\\,\\Delta A$.",
+     "source": 1
+    },
+    {
+     "text": "The identity $u = T$ is derived on the U-shaped frame with a sliding wire holding a soap film: pulling the slider slowly through a distance $x$ against the film's pull $2Tl$ (two surfaces) does work $W = 2Tlx$, which must appear as increased surface energy; the total liquid–air area created is $2lx$, so the energy per unit area is $W/A = T$.",
+     "source": 1
+    },
+    {
+     "text": "Splitting a drop always costs energy: volume conservation fixes the small radius first — one drop of radius $R$ split into $n$ equal droplets gives $$r = R/n^{1/3}$$ — and the total area grows, so $\\Delta U = T \\times (\\text{final area} - \\text{initial area}) > 0$; in the notes' worked example, a drop split into $1000$ droplets gains surface energy $36\\pi T R^2$-style area factor times $T$. Merging droplets runs the same bookkeeping backwards and releases energy.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Stretching a film takes work against the cohesive pull, and that work is stored as surface energy. Surface tension is numerically the surface energy per unit area, $u = T$, so the energy cost of any area change is simply $\\Delta U = T\\,\\Delta A$.",
+     "marks": [
+      "surface energy per unit area",
+      "$\\Delta U = T\\,\\Delta A$"
+     ],
+     "page": 4,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p4_1.png",
+       "alt": "Notes diagram — Surface Energy",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.4",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "text": "The identity $u = T$ is derived on the U-shaped frame with a sliding wire holding a soap film: pulling the slider slowly through a distance $x$ against the film's pull $2Tl$ (two surfaces) does work $W = 2Tlx$, which must appear as increased surface energy; the total liquid–air area created is $2lx$, so the energy per unit area is $W/A = T$.",
+     "marks": [
+      "U-shaped frame",
+      "$W = 2Tlx$",
+      "two surfaces"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Splitting a drop always costs energy: volume conservation fixes the small radius first — one drop of radius $R$ split into $n$ equal droplets gives $$r = R/n^{1/3}$$ — and the total area grows, so $\\Delta U = T \\times (\\text{final area} - \\text{initial area}) > 0$; in the notes' worked example, a drop split into $1000$ droplets gains surface energy $36\\pi T R^2$-style area factor times $T$. Merging droplets runs the same bookkeeping backwards and releases energy.",
+     "marks": [
+      "volume conservation",
+      "$$r = R/n^{1/3}$$",
+      "releases energy"
+     ],
+     "page": 5
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A drop is broken into n equal droplets (or droplets merge): find the change in surface energy",
+     "move": "Conserve volume first to get the small radius, $r = R/n^{1/3}$, then ΔU = T × (total final area − initial area); splitting always costs energy, merging releases it",
+     "page": 5
+    }
+   ],
+   "remember": [
+    "Count surfaces before counting energy: a film's area change is twice the geometric area change, because both faces are liquid–air interfaces."
+   ],
+   "subject": "Physics",
+   "topic": "Surface Energy",
+   "title": "Surface tension is surface energy per unit area — area changes are energy changes",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+   "bankTopic": "Surface Tension, Excess Pressure and Capillarity",
+   "pyqs": [
+    {
+     "qid": "ml7s95nz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h5jp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl0yf0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqw3xm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb12x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xvrd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdvr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvpjn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8t5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e55nyj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j39g",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmen",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeqz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg6x2hg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2ulli",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1inbp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflhccd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamqzfu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwe3fy",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy08y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es16x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsxzs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v3oh5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29ehp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nse",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldogkwe0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr0udq1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldso6nz9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldu03enh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugs59u",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwrq11a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1n52c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjt3pi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgswvd5r",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxhh3a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh00rp0f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02n5xi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnz4koo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiq0pu7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5690g3o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w3gurb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmwos9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kohktn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4d4b7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga0s4v",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqdlzso",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9i5jn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta95ui1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaggvkf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9PMEpoC49IEQPypIur1kmj1q3c8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JzEmdvixnuKKnFjwmV1klthg4fm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fUNNYvnWQKSB9ierCT1kmkbzfai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "JYidkRMzBiSkcHPhByjgy2xukf256blz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "KT45MD8WR7QJGtcT1Mjgy2xukfnfsi1q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "WCbuQ6qzqUleoGJsCRjgy2xukf16b0fg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "XVXC9Lo2BAsuewvfurjgy2xukexyd31v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ay8zb98JpEnVWbL9Jr7k9k2k5l21i38",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ufjKFMGYOAxNVLgSybjgy2xukfnfcmp5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "RKRHNK8a2zSJnr3btU18hoxe66ijvztv1aj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "X8d7gDPjt3Dv2pV5kF1kjbc20jf",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cUGhY12csjJJqT3L5I6fk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h2ksQg8poRTZ5YzJ2h8du",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "myMILWWHHssYn5at",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17iq85q",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2251ws8",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "aEVEi303RlWoi8YE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "54ZzikycKGksDTj6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "9bcTVagaPVKeNtq6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "Abj3HYwF3voZVtbo",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo4pki1",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfurt971",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqkm9s",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bp681fyqk3nkIjzr",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4dri6w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "RochDBwLIGJ7tkF5",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "KmsyQpLUo41ombZ4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Excess Pressure: The Young–Laplace Equation": {
+   "chapter": "Surface Tension",
+   "covered": true,
+   "given": "Physics · Surface Tension",
+   "find": "The concave side always carries the higher pressure — count the interfaces for the factor",
+   "sources": [
+    {
+     "n": 1,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 2,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 3,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 4,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/14.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta P = \\frac{T}{r_1} + \\frac{T}{r_2}",
+     "label": "Young–Laplace equation: excess pressure across a curved liquid–air interface",
+     "source": 2
+    },
+    {
+     "tex": "\\Delta P = \\frac{2T}{R}",
+     "label": "Excess pressure inside a liquid drop (one surface)",
+     "source": 2
+    },
+    {
+     "tex": "\\Delta P = \\frac{4T}{R}",
+     "label": "Excess pressure inside a soap bubble (two surfaces)",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "r_1, r_2",
+     "meaning": "two mutually perpendicular radii of curvature"
+    },
+    {
+     "symbol": "R",
+     "meaning": "radius of the drop"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "On a curved surface the tension forces on a small patch have a net inward pull, balanced by excess pressure on the concave side (Young–Laplace). Count the liquid–air interfaces: one for a drop, two for a soap bubble — the excess pressure doubles with them.",
+     "source": 2
+    },
+    {
+     "text": "The Young–Laplace equation is derived by force balance on a small patch of the interface with two mutually perpendicular radii of curvature $r_1, r_2$: from each facing view, the surface tension forces on opposite edges of the patch have a net inward component ($T\\,dl_2 \\times \\theta_1$ and $T\\,dl_1 \\times \\theta_2$ for the small subtended angles), and balancing their sum against the pressure force $\\Delta P \\cdot dl_1 dl_2$ gives $\\Delta P = T/r_1 + T/r_2$.",
+     "source": 1
+    },
+    {
+     "text": "For a spherical liquid drop both radii equal $R$, giving $\\Delta P = 2T/R$ — one interface, one application of the patch balance. For a soap bubble, reaching the inside means crossing two liquid–air interfaces, so the Young–Laplace equation is applied twice and $\\Delta P = 4T/R$. An air bubble inside water (an aquarium bubble) has only one interface again, so its excess pressure is $2T/R$, like the drop.",
+     "source": 3
+    },
+    {
+     "text": "For an anticlastic (saddle) surface the two centres of curvature lie on opposite sides, so the two terms subtract: $\\Delta P = T/R_1 - T/R_2$ with the signs set by which side each centre lies on. This is the case between two microscope slides separated by a thin water layer, where the small radius across the gap produces a pressure deficit in the water that holds the slides together.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "On a curved surface the tension forces on a small patch have a net inward pull, balanced by excess pressure on the concave side (Young–Laplace). Count the liquid–air interfaces: one for a drop, two for a soap bubble — the excess pressure doubles with them.",
+     "marks": [
+      "excess pressure on the concave side",
+      "Count the liquid–air interfaces"
+     ],
+     "page": 6,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p6_1.png",
+       "alt": "Notes diagram — Excess Pressure: The Young–Laplace Equation",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.6",
+       "page": 6
+      }
+     ]
+    },
+    {
+     "text": "The Young–Laplace equation is derived by force balance on a small patch of the interface with two mutually perpendicular radii of curvature $r_1, r_2$: from each facing view, the surface tension forces on opposite edges of the patch have a net inward component ($T\\,dl_2 \\times \\theta_1$ and $T\\,dl_1 \\times \\theta_2$ for the small subtended angles), and balancing their sum against the pressure force $\\Delta P \\cdot dl_1 dl_2$ gives $\\Delta P = T/r_1 + T/r_2$.",
+     "marks": [
+      "force balance on a small patch",
+      "two mutually perpendicular radii of curvature"
+     ],
+     "page": 5
+    },
+    {
+     "text": "For a spherical liquid drop both radii equal $R$, giving $\\Delta P = 2T/R$ — one interface, one application of the patch balance. For a soap bubble, reaching the inside means crossing two liquid–air interfaces, so the Young–Laplace equation is applied twice and $\\Delta P = 4T/R$. An air bubble inside water (an aquarium bubble) has only one interface again, so its excess pressure is $2T/R$, like the drop.",
+     "marks": [
+      "$\\Delta P = 2T/R$",
+      "$\\Delta P = 4T/R$",
+      "only one interface"
+     ],
+     "page": 7,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p7_1.png",
+       "alt": "Notes diagram — Excess Pressure: The Young–Laplace Equation",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.7",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "text": "For an anticlastic (saddle) surface the two centres of curvature lie on opposite sides, so the two terms subtract: $\\Delta P = T/R_1 - T/R_2$ with the signs set by which side each centre lies on. This is the case between two microscope slides separated by a thin water layer, where the small radius across the gap produces a pressure deficit in the water that holds the slides together.",
+     "marks": [
+      "anticlastic",
+      "two terms subtract",
+      "pressure deficit"
+     ],
+     "page": 7
+    }
+   ],
+   "callout": {
+    "title": "Count the Interfaces",
+    "lines": [
+     "Liquid drop: 1 surface → ΔP = 2T/R",
+     "Soap bubble: 2 surfaces → ΔP = 4T/R",
+     "Air bubble inside water: 1 surface → ΔP = 2T/R"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Radius of curvature of the common film in a double bubble",
+     "move": "Walk the pressure across each surface with $\\Delta P = 4T/R$, concave side higher; equating the two routes gives $R = R_1 R_2/(R_1 - R_2)$",
+     "page": 14
+    },
+    {
+     "pattern": "Two soap bubbles coalesce isothermally into one bubble: find T",
+     "move": "Conserve moles, not volume: use $P = p_0 + 4T/r$ inside each bubble in $PV/\\theta$, add the moles, and solve for $T$",
+     "page": 14
+    }
+   ],
+   "remember": [
+    "A film or soap bubble has two surfaces — force, energy and excess pressure all double; forgetting this is the classic error.",
+    "Excess pressure is always on the concave side; for an anticlastic (saddle) surface the two radii subtract, ΔP = T/R_1 − T/R_2."
+   ],
+   "subject": "Physics",
+   "topic": "Excess Pressure: The Young–Laplace Equation",
+   "title": "The concave side always carries the higher pressure — count the interfaces for the factor",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+   "bankTopic": "Surface Tension, Excess Pressure and Capillarity",
+   "pyqs": [
+    {
+     "qid": "ml7s95nz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h5jp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl0yf0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqw3xm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb12x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xvrd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdvr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvpjn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8t5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e55nyj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j39g",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmen",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeqz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg6x2hg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2ulli",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1inbp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflhccd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamqzfu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwe3fy",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy08y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es16x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsxzs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v3oh5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29ehp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nse",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldogkwe0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr0udq1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldso6nz9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldu03enh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugs59u",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwrq11a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1n52c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjt3pi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgswvd5r",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxhh3a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh00rp0f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02n5xi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnz4koo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiq0pu7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5690g3o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w3gurb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmwos9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kohktn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4d4b7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga0s4v",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqdlzso",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9i5jn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta95ui1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaggvkf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9PMEpoC49IEQPypIur1kmj1q3c8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JzEmdvixnuKKnFjwmV1klthg4fm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fUNNYvnWQKSB9ierCT1kmkbzfai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "JYidkRMzBiSkcHPhByjgy2xukf256blz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "KT45MD8WR7QJGtcT1Mjgy2xukfnfsi1q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "WCbuQ6qzqUleoGJsCRjgy2xukf16b0fg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "XVXC9Lo2BAsuewvfurjgy2xukexyd31v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ay8zb98JpEnVWbL9Jr7k9k2k5l21i38",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ufjKFMGYOAxNVLgSybjgy2xukfnfcmp5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "RKRHNK8a2zSJnr3btU18hoxe66ijvztv1aj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "X8d7gDPjt3Dv2pV5kF1kjbc20jf",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cUGhY12csjJJqT3L5I6fk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h2ksQg8poRTZ5YzJ2h8du",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "myMILWWHHssYn5at",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17iq85q",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2251ws8",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "aEVEi303RlWoi8YE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "54ZzikycKGksDTj6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "9bcTVagaPVKeNtq6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "Abj3HYwF3voZVtbo",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo4pki1",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfurt971",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqkm9s",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bp681fyqk3nkIjzr",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4dri6w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "RochDBwLIGJ7tkF5",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "KmsyQpLUo41ombZ4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Angle of Contact and Capillary Rise": {
+   "chapter": "Surface Tension",
+   "covered": true,
+   "given": "Physics · Surface Tension",
+   "find": "Adhesion versus cohesion sets the meniscus — and the meniscus lifts or drops the column",
+   "sources": [
+    {
+     "n": 1,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 2,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 3,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 4,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 5,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/21.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "h = \\frac{2T\\cos\\theta}{r\\rho g}",
+     "label": "Capillary rise by force balance; negative h (obtuse θ) means capillary fall",
+     "source": 2
+    },
+    {
+     "tex": "h = \\frac{2T}{\\rho g r} - \\frac{r}{3}",
+     "label": "Capillary rise corrected for the hemispherical meniscus (θ = 0, water in glass)",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\rho",
+     "meaning": "liquid density"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle of contact"
+    },
+    {
+     "symbol": "r",
+     "meaning": "capillary radius"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The meniscus shape is set by the contest between adhesive forces (liquid–solid) and cohesive forces (liquid–liquid): adhesion winning gives an acute contact angle and a concave meniscus, cohesion winning gives an obtuse angle and a convex one. The same balance drives capillary rise — or capillary fall when the angle is obtuse.",
+     "source": 1
+    },
+    {
+     "text": "The angle of contact is the angle between the solid–liquid contact plane and the tangent plane to the liquid–gas surface at the contact line. Its cause is mechanical: in steady state a liquid cannot bear any shearing stress, so its surface sets itself perpendicular to the resultant of the adhesive and cohesive forces at the wall. For water in glass the adhesive forces are comparatively larger, the resultant points outside the vessel wall's material, and the meniscus is concave; for mercury the cohesive forces dominate, the resultant falls inside, and the meniscus is convex. The same resultant logic explains the shape of a liquid drop resting on a solid surface — wetting for acute angles, non-wetting for obtuse.",
+     "source": 1
+    },
+    {
+     "text": "Capillary rise by force balance: the weight of the risen liquid column, $\\pi r^2 h \\rho g$, is balanced by the vertical component of the surface tension force around the contact circle, $2\\pi r T \\cos\\theta$, giving $h = \\frac{2T\\cos\\theta}{r\\rho g}$. If $\\theta$ is obtuse, $h$ comes out negative — instead of a capillary rise there will be a capillary fall.",
+     "source": 2
+    },
+    {
+     "text": "The same height follows from excess pressure: the concave meniscus has radius of curvature $R = r/\\cos\\theta$, the pressure just below it is $P_0 - 2T/R$, and balancing against the hydrostatic $\\rho g h$ returns the same formula — two independent routes, one answer. Correcting for the hemispherical meniscus itself (for $\\theta = 0$, water in glass) replaces the column's effective height and gives $h = \\frac{2T}{\\rho g r} - \\frac{r}{3}$. In an inclined capillary the liquid travels a longer length along the tube, but the vertical projection of that length is the same as the risen height in a vertical capillary.",
+     "source": 3
+    },
+    {
+     "text": "A capillary of insufficient length never overflows: the liquid rises all the way to the top of the capillary and the effective angle of contact adjusts so that the rise equation holds with this adjusted angle and the available length; for capillary fall the fall likewise runs to the bottom of a too-shallow capillary. Steady overflow is impossible because it would violate energy conservation — it would amount to free pumping of liquid from a lower level to a higher level. The water sits at the top of the tube, where the contact angle takes its usual value against the rim.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "The meniscus shape is set by the contest between adhesive forces (liquid–solid) and cohesive forces (liquid–liquid): adhesion winning gives an acute contact angle and a concave meniscus, cohesion winning gives an obtuse angle and a convex one. The same balance drives capillary rise — or capillary fall when the angle is obtuse.",
+     "marks": [
+      "adhesive forces",
+      "capillary rise"
+     ],
+     "page": 8
+    },
+    {
+     "text": "The angle of contact is the angle between the solid–liquid contact plane and the tangent plane to the liquid–gas surface at the contact line. Its cause is mechanical: in steady state a liquid cannot bear any shearing stress, so its surface sets itself perpendicular to the resultant of the adhesive and cohesive forces at the wall. For water in glass the adhesive forces are comparatively larger, the resultant points outside the vessel wall's material, and the meniscus is concave; for mercury the cohesive forces dominate, the resultant falls inside, and the meniscus is convex. The same resultant logic explains the shape of a liquid drop resting on a solid surface — wetting for acute angles, non-wetting for obtuse.",
+     "marks": [
+      "cannot bear any shearing stress",
+      "perpendicular to the resultant",
+      "wetting"
+     ],
+     "page": 8,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p8_1.png",
+       "alt": "Notes diagram — Angle of Contact and Capillary Rise",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.8",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "text": "Capillary rise by force balance: the weight of the risen liquid column, $\\pi r^2 h \\rho g$, is balanced by the vertical component of the surface tension force around the contact circle, $2\\pi r T \\cos\\theta$, giving $h = \\frac{2T\\cos\\theta}{r\\rho g}$. If $\\theta$ is obtuse, $h$ comes out negative — instead of a capillary rise there will be a capillary fall.",
+     "marks": [
+      "force balance",
+      "$h = \\frac{2T\\cos\\theta}{r\\rho g}$",
+      "capillary fall"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p9_1.png",
+       "alt": "Notes diagram — Angle of Contact and Capillary Rise",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    },
+    {
+     "text": "The same height follows from excess pressure: the concave meniscus has radius of curvature $R = r/\\cos\\theta$, the pressure just below it is $P_0 - 2T/R$, and balancing against the hydrostatic $\\rho g h$ returns the same formula — two independent routes, one answer. Correcting for the hemispherical meniscus itself (for $\\theta = 0$, water in glass) replaces the column's effective height and gives $h = \\frac{2T}{\\rho g r} - \\frac{r}{3}$. In an inclined capillary the liquid travels a longer length along the tube, but the vertical projection of that length is the same as the risen height in a vertical capillary.",
+     "marks": [
+      "excess pressure",
+      "hemispherical meniscus",
+      "vertical projection"
+     ],
+     "page": 10
+    },
+    {
+     "text": "A capillary of insufficient length never overflows: the liquid rises all the way to the top of the capillary and the effective angle of contact adjusts so that the rise equation holds with this adjusted angle and the available length; for capillary fall the fall likewise runs to the bottom of a too-shallow capillary. Steady overflow is impossible because it would violate energy conservation — it would amount to free pumping of liquid from a lower level to a higher level. The water sits at the top of the tube, where the contact angle takes its usual value against the rim.",
+     "marks": [
+      "insufficient length",
+      "angle of contact adjusts",
+      "violate energy conservation"
+     ],
+     "page": 11
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Capillary with a twist — conical tube, sealed top, or a wedge between plates",
+     "move": "Find the meniscus radius of curvature from the geometry, R = r sec(effective angle), then balance excess pressure 2T/R against ρgh; for a sealed tube add isothermal compression of the trapped air",
+     "page": 21
+    }
+   ],
+   "remember": [
+    "Obtuse contact angle makes cos θ negative: the formula then gives a capillary fall, not a rise (mercury in glass).",
+    "A capillary shorter than the rise height never overflows — the liquid reaches the top and the contact angle adjusts instead; steady overflow would violate energy conservation."
+   ],
+   "subject": "Physics",
+   "topic": "Angle of Contact and Capillary Rise",
+   "title": "Adhesion versus cohesion sets the meniscus — and the meniscus lifts or drops the column",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+   "bankTopic": "Surface Tension, Excess Pressure and Capillarity",
+   "pyqs": [
+    {
+     "qid": "ml7s95nz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h5jp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl0yf0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqw3xm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb12x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xvrd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdvr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvpjn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8t5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e55nyj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j39g",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmen",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeqz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg6x2hg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2ulli",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1inbp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflhccd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamqzfu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwe3fy",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy08y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es16x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsxzs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v3oh5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29ehp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nse",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldogkwe0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr0udq1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldso6nz9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldu03enh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugs59u",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwrq11a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1n52c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjt3pi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgswvd5r",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxhh3a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh00rp0f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02n5xi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnz4koo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiq0pu7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5690g3o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w3gurb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmwos9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kohktn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4d4b7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga0s4v",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqdlzso",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9i5jn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta95ui1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaggvkf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9PMEpoC49IEQPypIur1kmj1q3c8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JzEmdvixnuKKnFjwmV1klthg4fm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fUNNYvnWQKSB9ierCT1kmkbzfai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "JYidkRMzBiSkcHPhByjgy2xukf256blz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "KT45MD8WR7QJGtcT1Mjgy2xukfnfsi1q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "WCbuQ6qzqUleoGJsCRjgy2xukf16b0fg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "XVXC9Lo2BAsuewvfurjgy2xukexyd31v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ay8zb98JpEnVWbL9Jr7k9k2k5l21i38",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ufjKFMGYOAxNVLgSybjgy2xukfnfcmp5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "RKRHNK8a2zSJnr3btU18hoxe66ijvztv1aj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "X8d7gDPjt3Dv2pV5kF1kjbc20jf",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cUGhY12csjJJqT3L5I6fk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h2ksQg8poRTZ5YzJ2h8du",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "myMILWWHHssYn5at",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17iq85q",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2251ws8",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "aEVEi303RlWoi8YE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "54ZzikycKGksDTj6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "9bcTVagaPVKeNtq6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "Abj3HYwF3voZVtbo",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo4pki1",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfurt971",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqkm9s",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bp681fyqk3nkIjzr",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4dri6w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "RochDBwLIGJ7tkF5",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "KmsyQpLUo41ombZ4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Surface-Tension Limits: Leaking Holes, Puddles and Film Junctions": {
+   "chapter": "Surface Tension",
+   "covered": true,
+   "given": "Physics · Surface Tension",
+   "find": "Equilibrium ends where the radius of curvature bottoms out",
+   "sources": [
+    {
+     "n": 1,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/13.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "h = \\frac{2T}{\\rho g r}",
+     "label": "Maximum water level a vessel with a hole of radius r can hold before leaking",
+     "source": 2
+    },
+    {
+     "tex": "h = \\sqrt{\\frac{2T(1-\\cos\\theta)}{\\rho g}}",
+     "label": "Height of a large puddle (or thin layer left on a surface)",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "r",
+     "meaning": "radius of the hole"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle of contact"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "As water is filled into a vessel with a small hole, the water bulges out of the hole with excess pressure across the bulge exactly balancing $\\rho g h$. As more water is filled the bulge grows gradually toward a hemispherical shape, at which its radius of curvature is minimum; any bulging beyond this increases the radius of curvature, reduces the pressure the bulge can support, and static equilibrium is no longer possible — leakage begins. Hence the maximum height the vessel can hold is set by the hemispherical bulge, $2T/r = \\rho g h$, i.e. $h = \\frac{2T}{\\rho g r}$ with $r$ the hole radius. The same result holds for a vessel with a hole pushed into a sink.",
+     "source": 1
+    },
+    {
+     "text": "The maximum column a vertical capillary can support is the same idea doubled: for the maximum length, the lower bulge must be hemispherical, while the upper meniscus is governed by the contact angle; force balance on the column then gives $h = \\frac{2T}{r\\rho g}(1 + \\cos\\theta)$-form — the two ends' tension contributions add.",
+     "source": 2
+    },
+    {
+     "text": "A large puddle's height is fixed by horizontal force balance on a slice of unit depth: the surface tension pulls at the top edge and at the contact line (through $\\cos\\theta$) balance the hydrostatic thrust $\\frac12 \\rho g h^2$ on the slice, giving $h = \\sqrt{\\frac{2T(1-\\cos\\theta)}{\\rho g}}$. The bottom layer of molecules is excluded from the free-body diagram so that only surface-tension and pressure terms appear.",
+     "source": 2
+    },
+    {
+     "text": "When water rises in a capillary it gains kinetic energy from the work done by the surface tension forces, oscillates about the equilibrium position, and finally settles due to damping. The heat released in the process is the work done by the surface tension forces minus the gain in potential energy of the risen liquid — energy bookkeeping, not a new formula.",
+     "source": 3
+    },
+    {
+     "text": "Whenever three films meet along a line, the three films pull with equal force per unit length at the line of contact, and the only way three equal forces can be in equilibrium is with equal angles between every pair of films — the junction geometry is forced by force balance alone.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "As water is filled into a vessel with a small hole, the water bulges out of the hole with excess pressure across the bulge exactly balancing $\\rho g h$. As more water is filled the bulge grows gradually toward a hemispherical shape, at which its radius of curvature is minimum; any bulging beyond this increases the radius of curvature, reduces the pressure the bulge can support, and static equilibrium is no longer possible — leakage begins. Hence the maximum height the vessel can hold is set by the hemispherical bulge, $2T/r = \\rho g h$, i.e. $h = \\frac{2T}{\\rho g r}$ with $r$ the hole radius. The same result holds for a vessel with a hole pushed into a sink.",
+     "marks": [
+      "hemispherical shape",
+      "radius of curvature is minimum",
+      "leakage begins"
+     ],
+     "page": 11
+    },
+    {
+     "text": "The maximum column a vertical capillary can support is the same idea doubled: for the maximum length, the lower bulge must be hemispherical, while the upper meniscus is governed by the contact angle; force balance on the column then gives $h = \\frac{2T}{r\\rho g}(1 + \\cos\\theta)$-form — the two ends' tension contributions add.",
+     "marks": [
+      "lower bulge must be hemispherical",
+      "upper meniscus is governed by the contact angle"
+     ],
+     "page": 12
+    },
+    {
+     "text": "A large puddle's height is fixed by horizontal force balance on a slice of unit depth: the surface tension pulls at the top edge and at the contact line (through $\\cos\\theta$) balance the hydrostatic thrust $\\frac12 \\rho g h^2$ on the slice, giving $h = \\sqrt{\\frac{2T(1-\\cos\\theta)}{\\rho g}}$. The bottom layer of molecules is excluded from the free-body diagram so that only surface-tension and pressure terms appear.",
+     "marks": [
+      "horizontal force balance",
+      "$h = \\sqrt{\\frac{2T(1-\\cos\\theta)}{\\rho g}}$"
+     ],
+     "page": 12
+    },
+    {
+     "text": "When water rises in a capillary it gains kinetic energy from the work done by the surface tension forces, oscillates about the equilibrium position, and finally settles due to damping. The heat released in the process is the work done by the surface tension forces minus the gain in potential energy of the risen liquid — energy bookkeeping, not a new formula.",
+     "marks": [
+      "oscillates about the equilibrium position",
+      "heat released",
+      "work done by the surface tension forces minus the gain in potential energy"
+     ],
+     "page": 13,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p13_1.png",
+       "alt": "Notes diagram — Surface-Tension Limits: Leaking Holes, Puddles and Film Junctions",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.13",
+       "page": 13
+      }
+     ]
+    },
+    {
+     "text": "Whenever three films meet along a line, the three films pull with equal force per unit length at the line of contact, and the only way three equal forces can be in equilibrium is with equal angles between every pair of films — the junction geometry is forced by force balance alone.",
+     "marks": [
+      "three films meet",
+      "three equal forces",
+      "equal angles"
+     ],
+     "page": 13
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Maximum height of water in a vessel with a small hole",
+     "move": "The bulge at the hole grows until it is hemispherical, where its radius of curvature is minimum; set 2T/r = ρgh at that limit — beyond it no equilibrium exists and leaking starts",
+     "page": 11
+    }
+   ],
+   "remember": [
+    "Leaking starts at the hemispherical bulge, not when the bulge 'looks big': minimum radius of curvature means maximum supportable pressure difference."
+   ],
+   "subject": "Physics",
+   "topic": "Surface-Tension Limits: Leaking Holes, Puddles and Film Junctions",
+   "title": "Equilibrium ends where the radius of curvature bottoms out",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+   "bankTopic": "Surface Tension, Excess Pressure and Capillarity",
+   "pyqs": [
+    {
+     "qid": "ml7s95nz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h5jp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl0yf0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqw3xm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb12x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xvrd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdvr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvpjn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8t5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e55nyj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j39g",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmen",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeqz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg6x2hg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2ulli",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1inbp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflhccd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamqzfu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwe3fy",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy08y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es16x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsxzs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v3oh5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29ehp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nse",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldogkwe0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr0udq1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldso6nz9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldu03enh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugs59u",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwrq11a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1n52c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjt3pi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgswvd5r",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxhh3a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh00rp0f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02n5xi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnz4koo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiq0pu7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5690g3o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w3gurb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmwos9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kohktn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4d4b7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga0s4v",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqdlzso",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9i5jn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta95ui1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaggvkf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9PMEpoC49IEQPypIur1kmj1q3c8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JzEmdvixnuKKnFjwmV1klthg4fm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fUNNYvnWQKSB9ierCT1kmkbzfai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "JYidkRMzBiSkcHPhByjgy2xukf256blz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "KT45MD8WR7QJGtcT1Mjgy2xukfnfsi1q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "WCbuQ6qzqUleoGJsCRjgy2xukf16b0fg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "XVXC9Lo2BAsuewvfurjgy2xukexyd31v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ay8zb98JpEnVWbL9Jr7k9k2k5l21i38",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ufjKFMGYOAxNVLgSybjgy2xukfnfcmp5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "RKRHNK8a2zSJnr3btU18hoxe66ijvztv1aj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "X8d7gDPjt3Dv2pV5kF1kjbc20jf",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cUGhY12csjJJqT3L5I6fk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h2ksQg8poRTZ5YzJ2h8du",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "myMILWWHHssYn5at",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17iq85q",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2251ws8",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "aEVEi303RlWoi8YE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "54ZzikycKGksDTj6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "9bcTVagaPVKeNtq6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "Abj3HYwF3voZVtbo",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo4pki1",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfurt971",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqkm9s",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bp681fyqk3nkIjzr",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4dri6w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "RochDBwLIGJ7tkF5",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "KmsyQpLUo41ombZ4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Interfacial Tension, Wetting and Pull-Off Forces": {
+   "chapter": "Surface Tension",
+   "covered": true,
+   "given": "Physics · Surface Tension",
+   "find": "Every interface pulls — balance the three tensions and the contact angle falls out",
+   "sources": [
+    {
+     "n": 1,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 2,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 3,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 4,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/23.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\cos\\theta = \\frac{T_{sg} - T_{sl}}{T}",
+     "label": "Young–Dupré: contact angle from interfacial tensions at a solid surface",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "T",
+     "meaning": "liquid–gas surface tension"
+    },
+    {
+     "symbol": "T_{sg}",
+     "meaning": "solid–gas interfacial tension"
+    },
+    {
+     "symbol": "T_{sl}",
+     "meaning": "solid–liquid interfacial tension"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Just like the surface tension at a liquid–gas boundary, there is a pulling force per unit length at solid–liquid and solid–gas interfaces — the interfacial tensions $T_{sl}$ and $T_{sg}$. The Young–Dupré equation is the force balance of the three tensions along the solid surface at the contact line (the only direction in which the contour can move): $T_{sg} = T_{sl} + T\\cos\\theta$, i.e. $\\cos\\theta = \\frac{T_{sg} - T_{sl}}{T}$.",
+     "source": 1
+    },
+    {
+     "text": "Read off the wetting cases from Young–Dupré: if $T_{sg} > T_{sl}$ then $\\cos\\theta > 0$, the contact angle is acute and the liquid is wetting — in energy terms the system lowers its potential energy by increasing the solid–liquid interface and decreasing the solid–gas one. If $T_{sg} - T_{sl} > T$, the equation would demand $\\cos\\theta > 1$, which is impossible: the liquid keeps spreading indefinitely, theoretically until it is a single-molecule-thick layer — a perfectly wetting liquid. If $T_{sl} > T_{sg}$ the angle is obtuse and the liquid is non-wetting; and if $T_{sl} - T_{sg} > T$, the solid–liquid interface shrinks theoretically to a single point — a perfectly non-wetting liquid.",
+     "source": 2
+    },
+    {
+     "text": "The puddle height can be re-derived in interfacial language — the free-body diagram of a puddle slice now carries $T_{sg}$ and $T_{sl}$ at the contact line in place of $T\\cos\\theta$ — and gives the same result as the direct derivation, a useful check that the two pictures are one physics. The energy approach agrees too: the puddle's shape minimises the total potential energy, surface energies of all three interfaces plus gravitational potential energy, as it spreads.",
+     "source": 3
+    },
+    {
+     "text": "Pull-off problems are free-body diagrams with a tension force $T$ along every contact line: for a tube dipped in liquid and pulled up, both the inner and outer edges of a thin-walled tube contribute a contact line, each contributing $T$ times the circumference times $\\cos\\theta$ along the pull, balanced against the tube's weight plus the weight of liquid clinging to it. For a long plate pulled gradually off a liquid surface, the force per unit length varies with the height raised: the shaded liquid portion's horizontal balance gives the meniscus pull through the gauge (suction) pressure under the raised liquid, and the vertical balance on the plate then assembles tension, pressure and the raised liquid's weight terms.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Just like the surface tension at a liquid–gas boundary, there is a pulling force per unit length at solid–liquid and solid–gas interfaces — the interfacial tensions $T_{sl}$ and $T_{sg}$. The Young–Dupré equation is the force balance of the three tensions along the solid surface at the contact line (the only direction in which the contour can move): $T_{sg} = T_{sl} + T\\cos\\theta$, i.e. $\\cos\\theta = \\frac{T_{sg} - T_{sl}}{T}$.",
+     "marks": [
+      "interfacial tensions",
+      "Young–Dupré equation",
+      "force balance of the three tensions"
+     ],
+     "page": 15,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p15_1.png",
+       "alt": "Notes diagram — Interfacial Tension, Wetting and Pull-Off Forces",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.15",
+       "page": 15
+      }
+     ]
+    },
+    {
+     "text": "Read off the wetting cases from Young–Dupré: if $T_{sg} > T_{sl}$ then $\\cos\\theta > 0$, the contact angle is acute and the liquid is wetting — in energy terms the system lowers its potential energy by increasing the solid–liquid interface and decreasing the solid–gas one. If $T_{sg} - T_{sl} > T$, the equation would demand $\\cos\\theta > 1$, which is impossible: the liquid keeps spreading indefinitely, theoretically until it is a single-molecule-thick layer — a perfectly wetting liquid. If $T_{sl} > T_{sg}$ the angle is obtuse and the liquid is non-wetting; and if $T_{sl} - T_{sg} > T$, the solid–liquid interface shrinks theoretically to a single point — a perfectly non-wetting liquid.",
+     "marks": [
+      "perfectly wetting",
+      "keeps spreading indefinitely",
+      "perfectly non-wetting"
+     ],
+     "page": 16
+    },
+    {
+     "text": "The puddle height can be re-derived in interfacial language — the free-body diagram of a puddle slice now carries $T_{sg}$ and $T_{sl}$ at the contact line in place of $T\\cos\\theta$ — and gives the same result as the direct derivation, a useful check that the two pictures are one physics. The energy approach agrees too: the puddle's shape minimises the total potential energy, surface energies of all three interfaces plus gravitational potential energy, as it spreads.",
+     "marks": [
+      "same result",
+      "minimises the total potential energy"
+     ],
+     "page": 17
+    },
+    {
+     "text": "Pull-off problems are free-body diagrams with a tension force $T$ along every contact line: for a tube dipped in liquid and pulled up, both the inner and outer edges of a thin-walled tube contribute a contact line, each contributing $T$ times the circumference times $\\cos\\theta$ along the pull, balanced against the tube's weight plus the weight of liquid clinging to it. For a long plate pulled gradually off a liquid surface, the force per unit length varies with the height raised: the shaded liquid portion's horizontal balance gives the meniscus pull through the gauge (suction) pressure under the raised liquid, and the vertical balance on the plate then assembles tension, pressure and the raised liquid's weight terms.",
+     "marks": [
+      "every contact line",
+      "inner and outer edges",
+      "force per unit length varies with the height"
+     ],
+     "page": 23,
+     "figures": [
+      {
+       "src": "/diagrams/26_SURFACE_TENSION_NOTES_T24J1_min/p23_1.png",
+       "alt": "Notes diagram — Interfacial Tension, Wetting and Pull-Off Forces",
+       "title": "26 SURFACE TENSION NOTES T24J1-min.pdf · p.23",
+       "page": 23
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Force needed to hold or pull out a tube, plate or slide touching a liquid",
+     "move": "Draw the FBD and put a tension force T along every contact line (inner and outer edges of a thin-walled tube), take its component along the pull using the contact angle, and balance against weight",
+     "page": 23
+    },
+    {
+     "pattern": "Force needed to separate two microscope slides with a thin water layer between them",
+     "move": "The water surface between the slides is anticlastic with a very small radius across the gap $d$, so Young–Laplace gives a pressure deficit $\\Delta P$ in the water; the separating force is $F = \\Delta P \\times (\\text{slide area})$.",
+     "page": 15
+    }
+   ],
+   "remember": [
+    "When Young–Dupré returns $|\\cos\\theta| > 1$ there is no equilibrium angle at all: $>1$ means the liquid spreads without limit, $<-1$ means it beads up to a point contact."
+   ],
+   "subject": "Physics",
+   "topic": "Interfacial Tension, Wetting and Pull-Off Forces",
+   "title": "Every interface pulls — balance the three tensions and the contact angle falls out",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+   "bankTopic": "Surface Tension, Excess Pressure and Capillarity",
+   "pyqs": [
+    {
+     "qid": "ml7s95nz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h5jp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl0yf0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqw3xm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb12x",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xvrd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdvr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvpjn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8t5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e55nyj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j39g",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmen",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeqz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg6x2hg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2ulli",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1inbp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflhccd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamqzfu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwe3fy",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy08y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es16x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsxzs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v3oh5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29ehp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nse",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldogkwe0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr0udq1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldso6nz9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldu03enh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldugs59u",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwrq11a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1n52c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjt3pi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgswvd5r",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxhh3a",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh00rp0f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02n5xi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnz4koo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiq0pu7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5690g3o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w3gurb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmwos9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kohktn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4d4b7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga0s4v",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqdlzso",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9i5jn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta95ui1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaggvkf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9PMEpoC49IEQPypIur1kmj1q3c8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JzEmdvixnuKKnFjwmV1klthg4fm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fUNNYvnWQKSB9ierCT1kmkbzfai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "JYidkRMzBiSkcHPhByjgy2xukf256blz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "KT45MD8WR7QJGtcT1Mjgy2xukfnfsi1q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "WCbuQ6qzqUleoGJsCRjgy2xukf16b0fg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "XVXC9Lo2BAsuewvfurjgy2xukexyd31v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ay8zb98JpEnVWbL9Jr7k9k2k5l21i38",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ufjKFMGYOAxNVLgSybjgy2xukfnfcmp5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "RKRHNK8a2zSJnr3btU18hoxe66ijvztv1aj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "X8d7gDPjt3Dv2pV5kF1kjbc20jf",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cUGhY12csjJJqT3L5I6fk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h2ksQg8poRTZ5YzJ2h8du",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "myMILWWHHssYn5at",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17iq85q",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2251ws8",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "aEVEi303RlWoi8YE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "54ZzikycKGksDTj6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "9bcTVagaPVKeNtq6",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "Abj3HYwF3voZVtbo",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo4pki1",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfurt971",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqkm9s",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bp681fyqk3nkIjzr",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4dri6w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "RochDBwLIGJ7tkF5",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "KmsyQpLUo41ombZ4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

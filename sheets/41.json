@@ -1,0 +1,3525 @@
+{
+ "chapter": {
+  "chapter": "Electric Potential",
+  "covered": true,
+  "given": "Physics · Electric Potential",
+  "find": "Potential, Energy and the Gradient",
+  "sources": [
+   {
+    "n": 1,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 6,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 7,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 8,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 9,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 10,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/12.png"
+   },
+   {
+    "n": 11,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/19.png"
+   },
+   {
+    "n": 12,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 13,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/22.png"
+   },
+   {
+    "n": 14,
+    "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+    "page": 24,
+    "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/24.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "V = -\\int_{\\infty}^{r} \\vec{E} \\cdot d\\vec{r}",
+    "label": "potential at a point (zero at infinity)",
+    "source": 1
+   },
+   {
+    "tex": "\\Delta U = q\\Delta V = q(V_2 - V_1)",
+    "label": "PE change on moving charge q from point 1 to point 2",
+    "source": 2
+   },
+   {
+    "tex": "dV = -\\vec{E} \\cdot d\\vec{r}",
+    "label": "elemental potential change",
+    "source": 3
+   },
+   {
+    "tex": "V = \\frac{kq}{r}",
+    "label": "potential due to a point charge",
+    "source": 5
+   },
+   {
+    "tex": "U = \\frac{k q_1 q_2}{r_{12}}",
+    "label": "potential energy of a pair of point charges",
+    "source": 5
+   },
+   {
+    "tex": "U = \\sum_{\\text{pairs}} \\frac{k q_i q_j}{r_{ij}}",
+    "label": "PE of a system of point charges — each pair once",
+    "source": 7
+   },
+   {
+    "tex": "\\vec{E} = -\\vec{\\nabla} V, \\quad E_x = -\\frac{\\partial V}{\\partial x}",
+    "label": "field from potential (gradient)",
+    "source": 10
+   },
+   {
+    "tex": "V = \\frac{kq}{\\sqrt{a^2 + x^2}}",
+    "label": "potential on the axis of a charged ring",
+    "source": 11
+   },
+   {
+    "tex": "V = 2\\pi k \\sigma \\left[ \\sqrt{R^2 + x^2} - x \\right]",
+    "label": "potential on the axis of a uniformly charged disc",
+    "source": 12
+   },
+   {
+    "tex": "V = \\frac{\\lambda}{2\\pi\\varepsilon_0} \\ln\\left(\\frac{r_0}{r}\\right)",
+    "label": "potential due to an infinite line charge, zero at r = r₀",
+    "source": 13
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "E",
+    "meaning": "electric field"
+   },
+   {
+    "symbol": "k",
+    "meaning": "1/(4πε₀)"
+   },
+   {
+    "symbol": "a",
+    "meaning": "ring radius"
+   },
+   {
+    "symbol": "x",
+    "meaning": "axial distance"
+   },
+   {
+    "symbol": "R",
+    "meaning": "disc radius"
+   },
+   {
+    "symbol": "\\sigma",
+    "meaning": "surface charge density"
+   },
+   {
+    "symbol": "\\lambda",
+    "meaning": "linear charge density"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Potential at a point is the negative of the work done by the field in bringing a unit charge from infinity to that point: $V = -\\int_\\infty^r \\vec E \\cdot d\\vec r$. Bringing a charge $q$ instead changes its potential energy by $\\Delta U = qV$.",
+    "source": 1
+   },
+   {
+    "text": "Moving a charge between two points costs $\\Delta U = q\\Delta V$, whatever the path — the electrostatic force is conservative. In elemental form $dV = -\\vec E \\cdot d\\vec r$: potential decreases along field lines, and only the displacement component along the field matters, so surfaces perpendicular to the field are equipotentials.",
+    "source": 3
+   },
+   {
+    "text": "Potential is a scalar and obeys superposition: add each charge's $kq/r$ as a plain number, $V = V_1 + V_2 + \\dots + V_n$, with no components to resolve — unlike the field.",
+    "source": 6
+   },
+   {
+    "text": "The potential energy of a system is built by assembling it charge by charge from infinity; the total is the sum over all pairs, each pair counted exactly once — $\\binom{n}{2}$ terms for $n$ charges.",
+    "source": 7
+   },
+   {
+    "text": "Field and potential are two views of the same thing: $\\vec E = -\\vec\\nabla V$ — the field is the negative rate of change of potential in each direction. Reverse it by partial integration: integrating w.r.t. $x$ leaves an arbitrary function of the other variables, fixed by the remaining components and the chosen reference point.",
+    "source": 10
+   }
+  ],
+  "core": [
+   {
+    "text": "Potential at a point is the negative of the work done by the field in bringing a unit charge from infinity to that point: $V = -\\int_\\infty^r \\vec E \\cdot d\\vec r$. Bringing a charge $q$ instead changes its potential energy by $\\Delta U = qV$.",
+    "marks": [
+     "negative of the work done by the field",
+     "$\\Delta U = qV$"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Moving a charge between two points costs $\\Delta U = q\\Delta V$, whatever the path — the electrostatic force is conservative. In elemental form $dV = -\\vec E \\cdot d\\vec r$: potential decreases along field lines, and only the displacement component along the field matters, so surfaces perpendicular to the field are equipotentials.",
+    "marks": [
+     "potential decreases along field lines",
+     "equipotentials"
+    ],
+    "page": 3,
+    "figures": [
+     {
+      "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p3_1.png",
+      "alt": "Notes diagram — Potential, Energy and Gradient",
+      "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.3",
+      "page": 3
+     }
+    ]
+   },
+   {
+    "text": "Potential is a scalar and obeys superposition: add each charge's $kq/r$ as a plain number, $V = V_1 + V_2 + \\dots + V_n$, with no components to resolve — unlike the field.",
+    "marks": [
+     "Potential is a scalar",
+     "no components to resolve"
+    ],
+    "page": 6
+   },
+   {
+    "text": "The potential energy of a system is built by assembling it charge by charge from infinity; the total is the sum over all pairs, each pair counted exactly once — $\\binom{n}{2}$ terms for $n$ charges.",
+    "marks": [
+     "sum over all pairs",
+     "each pair counted exactly once"
+    ],
+    "page": 7,
+    "figures": [
+     {
+      "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p7_1.png",
+      "alt": "Notes diagram — Potential, Energy and Gradient",
+      "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.7",
+      "page": 7
+     }
+    ]
+   },
+   {
+    "text": "Field and potential are two views of the same thing: $\\vec E = -\\vec\\nabla V$ — the field is the negative rate of change of potential in each direction. Reverse it by partial integration: integrating w.r.t. $x$ leaves an arbitrary function of the other variables, fixed by the remaining components and the chosen reference point.",
+    "marks": [
+     "$\\vec E = -\\vec\\nabla V$",
+     "arbitrary function of the other variables"
+    ],
+    "page": 12
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Cross derivatives equal: ∂E_x/∂y = ∂E_y/∂x, and cyclically",
+    "Compactly: ∇ × E = 0 — identically zero, not just at some points"
+   ],
+   "title": "Test of a Conservative Field"
+  },
+  "patterns": [
+   {
+    "pattern": "Field given as a function, e.g. $\\vec E = E_0 e^{-\\alpha r}\\hat r$, potential asked with zero at a stated point",
+    "move": "Write $dV = -\\vec E \\cdot d\\vec r$ and integrate from that reference point — do not force infinity as the reference",
+    "page": 3
+   },
+   {
+    "pattern": "Minimum launch speed for a charged bead sliding along a string/wire to just reach the far end",
+    "move": "Find where potential energy is maximum along the path (the potential hill — here the foot of the perpendicular from the origin); initial KE must cover that maximum, not just the end-to-end $\\Delta U$",
+    "page": 4
+   },
+   {
+    "pattern": "One charged bead projected along a rod to pass over an identical bead on a parallel rod, separation $d$",
+    "move": "Work in the CM frame with reduced mass; PE peaks at the closest separation $d$, and in the limiting case $\\frac{1}{2}\\mu v^2 = kq^2/d$",
+    "page": 6
+   },
+   {
+    "pattern": "Interaction energy of charges arranged on a cube / crystal lattice (Na⁺–Cl⁻ type)",
+    "move": "Count pairs by class with multiplicity — 12 edges, 12 face diagonals, 4 body diagonals — and sum $kq_iq_j/r$ class by class",
+    "page": 8
+   },
+   {
+    "pattern": "Potential function $V(x,y,z)$ given; field or shape of equipotential surfaces asked (Irodov type)",
+    "move": "Take negative partial derivatives for $\\vec E$; set $V = $ constant and read the surface from its projections — ellipsoid if all coefficients share a sign, hyperboloid if mixed",
+    "page": 24
+   },
+   {
+    "pattern": "Rutherford scattering: deviation angle $\\theta$ or distance of closest approach for impact parameter $b$ and kinetic energy $T$",
+    "move": "Combine angular momentum conservation ($mvb = mVx$ at closest approach) with energy conservation; the impulse along the bisector of initial and final directions gives $\\tan(\\theta/2) = kQq/2Tb$",
+    "page": 9
+   }
+  ],
+  "remember": [
+   "Count each pair once: if the $r_{ij}$ term is counted, do not count $r_{ji}$ again — total terms are $\\binom{n}{2}$.",
+   "Minimum initial KE is governed by the maximum potential energy to be overcome on the way, not just the difference of final and initial PE.",
+   "The $\\vec\\nabla \\times \\vec E = 0$ test needs the field continuous and differentiable everywhere: $(y\\hat i - x\\hat j)/(x^2+y^2)$ passes the cross-derivative check yet does $-2\\pi$ work around the origin — it is non-conservative.",
+   "For an infinite sheet or line charge, never take zero potential at infinity — every potential becomes infinite (or a log undefined); fix zero at a finite reference point.",
+   "The potential at the point where charge $q$ is being placed excludes the contribution of $q$ itself."
+  ],
+  "subject": "Physics",
+  "topic": "Potential, Energy and Gradient",
+  "title": "Potential, Energy and the Gradient",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Potential, Potential Difference and Equipotentials",
+    "title": "Potential is work per unit charge, and it only ever decreases along field lines",
+    "counts": {
+     "core": 5,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 79
+   },
+   {
+    "name": "Potential Energy of a System of Point Charges",
+    "title": "Assemble the system charge by charge; count every pair exactly once",
+    "counts": {
+     "core": 5,
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 2
+    },
+    "pyqCount": 79
+   },
+   {
+    "name": "Rutherford Scattering",
+    "title": "A Coulomb encounter is solved by energy plus angular momentum about the centre",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 79
+   },
+   {
+    "name": "Field from Potential: Gradient, Conservative Test and Partial Integration",
+    "title": "Differentiate V to get E; integrate E — carefully — to get V back",
+    "counts": {
+     "core": 7,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 79
+   },
+   {
+    "name": "Potential of Continuous Charge Distributions",
+    "title": "Potential integrates as a scalar — then differentiate it to get the field",
+    "counts": {
+     "core": 6,
+     "formulas": 3,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 79
+   }
+  ]
+ },
+ "topics": {
+  "Potential, Potential Difference and Equipotentials": {
+   "chapter": "Electric Potential",
+   "covered": true,
+   "given": "Physics · Electric Potential",
+   "find": "Potential is work per unit charge, and it only ever decreases along field lines",
+   "sources": [
+    {
+     "n": 1,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/3.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "V = -\\int_{\\infty}^{r} \\vec{E} \\cdot d\\vec{r}",
+     "label": "Potential at a point (zero at infinity)",
+     "source": 1
+    },
+    {
+     "tex": "\\Delta U = q\\Delta V = q(V_2 - V_1)",
+     "label": "PE change on moving charge q from point 1 to point 2",
+     "source": 2
+    },
+    {
+     "tex": "dV = -\\vec{E} \\cdot d\\vec{r}",
+     "label": "Elemental potential change",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "E",
+     "meaning": "electric field"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Potential at a point is the negative of the work done by the field in bringing a unit charge from infinity to that point: $V = -\\int_\\infty^r \\vec E \\cdot d\\vec r$. Bringing a charge $q$ instead changes its potential energy by $\\Delta U = qV$.",
+     "source": 1
+    },
+    {
+     "text": "Infinity as the reference is only a convention: in some problems another point is taken as reference, and the definition then reads as the negation of the work done in bringing a unit charge from that reference point to the given point. Only potential differences ever matter physically.",
+     "source": 2
+    },
+    {
+     "text": "Moving a charge between two points costs $\\Delta U = q\\Delta V$, whatever the path — the electrostatic force is conservative, so the route can even be detoured through infinity to prove it. Potential difference is also the work done by an external force per unit charge in making the same movement without changing the kinetic energy.",
+     "source": 2
+    },
+    {
+     "text": "In elemental form $dV = -\\vec E \\cdot d\\vec r$: potential decreases along field lines, and only the displacement component along the field matters, so surfaces perpendicular to the field are equipotentials. For a positive charge potential energy decreases moving along the field; for a negative charge it decreases moving against it — an electron sitting where the potential is lower has the higher potential energy.",
+     "source": 3
+    },
+    {
+     "text": "In a uniform field the potential difference over a displacement is set only by its component along the field; moving perpendicular to the field does no work at all, which is why the perpendicular contours are equipotential contours (surfaces in 3D) — for a point charge, concentric spherical shells centred at the charge.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Potential at a point is the negative of the work done by the field in bringing a unit charge from infinity to that point: $V = -\\int_\\infty^r \\vec E \\cdot d\\vec r$. Bringing a charge $q$ instead changes its potential energy by $\\Delta U = qV$.",
+     "marks": [
+      "negative of the work done by the field",
+      "$\\Delta U = qV$"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Infinity as the reference is only a convention: in some problems another point is taken as reference, and the definition then reads as the negation of the work done in bringing a unit charge from that reference point to the given point. Only potential differences ever matter physically.",
+     "marks": [
+      "only a convention",
+      "another point is taken as reference"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Moving a charge between two points costs $\\Delta U = q\\Delta V$, whatever the path — the electrostatic force is conservative, so the route can even be detoured through infinity to prove it. Potential difference is also the work done by an external force per unit charge in making the same movement without changing the kinetic energy.",
+     "marks": [
+      "$\\Delta U = q\\Delta V$, whatever the path",
+      "without changing the kinetic energy"
+     ],
+     "page": 2
+    },
+    {
+     "text": "In elemental form $dV = -\\vec E \\cdot d\\vec r$: potential decreases along field lines, and only the displacement component along the field matters, so surfaces perpendicular to the field are equipotentials. For a positive charge potential energy decreases moving along the field; for a negative charge it decreases moving against it — an electron sitting where the potential is lower has the higher potential energy.",
+     "marks": [
+      "potential decreases along field lines",
+      "equipotentials"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Potential, Potential Difference and Equipotentials",
+       "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "In a uniform field the potential difference over a displacement is set only by its component along the field; moving perpendicular to the field does no work at all, which is why the perpendicular contours are equipotential contours (surfaces in 3D) — for a point charge, concentric spherical shells centred at the charge.",
+     "marks": [
+      "only by its component along the field",
+      "concentric spherical shells"
+     ],
+     "page": 3
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Field given as a function, e.g. $\\vec E = E_0 e^{-\\alpha r}\\hat r$, potential asked with zero at a stated point",
+     "move": "Write $dV = -\\vec E \\cdot d\\vec r$ and integrate from that reference point — do not force infinity as the reference",
+     "page": 3
+    }
+   ],
+   "remember": [
+    "The potential at the point where charge $q$ is being placed excludes the contribution of $q$ itself.",
+    "Potential decreases along field lines for the potential itself; a negative charge's potential energy does the opposite, since $\\Delta U = q\\Delta V$ carries the sign of $q$."
+   ],
+   "subject": "Physics",
+   "topic": "Potential, Potential Difference and Equipotentials",
+   "title": "Potential is work per unit charge, and it only ever decreases along field lines",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Potential Energy and Electric Potential",
+   "pyqs": [
+    {
+     "qid": "ml7ss7ck",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8l9d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ljp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p505",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk9kzr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr3qcm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wn1pk",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xugk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv8zy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dk4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8u1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnpx20",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dntt2k",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j36v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j8k3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurlh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maw5g0ka",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3ly23",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpyqpm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8n1d4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2umur",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vyvcr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx7k8n",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpk49kn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbwybp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwrigpd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjoft7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfsuqi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyqr0ia",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25l359",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6p32l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vg1ub",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hs7g0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q7pw2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3ic10",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4ymxs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga2sap",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbnxlg7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbdo55",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "25Z1kLsnhI1VvCJXLf1klunqo6e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZYQO4VcRx4Q77uWLSf1klrz7xj7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1KHLCaZUjsFMDcrPLOjgy2xukf3uxetk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "CtiTHPYMYOy2vYkMTe7k9k2k5hhof2i",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KkfjLO3WF7JAsho77Djgy2xukfl25hbl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Lxf5pRnSBvfie61Wjbjgy2xukf24x8ce",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "YGE3rC1TEZm2o80pbVjgy2xukexxvmnk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "b8a3iDdpbA5nR3XhHEjgy2xukeu1p6p5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "k6Ws4MBMQrRu7jCPomjgy2xukfg749nb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0HFsqj2ahMdBtYDEggqus",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1FyoS11TMmi1xoBbqGsTg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9qp3wxSxopj3RNPAuhaTS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LLg3C22oYlnFXM3GsPww7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fnIEQ5g7U6KMm3aMwx18hoxe66ijvztor5i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz4z1Wuv1kZ7N8Az0K5vY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pQ5TDwLxBjpOaZOMnWVzh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKkiguKXPfwVaPq2QqXeS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vRdNuRxfkoOLeyuAlYO2g",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wNKzzwUhAdNCElKmWNkcP",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C7lmZNbUrOJKrRhh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "l6jUFDtMAVkdGSNRSqSIe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qzd52dWsnAJGLK6wGE1klfgc7i3",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9gwfwlBDbNi9CdftROh6",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jwpyjNwuJNOyorpKwD1klfg9ziw",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "opIW6M7POd09qeaiYQ0tm",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "mYHueforZ9AVvImQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mxxgXMap6ZxiZ97S",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIvHVBPY6LlaHXtE",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZvRddnHfhUblAZ0",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "tfwOuemVfohKUs3h",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "rgP80zkYdRStk8mK",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "FVnf38AvrFMmUWi6",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecJstlq5xeQtS07S",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwnl2ax",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxe40o2",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4e7zhm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdw8hp7",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qz2u4D8L4DkJrTXG",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "hcRGNXDoV85s0ZmC",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "NxSGjUMbmBOLafyg",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Potential Energy of a System of Point Charges": {
+   "chapter": "Electric Potential",
+   "covered": true,
+   "given": "Physics · Electric Potential",
+   "find": "Assemble the system charge by charge; count every pair exactly once",
+   "sources": [
+    {
+     "n": 1,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 3,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 5,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 6,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/25.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "V = \\frac{kq}{r}",
+     "label": "Potential due to a point charge",
+     "source": 2
+    },
+    {
+     "tex": "U = \\frac{k q_1 q_2}{r_{12}}",
+     "label": "Potential energy of a pair of point charges",
+     "source": 2
+    },
+    {
+     "tex": "U = \\sum_{\\text{pairs}} \\frac{k q_i q_j}{r_{ij}}",
+     "label": "PE of a system of point charges — each pair once",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "k",
+     "meaning": "1/(4πε₀)"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The potential energy of a pair is found by assembling it: bringing the first charge from infinity costs no work (no other charge exists to exert a force), and bringing the second into the first's potential $kq_1/r$ costs $U = k q_1 q_2/r_{12}$.",
+     "source": 2
+    },
+    {
+     "text": "Potential is a scalar and obeys superposition: add each charge's $kq/r$ as a plain number, $V = V_1 + V_2 + \\dots + V_n$, with no components to resolve — unlike the field. This follows from the integral definition, since the net field is the sum of the individual fields and the dot product distributes over the sum.",
+     "source": 3
+    },
+    {
+     "text": "The potential energy of a system is built by assembling it charge by charge from infinity; the total is the sum over all pairs, each pair counted exactly once — $\\binom{n}{2}$ terms for $n$ charges.",
+     "source": 4
+    },
+    {
+     "text": "Bringing a third charge in adds its interactions with the two already present; a fourth adds three more terms — the pattern of pair counting, not a new formula for each system size. If the $r_{ij}$ term is counted, the $r_{ji}$ term must not be counted again.",
+     "source": 4
+    },
+    {
+     "text": "If every charge of a system is in equilibrium, the system's potential energy must be zero: scaling the whole configuration up by an arbitrarily large factor does no work (every force stays zero), yet at infinite separation the potential energy is zero by definition — so it was zero all along. This is the trick that fixes, for example, the charge to place at a cube's centre so that each corner charge is in equilibrium.",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "The potential energy of a pair is found by assembling it: bringing the first charge from infinity costs no work (no other charge exists to exert a force), and bringing the second into the first's potential $kq_1/r$ costs $U = k q_1 q_2/r_{12}$.",
+     "marks": [
+      "costs no work",
+      "assembling it"
+     ],
+     "page": 5
+    },
+    {
+     "text": "Potential is a scalar and obeys superposition: add each charge's $kq/r$ as a plain number, $V = V_1 + V_2 + \\dots + V_n$, with no components to resolve — unlike the field. This follows from the integral definition, since the net field is the sum of the individual fields and the dot product distributes over the sum.",
+     "marks": [
+      "Potential is a scalar",
+      "no components to resolve"
+     ],
+     "page": 6
+    },
+    {
+     "text": "The potential energy of a system is built by assembling it charge by charge from infinity; the total is the sum over all pairs, each pair counted exactly once — $\\binom{n}{2}$ terms for $n$ charges.",
+     "marks": [
+      "sum over all pairs",
+      "each pair counted exactly once"
+     ],
+     "page": 7,
+     "figures": [
+      {
+       "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p7_1.png",
+       "alt": "Notes diagram — Potential Energy of a System of Point Charges",
+       "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.7",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "text": "Bringing a third charge in adds its interactions with the two already present; a fourth adds three more terms — the pattern of pair counting, not a new formula for each system size. If the $r_{ij}$ term is counted, the $r_{ji}$ term must not be counted again.",
+     "marks": [
+      "adds three more terms",
+      "must not be counted again"
+     ],
+     "page": 7
+    },
+    {
+     "text": "If every charge of a system is in equilibrium, the system's potential energy must be zero: scaling the whole configuration up by an arbitrarily large factor does no work (every force stays zero), yet at infinite separation the potential energy is zero by definition — so it was zero all along. This is the trick that fixes, for example, the charge to place at a cube's centre so that each corner charge is in equilibrium.",
+     "marks": [
+      "potential energy must be zero",
+      "scaling the whole configuration"
+     ],
+     "page": 25,
+     "figures": [
+      {
+       "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p25_1.png",
+       "alt": "Notes diagram — Potential Energy of a System of Point Charges",
+       "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.25",
+       "page": 25
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Interaction energy of charges arranged on a cube / crystal lattice (Na⁺–Cl⁻ type)",
+     "move": "Count pairs by class with multiplicity — 12 edges, 12 face diagonals, 4 body diagonals — and sum $kq_iq_j/r$ class by class",
+     "page": 8
+    },
+    {
+     "pattern": "One charged bead projected along a rod to pass over an identical bead on a parallel rod, separation $d$",
+     "move": "Work in the CM frame with reduced mass; PE peaks at the closest separation $d$, and in the limiting case $\\frac{1}{2}\\mu v^2 = kq^2/d$",
+     "page": 6
+    },
+    {
+     "pattern": "Minimum launch speed for a charged bead sliding along a string/wire to just reach the far end",
+     "move": "Find where potential energy is maximum along the path (the potential hill — here the foot of the perpendicular from the origin); initial KE must cover that maximum, not just the end-to-end $\\Delta U$",
+     "page": 4
+    }
+   ],
+   "remember": [
+    "Count each pair once: if the $r_{ij}$ term is counted, do not count $r_{ji}$ again — total terms are $\\binom{n}{2}$.",
+    "Minimum initial KE is governed by the maximum potential energy to be overcome on the way, not just the difference of final and initial PE."
+   ],
+   "subject": "Physics",
+   "topic": "Potential Energy of a System of Point Charges",
+   "title": "Assemble the system charge by charge; count every pair exactly once",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Potential Energy and Electric Potential",
+   "pyqs": [
+    {
+     "qid": "ml7ss7ck",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8l9d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ljp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p505",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk9kzr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr3qcm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wn1pk",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xugk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv8zy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dk4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8u1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnpx20",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dntt2k",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j36v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j8k3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurlh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maw5g0ka",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3ly23",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpyqpm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8n1d4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2umur",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vyvcr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx7k8n",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpk49kn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbwybp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwrigpd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjoft7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfsuqi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyqr0ia",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25l359",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6p32l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vg1ub",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hs7g0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q7pw2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3ic10",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4ymxs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga2sap",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbnxlg7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbdo55",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "25Z1kLsnhI1VvCJXLf1klunqo6e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZYQO4VcRx4Q77uWLSf1klrz7xj7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1KHLCaZUjsFMDcrPLOjgy2xukf3uxetk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "CtiTHPYMYOy2vYkMTe7k9k2k5hhof2i",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KkfjLO3WF7JAsho77Djgy2xukfl25hbl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Lxf5pRnSBvfie61Wjbjgy2xukf24x8ce",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "YGE3rC1TEZm2o80pbVjgy2xukexxvmnk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "b8a3iDdpbA5nR3XhHEjgy2xukeu1p6p5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "k6Ws4MBMQrRu7jCPomjgy2xukfg749nb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0HFsqj2ahMdBtYDEggqus",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1FyoS11TMmi1xoBbqGsTg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9qp3wxSxopj3RNPAuhaTS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LLg3C22oYlnFXM3GsPww7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fnIEQ5g7U6KMm3aMwx18hoxe66ijvztor5i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz4z1Wuv1kZ7N8Az0K5vY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pQ5TDwLxBjpOaZOMnWVzh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKkiguKXPfwVaPq2QqXeS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vRdNuRxfkoOLeyuAlYO2g",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wNKzzwUhAdNCElKmWNkcP",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C7lmZNbUrOJKrRhh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "l6jUFDtMAVkdGSNRSqSIe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qzd52dWsnAJGLK6wGE1klfgc7i3",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9gwfwlBDbNi9CdftROh6",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jwpyjNwuJNOyorpKwD1klfg9ziw",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "opIW6M7POd09qeaiYQ0tm",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "mYHueforZ9AVvImQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mxxgXMap6ZxiZ97S",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIvHVBPY6LlaHXtE",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZvRddnHfhUblAZ0",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "tfwOuemVfohKUs3h",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "rgP80zkYdRStk8mK",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "FVnf38AvrFMmUWi6",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecJstlq5xeQtS07S",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwnl2ax",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxe40o2",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4e7zhm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdw8hp7",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qz2u4D8L4DkJrTXG",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "hcRGNXDoV85s0ZmC",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "NxSGjUMbmBOLafyg",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Rutherford Scattering": {
+   "chapter": "Electric Potential",
+   "covered": true,
+   "given": "Physics · Electric Potential",
+   "find": "A Coulomb encounter is solved by energy plus angular momentum about the centre",
+   "sources": [
+    {
+     "n": 1,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/10.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\tan\\frac{\\theta}{2} = \\frac{kQq}{2Tb}",
+     "label": "Rutherford deviation angle for impact parameter b and kinetic energy T",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "A particle of mass $m$ and charge $q$ is thrown from infinity towards a fixed charge with impact parameter $b$ and kinetic energy $T$; the notes prove the deviation angle obeys a tangent law in $b$ and $T$ — the whole encounter is governed by the Coulomb potential energy, with no contact anywhere.",
+     "source": 1
+    },
+    {
+     "text": "The linear momentum change occurs along the bisector of the initial and final directions, and the impulse there is the time integral of the Coulomb force's component along that bisector.",
+     "source": 2
+    },
+    {
+     "text": "Angular momentum about the fixed charge is conserved through the encounter, $mvb = mVx$ at the closest approach, tying the speed there to the geometry; combined with energy conservation this also yields the distance of closest approach.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "A particle of mass $m$ and charge $q$ is thrown from infinity towards a fixed charge with impact parameter $b$ and kinetic energy $T$; the notes prove the deviation angle obeys a tangent law in $b$ and $T$ — the whole encounter is governed by the Coulomb potential energy, with no contact anywhere.",
+     "marks": [
+      "impact parameter $b$",
+      "deviation angle"
+     ],
+     "page": 9
+    },
+    {
+     "text": "The linear momentum change occurs along the bisector of the initial and final directions, and the impulse there is the time integral of the Coulomb force's component along that bisector.",
+     "marks": [
+      "along the bisector of the initial and final directions"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Angular momentum about the fixed charge is conserved through the encounter, $mvb = mVx$ at the closest approach, tying the speed there to the geometry; combined with energy conservation this also yields the distance of closest approach.",
+     "marks": [
+      "Angular momentum about the fixed charge is conserved",
+      "distance of closest approach"
+     ],
+     "page": 10,
+     "figures": [
+      {
+       "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p10_1.png",
+       "alt": "Notes diagram — Rutherford Scattering",
+       "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.10",
+       "page": 10
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Rutherford scattering: deviation angle $\\theta$ or distance of closest approach for impact parameter $b$ and kinetic energy $T$",
+     "move": "Combine angular momentum conservation ($mvb = mVx$ at closest approach) with energy conservation; the impulse along the bisector of initial and final directions gives $\\tan(\\theta/2) = kQq/2Tb$",
+     "page": 9
+    }
+   ],
+   "remember": [
+    "Scattering questions are never force-at-an-instant questions: conserve angular momentum about the fixed charge and energy, and work with the impulse along the bisector."
+   ],
+   "subject": "Physics",
+   "topic": "Rutherford Scattering",
+   "title": "A Coulomb encounter is solved by energy plus angular momentum about the centre",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Potential Energy and Electric Potential",
+   "pyqs": [
+    {
+     "qid": "ml7ss7ck",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8l9d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ljp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p505",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk9kzr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr3qcm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wn1pk",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xugk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv8zy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dk4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8u1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnpx20",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dntt2k",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j36v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j8k3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurlh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maw5g0ka",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3ly23",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpyqpm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8n1d4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2umur",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vyvcr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx7k8n",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpk49kn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbwybp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwrigpd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjoft7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfsuqi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyqr0ia",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25l359",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6p32l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vg1ub",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hs7g0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q7pw2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3ic10",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4ymxs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga2sap",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbnxlg7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbdo55",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "25Z1kLsnhI1VvCJXLf1klunqo6e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZYQO4VcRx4Q77uWLSf1klrz7xj7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1KHLCaZUjsFMDcrPLOjgy2xukf3uxetk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "CtiTHPYMYOy2vYkMTe7k9k2k5hhof2i",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KkfjLO3WF7JAsho77Djgy2xukfl25hbl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Lxf5pRnSBvfie61Wjbjgy2xukf24x8ce",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "YGE3rC1TEZm2o80pbVjgy2xukexxvmnk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "b8a3iDdpbA5nR3XhHEjgy2xukeu1p6p5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "k6Ws4MBMQrRu7jCPomjgy2xukfg749nb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0HFsqj2ahMdBtYDEggqus",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1FyoS11TMmi1xoBbqGsTg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9qp3wxSxopj3RNPAuhaTS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LLg3C22oYlnFXM3GsPww7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fnIEQ5g7U6KMm3aMwx18hoxe66ijvztor5i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz4z1Wuv1kZ7N8Az0K5vY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pQ5TDwLxBjpOaZOMnWVzh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKkiguKXPfwVaPq2QqXeS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vRdNuRxfkoOLeyuAlYO2g",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wNKzzwUhAdNCElKmWNkcP",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C7lmZNbUrOJKrRhh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "l6jUFDtMAVkdGSNRSqSIe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qzd52dWsnAJGLK6wGE1klfgc7i3",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9gwfwlBDbNi9CdftROh6",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jwpyjNwuJNOyorpKwD1klfg9ziw",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "opIW6M7POd09qeaiYQ0tm",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "mYHueforZ9AVvImQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mxxgXMap6ZxiZ97S",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIvHVBPY6LlaHXtE",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZvRddnHfhUblAZ0",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "tfwOuemVfohKUs3h",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "rgP80zkYdRStk8mK",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "FVnf38AvrFMmUWi6",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecJstlq5xeQtS07S",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwnl2ax",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxe40o2",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4e7zhm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdw8hp7",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qz2u4D8L4DkJrTXG",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "hcRGNXDoV85s0ZmC",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "NxSGjUMbmBOLafyg",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Field from Potential: Gradient, Conservative Test and Partial Integration": {
+   "chapter": "Electric Potential",
+   "covered": true,
+   "given": "Physics · Electric Potential",
+   "find": "Differentiate V to get E; integrate E — carefully — to get V back",
+   "sources": [
+    {
+     "n": 1,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 4,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 5,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 6,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 7,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 8,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/24.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{E} = -\\vec{\\nabla} V, \\quad E_x = -\\frac{\\partial V}{\\partial x}",
+     "label": "Field from potential (gradient)",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "From $dV = -\\vec E \\cdot d\\vec r$, moving along $x$ alone with $y, z$ fixed gives $E_x = -\\partial V/\\partial x$, and cyclically for the other components — here $dV/dx$ actually means the partial derivative, since $V$ is a function of three variables.",
+     "source": 1
+    },
+    {
+     "text": "Field and potential are two views of the same thing: $\\vec E = -\\vec\\nabla V$ — the field is the negative rate of change of potential in each direction. The same idea in polar coordinates gives the radial component from movement in the radial direction alone and the tangential component from movement along $r\\,d\\theta$.",
+     "source": 2
+    },
+    {
+     "text": "A field is conservative only if the cross derivatives match: $\\partial E_x/\\partial y = \\partial E_y/\\partial x$ and cyclically — compactly $\\vec\\nabla \\times \\vec E = 0$, identically zero everywhere, not just at some points. The test comes from demanding zero work round a small rectangular loop.",
+     "source": 3
+    },
+    {
+     "text": "The test has a trap: the field $(y\\hat i - x\\hat j)/(x^2+y^2)$ passes a mechanical cross-derivative check, yet it is not defined at the origin, its field lines are circles round the origin, and going once round the origin does $-2\\pi$ work — it is non-conservative. For paths that do not go round the origin the work is still zero.",
+     "source": 4
+    },
+    {
+     "text": "Reverse it by partial integration: integrating w.r.t. $x$ leaves an arbitrary function of the other variables, fixed by the remaining components and the chosen reference point. A 3D field needs three such partial integrations, each feeding the next component's condition.",
+     "source": 5
+    },
+    {
+     "text": "Equipotential families can also be got straight from the field: equipotentials are perpendicular to field lines, so for a field $E_x\\hat i + E_y\\hat j$ the equipotential family obeys the orthogonal-family slope condition (product of slopes $= -1$) — though this route gives the family only, never the potential function itself.",
+     "source": 6
+    },
+    {
+     "text": "Once $V(x,y,z)$ is known, $V = $ constant is read from its projections: an equation like $ax^2 + by^2 + cz^2 = C$ is an ellipsoid if all coefficients share a sign and a hyperboloid if signs are mixed — conicoids whose main axes lie along the coordinate axes.",
+     "source": 8
+    }
+   ],
+   "core": [
+    {
+     "text": "From $dV = -\\vec E \\cdot d\\vec r$, moving along $x$ alone with $y, z$ fixed gives $E_x = -\\partial V/\\partial x$, and cyclically for the other components — here $dV/dx$ actually means the partial derivative, since $V$ is a function of three variables.",
+     "marks": [
+      "$E_x = -\\partial V/\\partial x$",
+      "partial derivative"
+     ],
+     "page": 11
+    },
+    {
+     "text": "Field and potential are two views of the same thing: $\\vec E = -\\vec\\nabla V$ — the field is the negative rate of change of potential in each direction. The same idea in polar coordinates gives the radial component from movement in the radial direction alone and the tangential component from movement along $r\\,d\\theta$.",
+     "marks": [
+      "$\\vec E = -\\vec\\nabla V$",
+      "negative rate of change of potential"
+     ],
+     "page": 12
+    },
+    {
+     "text": "A field is conservative only if the cross derivatives match: $\\partial E_x/\\partial y = \\partial E_y/\\partial x$ and cyclically — compactly $\\vec\\nabla \\times \\vec E = 0$, identically zero everywhere, not just at some points. The test comes from demanding zero work round a small rectangular loop.",
+     "marks": [
+      "cross derivatives match",
+      "identically zero everywhere"
+     ],
+     "page": 13
+    },
+    {
+     "text": "The test has a trap: the field $(y\\hat i - x\\hat j)/(x^2+y^2)$ passes a mechanical cross-derivative check, yet it is not defined at the origin, its field lines are circles round the origin, and going once round the origin does $-2\\pi$ work — it is non-conservative. For paths that do not go round the origin the work is still zero.",
+     "marks": [
+      "not defined at the origin",
+      "it is non-conservative"
+     ],
+     "page": 14
+    },
+    {
+     "text": "Reverse it by partial integration: integrating w.r.t. $x$ leaves an arbitrary function of the other variables, fixed by the remaining components and the chosen reference point. A 3D field needs three such partial integrations, each feeding the next component's condition.",
+     "marks": [
+      "arbitrary function of the other variables",
+      "three such partial integrations"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Equipotential families can also be got straight from the field: equipotentials are perpendicular to field lines, so for a field $E_x\\hat i + E_y\\hat j$ the equipotential family obeys the orthogonal-family slope condition (product of slopes $= -1$) — though this route gives the family only, never the potential function itself.",
+     "marks": [
+      "perpendicular to field lines",
+      "gives the family only"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p17_1.png",
+       "alt": "Notes diagram — Field from Potential: Gradient, Conservative Test and Partial Integration",
+       "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    },
+    {
+     "text": "Once $V(x,y,z)$ is known, $V = $ constant is read from its projections: an equation like $ax^2 + by^2 + cz^2 = C$ is an ellipsoid if all coefficients share a sign and a hyperboloid if signs are mixed — conicoids whose main axes lie along the coordinate axes.",
+     "marks": [
+      "ellipsoid if all coefficients share a sign",
+      "hyperboloid if signs are mixed"
+     ],
+     "page": 24
+    }
+   ],
+   "callout": {
+    "title": "Test of a Conservative Field",
+    "lines": [
+     "Cross derivatives equal: ∂E_x/∂y = ∂E_y/∂x, and cyclically",
+     "Compactly: ∇ × E = 0 — identically zero, not just at some points"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Potential function $V(x,y,z)$ given; field or shape of equipotential surfaces asked (Irodov type)",
+     "move": "Take negative partial derivatives for $\\vec E$; set $V = $ constant and read the surface from its projections — ellipsoid if all coefficients share a sign, hyperboloid if mixed",
+     "page": 24
+    },
+    {
+     "pattern": "A drawn field-line picture; can it represent an electrostatic field?",
+     "move": "Test the closed loop: if work round some closed path (e.g. unequal parallel stretches) is non-zero, or cross derivatives differ, the field is non-conservative and cannot be electrostatic.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "The $\\vec\\nabla \\times \\vec E = 0$ test needs the field continuous and differentiable everywhere: $(y\\hat i - x\\hat j)/(x^2+y^2)$ passes the cross-derivative check yet does $-2\\pi$ work around the origin — it is non-conservative."
+   ],
+   "subject": "Physics",
+   "topic": "Field from Potential: Gradient, Conservative Test and Partial Integration",
+   "title": "Differentiate V to get E; integrate E — carefully — to get V back",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Potential Energy and Electric Potential",
+   "pyqs": [
+    {
+     "qid": "ml7ss7ck",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8l9d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ljp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p505",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk9kzr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr3qcm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wn1pk",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xugk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv8zy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dk4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8u1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnpx20",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dntt2k",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j36v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j8k3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurlh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maw5g0ka",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3ly23",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpyqpm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8n1d4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2umur",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vyvcr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx7k8n",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpk49kn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbwybp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwrigpd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjoft7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfsuqi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyqr0ia",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25l359",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6p32l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vg1ub",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hs7g0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q7pw2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3ic10",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4ymxs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga2sap",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbnxlg7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbdo55",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "25Z1kLsnhI1VvCJXLf1klunqo6e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZYQO4VcRx4Q77uWLSf1klrz7xj7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1KHLCaZUjsFMDcrPLOjgy2xukf3uxetk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "CtiTHPYMYOy2vYkMTe7k9k2k5hhof2i",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KkfjLO3WF7JAsho77Djgy2xukfl25hbl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Lxf5pRnSBvfie61Wjbjgy2xukf24x8ce",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "YGE3rC1TEZm2o80pbVjgy2xukexxvmnk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "b8a3iDdpbA5nR3XhHEjgy2xukeu1p6p5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "k6Ws4MBMQrRu7jCPomjgy2xukfg749nb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0HFsqj2ahMdBtYDEggqus",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1FyoS11TMmi1xoBbqGsTg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9qp3wxSxopj3RNPAuhaTS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LLg3C22oYlnFXM3GsPww7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fnIEQ5g7U6KMm3aMwx18hoxe66ijvztor5i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz4z1Wuv1kZ7N8Az0K5vY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pQ5TDwLxBjpOaZOMnWVzh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKkiguKXPfwVaPq2QqXeS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vRdNuRxfkoOLeyuAlYO2g",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wNKzzwUhAdNCElKmWNkcP",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C7lmZNbUrOJKrRhh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "l6jUFDtMAVkdGSNRSqSIe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qzd52dWsnAJGLK6wGE1klfgc7i3",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9gwfwlBDbNi9CdftROh6",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jwpyjNwuJNOyorpKwD1klfg9ziw",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "opIW6M7POd09qeaiYQ0tm",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "mYHueforZ9AVvImQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mxxgXMap6ZxiZ97S",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIvHVBPY6LlaHXtE",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZvRddnHfhUblAZ0",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "tfwOuemVfohKUs3h",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "rgP80zkYdRStk8mK",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "FVnf38AvrFMmUWi6",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecJstlq5xeQtS07S",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwnl2ax",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxe40o2",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4e7zhm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdw8hp7",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qz2u4D8L4DkJrTXG",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "hcRGNXDoV85s0ZmC",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "NxSGjUMbmBOLafyg",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Potential of Continuous Charge Distributions": {
+   "chapter": "Electric Potential",
+   "covered": true,
+   "given": "Physics · Electric Potential",
+   "find": "Potential integrates as a scalar — then differentiate it to get the field",
+   "sources": [
+    {
+     "n": 1,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 2,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 3,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 4,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/22.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "V = \\frac{kq}{\\sqrt{a^2 + x^2}}",
+     "label": "Potential on the axis of a charged ring",
+     "source": 1
+    },
+    {
+     "tex": "V = 2\\pi k \\sigma \\left[ \\sqrt{R^2 + x^2} - x \\right]",
+     "label": "Potential on the axis of a uniformly charged disc",
+     "source": 2
+    },
+    {
+     "tex": "V = \\frac{\\lambda}{2\\pi\\varepsilon_0} \\ln\\left(\\frac{r_0}{r}\\right)",
+     "label": "Potential due to an infinite line charge, zero at r = r₀",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "a",
+     "meaning": "ring radius"
+    },
+    {
+     "symbol": "x",
+     "meaning": "axial distance"
+    },
+    {
+     "symbol": "R",
+     "meaning": "disc radius"
+    },
+    {
+     "symbol": "\\sigma",
+     "meaning": "surface charge density"
+    },
+    {
+     "symbol": "\\lambda",
+     "meaning": "linear charge density"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Potential also follows superposition for continuous distributions: integrate the potential contributions of the elements, $V = \\int k\\,dq/r$ — a scalar integral with no components, which is why potential is often the easier route to a distribution's field.",
+     "source": 1
+    },
+    {
+     "text": "On the axis of a charged ring every element is at the same distance $\\sqrt{a^2+x^2}$ from the axial point, so the integral collapses to $V = kq/\\sqrt{a^2+x^2}$; the axial field then follows by differentiating the potential, $E_x = -dV/dx$. For $x \\gg a$ the potential becomes that of a point charge, and for $x \\ll a$ it flattens near the centre value.",
+     "source": 1
+    },
+    {
+     "text": "A disc is built from ring elements and its axial potential integrates to a closed form; at very large distances it too reduces to the point-charge potential — for distances much larger than the dimensions of any charge distribution, its field and potential approach those of a point charge.",
+     "source": 2
+    },
+    {
+     "text": "The potential at the periphery of a uniformly charged disc is found by the arc trick: take an arc element centred at the point $P$ on the rim — all its points are equidistant from $P$, so its contribution is elementary, and integrating over the disc's arcs (by parts) gives the rim potential.",
+     "source": 3
+    },
+    {
+     "text": "For an infinite sheet the field is constant, so the potential varies linearly with distance — and it is not convenient to assume zero potential at infinity, because that would make the constant infinite and every potential difference an absurd $\\infty - \\infty$ form.",
+     "source": 4
+    },
+    {
+     "text": "For an infinite line charge the potential is logarithmic, $V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(r_0/r)$ with zero fixed at a finite distance $r_0$; potential differences between two points are then just the log of the ratio of their distances.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Potential also follows superposition for continuous distributions: integrate the potential contributions of the elements, $V = \\int k\\,dq/r$ — a scalar integral with no components, which is why potential is often the easier route to a distribution's field.",
+     "marks": [
+      "a scalar integral with no components"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p19_1.png",
+       "alt": "Notes diagram — Potential of Continuous Charge Distributions",
+       "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    },
+    {
+     "text": "On the axis of a charged ring every element is at the same distance $\\sqrt{a^2+x^2}$ from the axial point, so the integral collapses to $V = kq/\\sqrt{a^2+x^2}$; the axial field then follows by differentiating the potential, $E_x = -dV/dx$. For $x \\gg a$ the potential becomes that of a point charge, and for $x \\ll a$ it flattens near the centre value.",
+     "marks": [
+      "every element is at the same distance",
+      "differentiating the potential"
+     ],
+     "page": 19
+    },
+    {
+     "text": "A disc is built from ring elements and its axial potential integrates to a closed form; at very large distances it too reduces to the point-charge potential — for distances much larger than the dimensions of any charge distribution, its field and potential approach those of a point charge.",
+     "marks": [
+      "approach those of a point charge"
+     ],
+     "page": 20
+    },
+    {
+     "text": "The potential at the periphery of a uniformly charged disc is found by the arc trick: take an arc element centred at the point $P$ on the rim — all its points are equidistant from $P$, so its contribution is elementary, and integrating over the disc's arcs (by parts) gives the rim potential.",
+     "marks": [
+      "all its points are equidistant from $P$"
+     ],
+     "page": 21
+    },
+    {
+     "text": "For an infinite sheet the field is constant, so the potential varies linearly with distance — and it is not convenient to assume zero potential at infinity, because that would make the constant infinite and every potential difference an absurd $\\infty - \\infty$ form.",
+     "marks": [
+      "not convenient to assume zero potential at infinity"
+     ],
+     "page": 22,
+     "figures": [
+      {
+       "src": "/diagrams/41_ELECTRIC_POTENTIAL_NOTES_T24J1_min/p22_1.png",
+       "alt": "Notes diagram — Potential of Continuous Charge Distributions",
+       "title": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf · p.22",
+       "page": 22
+      }
+     ]
+    },
+    {
+     "text": "For an infinite line charge the potential is logarithmic, $V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(r_0/r)$ with zero fixed at a finite distance $r_0$; potential differences between two points are then just the log of the ratio of their distances.",
+     "marks": [
+      "zero fixed at a finite distance $r_0$"
+     ],
+     "page": 22
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "For an infinite sheet or line charge, never take zero potential at infinity — every potential becomes infinite (or a log undefined); fix zero at a finite reference point."
+   ],
+   "subject": "Physics",
+   "topic": "Potential of Continuous Charge Distributions",
+   "title": "Potential integrates as a scalar — then differentiate it to get the field",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Potential Energy and Electric Potential",
+   "pyqs": [
+    {
+     "qid": "ml7ss7ck",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8l9d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ljp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p505",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk9kzr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr3qcm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wn1pk",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xugk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv8zy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dk4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8u1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnpx20",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dntt2k",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j36v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j8k3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurlh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maw5g0ka",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3ly23",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpyqpm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8n1d4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2umur",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vyvcr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx7k8n",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpk49kn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbwybp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwrigpd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjoft7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfsuqi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyqr0ia",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25l359",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6p32l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vg1ub",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hs7g0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q7pw2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3ic10",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4ymxs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga2sap",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbnxlg7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbdo55",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "25Z1kLsnhI1VvCJXLf1klunqo6e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZYQO4VcRx4Q77uWLSf1klrz7xj7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1KHLCaZUjsFMDcrPLOjgy2xukf3uxetk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "CtiTHPYMYOy2vYkMTe7k9k2k5hhof2i",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KkfjLO3WF7JAsho77Djgy2xukfl25hbl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Lxf5pRnSBvfie61Wjbjgy2xukf24x8ce",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "YGE3rC1TEZm2o80pbVjgy2xukexxvmnk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "b8a3iDdpbA5nR3XhHEjgy2xukeu1p6p5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "k6Ws4MBMQrRu7jCPomjgy2xukfg749nb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0HFsqj2ahMdBtYDEggqus",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1FyoS11TMmi1xoBbqGsTg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9qp3wxSxopj3RNPAuhaTS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LLg3C22oYlnFXM3GsPww7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fnIEQ5g7U6KMm3aMwx18hoxe66ijvztor5i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz4z1Wuv1kZ7N8Az0K5vY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pQ5TDwLxBjpOaZOMnWVzh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKkiguKXPfwVaPq2QqXeS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vRdNuRxfkoOLeyuAlYO2g",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wNKzzwUhAdNCElKmWNkcP",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C7lmZNbUrOJKrRhh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "l6jUFDtMAVkdGSNRSqSIe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qzd52dWsnAJGLK6wGE1klfgc7i3",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9gwfwlBDbNi9CdftROh6",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jwpyjNwuJNOyorpKwD1klfg9ziw",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "opIW6M7POd09qeaiYQ0tm",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "mYHueforZ9AVvImQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mxxgXMap6ZxiZ97S",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIvHVBPY6LlaHXtE",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZvRddnHfhUblAZ0",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "tfwOuemVfohKUs3h",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "rgP80zkYdRStk8mK",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "FVnf38AvrFMmUWi6",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecJstlq5xeQtS07S",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwnl2ax",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxe40o2",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4e7zhm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdw8hp7",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qz2u4D8L4DkJrTXG",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "hcRGNXDoV85s0ZmC",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "NxSGjUMbmBOLafyg",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

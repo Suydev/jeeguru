@@ -1,0 +1,2402 @@
+{
+ "chapter": {
+  "chapter": "Laws of Motion",
+  "covered": true,
+  "given": "Physics · Laws of Motion",
+  "find": "The Second Law, Free-Body Diagrams and Pseudo Forces",
+  "sources": [
+   {
+    "n": 1,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/3.png"
+   },
+   {
+    "n": 2,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/4.png"
+   },
+   {
+    "n": 3,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/5.png"
+   },
+   {
+    "n": 4,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/7.png"
+   },
+   {
+    "n": 5,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/8.png"
+   },
+   {
+    "n": 6,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/9.png"
+   },
+   {
+    "n": 7,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/16.png"
+   },
+   {
+    "n": 8,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/17.png"
+   },
+   {
+    "n": 9,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/18.png"
+   },
+   {
+    "n": 10,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/19.png"
+   },
+   {
+    "n": 11,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/20.png"
+   },
+   {
+    "n": 12,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/23.png"
+   },
+   {
+    "n": 13,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 26,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/26.png"
+   },
+   {
+    "n": 14,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 29,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/29.png"
+   },
+   {
+    "n": 15,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/30.png"
+   },
+   {
+    "n": 16,
+    "file": "9 LAWS OF MOTION T25J1-min.pdf",
+    "page": 35,
+    "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/35.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\vec{F}_{restore} = -k\\Delta x",
+    "label": "Spring force: kx pushing if compressed, pulling if stretched",
+    "source": 1
+   },
+   {
+    "tex": "\\vec{F}_{ext} = \\sum m_i \\vec{a}_i",
+    "label": "Second law for a system of constant-mass particles",
+    "source": 2
+   },
+   {
+    "tex": "\\vec{J} = \\int \\vec{F}\\,dt = \\Delta \\vec{p}",
+    "label": "Impulse–momentum theorem; J is the area under the F–t graph",
+    "source": 2
+   },
+   {
+    "tex": "\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma}",
+    "label": "Lami's theorem: three forces in equilibrium, each over the sine of the angle between the other two",
+    "source": 7
+   },
+   {
+    "tex": "T = \\frac{Wx}{l}",
+    "label": "Tension in a hanging uniform chain at distance x from the bottom",
+    "source": 8
+   },
+   {
+    "tex": "a = \\frac{(m_2-m_1)g}{m_1+m_2}",
+    "label": "Acceleration of a simple Atwood machine, m2 > m1",
+    "source": 9
+   },
+   {
+    "tex": "M_{eff} = \\frac{4m_1m_2}{m_1+m_2}",
+    "label": "Effective mass of an Atwood pair as seen by its support",
+    "source": 9
+   },
+   {
+    "tex": "\\vec{F}_p = -m\\vec{a}_0",
+    "label": "Pseudo force in a translating non-inertial frame",
+    "source": 13
+   },
+   {
+    "tex": "\\vec{F}_c = m\\omega^2\\vec{r} = -m\\,\\vec{\\omega}\\times(\\vec{\\omega}\\times\\vec{r})",
+    "label": "Centrifugal force in a rotating frame, radially outwards",
+    "source": 14
+   },
+   {
+    "tex": "\\vec{F}_{cor} = -2m\\,\\vec{\\omega}\\times\\vec{v}_{rot}",
+    "label": "Coriolis force in a rotating frame",
+    "source": 15
+   }
+  ],
+  "symbols": [],
+  "concepts": [
+   {
+    "text": "The second law is a momentum law: net force is the rate of change of momentum. For a whole system the internal forces cancel in action–reaction pairs, leaving $\\vec{F}_{ext} = \\sum m_i \\vec{a}_i$ — one equation that skips every unknown internal force.",
+    "source": 2
+   },
+   {
+    "text": "Every problem starts with a free-body diagram: remove all ropes and surfaces touching the body and replace each by the force it exerted, never forgetting the non-contact forces. At a point–surface contact the normal is always perpendicular to the surface.",
+    "source": 4
+   },
+   {
+    "text": "A massless body can never carry a net force, since $\\vec{F} = m\\vec{a}$ with $m = 0$. Hence tension is uniform throughout a massless string over a frictionless surface, and a massless pulley or pivoted rod only balances the forces at its ends.",
+    "source": 5
+   },
+   {
+    "text": "For chains whose elements all move with the same acceleration magnitude, skip the per-body equations: $a = \\text{net pulling force} / \\text{total mass of the chain}$, taking components of weight along the chain as the pulling forces. Individual FBDs are then needed only for tensions.",
+    "source": 10
+   },
+   {
+    "text": "Newton's laws hold only in inertial frames. In a translating frame add the pseudo force $\\vec{F}_p = -m\\vec{a}_0$, opposite to the frame's acceleration; in a rotating frame three more appear — centrifugal (radially out), Euler (only if the frame has angular acceleration) and Coriolis (perpendicular to the velocity seen in that frame).",
+    "source": 13
+   }
+  ],
+  "core": [
+   {
+    "text": "The second law is a momentum law: net force is the rate of change of momentum. For a whole system the internal forces cancel in action–reaction pairs, leaving $\\vec{F}_{ext} = \\sum m_i \\vec{a}_i$ — one equation that skips every unknown internal force.",
+    "marks": [
+     "internal forces cancel",
+     "$\\vec{F}_{ext} = \\sum m_i \\vec{a}_i$"
+    ],
+    "page": 4,
+    "figures": [
+     {
+      "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p4_1.png",
+      "alt": "Notes diagram — FBDs and Pseudo Forces",
+      "title": "9 LAWS OF MOTION T25J1-min.pdf · p.4",
+      "page": 4
+     }
+    ]
+   },
+   {
+    "text": "Every problem starts with a free-body diagram: remove all ropes and surfaces touching the body and replace each by the force it exerted, never forgetting the non-contact forces. At a point–surface contact the normal is always perpendicular to the surface.",
+    "marks": [
+     "free-body diagram",
+     "perpendicular to the surface"
+    ],
+    "page": 7
+   },
+   {
+    "text": "A massless body can never carry a net force, since $\\vec{F} = m\\vec{a}$ with $m = 0$. Hence tension is uniform throughout a massless string over a frictionless surface, and a massless pulley or pivoted rod only balances the forces at its ends.",
+    "marks": [
+     "massless body can never carry a net force",
+     "tension is uniform"
+    ],
+    "page": 8
+   },
+   {
+    "text": "For chains whose elements all move with the same acceleration magnitude, skip the per-body equations: $a = \\text{net pulling force} / \\text{total mass of the chain}$, taking components of weight along the chain as the pulling forces. Individual FBDs are then needed only for tensions.",
+    "marks": [
+     "net pulling force",
+     "Individual FBDs"
+    ],
+    "page": 19
+   },
+   {
+    "text": "Newton's laws hold only in inertial frames. In a translating frame add the pseudo force $\\vec{F}_p = -m\\vec{a}_0$, opposite to the frame's acceleration; in a rotating frame three more appear — centrifugal (radially out), Euler (only if the frame has angular acceleration) and Coriolis (perpendicular to the velocity seen in that frame).",
+    "marks": [
+     "pseudo force",
+     "centrifugal"
+    ],
+    "page": 26,
+    "figures": [
+     {
+      "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p26_1.png",
+      "alt": "Notes diagram — FBDs and Pseudo Forces",
+      "title": "9 LAWS OF MOTION T25J1-min.pdf · p.26",
+      "page": 26
+     }
+    ]
+   }
+  ],
+  "callout": {
+   "lines": [
+    "A simple Atwood pair looks, to its support, like a single mass $M_{eff} = \\dfrac{4m_1m_2}{m_1+m_2}$.",
+    "Support tension $T' = M_{eff}\\,g = 2T$ — the notes insist this be memorised by heart.",
+    "Nested Atwood machines collapse from the inside out using the same swap."
+   ],
+   "title": "Memorise: The Atwood Swap"
+  },
+  "patterns": [
+   {
+    "pattern": "Force given as an F–t graph, or as F = a − bt on a bullet, final speed asked",
+    "move": "Impulse is the area under the F–t graph (or ∫F dt up to the time F hits zero); set J = m(v − u) and solve for v.",
+    "page": 5
+   },
+   {
+    "pattern": "A body in equilibrium under exactly three forces tied to a geometric figure (ball pulled up a hemisphere, pin of a hinged rod)",
+    "move": "The closed force triangle is parallel to, hence similar to, the geometric triangle — read off force ratios from side lengths and watch which side changes.",
+    "page": 9
+   },
+   {
+    "pattern": "Nested or multiple-pulley Atwood machine, tensions in several strings asked",
+    "move": "Collapse the innermost Atwood pair into its M_eff, repeat outwards; at each massless pulley the string tension halves, then use single-body FBDs for accelerations.",
+    "page": 19
+   },
+   {
+    "pattern": "Blocks strung together along inclines, one common acceleration",
+    "move": "Pulling-force method: a = (sum of weight components along the chain) / (total mass); then isolate end blocks to peel off each string tension.",
+    "page": 20
+   },
+   {
+    "pattern": "Man in a lift pulling the rope that holds his own lift; weighing-machine reading asked",
+    "move": "Take the 'wizard way': combined FBD of man + lift first (bodies not moving relative to each other), then the man's own FBD — the machine reads only the normal reaction N on him.",
+    "page": 23
+   },
+   {
+    "pattern": "Bead or block sliding in a groove of a rotating rod, ring or turntable",
+    "move": "Sit in the rotating frame: add centrifugal mω²r outwards and Coriolis 2mωv sideways (Euler mrα only if α ≠ 0); balance the sideways forces and write m r̈ = mω²r radially.",
+    "page": 35
+   }
+  ],
+  "remember": [
+   "Equal and opposite is not enough for action–reaction: the pair must act on different bodies along the same line — the apple's weight and the table's normal act on the same body, so they are not a pair.",
+   "The FBD misses that cost marks: pin reactions at hinges, friction at rough contacts, and the reaction moment at a welded or fixed support.",
+   "Pseudo force depends on the acceleration of the observation frame, not of the observed object — and if a solved acceleration comes out negative, the body simply accelerates opposite to the assumed sense.",
+   "Coriolis force is always perpendicular to v_rot, so it does no work and cannot change kinetic energy; it vanishes for a particle at rest in the rotating frame.",
+   "At the bottom of a rotating ring the particle sits on the rotation axis: distance from the axis is zero, so there is no centrifugal force there — only Coriolis from its sideways motion."
+  ],
+  "subject": "Physics",
+  "topic": "FBDs and Pseudo Forces",
+  "title": "The Second Law, Free-Body Diagrams and Pseudo Forces",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Newton's Laws, Momentum and Impulse",
+    "title": "The second law is a momentum law, and the system form skips internal forces",
+    "counts": {
+     "core": 4,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 55
+   },
+   {
+    "name": "Free-Body Diagrams and Massless Bodies",
+    "title": "Remove every contact and replace it by the force it exerted",
+    "counts": {
+     "core": 5,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 55
+   },
+   {
+    "name": "Equilibrium of a Particle and Lami's Theorem",
+    "title": "Three forces in equilibrium close into a triangle",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 18
+   },
+   {
+    "name": "Motion of Connected Bodies and Atwood Machines",
+    "title": "One acceleration for the chain: net pulling force over total mass",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 1
+    },
+    "pyqCount": 19
+   },
+   {
+    "name": "Pseudo Forces in Translating Frames",
+    "title": "Add $-m\\vec{a}_0$ and Newton's laws work again",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 55
+   },
+   {
+    "name": "Forces in Rotating Frames",
+    "title": "Centrifugal out, Euler only if $\\alpha \\ne 0$, Coriolis sideways",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Newton's Laws, Momentum and Impulse": {
+   "chapter": "Laws of Motion",
+   "covered": true,
+   "given": "Physics · Laws of Motion",
+   "find": "The second law is a momentum law, and the system form skips internal forces",
+   "sources": [
+    {
+     "n": 1,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{F}_{restore} = -k\\Delta x",
+     "label": "Spring force: kx pushing if compressed, pulling if stretched",
+     "source": 1
+    },
+    {
+     "tex": "\\vec{F}_{ext} = \\sum m_i \\vec{a}_i",
+     "label": "Second law for a system of constant-mass particles",
+     "source": 2
+    },
+    {
+     "tex": "\\vec{J} = \\int \\vec{F}\\,dt = \\Delta \\vec{p}",
+     "label": "Impulse–momentum theorem; J is the area under the F–t graph",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The first law is the statement of inertia: a body keeps its state of rest or uniform motion unless a net external force acts, and the notes introduce it together with the common forces — normal contact force between a pair of surfaces, string tension, and the spring force $\\vec{F}_{restore} = -k\\Delta x$.",
+     "source": 1
+    },
+    {
+     "text": "The second law is a momentum law: net force is the rate of change of momentum. For a whole system the internal forces cancel in action–reaction pairs, leaving $\\vec{F}_{ext} = \\sum m_i \\vec{a}_i$ — one equation that skips every unknown internal force.",
+     "source": 2
+    },
+    {
+     "text": "Impulse is the time integral of force, $\\vec{J} = \\int \\vec{F}\\,dt = \\Delta \\vec{p}$, and geometrically $J$ is the area under the $F$–$t$ graph — so a force given as a graph, or as a function of time, changes momentum by that area.",
+     "source": 2
+    },
+    {
+     "text": "Equal and opposite is not enough for action–reaction: the pair must act on different bodies along the same line — a body's weight and the table's normal on it act on the same body, so they are not an action–reaction pair.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The first law is the statement of inertia: a body keeps its state of rest or uniform motion unless a net external force acts, and the notes introduce it together with the common forces — normal contact force between a pair of surfaces, string tension, and the spring force $\\vec{F}_{restore} = -k\\Delta x$.",
+     "marks": [
+      "statement of inertia",
+      "normal contact force"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p3_1.png",
+       "alt": "Notes diagram — Newton's Laws, Momentum and Impulse",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "The second law is a momentum law: net force is the rate of change of momentum. For a whole system the internal forces cancel in action–reaction pairs, leaving $\\vec{F}_{ext} = \\sum m_i \\vec{a}_i$ — one equation that skips every unknown internal force.",
+     "marks": [
+      "internal forces cancel",
+      "$\\vec{F}_{ext} = \\sum m_i \\vec{a}_i$"
+     ],
+     "page": 4,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p4_1.png",
+       "alt": "Notes diagram — Newton's Laws, Momentum and Impulse",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.4",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "text": "Impulse is the time integral of force, $\\vec{J} = \\int \\vec{F}\\,dt = \\Delta \\vec{p}$, and geometrically $J$ is the area under the $F$–$t$ graph — so a force given as a graph, or as a function of time, changes momentum by that area.",
+     "marks": [
+      "area under the $F$–$t$ graph",
+      "\\Delta \\vec{p}$"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Equal and opposite is not enough for action–reaction: the pair must act on different bodies along the same line — a body's weight and the table's normal on it act on the same body, so they are not an action–reaction pair.",
+     "marks": [
+      "act on different bodies",
+      "not an action–reaction pair"
+     ],
+     "page": 5
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Force given as an F–t graph, or as F = a − bt on a bullet, final speed asked",
+     "move": "Impulse is the area under the F–t graph (or ∫F dt up to the time F hits zero); set J = m(v − u) and solve for v.",
+     "page": 5
+    }
+   ],
+   "remember": [
+    "Equal and opposite is not enough for action–reaction: the pair must act on different bodies along the same line."
+   ],
+   "subject": "Physics",
+   "topic": "Newton's Laws, Momentum and Impulse",
+   "title": "The second law is a momentum law, and the system form skips internal forces",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "9 LAWS OF MOTION T25J1-min.pdf",
+   "bankTopic": "Newton's Laws of Motion",
+   "pyqs": [
+    {
+     "qid": "ml81k4j2",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h6t0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rju9w4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do23fv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ejm6t2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawqb7w4",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "lsamcmv7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsams161",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyukq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gs19s",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4nwq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20sm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxw0lp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lds9gcsm",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyei7ng",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswyy0y",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01adu4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgny9f5p",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip5jt9",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vduhg",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55jqcwa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bbgj4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5alhxl9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbyej8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gn6xt5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "01alN6iufAWi8etiNE1kmks3t98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "0jRvuUta5DawVBBzDm1kltk07z8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krw6mhih",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks19p4v2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaf4evo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucb8igs",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9fCSuMy5gG5HdR8mm21kmipz2gi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "SnyVgljqbBEkhYYC5Y1klrnkrah",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "UOz9RWhqE536lvPDXO1kltjjskc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "3XOkph5GPWn2fQaiPfjgy2xukfl1my99",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SKiYDsQD4Ct55N6cgGjgy2xukg0ikgo3",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ulxLHuLXJPG9A6mOXgjgy2xukfaiunlm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0IWF3lt2qg3jMHJA7D3rsa0w2w9jwzhb4yb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "f6vhxNJ6dyy1P1hv5j9CK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "mmMYBOLq3HtxZ5llhX18hoxe66ijvzmxskq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JoI3EiBtqJpkYWAt",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "integer"
+    },
+    {
+     "qid": "1l17ih7a9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "OWQJHBEOpuPtncCK",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "eVLBrS79CUgsqmJP",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4epolf",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "fJbMFQFn6GMsZkU7",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6xg",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "numerical"
+    },
+    {
+     "qid": "9ZfE7PONnMRU4a6X",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "JLiClepAffsb2IFf",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "diuKSXbhwS8den7U",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "HSvWkdravCvqf366",
+     "exam": "jee-advanced",
+     "year": 1986,
+     "type": "mcq"
+    },
+    {
+     "qid": "PHBimuC0YvN7vzSh",
+     "exam": "jee-advanced",
+     "year": 1986,
+     "type": "mcq"
+    },
+    {
+     "qid": "h0xZInWFXRI9CaVm",
+     "exam": "jee-advanced",
+     "year": 1984,
+     "type": "mcq"
+    },
+    {
+     "qid": "3DMuoToHCCrukRnS",
+     "exam": "jee-advanced",
+     "year": 1980,
+     "type": "mcq"
+    },
+    {
+     "qid": "VljrQvPja0e3o54p",
+     "exam": "jee-advanced",
+     "year": 1980,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Free-Body Diagrams and Massless Bodies": {
+   "chapter": "Laws of Motion",
+   "covered": true,
+   "given": "Physics · Laws of Motion",
+   "find": "Remove every contact and replace it by the force it exerted",
+   "sources": [
+    {
+     "n": 1,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 2,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 3,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 4,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/11.png"
+    },
+    {
+     "n": 5,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/22.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Every problem starts with a free-body diagram: remove all ropes and surfaces touching the body and replace each by the force it exerted, never forgetting the non-contact forces. At a point–surface contact the normal is always perpendicular to the surface.",
+     "source": 1
+    },
+    {
+     "text": "A massless body can never carry a net force, since $\\vec{F} = m\\vec{a}$ with $m = 0$. Hence tension is uniform throughout a massless string over a frictionless surface, and a massless pulley or pivoted rod only balances the forces at its ends.",
+     "source": 2
+    },
+    {
+     "text": "The FBD misses that cost marks are the easy-to-forget reactions: pin reactions at hinges, friction at rough contacts, and the reaction moment at a welded or fixed support.",
+     "source": 3
+    },
+    {
+     "text": "Modelling forces in two dimensions means resolving every force on the diagram into the two chosen directions before writing equations; the notes build this up through a sequence of worked free-body diagrams of increasing complexity.",
+     "source": 4
+    },
+    {
+     "text": "A thread's tension on a body is exactly the force the thread applies, and because the thread is massless that force must itself balance along the thread — in the bead-on-thread example the hanging loose portion below the bead carries zero tension, so the tension equals the applied force.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Every problem starts with a free-body diagram: remove all ropes and surfaces touching the body and replace each by the force it exerted, never forgetting the non-contact forces. At a point–surface contact the normal is always perpendicular to the surface.",
+     "marks": [
+      "free-body diagram",
+      "perpendicular to the surface"
+     ],
+     "page": 7,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p7_1.png",
+       "alt": "Notes diagram — Free-Body Diagrams and Massless Bodies",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.7",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "text": "A massless body can never carry a net force, since $\\vec{F} = m\\vec{a}$ with $m = 0$. Hence tension is uniform throughout a massless string over a frictionless surface, and a massless pulley or pivoted rod only balances the forces at its ends.",
+     "marks": [
+      "massless body can never carry a net force",
+      "tension is uniform"
+     ],
+     "page": 8,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p8_1.png",
+       "alt": "Notes diagram — Free-Body Diagrams and Massless Bodies",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.8",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "text": "The FBD misses that cost marks are the easy-to-forget reactions: pin reactions at hinges, friction at rough contacts, and the reaction moment at a welded or fixed support.",
+     "marks": [
+      "pin reactions at hinges",
+      "reaction moment at a welded"
+     ],
+     "page": 9
+    },
+    {
+     "text": "Modelling forces in two dimensions means resolving every force on the diagram into the two chosen directions before writing equations; the notes build this up through a sequence of worked free-body diagrams of increasing complexity.",
+     "marks": [
+      "resolving every force",
+      "worked free-body diagrams"
+     ],
+     "page": 11
+    },
+    {
+     "text": "A thread's tension on a body is exactly the force the thread applies, and because the thread is massless that force must itself balance along the thread — in the bead-on-thread example the hanging loose portion below the bead carries zero tension, so the tension equals the applied force.",
+     "marks": [
+      "massless",
+      "zero tension"
+     ],
+     "page": 22
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A body in equilibrium under exactly three forces tied to a geometric figure (ball pulled up a hemisphere, pin of a hinged rod)",
+     "move": "The closed force triangle is parallel to, hence similar to, the geometric triangle — read off force ratios from side lengths and watch which side changes.",
+     "page": 9
+    }
+   ],
+   "remember": [
+    "Draw one FBD per body and never put a force on the wrong body: action–reaction partners belong on two different diagrams."
+   ],
+   "subject": "Physics",
+   "topic": "Free-Body Diagrams and Massless Bodies",
+   "title": "Remove every contact and replace it by the force it exerted",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "9 LAWS OF MOTION T25J1-min.pdf",
+   "bankTopic": "Newton's Laws of Motion",
+   "pyqs": [
+    {
+     "qid": "ml81k4j2",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h6t0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rju9w4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do23fv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ejm6t2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawqb7w4",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "lsamcmv7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsams161",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyukq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gs19s",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4nwq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20sm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxw0lp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lds9gcsm",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyei7ng",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswyy0y",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01adu4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgny9f5p",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip5jt9",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vduhg",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55jqcwa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bbgj4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5alhxl9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbyej8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gn6xt5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "01alN6iufAWi8etiNE1kmks3t98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "0jRvuUta5DawVBBzDm1kltk07z8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krw6mhih",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks19p4v2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaf4evo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucb8igs",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9fCSuMy5gG5HdR8mm21kmipz2gi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "SnyVgljqbBEkhYYC5Y1klrnkrah",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "UOz9RWhqE536lvPDXO1kltjjskc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "3XOkph5GPWn2fQaiPfjgy2xukfl1my99",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SKiYDsQD4Ct55N6cgGjgy2xukg0ikgo3",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ulxLHuLXJPG9A6mOXgjgy2xukfaiunlm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0IWF3lt2qg3jMHJA7D3rsa0w2w9jwzhb4yb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "f6vhxNJ6dyy1P1hv5j9CK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "mmMYBOLq3HtxZ5llhX18hoxe66ijvzmxskq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JoI3EiBtqJpkYWAt",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "integer"
+    },
+    {
+     "qid": "1l17ih7a9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "OWQJHBEOpuPtncCK",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "eVLBrS79CUgsqmJP",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4epolf",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "fJbMFQFn6GMsZkU7",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6xg",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "numerical"
+    },
+    {
+     "qid": "9ZfE7PONnMRU4a6X",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "JLiClepAffsb2IFf",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "diuKSXbhwS8den7U",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "HSvWkdravCvqf366",
+     "exam": "jee-advanced",
+     "year": 1986,
+     "type": "mcq"
+    },
+    {
+     "qid": "PHBimuC0YvN7vzSh",
+     "exam": "jee-advanced",
+     "year": 1986,
+     "type": "mcq"
+    },
+    {
+     "qid": "h0xZInWFXRI9CaVm",
+     "exam": "jee-advanced",
+     "year": 1984,
+     "type": "mcq"
+    },
+    {
+     "qid": "3DMuoToHCCrukRnS",
+     "exam": "jee-advanced",
+     "year": 1980,
+     "type": "mcq"
+    },
+    {
+     "qid": "VljrQvPja0e3o54p",
+     "exam": "jee-advanced",
+     "year": 1980,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Equilibrium of a Particle and Lami's Theorem": {
+   "chapter": "Laws of Motion",
+   "covered": true,
+   "given": "Physics · Laws of Motion",
+   "find": "Three forces in equilibrium close into a triangle",
+   "sources": [
+    {
+     "n": 1,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 3,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/17.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma}",
+     "label": "Lami's theorem: three forces in equilibrium, each over the sine of the angle between the other two",
+     "source": 2
+    },
+    {
+     "tex": "T = \\frac{Wx}{l}",
+     "label": "Tension in a hanging uniform chain at distance x from the bottom",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "A particle is in equilibrium when the vector sum of its forces is zero, so the force arrows placed head-to-tail close into a polygon; with exactly three forces that polygon is a triangle, and ratios can often be read from a similar geometric triangle in the figure.",
+     "source": 1
+    },
+    {
+     "text": "Lami's theorem packages the three-force case: each force divided by the sine of the angle between the other two gives the same ratio, $\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma}$, which is the sine rule applied to the closed force triangle.",
+     "source": 2
+    },
+    {
+     "text": "Equilibrium equations are also the tool for a hanging uniform chain: the tension at a distance $x$ from the bottom is $T = \\frac{Wx}{l}$, growing linearly from zero at the free bottom end to the full weight at the support.",
+     "source": 3
+    },
+    {
+     "text": "A single body can also be cut into sections: a body can be visualised as made of multiple sections and an FBD drawn for each section separately — this sectional FBD is exactly how the tension inside a hanging chain is found, section by section.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "A particle is in equilibrium when the vector sum of its forces is zero, so the force arrows placed head-to-tail close into a polygon; with exactly three forces that polygon is a triangle, and ratios can often be read from a similar geometric triangle in the figure.",
+     "marks": [
+      "vector sum of its forces is zero",
+      "close into a polygon"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p9_1.png",
+       "alt": "Notes diagram — Equilibrium of a Particle and Lami's Theorem",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    },
+    {
+     "text": "Lami's theorem packages the three-force case: each force divided by the sine of the angle between the other two gives the same ratio, $\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma}$, which is the sine rule applied to the closed force triangle.",
+     "marks": [
+      "Lami's theorem",
+      "sine of the angle between the other two"
+     ],
+     "page": 16
+    },
+    {
+     "text": "Equilibrium equations are also the tool for a hanging uniform chain: the tension at a distance $x$ from the bottom is $T = \\frac{Wx}{l}$, growing linearly from zero at the free bottom end to the full weight at the support.",
+     "marks": [
+      "hanging uniform chain",
+      "growing linearly"
+     ],
+     "page": 17
+    },
+    {
+     "text": "A single body can also be cut into sections: a body can be visualised as made of multiple sections and an FBD drawn for each section separately — this sectional FBD is exactly how the tension inside a hanging chain is found, section by section.",
+     "marks": [
+      "multiple sections",
+      "each section separately"
+     ],
+     "page": 16
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Particle held by two strings / a three-force equilibrium with known angles",
+     "move": "Apply Lami's theorem directly: write each force over the sine of the angle between the other two and equate.",
+     "page": 16
+    }
+   ],
+   "remember": [
+    "In Lami's theorem the angle paired with a force is the angle between the other two forces — not the angle at that force's own arrow."
+   ],
+   "subject": "Physics",
+   "topic": "Equilibrium of a Particle and Lami's Theorem",
+   "title": "Three forces in equilibrium close into a triangle",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "9 LAWS OF MOTION T25J1-min.pdf",
+   "bankTopic": "Equilibrium of a Particle",
+   "pyqs": [
+    {
+     "qid": "m9e5j3jq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmo3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwerh5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit9yv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29599",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmbrxi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrholky",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvjv0c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w1yc5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59psloy",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dzt7yp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6f4ig6l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjomjm8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ds2EggdH6UVePJ9Hkq7k9k2k5fauisj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ZgCE0d3gMjoh6frbENjgy2xukflvm3ms",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "h0QcVTf5Eey52BkU7eJH9",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3ycir0",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "ac3VRYqTIgoLj5Ei",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Motion of Connected Bodies and Atwood Machines": {
+   "chapter": "Laws of Motion",
+   "covered": true,
+   "given": "Physics · Laws of Motion",
+   "find": "One acceleration for the chain: net pulling force over total mass",
+   "sources": [
+    {
+     "n": 1,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 2,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/19.png"
+    },
+    {
+     "n": 3,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 4,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/21.png"
+    },
+    {
+     "n": 5,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/23.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "a = \\frac{(m_2-m_1)g}{m_1+m_2}",
+     "label": "Acceleration of a simple Atwood machine, m2 > m1",
+     "source": 1
+    },
+    {
+     "tex": "M_{eff} = \\frac{4m_1m_2}{m_1+m_2}",
+     "label": "Effective mass of an Atwood pair as seen by its support",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "For chains whose elements all move with the same acceleration magnitude, skip the per-body equations: $a = \\text{net pulling force} / \\text{total mass of the chain}$, taking components of weight along the chain as the pulling forces. Individual FBDs are then needed only for tensions.",
+     "source": 2
+    },
+    {
+     "text": "For a simple Atwood machine with $m_2 > m_1$, the pulling-force method gives $a = \\frac{(m_2-m_1)g}{m_1+m_2}$ at once, and a single-body FBD then gives the string tension.",
+     "source": 1
+    },
+    {
+     "text": "Nested Atwood machines collapse from the inside out: a simple Atwood pair looks, to its support, like a single mass $M_{eff} = \\frac{4m_1m_2}{m_1+m_2}$, the support tension is $T' = M_{eff}\\,g = 2T$, and at each massless pulley the string tension halves.",
+     "source": 2
+    },
+    {
+     "text": "String-length logic fixes the kinematics before any dynamics: if body 2 goes up by one unit, the string constraint can force body 1 to descend by two units, and once a body hits the ground the other continues moving up due to inertia, rising further by free flight.",
+     "source": 4
+    },
+    {
+     "text": "Blocks strung together along inclines share one common acceleration, found by the pulling-force method from the sum of weight components along the chain; tensions are then peeled off by isolating end blocks one at a time.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "For chains whose elements all move with the same acceleration magnitude, skip the per-body equations: $a = \\text{net pulling force} / \\text{total mass of the chain}$, taking components of weight along the chain as the pulling forces. Individual FBDs are then needed only for tensions.",
+     "marks": [
+      "net pulling force",
+      "Individual FBDs"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p19_1.png",
+       "alt": "Notes diagram — Motion of Connected Bodies and Atwood Machines",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    },
+    {
+     "text": "For a simple Atwood machine with $m_2 > m_1$, the pulling-force method gives $a = \\frac{(m_2-m_1)g}{m_1+m_2}$ at once, and a single-body FBD then gives the string tension.",
+     "marks": [
+      "simple Atwood machine",
+      "single-body FBD"
+     ],
+     "page": 18,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p18_1.png",
+       "alt": "Notes diagram — Motion of Connected Bodies and Atwood Machines",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.18",
+       "page": 18
+      }
+     ]
+    },
+    {
+     "text": "Nested Atwood machines collapse from the inside out: a simple Atwood pair looks, to its support, like a single mass $M_{eff} = \\frac{4m_1m_2}{m_1+m_2}$, the support tension is $T' = M_{eff}\\,g = 2T$, and at each massless pulley the string tension halves.",
+     "marks": [
+      "collapse from the inside out",
+      "string tension halves"
+     ],
+     "page": 19
+    },
+    {
+     "text": "String-length logic fixes the kinematics before any dynamics: if body 2 goes up by one unit, the string constraint can force body 1 to descend by two units, and once a body hits the ground the other continues moving up due to inertia, rising further by free flight.",
+     "marks": [
+      "String-length logic",
+      "continues moving up due to inertia"
+     ],
+     "page": 21
+    },
+    {
+     "text": "Blocks strung together along inclines share one common acceleration, found by the pulling-force method from the sum of weight components along the chain; tensions are then peeled off by isolating end blocks one at a time.",
+     "marks": [
+      "one common acceleration",
+      "isolating end blocks"
+     ],
+     "page": 20
+    }
+   ],
+   "callout": {
+    "title": "Memorise: The Atwood Swap",
+    "lines": [
+     "A simple Atwood pair looks, to its support, like a single mass $M_{eff} = \\dfrac{4m_1m_2}{m_1+m_2}$.",
+     "Support tension $T' = M_{eff}\\,g = 2T$ — the notes insist this be memorised by heart.",
+     "Nested Atwood machines collapse from the inside out using the same swap."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Nested or multiple-pulley Atwood machine, tensions in several strings asked",
+     "move": "Collapse the innermost Atwood pair into its M_eff, repeat outwards; at each massless pulley the string tension halves, then use single-body FBDs for accelerations.",
+     "page": 19
+    },
+    {
+     "pattern": "Blocks strung together along inclines, one common acceleration",
+     "move": "Pulling-force method: a = (sum of weight components along the chain) / (total mass); then isolate end blocks to peel off each string tension.",
+     "page": 20
+    },
+    {
+     "pattern": "Man in a lift pulling the rope that holds his own lift; weighing-machine reading asked",
+     "move": "Take the combined FBD of man + lift first (bodies not moving relative to each other), then the man's own FBD — the machine reads only the normal reaction N on him.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "Get the acceleration for the whole chain first; write per-body equations only when a tension or a normal is actually asked."
+   ],
+   "subject": "Physics",
+   "topic": "Motion of Connected Bodies and Atwood Machines",
+   "title": "One acceleration for the chain: net pulling force over total mass",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "9 LAWS OF MOTION T25J1-min.pdf",
+   "bankTopic": "Motion of Connected Bodies",
+   "pyqs": [
+    {
+     "qid": "1lsg64fp3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgwz89q",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5y0lv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse65jrw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbkj8ah",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyita5l",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rip",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc5836l",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldycfisk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56ac5he",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hctw3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ifs8y",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gjuev8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i1nvbu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nq48hi",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rhex6q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfj9jk8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq5hm",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "O3wqPzUSTxMpFWLL",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Pseudo Forces in Translating Frames": {
+   "chapter": "Laws of Motion",
+   "covered": true,
+   "given": "Physics · Laws of Motion",
+   "find": "Add $-m\\vec{a}_0$ and Newton's laws work again",
+   "sources": [
+    {
+     "n": 1,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 2,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/26.png"
+    },
+    {
+     "n": 3,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/27.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{F}_p = -m\\vec{a}_0",
+     "label": "Pseudo force in a translating non-inertial frame",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Newton's laws hold only in inertial frames. In a translating frame add the pseudo force $\\vec{F}_p = -m\\vec{a}_0$, opposite to the frame's acceleration; the pseudo force depends on the acceleration of the observation frame, not of the observed object.",
+     "source": 2
+    },
+    {
+     "text": "In the accelerating car's frame a pendulum bob appears to be in equilibrium, so Lami's theorem applied to weight, tension and pseudo force gives $\\tan\\theta = a/g$; from the ground frame the same equations appear with the bob accelerating with the car — the logic changes, the answer does not.",
+     "source": 3
+    },
+    {
+     "text": "If a solved acceleration comes out negative, the body simply accelerates opposite to the assumed sense — the pseudo-force equations need no rework, only the interpretation of the sign.",
+     "source": 2
+    },
+    {
+     "text": "A bead sliding on a chord of a vertical circle illustrates the ground-frame side: it accelerates along the chord with $g\\cos\\theta$, and the time to traverse any chord through the top point is the same, independent of $\\theta$, depending only on the circle's radius and $g$.",
+     "source": 1
+    }
+   ],
+   "core": [
+    {
+     "text": "Newton's laws hold only in inertial frames. In a translating frame add the pseudo force $\\vec{F}_p = -m\\vec{a}_0$, opposite to the frame's acceleration; the pseudo force depends on the acceleration of the observation frame, not of the observed object.",
+     "marks": [
+      "pseudo force",
+      "acceleration of the observation frame"
+     ],
+     "page": 26,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p26_1.png",
+       "alt": "Notes diagram — Pseudo Forces in Translating Frames",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.26",
+       "page": 26
+      }
+     ]
+    },
+    {
+     "text": "In the accelerating car's frame a pendulum bob appears to be in equilibrium, so Lami's theorem applied to weight, tension and pseudo force gives $\\tan\\theta = a/g$; from the ground frame the same equations appear with the bob accelerating with the car — the logic changes, the answer does not.",
+     "marks": [
+      "appears to be in equilibrium",
+      "same equations"
+     ],
+     "page": 27
+    },
+    {
+     "text": "If a solved acceleration comes out negative, the body simply accelerates opposite to the assumed sense — the pseudo-force equations need no rework, only the interpretation of the sign.",
+     "marks": [
+      "comes out negative",
+      "opposite to the assumed sense"
+     ],
+     "page": 26
+    },
+    {
+     "text": "A bead sliding on a chord of a vertical circle illustrates the ground-frame side: it accelerates along the chord with $g\\cos\\theta$, and the time to traverse any chord through the top point is the same, independent of $\\theta$, depending only on the circle's radius and $g$.",
+     "marks": [
+      "independent of $\\theta$",
+      "any chord"
+     ],
+     "page": 24
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Pendulum hanging in an accelerating car; angle with the vertical asked",
+     "move": "Either sit in the car and balance weight, tension and pseudo force $ma$ (giving $\\tan\\theta = a/g$), or stay on the ground and write horizontal and vertical second-law equations — both give the same result.",
+     "page": 27
+    }
+   ],
+   "remember": [
+    "Pseudo force depends on the acceleration of the observation frame, not of the observed object."
+   ],
+   "subject": "Physics",
+   "topic": "Pseudo Forces in Translating Frames",
+   "title": "Add $-m\\vec{a}_0$ and Newton's laws work again",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "9 LAWS OF MOTION T25J1-min.pdf",
+   "bankTopic": "Newton's Laws of Motion",
+   "pyqs": [
+    {
+     "qid": "ml81k4j2",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h6t0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rju9w4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do23fv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ejm6t2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawqb7w4",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "lsamcmv7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsams161",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyukq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gs19s",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4nwq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20sm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxw0lp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lds9gcsm",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyei7ng",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswyy0y",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01adu4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgny9f5p",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip5jt9",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vduhg",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55jqcwa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bbgj4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5alhxl9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbyej8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gn6xt5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "01alN6iufAWi8etiNE1kmks3t98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "0jRvuUta5DawVBBzDm1kltk07z8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krw6mhih",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks19p4v2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaf4evo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucb8igs",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "9fCSuMy5gG5HdR8mm21kmipz2gi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "SnyVgljqbBEkhYYC5Y1klrnkrah",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "UOz9RWhqE536lvPDXO1kltjjskc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "3XOkph5GPWn2fQaiPfjgy2xukfl1my99",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SKiYDsQD4Ct55N6cgGjgy2xukg0ikgo3",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ulxLHuLXJPG9A6mOXgjgy2xukfaiunlm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0IWF3lt2qg3jMHJA7D3rsa0w2w9jwzhb4yb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "f6vhxNJ6dyy1P1hv5j9CK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "mmMYBOLq3HtxZ5llhX18hoxe66ijvzmxskq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JoI3EiBtqJpkYWAt",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "integer"
+    },
+    {
+     "qid": "1l17ih7a9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "OWQJHBEOpuPtncCK",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "eVLBrS79CUgsqmJP",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4epolf",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "fJbMFQFn6GMsZkU7",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6xg",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "numerical"
+    },
+    {
+     "qid": "9ZfE7PONnMRU4a6X",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "JLiClepAffsb2IFf",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "diuKSXbhwS8den7U",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "HSvWkdravCvqf366",
+     "exam": "jee-advanced",
+     "year": 1986,
+     "type": "mcq"
+    },
+    {
+     "qid": "PHBimuC0YvN7vzSh",
+     "exam": "jee-advanced",
+     "year": 1986,
+     "type": "mcq"
+    },
+    {
+     "qid": "h0xZInWFXRI9CaVm",
+     "exam": "jee-advanced",
+     "year": 1984,
+     "type": "mcq"
+    },
+    {
+     "qid": "3DMuoToHCCrukRnS",
+     "exam": "jee-advanced",
+     "year": 1980,
+     "type": "mcq"
+    },
+    {
+     "qid": "VljrQvPja0e3o54p",
+     "exam": "jee-advanced",
+     "year": 1980,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Forces in Rotating Frames": {
+   "chapter": "Laws of Motion",
+   "covered": true,
+   "given": "Physics · Laws of Motion",
+   "find": "Centrifugal out, Euler only if $\\alpha \\ne 0$, Coriolis sideways",
+   "sources": [
+    {
+     "n": 1,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/26.png"
+    },
+    {
+     "n": 2,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/29.png"
+    },
+    {
+     "n": 3,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/30.png"
+    },
+    {
+     "n": 4,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/31.png"
+    },
+    {
+     "n": 5,
+     "file": "9 LAWS OF MOTION T25J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/9%20LAWS%20OF%20MOTION%20T25J1-min.pdf/35.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{F}_c = m\\omega^2\\vec{r} = -m\\,\\vec{\\omega}\\times(\\vec{\\omega}\\times\\vec{r})",
+     "label": "Centrifugal force in a rotating frame, radially outwards",
+     "source": 2
+    },
+    {
+     "tex": "\\vec{F}_{cor} = -2m\\,\\vec{\\omega}\\times\\vec{v}_{rot}",
+     "label": "Coriolis force in a rotating frame",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "In a rotating frame three more pseudo forces appear — centrifugal (radially out), Euler (only if the frame has angular acceleration) and Coriolis (perpendicular to the velocity seen in that frame).",
+     "source": 1
+    },
+    {
+     "text": "The centrifugal force is $\\vec{F}_c = m\\omega^2\\vec{r}$, radially outwards from the rotation axis, so it vanishes for a particle sitting on the axis itself, where the distance from the axis is zero.",
+     "source": 2
+    },
+    {
+     "text": "The Coriolis force $\\vec{F}_{cor} = -2m\\,\\vec{\\omega}\\times\\vec{v}_{rot}$ is always perpendicular to $\\vec{v}_{rot}$, so it does no work and cannot change kinetic energy; it also vanishes for a particle at rest in the rotating frame.",
+     "source": 3
+    },
+    {
+     "text": "Working in the rotating frame, a bead in a rotating groove is handled by balancing the sideways forces and writing the radial equation with the centrifugal term; the normal from the groove wall supplies the Coriolis-related sideways force $N = 2m\\omega v_{rot}$ in the notes' worked example.",
+     "source": 4
+    },
+    {
+     "text": "At the bottom of a rotating ring the particle sits on the rotation axis: distance from the axis is zero, so there is no centrifugal force there — only Coriolis from its sideways motion.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "In a rotating frame three more pseudo forces appear — centrifugal (radially out), Euler (only if the frame has angular acceleration) and Coriolis (perpendicular to the velocity seen in that frame).",
+     "marks": [
+      "three more pseudo forces appear",
+      "only if the frame has angular acceleration"
+     ],
+     "page": 26
+    },
+    {
+     "text": "The centrifugal force is $\\vec{F}_c = m\\omega^2\\vec{r}$, radially outwards from the rotation axis, so it vanishes for a particle sitting on the axis itself, where the distance from the axis is zero.",
+     "marks": [
+      "radially outwards",
+      "distance from the axis is zero"
+     ],
+     "page": 29
+    },
+    {
+     "text": "The Coriolis force $\\vec{F}_{cor} = -2m\\,\\vec{\\omega}\\times\\vec{v}_{rot}$ is always perpendicular to $\\vec{v}_{rot}$, so it does no work and cannot change kinetic energy; it also vanishes for a particle at rest in the rotating frame.",
+     "marks": [
+      "does no work",
+      "at rest in the rotating frame"
+     ],
+     "page": 30,
+     "figures": [
+      {
+       "src": "/diagrams/9_LAWS_OF_MOTION_T25J1_min/p30_1.png",
+       "alt": "Notes diagram — Forces in Rotating Frames",
+       "title": "9 LAWS OF MOTION T25J1-min.pdf · p.30",
+       "page": 30
+      }
+     ]
+    },
+    {
+     "text": "Working in the rotating frame, a bead in a rotating groove is handled by balancing the sideways forces and writing the radial equation with the centrifugal term; the normal from the groove wall supplies the Coriolis-related sideways force $N = 2m\\omega v_{rot}$ in the notes' worked example.",
+     "marks": [
+      "balancing the sideways forces",
+      "radial equation"
+     ],
+     "page": 31
+    },
+    {
+     "text": "At the bottom of a rotating ring the particle sits on the rotation axis: distance from the axis is zero, so there is no centrifugal force there — only Coriolis from its sideways motion.",
+     "marks": [
+      "no centrifugal force there",
+      "only Coriolis"
+     ],
+     "page": 35
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Bead or block sliding in a groove of a rotating rod, ring or turntable",
+     "move": "Sit in the rotating frame: add centrifugal mω²r outwards and Coriolis 2mωv sideways (Euler mrα only if α ≠ 0); balance the sideways forces and write the radial equation.",
+     "page": 35
+    }
+   ],
+   "remember": [
+    "Coriolis force is always perpendicular to $v_{rot}$, so it does no work and cannot change kinetic energy; it vanishes for a particle at rest in the rotating frame.",
+    "At the bottom of a rotating ring the particle sits on the rotation axis: distance from the axis is zero, so there is no centrifugal force there."
+   ],
+   "subject": "Physics",
+   "topic": "Forces in Rotating Frames",
+   "title": "Centrifugal out, Euler only if $\\alpha \\ne 0$, Coriolis sideways",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "9 LAWS OF MOTION T25J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

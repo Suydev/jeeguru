@@ -1,0 +1,2609 @@
+{
+ "chapter": {
+  "chapter": "Reflection of Light",
+  "covered": true,
+  "given": "Physics · Reflection of Light",
+  "find": "Deviation, Images and the Mirror Formula",
+  "sources": [
+   {
+    "n": 1,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/3.png"
+   },
+   {
+    "n": 2,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/4.png"
+   },
+   {
+    "n": 3,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/5.png"
+   },
+   {
+    "n": 4,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/6.png"
+   },
+   {
+    "n": 5,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/8.png"
+   },
+   {
+    "n": 6,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/13.png"
+   },
+   {
+    "n": 7,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/18.png"
+   },
+   {
+    "n": 8,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/19.png"
+   },
+   {
+    "n": 9,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/20.png"
+   },
+   {
+    "n": 10,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/21.png"
+   },
+   {
+    "n": 11,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/22.png"
+   },
+   {
+    "n": 12,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 25,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/25.png"
+   },
+   {
+    "n": 13,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 26,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/26.png"
+   },
+   {
+    "n": 14,
+    "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+    "page": 27,
+    "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/27.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\hat{R} = \\hat{I} - 2(\\hat{I}\\cdot\\hat{n})\\hat{n}",
+    "label": "Vector form of the law of reflection",
+    "source": 1
+   },
+   {
+    "tex": "\\delta = \\pi - 2\\theta",
+    "label": "Angle of deviation at a mirror",
+    "source": 2
+   },
+   {
+    "tex": "\\beta_n = \\beta_1 - (n-1)\\theta",
+    "label": "Incidence angle at the nth reflection between mirrors inclined at θ",
+    "source": 2
+   },
+   {
+    "tex": "x = r - \\frac{r}{2}\\sec\\theta",
+    "label": "Focal distance of a ray incident at angle θ on a spherical mirror",
+    "source": 7
+   },
+   {
+    "tex": "\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}",
+    "label": "Mirror formula (Cartesian sign convention, pole as origin)",
+    "source": 9
+   },
+   {
+    "tex": "m = -\\frac{v}{u}",
+    "label": "Transverse magnification of a mirror",
+    "source": 10
+   },
+   {
+    "tex": "xy = f^2",
+    "label": "Newton's formula — distances measured from the focus",
+    "source": 10
+   },
+   {
+    "tex": "m = -\\frac{f}{x} = -\\frac{y}{f}",
+    "label": "Magnification in Newtonian form",
+    "source": 10
+   },
+   {
+    "tex": "m_L = -m^2 = -\\frac{v^2}{u^2} = -\\frac{f^2}{x^2} = -\\frac{y^2}{f^2}",
+    "label": "Longitudinal magnification for a small axial object",
+    "source": 12
+   },
+   {
+    "tex": "V_L = m_L U_L, \\qquad V_T = mU_T + \\frac{h_o}{f}m^2 U_L",
+    "label": "Longitudinal and transverse image velocity",
+    "source": 14
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\hat{I}",
+    "meaning": "unit vector along incident ray"
+   },
+   {
+    "symbol": "\\hat{R}",
+    "meaning": "unit vector along reflected ray"
+   },
+   {
+    "symbol": "\\hat{n}",
+    "meaning": "unit normal"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "angle of incidence"
+   },
+   {
+    "symbol": "\\beta_1",
+    "meaning": "first angle of incidence (signed)"
+   },
+   {
+    "symbol": "r",
+    "meaning": "radius of curvature"
+   },
+   {
+    "symbol": "x",
+    "meaning": "focal distance for that ray"
+   },
+   {
+    "symbol": "f",
+    "meaning": "focal length"
+   },
+   {
+    "symbol": "u",
+    "meaning": "object coordinate"
+   },
+   {
+    "symbol": "v",
+    "meaning": "image coordinate"
+   },
+   {
+    "symbol": "m",
+    "meaning": "image height / object height, negative if inverted"
+   },
+   {
+    "symbol": "y",
+    "meaning": "image distance from focus"
+   },
+   {
+    "symbol": "m_L",
+    "meaning": "image span / object span along the axis"
+   },
+   {
+    "symbol": "U_L, U_T",
+    "meaning": "object velocity components"
+   },
+   {
+    "symbol": "V_L, V_T",
+    "meaning": "image velocity components along and across the axis"
+   },
+   {
+    "symbol": "h_o",
+    "meaning": "object height above the axis"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Reflection is governed by $i = r$ with incident ray, normal and reflected ray in one plane. In vector form only the component normal to the mirror reverses; the parallel component is unchanged.",
+    "source": 1
+   },
+   {
+    "text": "A ray is deviated by $\\delta = \\pi - 2\\theta$ at a mirror. Rotating the mirror (normal) by $\\phi$ rotates the reflected ray by $2\\phi$; rotating the incident ray by $\\alpha$ rotates it by $\\alpha$ the other way — combine separate rotations by superposition.",
+    "source": 2
+   },
+   {
+    "text": "Objects and images are classified by the rays, not by material: divergent rays incident on a device come from a real object, convergent rays incident define a virtual object. A plane mirror puts the image as far behind it as the object is in front, swapping real $\\leftrightarrow$ virtual.",
+    "source": 5
+   },
+   {
+    "text": "Between two mirrors inclined at $\\theta$, successive incidence angles fall in AP: $\\beta_n = \\beta_1 - (n-1)\\theta$. Images formed by one mirror become objects for the other, all lying on a circle centred at the mirrors' intersection, until an image falls behind the other mirror.",
+    "source": 2
+   },
+   {
+    "text": "A spherical mirror has a sharp focus only for paraxial rays: marginal rays focus nearer the pole, and that spread is spherical aberration. For paraxial rays $f = R/2$, and the Cartesian mirror formula with $m = -v/u$ then fixes every image; measuring distances $x, y$ from the focus instead gives Newton's $xy = f^2$.",
+    "source": 8
+   }
+  ],
+  "core": [
+   {
+    "text": "Reflection is governed by $i = r$ with incident ray, normal and reflected ray in one plane. In vector form only the component normal to the mirror reverses; the parallel component is unchanged.",
+    "marks": [
+     "only the component normal to the mirror reverses"
+    ],
+    "page": 3
+   },
+   {
+    "text": "A ray is deviated by $\\delta = \\pi - 2\\theta$ at a mirror. Rotating the mirror (normal) by $\\phi$ rotates the reflected ray by $2\\phi$; rotating the incident ray by $\\alpha$ rotates it by $\\alpha$ the other way — combine separate rotations by superposition.",
+    "marks": [
+     "rotates the reflected ray by $2\\phi$",
+     "superposition"
+    ],
+    "page": 4
+   },
+   {
+    "text": "Objects and images are classified by the rays, not by material: divergent rays incident on a device come from a real object, convergent rays incident define a virtual object. A plane mirror puts the image as far behind it as the object is in front, swapping real $\\leftrightarrow$ virtual.",
+    "marks": [
+     "divergent rays incident",
+     "as far behind it as the object is in front"
+    ],
+    "page": 8
+   },
+   {
+    "text": "Between two mirrors inclined at $\\theta$, successive incidence angles fall in AP: $\\beta_n = \\beta_1 - (n-1)\\theta$. Images formed by one mirror become objects for the other, all lying on a circle centred at the mirrors' intersection, until an image falls behind the other mirror.",
+    "marks": [
+     "successive incidence angles fall in AP",
+     "all lying on a circle"
+    ],
+    "page": 4
+   },
+   {
+    "text": "A spherical mirror has a sharp focus only for paraxial rays: marginal rays focus nearer the pole, and that spread is spherical aberration. For paraxial rays $f = R/2$, and the Cartesian mirror formula with $m = -v/u$ then fixes every image; measuring distances $x, y$ from the focus instead gives Newton's $xy = f^2$.",
+    "marks": [
+     "spherical aberration",
+     "Newton's $xy = f^2$"
+    ],
+    "page": 19,
+    "figures": [
+     {
+      "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p19_1.png",
+      "alt": "Notes diagram — Plane and Spherical Mirrors",
+      "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.19",
+      "page": 19
+     }
+    ]
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Measure from the focus, not the pole: xy = f²",
+    "m = −f/x = −y/f — most mirror sums become mental calculation"
+   ],
+   "title": "Newton's Shortcut"
+  },
+  "patterns": [
+   {
+    "pattern": "Ray bouncing between two inclined infinite mirrors — find number of reflections or total deviation",
+    "move": "Run the AP $\\beta_n = \\beta_1 - (n-1)\\theta$ with signed $\\beta$ until $|\\beta_n|$ would exceed $90^\\circ$; add signed deviations $180^\\circ \\mp 2\\beta$ at each hit.",
+    "page": 5
+   },
+   {
+    "pattern": "One or both mirrors of a two-mirror system are rotated by a small angle",
+    "move": "Use superposition: apply each mirror's rotation alone, doubling it for the reflected ray, then add the effects with their senses.",
+    "page": 6
+   },
+   {
+    "pattern": "Ray retraces its path after the nth reflection, or emerges parallel after n reflections — find the angle between the mirrors",
+    "move": "Retracing means normal incidence at that hit: set $\\beta_n = \\beta_1 - (n-1)\\theta = 0$ and solve for $\\theta$.",
+    "page": 6
+   },
+   {
+    "pattern": "Field of view, visible region, or minimum mirror size (e.g. mirror to see your full body)",
+    "move": "Treat the mirror as a window into image space: join the eye (or image) to the mirror's extremities, use similar triangles — full body needs a mirror of height $h/2$.",
+    "page": 13
+   },
+   {
+    "pattern": "Image size and orientation given, mirror type and object distance asked (e.g. erect, diminished image of a real object)",
+    "move": "Read the nature table backwards to fix the mirror and the sign of $f$ (erect + diminished for a real object means convex, $f > 0$), then solve mirror formula with $m = -v/u$ together.",
+    "page": 22
+   },
+   {
+    "pattern": "Axial or L-shaped object, or an object moving along/across the axis — image span, shape or velocity",
+    "move": "Work in Newtonian coordinates: $y = f^2/x$, $m_L = -y/x$; differentiate $xy = f^2$ for velocities. For an object not small against $f$, image each end separately instead of using $m_L = -m^2$.",
+    "page": 26
+   }
+  ],
+  "remember": [
+   "Signed incidence angles matter between inclined mirrors: a negative $\\beta$ means the ray is heading away from the corner, and $-90^\\circ$ means it runs parallel to the mirror — no further reflection.",
+   "The $360^\\circ/\\theta$ image-count rule fails when $360^\\circ/\\theta$ is not an integer — use the angular-coordinate algorithm, and count coincident last-row images only once.",
+   "Cartesian signs decide everything: for a concave mirror $f$ and $R$ are negative; $u < 0$ is a real object, $v < 0$ a real image, $v > 0$ a virtual image.",
+   "If the mirror itself moves, solve the image velocity in the mirror's frame first, then convert to the ground frame.",
+   "Splitting a mirror changes nothing about image position or size — each piece acts as the full mirror; the images are only dimmer, and separated pieces give separated images."
+  ],
+  "subject": "Physics",
+  "topic": "Plane and Spherical Mirrors",
+  "title": "Deviation, Images and the Mirror Formula",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Laws of Reflection, Deviation and Rotating Mirrors",
+    "title": "Only the normal component of the ray reverses",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 46
+   },
+   {
+    "name": "Inclined Mirrors: Successive Reflections and Retracing",
+    "title": "Incidence angles fall in arithmetic progression",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 46
+   },
+   {
+    "name": "Plane Mirrors: Images, Image Velocity and Field of View",
+    "title": "The mirror is a window into image space",
+    "counts": {
+     "core": 6,
+     "formulas": 0,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 46
+   },
+   {
+    "name": "Spherical Mirrors: Focus, Aberration and the Mirror Formula",
+    "title": "Paraxial rays focus at R/2; marginal rays do not",
+    "counts": {
+     "core": 5,
+     "formulas": 5,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 46
+   },
+   {
+    "name": "Longitudinal Magnification, Image Velocity and Split Mirrors",
+    "title": "Along the axis, magnification squares — and splits change nothing",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 46
+   }
+  ]
+ },
+ "topics": {
+  "Laws of Reflection, Deviation and Rotating Mirrors": {
+   "chapter": "Reflection of Light",
+   "covered": true,
+   "given": "Physics · Reflection of Light",
+   "find": "Only the normal component of the ray reverses",
+   "sources": [
+    {
+     "n": 1,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 3,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 4,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/6.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\hat{R} = \\hat{I} - 2(\\hat{I}\\cdot\\hat{n})\\hat{n}",
+     "label": "Vector form of the law of reflection",
+     "source": 2
+    },
+    {
+     "tex": "\\delta = \\pi - 2\\theta",
+     "label": "Angle of deviation at a mirror",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\hat{I}",
+     "meaning": "unit vector along incident ray"
+    },
+    {
+     "symbol": "\\hat{R}",
+     "meaning": "unit vector along reflected ray"
+    },
+    {
+     "symbol": "\\hat{n}",
+     "meaning": "unit normal"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle of incidence"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Light travels in straight lines unless its medium changes or it passes through apertures comparable to its wavelength; a change of medium gives refraction and a small aperture gives diffraction. Where light is blocked by an opaque object, the region with no light is the shadow — its length follows from simple similar-triangle geometry with the source's angle.",
+     "source": 1
+    },
+    {
+     "text": "Reflection is governed by $i = r$ with incident ray, normal and reflected ray in one plane. On a smooth finish the reflection is specular — one definite reflected direction — while a rough, matt surface scatters the light in many directions, which is diffuse reflection.",
+     "source": 2
+    },
+    {
+     "text": "In vector form only the component normal to the mirror reverses; the parallel component is unchanged. With unit vectors along the incident ray, the normal and the reflected ray, this is $\\hat{R} = \\hat{I} - 2(\\hat{I}\\cdot\\hat{n})\\hat{n}$, the convenient way to find a reflected ray when the mirror's orientation is given in $\\hat{i}, \\hat{j}, \\hat{k}$ components.",
+     "source": 2
+    },
+    {
+     "text": "A ray is deviated by $\\delta = \\pi - 2\\theta$ at a mirror. Rotating the mirror (normal) by $\\phi$ rotates the reflected ray by $2\\phi$; rotating the incident ray by $\\alpha$ rotates it by $\\alpha$ the other way — combine separate rotations by superposition.",
+     "source": 3
+    },
+    {
+     "text": "After two reflections from mirrors inclined at $\\theta$, the total deviation is $2\\theta$ (with a definite sense), independent of the first incidence angle — and the same independence holds for any even number of reflections. At $\\theta = 90^\\circ$ the ray makes a full U-turn.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Light travels in straight lines unless its medium changes or it passes through apertures comparable to its wavelength; a change of medium gives refraction and a small aperture gives diffraction. Where light is blocked by an opaque object, the region with no light is the shadow — its length follows from simple similar-triangle geometry with the source's angle.",
+     "marks": [
+      "travels in straight lines",
+      "region with no light is the shadow"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Reflection is governed by $i = r$ with incident ray, normal and reflected ray in one plane. On a smooth finish the reflection is specular — one definite reflected direction — while a rough, matt surface scatters the light in many directions, which is diffuse reflection.",
+     "marks": [
+      "$i = r$",
+      "specular",
+      "diffuse reflection"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p3_1.png",
+       "alt": "Notes diagram — Laws of Reflection, Deviation and Rotating Mirrors",
+       "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "In vector form only the component normal to the mirror reverses; the parallel component is unchanged. With unit vectors along the incident ray, the normal and the reflected ray, this is $\\hat{R} = \\hat{I} - 2(\\hat{I}\\cdot\\hat{n})\\hat{n}$, the convenient way to find a reflected ray when the mirror's orientation is given in $\\hat{i}, \\hat{j}, \\hat{k}$ components.",
+     "marks": [
+      "only the component normal to the mirror reverses",
+      "convenient way to find a reflected ray"
+     ],
+     "page": 3
+    },
+    {
+     "text": "A ray is deviated by $\\delta = \\pi - 2\\theta$ at a mirror. Rotating the mirror (normal) by $\\phi$ rotates the reflected ray by $2\\phi$; rotating the incident ray by $\\alpha$ rotates it by $\\alpha$ the other way — combine separate rotations by superposition.",
+     "marks": [
+      "rotates the reflected ray by $2\\phi$",
+      "superposition"
+     ],
+     "page": 4
+    },
+    {
+     "text": "After two reflections from mirrors inclined at $\\theta$, the total deviation is $2\\theta$ (with a definite sense), independent of the first incidence angle — and the same independence holds for any even number of reflections. At $\\theta = 90^\\circ$ the ray makes a full U-turn.",
+     "marks": [
+      "independent of the first incidence angle",
+      "any even number of reflections"
+     ],
+     "page": 6
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "One or both mirrors of a two-mirror system are rotated by a small angle",
+     "move": "Use superposition: apply each mirror's rotation alone, doubling it for the reflected ray, then add the effects with their senses.",
+     "page": 6
+    }
+   ],
+   "remember": [
+    "Rotating the incident ray turns the reflected ray the opposite way; rotating the mirror turns it the same way, doubled.",
+    "Deviation at each hit uses signed incidence angles: successive clockwise deviations are $180^\\circ - 2\\beta$ with $\\beta$ signed."
+   ],
+   "subject": "Physics",
+   "topic": "Laws of Reflection, Deviation and Rotating Mirrors",
+   "title": "Only the normal component of the ray reverses",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+   "bankTopic": "Reflection of Light",
+   "pyqs": [
+    {
+     "qid": "ml8t8lf5",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbus4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0dx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xudy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4z54s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2u9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut1r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmjq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxn0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "maw5qf6v",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf12puz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflt02d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnx5spy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldoh9v63",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2u49i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxe5ew",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswr535",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxeduk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyeva3m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02lwba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d37nr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nu3czx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "l7ekxu7x",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta8r120",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdz3bkj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth49unq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8AEi8nmNnDCK1Q9GAa1klrhk0r2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Cqju81PF0bDbuTN4aK1klthl4b3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "THPFuQY3PFoxFTm35v1klunu0he",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "lLdDTLTDsxu0Nc7QbW1klulicnz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "OPFab0XbMFO7Q3wlGrjgy2xukf3w6c3o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YKEsJRNKW7UwrIaxg27k9k2k5hhxbsz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "f9JGzCf2YLp4B21UEXjgy2xukev2x02j",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "9QuDakUlkW8GXU2KsNZli",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KUdHNKvbxVETGrks1LdhS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MN01DbkP5GjCnyIIXPpuE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AU2GuC8Ye65dN1l",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm33ZP9NVEHhyWenl35Rp",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p76e8z",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "PJKzdsiV6Xy5Eyi0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4attx1i",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmh4tgw",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg0ymy4w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1y9sug",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "LKUoc372hiY6EZIb",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4i0m2CL34d4CxsWa",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Inclined Mirrors: Successive Reflections and Retracing": {
+   "chapter": "Reflection of Light",
+   "covered": true,
+   "given": "Physics · Reflection of Light",
+   "find": "Incidence angles fall in arithmetic progression",
+   "sources": [
+    {
+     "n": 1,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/5.png"
+    },
+    {
+     "n": 3,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/14.png"
+    },
+    {
+     "n": 5,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/16.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\beta_n = \\beta_1 - (n-1)\\theta",
+     "label": "Incidence angle at the nth reflection between mirrors inclined at θ",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\beta_1",
+     "meaning": "first angle of incidence (signed)"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle between the mirrors"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Between two mirrors inclined at $\\theta$, successive incidence angles fall in AP: $\\beta_n = \\beta_1 - (n-1)\\theta$. A negative $\\beta$ means the ray was moving away from the corner as it approached the point of incidence; $\\beta = -90^\\circ$ means the ray runs parallel to the mirror, so no further reflection is possible — keep generating AP terms only while $|\\beta_n| < 90^\\circ$.",
+     "source": 1
+    },
+    {
+     "text": "The same AP machinery gives the total deviation: add the signed deviation $180^\\circ \\mp 2\\beta_n$ at each hit, and reduce the total modulo $360^\\circ$ — a cumulative $560^\\circ$ clockwise, for instance, is a net $160^\\circ$ anticlockwise.",
+     "source": 2
+    },
+    {
+     "text": "Retracing means normal incidence at that hit: a ray that falls normally on a mirror retraces its path. So a condition like 'the ray retraces after the third reflection' becomes the single equation $\\beta_3 = \\beta_1 - 2\\theta = 0$, solved directly for the angle between the mirrors; likewise 'emerges parallel after four reflections' fixes $\\theta$ through the AP and the deviation sum.",
+     "source": 3
+    },
+    {
+     "text": "Images formed by one mirror become objects for the other, all lying on a circle centred at the mirrors' intersection, until an image falls behind the other mirror. The chain stops there: an image behind both mirrors can undergo no further reflection, and when the last two images coincide they are counted only once.",
+     "source": 4
+    },
+    {
+     "text": "For arbitrary angles the notes give an angular-coordinate algorithm: track each image's angular coordinate relative to its mirror, never letting it exceed $180^\\circ$; if the entries of the last row add up to $360^\\circ$, the images in that row coincide and count as a single image. This replaces the school rule $360^\\circ/\\theta$, which fails whenever $360^\\circ/\\theta$ is not an integer.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Between two mirrors inclined at $\\theta$, successive incidence angles fall in AP: $\\beta_n = \\beta_1 - (n-1)\\theta$. A negative $\\beta$ means the ray was moving away from the corner as it approached the point of incidence; $\\beta = -90^\\circ$ means the ray runs parallel to the mirror, so no further reflection is possible — keep generating AP terms only while $|\\beta_n| < 90^\\circ$.",
+     "marks": [
+      "successive incidence angles fall in AP",
+      "no further reflection is possible"
+     ],
+     "page": 4
+    },
+    {
+     "text": "The same AP machinery gives the total deviation: add the signed deviation $180^\\circ \\mp 2\\beta_n$ at each hit, and reduce the total modulo $360^\\circ$ — a cumulative $560^\\circ$ clockwise, for instance, is a net $160^\\circ$ anticlockwise.",
+     "marks": [
+      "reduce the total modulo $360^\\circ$"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p5_1.png",
+       "alt": "Notes diagram — Inclined Mirrors: Successive Reflections and Retracing",
+       "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "text": "Retracing means normal incidence at that hit: a ray that falls normally on a mirror retraces its path. So a condition like 'the ray retraces after the third reflection' becomes the single equation $\\beta_3 = \\beta_1 - 2\\theta = 0$, solved directly for the angle between the mirrors; likewise 'emerges parallel after four reflections' fixes $\\theta$ through the AP and the deviation sum.",
+     "marks": [
+      "normal incidence at that hit",
+      "retraces its path"
+     ],
+     "page": 6
+    },
+    {
+     "text": "Images formed by one mirror become objects for the other, all lying on a circle centred at the mirrors' intersection, until an image falls behind the other mirror. The chain stops there: an image behind both mirrors can undergo no further reflection, and when the last two images coincide they are counted only once.",
+     "marks": [
+      "all lying on a circle",
+      "counted only once"
+     ],
+     "page": 14
+    },
+    {
+     "text": "For arbitrary angles the notes give an angular-coordinate algorithm: track each image's angular coordinate relative to its mirror, never letting it exceed $180^\\circ$; if the entries of the last row add up to $360^\\circ$, the images in that row coincide and count as a single image. This replaces the school rule $360^\\circ/\\theta$, which fails whenever $360^\\circ/\\theta$ is not an integer.",
+     "marks": [
+      "angular-coordinate algorithm",
+      "fails whenever $360^\\circ/\\theta$ is not an integer"
+     ],
+     "page": 16
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Ray bouncing between two inclined infinite mirrors — find number of reflections or total deviation",
+     "move": "Run the AP $\\beta_n = \\beta_1 - (n-1)\\theta$ with signed $\\beta$ until $|\\beta_n|$ would exceed $90^\\circ$; add signed deviations $180^\\circ \\mp 2\\beta$ at each hit.",
+     "page": 5
+    },
+    {
+     "pattern": "Ray retraces its path after the nth reflection, or emerges parallel after n reflections — find the angle between the mirrors",
+     "move": "Retracing means normal incidence at that hit: set $\\beta_n = \\beta_1 - (n-1)\\theta = 0$ and solve for $\\theta$.",
+     "page": 6
+    }
+   ],
+   "remember": [
+    "Signed incidence angles matter between inclined mirrors: a negative $\\beta$ means the ray is heading away from the corner, and $-90^\\circ$ means it runs parallel to the mirror — no further reflection.",
+    "The $360^\\circ/\\theta$ image-count rule fails when $360^\\circ/\\theta$ is not an integer — use the angular-coordinate algorithm, and count coincident last-row images only once."
+   ],
+   "subject": "Physics",
+   "topic": "Inclined Mirrors: Successive Reflections and Retracing",
+   "title": "Incidence angles fall in arithmetic progression",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+   "bankTopic": "Reflection of Light",
+   "pyqs": [
+    {
+     "qid": "ml8t8lf5",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbus4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0dx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xudy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4z54s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2u9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut1r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmjq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxn0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "maw5qf6v",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf12puz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflt02d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnx5spy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldoh9v63",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2u49i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxe5ew",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswr535",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxeduk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyeva3m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02lwba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d37nr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nu3czx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "l7ekxu7x",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta8r120",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdz3bkj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth49unq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8AEi8nmNnDCK1Q9GAa1klrhk0r2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Cqju81PF0bDbuTN4aK1klthl4b3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "THPFuQY3PFoxFTm35v1klunu0he",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "lLdDTLTDsxu0Nc7QbW1klulicnz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "OPFab0XbMFO7Q3wlGrjgy2xukf3w6c3o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YKEsJRNKW7UwrIaxg27k9k2k5hhxbsz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "f9JGzCf2YLp4B21UEXjgy2xukev2x02j",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "9QuDakUlkW8GXU2KsNZli",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KUdHNKvbxVETGrks1LdhS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MN01DbkP5GjCnyIIXPpuE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AU2GuC8Ye65dN1l",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm33ZP9NVEHhyWenl35Rp",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p76e8z",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "PJKzdsiV6Xy5Eyi0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4attx1i",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmh4tgw",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg0ymy4w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1y9sug",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "LKUoc372hiY6EZIb",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4i0m2CL34d4CxsWa",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Plane Mirrors: Images, Image Velocity and Field of View": {
+   "chapter": "Reflection of Light",
+   "covered": true,
+   "given": "Physics · Reflection of Light",
+   "find": "The mirror is a window into image space",
+   "sources": [
+    {
+     "n": 1,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 2,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 3,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 4,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/10.png"
+    },
+    {
+     "n": 5,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/11.png"
+    },
+    {
+     "n": 6,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/13.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Objects and images are classified by the rays, not by material: divergent rays incident on a device come from a real object, convergent rays incident define a virtual object. The point need not be a material particle — an intermediate image formed by earlier processing is a perfectly good object, and for parallel rays from the Sun the object is real, at infinity.",
+     "source": 1
+    },
+    {
+     "text": "If the emergent rays diverge, the point they appear to diverge from is the virtual image — it cannot be caught on a screen, but it can be seen and photographed like any real object. If the emergent rays converge, their meeting point is the real image, which can be obtained on a screen placed there. By the principle of optical reversibility, object and image can always be swapped and the ray diagram stays valid.",
+     "source": 2
+    },
+    {
+     "text": "A plane mirror puts the image as far behind it as the object is in front, swapping real $\\leftrightarrow$ virtual. The image of a real object is virtual, erect and longitudinally inverted; only a small portion of the mirror near the eye's line is actually involved in forming the image a given observer sees.",
+     "source": 3
+    },
+    {
+     "text": "Because object and image are equidistant from the mirror, the perpendicular component of image velocity is the negative of the object's, while the component parallel to the mirror is the same. If the mirror itself moves, solve the image velocity in the mirror's frame first, then convert to the ground frame.",
+     "source": 4
+    },
+    {
+     "text": "Not every image formed in a mirror is visible from every position: the field of view of an image is the region of space from which an observer can actually receive its reflected light, found by tracing rays from the object to the extremities of the mirror and following the reflected rays. For an extended object, take the fields of view of its extreme points and intersect them — only in the common region is the whole object visible.",
+     "source": 5
+    },
+    {
+     "text": "Treating the mirror as a window into image space and using reversibility (the image of the eye must be visible from a point for that point to be visible to the eye), similar triangles give the classic result: to see your full body you need a mirror of height $h/2$, placed with its ends at the midpoints between the eyes and the head and feet.",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "Objects and images are classified by the rays, not by material: divergent rays incident on a device come from a real object, convergent rays incident define a virtual object. The point need not be a material particle — an intermediate image formed by earlier processing is a perfectly good object, and for parallel rays from the Sun the object is real, at infinity.",
+     "marks": [
+      "classified by the rays, not by material",
+      "convergent rays incident define a virtual object"
+     ],
+     "page": 7
+    },
+    {
+     "text": "If the emergent rays diverge, the point they appear to diverge from is the virtual image — it cannot be caught on a screen, but it can be seen and photographed like any real object. If the emergent rays converge, their meeting point is the real image, which can be obtained on a screen placed there. By the principle of optical reversibility, object and image can always be swapped and the ray diagram stays valid.",
+     "marks": [
+      "cannot be caught on a screen",
+      "object and image can always be swapped"
+     ],
+     "page": 8
+    },
+    {
+     "text": "A plane mirror puts the image as far behind it as the object is in front, swapping real $\\leftrightarrow$ virtual. The image of a real object is virtual, erect and longitudinally inverted; only a small portion of the mirror near the eye's line is actually involved in forming the image a given observer sees.",
+     "marks": [
+      "as far behind it as the object is in front",
+      "longitudinally inverted"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p9_1.png",
+       "alt": "Notes diagram — Plane Mirrors: Images, Image Velocity and Field of View",
+       "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    },
+    {
+     "text": "Because object and image are equidistant from the mirror, the perpendicular component of image velocity is the negative of the object's, while the component parallel to the mirror is the same. If the mirror itself moves, solve the image velocity in the mirror's frame first, then convert to the ground frame.",
+     "marks": [
+      "perpendicular component of image velocity is the negative",
+      "solve the image velocity in the mirror's frame first"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Not every image formed in a mirror is visible from every position: the field of view of an image is the region of space from which an observer can actually receive its reflected light, found by tracing rays from the object to the extremities of the mirror and following the reflected rays. For an extended object, take the fields of view of its extreme points and intersect them — only in the common region is the whole object visible.",
+     "marks": [
+      "field of view of an image",
+      "intersect them"
+     ],
+     "page": 11,
+     "figures": [
+      {
+       "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p11_1.png",
+       "alt": "Notes diagram — Plane Mirrors: Images, Image Velocity and Field of View",
+       "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.11",
+       "page": 11
+      }
+     ]
+    },
+    {
+     "text": "Treating the mirror as a window into image space and using reversibility (the image of the eye must be visible from a point for that point to be visible to the eye), similar triangles give the classic result: to see your full body you need a mirror of height $h/2$, placed with its ends at the midpoints between the eyes and the head and feet.",
+     "marks": [
+      "window into image space",
+      "mirror of height $h/2$"
+     ],
+     "page": 13
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Field of view, visible region, or minimum mirror size (e.g. mirror to see your full body)",
+     "move": "Treat the mirror as a window into image space: join the eye (or image) to the mirror's extremities, use similar triangles — full body needs a mirror of height $h/2$.",
+     "page": 13
+    },
+    {
+     "pattern": "Velocity of the image of a projectile about to hit an inclined plane mirror",
+     "move": "Take components normal and parallel to the mirror just before impact: reverse the normal component of the object's velocity, keep the parallel component, and recombine.",
+     "page": 10
+    }
+   ],
+   "remember": [
+    "If the mirror itself moves, solve the image velocity in the mirror's frame first, then convert to the ground frame.",
+    "A virtual image cannot be caught on a screen, but it can be seen and photographed — 'virtual' does not mean 'not really there'."
+   ],
+   "subject": "Physics",
+   "topic": "Plane Mirrors: Images, Image Velocity and Field of View",
+   "title": "The mirror is a window into image space",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+   "bankTopic": "Reflection of Light",
+   "pyqs": [
+    {
+     "qid": "ml8t8lf5",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbus4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0dx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xudy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4z54s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2u9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut1r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmjq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxn0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "maw5qf6v",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf12puz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflt02d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnx5spy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldoh9v63",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2u49i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxe5ew",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswr535",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxeduk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyeva3m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02lwba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d37nr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nu3czx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "l7ekxu7x",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta8r120",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdz3bkj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth49unq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8AEi8nmNnDCK1Q9GAa1klrhk0r2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Cqju81PF0bDbuTN4aK1klthl4b3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "THPFuQY3PFoxFTm35v1klunu0he",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "lLdDTLTDsxu0Nc7QbW1klulicnz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "OPFab0XbMFO7Q3wlGrjgy2xukf3w6c3o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YKEsJRNKW7UwrIaxg27k9k2k5hhxbsz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "f9JGzCf2YLp4B21UEXjgy2xukev2x02j",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "9QuDakUlkW8GXU2KsNZli",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KUdHNKvbxVETGrks1LdhS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MN01DbkP5GjCnyIIXPpuE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AU2GuC8Ye65dN1l",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm33ZP9NVEHhyWenl35Rp",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p76e8z",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "PJKzdsiV6Xy5Eyi0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4attx1i",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmh4tgw",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg0ymy4w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1y9sug",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "LKUoc372hiY6EZIb",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4i0m2CL34d4CxsWa",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Spherical Mirrors: Focus, Aberration and the Mirror Formula": {
+   "chapter": "Reflection of Light",
+   "covered": true,
+   "given": "Physics · Reflection of Light",
+   "find": "Paraxial rays focus at R/2; marginal rays do not",
+   "sources": [
+    {
+     "n": 1,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 2,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/19.png"
+    },
+    {
+     "n": 3,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 4,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/21.png"
+    },
+    {
+     "n": 5,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/22.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "x = r - \\frac{r}{2}\\sec\\theta",
+     "label": "Focal distance of a ray incident at angle θ on a spherical mirror",
+     "source": 1
+    },
+    {
+     "tex": "\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}",
+     "label": "Mirror formula (Cartesian sign convention, pole as origin)",
+     "source": 3
+    },
+    {
+     "tex": "m = -\\frac{v}{u}",
+     "label": "Transverse magnification of a mirror",
+     "source": 4
+    },
+    {
+     "tex": "xy = f^2",
+     "label": "Newton's formula — distances measured from the focus",
+     "source": 4
+    },
+    {
+     "tex": "m = -\\frac{f}{x} = -\\frac{y}{f}",
+     "label": "Magnification in Newtonian form",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "r",
+     "meaning": "radius of curvature"
+    },
+    {
+     "symbol": "x",
+     "meaning": "focal distance for that ray"
+    },
+    {
+     "symbol": "f",
+     "meaning": "focal length"
+    },
+    {
+     "symbol": "u",
+     "meaning": "object coordinate"
+    },
+    {
+     "symbol": "v",
+     "meaning": "image coordinate"
+    },
+    {
+     "symbol": "m",
+     "meaning": "image height / object height, negative if inverted"
+    },
+    {
+     "symbol": "y",
+     "meaning": "image distance from focus"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A spherical mirror is a portion cut from a sphere: its centre is the centre of curvature $C$, the midpoint of the mirror is the pole $P$, and the line through them is the principal axis. The aperture is the diameter of the mirror's face, and the whole sharp-image theory assumes a small aperture, $d \\ll R$.",
+     "source": 1
+    },
+    {
+     "text": "Rays close to the principal axis and making small incidence angles are paraxial rays; rays far from the axis are marginal rays. Working out where a ray incident at angle $\\theta$ crosses the axis gives a focal distance that depends on $\\theta$; only in the paraxial limit, $\\sec\\theta \\approx 1$, does it settle to the single value $f = R/2$.",
+     "source": 1
+    },
+    {
+     "text": "A spherical mirror has a sharp focus only for paraxial rays: marginal rays focus nearer the pole, and that spread is spherical aberration. A plane through the focus perpendicular to the axis is the focal plane: an oblique parallel beam does not focus at the focus but at a secondary focus in this plane, located by sending the ray through the centre of curvature out to the focal plane.",
+     "source": 2
+    },
+    {
+     "text": "JEE work always uses the New Cartesian sign convention: coordinates are measured from the pole, distances against the incident light are negative, so for a concave mirror $f$ and $R$ are negative. Similar triangles on the two standard rays (parallel ray through the focus, focal ray out parallel) give the mirror formula $\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$, and the transverse magnification is $m = -v/u$, negative for an inverted image.",
+     "source": 3
+    },
+    {
+     "text": "Measuring distances $x, y$ from the focus instead gives Newton's $xy = f^2$: $x$ and $y$ must always have the same sign, so object and image always lie on the same side of the focus. The magnification becomes $m = -f/x = -y/f$, which turns most mirror sums into mental calculation. The nature tables for concave and convex mirrors — which combinations of real/virtual object give real/virtual, erect/inverted images — can all be read off the $1/v$ versus $1/u$ straight line of negative slope.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A spherical mirror is a portion cut from a sphere: its centre is the centre of curvature $C$, the midpoint of the mirror is the pole $P$, and the line through them is the principal axis. The aperture is the diameter of the mirror's face, and the whole sharp-image theory assumes a small aperture, $d \\ll R$.",
+     "marks": [
+      "portion cut from a sphere",
+      "small aperture"
+     ],
+     "page": 18
+    },
+    {
+     "text": "Rays close to the principal axis and making small incidence angles are paraxial rays; rays far from the axis are marginal rays. Working out where a ray incident at angle $\\theta$ crosses the axis gives a focal distance that depends on $\\theta$; only in the paraxial limit, $\\sec\\theta \\approx 1$, does it settle to the single value $f = R/2$.",
+     "marks": [
+      "paraxial rays",
+      "$f = R/2$"
+     ],
+     "page": 18
+    },
+    {
+     "text": "A spherical mirror has a sharp focus only for paraxial rays: marginal rays focus nearer the pole, and that spread is spherical aberration. A plane through the focus perpendicular to the axis is the focal plane: an oblique parallel beam does not focus at the focus but at a secondary focus in this plane, located by sending the ray through the centre of curvature out to the focal plane.",
+     "marks": [
+      "spherical aberration",
+      "secondary focus in this plane"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p19_1.png",
+       "alt": "Notes diagram — Spherical Mirrors: Focus, Aberration and the Mirror Formula",
+       "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    },
+    {
+     "text": "JEE work always uses the New Cartesian sign convention: coordinates are measured from the pole, distances against the incident light are negative, so for a concave mirror $f$ and $R$ are negative. Similar triangles on the two standard rays (parallel ray through the focus, focal ray out parallel) give the mirror formula $\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$, and the transverse magnification is $m = -v/u$, negative for an inverted image.",
+     "marks": [
+      "New Cartesian sign convention",
+      "negative for an inverted image"
+     ],
+     "page": 20
+    },
+    {
+     "text": "Measuring distances $x, y$ from the focus instead gives Newton's $xy = f^2$: $x$ and $y$ must always have the same sign, so object and image always lie on the same side of the focus. The magnification becomes $m = -f/x = -y/f$, which turns most mirror sums into mental calculation. The nature tables for concave and convex mirrors — which combinations of real/virtual object give real/virtual, erect/inverted images — can all be read off the $1/v$ versus $1/u$ straight line of negative slope.",
+     "marks": [
+      "Newton's $xy = f^2$",
+      "mental calculation"
+     ],
+     "page": 21,
+     "figures": [
+      {
+       "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p21_1.png",
+       "alt": "Notes diagram — Spherical Mirrors: Focus, Aberration and the Mirror Formula",
+       "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.21",
+       "page": 21
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "Newton's Shortcut",
+    "lines": [
+     "Measure from the focus, not the pole: xy = f²",
+     "m = −f/x = −y/f — most mirror sums become mental calculation"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Image size and orientation given, mirror type and object distance asked (e.g. erect, diminished image of a real object)",
+     "move": "Read the nature table backwards to fix the mirror and the sign of $f$ (erect + diminished for a real object means convex, $f > 0$), then solve mirror formula with $m = -v/u$ together.",
+     "page": 22
+    }
+   ],
+   "remember": [
+    "Cartesian signs decide everything: for a concave mirror $f$ and $R$ are negative; $u < 0$ is a real object, $v < 0$ a real image, $v > 0$ a virtual image.",
+    "The mirror formula assumes paraxial rays and a small aperture — a wide-aperture spherical mirror has no single focus at all."
+   ],
+   "subject": "Physics",
+   "topic": "Spherical Mirrors: Focus, Aberration and the Mirror Formula",
+   "title": "Paraxial rays focus at R/2; marginal rays do not",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+   "bankTopic": "Reflection of Light",
+   "pyqs": [
+    {
+     "qid": "ml8t8lf5",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbus4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0dx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xudy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4z54s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2u9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut1r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmjq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxn0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "maw5qf6v",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf12puz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflt02d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnx5spy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldoh9v63",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2u49i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxe5ew",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswr535",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxeduk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyeva3m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02lwba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d37nr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nu3czx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "l7ekxu7x",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta8r120",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdz3bkj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth49unq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8AEi8nmNnDCK1Q9GAa1klrhk0r2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Cqju81PF0bDbuTN4aK1klthl4b3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "THPFuQY3PFoxFTm35v1klunu0he",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "lLdDTLTDsxu0Nc7QbW1klulicnz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "OPFab0XbMFO7Q3wlGrjgy2xukf3w6c3o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YKEsJRNKW7UwrIaxg27k9k2k5hhxbsz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "f9JGzCf2YLp4B21UEXjgy2xukev2x02j",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "9QuDakUlkW8GXU2KsNZli",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KUdHNKvbxVETGrks1LdhS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MN01DbkP5GjCnyIIXPpuE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AU2GuC8Ye65dN1l",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm33ZP9NVEHhyWenl35Rp",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p76e8z",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "PJKzdsiV6Xy5Eyi0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4attx1i",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmh4tgw",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg0ymy4w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1y9sug",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "LKUoc372hiY6EZIb",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4i0m2CL34d4CxsWa",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Longitudinal Magnification, Image Velocity and Split Mirrors": {
+   "chapter": "Reflection of Light",
+   "covered": true,
+   "given": "Physics · Reflection of Light",
+   "find": "Along the axis, magnification squares — and splits change nothing",
+   "sources": [
+    {
+     "n": 1,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/25.png"
+    },
+    {
+     "n": 2,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/26.png"
+    },
+    {
+     "n": 3,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/27.png"
+    },
+    {
+     "n": 4,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/29.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "m_L = -m^2 = -\\frac{v^2}{u^2} = -\\frac{f^2}{x^2} = -\\frac{y^2}{f^2}",
+     "label": "Longitudinal magnification for a small axial object",
+     "source": 1
+    },
+    {
+     "tex": "V_L = m_L U_L, \\qquad V_T = mU_T + \\frac{h_o}{f}m^2 U_L",
+     "label": "Longitudinal and transverse image velocity",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "m_L",
+     "meaning": "image span / object span along the axis"
+    },
+    {
+     "symbol": "U_L, U_T",
+     "meaning": "object velocity components"
+    },
+    {
+     "symbol": "V_L, V_T",
+     "meaning": "image velocity components along and across the axis"
+    },
+    {
+     "symbol": "h_o",
+     "meaning": "object height above the axis"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For a small object lying along the principal axis, the longitudinal magnification is $m_L = -m^2$: the image span is the transverse magnification squared, and the negative sign records that an axial image is always longitudinally inverted. For an object whose length is comparable to $f$ this shortcut fails badly — locate each end separately with the mirror formula, as the notes' worked example shows a large error when the small-object assumption is stretched.",
+     "source": 1
+    },
+    {
+     "text": "Differentiating Newton's formula gives the image velocities: the longitudinal component is $V_L = m_L U_L$, while the transverse component picks up an extra term from the object's axial motion, $V_T = mU_T + \\frac{h_o}{f}m^2 U_L$ — an object moving along the axis drags the image tip sideways whenever the tip is off the axis. Signs follow the convention that velocity along the incident light is positive.",
+     "source": 2
+    },
+    {
+     "text": "Splitting a mirror changes nothing about image position or size — each piece acts as the full mirror; the images are only dimmer, and separated pieces give separated images. Each piece still receives rays and locates the image by the same two-ray construction; it simply collects less light, and if the pieces are displaced, their principal axes are displaced too, so the images separate by the geometry of the pieces.",
+     "source": 3
+    },
+    {
+     "text": "Autocollimation — the image forming at the object itself — is achieved with a single reflector in exactly two ways. In ray reversal the rays fall normally on the mirror and retrace, which means the intermediate image sits at the centre of curvature; in ray exchange a ray below the axis returns along the ray above it and vice versa, with the intermediate image at the pole. These two conditions generate the possible spacings in mirror-system autocollimation problems.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "For a small object lying along the principal axis, the longitudinal magnification is $m_L = -m^2$: the image span is the transverse magnification squared, and the negative sign records that an axial image is always longitudinally inverted. For an object whose length is comparable to $f$ this shortcut fails badly — locate each end separately with the mirror formula, as the notes' worked example shows a large error when the small-object assumption is stretched.",
+     "marks": [
+      "$m_L = -m^2$",
+      "locate each end separately"
+     ],
+     "page": 25,
+     "figures": [
+      {
+       "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p25_1.png",
+       "alt": "Notes diagram — Longitudinal Magnification, Image Velocity and Split Mirrors",
+       "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.25",
+       "page": 25
+      }
+     ]
+    },
+    {
+     "text": "Differentiating Newton's formula gives the image velocities: the longitudinal component is $V_L = m_L U_L$, while the transverse component picks up an extra term from the object's axial motion, $V_T = mU_T + \\frac{h_o}{f}m^2 U_L$ — an object moving along the axis drags the image tip sideways whenever the tip is off the axis. Signs follow the convention that velocity along the incident light is positive.",
+     "marks": [
+      "extra term from the object's axial motion"
+     ],
+     "page": 26,
+     "figures": [
+      {
+       "src": "/diagrams/60_REFLECTION_OF_LIGHT_NOTES_T25J1_min/p26_1.png",
+       "alt": "Notes diagram — Longitudinal Magnification, Image Velocity and Split Mirrors",
+       "title": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf · p.26",
+       "page": 26
+      }
+     ]
+    },
+    {
+     "text": "Splitting a mirror changes nothing about image position or size — each piece acts as the full mirror; the images are only dimmer, and separated pieces give separated images. Each piece still receives rays and locates the image by the same two-ray construction; it simply collects less light, and if the pieces are displaced, their principal axes are displaced too, so the images separate by the geometry of the pieces.",
+     "marks": [
+      "each piece acts as the full mirror",
+      "images are only dimmer"
+     ],
+     "page": 27
+    },
+    {
+     "text": "Autocollimation — the image forming at the object itself — is achieved with a single reflector in exactly two ways. In ray reversal the rays fall normally on the mirror and retrace, which means the intermediate image sits at the centre of curvature; in ray exchange a ray below the axis returns along the ray above it and vice versa, with the intermediate image at the pole. These two conditions generate the possible spacings in mirror-system autocollimation problems.",
+     "marks": [
+      "image forming at the object itself",
+      "ray reversal",
+      "ray exchange"
+     ],
+     "page": 29
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Axial or L-shaped object, or an object moving along/across the axis — image span, shape or velocity",
+     "move": "Work in Newtonian coordinates: $y = f^2/x$, $m_L = -y/x$; differentiate $xy = f^2$ for velocities. For an object not small against $f$, image each end separately instead of using $m_L = -m^2$.",
+     "page": 26
+    }
+   ],
+   "remember": [
+    "Splitting a mirror changes nothing about image position or size — each piece acts as the full mirror; the images are only dimmer, and separated pieces give separated images.",
+    "$m_L = -m^2$ is only for objects small compared with $f$; for a long axial object, image the two ends separately."
+   ],
+   "subject": "Physics",
+   "topic": "Longitudinal Magnification, Image Velocity and Split Mirrors",
+   "title": "Along the axis, magnification squares — and splits change nothing",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+   "bankTopic": "Reflection of Light",
+   "pyqs": [
+    {
+     "qid": "ml8t8lf5",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbus4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0dx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xudy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4z54s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2u9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut1r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmjq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxn0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "maw5qf6v",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf12puz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflt02d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnx5spy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldoh9v63",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2u49i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxe5ew",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswr535",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxeduk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyeva3m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02lwba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d37nr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nu3czx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "l7ekxu7x",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta8r120",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdz3bkj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth49unq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8AEi8nmNnDCK1Q9GAa1klrhk0r2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Cqju81PF0bDbuTN4aK1klthl4b3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "THPFuQY3PFoxFTm35v1klunu0he",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "lLdDTLTDsxu0Nc7QbW1klulicnz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "OPFab0XbMFO7Q3wlGrjgy2xukf3w6c3o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YKEsJRNKW7UwrIaxg27k9k2k5hhxbsz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "f9JGzCf2YLp4B21UEXjgy2xukev2x02j",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "9QuDakUlkW8GXU2KsNZli",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KUdHNKvbxVETGrks1LdhS",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MN01DbkP5GjCnyIIXPpuE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AU2GuC8Ye65dN1l",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm33ZP9NVEHhyWenl35Rp",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p76e8z",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "PJKzdsiV6Xy5Eyi0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4attx1i",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmh4tgw",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg0ymy4w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1y9sug",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "LKUoc372hiY6EZIb",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4i0m2CL34d4CxsWa",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

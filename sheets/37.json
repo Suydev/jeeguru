@@ -1,0 +1,5254 @@
+{
+ "chapter": {
+  "chapter": "Thermodynamics (First Law)",
+  "covered": true,
+  "given": "Physics · Thermodynamics (First Law)",
+  "find": "Polytropic Processes and the First Law",
+  "sources": [
+   {
+    "n": 1,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 6,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 7,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 8,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 9,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 10,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 11,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 12,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/17.png"
+   },
+   {
+    "n": 13,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/18.png"
+   },
+   {
+    "n": 14,
+    "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/19.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "dW = P\\,dV",
+    "label": "Work done by a gas",
+    "source": 1
+   },
+   {
+    "tex": "PV^{x} = \\text{const} \\equiv TV^{x-1} = \\text{const} \\equiv PT^{\\frac{x}{1-x}} = \\text{const}",
+    "label": "Polytropic process, three equivalent forms",
+    "source": 1
+   },
+   {
+    "tex": "\\Delta Q = \\Delta U + \\Delta W",
+    "label": "First law of thermodynamics",
+    "source": 5
+   },
+   {
+    "tex": "\\Omega = \\frac{1}{n}\\frac{dW}{dT} = \\frac{R}{1-x}",
+    "label": "Molar specific work of a polytropic process",
+    "source": 3
+   },
+   {
+    "tex": "\\Delta W = n\\Omega\\Delta T = \\frac{nR}{1-x}\\Delta T",
+    "label": "Work in a polytropic process",
+    "source": 3
+   },
+   {
+    "tex": "C_x = \\frac{f}{2}R + \\frac{R}{1-x} = \\frac{R}{\\gamma - 1} + \\frac{R}{1-x}",
+    "label": "Molar specific heat of a polytropic process",
+    "source": 9
+   },
+   {
+    "tex": "\\frac{\\Delta U}{\\Delta W} = \\frac{f}{2}(1-x)",
+    "label": "Split of energy in a polytropic process",
+    "source": 9
+   },
+   {
+    "tex": "\\Delta W = nRT\\ln\\frac{V_f}{V_i} = nRT\\ln\\frac{P_i}{P_f}",
+    "label": "Work in an isothermal process",
+    "source": 7
+   },
+   {
+    "tex": "PV^{\\gamma} = C, \\quad TV^{\\gamma - 1} = C, \\quad PT^{\\frac{\\gamma}{1-\\gamma}} = C",
+    "label": "Adiabatic process equations",
+    "source": 10
+   },
+   {
+    "tex": "\\Delta U = \\frac{P_f V_f - P_i V_i}{\\gamma - 1} = -\\Delta W",
+    "label": "Adiabatic change in internal energy",
+    "source": 10
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "P",
+    "meaning": "gas pressure"
+   },
+   {
+    "symbol": "V",
+    "meaning": "volume"
+   },
+   {
+    "symbol": "x",
+    "meaning": "polytropic coefficient"
+   },
+   {
+    "symbol": "\\Delta Q",
+    "meaning": "heat supplied to the system"
+   },
+   {
+    "symbol": "\\Delta U",
+    "meaning": "change in internal energy"
+   },
+   {
+    "symbol": "\\Delta W",
+    "meaning": "work done by the system"
+   },
+   {
+    "symbol": "\\Omega",
+    "meaning": "work per mole per unit rise in temperature"
+   },
+   {
+    "symbol": "n",
+    "meaning": "moles"
+   },
+   {
+    "symbol": "\\gamma",
+    "meaning": "Cp/Cv"
+   },
+   {
+    "symbol": "f",
+    "meaning": "degrees of freedom"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Work done by a gas is built patch by patch: $dW = P\\,dV$. One family covers almost every process: $PV^x = \\text{const}$, with $x=0$ isobaric, $x=1$ isothermal, $x=\\infty$ isochoric, $x=\\gamma$ adiabatic and $x=-1$ constant collision frequency.",
+    "source": 1
+   },
+   {
+    "text": "First law: heat supplied = work done by the system + rise in its internal energy, $\\Delta Q = \\Delta U + \\Delta W$. Fix exactly what the system is first — gas alone, gas + spring, or gas + piston + spring — because $U$ then includes spring potential energy and piston gravitational potential energy too.",
+    "source": 5
+   },
+   {
+    "text": "For any polytropic process the work per mole per unit temperature rise is constant: $\\Omega = \\frac{R}{1-x}$, so $\\Delta W = n\\Omega\\Delta T$ without integrating. The molar heat is then $C_x = C_V + \\Omega$, the first law written for one mole per unit rise in temperature.",
+    "source": 8
+   },
+   {
+    "text": "The special processes are just $C_x$ at special $x$: isochoric $\\Delta W = 0$; isobaric $\\Delta W = nR\\Delta T$; isothermal $\\Delta U = 0$; adiabatic $\\Delta Q = 0$, which forces $C_x = 0$ and hence $x = \\gamma$.",
+    "source": 10
+   },
+   {
+    "text": "Non-polytropic curves can turn inside the process. At an interior maximum or minimum of $T$ the curve is tangent to an isotherm; at a heat-reversal point it is tangent to an adiabat. In free expansion $\\Delta Q = \\Delta W = \\Delta U = 0$ — it is simultaneously adiabatic and isothermal.",
+    "source": 12
+   }
+  ],
+  "core": [
+   {
+    "text": "Work done by a gas is built patch by patch: $dW = P\\,dV$. One family covers almost every process: $PV^x = \\text{const}$, with $x=0$ isobaric, $x=1$ isothermal, $x=\\infty$ isochoric, $x=\\gamma$ adiabatic and $x=-1$ constant collision frequency.",
+    "marks": [
+     "$dW = P\\,dV$",
+     "$PV^x = \\text{const}$"
+    ],
+    "page": 1
+   },
+   {
+    "text": "First law: heat supplied = work done by the system + rise in its internal energy, $\\Delta Q = \\Delta U + \\Delta W$. Fix exactly what the system is first — gas alone, gas + spring, or gas + piston + spring — because $U$ then includes spring potential energy and piston gravitational potential energy too.",
+    "marks": [
+     "$\\Delta Q = \\Delta U + \\Delta W$",
+     "Fix exactly what the system is first"
+    ],
+    "page": 5
+   },
+   {
+    "text": "For any polytropic process the work per mole per unit temperature rise is constant: $\\Omega = \\frac{R}{1-x}$, so $\\Delta W = n\\Omega\\Delta T$ without integrating. The molar heat is then $C_x = C_V + \\Omega$, the first law written for one mole per unit rise in temperature.",
+    "marks": [
+     "$\\Omega = \\frac{R}{1-x}$",
+     "$C_x = C_V + \\Omega$"
+    ],
+    "page": 9
+   },
+   {
+    "text": "The special processes are just $C_x$ at special $x$: isochoric $\\Delta W = 0$; isobaric $\\Delta W = nR\\Delta T$; isothermal $\\Delta U = 0$; adiabatic $\\Delta Q = 0$, which forces $C_x = 0$ and hence $x = \\gamma$.",
+    "marks": [
+     "adiabatic $\\Delta Q = 0$",
+     "$x = \\gamma$"
+    ],
+    "page": 11
+   },
+   {
+    "text": "Non-polytropic curves can turn inside the process. At an interior maximum or minimum of $T$ the curve is tangent to an isotherm; at a heat-reversal point it is tangent to an adiabat. In free expansion $\\Delta Q = \\Delta W = \\Delta U = 0$ — it is simultaneously adiabatic and isothermal.",
+    "marks": [
+     "tangent to an isotherm",
+     "simultaneously adiabatic and isothermal"
+    ],
+    "page": 17
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Maximum / minimum T: slope of process = slope of isotherm, dP/dV = -P/V",
+    "Heat reversal: slope of process = slope of adiabat, dP/dV = -γP/V"
+   ],
+   "title": "Two Tangent Tests"
+  },
+  "patterns": [
+   {
+    "pattern": "A hidden condition is held constant, e.g. collision frequency, and the polytropic coefficient is asked",
+    "move": "Write the condition using $\\eta \\propto 1/V$ and $\\bar{v} \\propto \\sqrt{T}$, recast it as $TV^{x-1} = \\text{const}$ and read off $x$ (constant collision frequency gives $x = -1$).",
+    "page": 2
+   },
+   {
+    "pattern": "Gas under a piston connected to a spring, heated in vacuum — is the process polytropic, and what is the work?",
+    "move": "Write pressure at piston height $y$, $P = ky/A$, giving $PV^{-1} = \\text{const}$, so $x = -1$; then use $\\Delta W = n\\Omega\\Delta T$ with $\\Omega = R/2$, or integrate $dW = P\\,dV$ directly.",
+    "page": 4
+   },
+   {
+    "pattern": "Spring + piston + gas taken as one system, heat asked after the piston rises",
+    "move": "Add every internal energy: $\\Delta U_{gas} = \\frac{f}{2}\\Delta(PV)$, piston $mgL$, spring $\\frac{1}{2}kL^2$; the system's only work is against the constant atmosphere, $\\Delta W = p_0 AL$; then $\\Delta Q = \\Delta U + \\Delta W$.",
+    "page": 6
+   },
+   {
+    "pattern": "Multi-leg path on a P–V diagram (isochoric cooling, then isobaric expansion back to the starting temperature)",
+    "move": "Net temperature change is zero, so $\\Delta U = 0$ and $\\Delta Q = \\Delta W$ = area under the P–V graph.",
+    "page": 14
+   },
+   {
+    "pattern": "Straight-line P–V process A to B, point of maximum temperature asked",
+    "move": "Write the line equation, set its slope equal to the isotherm slope $-P/V$, solve the two equations together, then $T_{max} = PV/nR$.",
+    "page": 18
+   },
+   {
+    "pattern": "Straight-line P–V process, heat-reversal point and heat absorbed up to it asked",
+    "move": "Set the line's slope equal to the adiabat slope $-\\gamma P/V$ to locate the point; heat up to it is $\\Delta U + \\Delta W$ with $\\Delta W$ as the trapezium area under the line.",
+    "page": 19
+   }
+  ],
+  "remember": [
+   "The $\\Omega$ formula is useless for an isothermal process: $x = 1$ and $\\Delta T = 0$ give a 0/0 form — integrate $dW = P\\,dV$ directly instead.",
+   "Equal initial and final temperatures do not make a process isothermal — in between, the temperature may be something else.",
+   "All polytropic processes are monotonic: maximum and minimum of P, T, V, Q, U or W occur only at the end points, never in between.",
+   "Never use $PV^\\gamma = C$ in an irreversible adiabatic process (sudden removal of weights, free expansion); it holds only for reversible processes.",
+   "Work done by the piston on the gas is the negative of work done by the gas on the piston — fix the system and the sign convention before writing the first law."
+  ],
+  "subject": "Physics",
+  "topic": "First Law and Polytropics",
+  "title": "Polytropic Processes and the First Law",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Work Done by a Gas and Polytropic Processes",
+    "title": "One family PV^x = const generates almost every standard process",
+    "counts": {
+     "core": 6,
+     "formulas": 4,
+     "patterns": 3,
+     "remember": 1
+    },
+    "pyqCount": 124
+   },
+   {
+    "name": "The First Law and Choosing the System",
+    "title": "Fix exactly what the system is before writing ΔQ = ΔU + ΔW",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 35
+   },
+   {
+    "name": "Molar Heat of a Polytropic Process",
+    "title": "C_x = C_V + Ω: the first law written per mole per degree",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 124
+   },
+   {
+    "name": "The Four Special Processes",
+    "title": "Isochoric, isobaric, isothermal, adiabatic — C_x at special x",
+    "counts": {
+     "core": 6,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 124
+   },
+   {
+    "name": "Non-Polytropic Processes: Temperature Extrema and Heat Reversal",
+    "title": "Inside a general process, T can peak and heat can change direction",
+    "counts": {
+     "core": 4,
+     "formulas": 0,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 124
+   },
+   {
+    "name": "Irreversible Adiabatic Processes and Free Expansion",
+    "title": "No PV^γ here: work comes from the external agent, not the curve",
+    "counts": {
+     "core": 4,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 124
+   },
+   {
+    "name": "Isenthalpic Throttling: The Joule–Thomson Effect",
+    "title": "Through a porous plug, U + PV — not U — stays constant",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Work Done by a Gas and Polytropic Processes": {
+   "chapter": "Thermodynamics (First Law)",
+   "covered": true,
+   "given": "Physics · Thermodynamics (First Law)",
+   "find": "One family PV^x = const generates almost every standard process",
+   "sources": [
+    {
+     "n": 1,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/4.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "dW = P\\,dV",
+     "label": "Work done by a gas",
+     "source": 1
+    },
+    {
+     "tex": "PV^{x} = \\text{const} \\equiv TV^{x-1} = \\text{const} \\equiv PT^{\\frac{x}{1-x}} = \\text{const}",
+     "label": "Polytropic process, three equivalent forms",
+     "source": 1
+    },
+    {
+     "tex": "\\Omega = \\frac{1}{n}\\frac{dW}{dT} = \\frac{R}{1-x}",
+     "label": "Molar specific work of a polytropic process",
+     "source": 3
+    },
+    {
+     "tex": "\\Delta W = n\\Omega\\Delta T = \\frac{nR}{1-x}\\Delta T",
+     "label": "Work in a polytropic process",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "P",
+     "meaning": "gas pressure"
+    },
+    {
+     "symbol": "V",
+     "meaning": "volume"
+    },
+    {
+     "symbol": "x",
+     "meaning": "polytropic coefficient"
+    },
+    {
+     "symbol": "\\Omega",
+     "meaning": "work per mole per unit rise in temperature"
+    },
+    {
+     "symbol": "n",
+     "meaning": "moles"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Work done by a gas is built patch by patch: $dW = P\\,dV$. One family covers almost every process: $PV^x = \\text{const}$, with $x=0$ isobaric, $x=1$ isothermal, $x=\\infty$ isochoric, $x=\\gamma$ adiabatic and $x=-1$ constant collision frequency.",
+     "source": 1
+    },
+    {
+     "text": "The work formula comes from summing over the boundary: consider a patch of area $A_i$ displaced by $ds_i$; the work on that patch is $PA_i\\,ds_i = P\\,dV_i$ where $dV_i$ is the volume swept by the patch, and totalling over all patches gives $dW = P\\,dV$ — pressure times the total volume change, whatever the shape of the vessel.",
+     "source": 1
+    },
+    {
+     "text": "A polytropic process can be written in three equivalent forms — $PV^x = \\text{const}$, $TV^{x-1} = \\text{const}$ and $PT^{x/(1-x)} = \\text{const}$ — each obtained from the others by eliminating one variable with $PV = nRT$. Analysing the general polytropic process gives insight into all the standard processes at once.",
+     "source": 1
+    },
+    {
+     "text": "A hidden constant condition can be converted into a polytropic index: collision frequency $\\nu \\propto \\eta\\bar{v}$, with particle density $\\eta \\propto 1/V$ and $\\bar{v} \\propto \\sqrt{T}$; demanding that $\\nu$ stay constant ties $T$ to $V$, and comparing the result with the polytropic form $TV^{x-1} = \\text{const}$ gives $x = -1$ — constant collision frequency is the polytropic process with index $-1$.",
+     "source": 2
+    },
+    {
+     "text": "For any polytropic process the work per mole per unit temperature rise is constant: $\\Omega = \\frac{R}{1-x}$, so $\\Delta W = n\\Omega\\Delta T$ without integrating. The proof differentiates $PV = nRT$ together with $TV^{x-1} = \\text{const}$ and finds $\\frac{1}{n}\\frac{dW}{dT}$ independent of $T$.",
+     "source": 3
+    },
+    {
+     "text": "A gas under a spring-loaded piston can be polytropic too: with the piston at height $y$ in vacuum, $P = ky/A$ and $V = Ay$ give $PV^{-1} = \\text{const}$, an $x = -1$ process, so $\\Delta W = n\\Omega\\Delta T$ with $\\Omega = R/2$ — the notes verify the same work by direct integration of $P\\,dV$.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Work done by a gas is built patch by patch: $dW = P\\,dV$. One family covers almost every process: $PV^x = \\text{const}$, with $x=0$ isobaric, $x=1$ isothermal, $x=\\infty$ isochoric, $x=\\gamma$ adiabatic and $x=-1$ constant collision frequency.",
+     "marks": [
+      "$dW = P\\,dV$",
+      "$PV^x = \\text{const}$"
+     ],
+     "page": 1
+    },
+    {
+     "text": "The work formula comes from summing over the boundary: consider a patch of area $A_i$ displaced by $ds_i$; the work on that patch is $PA_i\\,ds_i = P\\,dV_i$ where $dV_i$ is the volume swept by the patch, and totalling over all patches gives $dW = P\\,dV$ — pressure times the total volume change, whatever the shape of the vessel.",
+     "marks": [
+      "volume swept by the patch"
+     ],
+     "page": 1
+    },
+    {
+     "text": "A polytropic process can be written in three equivalent forms — $PV^x = \\text{const}$, $TV^{x-1} = \\text{const}$ and $PT^{x/(1-x)} = \\text{const}$ — each obtained from the others by eliminating one variable with $PV = nRT$. Analysing the general polytropic process gives insight into all the standard processes at once.",
+     "marks": [
+      "three equivalent forms"
+     ],
+     "page": 1
+    },
+    {
+     "text": "A hidden constant condition can be converted into a polytropic index: collision frequency $\\nu \\propto \\eta\\bar{v}$, with particle density $\\eta \\propto 1/V$ and $\\bar{v} \\propto \\sqrt{T}$; demanding that $\\nu$ stay constant ties $T$ to $V$, and comparing the result with the polytropic form $TV^{x-1} = \\text{const}$ gives $x = -1$ — constant collision frequency is the polytropic process with index $-1$.",
+     "marks": [
+      "constant collision frequency"
+     ],
+     "page": 2
+    },
+    {
+     "text": "For any polytropic process the work per mole per unit temperature rise is constant: $\\Omega = \\frac{R}{1-x}$, so $\\Delta W = n\\Omega\\Delta T$ without integrating. The proof differentiates $PV = nRT$ together with $TV^{x-1} = \\text{const}$ and finds $\\frac{1}{n}\\frac{dW}{dT}$ independent of $T$.",
+     "marks": [
+      "$\\Omega = \\frac{R}{1-x}$",
+      "without integrating"
+     ],
+     "page": 3
+    },
+    {
+     "text": "A gas under a spring-loaded piston can be polytropic too: with the piston at height $y$ in vacuum, $P = ky/A$ and $V = Ay$ give $PV^{-1} = \\text{const}$, an $x = -1$ process, so $\\Delta W = n\\Omega\\Delta T$ with $\\Omega = R/2$ — the notes verify the same work by direct integration of $P\\,dV$.",
+     "marks": [
+      "spring-loaded piston"
+     ],
+     "page": 4
+    }
+   ],
+   "callout": {
+    "title": "Read x Off the Condition",
+    "lines": [
+     "Whatever is held constant, rewrite it as $TV^{x-1} = \\text{const}$ and compare exponents.",
+     "Constant $P$: $x = 0$. Constant $T$: $x = 1$. Constant $V$: $x = \\infty$. Adiabatic: $x = \\gamma$. Constant collision frequency: $x = -1$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "A hidden condition is held constant, e.g. collision frequency, and the polytropic coefficient is asked",
+     "move": "Write the condition using $\\eta \\propto 1/V$ and $\\bar{v} \\propto \\sqrt{T}$, recast it as $TV^{x-1} = \\text{const}$ and read off $x$ (constant collision frequency gives $x = -1$).",
+     "page": 2
+    },
+    {
+     "pattern": "Gas under a piston connected to a spring, heated in vacuum — is the process polytropic, and what is the work?",
+     "move": "Write pressure at piston height $y$, $P = ky/A$, giving $PV^{-1} = \\text{const}$, so $x = -1$; then use $\\Delta W = n\\Omega\\Delta T$ with $\\Omega = R/2$, or integrate $dW = P\\,dV$ directly.",
+     "page": 4
+    },
+    {
+     "pattern": "Pressure doubled while collisions per unit area per unit time with the walls became some multiple — how many times did the temperature change, and what is x?",
+     "move": "Wall collision rate $\\propto \\eta\\bar{v} \\propto P/\\sqrt{T}$ fixes the temperature ratio; then $PT^{x/(1-x)} = \\text{const}$ with the pressure ratio gives $x$.",
+     "page": 2
+    }
+   ],
+   "remember": [
+    "The $\\Omega$ formula is useless for an isothermal process: $x = 1$ and $\\Delta T = 0$ give a 0/0 form — integrate $dW = P\\,dV$ directly instead."
+   ],
+   "subject": "Physics",
+   "topic": "Work Done by a Gas and Polytropic Processes",
+   "title": "One family PV^x = const generates almost every standard process",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+   "bankTopic": "Thermodynamics Process",
+   "pyqs": [
+    {
+     "qid": "ml7z9gk0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml81k5i0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h81y",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk562t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl36bz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mp9vnzjb",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9ws3xg",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qin3en",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjf2f6",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qmywrj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmydi",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn254",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xt54",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9yjuc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v426sm",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43do1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn10o7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunq50",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3m3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j97t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8uy32",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur4a",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurfz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbe1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawp52yc",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg5luua",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd7jbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpchzv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse64544",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1aj1u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamui7s",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweree",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9cm2x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit8ee",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2ersc0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vec1d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gt50w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rfw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20vb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwlwhe",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx8h96",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofz995",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr1avjg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtxm3m5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr4z7g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldydw41j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswlsgn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxx0jl0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh011ing",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6vs1n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyjy7p",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq5uf5",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiqfm0p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54uy534",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5693oxw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w4ypt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2lv8a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy5qp6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmtw8s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p60sh7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhlp1p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga974a",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqfdy7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqfbrl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk24vq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryvqhj8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0k4p91",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqu3uh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kucb0k29",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1r9cxMn5iWjdT3NUpF1klrhbfz5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6e5DYn4BIsG0hN746b1klunpo3s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ENeG2yFWa6drdsi2WH1kmlwacmy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvGVRLRmXskV7IQLhp1kmkr66f2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q9ZnZCWSeC2CyGzOuJ1klrh6cbf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "St00Xw55JXUjgYKxKw1klrz73r5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cnkBd03LdwXQ0FAVCp1klrnprwj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "inf0nR6jLfR1zh5Ef81kmkbd7e3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "pTZsZT5pD2FitHc8y91klt2t99p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "23BdQWEDHcd9ZwMZljjgy2xukfg6tbnz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6z2uwDk0IqiA27WtDHjgy2xukf169bn6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "JKASRVaA0a6bzYXrNb7k9k2k5if0iyr",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vbAyya031H3KKQdbIm7k9k2k5dtnp2f",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vhFFMutJu97cAiYPLA7k9k2k5gw4vvs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xO2KAckBRKc7N6yJvsjgy2xukfl3wcwy",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "yw27ZfrN1jXuiyVJNNjgy2xukfahogtq",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "1jQOswd9eND7CNI0xG3rsa0w2w9jwzi4s2x",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "E2RXxVwxrNzf48mXS0icK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J3GTURHdYUzPGiNeiY1kjbdm9dv",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PbkKJiwsz1Bvn7lHXHUZc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TlvR0hlvkD43IJNRYfvW6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Tt9Qy7HbAkcXgL3MQ01kjk5tgkx",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "db2z1YbN0RodtG5y4i18hoxe66ijvztlnmy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kEcUKsCDR7YonylvGe1kjk6u1k1",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xPbV2zpmA4pNyj10t9uRF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0Ztjaatd7xICNG8EFEnR",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAHGMSeknk5s3DfFL7Ptq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eHuZq3Bejv3eD1dq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "rugQwR4L71jSi6rx",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "yXtjEEgMDCgcmrbz",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "BlREiKlyiXtNGn1s2WtAg",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "37LVjsorAZZAURzCyuJRO",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "9fYG3EF9zUCYN3zW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "F61d0UOsu7od0SzZ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "IwB0YvaLVfqYX8GfZA1kldrmh0f",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "PUKJElvaCBkQSk2dGH1klmjjw02",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jqpvp",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "qZb3efdEollnE0p1",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1o067mt",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "MZsQjbiI6g0HSqBL",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "SVw3porCFxNDFXVv",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lgpq71",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "KvEwN3NI8brLRL3D",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31e917j",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtqWQ0l2Sy0Tmm00",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfnyp9tk",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo0io5g",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "AA7icNC6lGZ6ueD1",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "YWGOIEt58Pw4FQSH",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "Zfn75G8NiR7ukbyD",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxhax0e",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq2f0",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bdo5Wo5QGqFeXCm3",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "The First Law and Choosing the System": {
+   "chapter": "Thermodynamics (First Law)",
+   "covered": true,
+   "given": "Physics · Thermodynamics (First Law)",
+   "find": "Fix exactly what the system is before writing ΔQ = ΔU + ΔW",
+   "sources": [
+    {
+     "n": 1,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 2,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 3,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 4,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/8.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta Q = \\Delta U + \\Delta W",
+     "label": "First law of thermodynamics",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\Delta Q",
+     "meaning": "heat supplied to the system"
+    },
+    {
+     "symbol": "\\Delta U",
+     "meaning": "change in internal energy"
+    },
+    {
+     "symbol": "\\Delta W",
+     "meaning": "work done by the system"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "First law: heat supplied = work done by the system + rise in its internal energy, $\\Delta Q = \\Delta U + \\Delta W$. Fix exactly what the system is first — gas alone, gas + spring, or gas + piston + spring — because $U$ then includes spring potential energy and piston gravitational potential energy too.",
+     "source": 1
+    },
+    {
+     "text": "The first law is essentially a statement of the law of conservation of energy and can be applied to all kinds of systems — mechanical, electrodynamic, gravitational — with, for nuclear systems, the energy equivalent of mass also counted. $U$ includes all kinds of internal energies of the system: molecular kinetic energy, molecular potential energy, and, when they belong to the system, gravitational potential energy of pistons and potential energy of springs.",
+     "source": 1
+    },
+    {
+     "text": "In the notes' worked setup — gas under a massive piston in equilibrium with a spring, heated until the piston rises a distance $L$ — the process is not polytropic in general, because the pressure contains constant, linear and constant-offset terms together. Taking gas + piston + spring as the system, $\\Delta U$ collects three pieces: $\\Delta U_{gas} = \\frac{f}{2}\\Delta(PV)$, the piston's $mgL$ and the spring's $\\frac{1}{2}kL^2$; the system's only external work is against the constant atmosphere, $\\Delta W = p_0 AL$.",
+     "source": 2
+    },
+    {
+     "text": "Works inside the system are action–reaction pairs: the work done by the piston on the gas is the negative of the work done by the gas on the piston, and likewise for the piston against the atmosphere and the spring. The spring does negative work on the piston equal to minus its own potential-energy gain, $-\\frac{1}{2}kL^2$; choosing piston + spring as the system instead makes the gas's work an external input, and the same first-law bookkeeping must still close.",
+     "source": 3
+    },
+    {
+     "text": "Equal initial and final temperatures do not make a process isothermal: in the notes' piston-and-water-column example, for one special load the final temperature equals the initial, yet the process is still not isothermal because in between the temperature may be something else.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "First law: heat supplied = work done by the system + rise in its internal energy, $\\Delta Q = \\Delta U + \\Delta W$. Fix exactly what the system is first — gas alone, gas + spring, or gas + piston + spring — because $U$ then includes spring potential energy and piston gravitational potential energy too.",
+     "marks": [
+      "$\\Delta Q = \\Delta U + \\Delta W$",
+      "Fix exactly what the system is first"
+     ],
+     "page": 5
+    },
+    {
+     "text": "The first law is essentially a statement of the law of conservation of energy and can be applied to all kinds of systems — mechanical, electrodynamic, gravitational — with, for nuclear systems, the energy equivalent of mass also counted. $U$ includes all kinds of internal energies of the system: molecular kinetic energy, molecular potential energy, and, when they belong to the system, gravitational potential energy of pistons and potential energy of springs.",
+     "marks": [
+      "conservation of energy",
+      "all kinds of internal energies"
+     ],
+     "page": 5
+    },
+    {
+     "text": "In the notes' worked setup — gas under a massive piston in equilibrium with a spring, heated until the piston rises a distance $L$ — the process is not polytropic in general, because the pressure contains constant, linear and constant-offset terms together. Taking gas + piston + spring as the system, $\\Delta U$ collects three pieces: $\\Delta U_{gas} = \\frac{f}{2}\\Delta(PV)$, the piston's $mgL$ and the spring's $\\frac{1}{2}kL^2$; the system's only external work is against the constant atmosphere, $\\Delta W = p_0 AL$.",
+     "marks": [
+      "not polytropic in general",
+      "only external work is against the constant atmosphere"
+     ],
+     "page": 6
+    },
+    {
+     "text": "Works inside the system are action–reaction pairs: the work done by the piston on the gas is the negative of the work done by the gas on the piston, and likewise for the piston against the atmosphere and the spring. The spring does negative work on the piston equal to minus its own potential-energy gain, $-\\frac{1}{2}kL^2$; choosing piston + spring as the system instead makes the gas's work an external input, and the same first-law bookkeeping must still close.",
+     "marks": [
+      "action–reaction pairs",
+      "negative of the work done by the gas"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Equal initial and final temperatures do not make a process isothermal: in the notes' piston-and-water-column example, for one special load the final temperature equals the initial, yet the process is still not isothermal because in between the temperature may be something else.",
+     "marks": [
+      "still not isothermal"
+     ],
+     "page": 8
+    }
+   ],
+   "callout": {
+    "title": "System First, Equation Second",
+    "lines": [
+     "Gas alone: $U$ is the gas's internal energy; spring and piston forces do external work.",
+     "Gas + piston + spring: their potential energies move inside $U$, and only the atmosphere is left outside. Both choices are right — mixing them mid-solution is what breaks answers."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Spring + piston + gas taken as one system, heat asked after the piston rises",
+     "move": "Add every internal energy: $\\Delta U_{gas} = \\frac{f}{2}\\Delta(PV)$, piston $mgL$, spring $\\frac{1}{2}kL^2$; the system's only work is against the constant atmosphere, $\\Delta W = p_0 AL$; then $\\Delta Q = \\Delta U + \\Delta W$.",
+     "page": 6
+    },
+    {
+     "pattern": "Massless piston with adiabatic cylinder expels a water column as heat is supplied — find ΔU, ΔW, ΔQ for the gas",
+     "move": "Treat piston + water as a system to find the gas's work (atmosphere work plus the water's potential-energy gain), get $\\Delta U = \\frac{f}{2}\\Delta(PV)$ for the monoatomic gas, and close with the first law.",
+     "page": 8
+    }
+   ],
+   "remember": [
+    "Work done by the piston on the gas is the negative of work done by the gas on the piston — fix the system and the sign convention before writing the first law.",
+    "Equal initial and final temperatures do not make a process isothermal — in between, the temperature may be something else."
+   ],
+   "subject": "Physics",
+   "topic": "The First Law and Choosing the System",
+   "title": "Fix exactly what the system is before writing ΔQ = ΔU + ΔW",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+   "bankTopic": "Zeroth and First Law of Thermodynamics",
+   "pyqs": [
+    {
+     "qid": "mnrrh22a",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnswhx4b",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5pbd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurdj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawph1uk",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpmdsvk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldso98ll",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgux5x4q",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrk9lj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24e1qg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipoo3i",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55k0pa7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntrlhg",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktabqj29",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3L4Q827tOxhWqGHdNu1kmhod4hp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "R0fjEpIjLlBYS4EGun1klunkp9k",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "yPFnNl9HyCTpiXAvGE1klryterv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "wJDE8sSU01TMh8SGDyjgy2xukf6jdpsi",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0Otom2zDGN8dI3K4V618hoxe66ijvzmyznh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "S6LMZmds9WoEyNaGUt3ux",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "XxHabjszhMGgkvqJRC3rsa0w2w9jx3nw01t",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "y19eEzWDrACMhzqjoTBQB",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "683rpjMXhDLouRJw",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "P9Fouq9mZEjw6rnL",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jkt82",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "3YZYD3TTq3QaD6mB",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "fcs8i3JM6xyXAx18",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "PmDqYapGVC61Vaxd",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "hdE5LHQQ2DFLO5q2",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lge08wvy",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "GVbxj9WNrUvCGbJM",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "seRcS8mEhAdmW7ja",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "Jmxp9s6IgC7sI2V0",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "RLq4YosFZvKtBtcC",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "VbcbsEYA92IvPgf7",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Molar Heat of a Polytropic Process": {
+   "chapter": "Thermodynamics (First Law)",
+   "covered": true,
+   "given": "Physics · Thermodynamics (First Law)",
+   "find": "C_x = C_V + Ω: the first law written per mole per degree",
+   "sources": [
+    {
+     "n": 1,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/10.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "C_x = \\frac{f}{2}R + \\frac{R}{1-x} = \\frac{R}{\\gamma - 1} + \\frac{R}{1-x}",
+     "label": "Molar specific heat of a polytropic process",
+     "source": 2
+    },
+    {
+     "tex": "\\frac{\\Delta U}{\\Delta W} = \\frac{f}{2}(1-x)",
+     "label": "Split of energy in a polytropic process",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\gamma",
+     "meaning": "Cp/Cv"
+    },
+    {
+     "symbol": "f",
+     "meaning": "degrees of freedom"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For any polytropic process the molar heat is $C_x = C_V + \\Omega$: by the first law for one mole per unit rise in temperature, $dQ = dU + dW$ divides through by $dT$ to give exactly this split — the heat pays the internal-energy part $C_V$ and the work part $\\Omega = \\frac{R}{1-x}$.",
+     "source": 1
+    },
+    {
+     "text": "With $C_V = \\frac{f}{2}R = \\frac{R}{\\gamma - 1}$, the polytropic molar heat is $C_x = \\frac{R}{\\gamma - 1} + \\frac{R}{1-x}$, and the totals for $n$ moles heated through $\\Delta T$ are $\\Delta Q = nC_x\\Delta T$, $\\Delta U = nC_V\\Delta T$ and $\\Delta W = n\\Omega\\Delta T$ — three numbers in fixed proportion for the whole process.",
+     "source": 2
+    },
+    {
+     "text": "The split of energy in a polytropic process is $\\frac{\\Delta U}{\\Delta W} = \\frac{f}{2}(1-x)$: the ratio of what stays inside to what leaves as work is set by $f$ and $x$ alone. For $x > 1$ the ratio turns negative — work is done on the gas while its internal energy falls, or the reverse — which is how a polytropic compression can still require heat to be removed.",
+     "source": 2
+    },
+    {
+     "text": "The same averaging used for mixtures of gases works for polytropic heats: if $n_1$ moles of a gas with degrees of freedom $f_1$ are mixed with $n_2$ moles with $f_2$, and both undergo a process with the same polytropic coefficient, the mixture's molar specific heat is the mole-weighted average of the components' $C_x$ values, because both $C_V$ and $\\Omega$ average that way.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "For any polytropic process the molar heat is $C_x = C_V + \\Omega$: by the first law for one mole per unit rise in temperature, $dQ = dU + dW$ divides through by $dT$ to give exactly this split — the heat pays the internal-energy part $C_V$ and the work part $\\Omega = \\frac{R}{1-x}$.",
+     "marks": [
+      "$C_x = C_V + \\Omega$",
+      "first law for one mole per unit rise in temperature"
+     ],
+     "page": 9
+    },
+    {
+     "text": "With $C_V = \\frac{f}{2}R = \\frac{R}{\\gamma - 1}$, the polytropic molar heat is $C_x = \\frac{R}{\\gamma - 1} + \\frac{R}{1-x}$, and the totals for $n$ moles heated through $\\Delta T$ are $\\Delta Q = nC_x\\Delta T$, $\\Delta U = nC_V\\Delta T$ and $\\Delta W = n\\Omega\\Delta T$ — three numbers in fixed proportion for the whole process.",
+     "marks": [
+      "fixed proportion"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The split of energy in a polytropic process is $\\frac{\\Delta U}{\\Delta W} = \\frac{f}{2}(1-x)$: the ratio of what stays inside to what leaves as work is set by $f$ and $x$ alone. For $x > 1$ the ratio turns negative — work is done on the gas while its internal energy falls, or the reverse — which is how a polytropic compression can still require heat to be removed.",
+     "marks": [
+      "split of energy"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The same averaging used for mixtures of gases works for polytropic heats: if $n_1$ moles of a gas with degrees of freedom $f_1$ are mixed with $n_2$ moles with $f_2$, and both undergo a process with the same polytropic coefficient, the mixture's molar specific heat is the mole-weighted average of the components' $C_x$ values, because both $C_V$ and $\\Omega$ average that way.",
+     "marks": [
+      "mole-weighted average"
+     ],
+     "page": 10
+    }
+   ],
+   "callout": {
+    "title": "One Formula, All Processes",
+    "lines": [
+     "$C_x = \\dfrac{R}{\\gamma - 1} + \\dfrac{R}{1-x}$.",
+     "Isochoric: $x \\to \\infty$, $C_x = C_V$. Isobaric: $x = 0$, $C_x = C_V + R = C_P$. Adiabatic: $C_x = 0$ forces $x = \\gamma$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Heat, internal energy and work all asked for one polytropic change with given x, f and ΔT",
+     "move": "Compute the three shares from $\\Delta U = nC_V\\Delta T$, $\\Delta W = n\\Omega\\Delta T$, $\\Delta Q = nC_x\\Delta T$ — or find one and split the rest with $\\frac{\\Delta U}{\\Delta W} = \\frac{f}{2}(1-x)$.",
+     "page": 10
+    }
+   ],
+   "remember": [
+    "$C_x$ can be zero (adiabatic), infinite (isothermal) or even negative (for $1 < x < \\gamma$) — a negative molar heat means the gas rejects heat while its temperature rises, because the work extracted exceeds the heat absorbed."
+   ],
+   "subject": "Physics",
+   "topic": "Molar Heat of a Polytropic Process",
+   "title": "C_x = C_V + Ω: the first law written per mole per degree",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+   "bankTopic": "Thermodynamics Process",
+   "pyqs": [
+    {
+     "qid": "ml7z9gk0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml81k5i0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h81y",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk562t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl36bz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mp9vnzjb",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9ws3xg",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qin3en",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjf2f6",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qmywrj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmydi",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn254",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xt54",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9yjuc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v426sm",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43do1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn10o7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunq50",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3m3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j97t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8uy32",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur4a",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurfz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbe1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawp52yc",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg5luua",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd7jbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpchzv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse64544",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1aj1u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamui7s",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweree",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9cm2x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit8ee",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2ersc0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vec1d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gt50w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rfw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20vb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwlwhe",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx8h96",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofz995",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr1avjg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtxm3m5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr4z7g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldydw41j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswlsgn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxx0jl0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh011ing",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6vs1n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyjy7p",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq5uf5",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiqfm0p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54uy534",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5693oxw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w4ypt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2lv8a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy5qp6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmtw8s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p60sh7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhlp1p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga974a",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqfdy7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqfbrl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk24vq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryvqhj8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0k4p91",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqu3uh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kucb0k29",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1r9cxMn5iWjdT3NUpF1klrhbfz5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6e5DYn4BIsG0hN746b1klunpo3s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ENeG2yFWa6drdsi2WH1kmlwacmy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvGVRLRmXskV7IQLhp1kmkr66f2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q9ZnZCWSeC2CyGzOuJ1klrh6cbf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "St00Xw55JXUjgYKxKw1klrz73r5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cnkBd03LdwXQ0FAVCp1klrnprwj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "inf0nR6jLfR1zh5Ef81kmkbd7e3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "pTZsZT5pD2FitHc8y91klt2t99p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "23BdQWEDHcd9ZwMZljjgy2xukfg6tbnz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6z2uwDk0IqiA27WtDHjgy2xukf169bn6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "JKASRVaA0a6bzYXrNb7k9k2k5if0iyr",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vbAyya031H3KKQdbIm7k9k2k5dtnp2f",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vhFFMutJu97cAiYPLA7k9k2k5gw4vvs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xO2KAckBRKc7N6yJvsjgy2xukfl3wcwy",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "yw27ZfrN1jXuiyVJNNjgy2xukfahogtq",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "1jQOswd9eND7CNI0xG3rsa0w2w9jwzi4s2x",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "E2RXxVwxrNzf48mXS0icK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J3GTURHdYUzPGiNeiY1kjbdm9dv",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PbkKJiwsz1Bvn7lHXHUZc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TlvR0hlvkD43IJNRYfvW6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Tt9Qy7HbAkcXgL3MQ01kjk5tgkx",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "db2z1YbN0RodtG5y4i18hoxe66ijvztlnmy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kEcUKsCDR7YonylvGe1kjk6u1k1",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xPbV2zpmA4pNyj10t9uRF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0Ztjaatd7xICNG8EFEnR",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAHGMSeknk5s3DfFL7Ptq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eHuZq3Bejv3eD1dq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "rugQwR4L71jSi6rx",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "yXtjEEgMDCgcmrbz",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "BlREiKlyiXtNGn1s2WtAg",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "37LVjsorAZZAURzCyuJRO",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "9fYG3EF9zUCYN3zW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "F61d0UOsu7od0SzZ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "IwB0YvaLVfqYX8GfZA1kldrmh0f",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "PUKJElvaCBkQSk2dGH1klmjjw02",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jqpvp",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "qZb3efdEollnE0p1",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1o067mt",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "MZsQjbiI6g0HSqBL",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "SVw3porCFxNDFXVv",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lgpq71",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "KvEwN3NI8brLRL3D",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31e917j",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtqWQ0l2Sy0Tmm00",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfnyp9tk",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo0io5g",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "AA7icNC6lGZ6ueD1",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "YWGOIEt58Pw4FQSH",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "Zfn75G8NiR7ukbyD",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxhax0e",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq2f0",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bdo5Wo5QGqFeXCm3",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "The Four Special Processes": {
+   "chapter": "Thermodynamics (First Law)",
+   "covered": true,
+   "given": "Physics · Thermodynamics (First Law)",
+   "find": "Isochoric, isobaric, isothermal, adiabatic — C_x at special x",
+   "sources": [
+    {
+     "n": 1,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 2,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 3,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 4,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 5,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/14.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta W = nRT\\ln\\frac{V_f}{V_i} = nRT\\ln\\frac{P_i}{P_f}",
+     "label": "Work in an isothermal process",
+     "source": 1
+    },
+    {
+     "tex": "PV^{\\gamma} = C, \\quad TV^{\\gamma - 1} = C, \\quad PT^{\\frac{\\gamma}{1-\\gamma}} = C",
+     "label": "Adiabatic process equations",
+     "source": 2
+    },
+    {
+     "tex": "\\Delta U = \\frac{P_f V_f - P_i V_i}{\\gamma - 1} = -\\Delta W",
+     "label": "Adiabatic change in internal energy",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The special processes are just $C_x$ at special $x$: isochoric $\\Delta W = 0$; isobaric $\\Delta W = nR\\Delta T$; isothermal $\\Delta U = 0$; adiabatic $\\Delta Q = 0$, which forces $C_x = 0$ and hence $x = \\gamma$.",
+     "source": 2
+    },
+    {
+     "text": "Isochoric: $V$ constant, so $\\Delta W = 0$ and all heat becomes internal energy, $\\Delta Q = \\Delta U = nC_V\\Delta T$; on the $P$–$V$ diagram it is a vertical line, heating raising the pressure, cooling lowering it. Isobaric: $P$ constant, $\\Delta W = nR\\Delta T$ and $\\Delta Q = nC_P\\Delta T$ — the horizontal line, with heating accompanied by expansion.",
+     "source": 2
+    },
+    {
+     "text": "Isothermal work must be integrated directly: with $P = nRT/V$ at fixed $T$, $\\Delta W = nRT\\ln\\frac{V_f}{V_i} = nRT\\ln\\frac{P_i}{P_f}$, and since $\\Delta U = 0$ the heat absorbed equals this work. Its $P$–$V$ curve is a rectangular hyperbola.",
+     "source": 1
+    },
+    {
+     "text": "For the adiabatic, $\\Delta U = \\frac{P_fV_f - P_iV_i}{\\gamma - 1} = -\\Delta W$: with no heat exchanged, the work is paid entirely out of internal energy, so expansion cools the gas and compression heats it. The $T$–$V$ and $P$–$T$ graphs of an adiabat are drawn by the same slope-sign technique used for any polytrope.",
+     "source": 3
+    },
+    {
+     "text": "On a $P$–$V$ diagram the slope of a polytropic curve is $-xP/V$: for the isotherm $x = 1$ and for the adiabat $x = \\gamma > 1$, so at any particular state the adiabatic curve is always steeper than the isothermal curve through the same point.",
+     "source": 4
+    },
+    {
+     "text": "All polytropic processes are monotonic: maximum and minimum of P, T, V, Q, U or W occur only at the end points, never in between. And since work is the area under the $P$–$V$ curve, expanding a gas to a fixed final volume by isobaric, isothermal, adiabatic and constant-collision-frequency paths ranks the works by the areas under their curves — isobaric largest, then isothermal, then adiabatic, then the $x = -1$ process.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The special processes are just $C_x$ at special $x$: isochoric $\\Delta W = 0$; isobaric $\\Delta W = nR\\Delta T$; isothermal $\\Delta U = 0$; adiabatic $\\Delta Q = 0$, which forces $C_x = 0$ and hence $x = \\gamma$.",
+     "marks": [
+      "adiabatic $\\Delta Q = 0$",
+      "$x = \\gamma$"
+     ],
+     "page": 11
+    },
+    {
+     "text": "Isochoric: $V$ constant, so $\\Delta W = 0$ and all heat becomes internal energy, $\\Delta Q = \\Delta U = nC_V\\Delta T$; on the $P$–$V$ diagram it is a vertical line, heating raising the pressure, cooling lowering it. Isobaric: $P$ constant, $\\Delta W = nR\\Delta T$ and $\\Delta Q = nC_P\\Delta T$ — the horizontal line, with heating accompanied by expansion.",
+     "marks": [
+      "vertical line",
+      "horizontal line"
+     ],
+     "page": 11
+    },
+    {
+     "text": "Isothermal work must be integrated directly: with $P = nRT/V$ at fixed $T$, $\\Delta W = nRT\\ln\\frac{V_f}{V_i} = nRT\\ln\\frac{P_i}{P_f}$, and since $\\Delta U = 0$ the heat absorbed equals this work. Its $P$–$V$ curve is a rectangular hyperbola.",
+     "marks": [
+      "rectangular hyperbola"
+     ],
+     "page": 7
+    },
+    {
+     "text": "For the adiabatic, $\\Delta U = \\frac{P_fV_f - P_iV_i}{\\gamma - 1} = -\\Delta W$: with no heat exchanged, the work is paid entirely out of internal energy, so expansion cools the gas and compression heats it. The $T$–$V$ and $P$–$T$ graphs of an adiabat are drawn by the same slope-sign technique used for any polytrope.",
+     "marks": [
+      "paid entirely out of internal energy"
+     ],
+     "page": 12
+    },
+    {
+     "text": "On a $P$–$V$ diagram the slope of a polytropic curve is $-xP/V$: for the isotherm $x = 1$ and for the adiabat $x = \\gamma > 1$, so at any particular state the adiabatic curve is always steeper than the isothermal curve through the same point.",
+     "marks": [
+      "always steeper than the isothermal curve"
+     ],
+     "page": 13
+    },
+    {
+     "text": "All polytropic processes are monotonic: maximum and minimum of P, T, V, Q, U or W occur only at the end points, never in between. And since work is the area under the $P$–$V$ curve, expanding a gas to a fixed final volume by isobaric, isothermal, adiabatic and constant-collision-frequency paths ranks the works by the areas under their curves — isobaric largest, then isothermal, then adiabatic, then the $x = -1$ process.",
+     "marks": [
+      "monotonic",
+      "area under the $P$–$V$ curve"
+     ],
+     "page": 12
+    }
+   ],
+   "callout": {
+    "title": "The Adiabat Is Steeper",
+    "lines": [
+     "Slope of isotherm: $-P/V$. Slope of adiabat: $-\\gamma P/V$.",
+     "In an adiabatic expansion the pressure falls for two reasons — volume up and temperature down — hence the steeper drop."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Multi-leg path on a P–V diagram (isochoric cooling, then isobaric expansion back to the starting temperature)",
+     "move": "Net temperature change is zero, so $\\Delta U = 0$ and $\\Delta Q = \\Delta W$ = area under the P–V graph.",
+     "page": 14
+    },
+    {
+     "pattern": "Same initial state, same final volume, four different expansion processes — arrange in decreasing order of work done",
+     "move": "Work is the area under each curve on the $P$–$V$ diagram; draw all four polytropes from the common start and rank the areas visually.",
+     "page": 13
+    }
+   ],
+   "remember": [
+    "All polytropic processes are monotonic: maximum and minimum of P, T, V, Q, U or W occur only at the end points, never in between.",
+    "Never use $PV^\\gamma = C$ in an irreversible adiabatic process (sudden removal of weights, free expansion); it holds only for reversible processes."
+   ],
+   "subject": "Physics",
+   "topic": "The Four Special Processes",
+   "title": "Isochoric, isobaric, isothermal, adiabatic — C_x at special x",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+   "bankTopic": "Thermodynamics Process",
+   "pyqs": [
+    {
+     "qid": "ml7z9gk0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml81k5i0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h81y",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk562t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl36bz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mp9vnzjb",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9ws3xg",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qin3en",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjf2f6",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qmywrj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmydi",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn254",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xt54",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9yjuc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v426sm",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43do1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn10o7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunq50",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3m3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j97t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8uy32",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur4a",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurfz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbe1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawp52yc",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg5luua",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd7jbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpchzv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse64544",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1aj1u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamui7s",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweree",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9cm2x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit8ee",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2ersc0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vec1d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gt50w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rfw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20vb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwlwhe",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx8h96",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofz995",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr1avjg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtxm3m5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr4z7g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldydw41j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswlsgn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxx0jl0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh011ing",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6vs1n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyjy7p",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq5uf5",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiqfm0p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54uy534",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5693oxw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w4ypt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2lv8a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy5qp6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmtw8s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p60sh7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhlp1p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga974a",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqfdy7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqfbrl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk24vq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryvqhj8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0k4p91",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqu3uh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kucb0k29",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1r9cxMn5iWjdT3NUpF1klrhbfz5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6e5DYn4BIsG0hN746b1klunpo3s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ENeG2yFWa6drdsi2WH1kmlwacmy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvGVRLRmXskV7IQLhp1kmkr66f2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q9ZnZCWSeC2CyGzOuJ1klrh6cbf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "St00Xw55JXUjgYKxKw1klrz73r5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cnkBd03LdwXQ0FAVCp1klrnprwj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "inf0nR6jLfR1zh5Ef81kmkbd7e3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "pTZsZT5pD2FitHc8y91klt2t99p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "23BdQWEDHcd9ZwMZljjgy2xukfg6tbnz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6z2uwDk0IqiA27WtDHjgy2xukf169bn6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "JKASRVaA0a6bzYXrNb7k9k2k5if0iyr",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vbAyya031H3KKQdbIm7k9k2k5dtnp2f",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vhFFMutJu97cAiYPLA7k9k2k5gw4vvs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xO2KAckBRKc7N6yJvsjgy2xukfl3wcwy",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "yw27ZfrN1jXuiyVJNNjgy2xukfahogtq",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "1jQOswd9eND7CNI0xG3rsa0w2w9jwzi4s2x",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "E2RXxVwxrNzf48mXS0icK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J3GTURHdYUzPGiNeiY1kjbdm9dv",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PbkKJiwsz1Bvn7lHXHUZc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TlvR0hlvkD43IJNRYfvW6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Tt9Qy7HbAkcXgL3MQ01kjk5tgkx",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "db2z1YbN0RodtG5y4i18hoxe66ijvztlnmy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kEcUKsCDR7YonylvGe1kjk6u1k1",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xPbV2zpmA4pNyj10t9uRF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0Ztjaatd7xICNG8EFEnR",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAHGMSeknk5s3DfFL7Ptq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eHuZq3Bejv3eD1dq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "rugQwR4L71jSi6rx",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "yXtjEEgMDCgcmrbz",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "BlREiKlyiXtNGn1s2WtAg",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "37LVjsorAZZAURzCyuJRO",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "9fYG3EF9zUCYN3zW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "F61d0UOsu7od0SzZ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "IwB0YvaLVfqYX8GfZA1kldrmh0f",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "PUKJElvaCBkQSk2dGH1klmjjw02",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jqpvp",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "qZb3efdEollnE0p1",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1o067mt",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "MZsQjbiI6g0HSqBL",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "SVw3porCFxNDFXVv",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lgpq71",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "KvEwN3NI8brLRL3D",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31e917j",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtqWQ0l2Sy0Tmm00",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfnyp9tk",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo0io5g",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "AA7icNC6lGZ6ueD1",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "YWGOIEt58Pw4FQSH",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "Zfn75G8NiR7ukbyD",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxhax0e",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq2f0",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bdo5Wo5QGqFeXCm3",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Non-Polytropic Processes: Temperature Extrema and Heat Reversal": {
+   "chapter": "Thermodynamics (First Law)",
+   "covered": true,
+   "given": "Physics · Thermodynamics (First Law)",
+   "find": "Inside a general process, T can peak and heat can change direction",
+   "sources": [
+    {
+     "n": 1,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 2,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 3,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/19.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Non-polytropic curves can turn inside the process. At an interior maximum or minimum of $T$ the curve is tangent to an isotherm; at a heat-reversal point it is tangent to an adiabat. In free expansion $\\Delta Q = \\Delta W = \\Delta U = 0$ — it is simultaneously adiabatic and isothermal.",
+     "source": 1
+    },
+    {
+     "text": "The tangency test for temperature: isotherms farther from the origin carry higher temperatures, so the hottest point of a process curve is where it just touches the farthest isotherm it reaches — a tangent point. Formally, writing $P = f(V)$ and $T = f(V)V/R$, setting $dT/dV = 0$ gives $f'(V) = -f(V)/V$, i.e. the process slope equals the isotherm slope $-P/V$ there.",
+     "source": 1
+    },
+    {
+     "text": "In polytropic processes the direction of heat flow does not change as volume increases, but in a non-polytropic process the system may absorb heat up to a certain point and start rejecting it afterwards. At the heat-reversal point $dQ = 0$ instantaneously; writing $dQ = dU + P\\,dV$ with $U = PV/(\\gamma-1)$ shows the process slope there equals the adiabat slope $-\\gamma P/V$ — the adiabat is tangent to the curve.",
+     "source": 2
+    },
+    {
+     "text": "Locating these points is what cycle questions with non-polytropic legs actually need: heat absorbed must be totalled only up to the reversal point, since beyond it the gas returns heat. In the notes' straight-line example the gas absorbs heat from $A$ to the reversal point $C$ and rejects heat from $C$ to $B$, and $\\Delta Q$ over the whole leg is the small difference of the two.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Non-polytropic curves can turn inside the process. At an interior maximum or minimum of $T$ the curve is tangent to an isotherm; at a heat-reversal point it is tangent to an adiabat. In free expansion $\\Delta Q = \\Delta W = \\Delta U = 0$ — it is simultaneously adiabatic and isothermal.",
+     "marks": [
+      "tangent to an isotherm",
+      "simultaneously adiabatic and isothermal"
+     ],
+     "page": 17
+    },
+    {
+     "text": "The tangency test for temperature: isotherms farther from the origin carry higher temperatures, so the hottest point of a process curve is where it just touches the farthest isotherm it reaches — a tangent point. Formally, writing $P = f(V)$ and $T = f(V)V/R$, setting $dT/dV = 0$ gives $f'(V) = -f(V)/V$, i.e. the process slope equals the isotherm slope $-P/V$ there.",
+     "marks": [
+      "farthest isotherm",
+      "process slope equals the isotherm slope"
+     ],
+     "page": 17
+    },
+    {
+     "text": "In polytropic processes the direction of heat flow does not change as volume increases, but in a non-polytropic process the system may absorb heat up to a certain point and start rejecting it afterwards. At the heat-reversal point $dQ = 0$ instantaneously; writing $dQ = dU + P\\,dV$ with $U = PV/(\\gamma-1)$ shows the process slope there equals the adiabat slope $-\\gamma P/V$ — the adiabat is tangent to the curve.",
+     "marks": [
+      "heat-reversal point",
+      "adiabat is tangent to the curve"
+     ],
+     "page": 18
+    },
+    {
+     "text": "Locating these points is what cycle questions with non-polytropic legs actually need: heat absorbed must be totalled only up to the reversal point, since beyond it the gas returns heat. In the notes' straight-line example the gas absorbs heat from $A$ to the reversal point $C$ and rejects heat from $C$ to $B$, and $\\Delta Q$ over the whole leg is the small difference of the two.",
+     "marks": [
+      "absorbs heat from $A$ to the reversal point"
+     ],
+     "page": 19
+    }
+   ],
+   "callout": {
+    "title": "Two Tangent Tests",
+    "lines": [
+     "Maximum / minimum T: slope of process = slope of isotherm, dP/dV = -P/V",
+     "Heat reversal: slope of process = slope of adiabat, dP/dV = -γP/V"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Straight-line P–V process A to B, point of maximum temperature asked",
+     "move": "Write the line equation, set its slope equal to the isotherm slope $-P/V$, solve the two equations together, then $T_{max} = PV/nR$.",
+     "page": 18
+    },
+    {
+     "pattern": "Straight-line P–V process, heat-reversal point and heat absorbed up to it asked",
+     "move": "Set the line's slope equal to the adiabat slope $-\\gamma P/V$ to locate the point; heat up to it is $\\Delta U + \\Delta W$ with $\\Delta W$ as the trapezium area under the line.",
+     "page": 19
+    }
+   ],
+   "remember": [
+    "Heat absorbed over a whole non-polytropic leg is not the heat absorbed in the cycle's efficiency numerator — only the part up to the heat-reversal point counts as absorbed; after it, heat is rejected."
+   ],
+   "subject": "Physics",
+   "topic": "Non-Polytropic Processes: Temperature Extrema and Heat Reversal",
+   "title": "Inside a general process, T can peak and heat can change direction",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+   "bankTopic": "Thermodynamics Process",
+   "pyqs": [
+    {
+     "qid": "ml7z9gk0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml81k5i0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h81y",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk562t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl36bz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mp9vnzjb",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9ws3xg",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qin3en",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjf2f6",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qmywrj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmydi",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn254",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xt54",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9yjuc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v426sm",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43do1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn10o7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunq50",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3m3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j97t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8uy32",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur4a",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurfz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbe1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawp52yc",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg5luua",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd7jbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpchzv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse64544",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1aj1u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamui7s",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweree",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9cm2x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit8ee",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2ersc0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vec1d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gt50w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rfw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20vb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwlwhe",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx8h96",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofz995",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr1avjg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtxm3m5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr4z7g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldydw41j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswlsgn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxx0jl0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh011ing",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6vs1n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyjy7p",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq5uf5",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiqfm0p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54uy534",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5693oxw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w4ypt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2lv8a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy5qp6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmtw8s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p60sh7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhlp1p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga974a",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqfdy7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqfbrl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk24vq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryvqhj8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0k4p91",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqu3uh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kucb0k29",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1r9cxMn5iWjdT3NUpF1klrhbfz5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6e5DYn4BIsG0hN746b1klunpo3s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ENeG2yFWa6drdsi2WH1kmlwacmy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvGVRLRmXskV7IQLhp1kmkr66f2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q9ZnZCWSeC2CyGzOuJ1klrh6cbf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "St00Xw55JXUjgYKxKw1klrz73r5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cnkBd03LdwXQ0FAVCp1klrnprwj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "inf0nR6jLfR1zh5Ef81kmkbd7e3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "pTZsZT5pD2FitHc8y91klt2t99p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "23BdQWEDHcd9ZwMZljjgy2xukfg6tbnz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6z2uwDk0IqiA27WtDHjgy2xukf169bn6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "JKASRVaA0a6bzYXrNb7k9k2k5if0iyr",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vbAyya031H3KKQdbIm7k9k2k5dtnp2f",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vhFFMutJu97cAiYPLA7k9k2k5gw4vvs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xO2KAckBRKc7N6yJvsjgy2xukfl3wcwy",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "yw27ZfrN1jXuiyVJNNjgy2xukfahogtq",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "1jQOswd9eND7CNI0xG3rsa0w2w9jwzi4s2x",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "E2RXxVwxrNzf48mXS0icK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J3GTURHdYUzPGiNeiY1kjbdm9dv",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PbkKJiwsz1Bvn7lHXHUZc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TlvR0hlvkD43IJNRYfvW6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Tt9Qy7HbAkcXgL3MQ01kjk5tgkx",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "db2z1YbN0RodtG5y4i18hoxe66ijvztlnmy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kEcUKsCDR7YonylvGe1kjk6u1k1",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xPbV2zpmA4pNyj10t9uRF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0Ztjaatd7xICNG8EFEnR",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAHGMSeknk5s3DfFL7Ptq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eHuZq3Bejv3eD1dq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "rugQwR4L71jSi6rx",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "yXtjEEgMDCgcmrbz",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "BlREiKlyiXtNGn1s2WtAg",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "37LVjsorAZZAURzCyuJRO",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "9fYG3EF9zUCYN3zW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "F61d0UOsu7od0SzZ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "IwB0YvaLVfqYX8GfZA1kldrmh0f",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "PUKJElvaCBkQSk2dGH1klmjjw02",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jqpvp",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "qZb3efdEollnE0p1",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1o067mt",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "MZsQjbiI6g0HSqBL",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "SVw3porCFxNDFXVv",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lgpq71",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "KvEwN3NI8brLRL3D",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31e917j",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtqWQ0l2Sy0Tmm00",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfnyp9tk",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo0io5g",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "AA7icNC6lGZ6ueD1",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "YWGOIEt58Pw4FQSH",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "Zfn75G8NiR7ukbyD",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxhax0e",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq2f0",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bdo5Wo5QGqFeXCm3",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Irreversible Adiabatic Processes and Free Expansion": {
+   "chapter": "Thermodynamics (First Law)",
+   "covered": true,
+   "given": "Physics · Thermodynamics (First Law)",
+   "find": "No PV^γ here: work comes from the external agent, not the curve",
+   "sources": [
+    {
+     "n": 1,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 2,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/24.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "An irreversible process cannot be represented on a $P$–$V$ graph: during a sudden expansion the state of the gas cannot be defined in terms of a unique pressure, volume and temperature throughout. Free expansion is the standard example — a well-insulated vessel is partitioned, gas in one part and vacuum in the other, and the partition is removed.",
+     "source": 1
+    },
+    {
+     "text": "For free expansion the walls are adiabatic so $\\Delta Q = 0$, and since the vessel as a whole does not expand against any external boundary, $\\Delta W = 0$; by the first law $\\Delta U = 0$ too. It satisfies $PV = \\text{const}$ (temperature unchanged) and not $PV^\\gamma = \\text{const}$, which is valid only for reversible processes.",
+     "source": 1
+    },
+    {
+     "text": "The caution is general: never use $PV^\\gamma = C$ in any irreversible adiabatic process. When weights are suddenly removed from a piston, the work done by the gas can be indirectly found by applying the work–energy theorem on the piston; if the external pressure is constant, the work done by the external pressure is $W_{ext} = P_{ext}\\Delta V$.",
+     "source": 2
+    },
+    {
+     "text": "In the notes' falling-piston example the final state is found without any process equation: the final pressure is fixed by force balance ($P = P_{atm} + Mg/A$), $\\Delta Q = 0$ gives $\\Delta U = -\\Delta W$ with $\\Delta W$ from the constant external pressure, and $\\Delta U = \\frac{f}{2}(P_fV_f - P_iV_i)$ then yields the final volume and temperature.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "An irreversible process cannot be represented on a $P$–$V$ graph: during a sudden expansion the state of the gas cannot be defined in terms of a unique pressure, volume and temperature throughout. Free expansion is the standard example — a well-insulated vessel is partitioned, gas in one part and vacuum in the other, and the partition is removed.",
+     "marks": [
+      "cannot be represented on a $P$–$V$ graph",
+      "partition is removed"
+     ],
+     "page": 23,
+     "figures": [
+      {
+       "src": "/diagrams/37_THERMODYNAMICS_FIRST_LAW_NOTES_T24J1_min/p23_1.png",
+       "alt": "Notes diagram — Irreversible Adiabatic Processes and Free Expansion",
+       "title": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf · p.23",
+       "page": 23
+      }
+     ]
+    },
+    {
+     "text": "For free expansion the walls are adiabatic so $\\Delta Q = 0$, and since the vessel as a whole does not expand against any external boundary, $\\Delta W = 0$; by the first law $\\Delta U = 0$ too. It satisfies $PV = \\text{const}$ (temperature unchanged) and not $PV^\\gamma = \\text{const}$, which is valid only for reversible processes.",
+     "marks": [
+      "$\\Delta Q = 0$",
+      "valid only for reversible processes"
+     ],
+     "page": 23
+    },
+    {
+     "text": "The caution is general: never use $PV^\\gamma = C$ in any irreversible adiabatic process. When weights are suddenly removed from a piston, the work done by the gas can be indirectly found by applying the work–energy theorem on the piston; if the external pressure is constant, the work done by the external pressure is $W_{ext} = P_{ext}\\Delta V$.",
+     "marks": [
+      "work–energy theorem on the piston"
+     ],
+     "page": 24,
+     "figures": [
+      {
+       "src": "/diagrams/37_THERMODYNAMICS_FIRST_LAW_NOTES_T24J1_min/p24_1.png",
+       "alt": "Notes diagram — Irreversible Adiabatic Processes and Free Expansion",
+       "title": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf · p.24",
+       "page": 24
+      }
+     ]
+    },
+    {
+     "text": "In the notes' falling-piston example the final state is found without any process equation: the final pressure is fixed by force balance ($P = P_{atm} + Mg/A$), $\\Delta Q = 0$ gives $\\Delta U = -\\Delta W$ with $\\Delta W$ from the constant external pressure, and $\\Delta U = \\frac{f}{2}(P_fV_f - P_iV_i)$ then yields the final volume and temperature.",
+     "marks": [
+      "fixed by force balance"
+     ],
+     "page": 24
+    }
+   ],
+   "callout": {
+    "title": "Irreversible Adiabatic Toolkit",
+    "lines": [
+     "Final pressure: from mechanical equilibrium, not from $PV^\\gamma$.",
+     "Work: from the external agent ($P_{ext}\\Delta V$ or the piston's work–energy theorem). Then $\\Delta U = -\\Delta W$ closes the problem."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Weights suddenly removed from a piston, or a piston allowed to fall — final volume and temperature asked",
+     "move": "Set the final pressure by force balance, write $\\Delta U = -W_{ext}$ with $W_{ext} = P_{ext}\\Delta V$, and use $\\Delta U = \\frac{f}{2}\\Delta(PV)$ to solve for the final volume; temperature follows from $PV = nRT$.",
+     "page": 24
+    }
+   ],
+   "remember": [
+    "Free expansion ends at the same temperature it started (for an ideal gas) even though no isotherm was ever followed — $\\Delta U = 0$ is a statement about end states, not about the path."
+   ],
+   "subject": "Physics",
+   "topic": "Irreversible Adiabatic Processes and Free Expansion",
+   "title": "No PV^γ here: work comes from the external agent, not the curve",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+   "bankTopic": "Thermodynamics Process",
+   "pyqs": [
+    {
+     "qid": "ml7z9gk0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml81k5i0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h81y",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrk562t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl36bz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mp9vnzjb",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9ws3xg",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qin3en",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjf2f6",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qmywrj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmydi",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn254",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6t9xt54",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9yjuc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v426sm",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43do1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn10o7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunq50",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3m3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j97t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8uy32",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur4a",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurfz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutpp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbe1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawp52yc",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg5luua",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd7jbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpchzv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse64544",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1aj1u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamui7s",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweree",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9cm2x",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit8ee",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2ersc0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vec1d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gt50w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rfw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20vb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwlwhe",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpx8h96",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofz995",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr1avjg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtxm3m5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr4z7g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldydw41j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswlsgn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxx0jl0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh011ing",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6vs1n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyjy7p",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq5uf5",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiqfm0p",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54uy534",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5693oxw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w4ypt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2lv8a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy5qp6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmtw8s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p60sh7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhlp1p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ga974a",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqfdy7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqfbrl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk24vq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryvqhj8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0k4p91",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqu3uh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kucb0k29",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1r9cxMn5iWjdT3NUpF1klrhbfz5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6e5DYn4BIsG0hN746b1klunpo3s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ENeG2yFWa6drdsi2WH1kmlwacmy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvGVRLRmXskV7IQLhp1kmkr66f2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Q9ZnZCWSeC2CyGzOuJ1klrh6cbf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "St00Xw55JXUjgYKxKw1klrz73r5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cnkBd03LdwXQ0FAVCp1klrnprwj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "inf0nR6jLfR1zh5Ef81kmkbd7e3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "pTZsZT5pD2FitHc8y91klt2t99p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "23BdQWEDHcd9ZwMZljjgy2xukfg6tbnz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6z2uwDk0IqiA27WtDHjgy2xukf169bn6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "JKASRVaA0a6bzYXrNb7k9k2k5if0iyr",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vbAyya031H3KKQdbIm7k9k2k5dtnp2f",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vhFFMutJu97cAiYPLA7k9k2k5gw4vvs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xO2KAckBRKc7N6yJvsjgy2xukfl3wcwy",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "yw27ZfrN1jXuiyVJNNjgy2xukfahogtq",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "1jQOswd9eND7CNI0xG3rsa0w2w9jwzi4s2x",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "E2RXxVwxrNzf48mXS0icK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J3GTURHdYUzPGiNeiY1kjbdm9dv",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PbkKJiwsz1Bvn7lHXHUZc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TlvR0hlvkD43IJNRYfvW6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Tt9Qy7HbAkcXgL3MQ01kjk5tgkx",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "db2z1YbN0RodtG5y4i18hoxe66ijvztlnmy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kEcUKsCDR7YonylvGe1kjk6u1k1",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xPbV2zpmA4pNyj10t9uRF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0Ztjaatd7xICNG8EFEnR",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAHGMSeknk5s3DfFL7Ptq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eHuZq3Bejv3eD1dq",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "rugQwR4L71jSi6rx",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "yXtjEEgMDCgcmrbz",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "BlREiKlyiXtNGn1s2WtAg",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "37LVjsorAZZAURzCyuJRO",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "9fYG3EF9zUCYN3zW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "F61d0UOsu7od0SzZ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "IwB0YvaLVfqYX8GfZA1kldrmh0f",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "PUKJElvaCBkQSk2dGH1klmjjw02",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jqpvp",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "qZb3efdEollnE0p1",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1o067mt",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "MZsQjbiI6g0HSqBL",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "SVw3porCFxNDFXVv",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lgpq71",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "KvEwN3NI8brLRL3D",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31e917j",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtqWQ0l2Sy0Tmm00",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfnyp9tk",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo0io5g",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "AA7icNC6lGZ6ueD1",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "YWGOIEt58Pw4FQSH",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "Zfn75G8NiR7ukbyD",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxhax0e",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq2f0",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "Bdo5Wo5QGqFeXCm3",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Isenthalpic Throttling: The Joule–Thomson Effect": {
+   "chapter": "Thermodynamics (First Law)",
+   "covered": true,
+   "given": "Physics · Thermodynamics (First Law)",
+   "find": "Through a porous plug, U + PV — not U — stays constant",
+   "sources": [
+    {
+     "n": 1,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 2,
+     "file": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/37%20THERMODYNAMICS%20%28FIRST%20LAW%29NOTES%20T24J1-min.pdf/26.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "H = U + PV = \\text{const}",
+     "label": "Enthalpy conserved in Joule–Thomson throttling",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "H",
+     "meaning": "enthalpy"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Imagine a gas at pressure $P_1$ being pushed through a porous plug to push another piston against which a constant pressure $P_2$ is acting, the whole apparatus insulated. In such a process enthalpy is conserved: $H = U + PV$ is constant, $U_1 + P_1V_1 = U_2 + P_2V_2$ — an isenthalpic process.",
+     "source": 1
+    },
+    {
+     "text": "The proof is pure first law: $\\Delta Q = 0$ by insulation, and the net work is the work received at the first piston minus that delivered at the second, $\\Delta W = P_2V_2 - P_1V_1$ in the notes' bookkeeping; substituting in $\\Delta Q = \\Delta U + \\Delta W$ rearranges exactly into $U_1 + P_1V_1 = U_2 + P_2V_2$.",
+     "source": 1
+    },
+    {
+     "text": "For an ideal gas the temperature will not change in an isenthalpic process: $U$ and $PV = nRT$ both depend on $T$ alone, so constant $H$ forces constant $T$. For real gases, however, heating or cooling can be achieved through the Joule–Thomson throttling process, because a van der Waals gas has $U$ depending on volume as well as temperature.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Imagine a gas at pressure $P_1$ being pushed through a porous plug to push another piston against which a constant pressure $P_2$ is acting, the whole apparatus insulated. In such a process enthalpy is conserved: $H = U + PV$ is constant, $U_1 + P_1V_1 = U_2 + P_2V_2$ — an isenthalpic process.",
+     "marks": [
+      "porous plug",
+      "enthalpy is conserved"
+     ],
+     "page": 25
+    },
+    {
+     "text": "The proof is pure first law: $\\Delta Q = 0$ by insulation, and the net work is the work received at the first piston minus that delivered at the second, $\\Delta W = P_2V_2 - P_1V_1$ in the notes' bookkeeping; substituting in $\\Delta Q = \\Delta U + \\Delta W$ rearranges exactly into $U_1 + P_1V_1 = U_2 + P_2V_2$.",
+     "marks": [
+      "pure first law"
+     ],
+     "page": 25
+    },
+    {
+     "text": "For an ideal gas the temperature will not change in an isenthalpic process: $U$ and $PV = nRT$ both depend on $T$ alone, so constant $H$ forces constant $T$. For real gases, however, heating or cooling can be achieved through the Joule–Thomson throttling process, because a van der Waals gas has $U$ depending on volume as well as temperature.",
+     "marks": [
+      "temperature will not change",
+      "Joule–Thomson throttling"
+     ],
+     "page": 26
+    }
+   ],
+   "callout": {
+    "title": "Why Throttling Cools Real Gases",
+    "lines": [
+     "Ideal gas: $H$ is a function of $T$ only, so throttling changes nothing.",
+     "Real gas: expansion against its own attractions (the $a/V$ term in $U$) spends kinetic energy — the gas can cool."
+    ]
+   },
+   "patterns": [],
+   "remember": [
+    "Throttling is not free expansion: in free expansion $U$ is conserved, in throttling $U + PV$ is — confusing the two is the standard error here."
+   ],
+   "subject": "Physics",
+   "topic": "Isenthalpic Throttling: The Joule–Thomson Effect",
+   "title": "Through a porous plug, U + PV — not U — stays constant",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

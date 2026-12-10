@@ -1,0 +1,5192 @@
+{
+ "chapter": {
+  "chapter": "Simple Harmonic Motion",
+  "covered": true,
+  "given": "Physics · Simple Harmonic Motion",
+  "find": "The SHM Equation, Phasors and Finding the Period",
+  "sources": [
+   {
+    "n": 1,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 3,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 4,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 6,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 7,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 9,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/12.png"
+   },
+   {
+    "n": 10,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/18.png"
+   },
+   {
+    "n": 11,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/19.png"
+   },
+   {
+    "n": 12,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/22.png"
+   },
+   {
+    "n": 13,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/23.png"
+   },
+   {
+    "n": 14,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 29,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/29.png"
+   },
+   {
+    "n": 15,
+    "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+    "page": 32,
+    "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/32.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\frac{d^2x}{dt^2} = -\\omega^2(x - x_0)",
+    "label": "Defining equation of SHM about mean position x_0",
+    "source": 1
+   },
+   {
+    "tex": "x - x_0 = A\\cos(\\omega t + \\phi)",
+    "label": "General solution; sine form is equally valid",
+    "source": 1
+   },
+   {
+    "tex": "v = \\omega\\sqrt{A^2 - (x - x_0)^2}",
+    "label": "Speed at displacement x; maximum v = ωA at the mean position",
+    "source": 6
+   },
+   {
+    "tex": "KE = \\frac{1}{2}m\\omega^2\\left(A^2 - (x - x_0)^2\\right)",
+    "label": "Kinetic energy at a general position",
+    "source": 7
+   },
+   {
+    "tex": "PE = \\frac{1}{2}k(x - x_0)^2",
+    "label": "Potential energy with PE zero at the mean position",
+    "source": 7
+   },
+   {
+    "tex": "A = \\sqrt{A_1^2 + A_2^2 + 2A_1A_2\\cos(\\Delta\\phi)}",
+    "label": "Resultant amplitude when two phasors (same ω) are added",
+    "source": 5
+   },
+   {
+    "tex": "T = 2\\pi\\sqrt{\\frac{\\mu}{k}}",
+    "label": "Two blocks joined by a spring on a smooth surface, from the CM frame",
+    "source": 10
+   },
+   {
+    "tex": "T = 2\\pi\\sqrt{\\frac{I_O}{mgl}}",
+    "label": "Physical pendulum, small amplitudes only",
+    "source": 12
+   },
+   {
+    "tex": "T = 2\\pi\\sqrt{\\frac{l}{g}}",
+    "label": "Simple pendulum, from the physical pendulum with I_O = ml^2",
+    "source": 13
+   },
+   {
+    "tex": "T = 2\\pi\\sqrt{\\frac{m}{U''(x_0)}}",
+    "label": "Small oscillations about a stable equilibrium x_0 in a 1D potential U(x)",
+    "source": 15
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\omega",
+    "meaning": "angular frequency"
+   },
+   {
+    "symbol": "x_0",
+    "meaning": "mean position"
+   },
+   {
+    "symbol": "A",
+    "meaning": "amplitude"
+   },
+   {
+    "symbol": "\\phi",
+    "meaning": "initial phase"
+   },
+   {
+    "symbol": "k",
+    "meaning": "spring constant"
+   },
+   {
+    "symbol": "\\Delta\\phi",
+    "meaning": "phase difference between the two SHMs"
+   },
+   {
+    "symbol": "\\mu",
+    "meaning": "reduced mass m_1m_2/(m_1+m_2)"
+   },
+   {
+    "symbol": "I_O",
+    "meaning": "moment of inertia about the pivot"
+   },
+   {
+    "symbol": "l",
+    "meaning": "pivot to CM distance"
+   },
+   {
+    "symbol": "U''(x_0)",
+    "meaning": "second derivative of PE at equilibrium"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "A motion is SHM exactly when it obeys $\\frac{d^2x}{dt^2} = -\\omega^2(x - x_0)$: acceleration is proportional to displacement from $x_0$ and directed back towards it. Here $\\omega$ is the angular frequency and $x_0$ is the mean position — for a vertical spring, comparing with $mg - kx = m\\ddot{x}$ gives $\\omega = \\sqrt{k/m}$ and $x_0 = mg/k$.",
+    "source": 1
+   },
+   {
+    "text": "The equation is solved by $x - x_0 = A\\sin(\\omega t + \\phi)$ or $A\\cos(\\omega t + \\phi)$, where $A$ is the maximum separation from the mean position. $A$ and $\\phi$ are not free decoration: they are fixed by the initial position and initial velocity, and the motion repeats with $T = 2\\pi/\\omega$.",
+    "source": 1
+   },
+   {
+    "text": "Read every SHM as a phasor: a vector of length $A$ rotating anticlockwise at $\\omega$, starting at angle $\\phi$, whose shadow on the axis is the displacement. The velocity phasor is the position phasor scaled by $\\omega$ and leading it by $\\pi/2$ — so times, meetings and separations become angles on one circle.",
+    "source": 3
+   },
+   {
+    "text": "Speed and energy are functions of position alone: speed is maximum at the mean position and zero at the extremes. KE is an inverted parabola in $x$ peaking at $x_0$, PE is the complementary upward parabola, and with PE taken zero at the mean position the total is the constant $\\frac{1}{2}m\\omega^2A^2$ — so any KE : PE ratio question is just splitting this total by $(x - x_0)^2$ versus $A^2 - (x - x_0)^2$.",
+    "source": 7
+   },
+   {
+    "text": "For any new system, do not guess a period — generate the SHM equation by one of three routes: force method ($\\vec{F} = m\\vec{a}$ at a general coordinate), torque method ($\\tau = I\\alpha$), or the energy method (write KE + PE = constant in one variable, differentiate, cancel the velocity). Then read $\\omega$ off the standard form. Near any stable equilibrium this collapses to $T = 2\\pi\\sqrt{m/U''(x_0)}$, and the simple pendulum is just the physical pendulum with $I_O = ml^2$.",
+    "source": 8
+   }
+  ],
+  "core": [
+   {
+    "text": "A motion is SHM exactly when it obeys $\\frac{d^2x}{dt^2} = -\\omega^2(x - x_0)$: acceleration is proportional to displacement from $x_0$ and directed back towards it. Here $\\omega$ is the angular frequency and $x_0$ is the mean position — for a vertical spring, comparing with $mg - kx = m\\ddot{x}$ gives $\\omega = \\sqrt{k/m}$ and $x_0 = mg/k$.",
+    "marks": [
+     "mean position",
+     "acceleration is proportional to displacement"
+    ],
+    "page": 1
+   },
+   {
+    "text": "The equation is solved by $x - x_0 = A\\sin(\\omega t + \\phi)$ or $A\\cos(\\omega t + \\phi)$, where $A$ is the maximum separation from the mean position. $A$ and $\\phi$ are not free decoration: they are fixed by the initial position and initial velocity, and the motion repeats with $T = 2\\pi/\\omega$.",
+    "marks": [
+     "fixed by the initial position and initial velocity"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Read every SHM as a phasor: a vector of length $A$ rotating anticlockwise at $\\omega$, starting at angle $\\phi$, whose shadow on the axis is the displacement. The velocity phasor is the position phasor scaled by $\\omega$ and leading it by $\\pi/2$ — so times, meetings and separations become angles on one circle.",
+    "marks": [
+     "phasor",
+     "leading it by $\\pi/2$"
+    ],
+    "page": 4
+   },
+   {
+    "text": "Speed and energy are functions of position alone: speed is maximum at the mean position and zero at the extremes. KE is an inverted parabola in $x$ peaking at $x_0$, PE is the complementary upward parabola, and with PE taken zero at the mean position the total is the constant $\\frac{1}{2}m\\omega^2A^2$ — so any KE : PE ratio question is just splitting this total by $(x - x_0)^2$ versus $A^2 - (x - x_0)^2$.",
+    "marks": [
+     "speed is maximum at the mean position",
+     "total is the constant"
+    ],
+    "page": 10
+   },
+   {
+    "text": "For any new system, do not guess a period — generate the SHM equation by one of three routes: force method ($\\vec{F} = m\\vec{a}$ at a general coordinate), torque method ($\\tau = I\\alpha$), or the energy method (write KE + PE = constant in one variable, differentiate, cancel the velocity). Then read $\\omega$ off the standard form. Near any stable equilibrium this collapses to $T = 2\\pi\\sqrt{m/U''(x_0)}$, and the simple pendulum is just the physical pendulum with $I_O = ml^2$.",
+    "marks": [
+     "generate the SHM equation",
+     "energy method"
+    ],
+    "page": 11
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Positive extreme at $t=0$: $x = A\\cos\\omega t$",
+    "Negative extreme: $x = -A\\cos\\omega t$",
+    "Mean position, $v>0$: $x = A\\sin\\omega t$",
+    "Mean position, $v<0$: $x = -A\\sin\\omega t$"
+   ],
+   "title": "Four Standard Starts"
+  },
+  "patterns": [
+   {
+    "pattern": "Released from rest at a stated position (e.g. spring at natural length); position at a general time asked",
+    "move": "Write the DE, read off ω and x_0, then fix A and φ from x(0) and v(0) = 0 by squaring and adding the position and velocity/ω equations; here A comes out equal to x_0 and x = x_0[1 − cos(ωt)].",
+    "page": 3
+   },
+   {
+    "pattern": "Two SHMs of the same ω: maximum separation, meeting time, or maximum relative speed",
+    "move": "Draw both phasors; the separation (or relative speed) is the projection of the line joining the phasor tips, whose length never changes. It is maximum when that line is parallel to the axis; the time is the angle it must still rotate through, divided by ω.",
+    "page": 5
+   },
+   {
+    "pattern": "Oscillation is cut short — an obstacle at A/2, or a rubber band that goes loose part-way",
+    "move": "Piecewise (clipped) SHM: on the phasor circle the forbidden arc is simply skipped, so the period scales by the angle actually covered (obstacle at A/2 removes 120°, giving T′ = 2T/3); after the band goes loose, switch to projectile motion and add the two times.",
+    "page": 11
+   },
+   {
+    "pattern": "A constrained machine — pulley, string, rod on two springs — period asked",
+    "move": "Force method with the constraint written into every quantity: if the spring stretches x the block moves 2x, so its velocity and acceleration are 2ẋ and 2ẍ too; the equation then falls into SHM form with the constraint factor inside ω.",
+    "page": 12
+   },
+   {
+    "pattern": "Two free blocks joined by a spring, one pushed or a steady force applied",
+    "move": "Work in the CM frame, where the CM stays at rest: displacements and amplitudes split in the inverse ratio of the masses (m_1A_1 = m_2A_2, A_1 + A_2 = A), ω = √(k/μ), and zero initial velocity in this frame means the start is an extreme, non-zero means a mean position — read the phasor from that.",
+    "page": 19
+   },
+   {
+    "pattern": "Complicated set-up (rotating pulley, liquid in a bent tube, block on a moving wedge) where forces are messy",
+    "move": "Energy method: express KE + PE = constant in a single variable using the constraint, differentiate with respect to time, cancel the common velocity factor, and rearrange into the standard SHM equation to read off T.",
+    "page": 29
+   }
+  ],
+  "remember": [
+   "x_0 is the mean value of whichever variable you chose: if x is the spring's elongation, x_0 is the mean elongation, not the block's mean position (with a 2x constraint the block's mean sits at 2x_0).",
+   "Never mix forms when adding phasors: convert both SHMs to sines, or both to cosines, before adding — and report the answer in that same form.",
+   "A rubber band is a spring only while in tension; the moment its tension hits zero it is a loose string and the motion stops being SHM (it becomes a vertical projectile).",
+   "In angular oscillations ω is the phasor's angular velocity, not dφ/dt of the body — the body's angular velocity varies with time, ω does not.",
+   "Physical-pendulum and potential-well period formulas hold for small amplitudes only; the pivot giving the minimum period sits at a distance equal to the radius of gyration about the CM."
+  ],
+  "subject": "Physics",
+  "topic": "Phasors and Oscillation Periods",
+  "title": "The SHM Equation, Phasors and Finding the Period",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "The SHM Equation and Its Solution",
+    "title": "One differential equation defines all of SHM",
+    "counts": {
+     "core": 5,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 111
+   },
+   {
+    "name": "Phasor Representation and Addition of SHMs",
+    "title": "Every SHM is the shadow of one rotating vector",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 111
+   },
+   {
+    "name": "Velocity, Energy and Clipped SHM",
+    "title": "Speed and energy depend on position alone",
+    "counts": {
+     "core": 4,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 111
+   },
+   {
+    "name": "Force Method: Springs, Constraints and Coupled Blocks",
+    "title": "Write F = ma at a general position and read off the period",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 65
+   },
+   {
+    "name": "Torque Method and Pendulums",
+    "title": "Angular SHM: torque in, period out",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 65
+   },
+   {
+    "name": "Energy Method and Oscillations in a Potential Field",
+    "title": "When forces are messy, differentiate the energy",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 65
+   },
+   {
+    "name": "Superposition of Perpendicular SHMs and Lissajous Figures",
+    "title": "Two SHMs at right angles draw ellipses",
+    "counts": {
+     "core": 3,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 111
+   }
+  ]
+ },
+ "topics": {
+  "The SHM Equation and Its Solution": {
+   "chapter": "Simple Harmonic Motion",
+   "covered": true,
+   "given": "Physics · Simple Harmonic Motion",
+   "find": "One differential equation defines all of SHM",
+   "sources": [
+    {
+     "n": 1,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/4.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{d^2x}{dt^2} = -\\omega^2(x - x_0)",
+     "label": "Defining equation of SHM about mean position x_0",
+     "source": 1
+    },
+    {
+     "tex": "x - x_0 = A\\cos(\\omega t + \\phi)",
+     "label": "General solution; sine form is equally valid",
+     "source": 1
+    },
+    {
+     "tex": "T = \\frac{2\\pi}{\\omega}",
+     "label": "Time period of the oscillation",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\omega",
+     "meaning": "angular frequency"
+    },
+    {
+     "symbol": "x_0",
+     "meaning": "mean position"
+    },
+    {
+     "symbol": "A",
+     "meaning": "amplitude"
+    },
+    {
+     "symbol": "\\phi",
+     "meaning": "initial phase"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A motion is SHM exactly when it obeys $\\frac{d^2x}{dt^2} = -\\omega^2(x - x_0)$: acceleration is proportional to displacement from $x_0$ and directed back towards it. Here $\\omega$ is the angular frequency and $x_0$ is the mean position — for a vertical spring, comparing with $mg - kx = m\\ddot{x}$ gives $\\omega = \\sqrt{k/m}$ and $x_0 = mg/k$.",
+     "source": 1
+    },
+    {
+     "text": "The equation is solved by $x - x_0 = A\\sin(\\omega t + \\phi)$ or $A\\cos(\\omega t + \\phi)$, where $A$ is the maximum separation from the mean position. $A$ and $\\phi$ are not free decoration: they are fixed by the initial position and initial velocity, and the motion repeats with $T = 2\\pi/\\omega$.",
+     "source": 1
+    },
+    {
+     "text": "The notes verify the solutions honestly: differentiate $x - x_0 = A\\sin(\\omega t + \\phi)$ twice and the factor $-\\omega^2$ falls out, so the SHM equation is automatically satisfied. When the particular values of $A$ and $\\phi$ are calculated from the given initial conditions and substituted back, the general solution becomes the particular solution for that problem — typically the initial position and initial velocity are what is given to solve for $A$ and $\\phi$.",
+     "source": 2
+    },
+    {
+     "text": "Very often the origin is taken at the mean position itself, $x_0 = 0$, and then the equation collapses to $\\frac{d^2x}{dt^2} = -\\omega^2 x$ with solutions $x = A\\cos(\\omega t + \\phi)$ or $A\\sin(\\omega t + \\phi)$. In the worked example of a spring released from rest at its natural length, the initial conditions force $A = x_0$ (the notes take $A$ positive, though a negative $A$ is mathematically equivalent) and the motion comes out as $x = x_0[1 - \\cos(\\omega t)]$ measured from the natural-length position.",
+     "source": 3
+    },
+    {
+     "text": "The motion is symmetric about the mean position — which is exactly why $x_0$ earns the name — and it is periodic with time period $T = 2\\pi/\\omega$, the time in which the phasor completes one full circle. The frequency of oscillation is the number of cycles executed per unit time, mathematically the reciprocal of the time period, $f = 1/T$, so $\\omega = 2\\pi f$.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A motion is SHM exactly when it obeys $\\frac{d^2x}{dt^2} = -\\omega^2(x - x_0)$: acceleration is proportional to displacement from $x_0$ and directed back towards it. Here $\\omega$ is the angular frequency and $x_0$ is the mean position — for a vertical spring, comparing with $mg - kx = m\\ddot{x}$ gives $\\omega = \\sqrt{k/m}$ and $x_0 = mg/k$.",
+     "marks": [
+      "mean position",
+      "acceleration is proportional to displacement"
+     ],
+     "page": 1
+    },
+    {
+     "text": "The equation is solved by $x - x_0 = A\\sin(\\omega t + \\phi)$ or $A\\cos(\\omega t + \\phi)$, where $A$ is the maximum separation from the mean position. $A$ and $\\phi$ are not free decoration: they are fixed by the initial position and initial velocity, and the motion repeats with $T = 2\\pi/\\omega$.",
+     "marks": [
+      "fixed by the initial position and initial velocity"
+     ],
+     "page": 1
+    },
+    {
+     "text": "The notes verify the solutions honestly: differentiate $x - x_0 = A\\sin(\\omega t + \\phi)$ twice and the factor $-\\omega^2$ falls out, so the SHM equation is automatically satisfied. When the particular values of $A$ and $\\phi$ are calculated from the given initial conditions and substituted back, the general solution becomes the particular solution for that problem — typically the initial position and initial velocity are what is given to solve for $A$ and $\\phi$.",
+     "marks": [
+      "automatically satisfied",
+      "particular solution"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Very often the origin is taken at the mean position itself, $x_0 = 0$, and then the equation collapses to $\\frac{d^2x}{dt^2} = -\\omega^2 x$ with solutions $x = A\\cos(\\omega t + \\phi)$ or $A\\sin(\\omega t + \\phi)$. In the worked example of a spring released from rest at its natural length, the initial conditions force $A = x_0$ (the notes take $A$ positive, though a negative $A$ is mathematically equivalent) and the motion comes out as $x = x_0[1 - \\cos(\\omega t)]$ measured from the natural-length position.",
+     "marks": [
+      "origin is taken at the mean position",
+      "released from rest"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The motion is symmetric about the mean position — which is exactly why $x_0$ earns the name — and it is periodic with time period $T = 2\\pi/\\omega$, the time in which the phasor completes one full circle. The frequency of oscillation is the number of cycles executed per unit time, mathematically the reciprocal of the time period, $f = 1/T$, so $\\omega = 2\\pi f$.",
+     "marks": [
+      "symmetric about the mean position",
+      "reciprocal of the time period"
+     ],
+     "page": 4
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Released from rest at a stated position (e.g. spring at natural length); position at a general time asked",
+     "move": "Write the DE, read off $\\omega$ and $x_0$, then fix A and $\\phi$ from x(0) and v(0) = 0 by squaring and adding the position and velocity/$\\omega$ equations; here A comes out equal to x_0 and $x = x_0[1 - \\cos(\\omega t)]$.",
+     "page": 3
+    }
+   ],
+   "remember": [
+    "$x_0$ is the mean value of whichever variable you chose: if $x$ is the spring's elongation, $x_0$ is the mean elongation, not the block's mean position.",
+    "Take $A$ positive; a negative amplitude is the same motion with the phase shifted by $\\pi$."
+   ],
+   "subject": "Physics",
+   "topic": "The SHM Equation and Its Solution",
+   "title": "One differential equation defines all of SHM",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+   "bankTopic": "Simple Harmonic Motion",
+   "pyqs": [
+    {
+     "qid": "ml7sec83",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrre9kr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhxtt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qirec5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjr0rx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rkn9b9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5ulc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn91o",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdmg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dpj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9duno3n",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuriw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm9b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dnf8u",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc4fpbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6u1qm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsf2apoc",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm9nix",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsana2vl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsbl5lz1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwem36",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2u43a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2eqxt5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es3xk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veg1w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4o88",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57pgs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpm3li8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr2x650",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsbkkq8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxfpwr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws9wn6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp0iu9i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq19504",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq3fgwd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrgy9ww",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxta4m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxxnshu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqagtl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh31mrk8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw7fqd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgny52r8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v46ak",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56a398u",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56uvlyh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w5v5f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmqiah",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqc9uhv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krunrhe8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krw6gaab",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krywgvzm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0katmf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ajbf0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbvioxk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6oj87",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnvvxh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjpuusx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nvIqbcRtSrVqlqPO91klt2xeyn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "9I5Qk79S5teMX13cDS1kmj25mzo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AAufQa38qwmRel8etd1kmlhlvfe",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FsHhtR64PT7qW01aGE1kmlw7pej",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Xzhqs0lNtgLt4m6Ogy1klt31oz2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "b287D16YoPT48A5Ui71klrnt483",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz2CdSfh9kQeBYn46B1klunlynu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "n2pzyKmh8p6bT9jrLG1kmkrnuqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "z3Q9KUwuSIlVdPQJO01klune0zd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "F5IDR67uID3EyumOBp7k9k2k5hgtxa6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vtHIpHcwHiT8EDHhpTjgy2xukexsohwd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BIB7dgP8SnMAN9yyLiocZ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm46ByyrxvFyOpZp5rXol",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9jlYSnorP6W5PIDbR1TC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v2ptj6ziRkQiRpQdcytDD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTJxDgKJxL1pyelJYoyhf",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SsY8ijRyGV2Y3ETBy1GQ3",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0ztRZyOpDhCkCo5Py6tj",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAYBP42rGLjuQR2SS2H9g",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzQYl7SkQ5ctjpNR",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "4aY9Zg26IPzekAJj8MjXe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jejAjmwC6yYZiJYj",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "q0JavxzwOukBQqLiO4Uvl",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zPO3bVwoKwEayQhb",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "inUwPSFSTWbKyWSTEv1klmfgwx1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "cFCwAnr5uP5w4PPM",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l224gt0q",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2kn8ao3",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2knets3",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "9oh6j3dzviqrVGhd",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "YgHkasDCKsJtSxFH",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "fuzbVNxzBoHo0KUO",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "nc8I9HTKAlvVNXMY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31fhrif",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31fmu1a",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfme940e",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "62HlH0BFHZTEnXmT",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxfquko",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "2PhZcY8YjfpiVK8t",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "F3Vl3EIFeVzopM9K",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "pByDQlRirgmfmwsq",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "J8uRzrAhyPfJjsch",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguomzjj",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzd2vd",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "6uyRBI1wBMOJBn9Y",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "T83cB8GbxprS6hnR",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "UyF3fOCwppXJBgLo",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "06Xs52fuhsUOl4iW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "nj1E14ufjeMxKVxU",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4nLFC4HQ4tyheKRV",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "U23891NbmcviFxD9",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "Rlp7KJCUTxKbmddp",
+     "exam": "jee-advanced",
+     "year": 2001,
+     "type": "mcq"
+    },
+    {
+     "qid": "6UPbw5gPP9LNSu93",
+     "exam": "jee-advanced",
+     "year": 1999,
+     "type": "mcq"
+    },
+    {
+     "qid": "ljuGQXmRWqQBXJMv",
+     "exam": "jee-advanced",
+     "year": 1994,
+     "type": "numerical"
+    }
+   ]
+  },
+  "Phasor Representation and Addition of SHMs": {
+   "chapter": "Simple Harmonic Motion",
+   "covered": true,
+   "given": "Physics · Simple Harmonic Motion",
+   "find": "Every SHM is the shadow of one rotating vector",
+   "sources": [
+    {
+     "n": 1,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 3,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 5,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/8.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "A = \\sqrt{A_1^2 + A_2^2 + 2A_1A_2\\cos(\\Delta\\phi)}",
+     "label": "Resultant amplitude when two phasors (same $\\omega$) are added",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\Delta\\phi",
+     "meaning": "phase difference between the two SHMs"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Read every SHM as a phasor: a vector of length $A$ rotating anticlockwise at $\\omega$, starting at angle $\\phi$, whose shadow on the axis is the displacement. The velocity phasor is the position phasor scaled by $\\omega$ and leading it by $\\pi/2$ — so times, meetings and separations become angles on one circle.",
+     "source": 1
+    },
+    {
+     "text": "\"Leads\" has a precise meaning: the velocity phasor attains its maximum value a quarter cycle before the position phasor attains its maximum. Both phasors rotate together at the same $\\omega$, so the angle between the position and velocity phasors never changes — draw them once, at $t = 0$, and the whole motion is encoded.",
+     "source": 3
+    },
+    {
+     "text": "For two particles executing SHM with the same $\\omega$, the separation between them is the shadow of the line joining the tips of their two phasors. Since both phasors rotate at the same angular velocity, the length of that joining line never changes; its shadow is maximum when the line is parallel to the axis, and the time at which that first happens is just the angle the line still has to rotate through, divided by $\\omega$. The same construction with the velocity phasors gives the maximum relative speed.",
+     "source": 2
+    },
+    {
+     "text": "Four starts cover almost every problem: starting from the positive extreme gives $x = A\\cos\\omega t$; from the negative extreme, $x = -A\\cos\\omega t$; from the mean position moving positive, $x = A\\sin\\omega t$; from the mean position moving negative, $x = -A\\sin\\omega t$. Recognising the start lets you write the equation down without solving for $\\phi$ at all.",
+     "source": 4
+    },
+    {
+     "text": "To add two SHMs of the same $\\omega$, draw their phasors at $t = 0$ and add them like vectors: the resultant phasor's length is the new amplitude and its angle is the new phase. The hard rule of the method: for phasor addition, either both SHMs are converted to sines and the result reported in sines, or both are converted to cosines and the result reported in cosines — never mix the two forms. By symmetry, three equal phasors spaced $120^\\circ$ apart add to zero.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Read every SHM as a phasor: a vector of length $A$ rotating anticlockwise at $\\omega$, starting at angle $\\phi$, whose shadow on the axis is the displacement. The velocity phasor is the position phasor scaled by $\\omega$ and leading it by $\\pi/2$ — so times, meetings and separations become angles on one circle.",
+     "marks": [
+      "phasor",
+      "leading it by $\\pi/2$"
+     ],
+     "page": 4
+    },
+    {
+     "text": "\"Leads\" has a precise meaning: the velocity phasor attains its maximum value a quarter cycle before the position phasor attains its maximum. Both phasors rotate together at the same $\\omega$, so the angle between the position and velocity phasors never changes — draw them once, at $t = 0$, and the whole motion is encoded.",
+     "marks": [
+      "a quarter cycle before",
+      "Both phasors rotate together"
+     ],
+     "page": 6
+    },
+    {
+     "text": "For two particles executing SHM with the same $\\omega$, the separation between them is the shadow of the line joining the tips of their two phasors. Since both phasors rotate at the same angular velocity, the length of that joining line never changes; its shadow is maximum when the line is parallel to the axis, and the time at which that first happens is just the angle the line still has to rotate through, divided by $\\omega$. The same construction with the velocity phasors gives the maximum relative speed.",
+     "marks": [
+      "line joining the tips",
+      "length of that joining line never changes"
+     ],
+     "page": 5
+    },
+    {
+     "text": "Four starts cover almost every problem: starting from the positive extreme gives $x = A\\cos\\omega t$; from the negative extreme, $x = -A\\cos\\omega t$; from the mean position moving positive, $x = A\\sin\\omega t$; from the mean position moving negative, $x = -A\\sin\\omega t$. Recognising the start lets you write the equation down without solving for $\\phi$ at all.",
+     "marks": [
+      "Four starts cover almost every problem",
+      "positive extreme"
+     ],
+     "page": 7
+    },
+    {
+     "text": "To add two SHMs of the same $\\omega$, draw their phasors at $t = 0$ and add them like vectors: the resultant phasor's length is the new amplitude and its angle is the new phase. The hard rule of the method: for phasor addition, either both SHMs are converted to sines and the result reported in sines, or both are converted to cosines and the result reported in cosines — never mix the two forms. By symmetry, three equal phasors spaced $120^\\circ$ apart add to zero.",
+     "marks": [
+      "add them like vectors",
+      "never mix the two forms"
+     ],
+     "page": 8
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Positive extreme at $t=0$: $x = A\\cos\\omega t$",
+     "Negative extreme: $x = -A\\cos\\omega t$",
+     "Mean position, $v>0$: $x = A\\sin\\omega t$",
+     "Mean position, $v<0$: $x = -A\\sin\\omega t$"
+    ],
+    "title": "Four Standard Starts"
+   },
+   "patterns": [
+    {
+     "pattern": "Two SHMs of the same $\\omega$: maximum separation, meeting time, or maximum relative speed",
+     "move": "Draw both phasors; the separation (or relative speed) is the projection of the line joining the phasor tips, whose length never changes. It is maximum when that line is parallel to the axis; the time is the angle it must still rotate through, divided by $\\omega$.",
+     "page": 5
+    }
+   ],
+   "remember": [
+    "Never mix forms when adding phasors: convert both SHMs to sines, or both to cosines, before adding — and report the answer in that same form."
+   ],
+   "subject": "Physics",
+   "topic": "Phasor Representation and Addition of SHMs",
+   "title": "Every SHM is the shadow of one rotating vector",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+   "bankTopic": "Simple Harmonic Motion",
+   "pyqs": [
+    {
+     "qid": "ml7sec83",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrre9kr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhxtt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qirec5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjr0rx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rkn9b9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5ulc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn91o",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdmg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dpj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9duno3n",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuriw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm9b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dnf8u",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc4fpbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6u1qm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsf2apoc",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm9nix",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsana2vl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsbl5lz1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwem36",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2u43a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2eqxt5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es3xk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veg1w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4o88",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57pgs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpm3li8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr2x650",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsbkkq8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxfpwr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws9wn6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp0iu9i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq19504",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq3fgwd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrgy9ww",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxta4m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxxnshu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqagtl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh31mrk8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw7fqd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgny52r8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v46ak",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56a398u",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56uvlyh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w5v5f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmqiah",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqc9uhv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krunrhe8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krw6gaab",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krywgvzm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0katmf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ajbf0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbvioxk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6oj87",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnvvxh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjpuusx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nvIqbcRtSrVqlqPO91klt2xeyn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "9I5Qk79S5teMX13cDS1kmj25mzo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AAufQa38qwmRel8etd1kmlhlvfe",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FsHhtR64PT7qW01aGE1kmlw7pej",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Xzhqs0lNtgLt4m6Ogy1klt31oz2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "b287D16YoPT48A5Ui71klrnt483",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz2CdSfh9kQeBYn46B1klunlynu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "n2pzyKmh8p6bT9jrLG1kmkrnuqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "z3Q9KUwuSIlVdPQJO01klune0zd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "F5IDR67uID3EyumOBp7k9k2k5hgtxa6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vtHIpHcwHiT8EDHhpTjgy2xukexsohwd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BIB7dgP8SnMAN9yyLiocZ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm46ByyrxvFyOpZp5rXol",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9jlYSnorP6W5PIDbR1TC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v2ptj6ziRkQiRpQdcytDD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTJxDgKJxL1pyelJYoyhf",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SsY8ijRyGV2Y3ETBy1GQ3",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0ztRZyOpDhCkCo5Py6tj",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAYBP42rGLjuQR2SS2H9g",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzQYl7SkQ5ctjpNR",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "4aY9Zg26IPzekAJj8MjXe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jejAjmwC6yYZiJYj",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "q0JavxzwOukBQqLiO4Uvl",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zPO3bVwoKwEayQhb",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "inUwPSFSTWbKyWSTEv1klmfgwx1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "cFCwAnr5uP5w4PPM",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l224gt0q",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2kn8ao3",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2knets3",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "9oh6j3dzviqrVGhd",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "YgHkasDCKsJtSxFH",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "fuzbVNxzBoHo0KUO",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "nc8I9HTKAlvVNXMY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31fhrif",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31fmu1a",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfme940e",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "62HlH0BFHZTEnXmT",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxfquko",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "2PhZcY8YjfpiVK8t",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "F3Vl3EIFeVzopM9K",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "pByDQlRirgmfmwsq",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "J8uRzrAhyPfJjsch",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguomzjj",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzd2vd",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "6uyRBI1wBMOJBn9Y",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "T83cB8GbxprS6hnR",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "UyF3fOCwppXJBgLo",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "06Xs52fuhsUOl4iW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "nj1E14ufjeMxKVxU",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4nLFC4HQ4tyheKRV",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "U23891NbmcviFxD9",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "Rlp7KJCUTxKbmddp",
+     "exam": "jee-advanced",
+     "year": 2001,
+     "type": "mcq"
+    },
+    {
+     "qid": "6UPbw5gPP9LNSu93",
+     "exam": "jee-advanced",
+     "year": 1999,
+     "type": "mcq"
+    },
+    {
+     "qid": "ljuGQXmRWqQBXJMv",
+     "exam": "jee-advanced",
+     "year": 1994,
+     "type": "numerical"
+    }
+   ]
+  },
+  "Velocity, Energy and Clipped SHM": {
+   "chapter": "Simple Harmonic Motion",
+   "covered": true,
+   "given": "Physics · Simple Harmonic Motion",
+   "find": "Speed and energy depend on position alone",
+   "sources": [
+    {
+     "n": 1,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 3,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/11.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "v = \\omega\\sqrt{A^2 - (x - x_0)^2}",
+     "label": "Speed at displacement x; maximum $v = \\omega A$ at the mean position",
+     "source": 1
+    },
+    {
+     "tex": "KE = \\frac{1}{2}m\\omega^2\\left(A^2 - (x - x_0)^2\\right)",
+     "label": "Kinetic energy at a general position",
+     "source": 2
+    },
+    {
+     "tex": "PE = \\frac{1}{2}k(x - x_0)^2",
+     "label": "Potential energy with PE zero at the mean position",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "k",
+     "meaning": "spring constant"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Eliminating time between $x - x_0 = A\\cos(\\omega t + \\phi)$ and its derivative gives the speed as a function of position alone: $v = \\omega\\sqrt{A^2 - (x - x_0)^2}$. The maximum speed $\\omega A$ occurs at the mean position, and the speed falls to zero at the extreme positions $x = x_0 \\pm A$ — no time information is ever needed for a speed-at-a-position question.",
+     "source": 1
+    },
+    {
+     "text": "Speed and energy are functions of position alone: speed is maximum at the mean position and zero at the extremes. KE is an inverted parabola in $x$ peaking at $x_0$, PE is the complementary upward parabola, and with PE taken zero at the mean position the total is the constant $\\frac{1}{2}m\\omega^2A^2$ — so any KE : PE ratio question is just splitting this total by $(x - x_0)^2$ versus $A^2 - (x - x_0)^2$.",
+     "source": 2
+    },
+    {
+     "text": "The PE curve itself depends on the reference chosen for zero PE, and the total energy shifts with it; the convenient convention is to take PE as zero at the mean position, when the total energy equals the KE at the mean position and the PE at a general position is simply $\\frac{1}{2}k(x - x_0)^2$ — or just $\\frac{1}{2}kx^2$ if the mean position is also the origin.",
+     "source": 2
+    },
+    {
+     "text": "An obstacle can clip the motion into piecewise SHM. When an obstacle is placed at a distance $A/2$ from the mean position and collisions with it are perfectly elastic, the shaded region of the phasor circle is never visited: the phasor jumps across it, covering only $240^\\circ$ instead of $360^\\circ$ in a cycle, so the period becomes $T' = \\frac{240}{360}T = \\frac{2T}{3}$. The period of a clipped oscillation is always (angle actually covered / $360^\\circ$) times the original period.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Eliminating time between $x - x_0 = A\\cos(\\omega t + \\phi)$ and its derivative gives the speed as a function of position alone: $v = \\omega\\sqrt{A^2 - (x - x_0)^2}$. The maximum speed $\\omega A$ occurs at the mean position, and the speed falls to zero at the extreme positions $x = x_0 \\pm A$ — no time information is ever needed for a speed-at-a-position question.",
+     "marks": [
+      "speed as a function of position alone",
+      "zero at the extreme positions"
+     ],
+     "page": 9
+    },
+    {
+     "text": "Speed and energy are functions of position alone: speed is maximum at the mean position and zero at the extremes. KE is an inverted parabola in $x$ peaking at $x_0$, PE is the complementary upward parabola, and with PE taken zero at the mean position the total is the constant $\\frac{1}{2}m\\omega^2A^2$ — so any KE : PE ratio question is just splitting this total by $(x - x_0)^2$ versus $A^2 - (x - x_0)^2$.",
+     "marks": [
+      "speed is maximum at the mean position",
+      "total is the constant"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The PE curve itself depends on the reference chosen for zero PE, and the total energy shifts with it; the convenient convention is to take PE as zero at the mean position, when the total energy equals the KE at the mean position and the PE at a general position is simply $\\frac{1}{2}k(x - x_0)^2$ — or just $\\frac{1}{2}kx^2$ if the mean position is also the origin.",
+     "marks": [
+      "take PE as zero at the mean position",
+      "total energy equals the KE at the mean position"
+     ],
+     "page": 10
+    },
+    {
+     "text": "An obstacle can clip the motion into piecewise SHM. When an obstacle is placed at a distance $A/2$ from the mean position and collisions with it are perfectly elastic, the shaded region of the phasor circle is never visited: the phasor jumps across it, covering only $240^\\circ$ instead of $360^\\circ$ in a cycle, so the period becomes $T' = \\frac{240}{360}T = \\frac{2T}{3}$. The period of a clipped oscillation is always (angle actually covered / $360^\\circ$) times the original period.",
+     "marks": [
+      "piecewise SHM",
+      "angle actually covered"
+     ],
+     "page": 11
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Oscillation is cut short — an obstacle at A/2, or a rubber band that goes loose part-way",
+     "move": "Piecewise (clipped) SHM: on the phasor circle the forbidden arc is simply skipped, so the period scales by the angle actually covered (obstacle at A/2 removes 120°, giving T′ = 2T/3); after the band goes loose, switch to projectile motion and add the two times.",
+     "page": 11
+    }
+   ],
+   "remember": [
+    "KE and PE swap roles symmetrically about the mean position: at a displacement where KE is some fraction of the total, the mirror point has the same split."
+   ],
+   "subject": "Physics",
+   "topic": "Velocity, Energy and Clipped SHM",
+   "title": "Speed and energy depend on position alone",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+   "bankTopic": "Simple Harmonic Motion",
+   "pyqs": [
+    {
+     "qid": "ml7sec83",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrre9kr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhxtt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qirec5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjr0rx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rkn9b9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5ulc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn91o",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdmg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dpj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9duno3n",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuriw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm9b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dnf8u",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc4fpbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6u1qm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsf2apoc",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm9nix",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsana2vl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsbl5lz1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwem36",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2u43a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2eqxt5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es3xk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veg1w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4o88",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57pgs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpm3li8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr2x650",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsbkkq8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxfpwr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws9wn6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp0iu9i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq19504",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq3fgwd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrgy9ww",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxta4m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxxnshu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqagtl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh31mrk8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw7fqd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgny52r8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v46ak",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56a398u",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56uvlyh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w5v5f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmqiah",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqc9uhv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krunrhe8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krw6gaab",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krywgvzm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0katmf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ajbf0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbvioxk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6oj87",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnvvxh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjpuusx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nvIqbcRtSrVqlqPO91klt2xeyn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "9I5Qk79S5teMX13cDS1kmj25mzo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AAufQa38qwmRel8etd1kmlhlvfe",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FsHhtR64PT7qW01aGE1kmlw7pej",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Xzhqs0lNtgLt4m6Ogy1klt31oz2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "b287D16YoPT48A5Ui71klrnt483",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz2CdSfh9kQeBYn46B1klunlynu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "n2pzyKmh8p6bT9jrLG1kmkrnuqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "z3Q9KUwuSIlVdPQJO01klune0zd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "F5IDR67uID3EyumOBp7k9k2k5hgtxa6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vtHIpHcwHiT8EDHhpTjgy2xukexsohwd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BIB7dgP8SnMAN9yyLiocZ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm46ByyrxvFyOpZp5rXol",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9jlYSnorP6W5PIDbR1TC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v2ptj6ziRkQiRpQdcytDD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTJxDgKJxL1pyelJYoyhf",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SsY8ijRyGV2Y3ETBy1GQ3",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0ztRZyOpDhCkCo5Py6tj",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAYBP42rGLjuQR2SS2H9g",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzQYl7SkQ5ctjpNR",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "4aY9Zg26IPzekAJj8MjXe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jejAjmwC6yYZiJYj",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "q0JavxzwOukBQqLiO4Uvl",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zPO3bVwoKwEayQhb",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "inUwPSFSTWbKyWSTEv1klmfgwx1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "cFCwAnr5uP5w4PPM",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l224gt0q",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2kn8ao3",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2knets3",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "9oh6j3dzviqrVGhd",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "YgHkasDCKsJtSxFH",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "fuzbVNxzBoHo0KUO",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "nc8I9HTKAlvVNXMY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31fhrif",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31fmu1a",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfme940e",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "62HlH0BFHZTEnXmT",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxfquko",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "2PhZcY8YjfpiVK8t",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "F3Vl3EIFeVzopM9K",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "pByDQlRirgmfmwsq",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "J8uRzrAhyPfJjsch",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguomzjj",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzd2vd",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "6uyRBI1wBMOJBn9Y",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "T83cB8GbxprS6hnR",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "UyF3fOCwppXJBgLo",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "06Xs52fuhsUOl4iW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "nj1E14ufjeMxKVxU",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4nLFC4HQ4tyheKRV",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "U23891NbmcviFxD9",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "Rlp7KJCUTxKbmddp",
+     "exam": "jee-advanced",
+     "year": 2001,
+     "type": "mcq"
+    },
+    {
+     "qid": "6UPbw5gPP9LNSu93",
+     "exam": "jee-advanced",
+     "year": 1999,
+     "type": "mcq"
+    },
+    {
+     "qid": "ljuGQXmRWqQBXJMv",
+     "exam": "jee-advanced",
+     "year": 1994,
+     "type": "numerical"
+    }
+   ]
+  },
+  "Force Method: Springs, Constraints and Coupled Blocks": {
+   "chapter": "Simple Harmonic Motion",
+   "covered": true,
+   "given": "Physics · Simple Harmonic Motion",
+   "find": "Write F = ma at a general position and read off the period",
+   "sources": [
+    {
+     "n": 1,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 4,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 5,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 6,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/19.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "T = 2\\pi\\sqrt{\\frac{\\mu}{k}}",
+     "label": "Two blocks joined by a spring on a smooth surface, from the CM frame",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\mu",
+     "meaning": "reduced mass m_1m_2/(m_1+m_2)"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For any new system, do not guess a period — generate the SHM equation by one of three routes: force method ($\\vec{F} = m\\vec{a}$ at a general coordinate), torque method ($\\tau = I\\alpha$), or the energy method (write KE + PE = constant in one variable, differentiate, cancel the velocity). Then read $\\omega$ off the standard form.",
+     "source": 1
+    },
+    {
+     "text": "In the force method the constraint must be written into every quantity. In the notes' pulley example the spring elongates by $x$ while the block descends $2x$, so the block's velocity and acceleration are $2\\dot{x}$ and $2\\ddot{x}$ too; marking these factors on the diagram first is what avoids the silly mistake. The resulting equation falls into SHM form with the constraint factor inside $\\omega$ — and note that since $x$ was the spring's elongation, $x_0$ is the mean elongation of the spring, while the block's own mean position sits at $2x_0$.",
+     "source": 2
+    },
+    {
+     "text": "A collar sliding on a rod, held by an inclined spring, behaves like a spring of an effective constant: for a small displacement of the collar, the extra elongation of the spring is only the component of the displacement along the spring, and only the component of the extra spring force along the allowed direction restores the collar. Multiplying the two projections gives an effective spring constant smaller than $k$ — the arrangement behaves as if connected to a plain spring of that effective constant, and the same trick replaces each inclined string in multi-string problems.",
+     "source": 3
+    },
+    {
+     "text": "A rubber band is not a spring for the whole motion: so long as it is in tension it behaves like a spring, but the moment the tension becomes zero it is just a loose string. In the notes' glued-blocks example, after the glue fails the remaining block oscillates about a new mean position; the motion stays simple harmonic only if at the topmost point the band is still elongated, which fixes the maximum permissible mass ratio — otherwise the motion is SHM up to the natural length and a vertical projectile after that, and the cycle time is found by adding the phasor-arc time to the projectile time.",
+     "source": 3
+    },
+    {
+     "text": "Amplitude limits often come from contact conditions, not from the SHM itself. For a block resting on an oscillating block, no slipping needs the top block's maximum acceleration $A\\omega^2$ to stay within what friction can provide, and no jumping off needs the maximum upward pseudo force at the upper extreme to stay below $mg$ — both conditions are checked at an extreme, where the acceleration is largest. If a dough ball drops onto the oscillator mid-motion and sticks, the new amplitude follows from energy: the sticking loses energy, and the new total is $\\frac{1}{2}kA'^2$ about the (possibly shifted) mean position.",
+     "source": 4
+    },
+    {
+     "text": "Two free blocks joined by a spring are handled in the CM frame, where the CM stays at rest: the displacements and amplitudes split in the inverse ratio of the masses ($m_1A_1 = m_2A_2$, $A_1 + A_2 = A$), the spring's length oscillates with $\\omega = \\sqrt{k/\\mu}$ where $\\mu$ is the reduced mass, and zero initial velocity in this frame means the start is an extreme while non-zero means a mean position — read the phasor from that. A steady applied force only adds a pseudo force in the CM frame and shifts the mean position; it does not change $\\omega$.",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "For any new system, do not guess a period — generate the SHM equation by one of three routes: force method ($\\vec{F} = m\\vec{a}$ at a general coordinate), torque method ($\\tau = I\\alpha$), or the energy method (write KE + PE = constant in one variable, differentiate, cancel the velocity). Then read $\\omega$ off the standard form.",
+     "marks": [
+      "generate the SHM equation",
+      "energy method"
+     ],
+     "page": 11
+    },
+    {
+     "text": "In the force method the constraint must be written into every quantity. In the notes' pulley example the spring elongates by $x$ while the block descends $2x$, so the block's velocity and acceleration are $2\\dot{x}$ and $2\\ddot{x}$ too; marking these factors on the diagram first is what avoids the silly mistake. The resulting equation falls into SHM form with the constraint factor inside $\\omega$ — and note that since $x$ was the spring's elongation, $x_0$ is the mean elongation of the spring, while the block's own mean position sits at $2x_0$.",
+     "marks": [
+      "constraint must be written into every quantity",
+      "mean elongation of the spring"
+     ],
+     "page": 12
+    },
+    {
+     "text": "A collar sliding on a rod, held by an inclined spring, behaves like a spring of an effective constant: for a small displacement of the collar, the extra elongation of the spring is only the component of the displacement along the spring, and only the component of the extra spring force along the allowed direction restores the collar. Multiplying the two projections gives an effective spring constant smaller than $k$ — the arrangement behaves as if connected to a plain spring of that effective constant, and the same trick replaces each inclined string in multi-string problems.",
+     "marks": [
+      "effective constant",
+      "behaves as if connected to a plain spring"
+     ],
+     "page": 13
+    },
+    {
+     "text": "A rubber band is not a spring for the whole motion: so long as it is in tension it behaves like a spring, but the moment the tension becomes zero it is just a loose string. In the notes' glued-blocks example, after the glue fails the remaining block oscillates about a new mean position; the motion stays simple harmonic only if at the topmost point the band is still elongated, which fixes the maximum permissible mass ratio — otherwise the motion is SHM up to the natural length and a vertical projectile after that, and the cycle time is found by adding the phasor-arc time to the projectile time.",
+     "marks": [
+      "moment the tension becomes zero",
+      "still elongated"
+     ],
+     "page": 13
+    },
+    {
+     "text": "Amplitude limits often come from contact conditions, not from the SHM itself. For a block resting on an oscillating block, no slipping needs the top block's maximum acceleration $A\\omega^2$ to stay within what friction can provide, and no jumping off needs the maximum upward pseudo force at the upper extreme to stay below $mg$ — both conditions are checked at an extreme, where the acceleration is largest. If a dough ball drops onto the oscillator mid-motion and sticks, the new amplitude follows from energy: the sticking loses energy, and the new total is $\\frac{1}{2}kA'^2$ about the (possibly shifted) mean position.",
+     "marks": [
+      "checked at an extreme",
+      "new amplitude follows from energy"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Two free blocks joined by a spring are handled in the CM frame, where the CM stays at rest: the displacements and amplitudes split in the inverse ratio of the masses ($m_1A_1 = m_2A_2$, $A_1 + A_2 = A$), the spring's length oscillates with $\\omega = \\sqrt{k/\\mu}$ where $\\mu$ is the reduced mass, and zero initial velocity in this frame means the start is an extreme while non-zero means a mean position — read the phasor from that. A steady applied force only adds a pseudo force in the CM frame and shifts the mean position; it does not change $\\omega$.",
+     "marks": [
+      "CM frame",
+      "inverse ratio of the masses"
+     ],
+     "page": 19
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A constrained machine — pulley, string, rod on two springs — period asked",
+     "move": "Force method with the constraint written into every quantity: if the spring stretches x the block moves 2x, so its velocity and acceleration are 2ẋ and 2ẍ too; the equation then falls into SHM form with the constraint factor inside $\\omega$.",
+     "page": 12
+    },
+    {
+     "pattern": "Two free blocks joined by a spring, one pushed or a steady force applied",
+     "move": "Work in the CM frame, where the CM stays at rest: displacements and amplitudes split in the inverse ratio of the masses $(m_1A_1 = m_2A_2, A_1 + A_2 = A)$, $\\omega = \\sqrt{k/\\mu}$, and zero initial velocity in this frame means the start is an extreme, non-zero means a mean position — read the phasor from that.",
+     "page": 19
+    }
+   ],
+   "remember": [
+    "x_0 is the mean value of whichever variable you chose: if x is the spring's elongation, x_0 is the mean elongation, not the block's mean position (with a 2x constraint the block's mean sits at 2x_0).",
+    "A rubber band is a spring only while in tension; the moment its tension hits zero it is a loose string and the motion stops being SHM (it becomes a vertical projectile)."
+   ],
+   "subject": "Physics",
+   "topic": "Force Method: Springs, Constraints and Coupled Blocks",
+   "title": "Write F = ma at a general position and read off the period",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+   "bankTopic": "Some Systems of Executing SHM",
+   "pyqs": [
+    {
+     "qid": "ml7yyz55",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8l6h",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do37oc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maw4wdf7",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd8owqi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpxfkrw",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpxgd4s",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnwmm5h",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmsxyi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduh9rsm",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyetbqi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvsdlu3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh25bgwb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvx3oy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54813lr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57q9zaw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bke0g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbmix6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dydu1z",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i44yn2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6jjeoyt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nrcg6d",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntvsk9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4qe4d",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rivslm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsvn5pi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krun9poi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth5pmux",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjobzfj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmp4ops",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4J2JMncafkZuGsDoO01klt2zt3w",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "7s56qVOX3CoF6bwuSs1klrncgcy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SAxJdNqVo2A6NMP85s1klrgzacs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ZCo7nN4rxMmJbPzPGs1kltin1hk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "e8YRS1dC8UJySCKeTk1klry90x0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fRNuoiDVSnesqdH7At1klunj0s9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hD12lNb0C5ziDINBjA1klthpg5z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp5rBNVEt1QwcsVSFr1kmkapnhb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rCX9fIpzCJjNkEfGtf1kmhntg12",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rijiXi6kO44NZgT6mc1klunnhpm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "tVpFKsoxk44JyaLDHZ1kmj46n3a",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "u7GYMMt9l9aVfRHUS61klrnvm02",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "38P6BbDb1DA1trTd3vjgy2xukf3qtlip",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "T22xjk5EZvVaBxf9n77k9k2k5kupnnb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xEV6aw10Ry8j2kpRUljgy2xukg0bbj8f",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BYsxQYSbAykOPe28jcSIQ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CEgJFbJzD7arRv9ZZwXQl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "R70yewfdGLHeUwBVHXqNz",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "XpymcNq7IaX5vgnpWBR4G",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "hwSXkF7lcurZVhTMigBzk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "nac8kY5q9RGKZP0u",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "wIrfCSO0LoC6EEX0BUqZP",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "0biZwoHVNUIxBTRk",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "c0bxKdhVGVrfsYLY",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "joTsPVk49bxuHH0a",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2knierj",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "2XGtGAXMWvsKXeqU",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfny6wnu",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfnyj36z",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "jbXo9c9iN9BAcsPy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "WcNVakC4ImT5qVL7",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "w8ha9w1H1yXKnYQh",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "MFDKspc0MnNCPOLv",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "8nW5cINf8nWGEzZe",
+     "exam": "jee-advanced",
+     "year": 2000,
+     "type": "mcq"
+    },
+    {
+     "qid": "mNHlhifAuhOt7eVP",
+     "exam": "jee-advanced",
+     "year": 1988,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Torque Method and Pendulums": {
+   "chapter": "Simple Harmonic Motion",
+   "covered": true,
+   "given": "Physics · Simple Harmonic Motion",
+   "find": "Angular SHM: torque in, period out",
+   "sources": [
+    {
+     "n": 1,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 2,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 3,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 4,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/24.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "T = 2\\pi\\sqrt{\\frac{I_O}{mgl}}",
+     "label": "Physical pendulum, small amplitudes only",
+     "source": 2
+    },
+    {
+     "tex": "T = 2\\pi\\sqrt{\\frac{l}{g}}",
+     "label": "Simple pendulum, from the physical pendulum with I_O = ml^2",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "I_O",
+     "meaning": "moment of inertia about the pivot"
+    },
+    {
+     "symbol": "l",
+     "meaning": "pivot to CM distance"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The torque method is the force method rotated: write $\\tau = I\\alpha$ for a general angular displacement $\\theta$ and rearrange into $I\\ddot{\\theta} = -\\kappa(\\theta - \\theta_0)$, where $\\theta_0$ is the mean angular position. The solution mirrors the linear one, $\\theta - \\theta_0 = A\\cos(\\omega t + \\phi)$, with $A$ now the angular amplitude and the phase set by the initial angle and angular velocity.",
+     "source": 1
+    },
+    {
+     "text": "Keep the two angular speeds apart: in angular oscillations $\\omega$ is the angular velocity of the phasor, which is constant, while the body's own angular velocity $\\dot{\\theta}$ varies with time — it is maximum at the mean position and zero at the extremes, exactly like linear velocity in ordinary SHM.",
+     "source": 2
+    },
+    {
+     "text": "A physical pendulum is any rigid body pivoted about a horizontal axis, with its CM at distance $l$ from the pivot. Taking torques about the pivot for a small angular displacement gives $I_O\\ddot{\\theta} = -mgl\\theta$, hence $T = 2\\pi\\sqrt{I_O/mgl}$ — small amplitudes only, because $\\sin\\theta \\approx \\theta$ was used. The notes then work this same machine on rolling discs, hemispherical bowls and rods resting on cylinders: find how the CM moves with $\\theta$, write the torque about the pivot or contact point, and read off $T$.",
+     "source": 2
+    },
+    {
+     "text": "Using the parallel-axis theorem, $I_O = I_{CM} + ml^2$, the period is minimum when the pivot distance equals the radius of gyration of the body about its CM — and all pivots on the circle of that radius about the CM give the same period. For a disc, the least period comes when it is pivoted at a distance $R/\\sqrt{2}$ from the CM.",
+     "source": 3
+    },
+    {
+     "text": "The simple pendulum is not a separate theory: it is the physical pendulum with a point mass on a stick of length $l$, so $I_O = ml^2$ and the general formula collapses to $T = 2\\pi\\sqrt{l/g}$. Whenever a complicated pivoted body appears, first ask what its $I_O$ and CM distance are — the physical-pendulum formula does the rest, as in the notes' bifilar pendulum and hinged-rod examples.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The torque method is the force method rotated: write $\\tau = I\\alpha$ for a general angular displacement $\\theta$ and rearrange into $I\\ddot{\\theta} = -\\kappa(\\theta - \\theta_0)$, where $\\theta_0$ is the mean angular position. The solution mirrors the linear one, $\\theta - \\theta_0 = A\\cos(\\omega t + \\phi)$, with $A$ now the angular amplitude and the phase set by the initial angle and angular velocity.",
+     "marks": [
+      "torque method",
+      "mean angular position"
+     ],
+     "page": 21
+    },
+    {
+     "text": "Keep the two angular speeds apart: in angular oscillations $\\omega$ is the angular velocity of the phasor, which is constant, while the body's own angular velocity $\\dot{\\theta}$ varies with time — it is maximum at the mean position and zero at the extremes, exactly like linear velocity in ordinary SHM.",
+     "marks": [
+      "angular velocity of the phasor",
+      "body's own angular velocity"
+     ],
+     "page": 22
+    },
+    {
+     "text": "A physical pendulum is any rigid body pivoted about a horizontal axis, with its CM at distance $l$ from the pivot. Taking torques about the pivot for a small angular displacement gives $I_O\\ddot{\\theta} = -mgl\\theta$, hence $T = 2\\pi\\sqrt{I_O/mgl}$ — small amplitudes only, because $\\sin\\theta \\approx \\theta$ was used. The notes then work this same machine on rolling discs, hemispherical bowls and rods resting on cylinders: find how the CM moves with $\\theta$, write the torque about the pivot or contact point, and read off $T$.",
+     "marks": [
+      "physical pendulum",
+      "small amplitudes only"
+     ],
+     "page": 22
+    },
+    {
+     "text": "Using the parallel-axis theorem, $I_O = I_{CM} + ml^2$, the period is minimum when the pivot distance equals the radius of gyration of the body about its CM — and all pivots on the circle of that radius about the CM give the same period. For a disc, the least period comes when it is pivoted at a distance $R/\\sqrt{2}$ from the CM.",
+     "marks": [
+      "minimum when the pivot distance equals the radius of gyration",
+      "same period"
+     ],
+     "page": 23
+    },
+    {
+     "text": "The simple pendulum is not a separate theory: it is the physical pendulum with a point mass on a stick of length $l$, so $I_O = ml^2$ and the general formula collapses to $T = 2\\pi\\sqrt{l/g}$. Whenever a complicated pivoted body appears, first ask what its $I_O$ and CM distance are — the physical-pendulum formula does the rest, as in the notes' bifilar pendulum and hinged-rod examples.",
+     "marks": [
+      "it is the physical pendulum",
+      "$I_O = ml^2$"
+     ],
+     "page": 23
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A rigid body pivoted, rolling without slipping, or resting on a curved surface — period of small oscillations asked",
+     "move": "Torque method: express the CM displacement in terms of the small angle, write τ = Iα about the pivot (or instantaneous point), keep only first-order terms in θ, and read T off the standard form — it is always the physical-pendulum pattern underneath.",
+     "page": 24
+    }
+   ],
+   "remember": [
+    "In angular oscillations $\\omega$ is the phasor's angular velocity, not $d\\phi/dt$ of the body — the body's angular velocity varies with time, $\\omega$ does not.",
+    "Physical-pendulum and potential-well period formulas hold for small amplitudes only; the pivot giving the minimum period sits at a distance equal to the radius of gyration about the CM."
+   ],
+   "subject": "Physics",
+   "topic": "Torque Method and Pendulums",
+   "title": "Angular SHM: torque in, period out",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+   "bankTopic": "Some Systems of Executing SHM",
+   "pyqs": [
+    {
+     "qid": "ml7yyz55",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8l6h",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do37oc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maw4wdf7",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd8owqi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpxfkrw",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpxgd4s",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnwmm5h",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmsxyi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduh9rsm",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyetbqi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvsdlu3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh25bgwb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvx3oy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54813lr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57q9zaw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bke0g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbmix6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dydu1z",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i44yn2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6jjeoyt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nrcg6d",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntvsk9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4qe4d",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rivslm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsvn5pi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krun9poi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth5pmux",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjobzfj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmp4ops",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4J2JMncafkZuGsDoO01klt2zt3w",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "7s56qVOX3CoF6bwuSs1klrncgcy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SAxJdNqVo2A6NMP85s1klrgzacs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ZCo7nN4rxMmJbPzPGs1kltin1hk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "e8YRS1dC8UJySCKeTk1klry90x0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fRNuoiDVSnesqdH7At1klunj0s9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hD12lNb0C5ziDINBjA1klthpg5z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp5rBNVEt1QwcsVSFr1kmkapnhb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rCX9fIpzCJjNkEfGtf1kmhntg12",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rijiXi6kO44NZgT6mc1klunnhpm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "tVpFKsoxk44JyaLDHZ1kmj46n3a",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "u7GYMMt9l9aVfRHUS61klrnvm02",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "38P6BbDb1DA1trTd3vjgy2xukf3qtlip",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "T22xjk5EZvVaBxf9n77k9k2k5kupnnb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xEV6aw10Ry8j2kpRUljgy2xukg0bbj8f",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BYsxQYSbAykOPe28jcSIQ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CEgJFbJzD7arRv9ZZwXQl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "R70yewfdGLHeUwBVHXqNz",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "XpymcNq7IaX5vgnpWBR4G",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "hwSXkF7lcurZVhTMigBzk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "nac8kY5q9RGKZP0u",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "wIrfCSO0LoC6EEX0BUqZP",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "0biZwoHVNUIxBTRk",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "c0bxKdhVGVrfsYLY",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "joTsPVk49bxuHH0a",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2knierj",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "2XGtGAXMWvsKXeqU",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfny6wnu",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfnyj36z",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "jbXo9c9iN9BAcsPy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "WcNVakC4ImT5qVL7",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "w8ha9w1H1yXKnYQh",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "MFDKspc0MnNCPOLv",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "8nW5cINf8nWGEzZe",
+     "exam": "jee-advanced",
+     "year": 2000,
+     "type": "mcq"
+    },
+    {
+     "qid": "mNHlhifAuhOt7eVP",
+     "exam": "jee-advanced",
+     "year": 1988,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Energy Method and Oscillations in a Potential Field": {
+   "chapter": "Simple Harmonic Motion",
+   "covered": true,
+   "given": "Physics · Simple Harmonic Motion",
+   "find": "When forces are messy, differentiate the energy",
+   "sources": [
+    {
+     "n": 1,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/28.png"
+    },
+    {
+     "n": 2,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 3,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 4,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 5,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 34,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/34.png"
+    },
+    {
+     "n": 6,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/35.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "T = 2\\pi\\sqrt{\\frac{m}{U''(x_0)}}",
+     "label": "Small oscillations about a stable equilibrium x_0 in a 1D potential U(x)",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "U''(x_0)",
+     "meaning": "second derivative of PE at equilibrium"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The energy method is very useful in complicated setups where forces are messy. Its steps are fixed: write KE + PE = constant in a single general variable (a displacement $x$ or an angle $\\theta$) that specifies the configuration, differentiate the whole equation with respect to time, cancel the common velocity (or angular velocity) factor throughout, and rearrange what survives into the standard SHM equation to read off $\\omega$ and $T$. The notes run it both ways on the same pulley system — once in $x$, once in $\\theta$ with $x = R\\theta$ substituted before differentiating — and both give the same period.",
+     "source": 1
+    },
+    {
+     "text": "The liquid-in-a-tube example shows the method's reach: let the level fall by $x$ in one limb and rise by $x$ in the other (volume conservation), compute the PE change as if the shaded volume were transferred from one side to the other, add the KE of the whole liquid column, differentiate and cancel — the SHM equation and its period follow without ever resolving pressure forces. The block-relative-to-a-moving-wedge example does the same with the two-body KE split into CM motion plus relative motion.",
+     "source": 3
+    },
+    {
+     "text": "Near any stable equilibrium the whole theory collapses to one formula. With $F = -dU/dx$ and a Taylor expansion about the equilibrium $x_0$ (where $F = 0$), the force a small distance away is $-U''(x_0)$ times the displacement, so $T = 2\\pi\\sqrt{m/U''(x_0)}$. For a particle sliding in a valley, $U = mgy(x)$ and the formula becomes a statement about the radius of curvature at the bottom of the valley — the elliptical-track example is exactly this, with $T$ set by the curvature radius $a^2/b$ at the lowest point.",
+     "source": 4
+    },
+    {
+     "text": "Radial oscillations in a central field reduce to the same 1D picture: angular momentum $L$ is conserved, so the energy can be written with an effective potential $U_{eff}(r) = U(r) + \\frac{L^2}{2mr^2}$, and the radial period follows from $U_{eff}''$ at the circular-orbit radius, exactly as for a particle in a 1D potential field. The notes apply it to a particle circling on a smooth table while tied to a point spring, finding the period of radial oscillations after a small radial kick.",
+     "source": 5
+    },
+    {
+     "text": "Amplitude independence is special to SHM, not a law of oscillation. For a potential $U \\propto x^n$ the notes' scaling argument shows the period varies with amplitude except when $n = 2$ — only the quadratic potential (the spring) gives a period independent of $A$, as embedded in SHM. A question that changes the amplitude and asks whether $T$ changes is testing exactly this: check whether the potential is quadratic.",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "The energy method is very useful in complicated setups where forces are messy. Its steps are fixed: write KE + PE = constant in a single general variable (a displacement $x$ or an angle $\\theta$) that specifies the configuration, differentiate the whole equation with respect to time, cancel the common velocity (or angular velocity) factor throughout, and rearrange what survives into the standard SHM equation to read off $\\omega$ and $T$. The notes run it both ways on the same pulley system — once in $x$, once in $\\theta$ with $x = R\\theta$ substituted before differentiating — and both give the same period.",
+     "marks": [
+      "very useful in complicated setups",
+      "cancel the common velocity"
+     ],
+     "page": 28
+    },
+    {
+     "text": "The liquid-in-a-tube example shows the method's reach: let the level fall by $x$ in one limb and rise by $x$ in the other (volume conservation), compute the PE change as if the shaded volume were transferred from one side to the other, add the KE of the whole liquid column, differentiate and cancel — the SHM equation and its period follow without ever resolving pressure forces. The block-relative-to-a-moving-wedge example does the same with the two-body KE split into CM motion plus relative motion.",
+     "marks": [
+      "volume conservation",
+      "transferred from one side to the other"
+     ],
+     "page": 30,
+     "figures": [
+      {
+       "src": "/diagrams/27_SIMPLE_HARMONIC_MOTION_NOTES_T24J1_min/p30_1.png",
+       "alt": "Notes diagram — Energy Method and Oscillations in a Potential Field",
+       "title": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf · p.30",
+       "page": 30
+      }
+     ]
+    },
+    {
+     "text": "Near any stable equilibrium the whole theory collapses to one formula. With $F = -dU/dx$ and a Taylor expansion about the equilibrium $x_0$ (where $F = 0$), the force a small distance away is $-U''(x_0)$ times the displacement, so $T = 2\\pi\\sqrt{m/U''(x_0)}$. For a particle sliding in a valley, $U = mgy(x)$ and the formula becomes a statement about the radius of curvature at the bottom of the valley — the elliptical-track example is exactly this, with $T$ set by the curvature radius $a^2/b$ at the lowest point.",
+     "marks": [
+      "stable equilibrium",
+      "radius of curvature"
+     ],
+     "page": 32
+    },
+    {
+     "text": "Radial oscillations in a central field reduce to the same 1D picture: angular momentum $L$ is conserved, so the energy can be written with an effective potential $U_{eff}(r) = U(r) + \\frac{L^2}{2mr^2}$, and the radial period follows from $U_{eff}''$ at the circular-orbit radius, exactly as for a particle in a 1D potential field. The notes apply it to a particle circling on a smooth table while tied to a point spring, finding the period of radial oscillations after a small radial kick.",
+     "marks": [
+      "effective potential",
+      "small radial kick"
+     ],
+     "page": 34
+    },
+    {
+     "text": "Amplitude independence is special to SHM, not a law of oscillation. For a potential $U \\propto x^n$ the notes' scaling argument shows the period varies with amplitude except when $n = 2$ — only the quadratic potential (the spring) gives a period independent of $A$, as embedded in SHM. A question that changes the amplitude and asks whether $T$ changes is testing exactly this: check whether the potential is quadratic.",
+     "marks": [
+      "independent of $A$",
+      "quadratic potential"
+     ],
+     "page": 35
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Complicated set-up (rotating pulley, liquid in a bent tube, block on a moving wedge) where forces are messy",
+     "move": "Energy method: express KE + PE = constant in a single variable using the constraint, differentiate with respect to time, cancel the common velocity factor, and rearrange into the standard SHM equation to read off T.",
+     "page": 29
+    }
+   ],
+   "remember": [
+    "The energy method needs ONE variable for the whole system — use the constraint (e.g. $x = R\\theta$) to eliminate every other variable before differentiating.",
+    "$U''(x_0)$ must be positive for oscillations: a maximum of $U$ is an unstable equilibrium and gives no SHM at all."
+   ],
+   "subject": "Physics",
+   "topic": "Energy Method and Oscillations in a Potential Field",
+   "title": "When forces are messy, differentiate the energy",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+   "bankTopic": "Some Systems of Executing SHM",
+   "pyqs": [
+    {
+     "qid": "ml7yyz55",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8l6h",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do37oc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maw4wdf7",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd8owqi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpxfkrw",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpxgd4s",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnwmm5h",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmsxyi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduh9rsm",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyetbqi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvsdlu3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh25bgwb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvx3oy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54813lr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57q9zaw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bke0g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbmix6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dydu1z",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i44yn2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6jjeoyt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6nrcg6d",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntvsk9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p4qe4d",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rivslm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsvn5pi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krun9poi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth5pmux",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjobzfj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmp4ops",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4J2JMncafkZuGsDoO01klt2zt3w",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "7s56qVOX3CoF6bwuSs1klrncgcy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SAxJdNqVo2A6NMP85s1klrgzacs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ZCo7nN4rxMmJbPzPGs1kltin1hk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "e8YRS1dC8UJySCKeTk1klry90x0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fRNuoiDVSnesqdH7At1klunj0s9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hD12lNb0C5ziDINBjA1klthpg5z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp5rBNVEt1QwcsVSFr1kmkapnhb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rCX9fIpzCJjNkEfGtf1kmhntg12",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rijiXi6kO44NZgT6mc1klunnhpm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "tVpFKsoxk44JyaLDHZ1kmj46n3a",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "u7GYMMt9l9aVfRHUS61klrnvm02",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "38P6BbDb1DA1trTd3vjgy2xukf3qtlip",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "T22xjk5EZvVaBxf9n77k9k2k5kupnnb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xEV6aw10Ry8j2kpRUljgy2xukg0bbj8f",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BYsxQYSbAykOPe28jcSIQ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CEgJFbJzD7arRv9ZZwXQl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "R70yewfdGLHeUwBVHXqNz",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "XpymcNq7IaX5vgnpWBR4G",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "hwSXkF7lcurZVhTMigBzk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "nac8kY5q9RGKZP0u",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "wIrfCSO0LoC6EEX0BUqZP",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "0biZwoHVNUIxBTRk",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "c0bxKdhVGVrfsYLY",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "joTsPVk49bxuHH0a",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2knierj",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "2XGtGAXMWvsKXeqU",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfny6wnu",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfnyj36z",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "jbXo9c9iN9BAcsPy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "WcNVakC4ImT5qVL7",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "w8ha9w1H1yXKnYQh",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "MFDKspc0MnNCPOLv",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "8nW5cINf8nWGEzZe",
+     "exam": "jee-advanced",
+     "year": 2000,
+     "type": "mcq"
+    },
+    {
+     "qid": "mNHlhifAuhOt7eVP",
+     "exam": "jee-advanced",
+     "year": 1988,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Superposition of Perpendicular SHMs and Lissajous Figures": {
+   "chapter": "Simple Harmonic Motion",
+   "covered": true,
+   "given": "Physics · Simple Harmonic Motion",
+   "find": "Two SHMs at right angles draw ellipses",
+   "sources": [
+    {
+     "n": 1,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/36.png"
+    },
+    {
+     "n": 2,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/37.png"
+    },
+    {
+     "n": 3,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/38.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Let a particle's $x$ and $y$ coordinates vary simple harmonically at the same angular frequency, $x = A\\sin\\omega t$ and $y = B\\sin(\\omega t + \\phi)$. Eliminating $t$ between them, using standard coordinate geometry, the locus of the particle is an ellipse. Whether the particle traverses this ellipse clockwise or anticlockwise is decided by the phase difference: the notes check the sign of $dy/dt$ as the particle crosses the $y$-axis and find clockwise traversal for $0 < \\phi < \\pi$ and anticlockwise for $\\pi < \\phi < 2\\pi$.",
+     "source": 1
+    },
+    {
+     "text": "The special phase differences degenerate the ellipse in recognisable ways. For $\\phi = \\pi/2$ the ellipse is the standard axis-aligned one, $x^2/A^2 + y^2/B^2 = 1$. For $\\phi = 0$ it collapses to a straight line of positive slope $B/A$ through the origin (a degenerate ellipse with its foci at the ends), and for $\\phi = \\pi$ to a straight line of negative slope — in both line cases the particle simply executes a single SHM along that line.",
+     "source": 2
+    },
+    {
+     "text": "When the angular frequencies in the two directions differ but their ratio is a rational number, the locus is a Lissajous figure: with $x = A\\sin(m\\omega t + \\phi)$ and $y = B\\cos(n\\omega t)$ for integers $m, n$, the path closes on itself and repeats. The notes' exercise for reading such a figure is to find the time-period ratio by counting the left–right cycles and the up–down cycles in one complete traversal of the figure.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Let a particle's $x$ and $y$ coordinates vary simple harmonically at the same angular frequency, $x = A\\sin\\omega t$ and $y = B\\sin(\\omega t + \\phi)$. Eliminating $t$ between them, using standard coordinate geometry, the locus of the particle is an ellipse. Whether the particle traverses this ellipse clockwise or anticlockwise is decided by the phase difference: the notes check the sign of $dy/dt$ as the particle crosses the $y$-axis and find clockwise traversal for $0 < \\phi < \\pi$ and anticlockwise for $\\pi < \\phi < 2\\pi$.",
+     "marks": [
+      "locus of the particle is an ellipse",
+      "clockwise traversal"
+     ],
+     "page": 36
+    },
+    {
+     "text": "The special phase differences degenerate the ellipse in recognisable ways. For $\\phi = \\pi/2$ the ellipse is the standard axis-aligned one, $x^2/A^2 + y^2/B^2 = 1$. For $\\phi = 0$ it collapses to a straight line of positive slope $B/A$ through the origin (a degenerate ellipse with its foci at the ends), and for $\\phi = \\pi$ to a straight line of negative slope — in both line cases the particle simply executes a single SHM along that line.",
+     "marks": [
+      "standard axis-aligned",
+      "straight line of positive slope"
+     ],
+     "page": 37
+    },
+    {
+     "text": "When the angular frequencies in the two directions differ but their ratio is a rational number, the locus is a Lissajous figure: with $x = A\\sin(m\\omega t + \\phi)$ and $y = B\\cos(n\\omega t)$ for integers $m, n$, the path closes on itself and repeats. The notes' exercise for reading such a figure is to find the time-period ratio by counting the left–right cycles and the up–down cycles in one complete traversal of the figure.",
+     "marks": [
+      "Lissajous figure",
+      "counting the left–right cycles"
+     ],
+     "page": 38
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "x and y coordinates both given as SHMs of the same $\\omega$; the path of the particle is asked",
+     "move": "Eliminate t: the path is an ellipse in general; check the phase difference first — $\\phi = 0$ or $\\pi$ collapses it to a straight line, $\\phi = \\pi/2$ gives the axis-aligned ellipse x²/A² + y²/B² = 1.",
+     "page": 37
+    }
+   ],
+   "remember": [
+    "A Lissajous figure closes only when the frequency ratio is rational; an irrational ratio never repeats and fills the rectangle.",
+    "Same-frequency perpendicular SHMs always give an ellipse (or its straight-line degenerations) — never a circle unless $A = B$ and $\\phi = \\pi/2$."
+   ],
+   "subject": "Physics",
+   "topic": "Superposition of Perpendicular SHMs and Lissajous Figures",
+   "title": "Two SHMs at right angles draw ellipses",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+   "bankTopic": "Simple Harmonic Motion",
+   "pyqs": [
+    {
+     "qid": "ml7sec83",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrre9kr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhxtt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qirec5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjr0rx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rkn9b9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5ulc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn91o",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdmg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43dpj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9duno3n",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuriw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm9b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dnf8u",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc4fpbd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6u1qm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsf2apoc",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm9nix",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsana2vl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsbl5lz1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwem36",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2u43a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2eqxt5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es3xk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veg1w",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4o88",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57pgs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpm3li8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr2x650",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsbkkq8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtxfpwr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws9wn6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp0iu9i",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq19504",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq3fgwd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrgy9ww",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxta4m",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxxnshu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqagtl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh31mrk8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw7fqd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgny52r8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v46ak",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56a398u",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56uvlyh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56w5v5f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmqiah",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqc9uhv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krunrhe8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krw6gaab",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krywgvzm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0katmf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ajbf0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbvioxk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6oj87",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnvvxh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjpuusx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nvIqbcRtSrVqlqPO91klt2xeyn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "9I5Qk79S5teMX13cDS1kmj25mzo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AAufQa38qwmRel8etd1kmlhlvfe",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FsHhtR64PT7qW01aGE1kmlw7pej",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Xzhqs0lNtgLt4m6Ogy1klt31oz2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "b287D16YoPT48A5Ui71klrnt483",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "fz2CdSfh9kQeBYn46B1klunlynu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "n2pzyKmh8p6bT9jrLG1kmkrnuqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "z3Q9KUwuSIlVdPQJO01klune0zd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "F5IDR67uID3EyumOBp7k9k2k5hgtxa6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "vtHIpHcwHiT8EDHhpTjgy2xukexsohwd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BIB7dgP8SnMAN9yyLiocZ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cm46ByyrxvFyOpZp5rXol",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "h9jlYSnorP6W5PIDbR1TC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v2ptj6ziRkQiRpQdcytDD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTJxDgKJxL1pyelJYoyhf",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SsY8ijRyGV2Y3ETBy1GQ3",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "J0ztRZyOpDhCkCo5Py6tj",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "eAYBP42rGLjuQR2SS2H9g",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzQYl7SkQ5ctjpNR",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "4aY9Zg26IPzekAJj8MjXe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "jejAjmwC6yYZiJYj",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "q0JavxzwOukBQqLiO4Uvl",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zPO3bVwoKwEayQhb",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "inUwPSFSTWbKyWSTEv1klmfgwx1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "cFCwAnr5uP5w4PPM",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l224gt0q",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2kn8ao3",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2knets3",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "9oh6j3dzviqrVGhd",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "YgHkasDCKsJtSxFH",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "fuzbVNxzBoHo0KUO",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "nc8I9HTKAlvVNXMY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31fhrif",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31fmu1a",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfme940e",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "62HlH0BFHZTEnXmT",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxfquko",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "2PhZcY8YjfpiVK8t",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "F3Vl3EIFeVzopM9K",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "pByDQlRirgmfmwsq",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "J8uRzrAhyPfJjsch",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguomzjj",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzd2vd",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "6uyRBI1wBMOJBn9Y",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "T83cB8GbxprS6hnR",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "UyF3fOCwppXJBgLo",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "06Xs52fuhsUOl4iW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "nj1E14ufjeMxKVxU",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4nLFC4HQ4tyheKRV",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "U23891NbmcviFxD9",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "Rlp7KJCUTxKbmddp",
+     "exam": "jee-advanced",
+     "year": 2001,
+     "type": "mcq"
+    },
+    {
+     "qid": "6UPbw5gPP9LNSu93",
+     "exam": "jee-advanced",
+     "year": 1999,
+     "type": "mcq"
+    },
+    {
+     "qid": "ljuGQXmRWqQBXJMv",
+     "exam": "jee-advanced",
+     "year": 1994,
+     "type": "numerical"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1848 @@
+{
+ "chapter": {
+  "chapter": "Polarization",
+  "covered": true,
+  "given": "Physics · Polarization",
+  "find": "Polarizers, Malus's Law and Brewster's Angle",
+  "sources": [
+   {
+    "n": 1,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 3,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 4,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 7,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 9,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 10,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/14.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "I_0 = \\frac{I_u}{2}",
+    "label": "Intensity after an ideal polarizer (unpolarized input)",
+    "source": 3
+   },
+   {
+    "tex": "E_{\\parallel} = E\\cos\\phi",
+    "label": "Field component transmitted by the analyzer",
+    "source": 2
+   },
+   {
+    "tex": "I = I_0\\cos^2\\phi",
+    "label": "Malus's law — intensity through the analyzer",
+    "source": 4
+   },
+   {
+    "tex": "\\tan\\theta_B = \\mu \\quad\\text{or}\\quad \\theta_B = \\tan^{-1}\\mu",
+    "label": "Brewster's law — polarizing angle",
+    "source": 5
+   },
+   {
+    "tex": "I_{\\text{scattered}} \\propto \\frac{1}{\\lambda^4}",
+    "label": "Scattering strength vs wavelength (blue sky, red sunset)",
+    "source": 6
+   },
+   {
+    "tex": "\\eta = \\frac{I_{\\max} - I_{\\min}}{I_{\\max} + I_{\\min}}",
+    "label": "Degree of polarization of a partially polarized beam",
+    "source": 7
+   },
+   {
+    "tex": "\\tau = \\frac{1}{2}\\left(\\cos^2\\phi\\right)^{N-1}",
+    "label": "Fraction through N Nicol prisms, each turned by φ from the previous",
+    "source": 8
+   },
+   {
+    "tex": "I_{\\perp}' = I_{\\perp}\\,\\frac{\\sin^2(\\theta_1 - \\theta_2)}{\\sin^2(\\theta_1 + \\theta_2)}",
+    "label": "Fresnel equation (optional) — reflected intensity, E perpendicular to plane of incidence",
+    "source": 9
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "I_0",
+    "meaning": "intensity after the polarizer"
+   },
+   {
+    "symbol": "I_u",
+    "meaning": "intensity of incident unpolarized light"
+   },
+   {
+    "symbol": "\\phi",
+    "meaning": "angle between polarizing axes of polarizer and analyzer"
+   },
+   {
+    "symbol": "\\mu",
+    "meaning": "refractive index of the reflecting surface"
+   },
+   {
+    "symbol": "\\theta_B",
+    "meaning": "Brewster angle"
+   },
+   {
+    "symbol": "I_{\\max}, I_{\\min}",
+    "meaning": "extreme transmitted intensities as a polaroid is rotated"
+   },
+   {
+    "symbol": "N",
+    "meaning": "number of prisms"
+   },
+   {
+    "symbol": "\\tau",
+    "meaning": "transmitted fraction of natural light"
+   },
+   {
+    "symbol": "\\theta_1",
+    "meaning": "angle of incidence"
+   },
+   {
+    "symbol": "\\theta_2",
+    "meaning": "angle of refraction"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Polarization is about the direction of $\\vec{E}$ alone: it is defined as the direction in which the electric field vibrates, always $\\perp$ to the direction of propagation. In unpolarized light this direction points anywhere in the transverse plane and varies randomly with time, because different atoms emit waves with unrelated $\\vec{E}$ directions. When the oscillation is instead confined to a single plane, the light is linearly (plane) polarized; that plane is the plane of vibration, and the plane perpendicular to it is the plane of polarization.",
+    "source": 1
+   },
+   {
+    "text": "A polarizer passes only the $\\vec{E}$ component parallel to its transmission axis and blocks the perpendicular one, so an ideal polarizer transmits exactly half of any unpolarized beam, whatever its orientation. A second sheet (the analyzer) then cuts the already-polarized light by Malus's law.",
+    "source": 3
+   },
+   {
+    "text": "Four routes produce polarized light from unpolarized light: selective absorption (dichroism), reflection, double refraction (birefringence) and scattering. At one special incidence angle — Brewster's — the reflected beam is completely plane polarized, with the reflected and refracted rays mutually perpendicular.",
+    "source": 5
+   },
+   {
+    "text": "In a birefringent crystal (calcite, quartz) the speed of light depends on direction and polarization, so one incident ray splits into an ordinary (O) ray and an extraordinary (E) ray with mutually perpendicular polarizations and different speeds (indices $\\mu_o$, $\\mu_e$). Along the single optic axis both rays travel at the same speed and no splitting occurs.",
+    "source": 6
+   },
+   {
+    "text": "Superposing two mutually perpendicular polarized waves gives elliptically polarized light in general; with equal amplitudes and a phase difference of $\\pi/2$ the $\\vec{E}$ tip traces a circle — circularly polarized light. A birefringent quarter-wave plate supplies exactly this phase shift, converting plane polarized light to circular and back.",
+    "source": 10
+   }
+  ],
+  "core": [
+   {
+    "text": "Polarization is about the direction of $\\vec{E}$ alone: it is defined as the direction in which the electric field vibrates, always $\\perp$ to the direction of propagation. In unpolarized light this direction points anywhere in the transverse plane and varies randomly with time, because different atoms emit waves with unrelated $\\vec{E}$ directions. When the oscillation is instead confined to a single plane, the light is linearly (plane) polarized; that plane is the plane of vibration, and the plane perpendicular to it is the plane of polarization.",
+    "marks": [
+     "direction of $\\vec{E}$ alone",
+     "plane of vibration"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/64_POLARIZATION_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Polarization of Light",
+      "title": "64 POLARIZATION NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "A polarizer passes only the $\\vec{E}$ component parallel to its transmission axis and blocks the perpendicular one, so an ideal polarizer transmits exactly half of any unpolarized beam, whatever its orientation. A second sheet (the analyzer) then cuts the already-polarized light by Malus's law.",
+    "marks": [
+     "exactly half of any unpolarized beam",
+     "Malus's law"
+    ],
+    "page": 4
+   },
+   {
+    "text": "Four routes produce polarized light from unpolarized light: selective absorption (dichroism), reflection, double refraction (birefringence) and scattering. At one special incidence angle — Brewster's — the reflected beam is completely plane polarized, with the reflected and refracted rays mutually perpendicular.",
+    "marks": [
+     "selective absorption (dichroism), reflection, double refraction (birefringence) and scattering",
+     "completely plane polarized"
+    ],
+    "page": 6,
+    "figures": [
+     {
+      "src": "/diagrams/64_POLARIZATION_NOTES_T24J1_min/p6_1.png",
+      "alt": "Notes diagram — Polarization of Light",
+      "title": "64 POLARIZATION NOTES T24J1-min.pdf · p.6",
+      "page": 6
+     }
+    ]
+   },
+   {
+    "text": "In a birefringent crystal (calcite, quartz) the speed of light depends on direction and polarization, so one incident ray splits into an ordinary (O) ray and an extraordinary (E) ray with mutually perpendicular polarizations and different speeds (indices $\\mu_o$, $\\mu_e$). Along the single optic axis both rays travel at the same speed and no splitting occurs.",
+    "marks": [
+     "ordinary (O) ray and an extraordinary (E) ray",
+     "optic axis"
+    ],
+    "page": 8
+   },
+   {
+    "text": "Superposing two mutually perpendicular polarized waves gives elliptically polarized light in general; with equal amplitudes and a phase difference of $\\pi/2$ the $\\vec{E}$ tip traces a circle — circularly polarized light. A birefringent quarter-wave plate supplies exactly this phase shift, converting plane polarized light to circular and back.",
+    "marks": [
+     "elliptically polarized light",
+     "phase difference of $\\pi/2$"
+    ],
+    "page": 14
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Unpolarized light: transmitted intensity stays the same at every orientation",
+    "Plane polarized light: intensity follows cos²φ and falls to zero twice per full turn",
+    "Partially polarized light: intensity varies but never reaches zero — some light always passes"
+   ],
+   "title": "The Rotating-Polaroid Test"
+  },
+  "patterns": [
+   {
+    "pattern": "Unpolarized light through two stacked sheets transmits a stated fraction (e.g. 1/3) of the incident light; find the angle between the axes",
+    "move": "Halve first for the polarizer, then Malus on the analyzer: $\\frac{I_u}{2}\\cos^2\\phi = I$, and invert $\\cos^2\\phi$ for the angle",
+    "page": 5
+   },
+   {
+    "pattern": "Three polarizers with the last crossed (90°) to the first, middle one free; find its angle from the emerging intensity, or the angle for maximum transmission",
+    "move": "Middle sheet at $\\theta$ to the first means $90^\\circ - \\theta$ to the last: $I = \\frac{I_u}{2}\\cos^2\\theta\\sin^2\\theta$; use $\\sin^2 2\\theta$ to solve, and maximum transmission is at $\\theta = 45^\\circ$",
+    "page": 5
+   },
+   {
+    "pattern": "Natural light through a stack of N Nicol prisms, each transmission plane turned by the same φ from the one before",
+    "move": "Only the first prism halves the light; every later prism applies Malus once: fraction $= \\frac{1}{2}(\\cos^2\\phi)^{N-1}$",
+    "page": 11
+   },
+   {
+    "pattern": "Plane polarized light falls on a polarizer rotating at angular velocity ω; find the energy passing per revolution, given the incident flux Φ₀",
+    "move": "Instantaneous transmission is $I_0\\cos^2\\theta$, whose average over a revolution is $I_0/2$; energy $= \\frac{\\Phi_0}{2}\\cdot\\frac{2\\pi}{\\omega} = \\frac{\\Phi_0\\pi}{\\omega}$",
+    "page": 11
+   },
+   {
+    "pattern": "Partially polarized beam with a given degree of polarization η; find the ratio of its polarized and natural (unpolarized) parts",
+    "move": "Split the beam: natural part $I_1$ contributes $I_1/2$ at every angle, polarized part $I_2$ swings fully, so $I_{\\max} = I_1/2 + I_2$, $I_{\\min} = I_1/2$, giving $\\frac{I_2}{I_1} = \\frac{\\eta}{1-\\eta}$",
+    "page": 11
+   }
+  ],
+  "remember": [
+   "Never apply Malus's law to unpolarized light: the first polaroid passes $I_u/2$ whatever its angle — Malus starts only from the second sheet.",
+   "With crossed first and last polarizers, the middle sheet's second angle is $90^\\circ - \\theta$, so the product is $\\cos^2\\theta\\,\\sin^2\\theta$, not $\\cos^4\\theta$.",
+   "At Brewster's angle only the reflected beam is completely polarized; the refracted beam is only slightly polarized.",
+   "Partially polarized light never goes dark through a rotating analyzer — $I_{\\min} > 0$; full extinction means the light was fully plane polarized.",
+   "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed."
+  ],
+  "subject": "Physics",
+  "topic": "Polarization of Light",
+  "title": "Polarizers, Malus's Law and Brewster's Angle",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Polarized and Unpolarized Light",
+    "title": "Polarization is the direction of E, and nothing else",
+    "counts": {
+     "core": 4,
+     "formulas": 0,
+     "patterns": 0,
+     "remember": 2
+    },
+    "pyqCount": 27
+   },
+   {
+    "name": "Polarizers, Analyzers and Malus's Law",
+    "title": "First sheet halves, every later sheet applies Malus",
+    "counts": {
+     "core": 5,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 27
+   },
+   {
+    "name": "Polarization by Reflection, Scattering and Double Refraction",
+    "title": "Brewster's angle, the blue sky, and two rays in calcite",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 0,
+     "remember": 2
+    },
+    "pyqCount": 27
+   },
+   {
+    "name": "Partial Polarization, Degree of Polarization and Prism Stacks",
+    "title": "How polarized is it? η measures the polarized share",
+    "counts": {
+     "core": 5,
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 2
+    },
+    "pyqCount": 27
+   },
+   {
+    "name": "Circular and Elliptical Polarization",
+    "title": "Two perpendicular oscillations, a phase apart, trace an ellipse",
+    "counts": {
+     "core": 3,
+     "formulas": 0,
+     "patterns": 0,
+     "remember": 2
+    },
+    "pyqCount": 27
+   }
+  ]
+ },
+ "topics": {
+  "Polarized and Unpolarized Light": {
+   "chapter": "Polarization",
+   "covered": true,
+   "given": "Physics · Polarization",
+   "find": "Polarization is the direction of E, and nothing else",
+   "sources": [
+    {
+     "n": 1,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/6.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Polarization is about the direction of $\\vec{E}$ alone: it is defined as the direction in which the electric field vibrates, always $\\perp$ to the direction of propagation. In unpolarized light this direction points anywhere in the transverse plane and varies randomly with time, because different atoms emit waves with unrelated $\\vec{E}$ directions.",
+     "source": 1
+    },
+    {
+     "text": "When the oscillation is instead confined to a single plane, the light is linearly (plane) polarized; that plane is the plane of vibration, and the plane perpendicular to it is the plane of polarization. The plane of vibration contains $\\vec{E}$ and the propagation direction; the plane of polarization contains $\\vec{B}$ and the propagation direction.",
+     "source": 2
+    },
+    {
+     "text": "Between the two extremes lies partially polarized light: there is a major component of $\\vec{E}$ in one direction and a smaller component perpendicular to it, so even when a polarizer's axis is crossed with the major component, some light still passes. Rotating an analyzer through partially polarized light gives a varying intensity that never reaches zero.",
+     "source": 3
+    },
+    {
+     "text": "Linearly polarized light can be produced from unpolarized light by four routes the notes develop one by one: selective absorption (dichroism), reflection, double refraction (birefringence) and scattering. Each route treats the two perpendicular $\\vec{E}$ components unequally — absorbing one, reflecting one preferentially, splitting them into two rays, or radiating them unequally.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Polarization is about the direction of $\\vec{E}$ alone: it is defined as the direction in which the electric field vibrates, always $\\perp$ to the direction of propagation. In unpolarized light this direction points anywhere in the transverse plane and varies randomly with time, because different atoms emit waves with unrelated $\\vec{E}$ directions.",
+     "marks": [
+      "direction of $\\vec{E}$ alone",
+      "varies randomly with time"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/64_POLARIZATION_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Polarized and Unpolarized Light",
+       "title": "64 POLARIZATION NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "When the oscillation is instead confined to a single plane, the light is linearly (plane) polarized; that plane is the plane of vibration, and the plane perpendicular to it is the plane of polarization. The plane of vibration contains $\\vec{E}$ and the propagation direction; the plane of polarization contains $\\vec{B}$ and the propagation direction.",
+     "marks": [
+      "plane of vibration",
+      "plane of polarization"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/64_POLARIZATION_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Polarized and Unpolarized Light",
+       "title": "64 POLARIZATION NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "Between the two extremes lies partially polarized light: there is a major component of $\\vec{E}$ in one direction and a smaller component perpendicular to it, so even when a polarizer's axis is crossed with the major component, some light still passes. Rotating an analyzer through partially polarized light gives a varying intensity that never reaches zero.",
+     "marks": [
+      "partially polarized light",
+      "never reaches zero"
+     ],
+     "page": 6
+    },
+    {
+     "text": "Linearly polarized light can be produced from unpolarized light by four routes the notes develop one by one: selective absorption (dichroism), reflection, double refraction (birefringence) and scattering. Each route treats the two perpendicular $\\vec{E}$ components unequally — absorbing one, reflecting one preferentially, splitting them into two rays, or radiating them unequally.",
+     "marks": [
+      "selective absorption (dichroism), reflection, double refraction (birefringence) and scattering",
+      "treats the two perpendicular $\\vec{E}$ components unequally"
+     ],
+     "page": 2
+    }
+   ],
+   "callout": {
+    "title": "The Rotating-Polaroid Test",
+    "lines": [
+     "Unpolarized light: transmitted intensity stays the same at every orientation",
+     "Plane polarized light: intensity follows cos²φ and falls to zero twice per full turn",
+     "Partially polarized light: intensity varies but never reaches zero — some light always passes"
+    ]
+   },
+   "patterns": [],
+   "remember": [
+    "Polarization is defined by $\\vec{E}$ alone, never by $\\vec{B}$ — $\\vec{B}$ is fixed once $\\vec{E}$ and the propagation direction are known.",
+    "Partially polarized light never goes dark through a rotating analyzer — $I_{min} > 0$; full extinction means the light was fully plane polarized."
+   ],
+   "subject": "Physics",
+   "topic": "Polarized and Unpolarized Light",
+   "title": "Polarization is the direction of E, and nothing else",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "64 POLARIZATION NOTES T24J1-min.pdf",
+   "bankTopic": "Polarisation",
+   "pyqs": [
+    {
+     "qid": "mnswhw87",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wr2bi",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9x50mf",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dsv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutoo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg61008",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpjas0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd79z39",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvptzi",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldoex374",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpkgq0o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsqb2jv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfr0p4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59pbrj3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rh2eia",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbuwlzn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EvFBIc8jrKuBIa9nT21klriifjd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "DEXb1H9n6UDZQ0mPfNjgy2xuketzmue8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "od7DMOyW8iCwUSlRJr7k9k2k5dgop7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "fXCvbuLCsyc8HhHoud3rsa0w2w9jx7f30rl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ywbYMGCQQL0yR6FtH1Szm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DAHnVbQ5G4tV6YSLA12PQ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "OTlN14Qj26fOGxTe",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cF3Og2dZYyNaQHOp",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2le43hc",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "BijlamTgHjsVK0so",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "429FQrFTdPwRfLj4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Polarizers, Analyzers and Malus's Law": {
+   "chapter": "Polarization",
+   "covered": true,
+   "given": "Physics · Polarization",
+   "find": "First sheet halves, every later sheet applies Malus",
+   "sources": [
+    {
+     "n": 1,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 4,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/6.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "I_0 = \\frac{I_u}{2}",
+     "label": "Intensity after an ideal polarizer (unpolarized input)",
+     "source": 2
+    },
+    {
+     "tex": "E_{\\parallel} = E\\cos\\phi",
+     "label": "Field component transmitted by the analyzer",
+     "source": 1
+    },
+    {
+     "tex": "I = I_0\\cos^2\\phi",
+     "label": "Malus's law — intensity through the analyzer",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "I_0",
+     "meaning": "intensity after the polarizer"
+    },
+    {
+     "symbol": "I_u",
+     "meaning": "intensity of incident unpolarized light"
+    },
+    {
+     "symbol": "\\phi",
+     "meaning": "angle between polarizing axes of polarizer and analyzer"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "In a dichroic material, long-chain molecules are aligned along one direction: the $\\vec{E}$ component along the chains drives currents in the molecules and is absorbed, while the perpendicular component is transmitted. Tourmaline crystals do this naturally; Polaroid sheets do it artificially, with stretched long-chain polymer sheets.",
+     "source": 1
+    },
+    {
+     "text": "The direction along which a polarizing sheet transmits $\\vec{E}$ oscillations is its transmission axis. The first sheet the unpolarized light meets is the polarizer; the second sheet, which tests the polarized light, is the analyzer, and the angle between their transmission axes is what the experimenter controls.",
+     "source": 2
+    },
+    {
+     "text": "A polarizer passes only the $\\vec{E}$ component parallel to its transmission axis and blocks the perpendicular one, so an ideal polarizer transmits exactly half of any unpolarized beam, whatever its orientation. A second sheet (the analyzer) then cuts the already-polarized light by Malus's law.",
+     "source": 2
+    },
+    {
+     "text": "At the analyzer, the transmitted field is the projection $E_{\\parallel} = E\\cos\\phi$, and because intensity goes as the square of the field, the transmitted intensity is $I = I_0\\cos^2\\phi$ — Malus's law. It can be applied repeatedly, sheet by sheet, through a whole stack of polarizing sheets, each sheet seeing fully polarized light from the previous one.",
+     "source": 3
+    },
+    {
+     "text": "The same selective absorption is what 3D glasses use: the two sides transmit waves of different polarizations, so the two eyes are fed two slightly different images, giving depth perception by parallax just as in ordinary binocular vision.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "In a dichroic material, long-chain molecules are aligned along one direction: the $\\vec{E}$ component along the chains drives currents in the molecules and is absorbed, while the perpendicular component is transmitted. Tourmaline crystals do this naturally; Polaroid sheets do it artificially, with stretched long-chain polymer sheets.",
+     "marks": [
+      "long-chain molecules are aligned",
+      "component along the chains",
+      "is absorbed"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The direction along which a polarizing sheet transmits $\\vec{E}$ oscillations is its transmission axis. The first sheet the unpolarized light meets is the polarizer; the second sheet, which tests the polarized light, is the analyzer, and the angle between their transmission axes is what the experimenter controls.",
+     "marks": [
+      "transmission axis",
+      "polarizer",
+      "analyzer"
+     ],
+     "page": 4
+    },
+    {
+     "text": "A polarizer passes only the $\\vec{E}$ component parallel to its transmission axis and blocks the perpendicular one, so an ideal polarizer transmits exactly half of any unpolarized beam, whatever its orientation. A second sheet (the analyzer) then cuts the already-polarized light by Malus's law.",
+     "marks": [
+      "exactly half of any unpolarized beam",
+      "Malus's law"
+     ],
+     "page": 4
+    },
+    {
+     "text": "At the analyzer, the transmitted field is the projection $E_{\\parallel} = E\\cos\\phi$, and because intensity goes as the square of the field, the transmitted intensity is $I = I_0\\cos^2\\phi$ — Malus's law. It can be applied repeatedly, sheet by sheet, through a whole stack of polarizing sheets, each sheet seeing fully polarized light from the previous one.",
+     "marks": [
+      "projection $E_{\\parallel} = E\\cos\\phi$",
+      "applied repeatedly, sheet by sheet"
+     ],
+     "page": 5
+    },
+    {
+     "text": "The same selective absorption is what 3D glasses use: the two sides transmit waves of different polarizations, so the two eyes are fed two slightly different images, giving depth perception by parallax just as in ordinary binocular vision.",
+     "marks": [
+      "3D glasses",
+      "depth perception by parallax"
+     ],
+     "page": 6
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Unpolarized light through two stacked sheets transmits a stated fraction (e.g. 1/3) of the incident light; find the angle between the axes",
+     "move": "Halve first for the polarizer, then Malus on the analyzer: $\\frac{I_u}{2}\\cos^2\\phi = I$, and invert $\\cos^2\\phi$ for the angle",
+     "page": 5
+    },
+    {
+     "pattern": "Three polarizers with the last crossed (90°) to the first, middle one free; find its angle from the emerging intensity, or the angle for maximum transmission",
+     "move": "Middle sheet at $\\theta$ to the first means $90^\\circ - \\theta$ to the last: $I = \\frac{I_u}{2}\\cos^2\\theta\\sin^2\\theta$; use $\\sin^2 2\\theta$ to solve, and maximum transmission is at $\\theta = 45^\\circ$",
+     "page": 5
+    }
+   ],
+   "remember": [
+    "Never apply Malus's law to unpolarized light: the first polaroid passes $I_u/2$ whatever its angle — Malus starts only from the second sheet.",
+    "With crossed first and last polarizers, the middle sheet's second angle is $90^\\circ - \\theta$, so the product is $\\cos^2\\theta\\,\\sin^2\\theta$, not $\\cos^4\\theta$."
+   ],
+   "subject": "Physics",
+   "topic": "Polarizers, Analyzers and Malus's Law",
+   "title": "First sheet halves, every later sheet applies Malus",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "64 POLARIZATION NOTES T24J1-min.pdf",
+   "bankTopic": "Polarisation",
+   "pyqs": [
+    {
+     "qid": "mnswhw87",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wr2bi",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9x50mf",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dsv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutoo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg61008",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpjas0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd79z39",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvptzi",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldoex374",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpkgq0o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsqb2jv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfr0p4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59pbrj3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rh2eia",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbuwlzn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EvFBIc8jrKuBIa9nT21klriifjd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "DEXb1H9n6UDZQ0mPfNjgy2xuketzmue8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "od7DMOyW8iCwUSlRJr7k9k2k5dgop7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "fXCvbuLCsyc8HhHoud3rsa0w2w9jx7f30rl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ywbYMGCQQL0yR6FtH1Szm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DAHnVbQ5G4tV6YSLA12PQ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "OTlN14Qj26fOGxTe",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cF3Og2dZYyNaQHOp",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2le43hc",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "BijlamTgHjsVK0so",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "429FQrFTdPwRfLj4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Polarization by Reflection, Scattering and Double Refraction": {
+   "chapter": "Polarization",
+   "covered": true,
+   "given": "Physics · Polarization",
+   "find": "Brewster's angle, the blue sky, and two rays in calcite",
+   "sources": [
+    {
+     "n": 1,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 2,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 3,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 4,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 5,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/10.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\tan\\theta_B = \\mu \\quad\\text{or}\\quad \\theta_B = \\tan^{-1}\\mu",
+     "label": "Brewster's law — polarizing angle",
+     "source": 1
+    },
+    {
+     "tex": "I_{\\text{scattered}} \\propto \\frac{1}{\\lambda^4}",
+     "label": "Scattering strength vs wavelength (blue sky, red sunset)",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\mu",
+     "meaning": "refractive index of the reflecting surface"
+    },
+    {
+     "symbol": "\\theta_B",
+     "meaning": "Brewster angle"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Four routes produce polarized light from unpolarized light: selective absorption (dichroism), reflection, double refraction (birefringence) and scattering. At one special incidence angle — Brewster's — the reflected beam is completely plane polarized, with the reflected and refracted rays mutually perpendicular.",
+     "source": 1
+    },
+    {
+     "text": "Brewster's law, $\\tan\\theta_B = \\mu$, follows from that perpendicularity plus Snell's law. Physically: the reflected ray is radiated by dipoles in the surface oscillating along the refracted ray's $\\vec{E}$ direction, and a dipole radiates nothing along its own oscillation direction — so at Brewster's angle the component that would have to radiate along the reflected ray is missing, and the reflected light is purely the perpendicular component. Away from Brewster's angle the reflected light is still partially polarized, which is why polarizing glasses cut glare from the sea and roads.",
+     "source": 2
+    },
+    {
+     "text": "Scattering polarizes too: sunlight sets atmospheric dipoles oscillating in all transverse directions, but a dipole radiates most strongly perpendicular to its oscillation, so light scattered at $90^\\circ$ to the sun's rays is polarized. The scattering strength goes as $1/\\lambda^4$, so blue is scattered most — the sky is blue to an observer looking up, and the sun looks red at sunset because the blue has been scattered out of the long slant path.",
+     "source": 2
+    },
+    {
+     "text": "In a birefringent crystal (calcite, quartz) the speed of light depends on direction and polarization, so one incident ray splits into an ordinary (O) ray and an extraordinary (E) ray with mutually perpendicular polarizations and different speeds (indices $\\mu_o$, $\\mu_e$). Along the single optic axis both rays travel at the same speed and no splitting occurs.",
+     "source": 3
+    },
+    {
+     "text": "The O-ray has the same index $\\mu_o$ in every direction, so its wavefronts are spherical, and it obeys the ordinary laws of refraction; the E-ray's index varies with direction — for calcite from $1.658$ along the optic axis to $1.486$ perpendicular to it — so its wavefronts are ellipsoidal and it does not follow the ordinary refraction laws. A calcite slab on a dot therefore shows two images in opposite polarizations, and rotating the crystal swings one image around the other.",
+     "source": 4
+    },
+    {
+     "text": "A Nicol prism turns birefringence into a polarizer: two calcite crystals are cemented with Canada balsam ($\\mu = 1.523$), which is rarer than calcite for the O-ray, so at the cement layer (incidence about $69^\\circ$ in the notes' prism) the O-ray suffers total internal reflection and is removed, while for the E-ray the balsam is slightly denser and the ray passes through. The emergent light is plane polarized, and the same prism works as an analyzer.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Four routes produce polarized light from unpolarized light: selective absorption (dichroism), reflection, double refraction (birefringence) and scattering. At one special incidence angle — Brewster's — the reflected beam is completely plane polarized, with the reflected and refracted rays mutually perpendicular.",
+     "marks": [
+      "completely plane polarized",
+      "mutually perpendicular"
+     ],
+     "page": 6,
+     "figures": [
+      {
+       "src": "/diagrams/64_POLARIZATION_NOTES_T24J1_min/p6_1.png",
+       "alt": "Notes diagram — Polarization by Reflection, Scattering and Double Refraction",
+       "title": "64 POLARIZATION NOTES T24J1-min.pdf · p.6",
+       "page": 6
+      }
+     ]
+    },
+    {
+     "text": "Brewster's law, $\\tan\\theta_B = \\mu$, follows from that perpendicularity plus Snell's law. Physically: the reflected ray is radiated by dipoles in the surface oscillating along the refracted ray's $\\vec{E}$ direction, and a dipole radiates nothing along its own oscillation direction — so at Brewster's angle the component that would have to radiate along the reflected ray is missing, and the reflected light is purely the perpendicular component. Away from Brewster's angle the reflected light is still partially polarized, which is why polarizing glasses cut glare from the sea and roads.",
+     "marks": [
+      "a dipole radiates nothing along its own oscillation direction",
+      "polarizing glasses cut glare"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Scattering polarizes too: sunlight sets atmospheric dipoles oscillating in all transverse directions, but a dipole radiates most strongly perpendicular to its oscillation, so light scattered at $90^\\circ$ to the sun's rays is polarized. The scattering strength goes as $1/\\lambda^4$, so blue is scattered most — the sky is blue to an observer looking up, and the sun looks red at sunset because the blue has been scattered out of the long slant path.",
+     "marks": [
+      "scattered at $90^\\circ$",
+      "$1/\\lambda^4$",
+      "sun looks red at sunset"
+     ],
+     "page": 7
+    },
+    {
+     "text": "In a birefringent crystal (calcite, quartz) the speed of light depends on direction and polarization, so one incident ray splits into an ordinary (O) ray and an extraordinary (E) ray with mutually perpendicular polarizations and different speeds (indices $\\mu_o$, $\\mu_e$). Along the single optic axis both rays travel at the same speed and no splitting occurs.",
+     "marks": [
+      "ordinary (O) ray and an extraordinary (E) ray",
+      "optic axis"
+     ],
+     "page": 8
+    },
+    {
+     "text": "The O-ray has the same index $\\mu_o$ in every direction, so its wavefronts are spherical, and it obeys the ordinary laws of refraction; the E-ray's index varies with direction — for calcite from $1.658$ along the optic axis to $1.486$ perpendicular to it — so its wavefronts are ellipsoidal and it does not follow the ordinary refraction laws. A calcite slab on a dot therefore shows two images in opposite polarizations, and rotating the crystal swings one image around the other.",
+     "marks": [
+      "obeys the ordinary laws of refraction",
+      "two images in opposite polarizations"
+     ],
+     "page": 9
+    },
+    {
+     "text": "A Nicol prism turns birefringence into a polarizer: two calcite crystals are cemented with Canada balsam ($\\mu = 1.523$), which is rarer than calcite for the O-ray, so at the cement layer (incidence about $69^\\circ$ in the notes' prism) the O-ray suffers total internal reflection and is removed, while for the E-ray the balsam is slightly denser and the ray passes through. The emergent light is plane polarized, and the same prism works as an analyzer.",
+     "marks": [
+      "Canada balsam",
+      "O-ray suffers total internal reflection",
+      "works as an analyzer"
+     ],
+     "page": 10,
+     "figures": [
+      {
+       "src": "/diagrams/64_POLARIZATION_NOTES_T24J1_min/p10_1.png",
+       "alt": "Notes diagram — Polarization by Reflection, Scattering and Double Refraction",
+       "title": "64 POLARIZATION NOTES T24J1-min.pdf · p.10",
+       "page": 10
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "At Brewster's angle only the reflected beam is completely polarized; the refracted beam is only slightly polarized.",
+    "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed."
+   ],
+   "subject": "Physics",
+   "topic": "Polarization by Reflection, Scattering and Double Refraction",
+   "title": "Brewster's angle, the blue sky, and two rays in calcite",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "64 POLARIZATION NOTES T24J1-min.pdf",
+   "bankTopic": "Polarisation",
+   "pyqs": [
+    {
+     "qid": "mnswhw87",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wr2bi",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9x50mf",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dsv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutoo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg61008",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpjas0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd79z39",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvptzi",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldoex374",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpkgq0o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsqb2jv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfr0p4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59pbrj3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rh2eia",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbuwlzn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EvFBIc8jrKuBIa9nT21klriifjd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "DEXb1H9n6UDZQ0mPfNjgy2xuketzmue8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "od7DMOyW8iCwUSlRJr7k9k2k5dgop7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "fXCvbuLCsyc8HhHoud3rsa0w2w9jx7f30rl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ywbYMGCQQL0yR6FtH1Szm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DAHnVbQ5G4tV6YSLA12PQ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "OTlN14Qj26fOGxTe",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cF3Og2dZYyNaQHOp",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2le43hc",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "BijlamTgHjsVK0so",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "429FQrFTdPwRfLj4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Partial Polarization, Degree of Polarization and Prism Stacks": {
+   "chapter": "Polarization",
+   "covered": true,
+   "given": "Physics · Polarization",
+   "find": "How polarized is it? η measures the polarized share",
+   "sources": [
+    {
+     "n": 1,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 2,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 3,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/13.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\eta = \\frac{I_{\\max} - I_{\\min}}{I_{\\max} + I_{\\min}}",
+     "label": "Degree of polarization of a partially polarized beam",
+     "source": 1
+    },
+    {
+     "tex": "\\tau = \\frac{1}{2}\\left(\\cos^2\\phi\\right)^{N-1}",
+     "label": "Fraction through N Nicol prisms, each turned by φ from the previous",
+     "source": 2
+    },
+    {
+     "tex": "I_{\\perp}' = I_{\\perp}\\,\\frac{\\sin^2(\\theta_1 - \\theta_2)}{\\sin^2(\\theta_1 + \\theta_2)}",
+     "label": "Fresnel equation (optional) — reflected intensity, E perpendicular to plane of incidence",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "I_{\\max}, I_{\\min}",
+     "meaning": "extreme transmitted intensities as a polaroid is rotated"
+    },
+    {
+     "symbol": "N",
+     "meaning": "number of prisms"
+    },
+    {
+     "symbol": "\\tau",
+     "meaning": "transmitted fraction of natural light"
+    },
+    {
+     "symbol": "\\theta_1",
+     "meaning": "angle of incidence"
+    },
+    {
+     "symbol": "\\theta_2",
+     "meaning": "angle of refraction"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "If partially polarized light falls on a rotating polaroid, the transmitted intensity swings between $I_{max}$ and $I_{min}$, and the degree of polarization is defined as $\\eta = \\frac{I_{max} - I_{min}}{I_{max} + I_{min}}$: $\\eta = 0$ for natural light, $\\eta = 1$ for fully plane polarized light.",
+     "source": 1
+    },
+    {
+     "text": "Partially polarized light can be modelled as a superposition of a natural (unpolarized) part $I_1$ and a plane polarized part $I_2$. The natural part contributes $I_1/2$ at every analyzer angle while the polarized part swings fully, so $I_{max} = I_1/2 + I_2$ and $I_{min} = I_1/2$, giving the split directly: $I_2/I_1 = \\eta/(1 - \\eta)$.",
+     "source": 2
+    },
+    {
+     "text": "Through a stack of $N$ Nicol prisms, each turned by $\\phi$ from the previous one, only the first prism halves the natural light; every later prism applies Malus's law once, so the transmitted fraction is $\\tau = \\frac{1}{2}(\\cos^2\\phi)^{N-1}$. Real (non-ideal) prisms also leak a little of the blocked component, and the notes' worked examples extract that leak from parallel-versus-crossed transmission data and feed it back into the degree of polarization.",
+     "source": 2
+    },
+    {
+     "text": "If plane polarized light falls on a steadily rotating polarizer, the instantaneous transmitted intensity $I_0\\cos^2\\theta$ averages to $I_0/2$ over a revolution, so the energy passed per revolution is the incident flux times half the period, $\\Phi_0 \\pi/\\omega$ — a rotating analyzer cannot tell plane polarized light from unpolarized light by total energy alone, only by the variation within the turn.",
+     "source": 2
+    },
+    {
+     "text": "For completeness the notes quote, as optional, the Fresnel equations for how reflected and transmitted intensities split between the component with $\\vec{E}$ perpendicular to the plane of incidence and the component in it — the quantitative reason reflection polarizes at all angles, completely at Brewster's.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "If partially polarized light falls on a rotating polaroid, the transmitted intensity swings between $I_{max}$ and $I_{min}$, and the degree of polarization is defined as $\\eta = \\frac{I_{max} - I_{min}}{I_{max} + I_{min}}$: $\\eta = 0$ for natural light, $\\eta = 1$ for fully plane polarized light.",
+     "marks": [
+      "degree of polarization is defined as",
+      "$\\eta = 1$ for fully plane polarized light"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Partially polarized light can be modelled as a superposition of a natural (unpolarized) part $I_1$ and a plane polarized part $I_2$. The natural part contributes $I_1/2$ at every analyzer angle while the polarized part swings fully, so $I_{max} = I_1/2 + I_2$ and $I_{min} = I_1/2$, giving the split directly: $I_2/I_1 = \\eta/(1 - \\eta)$.",
+     "marks": [
+      "superposition of a natural (unpolarized) part",
+      "$I_2/I_1 = \\eta/(1 - \\eta)$"
+     ],
+     "page": 11
+    },
+    {
+     "text": "Through a stack of $N$ Nicol prisms, each turned by $\\phi$ from the previous one, only the first prism halves the natural light; every later prism applies Malus's law once, so the transmitted fraction is $\\tau = \\frac{1}{2}(\\cos^2\\phi)^{N-1}$. Real (non-ideal) prisms also leak a little of the blocked component, and the notes' worked examples extract that leak from parallel-versus-crossed transmission data and feed it back into the degree of polarization.",
+     "marks": [
+      "only the first prism halves the natural light",
+      "$\\tau = \\frac{1}{2}(\\cos^2\\phi)^{N-1}$"
+     ],
+     "page": 11
+    },
+    {
+     "text": "If plane polarized light falls on a steadily rotating polarizer, the instantaneous transmitted intensity $I_0\\cos^2\\theta$ averages to $I_0/2$ over a revolution, so the energy passed per revolution is the incident flux times half the period, $\\Phi_0 \\pi/\\omega$ — a rotating analyzer cannot tell plane polarized light from unpolarized light by total energy alone, only by the variation within the turn.",
+     "marks": [
+      "averages to $I_0/2$ over a revolution",
+      "only by the variation within the turn"
+     ],
+     "page": 11
+    },
+    {
+     "text": "For completeness the notes quote, as optional, the Fresnel equations for how reflected and transmitted intensities split between the component with $\\vec{E}$ perpendicular to the plane of incidence and the component in it — the quantitative reason reflection polarizes at all angles, completely at Brewster's.",
+     "marks": [
+      "Fresnel equations",
+      "quantitative reason reflection polarizes"
+     ],
+     "page": 13
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Natural light through a stack of N Nicol prisms, each transmission plane turned by the same φ from the one before",
+     "move": "Only the first prism halves the light; every later prism applies Malus once: fraction $= \\frac{1}{2}(\\cos^2\\phi)^{N-1}$",
+     "page": 11
+    },
+    {
+     "pattern": "Partially polarized beam with a given degree of polarization η; find the ratio of its polarized and natural (unpolarized) parts",
+     "move": "Split the beam: natural part $I_1$ contributes $I_1/2$ at every angle, polarized part $I_2$ swings fully, so $I_{max} = I_1/2 + I_2$, $I_{min} = I_1/2$, giving $\\frac{I_2}{I_1} = \\frac{\\eta}{1-\\eta}$",
+     "page": 11
+    },
+    {
+     "pattern": "Plane polarized light falls on a polarizer rotating at angular velocity ω; find the energy passing per revolution, given the incident flux Φ₀",
+     "move": "Instantaneous transmission is $I_0\\cos^2\\theta$, whose average over a revolution is $I_0/2$; energy $= \\frac{\\Phi_0}{2}\\cdot\\frac{2\\pi}{\\omega} = \\frac{\\Phi_0\\pi}{\\omega}$",
+     "page": 11
+    }
+   ],
+   "remember": [
+    "$\\eta = 0$ is natural light and $\\eta = 1$ is fully plane polarized — a measured $I_{min} > 0$ always means $\\eta < 1$.",
+    "In a prism or polaroid stack, halve only once, at the first element; Malus's law does all the rest."
+   ],
+   "subject": "Physics",
+   "topic": "Partial Polarization, Degree of Polarization and Prism Stacks",
+   "title": "How polarized is it? η measures the polarized share",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "64 POLARIZATION NOTES T24J1-min.pdf",
+   "bankTopic": "Polarisation",
+   "pyqs": [
+    {
+     "qid": "mnswhw87",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wr2bi",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9x50mf",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dsv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutoo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg61008",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpjas0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd79z39",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvptzi",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldoex374",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpkgq0o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsqb2jv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfr0p4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59pbrj3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rh2eia",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbuwlzn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EvFBIc8jrKuBIa9nT21klriifjd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "DEXb1H9n6UDZQ0mPfNjgy2xuketzmue8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "od7DMOyW8iCwUSlRJr7k9k2k5dgop7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "fXCvbuLCsyc8HhHoud3rsa0w2w9jx7f30rl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ywbYMGCQQL0yR6FtH1Szm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DAHnVbQ5G4tV6YSLA12PQ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "OTlN14Qj26fOGxTe",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cF3Og2dZYyNaQHOp",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2le43hc",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "BijlamTgHjsVK0so",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "429FQrFTdPwRfLj4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Circular and Elliptical Polarization": {
+   "chapter": "Polarization",
+   "covered": true,
+   "given": "Physics · Polarization",
+   "find": "Two perpendicular oscillations, a phase apart, trace an ellipse",
+   "sources": [
+    {
+     "n": 1,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 2,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/15.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Superposing two mutually perpendicular polarized waves gives elliptically polarized light in general; with equal amplitudes and a phase difference of $\\pi/2$ the $\\vec{E}$ tip traces a circle — circularly polarized light. The ellipse's shape and sense of rotation are set by the amplitudes and the phase difference, exactly as in superposing two perpendicular SHMs.",
+     "source": 1
+    },
+    {
+     "text": "The sense matters: if the wave is coming towards you and $\\vec{E}$ rotates clockwise, the light is right circularly polarized; anticlockwise rotation is left circularly polarized. A phase difference of $0$ or $\\pi$ collapses the ellipse back to a line — plane polarized light is the degenerate case of the ellipse.",
+     "source": 1
+    },
+    {
+     "text": "A birefringent quarter-wave plate supplies exactly this phase shift, converting plane polarized light to circular and back. The two perpendicular components travel at different speeds through a suitably oriented calcite plate, so they emerge with a phase difference; choose the thickness so the difference is $\\pi/2$ with equal component amplitudes and plane polarized light becomes circular — and passing circular light through the same plate adds another $\\pi/2$, returning it to plane polarized.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Superposing two mutually perpendicular polarized waves gives elliptically polarized light in general; with equal amplitudes and a phase difference of $\\pi/2$ the $\\vec{E}$ tip traces a circle — circularly polarized light. The ellipse's shape and sense of rotation are set by the amplitudes and the phase difference, exactly as in superposing two perpendicular SHMs.",
+     "marks": [
+      "elliptically polarized light",
+      "phase difference of $\\pi/2$"
+     ],
+     "page": 14
+    },
+    {
+     "text": "The sense matters: if the wave is coming towards you and $\\vec{E}$ rotates clockwise, the light is right circularly polarized; anticlockwise rotation is left circularly polarized. A phase difference of $0$ or $\\pi$ collapses the ellipse back to a line — plane polarized light is the degenerate case of the ellipse.",
+     "marks": [
+      "right circularly polarized",
+      "degenerate case of the ellipse"
+     ],
+     "page": 14
+    },
+    {
+     "text": "A birefringent quarter-wave plate supplies exactly this phase shift, converting plane polarized light to circular and back. The two perpendicular components travel at different speeds through a suitably oriented calcite plate, so they emerge with a phase difference; choose the thickness so the difference is $\\pi/2$ with equal component amplitudes and plane polarized light becomes circular — and passing circular light through the same plate adds another $\\pi/2$, returning it to plane polarized.",
+     "marks": [
+      "quarter-wave plate supplies exactly this phase shift",
+      "returning it to plane polarized"
+     ],
+     "page": 15,
+     "figures": [
+      {
+       "src": "/diagrams/64_POLARIZATION_NOTES_T24J1_min/p15_1.png",
+       "alt": "Notes diagram — Circular and Elliptical Polarization",
+       "title": "64 POLARIZATION NOTES T24J1-min.pdf · p.15",
+       "page": 15
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "Circular polarization needs both conditions together: equal perpendicular amplitudes AND a phase difference of $\\pi/2$; either one alone gives an ellipse.",
+    "A quarter-wave plate converts plane → circular and circular → plane; it does not create polarization from unpolarized light."
+   ],
+   "subject": "Physics",
+   "topic": "Circular and Elliptical Polarization",
+   "title": "Two perpendicular oscillations, a phase apart, trace an ellipse",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "64 POLARIZATION NOTES T24J1-min.pdf",
+   "bankTopic": "Polarisation",
+   "pyqs": [
+    {
+     "qid": "mnswhw87",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wr2bi",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9x50mf",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dsv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutoo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg61008",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpjas0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd79z39",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvptzi",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldoex374",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpkgq0o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsqb2jv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyfr0p4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59pbrj3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rh2eia",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbuwlzn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EvFBIc8jrKuBIa9nT21klriifjd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "DEXb1H9n6UDZQ0mPfNjgy2xuketzmue8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "od7DMOyW8iCwUSlRJr7k9k2k5dgop7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "fXCvbuLCsyc8HhHoud3rsa0w2w9jx7f30rl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ywbYMGCQQL0yR6FtH1Szm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DAHnVbQ5G4tV6YSLA12PQ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "OTlN14Qj26fOGxTe",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "cF3Og2dZYyNaQHOp",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2le43hc",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "BijlamTgHjsVK0so",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "429FQrFTdPwRfLj4",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

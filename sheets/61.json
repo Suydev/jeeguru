@@ -1,0 +1,5084 @@
+{
+ "chapter": {
+  "chapter": "Geometrical Optics: Slabs, Prisms and Dispersion",
+  "covered": true,
+  "given": "Physics · Geometrical Optics: Slabs, Prisms and Dispersion",
+  "find": "Apparent Depth, Slab Shifts and the Prism",
+  "sources": [
+   {
+    "n": 1,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 4,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 5,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 6,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 7,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 8,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/17.png"
+   },
+   {
+    "n": 9,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/19.png"
+   },
+   {
+    "n": 10,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 11,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 12,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/23.png"
+   },
+   {
+    "n": 13,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 27,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/27.png"
+   },
+   {
+    "n": 14,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 29,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/29.png"
+   },
+   {
+    "n": 15,
+    "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+    "page": 35,
+    "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/35.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\mu = \\frac{c}{v}",
+    "label": "Refractive index as speed ratio",
+    "source": 1
+   },
+   {
+    "tex": "\\mu_1 \\sin i_1 = \\mu_2 \\sin i_2",
+    "label": "Snell's law",
+    "source": 1
+   },
+   {
+    "tex": "d' = \\frac{d}{\\mu}",
+    "label": "Apparent depth at near-normal incidence",
+    "source": 2
+   },
+   {
+    "tex": "\\Delta x = t\\left(1 - \\frac{1}{\\mu}\\right)",
+    "label": "Normal shift through a glass slab",
+    "source": 4
+   },
+   {
+    "tex": "\\Delta_L = \\frac{t \\sin(i - r)}{\\cos r}",
+    "label": "Lateral shift through a glass slab",
+    "source": 8
+   },
+   {
+    "tex": "\\theta_c = \\sin^{-1}\\left(\\frac{1}{\\mu}\\right)",
+    "label": "Critical angle, denser medium to air",
+    "source": 6
+   },
+   {
+    "tex": "\\delta = i + e - A",
+    "label": "Deviation through a prism",
+    "source": 9
+   },
+   {
+    "tex": "\\mu = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}",
+    "label": "Prism formula at minimum deviation",
+    "source": 10
+   },
+   {
+    "tex": "\\delta = (\\mu - 1)A",
+    "label": "Deviation by a thin prism, near-normal incidence",
+    "source": 13
+   },
+   {
+    "tex": "\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}",
+    "label": "Dispersive power of a material",
+    "source": 14
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "c",
+    "meaning": "speed of light in free space"
+   },
+   {
+    "symbol": "v",
+    "meaning": "speed in the medium"
+   },
+   {
+    "symbol": "i_1, i_2",
+    "meaning": "angles to the normal in media 1 and 2"
+   },
+   {
+    "symbol": "d",
+    "meaning": "real depth"
+   },
+   {
+    "symbol": "d'",
+    "meaning": "apparent depth"
+   },
+   {
+    "symbol": "t",
+    "meaning": "slab thickness"
+   },
+   {
+    "symbol": "i",
+    "meaning": "incidence angle"
+   },
+   {
+    "symbol": "r",
+    "meaning": "refraction angle"
+   },
+   {
+    "symbol": "A",
+    "meaning": "prism angle"
+   },
+   {
+    "symbol": "e",
+    "meaning": "emergence angle"
+   },
+   {
+    "symbol": "\\delta_m",
+    "meaning": "minimum deviation"
+   },
+   {
+    "symbol": "\\mu_v, \\mu_r, \\mu_y",
+    "meaning": "indices for violet, red, yellow"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Refractive index is a speed ratio, $\\mu = c/v$. At any surface Snell's law $\\mu_1\\sin i_1 = \\mu_2\\sin i_2$ rules: rarer to denser bends towards the normal, denser to rarer bends away from it.",
+    "source": 1
+   },
+   {
+    "text": "Viewed near the normal, an object in a denser medium appears raised: apparent depth $d' = d/\\mu$. With a different observation medium use the relative index, $d' = d/\\mu_{wo}$; for stacked layers the apparent depths add, $d' = \\sum d_i/\\mu_i$.",
+    "source": 2
+   },
+   {
+    "text": "Through a parallel slab the emergent ray is parallel to the incident ray. Along the normal the image shifts towards the incoming light by $t(1 - 1/\\mu)$ (normal shift); at an angle the ray is displaced sideways by the lateral shift.",
+    "source": 4
+   },
+   {
+    "text": "Total internal reflection exists only going denser to rarer, for $i \\ge \\theta_c$ with $\\theta_c = \\sin^{-1}(1/\\mu)$. Below $\\theta_c$ reflection is only partial — a split JEE problems usually ignore.",
+    "source": 6
+   },
+   {
+    "text": "A prism is two refractions tied by $r_1 + r_2 = A$, giving deviation $\\delta = i + e - A$. At minimum deviation the passage is symmetric, $r_1 = r_2 = A/2$ and $i = e$; for a thin prism $\\delta = (\\mu - 1)A$, independent of $i$, and $\\mu$ varying with colour is what disperses white light.",
+    "source": 9
+   }
+  ],
+  "core": [
+   {
+    "text": "Refractive index is a speed ratio, $\\mu = c/v$. At any surface Snell's law $\\mu_1\\sin i_1 = \\mu_2\\sin i_2$ rules: rarer to denser bends towards the normal, denser to rarer bends away from it.",
+    "marks": [
+     "$\\mu = c/v$",
+     "towards the normal"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Viewed near the normal, an object in a denser medium appears raised: apparent depth $d' = d/\\mu$. With a different observation medium use the relative index, $d' = d/\\mu_{wo}$; for stacked layers the apparent depths add, $d' = \\sum d_i/\\mu_i$.",
+    "marks": [
+     "apparent depth $d' = d/\\mu$",
+     "relative index"
+    ],
+    "page": 2,
+    "figures": [
+     {
+      "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p2_1.png",
+      "alt": "Notes diagram — Slabs, Prisms and Dispersion",
+      "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.2",
+      "page": 2
+     }
+    ]
+   },
+   {
+    "text": "Through a parallel slab the emergent ray is parallel to the incident ray. Along the normal the image shifts towards the incoming light by $t(1 - 1/\\mu)$ (normal shift); at an angle the ray is displaced sideways by the lateral shift.",
+    "marks": [
+     "parallel to the incident ray",
+     "normal shift"
+    ],
+    "page": 7
+   },
+   {
+    "text": "Total internal reflection exists only going denser to rarer, for $i \\ge \\theta_c$ with $\\theta_c = \\sin^{-1}(1/\\mu)$. Below $\\theta_c$ reflection is only partial — a split JEE problems usually ignore.",
+    "marks": [
+     "only going denser to rarer",
+     "$\\theta_c = \\sin^{-1}(1/\\mu)$"
+    ],
+    "page": 10
+   },
+   {
+    "text": "A prism is two refractions tied by $r_1 + r_2 = A$, giving deviation $\\delta = i + e - A$. At minimum deviation the passage is symmetric, $r_1 = r_2 = A/2$ and $i = e$; for a thin prism $\\delta = (\\mu - 1)A$, independent of $i$, and $\\mu$ varying with colour is what disperses white light.",
+    "marks": [
+     "$r_1 + r_2 = A$",
+     "minimum deviation the passage is symmetric"
+    ],
+    "page": 19
+   }
+  ],
+  "callout": {
+   "lines": [
+    "If $A > 2\\theta_c$, no ray emerges from the second face, whatever the incidence angle.",
+    "Glass cube on text, $A = 90^\\circ$: invisible from the side face needs $\\mu > \\sqrt{2}$."
+   ],
+   "title": "No-Emergence Test"
+  },
+  "patterns": [
+   {
+    "pattern": "Object or mirror placed behind a glass slab; final image position and nature asked",
+    "move": "Process in order — slab, then mirror, then slab again — applying the normal shift $t(1 - 1/\\mu)$ on each pass; image is real only if formed after crossing the last refracting surface.",
+    "page": 8
+   },
+   {
+    "pattern": "Apparent distance between observer and object across layered media (fish and human), or apparent velocity",
+    "move": "Use $d_{app} = \\mu_o \\sum t_i/\\mu_i$ with the observer's $\\mu_o$ outside; for velocity, differentiate the apparent coordinate term by term.",
+    "page": 5
+   },
+   {
+    "pattern": "Point source under a liquid: disc radius to block all escaping light, or fibre-optic acceptance angle",
+    "move": "Set the ray at the edge to the critical angle: $r = h/\\sqrt{\\mu^2 - 1}$ for the disc; for the fibre require $90^\\circ - r > \\theta_c$, giving $\\sin i < \\sqrt{\\mu_1^2 - \\mu_2^2}$.",
+    "page": 11
+   },
+   {
+    "pattern": "Prism: will the ray emerge from the second face, and over what range of $i$ or $\\mu$?",
+    "move": "Get $r_2 = A - r_1$ and test $r_2$ against $\\theta_c$; if $A > 2\\theta_c$ nothing emerges at any incidence. Maximum deviation sits at grazing incidence or grazing emergence.",
+    "page": 21
+   },
+   {
+    "pattern": "Hexagonal, quadrilateral or joined prisms instead of a triangular one",
+    "move": "Extrapolate the faces to an equivalent triangular prism, then run Snell's law face by face, closing the angles with the quadrilateral angle sum.",
+    "page": 23
+   },
+   {
+    "pattern": "Thin-prism combination: zero mean deviation, or dispersion of the combination",
+    "move": "Work with signed sums: set $\\sum (\\mu_i - 1)A_i = 0$ for direct vision (inverted prism counts negative), and $\\phi = \\sum (\\mu_{v,i} - \\mu_{r,i})A_i$ for the net dispersion.",
+    "page": 35
+   }
+  ],
+  "remember": [
+   "Apparent depth $d' = d/\\mu$ holds only near the normal; viewed at an angle $\\theta$ the image depth changes with the viewing angle.",
+   "If the observation medium is denser than the object's, the relative index flips the result: apparent depth can exceed the real depth.",
+   "An image formed before crossing the last refracting surface — even one inside the slab — is virtual, however real the geometry looks.",
+   "In prism combinations $A_i$ is signed: an inverted prism enters with a negative angle in both $\\sum (\\mu_i - 1)A_i = 0$ and the achromatic condition.",
+   "A slab does disperse a single ray, but a real bundle emerges white; the common textbook slab diagram drawn as two opposed prisms is wrong."
+  ],
+  "subject": "Physics",
+  "topic": "Slabs, Prisms and Dispersion",
+  "title": "Apparent Depth, Slab Shifts and the Prism",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Refraction, Snell's Law and Apparent Depth",
+    "title": "Depth shrinks by the relative index — near the normal only",
+    "counts": {
+     "core": 5,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 126
+   },
+   {
+    "name": "Slab Shifts: Normal Shift, Lateral Shift and Silvered Slabs",
+    "title": "A slab shifts, it does not magnify",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 126
+   },
+   {
+    "name": "Total Internal Reflection and Fibre Optics",
+    "title": "Only denser to rarer, and only past the critical angle",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 126
+   },
+   {
+    "name": "The Prism: Deviation and Minimum Deviation",
+    "title": "Two refractions tied by r₁ + r₂ = A",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 126
+   },
+   {
+    "name": "Thin Prisms, Dispersion and Prism Combinations",
+    "title": "Deviation (μ − 1)A, and colours fan out because μ depends on colour",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 126
+   },
+   {
+    "name": "Rainbows",
+    "title": "Crowding of rays, not a single ray, makes the bow",
+    "counts": {
+     "core": 4,
+     "formulas": 0,
+     "patterns": 0,
+     "remember": 2
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Refraction, Snell's Law and Apparent Depth": {
+   "chapter": "Geometrical Optics: Slabs, Prisms and Dispersion",
+   "covered": true,
+   "given": "Physics · Geometrical Optics: Slabs, Prisms and Dispersion",
+   "find": "Depth shrinks by the relative index — near the normal only",
+   "sources": [
+    {
+     "n": 1,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\mu = \\frac{c}{v}",
+     "label": "Refractive index as speed ratio",
+     "source": 1
+    },
+    {
+     "tex": "\\mu_1 \\sin i_1 = \\mu_2 \\sin i_2",
+     "label": "Snell's law",
+     "source": 1
+    },
+    {
+     "tex": "d' = \\frac{d}{\\mu}",
+     "label": "Apparent depth at near-normal incidence",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "c",
+     "meaning": "speed of light in free space"
+    },
+    {
+     "symbol": "v",
+     "meaning": "speed in the medium"
+    },
+    {
+     "symbol": "i_1, i_2",
+     "meaning": "angles to the normal in media 1 and 2"
+    },
+    {
+     "symbol": "d",
+     "meaning": "real depth"
+    },
+    {
+     "symbol": "d'",
+     "meaning": "apparent depth"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Refractive index is a speed ratio, $\\mu = c/v$. At any surface Snell's law $\\mu_1\\sin i_1 = \\mu_2\\sin i_2$ rules: rarer to denser bends towards the normal, denser to rarer bends away from it.",
+     "source": 1
+    },
+    {
+     "text": "Snell's law itself comes from Fermat's principle: light takes a stationary path between two points — minimum time, or a degenerate equal-time path. The angle between the incident and refracted rays is the angle of deviation at the surface, and the whole path obeys the principle of reversibility, so any ray traced backwards retraces itself.",
+     "source": 1
+    },
+    {
+     "text": "Viewed near the normal, an object in a denser medium appears raised: apparent depth $d' = d/\\mu$. With a different observation medium use the relative index, $d' = d/\\mu_{wo}$; for stacked layers the apparent depths add, $d' = \\sum d_i/\\mu_i$.",
+     "source": 2
+    },
+    {
+     "text": "If the observation medium is denser than the object's medium the relative index drops below 1 and the apparent depth exceeds the real depth — the object looks deeper, not raised. The general layered formula keeps the observer's index outside: the apparent distance from the observer is $\\mu_o \\sum t_i/\\mu_i$, and differentiating it term by term gives apparent velocities across moving interfaces, as in the fish-and-human examples.",
+     "source": 4
+    },
+    {
+     "text": "Through a system of parallel surfaces whose normals are all parallel, Snell's law chains as $\\mu_1\\sin i_1 = \\mu_2\\sin i_2 = \\ldots$, so if the initial and final media are the same the emergent ray is parallel to the incident ray. This fails if the surface normals are not parallel to each other, because then the refraction angle at entry no longer equals the incidence angle at exit.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Refractive index is a speed ratio, $\\mu = c/v$. At any surface Snell's law $\\mu_1\\sin i_1 = \\mu_2\\sin i_2$ rules: rarer to denser bends towards the normal, denser to rarer bends away from it.",
+     "marks": [
+      "$\\mu = c/v$",
+      "towards the normal"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Snell's law itself comes from Fermat's principle: light takes a stationary path between two points — minimum time, or a degenerate equal-time path. The angle between the incident and refracted rays is the angle of deviation at the surface, and the whole path obeys the principle of reversibility, so any ray traced backwards retraces itself.",
+     "marks": [
+      "Fermat's principle",
+      "principle of reversibility"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Viewed near the normal, an object in a denser medium appears raised: apparent depth $d' = d/\\mu$. With a different observation medium use the relative index, $d' = d/\\mu_{wo}$; for stacked layers the apparent depths add, $d' = \\sum d_i/\\mu_i$.",
+     "marks": [
+      "apparent depth $d' = d/\\mu$",
+      "relative index"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Refraction, Snell's Law and Apparent Depth",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "If the observation medium is denser than the object's medium the relative index drops below 1 and the apparent depth exceeds the real depth — the object looks deeper, not raised. The general layered formula keeps the observer's index outside: the apparent distance from the observer is $\\mu_o \\sum t_i/\\mu_i$, and differentiating it term by term gives apparent velocities across moving interfaces, as in the fish-and-human examples.",
+     "marks": [
+      "apparent depth exceeds the real depth",
+      "apparent velocities"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — Refraction, Snell's Law and Apparent Depth",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "text": "Through a system of parallel surfaces whose normals are all parallel, Snell's law chains as $\\mu_1\\sin i_1 = \\mu_2\\sin i_2 = \\ldots$, so if the initial and final media are the same the emergent ray is parallel to the incident ray. This fails if the surface normals are not parallel to each other, because then the refraction angle at entry no longer equals the incidence angle at exit.",
+     "marks": [
+      "emergent ray is parallel to the incident ray",
+      "normals are not parallel"
+     ],
+     "page": 3
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Apparent distance between observer and object across layered media (fish and human), or apparent velocity",
+     "move": "Use $d_{app} = \\mu_o \\sum t_i/\\mu_i$ with the observer's $\\mu_o$ outside; for velocity, differentiate the apparent coordinate term by term.",
+     "page": 5
+    }
+   ],
+   "remember": [
+    "Apparent depth $d' = d/\\mu$ holds only near the normal; viewed at an angle $\\theta$ the image depth changes with the viewing angle.",
+    "If the observation medium is denser than the object's, the relative index flips the result: apparent depth can exceed the real depth."
+   ],
+   "subject": "Physics",
+   "topic": "Refraction, Snell's Law and Apparent Depth",
+   "title": "Depth shrinks by the relative index — near the normal only",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+   "bankTopic": "Refraction, TIR and Prism",
+   "pyqs": [
+    {
+     "qid": "ml7sny68",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7yv121",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nql",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkutcb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr7pl6",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wi896",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qj7k1q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1xl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn515",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn53b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xufp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o91q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ofnp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunqxp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e3ql22",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3sx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j961",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8h6oc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurbq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbfv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2wpgx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4akxn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8jsi1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6cweq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erzev",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gswap",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57awz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpv5whv",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpxucp9",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbf705",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduievhj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwr3l59",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1p0sp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2xcny",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrhs6f8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgux7q96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24ps5y",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25znf3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh2zozli",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6yp89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqv98p7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnz1aoi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liip9jo8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipealb",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uqp0p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569fw07",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qelb6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58in8ru",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akuvgf",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al36bh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bclls4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3plcj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dyxoaa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dz4gfe",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0nlu8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i3ffcb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6ko6d13",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6masbot",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p6ff3x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhtqcn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7g9kgkb",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsvf9mr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krswphy1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk66qm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6rahd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwa9c98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryynyj5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks0ju3rx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjr6ob7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmon3i5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbytup",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kudtmy32",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HdFofjPu1YFoU6zcfJ1kmlvs1ls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JpR0IzNmoPTu3JVQ0u1kmhnwaeb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LePIrgEVSq7Vo88tKB1kmiq5f62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Tmy3YUITiwu4vYmZgG1kmkc3vhf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "mYKRDVwa4iHPiZJ1aq1kmiozx5v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1qG4bizr0hC8qJNzlG7k9k2k5iecjk8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KLZRe7bV0sbihzesrZjgy2xukexz6l08",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "OqaVI8B9VVOnl9Kc1w7k9k2k5l66eku",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bM05YrOJdKAL6xPLU57k9k2k5gxtbv8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "cT1Qp0nqWE6RKCVokzjgy2xukfnjsmn0",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "dakA0vjFkFLKC5dd8Jjgy2xukfotbzhn",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "e2y9xbRQKblsiawOk31klguyir5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "njpf6SIBDC1Cs7j6VRjgy2xukf25ck7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "AkuxsTXkZaqMIU2JLhFl7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BxMSNgtWW1lWu8Xh383rsa0w2w9jx3opyaq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "a5KLqpQNDBy4zmbdBSx0i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cd3lsJHYtstJ197iEx18hoxe66ijvzt03ke",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gDSmo8PyxmKNSadLL8y7B",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ohgp76FS2Ozap8EmJR1kjk0d3uc",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "qboNnsAyEDc5mBIrTl1kjbhyc4t",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "z5efa1jfCJbp6W95Xu3rsa0w2w9jx6lnozd",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DrMPgNxapSLlruIX94VCT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ClOAyZALZJVWzI3U",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "qqfeaDwzdvRSZVAJXpJNG",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "zd9Rtn6Bp89SBi2n",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "integer"
+    },
+    {
+     "qid": "4oPfEg2UgD8lIjBqX01kldqy75l",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "J2twtaEF5XBq0vojzUch7",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "KMGJdqZqoMZY511F7g1klf19lfc",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "UxSgOI6kOexcAJNd",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nUCigmx53x8c8J4",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "jX8XbLIrNdrsjCxyYy1klmk6eqd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "nmjz9CoSCPnjFfiLw21klmk9gkq",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "uUoPcxpaCrZoyuFteg1klmh4hpd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "1l17iv9bh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "fIicltwmGB2wA4IGnhQaO",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nzt27p",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "6tgODWvGvNb9i7ec",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22vmqaz",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lg4psi",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "1l31ekqfi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4atmroi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmeetas",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9kEBfRQHLEvadk8",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfun4gf3",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxdi9ki",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1nwg16",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4fgezm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4flyc5",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "xXtUOzMFWNL9kHRX",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwyw9w",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzuqie",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzFBfp35IyZlQIsH",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "FvFLxhWdaxtqxTHd",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "A8p8zu1JxHYskZrA",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Slab Shifts: Normal Shift, Lateral Shift and Silvered Slabs": {
+   "chapter": "Geometrical Optics: Slabs, Prisms and Dispersion",
+   "covered": true,
+   "given": "Physics · Geometrical Optics: Slabs, Prisms and Dispersion",
+   "find": "A slab shifts, it does not magnify",
+   "sources": [
+    {
+     "n": 1,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 2,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 3,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/17.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta x = t\\left(1 - \\frac{1}{\\mu}\\right)",
+     "label": "Normal shift through a glass slab",
+     "source": 1
+    },
+    {
+     "tex": "\\Delta_L = \\frac{t \\sin(i - r)}{\\cos r}",
+     "label": "Lateral shift through a glass slab",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "t",
+     "meaning": "slab thickness"
+    },
+    {
+     "symbol": "i",
+     "meaning": "incidence angle"
+    },
+    {
+     "symbol": "r",
+     "meaning": "refraction angle"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Through a parallel slab the emergent ray is parallel to the incident ray. Along the normal the image shifts towards the incoming light by $t(1 - 1/\\mu)$ (normal shift); at an angle the ray is displaced sideways by the lateral shift.",
+     "source": 1
+    },
+    {
+     "text": "The normal shift is just apparent depth applied once: the apparent distance through the slab is shortened by exactly $t(1 - 1/\\mu)$, the shift is along the direction of the incident light, and with an observation medium other than air the slab's index must be replaced by its relative index. The same shift applies to a converging beam heading for a focus behind the slab.",
+     "source": 1
+    },
+    {
+     "text": "An image formed before crossing the last refracting surface — even one inside the slab — is virtual, however real the geometry looks. The notes' slab-and-mirror example makes the point twice: with the slab far from the mirror the final image forms after the last surface and is real; move the slab closer and the same construction gives an image formed before the last surface, inside the slab, and therefore virtual.",
+     "source": 2
+    },
+    {
+     "text": "At oblique incidence the perpendicular distance between the incident line and the parallel emergent line is the lateral shift, $\\Delta_L = \\frac{t\\sin(i-r)}{\\cos r}$, which for small angles reduces to $t\\,i\\,(1 - 1/\\mu)$. Unlike the normal shift it grows with the incidence angle and vanishes at normal incidence.",
+     "source": 3
+    },
+    {
+     "text": "A thick plane mirror — a silvered slab — is handled two equivalent ways: as slab, then mirror, then slab again (two normal shifts of $t(1-1/\\mu)$ in all), or by first finding the apparent distance of the silvered surface itself and treating the system as a plain mirror at that apparent distance. Both give the image the same distance behind the mirror.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Through a parallel slab the emergent ray is parallel to the incident ray. Along the normal the image shifts towards the incoming light by $t(1 - 1/\\mu)$ (normal shift); at an angle the ray is displaced sideways by the lateral shift.",
+     "marks": [
+      "parallel to the incident ray",
+      "normal shift"
+     ],
+     "page": 7
+    },
+    {
+     "text": "The normal shift is just apparent depth applied once: the apparent distance through the slab is shortened by exactly $t(1 - 1/\\mu)$, the shift is along the direction of the incident light, and with an observation medium other than air the slab's index must be replaced by its relative index. The same shift applies to a converging beam heading for a focus behind the slab.",
+     "marks": [
+      "shortened by exactly $t(1 - 1/\\mu)$",
+      "same shift applies to a converging beam"
+     ],
+     "page": 7
+    },
+    {
+     "text": "An image formed before crossing the last refracting surface — even one inside the slab — is virtual, however real the geometry looks. The notes' slab-and-mirror example makes the point twice: with the slab far from the mirror the final image forms after the last surface and is real; move the slab closer and the same construction gives an image formed before the last surface, inside the slab, and therefore virtual.",
+     "marks": [
+      "formed before crossing the last refracting surface",
+      "therefore virtual"
+     ],
+     "page": 8,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p8_1.png",
+       "alt": "Notes diagram — Slab Shifts: Normal Shift, Lateral Shift and Silvered Slabs",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.8",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "text": "At oblique incidence the perpendicular distance between the incident line and the parallel emergent line is the lateral shift, $\\Delta_L = \\frac{t\\sin(i-r)}{\\cos r}$, which for small angles reduces to $t\\,i\\,(1 - 1/\\mu)$. Unlike the normal shift it grows with the incidence angle and vanishes at normal incidence.",
+     "marks": [
+      "lateral shift",
+      "vanishes at normal incidence"
+     ],
+     "page": 17
+    },
+    {
+     "text": "A thick plane mirror — a silvered slab — is handled two equivalent ways: as slab, then mirror, then slab again (two normal shifts of $t(1-1/\\mu)$ in all), or by first finding the apparent distance of the silvered surface itself and treating the system as a plain mirror at that apparent distance. Both give the image the same distance behind the mirror.",
+     "marks": [
+      "slab, then mirror, then slab again",
+      "apparent distance of the silvered surface"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p17_1.png",
+       "alt": "Notes diagram — Slab Shifts: Normal Shift, Lateral Shift and Silvered Slabs",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Object or mirror placed behind a glass slab; final image position and nature asked",
+     "move": "Process in order — slab, then mirror, then slab again — applying the normal shift $t(1 - 1/\\mu)$ on each pass; image is real only if formed after crossing the last refracting surface.",
+     "page": 8
+    }
+   ],
+   "remember": [
+    "An image formed before crossing the last refracting surface — even one inside the slab — is virtual, however real the geometry looks.",
+    "In a silvered slab, count the slab shift twice — once on the way in and once on the way out."
+   ],
+   "subject": "Physics",
+   "topic": "Slab Shifts: Normal Shift, Lateral Shift and Silvered Slabs",
+   "title": "A slab shifts, it does not magnify",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+   "bankTopic": "Refraction, TIR and Prism",
+   "pyqs": [
+    {
+     "qid": "ml7sny68",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7yv121",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nql",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkutcb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr7pl6",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wi896",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qj7k1q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1xl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn515",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn53b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xufp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o91q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ofnp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunqxp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e3ql22",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3sx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j961",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8h6oc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurbq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbfv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2wpgx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4akxn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8jsi1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6cweq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erzev",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gswap",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57awz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpv5whv",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpxucp9",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbf705",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduievhj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwr3l59",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1p0sp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2xcny",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrhs6f8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgux7q96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24ps5y",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25znf3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh2zozli",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6yp89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqv98p7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnz1aoi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liip9jo8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipealb",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uqp0p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569fw07",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qelb6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58in8ru",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akuvgf",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al36bh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bclls4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3plcj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dyxoaa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dz4gfe",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0nlu8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i3ffcb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6ko6d13",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6masbot",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p6ff3x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhtqcn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7g9kgkb",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsvf9mr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krswphy1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk66qm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6rahd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwa9c98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryynyj5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks0ju3rx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjr6ob7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmon3i5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbytup",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kudtmy32",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HdFofjPu1YFoU6zcfJ1kmlvs1ls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JpR0IzNmoPTu3JVQ0u1kmhnwaeb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LePIrgEVSq7Vo88tKB1kmiq5f62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Tmy3YUITiwu4vYmZgG1kmkc3vhf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "mYKRDVwa4iHPiZJ1aq1kmiozx5v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1qG4bizr0hC8qJNzlG7k9k2k5iecjk8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KLZRe7bV0sbihzesrZjgy2xukexz6l08",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "OqaVI8B9VVOnl9Kc1w7k9k2k5l66eku",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bM05YrOJdKAL6xPLU57k9k2k5gxtbv8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "cT1Qp0nqWE6RKCVokzjgy2xukfnjsmn0",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "dakA0vjFkFLKC5dd8Jjgy2xukfotbzhn",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "e2y9xbRQKblsiawOk31klguyir5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "njpf6SIBDC1Cs7j6VRjgy2xukf25ck7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "AkuxsTXkZaqMIU2JLhFl7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BxMSNgtWW1lWu8Xh383rsa0w2w9jx3opyaq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "a5KLqpQNDBy4zmbdBSx0i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cd3lsJHYtstJ197iEx18hoxe66ijvzt03ke",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gDSmo8PyxmKNSadLL8y7B",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ohgp76FS2Ozap8EmJR1kjk0d3uc",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "qboNnsAyEDc5mBIrTl1kjbhyc4t",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "z5efa1jfCJbp6W95Xu3rsa0w2w9jx6lnozd",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DrMPgNxapSLlruIX94VCT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ClOAyZALZJVWzI3U",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "qqfeaDwzdvRSZVAJXpJNG",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "zd9Rtn6Bp89SBi2n",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "integer"
+    },
+    {
+     "qid": "4oPfEg2UgD8lIjBqX01kldqy75l",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "J2twtaEF5XBq0vojzUch7",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "KMGJdqZqoMZY511F7g1klf19lfc",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "UxSgOI6kOexcAJNd",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nUCigmx53x8c8J4",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "jX8XbLIrNdrsjCxyYy1klmk6eqd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "nmjz9CoSCPnjFfiLw21klmk9gkq",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "uUoPcxpaCrZoyuFteg1klmh4hpd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "1l17iv9bh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "fIicltwmGB2wA4IGnhQaO",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nzt27p",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "6tgODWvGvNb9i7ec",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22vmqaz",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lg4psi",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "1l31ekqfi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4atmroi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmeetas",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9kEBfRQHLEvadk8",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfun4gf3",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxdi9ki",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1nwg16",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4fgezm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4flyc5",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "xXtUOzMFWNL9kHRX",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwyw9w",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzuqie",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzFBfp35IyZlQIsH",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "FvFLxhWdaxtqxTHd",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "A8p8zu1JxHYskZrA",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Total Internal Reflection and Fibre Optics": {
+   "chapter": "Geometrical Optics: Slabs, Prisms and Dispersion",
+   "covered": true,
+   "given": "Physics · Geometrical Optics: Slabs, Prisms and Dispersion",
+   "find": "Only denser to rarer, and only past the critical angle",
+   "sources": [
+    {
+     "n": 1,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 2,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 3,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 4,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/18.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\theta_c = \\sin^{-1}\\left(\\frac{1}{\\mu}\\right)",
+     "label": "Critical angle, denser medium to air",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Total internal reflection exists only going denser to rarer, for $i \\ge \\theta_c$ with $\\theta_c = \\sin^{-1}(1/\\mu)$. Below $\\theta_c$ reflection is only partial — a split JEE problems usually ignore.",
+     "source": 1
+    },
+    {
+     "text": "At every interface a portion of the light is in fact reflected and a portion transmitted, with the split depending on the angle and on the polarization (the $s$ and $p$ components behave differently). The critical angle is simply the incidence angle at which the refracted ray would run at $90^\\circ$; beyond it, transmission is impossible and the reflection becomes total.",
+     "source": 1
+    },
+    {
+     "text": "A point source at depth $h$ under a liquid surface can only leak out through a cone of half-angle $\\theta_c$; the disc that blocks all escaping light must cover the circle where this cone meets the surface, of radius $r = h/\\sqrt{\\mu^2 - 1}$. The same cone logic, run backwards, gives the cone of light that can enter a medium from a point above it.",
+     "source": 2
+    },
+    {
+     "text": "In an optical fibre the ray must strike the core–cladding interface above the critical angle at every bounce, which translates into a maximum acceptance angle at the entry face: $\\sin i < \\sqrt{\\mu_1^2 - \\mu_2^2}$ for core index $\\mu_1$ and cladding index $\\mu_2$. Steeper entry rays refract too close to the axis-normal at the wall and leak out instead of guiding.",
+     "source": 2
+    },
+    {
+     "text": "An isosceles right-angled prism, with glass critical angle about $42^\\circ$, is a ready-made TIR device: suitably chosen incidence makes it bend a ray through $90^\\circ$, through $180^\\circ$, or erect an inverted image — the working principle inside binoculars and periscopes, with total reflection replacing silvering.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Total internal reflection exists only going denser to rarer, for $i \\ge \\theta_c$ with $\\theta_c = \\sin^{-1}(1/\\mu)$. Below $\\theta_c$ reflection is only partial — a split JEE problems usually ignore.",
+     "marks": [
+      "only going denser to rarer",
+      "reflection is only partial"
+     ],
+     "page": 10
+    },
+    {
+     "text": "At every interface a portion of the light is in fact reflected and a portion transmitted, with the split depending on the angle and on the polarization (the $s$ and $p$ components behave differently). The critical angle is simply the incidence angle at which the refracted ray would run at $90^\\circ$; beyond it, transmission is impossible and the reflection becomes total.",
+     "marks": [
+      "split depending on the angle and on the polarization",
+      "refracted ray would run at $90^\\circ$"
+     ],
+     "page": 10,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p10_1.png",
+       "alt": "Notes diagram — Total Internal Reflection and Fibre Optics",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.10",
+       "page": 10
+      }
+     ]
+    },
+    {
+     "text": "A point source at depth $h$ under a liquid surface can only leak out through a cone of half-angle $\\theta_c$; the disc that blocks all escaping light must cover the circle where this cone meets the surface, of radius $r = h/\\sqrt{\\mu^2 - 1}$. The same cone logic, run backwards, gives the cone of light that can enter a medium from a point above it.",
+     "marks": [
+      "cone of half-angle $\\theta_c$",
+      "radius $r = h/\\sqrt{\\mu^2 - 1}$"
+     ],
+     "page": 11
+    },
+    {
+     "text": "In an optical fibre the ray must strike the core–cladding interface above the critical angle at every bounce, which translates into a maximum acceptance angle at the entry face: $\\sin i < \\sqrt{\\mu_1^2 - \\mu_2^2}$ for core index $\\mu_1$ and cladding index $\\mu_2$. Steeper entry rays refract too close to the axis-normal at the wall and leak out instead of guiding.",
+     "marks": [
+      "maximum acceptance angle",
+      "leak out instead of guiding"
+     ],
+     "page": 11
+    },
+    {
+     "text": "An isosceles right-angled prism, with glass critical angle about $42^\\circ$, is a ready-made TIR device: suitably chosen incidence makes it bend a ray through $90^\\circ$, through $180^\\circ$, or erect an inverted image — the working principle inside binoculars and periscopes, with total reflection replacing silvering.",
+     "marks": [
+      "bend a ray through $90^\\circ$",
+      "erect an inverted image"
+     ],
+     "page": 18
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Point source under a liquid: disc radius to block all escaping light, or fibre-optic acceptance angle",
+     "move": "Set the ray at the edge to the critical angle: $r = h/\\sqrt{\\mu^2 - 1}$ for the disc; for the fibre require $90^\\circ - r > \\theta_c$, giving $\\sin i < \\sqrt{\\mu_1^2 - \\mu_2^2}$.",
+     "page": 11
+    },
+    {
+     "pattern": "Layered media: at which interface does TIR happen, and which way does the ray bend?",
+     "move": "Compare the incidence angle at each interface with that interface's own critical angle — the interface with the smaller critical angle traps the ray first.",
+     "page": 12
+    }
+   ],
+   "remember": [
+    "TIR needs both conditions together: denser to rarer AND $i \\ge \\theta_c$; rarer to denser never totally reflects, at any angle.",
+    "Below the critical angle the reflection is partial, not zero — JEE problems usually ignore the split, but the transmitted ray still exists."
+   ],
+   "subject": "Physics",
+   "topic": "Total Internal Reflection and Fibre Optics",
+   "title": "Only denser to rarer, and only past the critical angle",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+   "bankTopic": "Refraction, TIR and Prism",
+   "pyqs": [
+    {
+     "qid": "ml7sny68",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7yv121",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nql",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkutcb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr7pl6",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wi896",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qj7k1q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1xl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn515",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn53b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xufp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o91q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ofnp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunqxp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e3ql22",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3sx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j961",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8h6oc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurbq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbfv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2wpgx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4akxn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8jsi1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6cweq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erzev",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gswap",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57awz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpv5whv",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpxucp9",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbf705",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduievhj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwr3l59",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1p0sp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2xcny",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrhs6f8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgux7q96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24ps5y",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25znf3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh2zozli",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6yp89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqv98p7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnz1aoi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liip9jo8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipealb",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uqp0p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569fw07",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qelb6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58in8ru",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akuvgf",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al36bh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bclls4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3plcj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dyxoaa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dz4gfe",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0nlu8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i3ffcb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6ko6d13",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6masbot",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p6ff3x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhtqcn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7g9kgkb",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsvf9mr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krswphy1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk66qm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6rahd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwa9c98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryynyj5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks0ju3rx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjr6ob7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmon3i5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbytup",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kudtmy32",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HdFofjPu1YFoU6zcfJ1kmlvs1ls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JpR0IzNmoPTu3JVQ0u1kmhnwaeb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LePIrgEVSq7Vo88tKB1kmiq5f62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Tmy3YUITiwu4vYmZgG1kmkc3vhf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "mYKRDVwa4iHPiZJ1aq1kmiozx5v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1qG4bizr0hC8qJNzlG7k9k2k5iecjk8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KLZRe7bV0sbihzesrZjgy2xukexz6l08",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "OqaVI8B9VVOnl9Kc1w7k9k2k5l66eku",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bM05YrOJdKAL6xPLU57k9k2k5gxtbv8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "cT1Qp0nqWE6RKCVokzjgy2xukfnjsmn0",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "dakA0vjFkFLKC5dd8Jjgy2xukfotbzhn",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "e2y9xbRQKblsiawOk31klguyir5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "njpf6SIBDC1Cs7j6VRjgy2xukf25ck7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "AkuxsTXkZaqMIU2JLhFl7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BxMSNgtWW1lWu8Xh383rsa0w2w9jx3opyaq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "a5KLqpQNDBy4zmbdBSx0i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cd3lsJHYtstJ197iEx18hoxe66ijvzt03ke",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gDSmo8PyxmKNSadLL8y7B",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ohgp76FS2Ozap8EmJR1kjk0d3uc",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "qboNnsAyEDc5mBIrTl1kjbhyc4t",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "z5efa1jfCJbp6W95Xu3rsa0w2w9jx6lnozd",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DrMPgNxapSLlruIX94VCT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ClOAyZALZJVWzI3U",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "qqfeaDwzdvRSZVAJXpJNG",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "zd9Rtn6Bp89SBi2n",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "integer"
+    },
+    {
+     "qid": "4oPfEg2UgD8lIjBqX01kldqy75l",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "J2twtaEF5XBq0vojzUch7",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "KMGJdqZqoMZY511F7g1klf19lfc",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "UxSgOI6kOexcAJNd",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nUCigmx53x8c8J4",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "jX8XbLIrNdrsjCxyYy1klmk6eqd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "nmjz9CoSCPnjFfiLw21klmk9gkq",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "uUoPcxpaCrZoyuFteg1klmh4hpd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "1l17iv9bh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "fIicltwmGB2wA4IGnhQaO",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nzt27p",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "6tgODWvGvNb9i7ec",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22vmqaz",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lg4psi",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "1l31ekqfi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4atmroi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmeetas",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9kEBfRQHLEvadk8",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfun4gf3",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxdi9ki",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1nwg16",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4fgezm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4flyc5",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "xXtUOzMFWNL9kHRX",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwyw9w",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzuqie",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzFBfp35IyZlQIsH",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "FvFLxhWdaxtqxTHd",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "A8p8zu1JxHYskZrA",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "The Prism: Deviation and Minimum Deviation": {
+   "chapter": "Geometrical Optics: Slabs, Prisms and Dispersion",
+   "covered": true,
+   "given": "Physics · Geometrical Optics: Slabs, Prisms and Dispersion",
+   "find": "Two refractions tied by r₁ + r₂ = A",
+   "sources": [
+    {
+     "n": 1,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 2,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 3,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 4,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/23.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\delta = i + e - A",
+     "label": "Deviation through a prism",
+     "source": 1
+    },
+    {
+     "tex": "\\mu = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}",
+     "label": "Prism formula at minimum deviation",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "A",
+     "meaning": "prism angle"
+    },
+    {
+     "symbol": "e",
+     "meaning": "emergence angle"
+    },
+    {
+     "symbol": "i",
+     "meaning": "incidence angle"
+    },
+    {
+     "symbol": "\\delta_m",
+     "meaning": "minimum deviation"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A prism is two refractions tied by $r_1 + r_2 = A$, giving deviation $\\delta = i + e - A$. The relation $r_1 + r_2 = A$ comes from the cyclic quadrilateral formed by the two normals and the two faces; in the notes' signed convention $r_1, r_2$ are positive when the refracted ray lies above the normal inside the prism, and $i$ can even be negative for incidence from above the normal.",
+     "source": 1
+    },
+    {
+     "text": "At minimum deviation the passage is symmetric, $r_1 = r_2 = A/2$ and $i = e$; for an isosceles prism the internal ray is then parallel to the base. Setting $d\\delta/di = 0$ leads to exactly this symmetric root, and Snell's law at the first face then gives the prism formula connecting $\\mu$, $A$ and $\\delta_m$.",
+     "source": 1
+    },
+    {
+     "text": "The $\\delta$–$i$ graph has a single minimum and is symmetric under exchanging $i$ and $e$ by reversibility. There is a minimum incidence angle below which the ray suffers TIR at the second face and never emerges; maximum deviation occurs at the two ends of the allowed range — grazing incidence on one side or grazing emergence on the other.",
+     "source": 2
+    },
+    {
+     "text": "If $A > 2\\theta_c$, no ray emerges from the second face, whatever the incidence angle. The condition comes from $r_2 = A - r_1$ with $r_1$ at most $\\theta_c$: if even the smallest possible $r_2$ exceeds $\\theta_c$, emergence is impossible. In a surrounding liquid, replace $\\mu$ everywhere by the relative index $\\mu/\\mu_{liquid}$; if that drops below 1 the prism is the rarer medium and the whole picture changes.",
+     "source": 3
+    },
+    {
+     "text": "A hexagonal, quadrilateral or joined prism is handled by visualizing the complete prism: extrapolate the faces to an equivalent triangular prism, then run Snell's law face by face, closing the angles with the quadrilateral angle sum. TIR at an internal face is just one more event in the same face-by-face chain.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A prism is two refractions tied by $r_1 + r_2 = A$, giving deviation $\\delta = i + e - A$. The relation $r_1 + r_2 = A$ comes from the cyclic quadrilateral formed by the two normals and the two faces; in the notes' signed convention $r_1, r_2$ are positive when the refracted ray lies above the normal inside the prism, and $i$ can even be negative for incidence from above the normal.",
+     "marks": [
+      "$r_1 + r_2 = A$",
+      "signed convention"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p19_1.png",
+       "alt": "Notes diagram — The Prism: Deviation and Minimum Deviation",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    },
+    {
+     "text": "At minimum deviation the passage is symmetric, $r_1 = r_2 = A/2$ and $i = e$; for an isosceles prism the internal ray is then parallel to the base. Setting $d\\delta/di = 0$ leads to exactly this symmetric root, and Snell's law at the first face then gives the prism formula connecting $\\mu$, $A$ and $\\delta_m$.",
+     "marks": [
+      "minimum deviation the passage is symmetric",
+      "internal ray is then parallel to the base"
+     ],
+     "page": 19
+    },
+    {
+     "text": "The $\\delta$–$i$ graph has a single minimum and is symmetric under exchanging $i$ and $e$ by reversibility. There is a minimum incidence angle below which the ray suffers TIR at the second face and never emerges; maximum deviation occurs at the two ends of the allowed range — grazing incidence on one side or grazing emergence on the other.",
+     "marks": [
+      "minimum incidence angle",
+      "grazing incidence"
+     ],
+     "page": 20
+    },
+    {
+     "text": "If $A > 2\\theta_c$, no ray emerges from the second face, whatever the incidence angle. The condition comes from $r_2 = A - r_1$ with $r_1$ at most $\\theta_c$: if even the smallest possible $r_2$ exceeds $\\theta_c$, emergence is impossible. In a surrounding liquid, replace $\\mu$ everywhere by the relative index $\\mu/\\mu_{liquid}$; if that drops below 1 the prism is the rarer medium and the whole picture changes.",
+     "marks": [
+      "no ray emerges from the second face",
+      "replace $\\mu$ everywhere by the relative index"
+     ],
+     "page": 21,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p21_1.png",
+       "alt": "Notes diagram — The Prism: Deviation and Minimum Deviation",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.21",
+       "page": 21
+      }
+     ]
+    },
+    {
+     "text": "A hexagonal, quadrilateral or joined prism is handled by visualizing the complete prism: extrapolate the faces to an equivalent triangular prism, then run Snell's law face by face, closing the angles with the quadrilateral angle sum. TIR at an internal face is just one more event in the same face-by-face chain.",
+     "marks": [
+      "visualizing the complete prism",
+      "extrapolate the faces"
+     ],
+     "page": 23
+    }
+   ],
+   "callout": {
+    "title": "No-Emergence Test",
+    "lines": [
+     "If $A > 2\\theta_c$, no ray emerges from the second face, whatever the incidence angle.",
+     "Glass cube on text, $A = 90^\\circ$: invisible from the side face needs $\\mu > \\sqrt{2}$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Prism: will the ray emerge from the second face, and over what range of i or μ?",
+     "move": "Get $r_2 = A - r_1$ and test $r_2$ against $\\theta_c$; if $A > 2\\theta_c$ nothing emerges at any incidence. Maximum deviation sits at grazing incidence or grazing emergence.",
+     "page": 21
+    },
+    {
+     "pattern": "Hexagonal, quadrilateral or joined prisms instead of a triangular one",
+     "move": "Extrapolate the faces to an equivalent triangular prism, then run Snell's law face by face, closing the angles with the quadrilateral angle sum.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "If $A > 2\\theta_c$, no ray emerges from the second face, whatever the incidence angle.",
+    "At minimum deviation $i = e$ and $r_1 = r_2 = A/2$ — if a 'minimum deviation' solution has $i \\ne e$, it is not the minimum."
+   ],
+   "subject": "Physics",
+   "topic": "The Prism: Deviation and Minimum Deviation",
+   "title": "Two refractions tied by r₁ + r₂ = A",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+   "bankTopic": "Refraction, TIR and Prism",
+   "pyqs": [
+    {
+     "qid": "ml7sny68",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7yv121",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nql",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkutcb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr7pl6",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wi896",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qj7k1q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1xl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn515",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn53b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xufp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o91q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ofnp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunqxp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e3ql22",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3sx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j961",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8h6oc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurbq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbfv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2wpgx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4akxn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8jsi1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6cweq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erzev",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gswap",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57awz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpv5whv",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpxucp9",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbf705",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduievhj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwr3l59",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1p0sp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2xcny",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrhs6f8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgux7q96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24ps5y",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25znf3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh2zozli",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6yp89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqv98p7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnz1aoi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liip9jo8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipealb",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uqp0p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569fw07",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qelb6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58in8ru",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akuvgf",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al36bh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bclls4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3plcj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dyxoaa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dz4gfe",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0nlu8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i3ffcb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6ko6d13",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6masbot",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p6ff3x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhtqcn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7g9kgkb",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsvf9mr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krswphy1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk66qm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6rahd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwa9c98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryynyj5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks0ju3rx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjr6ob7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmon3i5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbytup",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kudtmy32",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HdFofjPu1YFoU6zcfJ1kmlvs1ls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JpR0IzNmoPTu3JVQ0u1kmhnwaeb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LePIrgEVSq7Vo88tKB1kmiq5f62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Tmy3YUITiwu4vYmZgG1kmkc3vhf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "mYKRDVwa4iHPiZJ1aq1kmiozx5v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1qG4bizr0hC8qJNzlG7k9k2k5iecjk8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KLZRe7bV0sbihzesrZjgy2xukexz6l08",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "OqaVI8B9VVOnl9Kc1w7k9k2k5l66eku",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bM05YrOJdKAL6xPLU57k9k2k5gxtbv8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "cT1Qp0nqWE6RKCVokzjgy2xukfnjsmn0",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "dakA0vjFkFLKC5dd8Jjgy2xukfotbzhn",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "e2y9xbRQKblsiawOk31klguyir5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "njpf6SIBDC1Cs7j6VRjgy2xukf25ck7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "AkuxsTXkZaqMIU2JLhFl7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BxMSNgtWW1lWu8Xh383rsa0w2w9jx3opyaq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "a5KLqpQNDBy4zmbdBSx0i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cd3lsJHYtstJ197iEx18hoxe66ijvzt03ke",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gDSmo8PyxmKNSadLL8y7B",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ohgp76FS2Ozap8EmJR1kjk0d3uc",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "qboNnsAyEDc5mBIrTl1kjbhyc4t",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "z5efa1jfCJbp6W95Xu3rsa0w2w9jx6lnozd",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DrMPgNxapSLlruIX94VCT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ClOAyZALZJVWzI3U",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "qqfeaDwzdvRSZVAJXpJNG",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "zd9Rtn6Bp89SBi2n",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "integer"
+    },
+    {
+     "qid": "4oPfEg2UgD8lIjBqX01kldqy75l",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "J2twtaEF5XBq0vojzUch7",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "KMGJdqZqoMZY511F7g1klf19lfc",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "UxSgOI6kOexcAJNd",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nUCigmx53x8c8J4",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "jX8XbLIrNdrsjCxyYy1klmk6eqd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "nmjz9CoSCPnjFfiLw21klmk9gkq",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "uUoPcxpaCrZoyuFteg1klmh4hpd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "1l17iv9bh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "fIicltwmGB2wA4IGnhQaO",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nzt27p",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "6tgODWvGvNb9i7ec",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22vmqaz",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lg4psi",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "1l31ekqfi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4atmroi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmeetas",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9kEBfRQHLEvadk8",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfun4gf3",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxdi9ki",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1nwg16",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4fgezm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4flyc5",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "xXtUOzMFWNL9kHRX",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwyw9w",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzuqie",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzFBfp35IyZlQIsH",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "FvFLxhWdaxtqxTHd",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "A8p8zu1JxHYskZrA",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Thin Prisms, Dispersion and Prism Combinations": {
+   "chapter": "Geometrical Optics: Slabs, Prisms and Dispersion",
+   "covered": true,
+   "given": "Physics · Geometrical Optics: Slabs, Prisms and Dispersion",
+   "find": "Deviation (μ − 1)A, and colours fan out because μ depends on colour",
+   "sources": [
+    {
+     "n": 1,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/27.png"
+    },
+    {
+     "n": 2,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/28.png"
+    },
+    {
+     "n": 3,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 4,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 5,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/35.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\delta = (\\mu - 1)A",
+     "label": "Deviation by a thin prism, near-normal incidence",
+     "source": 1
+    },
+    {
+     "tex": "\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}",
+     "label": "Dispersive power of a material",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\mu_v, \\mu_r, \\mu_y",
+     "meaning": "indices for violet, red, yellow"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For a thin prism at near-normal incidence all of $i, r_1, r_2, e$ are small, Snell's law linearises, and the deviation collapses to $\\delta = (\\mu - 1)A$ — independent of the incidence angle, so long as the incidence stays small. A thin prism can therefore be drawn as a mere line that deflects every ray through this fixed angle.",
+     "source": 1
+    },
+    {
+     "text": "Image formation by a thin prism follows from that fixed deflection: a real object's image is shifted parallel to the prism line, towards the apex, by $h \\approx x(\\mu-1)A$ where $x$ is the object's distance from the prism; for a virtual object the shift is towards the base instead. A biprism is just two such prisms base to base, forming two shifted images of one source.",
+     "source": 2
+    },
+    {
+     "text": "White light disperses because $\\mu$ varies with colour — highest for violet, lowest for red — so violet deviates most and red least. The angle between the emergent yellow ray and the incident ray is the mean deviation $\\delta_y$, and the angle between the extreme violet and red emergent rays is the angle of dispersion; their ratio for a thin prism of a given material is the dispersive power $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$, a property of the material alone.",
+     "source": 2
+    },
+    {
+     "text": "A slab does disperse a single ray, but a real bundle emerges white: the violet part of one ray becomes collinear with the red part of a neighbouring ray, and so on for every colour, so the emergent bundle recombines. The common textbook picture of a slab as two opposed prisms, drawn with separated colours emerging, is the wrong ray diagram.",
+     "source": 4
+    },
+    {
+     "text": "Two opposed thin prisms can cancel dispersion while keeping deviation (an achromatic combination: violet and red deviations equal, so the emergent beam is nearly white but deviated), or cancel mean deviation while keeping dispersion (a direct-vision combination: $\\sum(\\mu_i - 1)A_i = 0$ with the prisms' dispersions still adding). In every such sum the prism angles are signed — an inverted prism enters with negative $A$.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "For a thin prism at near-normal incidence all of $i, r_1, r_2, e$ are small, Snell's law linearises, and the deviation collapses to $\\delta = (\\mu - 1)A$ — independent of the incidence angle, so long as the incidence stays small. A thin prism can therefore be drawn as a mere line that deflects every ray through this fixed angle.",
+     "marks": [
+      "deviation collapses to $\\delta = (\\mu - 1)A$",
+      "independent of the incidence angle"
+     ],
+     "page": 27
+    },
+    {
+     "text": "Image formation by a thin prism follows from that fixed deflection: a real object's image is shifted parallel to the prism line, towards the apex, by $h \\approx x(\\mu-1)A$ where $x$ is the object's distance from the prism; for a virtual object the shift is towards the base instead. A biprism is just two such prisms base to base, forming two shifted images of one source.",
+     "marks": [
+      "shifted parallel to the prism line, towards the apex",
+      "for a virtual object the shift is towards the base"
+     ],
+     "page": 28
+    },
+    {
+     "text": "White light disperses because $\\mu$ varies with colour — highest for violet, lowest for red — so violet deviates most and red least. The angle between the emergent yellow ray and the incident ray is the mean deviation $\\delta_y$, and the angle between the extreme violet and red emergent rays is the angle of dispersion; their ratio for a thin prism of a given material is the dispersive power $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$, a property of the material alone.",
+     "marks": [
+      "highest for violet, lowest for red",
+      "property of the material alone"
+     ],
+     "page": 28
+    },
+    {
+     "text": "A slab does disperse a single ray, but a real bundle emerges white: the violet part of one ray becomes collinear with the red part of a neighbouring ray, and so on for every colour, so the emergent bundle recombines. The common textbook picture of a slab as two opposed prisms, drawn with separated colours emerging, is the wrong ray diagram.",
+     "marks": [
+      "a real bundle emerges white",
+      "wrong ray diagram"
+     ],
+     "page": 30
+    },
+    {
+     "text": "Two opposed thin prisms can cancel dispersion while keeping deviation (an achromatic combination: violet and red deviations equal, so the emergent beam is nearly white but deviated), or cancel mean deviation while keeping dispersion (a direct-vision combination: $\\sum(\\mu_i - 1)A_i = 0$ with the prisms' dispersions still adding). In every such sum the prism angles are signed — an inverted prism enters with negative $A$.",
+     "marks": [
+      "cancel dispersion while keeping deviation",
+      "prism angles are signed"
+     ],
+     "page": 30,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p30_1.png",
+       "alt": "Notes diagram — Thin Prisms, Dispersion and Prism Combinations",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.30",
+       "page": 30
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Thin-prism combination: zero mean deviation, or dispersion of the combination",
+     "move": "Work with signed sums: set $\\sum (\\mu_i - 1)A_i = 0$ for direct vision (inverted prism counts negative), and $\\phi = \\sum (\\mu_{v,i} - \\mu_{r,i})A_i$ for the net dispersion.",
+     "page": 35
+    }
+   ],
+   "remember": [
+    "In prism combinations $A_i$ is signed: an inverted prism enters with a negative angle in both $\\sum (\\mu_i - 1)A_i = 0$ and the achromatic condition.",
+    "A slab does disperse a single ray, but a real bundle emerges white; the common textbook slab diagram drawn as two opposed prisms is wrong."
+   ],
+   "subject": "Physics",
+   "topic": "Thin Prisms, Dispersion and Prism Combinations",
+   "title": "Deviation (μ − 1)A, and colours fan out because μ depends on colour",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+   "bankTopic": "Refraction, TIR and Prism",
+   "pyqs": [
+    {
+     "qid": "ml7sny68",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7yv121",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nql",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkutcb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr7pl6",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wi896",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qj7k1q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1xl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn515",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn53b",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xufp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o91q",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ofnp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunqxp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e3ql22",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j3sx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j961",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e8h6oc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurbq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbfv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc2wpgx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4akxn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8jsi1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6cweq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erzev",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gswap",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57awz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpv5whv",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpxucp9",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbf705",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduievhj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldwr3l59",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq1p0sp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2xcny",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrhs6f8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgux7q96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24ps5y",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25znf3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh2zozli",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6yp89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqv98p7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnz1aoi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liip9jo8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipealb",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uqp0p",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569fw07",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qelb6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58in8ru",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akuvgf",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al36bh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bclls4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w3plcj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dyxoaa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dz4gfe",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0nlu8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i3ffcb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6ko6d13",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6masbot",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p6ff3x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhtqcn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7g9kgkb",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsvf9mr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krswphy1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kruk66qm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6rahd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwa9c98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryynyj5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks0ju3rx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjr6ob7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmon3i5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kucbytup",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kudtmy32",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HdFofjPu1YFoU6zcfJ1kmlvs1ls",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JpR0IzNmoPTu3JVQ0u1kmhnwaeb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LePIrgEVSq7Vo88tKB1kmiq5f62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Tmy3YUITiwu4vYmZgG1kmkc3vhf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "mYKRDVwa4iHPiZJ1aq1kmiozx5v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1qG4bizr0hC8qJNzlG7k9k2k5iecjk8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KLZRe7bV0sbihzesrZjgy2xukexz6l08",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "OqaVI8B9VVOnl9Kc1w7k9k2k5l66eku",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bM05YrOJdKAL6xPLU57k9k2k5gxtbv8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "cT1Qp0nqWE6RKCVokzjgy2xukfnjsmn0",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "dakA0vjFkFLKC5dd8Jjgy2xukfotbzhn",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "e2y9xbRQKblsiawOk31klguyir5",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "njpf6SIBDC1Cs7j6VRjgy2xukf25ck7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "AkuxsTXkZaqMIU2JLhFl7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BxMSNgtWW1lWu8Xh383rsa0w2w9jx3opyaq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "a5KLqpQNDBy4zmbdBSx0i",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cd3lsJHYtstJ197iEx18hoxe66ijvzt03ke",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gDSmo8PyxmKNSadLL8y7B",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ohgp76FS2Ozap8EmJR1kjk0d3uc",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "qboNnsAyEDc5mBIrTl1kjbhyc4t",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "z5efa1jfCJbp6W95Xu3rsa0w2w9jx6lnozd",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DrMPgNxapSLlruIX94VCT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ClOAyZALZJVWzI3U",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "qqfeaDwzdvRSZVAJXpJNG",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "zd9Rtn6Bp89SBi2n",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "integer"
+    },
+    {
+     "qid": "4oPfEg2UgD8lIjBqX01kldqy75l",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "J2twtaEF5XBq0vojzUch7",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "KMGJdqZqoMZY511F7g1klf19lfc",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "UxSgOI6kOexcAJNd",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "5nUCigmx53x8c8J4",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "jX8XbLIrNdrsjCxyYy1klmk6eqd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "nmjz9CoSCPnjFfiLw21klmk9gkq",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "uUoPcxpaCrZoyuFteg1klmh4hpd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "1l17iv9bh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "fIicltwmGB2wA4IGnhQaO",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nzt27p",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "6tgODWvGvNb9i7ec",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22vmqaz",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lg4psi",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "1l31ekqfi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4atmroi",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmeetas",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9kEBfRQHLEvadk8",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfun4gf3",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxdi9ki",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1nwg16",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4fgezm",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4flyc5",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "xXtUOzMFWNL9kHRX",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwyw9w",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzuqie",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "pzFBfp35IyZlQIsH",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "FvFLxhWdaxtqxTHd",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "A8p8zu1JxHYskZrA",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Rainbows": {
+   "chapter": "Geometrical Optics: Slabs, Prisms and Dispersion",
+   "covered": true,
+   "given": "Physics · Geometrical Optics: Slabs, Prisms and Dispersion",
+   "find": "Crowding of rays, not a single ray, makes the bow",
+   "sources": [
+    {
+     "n": 1,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/35.png"
+    },
+    {
+     "n": 2,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/36.png"
+    },
+    {
+     "n": 3,
+     "file": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/61%20GEOMETRICAL%20OPTICS%20SLABS%2CPRISMS%20AND%20DISPERSION%20T24J1-min.pdf/37.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "A primary rainbow is formed by two refractions and one partial internal reflection inside raindrops. After processing, the rays of one colour leave the drop in many directions but with very unequal density: for horizontal sunlight the red rays crowd most densely at $42^\\circ$ and the violet rays at about $43^\\circ$, and it is this crowding angle that the observer sees as the bright bow.",
+     "source": 1
+    },
+    {
+     "text": "In the primary bow red appears at the top, at $42^\\circ$ elevation, and violet at the bottom, at $43^\\circ$ elevation — even though from any single drop the red beam leaves lower than the violet beam. The resolution is that at a given elevation you see only the one colour sent at that elevation, and from different drops lying along that line of sight; looking at a different elevation means looking at different drops.",
+     "source": 2
+    },
+    {
+     "text": "The whole phenomenon is cylindrically symmetric about the line joining the Sun to the observer's head, so the bow is a circular arc; it would be a complete circle if the horizon did not block the view and droplets were present below it. The visible fraction of the arc can be computed from the geometry of the observer's height and the bow's angular radius.",
+     "source": 3
+    },
+    {
+     "text": "A secondary rainbow comes from the same drops with two partial internal reflections instead of one. The extra reflection reverses the colour order — violet now appears at the greater elevation and red at the lower — and because intensity is lost at every reflection and transmission, the secondary bow is very faint and usually almost invisible.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "A primary rainbow is formed by two refractions and one partial internal reflection inside raindrops. After processing, the rays of one colour leave the drop in many directions but with very unequal density: for horizontal sunlight the red rays crowd most densely at $42^\\circ$ and the violet rays at about $43^\\circ$, and it is this crowding angle that the observer sees as the bright bow.",
+     "marks": [
+      "two refractions and one partial internal reflection",
+      "crowding angle"
+     ],
+     "page": 35,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p35_1.png",
+       "alt": "Notes diagram — Rainbows",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.35",
+       "page": 35
+      }
+     ]
+    },
+    {
+     "text": "In the primary bow red appears at the top, at $42^\\circ$ elevation, and violet at the bottom, at $43^\\circ$ elevation — even though from any single drop the red beam leaves lower than the violet beam. The resolution is that at a given elevation you see only the one colour sent at that elevation, and from different drops lying along that line of sight; looking at a different elevation means looking at different drops.",
+     "marks": [
+      "red appears at the top",
+      "looking at different drops"
+     ],
+     "page": 36
+    },
+    {
+     "text": "The whole phenomenon is cylindrically symmetric about the line joining the Sun to the observer's head, so the bow is a circular arc; it would be a complete circle if the horizon did not block the view and droplets were present below it. The visible fraction of the arc can be computed from the geometry of the observer's height and the bow's angular radius.",
+     "marks": [
+      "cylindrically symmetric",
+      "would be a complete circle"
+     ],
+     "page": 37
+    },
+    {
+     "text": "A secondary rainbow comes from the same drops with two partial internal reflections instead of one. The extra reflection reverses the colour order — violet now appears at the greater elevation and red at the lower — and because intensity is lost at every reflection and transmission, the secondary bow is very faint and usually almost invisible.",
+     "marks": [
+      "two partial internal reflections",
+      "very faint"
+     ],
+     "page": 37,
+     "figures": [
+      {
+       "src": "/diagrams/61_GEOMETRICAL_OPTICS_SLABS_PRISMS_AND_DISPERSION_T24J1_min/p37_1.png",
+       "alt": "Notes diagram — Rainbows",
+       "title": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf · p.37",
+       "page": 37
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "Do not picture both colours coming from one drop to your eye: each elevation shows one colour, from the drops on that line of sight.",
+    "Primary bow: one internal reflection, red on top. Secondary bow: two internal reflections, colours reversed and much fainter."
+   ],
+   "subject": "Physics",
+   "topic": "Rainbows",
+   "title": "Crowding of rays, not a single ray, makes the bow",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

@@ -1,0 +1,3137 @@
+{
+ "chapter": {
+  "chapter": "Error Analysis",
+  "covered": true,
+  "given": "Physics · Error Analysis",
+  "find": "Error Propagation and Significant Figures",
+  "sources": [
+   {
+    "n": 1,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 4,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 5,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 6,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 7,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 9,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 10,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 11,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/17.png"
+   },
+   {
+    "n": 12,
+    "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/23.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\text{Error} = \\text{Measured value} - \\text{True value}",
+    "label": "error; correction is its negative",
+    "source": 1
+   },
+   {
+    "tex": "a_{\\text{mean}} = \\frac{\\sum a_i}{n}",
+    "label": "best estimate of the true value from repeated readings",
+    "source": 4
+   },
+   {
+    "tex": "\\Delta a_{\\text{mean}} = \\frac{\\sum |\\Delta a_i|}{n}",
+    "label": "mean absolute error, with $\\Delta a_i = a_i - a_{\\text{mean}}$",
+    "source": 4
+   },
+   {
+    "tex": "a = a_{\\text{mean}} \\pm \\Delta a_{\\text{mean}}",
+    "label": "how a measurement is reported",
+    "source": 4
+   },
+   {
+    "tex": "\\text{Relative error} = \\frac{\\Delta a_{\\text{mean}}}{a_{\\text{mean}}}",
+    "label": "fractional error",
+    "source": 4
+   },
+   {
+    "tex": "\\text{Percentage error} = \\frac{\\Delta a_{\\text{mean}}}{a_{\\text{mean}}} \\times 100",
+    "label": "percentage error",
+    "source": 4
+   },
+   {
+    "tex": "\\Delta Z = \\Delta A + \\Delta B",
+    "label": "error in a sum or difference, $Z = A \\pm B$",
+    "source": 6
+   },
+   {
+    "tex": "\\frac{\\Delta Z}{Z} = \\frac{\\Delta A}{A} + \\frac{\\Delta B}{B}",
+    "label": "error in a product or quotient, $Z = AB$ or $A/B$",
+    "source": 8
+   },
+   {
+    "tex": "\\frac{\\Delta Z}{Z} = p\\frac{\\Delta A}{A} + q\\frac{\\Delta B}{B} + r\\frac{\\Delta C}{C}",
+    "label": "power law, $Z = A^p B^q / C^r$ (uncorrelated quantities)",
+    "source": 10
+   },
+   {
+    "tex": "\\Delta Z = \\left|\\frac{\\partial f}{\\partial a}\\Delta a\\right| + \\left|\\frac{\\partial f}{\\partial b}\\Delta b\\right| + \\left|\\frac{\\partial f}{\\partial c}\\Delta c\\right|",
+    "label": "small errors in an arbitrary function $Z = f(a, b, c)$ (Taylor approximation)",
+    "source": 11
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "a_i",
+    "meaning": "individual readings"
+   },
+   {
+    "symbol": "n",
+    "meaning": "number of readings"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Error is measured value minus true value; the correction is its negative, so true value = measured value + correction. Since the true value is usually unknown, the mean of repeated readings is taken as its best estimate.",
+    "source": 1
+   },
+   {
+    "text": "Accuracy is closeness to the true value; precision is set by the instrument's resolution, i.e. its least count. A reading of 3.5 cm can be more accurate while 3.38 cm is more precise — the two are independent.",
+    "source": 2
+   },
+   {
+    "text": "Systematic errors push one way only: instrumental (calibration, zero error, backlash in a screw gauge), faulty technique, and personal errors like parallax. Random errors are irregular in sign and size and shrink on averaging (they fall as $1/n$); least count error is both, and a gross error is a blunder no correction can fix.",
+    "source": 3
+   },
+   {
+    "text": "Propagation follows the operation: for a sum or difference, absolute errors add; for a product or quotient, fractional errors add; a power $k$ multiplies the fractional error by $k$. Take log, differentiate, then maximise by taking moduli.",
+    "source": 7
+   },
+   {
+    "text": "If the same measured variable appears in two parts of an expression, the errors are correlated: never add the parts' fractional errors separately. Simplify to one expression in the raw variables, collect each variable's coefficient, and only then take the modulus.",
+    "source": 8
+   }
+  ],
+  "core": [
+   {
+    "text": "Error is measured value minus true value; the correction is its negative, so true value = measured value + correction. Since the true value is usually unknown, the mean of repeated readings is taken as its best estimate.",
+    "marks": [
+     "correction is its negative",
+     "mean of repeated readings"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Accuracy is closeness to the true value; precision is set by the instrument's resolution, i.e. its least count. A reading of 3.5 cm can be more accurate while 3.38 cm is more precise — the two are independent.",
+    "marks": [
+     "Accuracy is closeness to the true value",
+     "least count"
+    ],
+    "page": 2
+   },
+   {
+    "text": "Systematic errors push one way only: instrumental (calibration, zero error, backlash in a screw gauge), faulty technique, and personal errors like parallax. Random errors are irregular in sign and size and shrink on averaging (they fall as $1/n$); least count error is both, and a gross error is a blunder no correction can fix.",
+    "marks": [
+     "Systematic errors push one way only",
+     "shrink on averaging"
+    ],
+    "page": 5
+   },
+   {
+    "text": "Propagation follows the operation: for a sum or difference, absolute errors add; for a product or quotient, fractional errors add; a power $k$ multiplies the fractional error by $k$. Take log, differentiate, then maximise by taking moduli.",
+    "marks": [
+     "absolute errors add",
+     "fractional errors add"
+    ],
+    "page": 10
+   },
+   {
+    "text": "If the same measured variable appears in two parts of an expression, the errors are correlated: never add the parts' fractional errors separately. Simplify to one expression in the raw variables, collect each variable's coefficient, and only then take the modulus.",
+    "marks": [
+     "correlated",
+     "only then take the modulus"
+    ],
+    "page": 11
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Hits clustered at the centre: accurate and precise",
+    "Clustered but off-centre: precise, not accurate",
+    "Scattered around the centre: accurate, not precise"
+   ],
+   "title": "The Bull's Eye Test"
+  },
+  "patterns": [
+   {
+    "pattern": "A set of repeated readings of one quantity (pendulum periods 2.63, 2.56, 2.42, 2.71, 2.80 s)",
+    "move": "Mean (rounded to the least count), each $\\Delta a_i = a_i - a_{\\text{mean}}$, mean of $|\\Delta a_i|$, report $T = 2.62 \\pm 0.11$ s — better, $2.6 \\pm 0.1$ s — then relative and % error.",
+    "page": 7
+   },
+   {
+    "pattern": "Two readings with errors are subtracted, e.g. $t_1 = 20 \\pm 0.5\\,^\\circ\\mathrm{C}$, $t_2 = 50 \\pm 0.5\\,^\\circ\\mathrm{C}$",
+    "move": "Subtract the values, add the errors: difference $= (30 \\pm 1)\\,^\\circ\\mathrm{C}$. Errors never subtract.",
+    "page": 10
+   },
+   {
+    "pattern": "A derived quantity in a power-law formula, e.g. $g = 4\\pi^2 L / T^2$ from pendulum data",
+    "move": "Log-differentiate and weight by powers: $\\Delta g/g = \\Delta L/L + 2\\Delta T/T \\approx 2.7\\% \\approx 3\\%$.",
+    "page": 17
+   },
+   {
+    "pattern": "One variable appears twice in the formula — relative density $s = W_a/(W_a - W_w)$, lens $f = uv/(u+v)$, parallel resistors",
+    "move": "Keep one combined expression, differentiate it, collect the repeated variable's coefficient before taking moduli: relative density error is 3%, not the 5% the split method gives.",
+    "page": 13
+   },
+   {
+    "pattern": "Error in a function of a measured angle, e.g. $\\cos\\theta$ for $\\theta = 60^\\circ \\pm 1^\\circ$, or a triangle's area from base and angle",
+    "move": "Partial derivatives (Taylor form); convert $\\Delta\\theta$ to radians first: $\\Delta(\\cos\\theta) = |{-\\sin\\theta}\\,\\Delta\\theta| \\approx 0.015$.",
+    "page": 17
+   },
+   {
+    "pattern": "Area from sides quoted in significant figures, $l = 16.2$ cm, $b = 10.1$ cm",
+    "move": "Error is $\\pm 1$ in the last significant place, so $\\Delta A/A = 1/162 + 1/101 = 1.61\\%$; report $A = 164 \\pm 3\\ \\mathrm{cm}^2$, rounded so the units digit itself is the uncertain one.",
+    "page": 23
+   }
+  ],
+  "remember": [
+   "Errors are added even in a subtraction — errors are never subtracted (p. 9).",
+   "Splitting a formula into parts that share a variable double-counts its error: the relative-density split gives 5%, the correct combined method 3%.",
+   "Report value and error to the same decimal place: $2.6 \\pm 0.1$ s, not $2.62 \\pm 0.11$ s; if options differ, quote the % error on the higher side.",
+   "Zero error cancels in a difference or time interval — for interval timing pick the clock with the smaller random spread, not the smaller zero error.",
+   "In trig-function errors $\\Delta\\theta$ must be in radians, and the derivative method fails near $\\theta = 90^\\circ$ where $\\tan\\theta$ blows up."
+  ],
+  "subject": "Physics",
+  "topic": "Errors and Significant Figures",
+  "title": "Error Propagation and Significant Figures",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Error, Accuracy and Precision",
+    "title": "Error is a signed difference; accuracy and precision are different things",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 57
+   },
+   {
+    "name": "Kinds of Errors: Systematic, Random, Least Count and Gross",
+    "title": "One-way errors, irregular errors, and blunders",
+    "counts": {
+     "core": 5,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 57
+   },
+   {
+    "name": "Reporting a Measurement: Mean, Absolute and Relative Error",
+    "title": "The mean is the value; the mean absolute error is its uncertainty",
+    "counts": {
+     "core": 4,
+     "formulas": 5,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 57
+   },
+   {
+    "name": "Error Propagation: Sums, Products, Powers and Functions",
+    "title": "Absolute errors add for sums; fractional errors add for products",
+    "counts": {
+     "core": 4,
+     "formulas": 4,
+     "patterns": 3,
+     "remember": 2
+    },
+    "pyqCount": 57
+   },
+   {
+    "name": "Correlated Errors: When One Variable Appears Twice",
+    "title": "Combine first, collect coefficients, take moduli last",
+    "counts": {
+     "core": 4,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 57
+   },
+   {
+    "name": "Significant Figures and Order of Magnitude",
+    "title": "Digits that mean something — and how arithmetic keeps them honest",
+    "counts": {
+     "core": 6,
+     "formulas": 0,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 57
+   }
+  ]
+ },
+ "topics": {
+  "Error, Accuracy and Precision": {
+   "chapter": "Error Analysis",
+   "covered": true,
+   "given": "Physics · Error Analysis",
+   "find": "Error is a signed difference; accuracy and precision are different things",
+   "sources": [
+    {
+     "n": 1,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/2.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\text{Error} = \\text{Measured value} - \\text{True value}",
+     "label": "error; correction is its negative",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Error is measured value minus true value; the correction is its negative, so true value = measured value + correction. Since the true value is usually unknown, the mean of repeated readings is taken as its best estimate.",
+     "source": 1
+    },
+    {
+     "text": "Every instrument has a resolution: the smallest change in the input that it can detect reliably. For most instruments the resolution is taken as the least count, though it can be worse — the last digit of a digital display may flicker randomly because of noise inside the instrument itself, and no reading can honestly claim more fineness than that flicker allows.",
+     "source": 1
+    },
+    {
+     "text": "Accuracy is closeness to the true value; precision is set by the instrument's resolution, i.e. its least count. A reading of 3.5 cm can be more accurate while 3.38 cm is more precise — the two are independent ideas. The notes' example makes it concrete: against a true length of 3.678 cm, the instrument of resolution 0.1 cm reads 3.5 cm (closer, so more accurate) while the finer instrument reads 3.38 cm (more digits, so more precise, but farther away). The bull's-eye picture says the same: a tight cluster off-centre is precise but not accurate; a scattered set centred on the bull is accurate on average but not precise.",
+     "source": 2
+    },
+    {
+     "text": "Accuracy can still depend on resolution when everything else is equal: a vernier callipers without zero error will generally land closer to the true value than a ruler without zero error, because its finer steps leave a smaller rounding gap. The three-student example in the notes — measuring a rod known to be 2.250 cm — separates all three cases: one set neither accurate nor precise, one accurate but imprecise, and one both accurate and precise with no spread.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Error is measured value minus true value; the correction is its negative, so true value = measured value + correction. Since the true value is usually unknown, the mean of repeated readings is taken as its best estimate.",
+     "marks": [
+      "correction is its negative",
+      "best estimate"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Every instrument has a resolution: the smallest change in the input that it can detect reliably. For most instruments the resolution is taken as the least count, though it can be worse — the last digit of a digital display may flicker randomly because of noise inside the instrument itself, and no reading can honestly claim more fineness than that flicker allows.",
+     "marks": [
+      "smallest change in the input",
+      "least count"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Accuracy is closeness to the true value; precision is set by the instrument's resolution, i.e. its least count. A reading of 3.5 cm can be more accurate while 3.38 cm is more precise — the two are independent ideas. The notes' example makes it concrete: against a true length of 3.678 cm, the instrument of resolution 0.1 cm reads 3.5 cm (closer, so more accurate) while the finer instrument reads 3.38 cm (more digits, so more precise, but farther away). The bull's-eye picture says the same: a tight cluster off-centre is precise but not accurate; a scattered set centred on the bull is accurate on average but not precise.",
+     "marks": [
+      "Accuracy is closeness to the true value",
+      "independent ideas"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Accuracy can still depend on resolution when everything else is equal: a vernier callipers without zero error will generally land closer to the true value than a ruler without zero error, because its finer steps leave a smaller rounding gap. The three-student example in the notes — measuring a rod known to be 2.250 cm — separates all three cases: one set neither accurate nor precise, one accurate but imprecise, and one both accurate and precise with no spread.",
+     "marks": [
+      "without zero error",
+      "Accuracy can still depend on resolution"
+     ],
+     "page": 2
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Hits clustered at the centre: accurate and precise",
+     "Clustered but off-centre: precise, not accurate",
+     "Scattered around the centre: accurate, not precise"
+    ],
+    "title": "The Bull's Eye Test"
+   },
+   "patterns": [
+    {
+     "pattern": "True value and two instruments' readings given — which measurement is more accurate, which more precise",
+     "move": "Compare each reading's distance from the stated true value for accuracy, and the instrument's resolution (least count) for precision; answer the two halves independently.",
+     "page": 2
+    }
+   ],
+   "remember": [
+    "More decimal places means more precision, never automatically more accuracy — a finely divided but badly zeroed instrument is precise and wrong."
+   ],
+   "subject": "Physics",
+   "topic": "Error, Accuracy and Precision",
+   "title": "Error is a signed difference; accuracy and precision are different things",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+   "bankTopic": "Errors in Measurements",
+   "pyqs": [
+    {
+     "qid": "ml7rj2u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7rl0df",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xi92j",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xmzjj",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h7kt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ns0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjurph",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6g0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdno",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn4war",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur57",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dhmp2",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsampttb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3kd9",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwx3i8",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgq2s5sc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwqesk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01bfcp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25ck1e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57ph8j3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59ppqqu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak50l1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsx2xz4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks18vtz1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbrll2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbv72jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmo4lfv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6KPZcoU8UJSSsYtZXq1kmipb8hp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "aDfRRaQHiCzjB0ysBY1kmhphl8i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cFgnWxkJueEBysJRpp1kmlwtmsr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "056s5ywj58ztHQUNRLjgy2xukfg6crhx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "3gXwrUFQAXIKxIvf1I7k9k2k5lcx8s4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eob1dkaXXRsAwz9PFzjgy2xukfruwy16",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0b1VEhxv1KQTfukGKZBi0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "59uIoYKOVAjaPOyoFRGtx",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvNehFfTiCQqFN8tJM1kjk1tdcw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "O96L41Np317XvIrPuQQIp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fLULH050rO7T9paNTwB92",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "l3NOPR5ufPBk0BNChP3fB",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "84Jq5pG4lgm5EKEka4Knz",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "IRgtiLRM25qN6UCU",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "JZRIaTnHbyjwerrd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "stgRK8lBApemvKm4g3YKp",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "uNKq0YRE3wVHutE4Kphwd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ydJRFIOblumwpRWv",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "7KYtumdigFmIzXQi",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "WIwmkYyfbaRmEFOZ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "r2NC6PUlUnmhlJx2",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "rNK6NSjY2AtVlzUW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1WO1uKabShEMiYbW",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "2WgNdJvK6bAbjyh1",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "QJ0Wnabg6uWRis74",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "aorLoQMX4jwa1OvQ",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "S9ZV8gKxwThgOYWd",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "bG5J7nFuAXdARcvv",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "jVJBtQAHeyuNJsT8",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "XJqBsGzUKj2S1voS",
+     "exam": "jee-advanced",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Kinds of Errors: Systematic, Random, Least Count and Gross": {
+   "chapter": "Error Analysis",
+   "covered": true,
+   "given": "Physics · Error Analysis",
+   "find": "One-way errors, irregular errors, and blunders",
+   "sources": [
+    {
+     "n": 1,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Systematic errors push one way only: instrumental (calibration, zero error, backlash in a screw gauge), faulty technique, and personal errors like parallax. Random errors are irregular in sign and size and shrink on averaging (they fall as $1/n$); least count error is both, and a gross error is a blunder no correction can fix.",
+     "source": 1
+    },
+    {
+     "text": "Instrumental systematic errors come in named species. A calibration error is a wrongly set scale — a thermometer that reads $101^\\circ$ at the boiling point of water. A zero error is the reading an instrument gives when it should give zero, like a shop balance that does not return to zero with an empty pan. A design imperfection such as backlash — play between the screw and nut of a screw gauge, so the same rotation does not always give the same advance — is minimised by always rotating the screw in a single direction; the notes classify backlash as both systematic and random.",
+     "source": 1
+    },
+    {
+     "text": "Technique and the observer add their own one-way errors: estimating body temperature with the thermometer under the armpit always reads low; drifting temperature, wind or humidity during an experiment shifts all readings together; and parallax — reading a needle against a scale from the side instead of along the normal — makes the needle appear to coincide with the wrong mark, an error especially common in optics instruments. Systematic errors are fought by improving technique, using better instruments, and estimating the error and applying the correction, as a zero error is subtracted.",
+     "source": 2
+    },
+    {
+     "text": "Random errors are irregular in both sign and size, arising from unpredictable fluctuations — voltage, temperature, mechanical vibrations — or from personal judgement calls that land differently each time. Because overestimates and underestimates are equally likely, repeating the experiment and averaging suppresses them: the random error reduces with the number of observations, with the notes quoting the $1/\\sqrt{n}$ behaviour for the averaged result.",
+     "source": 3
+    },
+    {
+     "text": "Two boundary cases complete the taxonomy. Least count error is the uncertainty forced by the instrument's resolution — a value can only be reported to within $\\pm$ one least count — and it counts as both systematic and random, since its size is fixed but its sign is arbitrary. A gross error is a blunder: a misread or misrecorded value from plain carelessness, and no correction factor can repair it — the reading must be discarded.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Systematic errors push one way only: instrumental (calibration, zero error, backlash in a screw gauge), faulty technique, and personal errors like parallax. Random errors are irregular in sign and size and shrink on averaging (they fall as $1/n$); least count error is both, and a gross error is a blunder no correction can fix.",
+     "marks": [
+      "Systematic errors push one way only",
+      "zero error"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Instrumental systematic errors come in named species. A calibration error is a wrongly set scale — a thermometer that reads $101^\\circ$ at the boiling point of water. A zero error is the reading an instrument gives when it should give zero, like a shop balance that does not return to zero with an empty pan. A design imperfection such as backlash — play between the screw and nut of a screw gauge, so the same rotation does not always give the same advance — is minimised by always rotating the screw in a single direction; the notes classify backlash as both systematic and random.",
+     "marks": [
+      "calibration error",
+      "design imperfection"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Technique and the observer add their own one-way errors: estimating body temperature with the thermometer under the armpit always reads low; drifting temperature, wind or humidity during an experiment shifts all readings together; and parallax — reading a needle against a scale from the side instead of along the normal — makes the needle appear to coincide with the wrong mark, an error especially common in optics instruments. Systematic errors are fought by improving technique, using better instruments, and estimating the error and applying the correction, as a zero error is subtracted.",
+     "marks": [
+      "Technique and the observer",
+      "parallax"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Random errors are irregular in both sign and size, arising from unpredictable fluctuations — voltage, temperature, mechanical vibrations — or from personal judgement calls that land differently each time. Because overestimates and underestimates are equally likely, repeating the experiment and averaging suppresses them: the random error reduces with the number of observations, with the notes quoting the $1/\\sqrt{n}$ behaviour for the averaged result.",
+     "marks": [
+      "Random errors are irregular",
+      "$1/\\sqrt{n}$ behaviour"
+     ],
+     "page": 5
+    },
+    {
+     "text": "Two boundary cases complete the taxonomy. Least count error is the uncertainty forced by the instrument's resolution — a value can only be reported to within $\\pm$ one least count — and it counts as both systematic and random, since its size is fixed but its sign is arbitrary. A gross error is a blunder: a misread or misrecorded value from plain carelessness, and no correction factor can repair it — the reading must be discarded.",
+     "marks": [
+      "Least count error is the uncertainty",
+      "gross error"
+     ],
+     "page": 5
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A described laboratory situation — identify the type of error and how to reduce it",
+     "move": "Name the species first (calibration / zero error / backlash / technique / parallax → systematic; fluctuations → random; misreading → gross), because the remedy asked for follows the species: correct it, average it out, or discard it.",
+     "page": 4
+    }
+   ],
+   "remember": [
+    "Backlash is beaten by habit, not arithmetic: always approach a screw-gauge reading rotating in one direction only.",
+    "Averaging cures random error only; a systematic error survives any number of repetitions untouched."
+   ],
+   "subject": "Physics",
+   "topic": "Kinds of Errors: Systematic, Random, Least Count and Gross",
+   "title": "One-way errors, irregular errors, and blunders",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+   "bankTopic": "Errors in Measurements",
+   "pyqs": [
+    {
+     "qid": "ml7rj2u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7rl0df",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xi92j",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xmzjj",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h7kt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ns0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjurph",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6g0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdno",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn4war",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur57",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dhmp2",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsampttb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3kd9",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwx3i8",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgq2s5sc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwqesk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01bfcp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25ck1e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57ph8j3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59ppqqu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak50l1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsx2xz4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks18vtz1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbrll2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbv72jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmo4lfv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6KPZcoU8UJSSsYtZXq1kmipb8hp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "aDfRRaQHiCzjB0ysBY1kmhphl8i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cFgnWxkJueEBysJRpp1kmlwtmsr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "056s5ywj58ztHQUNRLjgy2xukfg6crhx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "3gXwrUFQAXIKxIvf1I7k9k2k5lcx8s4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eob1dkaXXRsAwz9PFzjgy2xukfruwy16",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0b1VEhxv1KQTfukGKZBi0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "59uIoYKOVAjaPOyoFRGtx",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvNehFfTiCQqFN8tJM1kjk1tdcw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "O96L41Np317XvIrPuQQIp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fLULH050rO7T9paNTwB92",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "l3NOPR5ufPBk0BNChP3fB",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "84Jq5pG4lgm5EKEka4Knz",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "IRgtiLRM25qN6UCU",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "JZRIaTnHbyjwerrd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "stgRK8lBApemvKm4g3YKp",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "uNKq0YRE3wVHutE4Kphwd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ydJRFIOblumwpRWv",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "7KYtumdigFmIzXQi",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "WIwmkYyfbaRmEFOZ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "r2NC6PUlUnmhlJx2",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "rNK6NSjY2AtVlzUW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1WO1uKabShEMiYbW",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "2WgNdJvK6bAbjyh1",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "QJ0Wnabg6uWRis74",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "aorLoQMX4jwa1OvQ",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "S9ZV8gKxwThgOYWd",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "bG5J7nFuAXdARcvv",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "jVJBtQAHeyuNJsT8",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "XJqBsGzUKj2S1voS",
+     "exam": "jee-advanced",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Reporting a Measurement: Mean, Absolute and Relative Error": {
+   "chapter": "Error Analysis",
+   "covered": true,
+   "given": "Physics · Error Analysis",
+   "find": "The mean is the value; the mean absolute error is its uncertainty",
+   "sources": [
+    {
+     "n": 1,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 2,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 3,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/8.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "a_{\\text{mean}} = \\frac{\\sum a_i}{n}",
+     "label": "best estimate of the true value from repeated readings",
+     "source": 1
+    },
+    {
+     "tex": "\\Delta a_{\\text{mean}} = \\frac{\\sum |\\Delta a_i|}{n}",
+     "label": "mean absolute error, with $\\Delta a_i = a_i - a_{\\text{mean}}$",
+     "source": 1
+    },
+    {
+     "tex": "a = a_{\\text{mean}} \\pm \\Delta a_{\\text{mean}}",
+     "label": "how a measurement is reported",
+     "source": 1
+    },
+    {
+     "tex": "\\text{Relative error} = \\frac{\\Delta a_{\\text{mean}}}{a_{\\text{mean}}}",
+     "label": "fractional error",
+     "source": 1
+    },
+    {
+     "tex": "\\text{Percentage error} = \\frac{\\Delta a_{\\text{mean}}}{a_{\\text{mean}}} \\times 100",
+     "label": "percentage error",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "a_i",
+     "meaning": "individual readings"
+    },
+    {
+     "symbol": "n",
+     "meaning": "number of readings"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "With the true value unknown, the best possible value of a repeatedly measured quantity is the mean of the readings: since random errors are as likely to overestimate as to underestimate, averaging a large number of measurements removes this bias to a good degree. Every later error quantity in the chapter is built on this mean.",
+     "source": 1
+    },
+    {
+     "text": "The absolute error of a single reading is the magnitude of its difference from the true value — with the mean standing in for the true value, $\\Delta a_i = |a_i - a_{mean}|$. The mean absolute error is the arithmetic mean of these, and the result is reported as $a = a_{mean} \\pm \\Delta a_{mean}$: the true value is likely to lie inside that range. Relative error is $\\Delta a_{mean}/a_{mean}$, and percentage error is the same thing times 100.",
+     "source": 1
+    },
+    {
+     "text": "Reporting has a discipline of its own, shown on the pendulum example: the mean of 2.63, 2.56, 2.42, 2.71, 2.80 s is 2.62 s (rounded to the least count of the readings), the individual absolute errors average to 0.11 s, and the honest report is $T = 2.62 \\pm 0.11$ s — better still $2.6 \\pm 0.1$ s, because once the error already reaches the tenths digit there is no point quoting hundredths. The last quoted digit is the uncertain digit, and the count of certain digits plus that one is the number of significant figures. When options disagree slightly, quote the percentage error on the higher side.",
+     "source": 3
+    },
+    {
+     "text": "The two-clock example teaches how to choose an instrument for a job: one clock drifts by 162 s over a week, the other by only 32 s, though the first has the smaller zero error. For measuring a time interval the zero error cancels — you subtract the initial reading from the final one — so the clock with the smaller random spread is the better instrument for intervals, whatever its zero error.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "With the true value unknown, the best possible value of a repeatedly measured quantity is the mean of the readings: since random errors are as likely to overestimate as to underestimate, averaging a large number of measurements removes this bias to a good degree. Every later error quantity in the chapter is built on this mean.",
+     "marks": [
+      "mean of the readings",
+      "as likely to overestimate"
+     ],
+     "page": 6
+    },
+    {
+     "text": "The absolute error of a single reading is the magnitude of its difference from the true value — with the mean standing in for the true value, $\\Delta a_i = |a_i - a_{mean}|$. The mean absolute error is the arithmetic mean of these, and the result is reported as $a = a_{mean} \\pm \\Delta a_{mean}$: the true value is likely to lie inside that range. Relative error is $\\Delta a_{mean}/a_{mean}$, and percentage error is the same thing times 100.",
+     "marks": [
+      "mean absolute error",
+      "true value is likely to lie"
+     ],
+     "page": 6
+    },
+    {
+     "text": "Reporting has a discipline of its own, shown on the pendulum example: the mean of 2.63, 2.56, 2.42, 2.71, 2.80 s is 2.62 s (rounded to the least count of the readings), the individual absolute errors average to 0.11 s, and the honest report is $T = 2.62 \\pm 0.11$ s — better still $2.6 \\pm 0.1$ s, because once the error already reaches the tenths digit there is no point quoting hundredths. The last quoted digit is the uncertain digit, and the count of certain digits plus that one is the number of significant figures. When options disagree slightly, quote the percentage error on the higher side.",
+     "marks": [
+      "rounded to the least count of the readings",
+      "uncertain digit"
+     ],
+     "page": 8
+    },
+    {
+     "text": "The two-clock example teaches how to choose an instrument for a job: one clock drifts by 162 s over a week, the other by only 32 s, though the first has the smaller zero error. For measuring a time interval the zero error cancels — you subtract the initial reading from the final one — so the clock with the smaller random spread is the better instrument for intervals, whatever its zero error.",
+     "marks": [
+      "zero error cancels",
+      "smaller random spread"
+     ],
+     "page": 7
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A set of repeated readings of one quantity (pendulum periods 2.63, 2.56, 2.42, 2.71, 2.80 s)",
+     "move": "Mean (rounded to the least count), each $\\Delta a_i = a_i - a_{\\text{mean}}$, mean of $|\\Delta a_i|$, report $T = 2.62 \\pm 0.11$ s — better, $2.6 \\pm 0.1$ s — then relative and % error.",
+     "page": 7
+    }
+   ],
+   "remember": [
+    "Report value and error to the same decimal place: $2.6 \\pm 0.1$ s, not $2.62 \\pm 0.11$ s; if options differ, quote the % error on the higher side.",
+    "Zero error cancels in a difference or time interval — for interval timing pick the clock with the smaller random spread, not the smaller zero error."
+   ],
+   "subject": "Physics",
+   "topic": "Reporting a Measurement: Mean, Absolute and Relative Error",
+   "title": "The mean is the value; the mean absolute error is its uncertainty",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+   "bankTopic": "Errors in Measurements",
+   "pyqs": [
+    {
+     "qid": "ml7rj2u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7rl0df",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xi92j",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xmzjj",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h7kt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ns0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjurph",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6g0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdno",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn4war",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur57",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dhmp2",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsampttb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3kd9",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwx3i8",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgq2s5sc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwqesk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01bfcp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25ck1e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57ph8j3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59ppqqu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak50l1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsx2xz4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks18vtz1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbrll2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbv72jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmo4lfv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6KPZcoU8UJSSsYtZXq1kmipb8hp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "aDfRRaQHiCzjB0ysBY1kmhphl8i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cFgnWxkJueEBysJRpp1kmlwtmsr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "056s5ywj58ztHQUNRLjgy2xukfg6crhx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "3gXwrUFQAXIKxIvf1I7k9k2k5lcx8s4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eob1dkaXXRsAwz9PFzjgy2xukfruwy16",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0b1VEhxv1KQTfukGKZBi0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "59uIoYKOVAjaPOyoFRGtx",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvNehFfTiCQqFN8tJM1kjk1tdcw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "O96L41Np317XvIrPuQQIp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fLULH050rO7T9paNTwB92",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "l3NOPR5ufPBk0BNChP3fB",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "84Jq5pG4lgm5EKEka4Knz",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "IRgtiLRM25qN6UCU",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "JZRIaTnHbyjwerrd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "stgRK8lBApemvKm4g3YKp",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "uNKq0YRE3wVHutE4Kphwd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ydJRFIOblumwpRWv",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "7KYtumdigFmIzXQi",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "WIwmkYyfbaRmEFOZ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "r2NC6PUlUnmhlJx2",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "rNK6NSjY2AtVlzUW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1WO1uKabShEMiYbW",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "2WgNdJvK6bAbjyh1",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "QJ0Wnabg6uWRis74",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "aorLoQMX4jwa1OvQ",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "S9ZV8gKxwThgOYWd",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "bG5J7nFuAXdARcvv",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "jVJBtQAHeyuNJsT8",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "XJqBsGzUKj2S1voS",
+     "exam": "jee-advanced",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Error Propagation: Sums, Products, Powers and Functions": {
+   "chapter": "Error Analysis",
+   "covered": true,
+   "given": "Physics · Error Analysis",
+   "find": "Absolute errors add for sums; fractional errors add for products",
+   "sources": [
+    {
+     "n": 1,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 3,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 4,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 5,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/17.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta Z = \\Delta A + \\Delta B",
+     "label": "error in a sum or difference, $Z = A \\pm B$",
+     "source": 1
+    },
+    {
+     "tex": "\\frac{\\Delta Z}{Z} = \\frac{\\Delta A}{A} + \\frac{\\Delta B}{B}",
+     "label": "error in a product or quotient, $Z = AB$ or $A/B$",
+     "source": 3
+    },
+    {
+     "tex": "\\frac{\\Delta Z}{Z} = p\\frac{\\Delta A}{A} + q\\frac{\\Delta B}{B} + r\\frac{\\Delta C}{C}",
+     "label": "power law, $Z = A^p B^q / C^r$ (uncorrelated quantities)",
+     "source": 4
+    },
+    {
+     "tex": "\\Delta Z = \\left|\\frac{\\partial f}{\\partial a}\\Delta a\\right| + \\left|\\frac{\\partial f}{\\partial b}\\Delta b\\right| + \\left|\\frac{\\partial f}{\\partial c}\\Delta c\\right|",
+     "label": "small errors in an arbitrary function $Z = f(a, b, c)$ (Taylor approximation)",
+     "source": 5
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Propagation follows the operation: for a sum or difference, absolute errors add; for a product or quotient, fractional errors add; a power $k$ multiplies the fractional error by $k$. Take log, differentiate, then maximise by taking moduli. The subtraction case surprises everyone the first time: the maximum possible error of $Z = A - B$ is still $\\Delta A + \\Delta B$, because the error in $A$ could be positive while the error in $B$ is negative — errors are never subtracted, even in a subtraction.",
+     "source": 1
+    },
+    {
+     "text": "For a product $Z = AB$, expanding $(A \\pm \\Delta A)(B \\pm \\Delta B)$ produces the cross term $\\Delta A \\Delta B$, a second-order term that is dropped because the errors are small; what survives gives $\\Delta Z/Z = \\Delta A/A + \\Delta B/B$. The same result falls out faster by taking the logarithm and differentiating. For a quotient the algebra initially gives a minus sign, but since $\\Delta B$ can be of either sign, maximum error replaces it by a plus — relative errors of multiplied or divided quantities always add.",
+     "source": 2
+    },
+    {
+     "text": "Raising to a power scales the relative error: for $Z = A^p$ the relative error is $p\\,\\Delta A/A$, and in general for $Z = A^pB^q/C^r$ the relative errors add weighted by their powers, $p\\frac{\\Delta A}{A} + q\\frac{\\Delta B}{B} + r\\frac{\\Delta C}{C}$ — provided $A$, $B$, $C$ are uncorrelated, each measured independently. This is the workhorse form: most JEE error questions are a power law waiting for this line.",
+     "source": 4
+    },
+    {
+     "text": "For an arbitrary function $Z = f(a, b, c)$ with small errors, the Taylor approximation gives the error as a sum of partial-derivative terms, each taken with modulus: $\\Delta Z = |\\frac{\\partial f}{\\partial a}|\\Delta a + |\\frac{\\partial f}{\\partial b}|\\Delta b + \\cdots$. The notes' angle example is the template: for $\\theta = 60^\\circ \\pm 1^\\circ$, convert $\\Delta\\theta$ to radians first, then $\\Delta(\\cos\\theta) = |{-\\sin\\theta}|\\Delta\\theta \\approx 0.015$. And a warning is attached: the method can fail badly for ill-behaved functions — near $\\theta = 90^\\circ$ a tiny fluctuation in angle produces a huge error in $\\tan\\theta$.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Propagation follows the operation: for a sum or difference, absolute errors add; for a product or quotient, fractional errors add; a power $k$ multiplies the fractional error by $k$. Take log, differentiate, then maximise by taking moduli. The subtraction case surprises everyone the first time: the maximum possible error of $Z = A - B$ is still $\\Delta A + \\Delta B$, because the error in $A$ could be positive while the error in $B$ is negative — errors are never subtracted, even in a subtraction.",
+     "marks": [
+      "absolute errors add",
+      "even in a subtraction"
+     ],
+     "page": 9
+    },
+    {
+     "text": "For a product $Z = AB$, expanding $(A \\pm \\Delta A)(B \\pm \\Delta B)$ produces the cross term $\\Delta A \\Delta B$, a second-order term that is dropped because the errors are small; what survives gives $\\Delta Z/Z = \\Delta A/A + \\Delta B/B$. The same result falls out faster by taking the logarithm and differentiating. For a quotient the algebra initially gives a minus sign, but since $\\Delta B$ can be of either sign, maximum error replaces it by a plus — relative errors of multiplied or divided quantities always add.",
+     "marks": [
+      "second-order term",
+      "taking the logarithm and differentiating"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Raising to a power scales the relative error: for $Z = A^p$ the relative error is $p\\,\\Delta A/A$, and in general for $Z = A^pB^q/C^r$ the relative errors add weighted by their powers, $p\\frac{\\Delta A}{A} + q\\frac{\\Delta B}{B} + r\\frac{\\Delta C}{C}$ — provided $A$, $B$, $C$ are uncorrelated, each measured independently. This is the workhorse form: most JEE error questions are a power law waiting for this line.",
+     "marks": [
+      "Raising to a power scales the relative error",
+      "uncorrelated"
+     ],
+     "page": 16
+    },
+    {
+     "text": "For an arbitrary function $Z = f(a, b, c)$ with small errors, the Taylor approximation gives the error as a sum of partial-derivative terms, each taken with modulus: $\\Delta Z = |\\frac{\\partial f}{\\partial a}|\\Delta a + |\\frac{\\partial f}{\\partial b}|\\Delta b + \\cdots$. The notes' angle example is the template: for $\\theta = 60^\\circ \\pm 1^\\circ$, convert $\\Delta\\theta$ to radians first, then $\\Delta(\\cos\\theta) = |{-\\sin\\theta}|\\Delta\\theta \\approx 0.015$. And a warning is attached: the method can fail badly for ill-behaved functions — near $\\theta = 90^\\circ$ a tiny fluctuation in angle produces a huge error in $\\tan\\theta$.",
+     "marks": [
+      "partial-derivative terms",
+      "radians first"
+     ],
+     "page": 17
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Two readings with errors are subtracted, e.g. $t_1 = 20 \\pm 0.5\\,^\\circ\\mathrm{C}$, $t_2 = 50 \\pm 0.5\\,^\\circ\\mathrm{C}$",
+     "move": "Subtract the values, add the errors: difference $= (30 \\pm 1)\\,^\\circ\\mathrm{C}$. Errors never subtract.",
+     "page": 10
+    },
+    {
+     "pattern": "A derived quantity in a power-law formula, e.g. $g = 4\\pi^2 L / T^2$ from pendulum data",
+     "move": "Log-differentiate and weight by powers: $\\Delta g/g = \\Delta L/L + 2\\Delta T/T \\approx 2.7\\% \\approx 3\\%$.",
+     "page": 17
+    },
+    {
+     "pattern": "Error in a function of a measured angle, e.g. $\\cos\\theta$ for $\\theta = 60^\\circ \\pm 1^\\circ$, or a triangle's area from base and angle",
+     "move": "Partial derivatives (Taylor form); convert $\\Delta\\theta$ to radians first: $\\Delta(\\cos\\theta) = |{-\\sin\\theta}\\,\\Delta\\theta| \\approx 0.015$.",
+     "page": 17
+    }
+   ],
+   "remember": [
+    "Errors are added even in a subtraction — errors are never subtracted (p. 9).",
+    "In trig-function errors $\\Delta\\theta$ must be in radians, and the derivative method fails near $\\theta = 90^\\circ$ where $\\tan\\theta$ blows up."
+   ],
+   "subject": "Physics",
+   "topic": "Error Propagation: Sums, Products, Powers and Functions",
+   "title": "Absolute errors add for sums; fractional errors add for products",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+   "bankTopic": "Errors in Measurements",
+   "pyqs": [
+    {
+     "qid": "ml7rj2u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7rl0df",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xi92j",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xmzjj",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h7kt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ns0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjurph",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6g0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdno",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn4war",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur57",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dhmp2",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsampttb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3kd9",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwx3i8",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgq2s5sc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwqesk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01bfcp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25ck1e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57ph8j3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59ppqqu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak50l1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsx2xz4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks18vtz1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbrll2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbv72jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmo4lfv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6KPZcoU8UJSSsYtZXq1kmipb8hp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "aDfRRaQHiCzjB0ysBY1kmhphl8i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cFgnWxkJueEBysJRpp1kmlwtmsr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "056s5ywj58ztHQUNRLjgy2xukfg6crhx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "3gXwrUFQAXIKxIvf1I7k9k2k5lcx8s4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eob1dkaXXRsAwz9PFzjgy2xukfruwy16",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0b1VEhxv1KQTfukGKZBi0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "59uIoYKOVAjaPOyoFRGtx",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvNehFfTiCQqFN8tJM1kjk1tdcw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "O96L41Np317XvIrPuQQIp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fLULH050rO7T9paNTwB92",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "l3NOPR5ufPBk0BNChP3fB",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "84Jq5pG4lgm5EKEka4Knz",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "IRgtiLRM25qN6UCU",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "JZRIaTnHbyjwerrd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "stgRK8lBApemvKm4g3YKp",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "uNKq0YRE3wVHutE4Kphwd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ydJRFIOblumwpRWv",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "7KYtumdigFmIzXQi",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "WIwmkYyfbaRmEFOZ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "r2NC6PUlUnmhlJx2",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "rNK6NSjY2AtVlzUW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1WO1uKabShEMiYbW",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "2WgNdJvK6bAbjyh1",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "QJ0Wnabg6uWRis74",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "aorLoQMX4jwa1OvQ",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "S9ZV8gKxwThgOYWd",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "bG5J7nFuAXdARcvv",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "jVJBtQAHeyuNJsT8",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "XJqBsGzUKj2S1voS",
+     "exam": "jee-advanced",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Correlated Errors: When One Variable Appears Twice": {
+   "chapter": "Error Analysis",
+   "covered": true,
+   "given": "Physics · Error Analysis",
+   "find": "Combine first, collect coefficients, take moduli last",
+   "sources": [
+    {
+     "n": 1,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 3,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/15.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "If the same measured variable appears in two parts of an expression, the errors are correlated: never add the parts' fractional errors separately. Simplify to one expression in the raw variables, collect each variable's coefficient, and only then take the modulus.",
+     "source": 1
+    },
+    {
+     "text": "The reason is compensation: if a formula is split into $f(a)$ and $g(a)$ sharing the variable $a$, an error in $a$ pushes one part up and can push the other down, so the true combined effect is smaller than the sum of the separate maxima. The notes brand the split-and-add route a blunder and show it concretely: written as one expression, $\\ln Z$ differentiates to coefficients that partially cancel; written as two parts, the same coefficients get moduli taken too early and the cancellation is destroyed.",
+     "source": 1
+    },
+    {
+     "text": "The flagship example is relative density from weights in air and water, $s = W_a/(W_a - W_w)$, where $W_a$ appears twice. The correct method — one combined expression, collect the $dW_a$ and $dW_w$ coefficients, then maximise — gives a relative error of 3%. The wrong method, splitting $s$ into a product of separately-errored factors, gives 5%: a clean demonstration that splitting overstates error whenever a variable repeats.",
+     "source": 2
+    },
+    {
+     "text": "The lens formula $f = uv/(u+v)$ and the parallel-resistor combination $R = R_1R_2/(R_1+R_2)$ demand the same discipline — each variable appears in both a numerator factor and the sum in the denominator. For the NCERT parallel pair $R_1 = 100 \\pm 3\\ \\Omega$, $R_2 = 200 \\pm 4\\ \\Omega$, the combined method gives $R = 66.7 \\pm 1.8\\ \\Omega$; the Atwood-machine acceleration in the notes' think-yourself exercise is the same shape in $m_1, m_2$.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "If the same measured variable appears in two parts of an expression, the errors are correlated: never add the parts' fractional errors separately. Simplify to one expression in the raw variables, collect each variable's coefficient, and only then take the modulus.",
+     "marks": [
+      "correlated",
+      "only then take the modulus"
+     ],
+     "page": 11
+    },
+    {
+     "text": "The reason is compensation: if a formula is split into $f(a)$ and $g(a)$ sharing the variable $a$, an error in $a$ pushes one part up and can push the other down, so the true combined effect is smaller than the sum of the separate maxima. The notes brand the split-and-add route a blunder and show it concretely: written as one expression, $\\ln Z$ differentiates to coefficients that partially cancel; written as two parts, the same coefficients get moduli taken too early and the cancellation is destroyed.",
+     "marks": [
+      "compensation",
+      "blunder"
+     ],
+     "page": 11
+    },
+    {
+     "text": "The flagship example is relative density from weights in air and water, $s = W_a/(W_a - W_w)$, where $W_a$ appears twice. The correct method — one combined expression, collect the $dW_a$ and $dW_w$ coefficients, then maximise — gives a relative error of 3%. The wrong method, splitting $s$ into a product of separately-errored factors, gives 5%: a clean demonstration that splitting overstates error whenever a variable repeats.",
+     "marks": [
+      "relative density",
+      "relative error of 3%"
+     ],
+     "page": 13
+    },
+    {
+     "text": "The lens formula $f = uv/(u+v)$ and the parallel-resistor combination $R = R_1R_2/(R_1+R_2)$ demand the same discipline — each variable appears in both a numerator factor and the sum in the denominator. For the NCERT parallel pair $R_1 = 100 \\pm 3\\ \\Omega$, $R_2 = 200 \\pm 4\\ \\Omega$, the combined method gives $R = 66.7 \\pm 1.8\\ \\Omega$; the Atwood-machine acceleration in the notes' think-yourself exercise is the same shape in $m_1, m_2$.",
+     "marks": [
+      "same discipline",
+      "parallel-resistor combination"
+     ],
+     "page": 15
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "One variable appears twice in the formula — relative density $s = W_a/(W_a - W_w)$, lens $f = uv/(u+v)$, parallel resistors",
+     "move": "Keep one combined expression, differentiate it, collect the repeated variable's coefficient before taking moduli: relative density error is 3%, not the 5% the split method gives.",
+     "page": 13
+    }
+   ],
+   "remember": [
+    "Splitting a formula into parts that share a variable double-counts its error: the relative-density split gives 5%, the correct combined method 3%."
+   ],
+   "subject": "Physics",
+   "topic": "Correlated Errors: When One Variable Appears Twice",
+   "title": "Combine first, collect coefficients, take moduli last",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+   "bankTopic": "Errors in Measurements",
+   "pyqs": [
+    {
+     "qid": "ml7rj2u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7rl0df",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xi92j",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xmzjj",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h7kt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ns0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjurph",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6g0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdno",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn4war",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur57",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dhmp2",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsampttb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3kd9",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwx3i8",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgq2s5sc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwqesk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01bfcp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25ck1e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57ph8j3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59ppqqu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak50l1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsx2xz4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks18vtz1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbrll2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbv72jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmo4lfv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6KPZcoU8UJSSsYtZXq1kmipb8hp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "aDfRRaQHiCzjB0ysBY1kmhphl8i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cFgnWxkJueEBysJRpp1kmlwtmsr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "056s5ywj58ztHQUNRLjgy2xukfg6crhx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "3gXwrUFQAXIKxIvf1I7k9k2k5lcx8s4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eob1dkaXXRsAwz9PFzjgy2xukfruwy16",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0b1VEhxv1KQTfukGKZBi0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "59uIoYKOVAjaPOyoFRGtx",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvNehFfTiCQqFN8tJM1kjk1tdcw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "O96L41Np317XvIrPuQQIp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fLULH050rO7T9paNTwB92",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "l3NOPR5ufPBk0BNChP3fB",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "84Jq5pG4lgm5EKEka4Knz",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "IRgtiLRM25qN6UCU",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "JZRIaTnHbyjwerrd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "stgRK8lBApemvKm4g3YKp",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "uNKq0YRE3wVHutE4Kphwd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ydJRFIOblumwpRWv",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "7KYtumdigFmIzXQi",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "WIwmkYyfbaRmEFOZ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "r2NC6PUlUnmhlJx2",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "rNK6NSjY2AtVlzUW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1WO1uKabShEMiYbW",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "2WgNdJvK6bAbjyh1",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "QJ0Wnabg6uWRis74",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "aorLoQMX4jwa1OvQ",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "S9ZV8gKxwThgOYWd",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "bG5J7nFuAXdARcvv",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "jVJBtQAHeyuNJsT8",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "XJqBsGzUKj2S1voS",
+     "exam": "jee-advanced",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Significant Figures and Order of Magnitude": {
+   "chapter": "Error Analysis",
+   "covered": true,
+   "given": "Physics · Error Analysis",
+   "find": "Digits that mean something — and how arithmetic keeps them honest",
+   "sources": [
+    {
+     "n": 1,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 2,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 3,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 4,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 5,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/23.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Significant figures are the reliable digits plus the first uncertain digit of a measurement: in 1.62 s the 1 and 6 are certain and the 2 is uncertain, giving three significant figures; 287.5 cm has four. The count signals the precision of the measurement and points back to the instrument — a value reported as 1.62 s suggests a stopwatch of least count 0.01 s. The count must not change when the unit changes: 2.308 cm is 0.02308 m, 23.08 mm and 23080 $\\mu$m, four significant figures in every dress.",
+     "source": 1
+    },
+    {
+     "text": "The counting rules follow from that invariance: all non-zero digits are significant; zeros between non-zero digits are significant; leading zeros before the first non-zero digit are not; trailing zeros in a number without a decimal point are not significant (23080 has four, 12300 has three); trailing zeros in a number with a decimal point are significant (0.0690 has four). The decimal point's location never matters.",
+     "source": 2
+    },
+    {
+     "text": "Plain decimal notation has an unavoidable ambiguity — 4.700 m has four significant figures, but written as 4700 mm the rules read only two, and 4700.0 mm reads five. Scientific notation removes it: write the quantity as $a \\times 10^b$ with $1 \\le a < 10$ and count significant figures in $a$ alone, so $4.700 \\times 10^3$ mm keeps four in every unit. Exact mathematical constants stand outside the system entirely: the 2 in $C = 2\\pi R$, and $\\pi$, $e$, $\\sqrt{2}$ themselves, carry infinite significant figures.",
+     "source": 3
+    },
+    {
+     "text": "Order of magnitude is the rough-comparison companion: write the number as $a \\times 10^b$; if $a \\le 5$ round it to 1, if $a > 5$ round it to 10, and the resulting power of ten is the order of magnitude. The Earth's diameter, $1.28 \\times 10^7$ m, is of order $10^7$ m; the electron's mass, $9.11 \\times 10^{-31}$ kg, is of order $10^{-30}$ kg; the hydrogen atom's diameter is some 17 orders of magnitude below the Earth's. Engineering notation is the same idea with exponents restricted to multiples of three, matching the SI prefixes.",
+     "source": 3
+    },
+    {
+     "text": "Arithmetic has two different rounding rules, and mixing them up is the classic error. In addition and subtraction the result keeps as many decimal places as the number with the fewest decimal places (227.2 + 663.82-type sums round to one decimal place). In multiplication and division the result keeps as many significant figures as the number with the fewest significant figures: density from 4.237 g and 2.51 cm³ is 1.69 g/cm³, three figures, however many digits the calculator shows. In multi-step work, carry one extra significant figure through intermediate steps to avoid accumulating rounding errors, and round only at the end.",
+     "source": 4
+    },
+    {
+     "text": "A value quoted in significant figures carries an implied error of $\\pm 1$ in the last significant place: 16.2 cm means $16.2 \\pm 0.1$ cm and 2.99 m/s means $2.99 \\pm 0.01$ m/s. Once the error is written in this form, ordinary propagation takes over — the notes' rectangle with $l = 16.2$ cm, $b = 10.1$ cm gives $A = 164 \\pm 3$ cm², rounded so the units digit itself is uncertain. Note the subtlety: the error depends on the number itself, not just its figure count — $\\pm 0.1$ in 16.2 cm is a different relative error from $\\pm 0.1$ in 10.1 cm.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Significant figures are the reliable digits plus the first uncertain digit of a measurement: in 1.62 s the 1 and 6 are certain and the 2 is uncertain, giving three significant figures; 287.5 cm has four. The count signals the precision of the measurement and points back to the instrument — a value reported as 1.62 s suggests a stopwatch of least count 0.01 s. The count must not change when the unit changes: 2.308 cm is 0.02308 m, 23.08 mm and 23080 $\\mu$m, four significant figures in every dress.",
+     "marks": [
+      "reliable digits plus the first uncertain digit",
+      "least count 0.01 s"
+     ],
+     "page": 18
+    },
+    {
+     "text": "The counting rules follow from that invariance: all non-zero digits are significant; zeros between non-zero digits are significant; leading zeros before the first non-zero digit are not; trailing zeros in a number without a decimal point are not significant (23080 has four, 12300 has three); trailing zeros in a number with a decimal point are significant (0.0690 has four). The decimal point's location never matters.",
+     "marks": [
+      "counting rules",
+      "trailing zeros"
+     ],
+     "page": 19
+    },
+    {
+     "text": "Plain decimal notation has an unavoidable ambiguity — 4.700 m has four significant figures, but written as 4700 mm the rules read only two, and 4700.0 mm reads five. Scientific notation removes it: write the quantity as $a \\times 10^b$ with $1 \\le a < 10$ and count significant figures in $a$ alone, so $4.700 \\times 10^3$ mm keeps four in every unit. Exact mathematical constants stand outside the system entirely: the 2 in $C = 2\\pi R$, and $\\pi$, $e$, $\\sqrt{2}$ themselves, carry infinite significant figures.",
+     "marks": [
+      "Scientific notation removes it",
+      "ambiguity"
+     ],
+     "page": 20
+    },
+    {
+     "text": "Order of magnitude is the rough-comparison companion: write the number as $a \\times 10^b$; if $a \\le 5$ round it to 1, if $a > 5$ round it to 10, and the resulting power of ten is the order of magnitude. The Earth's diameter, $1.28 \\times 10^7$ m, is of order $10^7$ m; the electron's mass, $9.11 \\times 10^{-31}$ kg, is of order $10^{-30}$ kg; the hydrogen atom's diameter is some 17 orders of magnitude below the Earth's. Engineering notation is the same idea with exponents restricted to multiples of three, matching the SI prefixes.",
+     "marks": [
+      "order of magnitude",
+      "if $a \\le 5$ round it to 1"
+     ],
+     "page": 20
+    },
+    {
+     "text": "Arithmetic has two different rounding rules, and mixing them up is the classic error. In addition and subtraction the result keeps as many decimal places as the number with the fewest decimal places (227.2 + 663.82-type sums round to one decimal place). In multiplication and division the result keeps as many significant figures as the number with the fewest significant figures: density from 4.237 g and 2.51 cm³ is 1.69 g/cm³, three figures, however many digits the calculator shows. In multi-step work, carry one extra significant figure through intermediate steps to avoid accumulating rounding errors, and round only at the end.",
+     "marks": [
+      "fewest decimal places",
+      "fewest significant figures"
+     ],
+     "page": 22
+    },
+    {
+     "text": "A value quoted in significant figures carries an implied error of $\\pm 1$ in the last significant place: 16.2 cm means $16.2 \\pm 0.1$ cm and 2.99 m/s means $2.99 \\pm 0.01$ m/s. Once the error is written in this form, ordinary propagation takes over — the notes' rectangle with $l = 16.2$ cm, $b = 10.1$ cm gives $A = 164 \\pm 3$ cm², rounded so the units digit itself is uncertain. Note the subtlety: the error depends on the number itself, not just its figure count — $\\pm 0.1$ in 16.2 cm is a different relative error from $\\pm 0.1$ in 10.1 cm.",
+     "marks": [
+      "$\\pm 1$ in the last significant place",
+      "units digit itself is uncertain"
+     ],
+     "page": 23
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Area from sides quoted in significant figures, $l = 16.2$ cm, $b = 10.1$ cm",
+     "move": "Error is $\\pm 1$ in the last significant place, so $\\Delta A/A = 1/162 + 1/101 = 1.61\\%$; report $A = 164 \\pm 3\\ \\mathrm{cm}^2$, rounded so the units digit itself is the uncertain one.",
+     "page": 23
+    },
+    {
+     "pattern": "Cube of edge 7.203 m — surface area and volume to appropriate significant figures",
+     "move": "Exact constants (6, $\\pi$) have infinite significant figures, so the input 7.203 m alone fixes four figures: surface area 311.3 m², volume 373.7 m³.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "Addition/subtraction round by decimal places; multiplication/division round by significant figures — the two rules are not interchangeable.",
+    "Trailing zeros without a decimal point are not significant: 4700 mm has two significant figures unless written in scientific notation."
+   ],
+   "subject": "Physics",
+   "topic": "Significant Figures and Order of Magnitude",
+   "title": "Digits that mean something — and how arithmetic keeps them honest",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+   "bankTopic": "Errors in Measurements",
+   "pyqs": [
+    {
+     "qid": "ml7rj2u1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7rl0df",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xi92j",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xmzjj",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml89h7kt",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ns0",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjurph",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6g0f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvdno",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dn4war",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur57",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dhmp2",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsampttb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3kd9",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwx3i8",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgq2s5sc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwqesk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01bfcp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25ck1e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57ph8j3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59ppqqu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak50l1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsx2xz4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks18vtz1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbrll2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbv72jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmo4lfv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6KPZcoU8UJSSsYtZXq1kmipb8hp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "aDfRRaQHiCzjB0ysBY1kmhphl8i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "cFgnWxkJueEBysJRpp1kmlwtmsr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "056s5ywj58ztHQUNRLjgy2xukfg6crhx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "3gXwrUFQAXIKxIvf1I7k9k2k5lcx8s4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eob1dkaXXRsAwz9PFzjgy2xukfruwy16",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0b1VEhxv1KQTfukGKZBi0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "59uIoYKOVAjaPOyoFRGtx",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "LvNehFfTiCQqFN8tJM1kjk1tdcw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "O96L41Np317XvIrPuQQIp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fLULH050rO7T9paNTwB92",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "l3NOPR5ufPBk0BNChP3fB",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "84Jq5pG4lgm5EKEka4Knz",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "IRgtiLRM25qN6UCU",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "JZRIaTnHbyjwerrd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "stgRK8lBApemvKm4g3YKp",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "uNKq0YRE3wVHutE4Kphwd",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ydJRFIOblumwpRWv",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "7KYtumdigFmIzXQi",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "WIwmkYyfbaRmEFOZ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "r2NC6PUlUnmhlJx2",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "rNK6NSjY2AtVlzUW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1WO1uKabShEMiYbW",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "2WgNdJvK6bAbjyh1",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "QJ0Wnabg6uWRis74",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "aorLoQMX4jwa1OvQ",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "S9ZV8gKxwThgOYWd",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "bG5J7nFuAXdARcvv",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "jVJBtQAHeyuNJsT8",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "XJqBsGzUKj2S1voS",
+     "exam": "jee-advanced",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

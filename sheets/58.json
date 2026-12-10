@@ -1,0 +1,4710 @@
+{
+ "chapter": {
+  "chapter": "Alternating Current",
+  "covered": true,
+  "given": "Physics · Alternating Current",
+  "find": "Phasors, Impedance and Resonance",
+  "sources": [
+   {
+    "n": 1,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 5,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 6,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 7,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/18.png"
+   },
+   {
+    "n": 8,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 9,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 10,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/23.png"
+   },
+   {
+    "n": 11,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 24,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/24.png"
+   },
+   {
+    "n": 12,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 25,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/25.png"
+   },
+   {
+    "n": 13,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 26,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/26.png"
+   },
+   {
+    "n": 14,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 28,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/28.png"
+   },
+   {
+    "n": 15,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/30.png"
+   },
+   {
+    "n": 16,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 40,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/40.png"
+   },
+   {
+    "n": 17,
+    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+    "page": 43,
+    "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/43.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "V_{rms} = \\sqrt{\\frac{1}{T}\\int_0^T v^2\\,dt}",
+    "label": "RMS value of a periodic function",
+    "source": 1
+   },
+   {
+    "tex": "V_{rms} = \\frac{V_0}{\\sqrt{2}}",
+    "label": "RMS value of a sinusoid",
+    "source": 3
+   },
+   {
+    "tex": "V_{rav} = \\frac{2V_0}{\\pi}",
+    "label": "Rectified average value of a sinusoid",
+    "source": 3
+   },
+   {
+    "tex": "Z = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2}",
+    "label": "Impedance of a series LCR circuit",
+    "source": 9
+   },
+   {
+    "tex": "\\phi = \\tan^{-1}\\left(\\frac{X_L - X_C}{R}\\right)",
+    "label": "Phase by which source voltage leads the current, series LCR",
+    "source": 9
+   },
+   {
+    "tex": "P_{avg} = V_{rms}\\, i_{rms} \\cos\\phi",
+    "label": "Average power in an AC circuit",
+    "source": 10
+   },
+   {
+    "tex": "\\cos\\phi = \\frac{R}{Z} = \\frac{R}{\\sqrt{R^2 + X^2}}",
+    "label": "Power factor from resistance and reactance",
+    "source": 11
+   },
+   {
+    "tex": "\\omega_0 = \\frac{1}{\\sqrt{LC}}, \\qquad I_{res} = I_{max} = \\frac{V}{R}",
+    "label": "Series resonance: frequency and current (Z = R, cos φ = 1)",
+    "source": 12
+   },
+   {
+    "tex": "Q = \\frac{\\omega_0}{\\Delta\\omega} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\qquad \\Delta\\omega = \\frac{R}{L}",
+    "label": "Quality factor and bandwidth",
+    "source": 13
+   },
+   {
+    "tex": "\\frac{V_P}{V_S} = \\frac{N_P}{N_S}, \\qquad \\frac{I_P}{I_S} = \\frac{N_S}{N_P}",
+    "label": "Ideal transformer: voltage and current ratios",
+    "source": 15
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "T",
+    "meaning": "time period"
+   },
+   {
+    "symbol": "V_0",
+    "meaning": "peak voltage"
+   },
+   {
+    "symbol": "\\frac{1}{\\omega C}",
+    "meaning": "capacitive reactance X_C"
+   },
+   {
+    "symbol": "\\omega L",
+    "meaning": "inductive reactance X_L"
+   },
+   {
+    "symbol": "\\cos\\phi",
+    "meaning": "power factor"
+   },
+   {
+    "symbol": "X",
+    "meaning": "net reactance"
+   },
+   {
+    "symbol": "\\Delta\\omega",
+    "meaning": "bandwidth between half-power frequencies"
+   },
+   {
+    "symbol": "N_P, N_S",
+    "meaning": "turns in primary and secondary coils"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two.",
+    "source": 1
+   },
+   {
+    "text": "A sinusoid $A\\cos(\\omega t + \\phi)$ is carried as a complex phasor using Euler's formula. In the phasor domain differentiation becomes multiplication by $j\\omega$ and integration becomes division by $j\\omega$, so the circuit's differential equation collapses into an algebraic equation — solve for the phasor, then take the real part.",
+    "source": 4
+   },
+   {
+    "text": "Each element is assigned a complex impedance $\\tilde{Z} = \\tilde{V}/\\tilde{I}$: $R$ for a resistor, $j\\omega L$ for an inductor and $1/(j\\omega C)$ for a capacitor — $L$ and $C$ behave like a resistance, but a complex one. Impedances combine in series and parallel exactly like resistances, loop laws and all DC theorems apply unchanged, and the reciprocal $\\tilde{Y} = 1/\\tilde{Z}$ is the admittance.",
+    "source": 5
+   },
+   {
+    "text": "In a series LCR circuit one current flows through everything, so the element voltages add as phasors: $V_R$ in phase with the current, $V_L$ $90^\\circ$ ahead, $V_C$ $90^\\circ$ behind, with $V_L$ and $V_C$ antiparallel. Hence $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ and $\\tan\\phi = (X_L - X_C)/R$; the sign of $X_L - X_C$ decides whether the circuit is inductive or capacitive.",
+    "source": 8
+   },
+   {
+    "text": "Average power is dissipated only in the resistor: $P_{avg} = V_{rms} I_{rms}\\cos\\phi = I_{rms}^2 R$, where $\\cos\\phi = R/Z$ is the power factor. At resonance $X_L = X_C$, so $\\tilde{Z}$ is purely real, $Z = R$, the current is maximum and in phase with the source. $R$ never shifts $\\omega_0 = 1/\\sqrt{LC}$ — it only sets the bandwidth $\\Delta\\omega = R/L$ and hence the sharpness $Q = \\omega_0/\\Delta\\omega$.",
+    "source": 12
+   }
+  ],
+  "core": [
+   {
+    "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two.",
+    "marks": [
+     "rms value",
+     "rectified average value"
+    ],
+    "page": 1
+   },
+   {
+    "text": "A sinusoid $A\\cos(\\omega t + \\phi)$ is carried as a complex phasor using Euler's formula. In the phasor domain differentiation becomes multiplication by $j\\omega$ and integration becomes division by $j\\omega$, so the circuit's differential equation collapses into an algebraic equation — solve for the phasor, then take the real part.",
+    "marks": [
+     "complex phasor",
+     "collapses into an algebraic equation"
+    ],
+    "page": 7
+   },
+   {
+    "text": "Each element is assigned a complex impedance $\\tilde{Z} = \\tilde{V}/\\tilde{I}$: $R$ for a resistor, $j\\omega L$ for an inductor and $1/(j\\omega C)$ for a capacitor — $L$ and $C$ behave like a resistance, but a complex one. Impedances combine in series and parallel exactly like resistances, loop laws and all DC theorems apply unchanged, and the reciprocal $\\tilde{Y} = 1/\\tilde{Z}$ is the admittance.",
+    "marks": [
+     "complex impedance",
+     "exactly like resistances"
+    ],
+    "page": 14
+   },
+   {
+    "text": "In a series LCR circuit one current flows through everything, so the element voltages add as phasors: $V_R$ in phase with the current, $V_L$ $90^\\circ$ ahead, $V_C$ $90^\\circ$ behind, with $V_L$ and $V_C$ antiparallel. Hence $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ and $\\tan\\phi = (X_L - X_C)/R$; the sign of $X_L - X_C$ decides whether the circuit is inductive or capacitive.",
+    "marks": [
+     "add as phasors",
+     "inductive or capacitive"
+    ],
+    "page": 20,
+    "figures": [
+     {
+      "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p20_1.png",
+      "alt": "Notes diagram — Phasors, Impedance and Resonance",
+      "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.20",
+      "page": 20
+     }
+    ]
+   },
+   {
+    "text": "Average power is dissipated only in the resistor: $P_{avg} = V_{rms} I_{rms}\\cos\\phi = I_{rms}^2 R$, where $\\cos\\phi = R/Z$ is the power factor. At resonance $X_L = X_C$, so $\\tilde{Z}$ is purely real, $Z = R$, the current is maximum and in phase with the source. $R$ never shifts $\\omega_0 = 1/\\sqrt{LC}$ — it only sets the bandwidth $\\Delta\\omega = R/L$ and hence the sharpness $Q = \\omega_0/\\Delta\\omega$.",
+    "marks": [
+     "only in the resistor",
+     "At resonance"
+    ],
+    "page": 25,
+    "figures": [
+     {
+      "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p25_1.png",
+      "alt": "Notes diagram — Phasors, Impedance and Resonance",
+      "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.25",
+      "page": 25
+     }
+    ]
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Capacitor — C: I > V (phase of current is greater)",
+    "Inductor — V > I: L (phase of voltage is greater)"
+   ],
+   "title": "CIVIL"
+  },
+  "patterns": [
+   {
+    "pattern": "RMS or rectified average asked for a drawn waveform (sawtooth, half-wave, flat-topped)",
+    "move": "Split the period into pieces, find the rms of each piece (sawtooth peak $I_0$ gives $I_0/\\sqrt{3}$), then combine with duration-weighted squares; use symmetry to integrate over a fraction of the period only.",
+    "page": 2
+   },
+   {
+    "pattern": "Series R–L or R–C circuit, source given, find $i(t)$ and the voltage across one element",
+    "move": "Draw the phasor triangle: $V_s = i_0\\sqrt{R^2 + X^2}$ and $\\tan\\theta = X/R$ give the current amplitude and phase; the element voltage is $i_0 X$ shifted $\\pm 90^\\circ$. Equivalently divide phasors, $\\tilde{I} = \\tilde{V}/\\tilde{Z}$.",
+    "page": 16
+   },
+   {
+    "pattern": "Mixed series–parallel network at a stated driving frequency, find effective impedance or source current",
+    "move": "Convert every element at that $\\omega$ into $R$, $+jX_L$ or $-jX_C$, combine series and parallel impedances exactly like resistors, then $\\tilde{I} = \\tilde{V}/\\tilde{Z}_{eff}$; take $i_{rms} = i_{max}/\\sqrt{2}$ if rms is asked.",
+    "page": 18
+   },
+   {
+    "pattern": "Current is maximum at one frequency, or equal at two frequencies $\\omega_0/\\eta$ and $\\eta\\omega_0$, and a component value is missing",
+    "move": "Equal currents mean equal impedances, so resonance sits at the geometric mean, $\\omega_0 = \\sqrt{\\omega_1 \\omega_2} = 1/\\sqrt{LC}$; set $Z(\\omega_1) = Z(\\omega_2)$ or use the current ratio to fix $Z/R$, then solve for $L$ or $C$.",
+    "page": 28
+   },
+   {
+    "pattern": "Parallel branches with branch currents (or total current) given; find source voltage, total current or power factor",
+    "move": "For parallel circuits add current phasors, for series add voltage phasors: combine branch impedances as $\\tilde{Z} = \\left(\\sum 1/\\tilde{Z}_k\\right)^{-1}$ and read $\\cos\\phi$ off the combined $\\tilde{Z} = R + jX$; a negative imaginary part means the current leads (capacitive).",
+    "page": 43
+   },
+   {
+    "pattern": "Graphs of source voltage and current versus time given for a series RLC circuit",
+    "move": "Whichever curve peaks first leads; read the phase from the value at $t = 0$ (half the peak means $30^\\circ$), form $\\tilde{Z} = \\tilde{V}/\\tilde{I}$ in polar form — its real part is $R$, its imaginary part is $X_L - X_C$ — and get power from $P = V_{rms} I_{rms}\\cos\\phi$.",
+    "page": 40
+   }
+  ],
+  "remember": [
+   "Amplitudes never add arithmetically: $V \\ne V_L + V_R + V_C$ — instantaneous voltages add algebraically, amplitudes add only as phasors (p.23).",
+   "Do not mix peak and rms: $V = IZ$ holds for both sets, but $V_{rms} = V_0/\\sqrt{2}$ and $i_{rms} = i_{max}/\\sqrt{2}$ must be applied consistently (p.22).",
+   "A source written with sin must be shifted by $-90^\\circ$ before it enters a cos-based phasor calculation (p.9).",
+   "Impedance $\\tilde{Z}$ is not a phasor — it is a complex constant with no $\\omega t$ in it (p.14).",
+   "Resonance in a parallel circuit minimises the source current — the opposite of the series case (p.29)."
+  ],
+  "subject": "Physics",
+  "topic": "Phasors, Impedance and Resonance",
+  "title": "Phasors, Impedance and Resonance",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "RMS and Rectified Average Values",
+    "title": "A periodic waveform is summarised by the root of the mean square — and by the mean of its absolute value",
+    "counts": {
+     "core": 5,
+     "formulas": 4,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 134
+   },
+   {
+    "name": "Phasors and Complex Numbers",
+    "title": "Euler's formula turns the circuit's differential equation into algebra",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 134
+   },
+   {
+    "name": "Impedance, Admittance and the Circuit Elements",
+    "title": "L and C behave like resistances — complex ones",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 134
+   },
+   {
+    "name": "The Series LCR Circuit and AC Power",
+    "title": "One current, three phasor voltages — and only the resistor spends power",
+    "counts": {
+     "core": 4,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 134
+   },
+   {
+    "name": "Resonance, Bandwidth and Quality Factor",
+    "title": "At ω₀ the reactances cancel; R decides how sharp the peak is, never where it sits",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 5
+   },
+   {
+    "name": "Transformers",
+    "title": "Turns ratio sets the voltages; energy conservation sets the currents",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 16
+   }
+  ]
+ },
+ "topics": {
+  "RMS and Rectified Average Values": {
+   "chapter": "Alternating Current",
+   "covered": true,
+   "given": "Physics · Alternating Current",
+   "find": "A periodic waveform is summarised by the root of the mean square — and by the mean of its absolute value",
+   "sources": [
+    {
+     "n": 1,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/4.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "V_{rms} = \\sqrt{\\frac{1}{T}\\int_0^T v^2\\,dt}",
+     "label": "RMS value of a periodic function",
+     "source": 1
+    },
+    {
+     "tex": "V_{rms} = \\frac{V_0}{\\sqrt{2}}",
+     "label": "RMS value of a sinusoid",
+     "source": 3
+    },
+    {
+     "tex": "V_{rav} = \\frac{2V_0}{\\pi}",
+     "label": "Rectified average value of a sinusoid",
+     "source": 3
+    },
+    {
+     "tex": "I_{rms} = \\frac{I_0}{\\sqrt{3}}",
+     "label": "RMS value of a sawtooth wave of peak I₀",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "T",
+     "meaning": "time period"
+    },
+    {
+     "symbol": "V_0",
+     "meaning": "peak voltage"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. The ratio of the rms value to the rectified average value is called the form factor.",
+     "source": 1
+    },
+    {
+     "text": "The rms and rectified average of a function and of its modulus are the same, since squaring or taking the modulus makes every negative part positive. The rms and rectified average of a constant function are that constant itself.",
+     "source": 1
+    },
+    {
+     "text": "Use symmetry to shorten the work: for a sawtooth wave the rms over the second half-period equals that over the first, so the whole period's rms follows from half of it — a sawtooth of peak $I_0$ has $I_{rms} = I_0/\\sqrt{3}$. Likewise a single quarter-cycle of a sinusoid already carries the rms of the entire cycle.",
+     "source": 2
+    },
+    {
+     "text": "For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two.",
+     "source": 3
+    },
+    {
+     "text": "If a period is divided into pieces of durations $T_1$ and $T_2$, the net rms combines the pieces' rms values with duration-weighted squares, and the net rectified average combines them with plain duration weights. Split the waveform, evaluate each simple piece, then combine.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. The ratio of the rms value to the rectified average value is called the form factor.",
+     "marks": [
+      "rms value",
+      "rectified average value",
+      "form factor"
+     ],
+     "page": 1
+    },
+    {
+     "text": "The rms and rectified average of a function and of its modulus are the same, since squaring or taking the modulus makes every negative part positive. The rms and rectified average of a constant function are that constant itself.",
+     "marks": [
+      "same"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Use symmetry to shorten the work: for a sawtooth wave the rms over the second half-period equals that over the first, so the whole period's rms follows from half of it — a sawtooth of peak $I_0$ has $I_{rms} = I_0/\\sqrt{3}$. Likewise a single quarter-cycle of a sinusoid already carries the rms of the entire cycle.",
+     "marks": [
+      "sawtooth"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — RMS and Rectified Average Values",
+       "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two.",
+     "marks": [
+      "rectified average is always the smaller"
+     ],
+     "page": 3
+    },
+    {
+     "text": "If a period is divided into pieces of durations $T_1$ and $T_2$, the net rms combines the pieces' rms values with duration-weighted squares, and the net rectified average combines them with plain duration weights. Split the waveform, evaluate each simple piece, then combine.",
+     "marks": [
+      "duration-weighted squares"
+     ],
+     "page": 4
+    }
+   ],
+   "callout": {
+    "title": "Two Averages, Two Combiners",
+    "lines": [
+     "RMS over pieces: combine with duration-weighted squares",
+     "Rectified average over pieces: combine with duration weights",
+     "Sinusoid: V₀/√2 (rms) versus 2V₀/π (rectified) — rms is bigger"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "RMS or rectified average asked for a drawn waveform (sawtooth, half-wave, flat-topped)",
+     "move": "Split the period into pieces, find the rms of each piece (sawtooth peak I₀ gives I₀/√3), then combine with duration-weighted squares; use symmetry to integrate over a fraction of the period only.",
+     "page": 2
+    }
+   ],
+   "remember": [
+    "Amplitudes are invisible to the plain average of a sinusoid — that is the whole reason rms and rectified averages exist."
+   ],
+   "subject": "Physics",
+   "topic": "RMS and Rectified Average Values",
+   "title": "A periodic waveform is summarised by the root of the mean square — and by the mean of its absolute value",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+   "bankTopic": "AC Circuits and Power in AC Circuits",
+   "pyqs": [
+    {
+     "qid": "ml7su4y4",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7z6q8v",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnrr9to7",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhsqf",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp63n1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdsr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7v1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j947",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ej4rlu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnutv2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ghxmda",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0eux0p",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg5jie1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd2r5a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpsrwh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd7vbge",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflvkm7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl0864",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl8966",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco8e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2u3rd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2umql",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vxltl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy1s1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es39u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve9g6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaqd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gst30",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3ofn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rcl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s20yo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29eno",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc57cv4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i2g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpy8ybu",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldohdscu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpm229z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpng9k5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2rai3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsad6ef",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbiyqa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtzw3xk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldui18qn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldujqk2f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp0cep6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjkmq5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyf3l3z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zyj8b",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo77jpr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7gfpq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqv7t89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq56yz",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547cca4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54x17ph",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m1te8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56a70y8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56afv0x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qnm6k",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d6736",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59p78c8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59qaaf0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5aknwm4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbu66y",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3toi9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4iiyq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w325pc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dyqydu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f4u1ke",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmfkts",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6go8ch7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p51yr7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgzf86",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpnqvvj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqcms4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqbc8pz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqf6xhj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krstzh54",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsv7oe0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw8vbh1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwcgvnw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryx1618",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks17s7bk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktabwe96",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbriwma",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfodray",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth5cv9x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqyc7e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudwt78p",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "8OGOKavxUO7OfLwZaI1klt2p82o",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8vt2YCngI2nQxFRMNo1klukf8rq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LQAcqTOc0HtLHUGrvo1kmkalj6z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "MPaJt6x2pBRCtKDVY91kmj28zdc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SqC8mex5Z0YEMvwrZ81kltjmg8c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "VF3xHLQMu4uzx3s5Dr1kmkrhkv9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "XypluqVNzJh3Dh6K3o1klroxzmw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "azQBwvklhqtxqqn4pP1kltha5wu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "drcpQeI6nE0zuYmBRD1kmlvm9lc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "gQhRMzmtxQbTm9HQHU1kmkrijd1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hF94OJCRU38FHo9ewG1klrx1qb1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "nH2aE2MWNH3oD5egKk1klrymbpp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rZe3uUOxwxTFT9b0EE1klrz9r98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "sllZCVBCjsoJIpQFaK1kmhpj37e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ssDfoVbytyEM2abSbb1klt249qz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "44MzeCC1nuPxzqf3q5jgy2xukf15pezu",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VEEt9YXhR16lconjbojgy2xukexwg41v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "daWQCwZz5379riDFnM7k9k2k5dolaqg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ftYWCKEbBX1ANDU6Gijgy2xukg0kk5t5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qefVorS2uEXC7q9z647k9k2k5l5yars",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HUVQ6DDsSGbrT6U5Fs08q",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SxYBTBePrEFrTUvxCfLI5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kOvprkYFwIeXUlt3fP03J",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "qfDj6DNEGPaAx4oS19SbE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wfr9c3vxd7eO8KhD",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "wwtanXWySkKGKkJvWaaD7",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "h17MQANUOWM7bVSn9Bq9s",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3wobvu",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22w6vpm",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfejkq",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfj7op",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "qbVVQJ5xx7tlSAN0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31cqjjx",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4mcdoxg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "thulUeTMEHlNKBZ2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4es9en",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg839iud",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq5ri",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "YEww4HpdQL4O8otA",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "iLTAg7jdqZg8KmtF",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "uRbFUgJGpog2DiZu",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "SmqZd8MnGBgCzzBp",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "lydY8ehUtKC26aZ0",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "oi26w9o1iXOCTXgv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Phasors and Complex Numbers": {
+   "chapter": "Alternating Current",
+   "covered": true,
+   "given": "Physics · Alternating Current",
+   "find": "Euler's formula turns the circuit's differential equation into algebra",
+   "sources": [
+    {
+     "n": 1,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 3,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 5,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 6,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/10.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "e^{j\\theta} = \\cos\\theta + j\\sin\\theta",
+     "label": "Euler's formula — the bridge between sinusoids and complex numbers",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "j",
+     "meaning": "imaginary unit, $j^2 = -1$"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Sinusoidal voltages and currents of the same frequency are represented by phasors — rotating vectors — and added exactly as in SHM: the sum of two sinusoids is a single sinusoid whose phasor is the vector sum, with amplitude from the law of cosines and phase from the tangent of the components.",
+     "source": 1
+    },
+    {
+     "text": "A series LCR circuit obeys exactly the same second-order linear differential equation as a forced mechanical oscillator, with charge in the role of displacement. Its solution is the superposition of a transient (the exponentially decaying homogeneous solution) and a steady-state oscillatory solution (the particular solution) — initially the current is a mixture, and later only the steady state survives. All superposition properties of such equations carry over unchanged.",
+     "source": 2
+    },
+    {
+     "text": "A sinusoid $A\\cos(\\omega t + \\phi)$ is carried as a complex phasor using Euler's formula, $e^{j\\theta} = \\cos\\theta + j\\sin\\theta$: write the quantity as the real part of a complex exponential. In the phasor domain differentiation becomes multiplication by $j\\omega$ and integration becomes division by $j\\omega$, so the circuit's differential equation collapses into an algebraic equation — solve for the phasor, then take the real part.",
+     "source": 4
+    },
+    {
+     "text": "All phasors rotate anticlockwise in the complex plane with angular velocity $\\omega$. The phasor ahead in the anticlockwise direction is the leading phasor; the one behind is lagging. Addition and subtraction of complex numbers are easier in rectangular form, multiplication and division in polar form.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Sinusoidal voltages and currents of the same frequency are represented by phasors — rotating vectors — and added exactly as in SHM: the sum of two sinusoids is a single sinusoid whose phasor is the vector sum, with amplitude from the law of cosines and phase from the tangent of the components.",
+     "marks": [
+      "phasors",
+      "vector sum"
+     ],
+     "page": 4
+    },
+    {
+     "text": "A series LCR circuit obeys exactly the same second-order linear differential equation as a forced mechanical oscillator, with charge in the role of displacement. Its solution is the superposition of a transient (the exponentially decaying homogeneous solution) and a steady-state oscillatory solution (the particular solution) — initially the current is a mixture, and later only the steady state survives. All superposition properties of such equations carry over unchanged.",
+     "marks": [
+      "forced mechanical oscillator",
+      "transient",
+      "steady state"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — Phasors and Complex Numbers",
+       "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "text": "A sinusoid $A\\cos(\\omega t + \\phi)$ is carried as a complex phasor using Euler's formula, $e^{j\\theta} = \\cos\\theta + j\\sin\\theta$: write the quantity as the real part of a complex exponential. In the phasor domain differentiation becomes multiplication by $j\\omega$ and integration becomes division by $j\\omega$, so the circuit's differential equation collapses into an algebraic equation — solve for the phasor, then take the real part.",
+     "marks": [
+      "complex phasor",
+      "collapses into an algebraic equation"
+     ],
+     "page": 7
+    },
+    {
+     "text": "All phasors rotate anticlockwise in the complex plane with angular velocity $\\omega$. The phasor ahead in the anticlockwise direction is the leading phasor; the one behind is lagging. Addition and subtraction of complex numbers are easier in rectangular form, multiplication and division in polar form.",
+     "marks": [
+      "leading phasor",
+      "rectangular form",
+      "polar form"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p9_1.png",
+       "alt": "Notes diagram — Phasors and Complex Numbers",
+       "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "The Phasor Bargain",
+    "lines": [
+     "d/dt becomes ×jω, ∫dt becomes ÷jω",
+     "Solve the algebraic equation for the phasor",
+     "Take the real part at the end to get the physical quantity"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Circuit governed by an integro-differential equation for i(t) or v(t)",
+     "move": "Replace the unknown by its phasor, turn d/dt into jω and ∫dt into 1/jω, solve the resulting algebraic equation in rectangular or polar form, then read off amplitude and phase.",
+     "page": 10
+    }
+   ],
+   "remember": [
+    "A source written with sin must be shifted by −90° before it enters a cos-based phasor calculation (page 9)."
+   ],
+   "subject": "Physics",
+   "topic": "Phasors and Complex Numbers",
+   "title": "Euler's formula turns the circuit's differential equation into algebra",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+   "bankTopic": "AC Circuits and Power in AC Circuits",
+   "pyqs": [
+    {
+     "qid": "ml7su4y4",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7z6q8v",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnrr9to7",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhsqf",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp63n1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdsr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7v1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j947",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ej4rlu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnutv2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ghxmda",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0eux0p",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg5jie1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd2r5a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpsrwh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd7vbge",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflvkm7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl0864",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl8966",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco8e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2u3rd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2umql",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vxltl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy1s1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es39u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve9g6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaqd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gst30",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3ofn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rcl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s20yo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29eno",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc57cv4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i2g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpy8ybu",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldohdscu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpm229z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpng9k5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2rai3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsad6ef",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbiyqa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtzw3xk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldui18qn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldujqk2f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp0cep6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjkmq5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyf3l3z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zyj8b",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo77jpr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7gfpq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqv7t89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq56yz",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547cca4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54x17ph",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m1te8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56a70y8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56afv0x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qnm6k",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d6736",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59p78c8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59qaaf0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5aknwm4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbu66y",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3toi9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4iiyq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w325pc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dyqydu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f4u1ke",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmfkts",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6go8ch7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p51yr7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgzf86",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpnqvvj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqcms4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqbc8pz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqf6xhj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krstzh54",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsv7oe0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw8vbh1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwcgvnw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryx1618",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks17s7bk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktabwe96",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbriwma",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfodray",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth5cv9x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqyc7e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudwt78p",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "8OGOKavxUO7OfLwZaI1klt2p82o",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8vt2YCngI2nQxFRMNo1klukf8rq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LQAcqTOc0HtLHUGrvo1kmkalj6z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "MPaJt6x2pBRCtKDVY91kmj28zdc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SqC8mex5Z0YEMvwrZ81kltjmg8c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "VF3xHLQMu4uzx3s5Dr1kmkrhkv9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "XypluqVNzJh3Dh6K3o1klroxzmw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "azQBwvklhqtxqqn4pP1kltha5wu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "drcpQeI6nE0zuYmBRD1kmlvm9lc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "gQhRMzmtxQbTm9HQHU1kmkrijd1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hF94OJCRU38FHo9ewG1klrx1qb1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "nH2aE2MWNH3oD5egKk1klrymbpp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rZe3uUOxwxTFT9b0EE1klrz9r98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "sllZCVBCjsoJIpQFaK1kmhpj37e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ssDfoVbytyEM2abSbb1klt249qz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "44MzeCC1nuPxzqf3q5jgy2xukf15pezu",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VEEt9YXhR16lconjbojgy2xukexwg41v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "daWQCwZz5379riDFnM7k9k2k5dolaqg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ftYWCKEbBX1ANDU6Gijgy2xukg0kk5t5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qefVorS2uEXC7q9z647k9k2k5l5yars",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HUVQ6DDsSGbrT6U5Fs08q",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SxYBTBePrEFrTUvxCfLI5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kOvprkYFwIeXUlt3fP03J",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "qfDj6DNEGPaAx4oS19SbE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wfr9c3vxd7eO8KhD",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "wwtanXWySkKGKkJvWaaD7",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "h17MQANUOWM7bVSn9Bq9s",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3wobvu",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22w6vpm",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfejkq",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfj7op",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "qbVVQJ5xx7tlSAN0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31cqjjx",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4mcdoxg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "thulUeTMEHlNKBZ2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4es9en",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg839iud",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq5ri",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "YEww4HpdQL4O8otA",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "iLTAg7jdqZg8KmtF",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "uRbFUgJGpog2DiZu",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "SmqZd8MnGBgCzzBp",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "lydY8ehUtKC26aZ0",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "oi26w9o1iXOCTXgv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Impedance, Admittance and the Circuit Elements": {
+   "chapter": "Alternating Current",
+   "covered": true,
+   "given": "Physics · Alternating Current",
+   "find": "L and C behave like resistances — complex ones",
+   "sources": [
+    {
+     "n": 1,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 2,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 3,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 4,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 5,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/18.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\tilde{Z}_R = R, \\quad \\tilde{Z}_L = j\\omega L, \\quad \\tilde{Z}_C = \\frac{1}{j\\omega C}",
+     "label": "Impedances of the three elements",
+     "source": 2
+    },
+    {
+     "tex": "\\tilde{Y} = \\frac{1}{\\tilde{Z}} = G + jB",
+     "label": "Admittance: conductance G and susceptance B from the impedance",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "For a resistor, voltage and current are in phase. For an inductor the voltage leads the current by $90^\\circ$; for a capacitor the current leads the voltage by $90^\\circ$. The mnemonic is CIVIL: in a Capacitor the current I leads Voltage; in an inductor (L) the Voltage leads the current.",
+     "source": 1
+    },
+    {
+     "text": "Each element is assigned a complex impedance $\\tilde{Z} = \\tilde{V}/\\tilde{I}$: $R$ for a resistor, $j\\omega L$ for an inductor and $1/(j\\omega C)$ for a capacitor — $L$ and $C$ behave like a resistance, but a complex one. Impedances combine in series and parallel exactly like resistances, loop laws and all DC theorems (superposition, Thevenin, star–delta) apply unchanged, and the reciprocal $\\tilde{Y} = 1/\\tilde{Z}$ is the admittance. For maximum power transfer the load impedance is the complex conjugate of the source impedance.",
+     "source": 2
+    },
+    {
+     "text": "Impedance $\\tilde{Z}$ is not a phasor — it is a complex constant with no $\\omega t$ in it: the $\\omega t$ factors of $\\tilde V$ and $\\tilde I$ cancel in the ratio, leaving only the phase difference between them.",
+     "source": 2
+    },
+    {
+     "text": "In $\\tilde{Z} = R + jX$, the real part $R$ is the resistance and the imaginary part $X$ is the reactance; in polar form $|\\tilde Z| = \\sqrt{R^2 + X^2}$ and the phase is $\\tan^{-1}(X/R)$. The reactances of $L$ and $C$ depend on the driving frequency, so in general a circuit's impedance depends on $\\omega$.",
+     "source": 3
+    },
+    {
+     "text": "At very low frequencies an inductor ($Z = j\\omega L \\to 0$) acts almost like a short circuit and a capacitor ($|Z| = 1/\\omega C \\to \\infty$) like an open circuit; at very high frequencies the roles reverse — the inductor opens and the capacitor shorts.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "For a resistor, voltage and current are in phase. For an inductor the voltage leads the current by $90^\\circ$; for a capacitor the current leads the voltage by $90^\\circ$. The mnemonic is CIVIL: in a Capacitor the current I leads Voltage; in an inductor (L) the Voltage leads the current.",
+     "marks": [
+      "CIVIL",
+      "leads the current by $90^\\circ$"
+     ],
+     "page": 12,
+     "figures": [
+      {
+       "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p12_1.png",
+       "alt": "Notes diagram — Impedance, Admittance and the Circuit Elements",
+       "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.12",
+       "page": 12
+      }
+     ]
+    },
+    {
+     "text": "Each element is assigned a complex impedance $\\tilde{Z} = \\tilde{V}/\\tilde{I}$: $R$ for a resistor, $j\\omega L$ for an inductor and $1/(j\\omega C)$ for a capacitor — $L$ and $C$ behave like a resistance, but a complex one. Impedances combine in series and parallel exactly like resistances, loop laws and all DC theorems (superposition, Thevenin, star–delta) apply unchanged, and the reciprocal $\\tilde{Y} = 1/\\tilde{Z}$ is the admittance. For maximum power transfer the load impedance is the complex conjugate of the source impedance.",
+     "marks": [
+      "complex impedance",
+      "exactly like resistances"
+     ],
+     "page": 14
+    },
+    {
+     "text": "Impedance $\\tilde{Z}$ is not a phasor — it is a complex constant with no $\\omega t$ in it: the $\\omega t$ factors of $\\tilde V$ and $\\tilde I$ cancel in the ratio, leaving only the phase difference between them.",
+     "marks": [
+      "not a phasor",
+      "complex constant"
+     ],
+     "page": 14
+    },
+    {
+     "text": "In $\\tilde{Z} = R + jX$, the real part $R$ is the resistance and the imaginary part $X$ is the reactance; in polar form $|\\tilde Z| = \\sqrt{R^2 + X^2}$ and the phase is $\\tan^{-1}(X/R)$. The reactances of $L$ and $C$ depend on the driving frequency, so in general a circuit's impedance depends on $\\omega$.",
+     "marks": [
+      "reactance",
+      "depends on $\\omega$"
+     ],
+     "page": 15
+    },
+    {
+     "text": "At very low frequencies an inductor ($Z = j\\omega L \\to 0$) acts almost like a short circuit and a capacitor ($|Z| = 1/\\omega C \\to \\infty$) like an open circuit; at very high frequencies the roles reverse — the inductor opens and the capacitor shorts.",
+     "marks": [
+      "short circuit",
+      "open circuit",
+      "roles reverse"
+     ],
+     "page": 15
+    }
+   ],
+   "callout": {
+    "title": "CIVIL",
+    "lines": [
+     "Capacitor — C: I > V (phase of current is greater)",
+     "Inductor — V > I: L (phase of voltage is greater)"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Series R–L or R–C circuit, source given, find i(t) and the voltage across one element",
+     "move": "Draw the phasor triangle: V_s = i₀√(R² + X²) and tan θ = X/R give the current amplitude and phase; the element voltage is i₀X shifted ±90°. Equivalently divide phasors, Ĩ = Ṽ/Z̃.",
+     "page": 16
+    },
+    {
+     "pattern": "Mixed series–parallel network at a stated driving frequency, find effective impedance or source current",
+     "move": "Convert every element at that ω into R, +jX_L or −jX_C, combine series and parallel impedances exactly like resistors, then Ĩ = Ṽ/Z̃_eff; take i_rms = i_max/√2 if rms is asked.",
+     "page": 18
+    }
+   ],
+   "remember": [
+    "Impedance Z̃ is not a phasor — it is a complex constant with no ωt in it (page 14)."
+   ],
+   "subject": "Physics",
+   "topic": "Impedance, Admittance and the Circuit Elements",
+   "title": "L and C behave like resistances — complex ones",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+   "bankTopic": "AC Circuits and Power in AC Circuits",
+   "pyqs": [
+    {
+     "qid": "ml7su4y4",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7z6q8v",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnrr9to7",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhsqf",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp63n1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdsr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7v1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j947",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ej4rlu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnutv2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ghxmda",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0eux0p",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg5jie1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd2r5a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpsrwh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd7vbge",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflvkm7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl0864",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl8966",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco8e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2u3rd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2umql",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vxltl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy1s1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es39u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve9g6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaqd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gst30",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3ofn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rcl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s20yo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29eno",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc57cv4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i2g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpy8ybu",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldohdscu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpm229z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpng9k5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2rai3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsad6ef",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbiyqa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtzw3xk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldui18qn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldujqk2f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp0cep6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjkmq5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyf3l3z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zyj8b",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo77jpr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7gfpq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqv7t89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq56yz",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547cca4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54x17ph",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m1te8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56a70y8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56afv0x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qnm6k",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d6736",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59p78c8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59qaaf0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5aknwm4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbu66y",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3toi9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4iiyq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w325pc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dyqydu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f4u1ke",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmfkts",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6go8ch7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p51yr7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgzf86",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpnqvvj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqcms4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqbc8pz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqf6xhj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krstzh54",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsv7oe0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw8vbh1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwcgvnw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryx1618",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks17s7bk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktabwe96",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbriwma",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfodray",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth5cv9x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqyc7e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudwt78p",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "8OGOKavxUO7OfLwZaI1klt2p82o",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8vt2YCngI2nQxFRMNo1klukf8rq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LQAcqTOc0HtLHUGrvo1kmkalj6z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "MPaJt6x2pBRCtKDVY91kmj28zdc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SqC8mex5Z0YEMvwrZ81kltjmg8c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "VF3xHLQMu4uzx3s5Dr1kmkrhkv9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "XypluqVNzJh3Dh6K3o1klroxzmw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "azQBwvklhqtxqqn4pP1kltha5wu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "drcpQeI6nE0zuYmBRD1kmlvm9lc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "gQhRMzmtxQbTm9HQHU1kmkrijd1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hF94OJCRU38FHo9ewG1klrx1qb1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "nH2aE2MWNH3oD5egKk1klrymbpp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rZe3uUOxwxTFT9b0EE1klrz9r98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "sllZCVBCjsoJIpQFaK1kmhpj37e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ssDfoVbytyEM2abSbb1klt249qz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "44MzeCC1nuPxzqf3q5jgy2xukf15pezu",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VEEt9YXhR16lconjbojgy2xukexwg41v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "daWQCwZz5379riDFnM7k9k2k5dolaqg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ftYWCKEbBX1ANDU6Gijgy2xukg0kk5t5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qefVorS2uEXC7q9z647k9k2k5l5yars",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HUVQ6DDsSGbrT6U5Fs08q",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SxYBTBePrEFrTUvxCfLI5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kOvprkYFwIeXUlt3fP03J",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "qfDj6DNEGPaAx4oS19SbE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wfr9c3vxd7eO8KhD",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "wwtanXWySkKGKkJvWaaD7",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "h17MQANUOWM7bVSn9Bq9s",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3wobvu",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22w6vpm",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfejkq",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfj7op",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "qbVVQJ5xx7tlSAN0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31cqjjx",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4mcdoxg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "thulUeTMEHlNKBZ2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4es9en",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg839iud",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq5ri",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "YEww4HpdQL4O8otA",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "iLTAg7jdqZg8KmtF",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "uRbFUgJGpog2DiZu",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "SmqZd8MnGBgCzzBp",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "lydY8ehUtKC26aZ0",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "oi26w9o1iXOCTXgv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "The Series LCR Circuit and AC Power": {
+   "chapter": "Alternating Current",
+   "covered": true,
+   "given": "Physics · Alternating Current",
+   "find": "One current, three phasor voltages — and only the resistor spends power",
+   "sources": [
+    {
+     "n": 1,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 2,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 3,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 4,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 6,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 40,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/40.png"
+    },
+    {
+     "n": 7,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 43,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/43.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "Z = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2}",
+     "label": "Impedance of a series LCR circuit",
+     "source": 2
+    },
+    {
+     "tex": "\\phi = \\tan^{-1}\\left(\\frac{X_L - X_C}{R}\\right)",
+     "label": "Phase by which source voltage leads the current, series LCR",
+     "source": 2
+    },
+    {
+     "tex": "P_{avg} = V_{rms}\\, i_{rms} \\cos\\phi",
+     "label": "Average power in an AC circuit",
+     "source": 4
+    },
+    {
+     "tex": "\\cos\\phi = \\frac{R}{Z} = \\frac{R}{\\sqrt{R^2 + X^2}}",
+     "label": "Power factor from resistance and reactance",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\frac{1}{\\omega C}",
+     "meaning": "capacitive reactance X_C"
+    },
+    {
+     "symbol": "\\omega L",
+     "meaning": "inductive reactance X_L"
+    },
+    {
+     "symbol": "\\cos\\phi",
+     "meaning": "power factor"
+    },
+    {
+     "symbol": "X",
+     "meaning": "net reactance"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "In a series LCR circuit one current flows through everything, so the element voltages add as phasors: $V_R$ in phase with the current, $V_L$ $90^\\circ$ ahead, $V_C$ $90^\\circ$ behind, with $V_L$ and $V_C$ antiparallel. Hence $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ and $\\tan\\phi = (X_L - X_C)/R$; the sign of $X_L - X_C$ decides whether the circuit is inductive or capacitive.",
+     "source": 1
+    },
+    {
+     "text": "The relation $V = IZ$ holds for peak values and equally for rms values, because both scale by the same $1/\\sqrt{2}$. But the instantaneous voltages are what add algebraically at each instant: $v = v_R + v_L + v_C$ at every moment, while the amplitudes combine only as phasors.",
+     "source": 3
+    },
+    {
+     "text": "Average power is dissipated only in the resistor: $P_{avg} = V_{rms} I_{rms}\\cos\\phi = I_{rms}^2 R$, where $\\cos\\phi$ is the power factor. For any segment of a circuit with impedance $Z = |Z|\\angle\\phi$, the power factor is simply $\\cos\\phi = R/|Z|$ — the resistance over the impedance magnitude.",
+     "source": 4
+    },
+    {
+     "text": "As the driving frequency varies, the circuit changes character: at very low frequencies the capacitive reactance dominates and the circuit is capacitive (current leads by nearly $90^\\circ$); at very high frequencies the inductive reactance dominates and the circuit is inductive. Between them, impedance passes through its minimum where $X_L = X_C$.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "In a series LCR circuit one current flows through everything, so the element voltages add as phasors: $V_R$ in phase with the current, $V_L$ $90^\\circ$ ahead, $V_C$ $90^\\circ$ behind, with $V_L$ and $V_C$ antiparallel. Hence $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ and $\\tan\\phi = (X_L - X_C)/R$; the sign of $X_L - X_C$ decides whether the circuit is inductive or capacitive.",
+     "marks": [
+      "add as phasors",
+      "inductive or capacitive"
+     ],
+     "page": 20,
+     "figures": [
+      {
+       "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p20_1.png",
+       "alt": "Notes diagram — The Series LCR Circuit and AC Power",
+       "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.20",
+       "page": 20
+      }
+     ]
+    },
+    {
+     "text": "The relation $V = IZ$ holds for peak values and equally for rms values, because both scale by the same $1/\\sqrt{2}$. But the instantaneous voltages are what add algebraically at each instant: $v = v_R + v_L + v_C$ at every moment, while the amplitudes combine only as phasors.",
+     "marks": [
+      "holds for peak values",
+      "rms values"
+     ],
+     "page": 22
+    },
+    {
+     "text": "Average power is dissipated only in the resistor: $P_{avg} = V_{rms} I_{rms}\\cos\\phi = I_{rms}^2 R$, where $\\cos\\phi$ is the power factor. For any segment of a circuit with impedance $Z = |Z|\\angle\\phi$, the power factor is simply $\\cos\\phi = R/|Z|$ — the resistance over the impedance magnitude.",
+     "marks": [
+      "only in the resistor",
+      "power factor"
+     ],
+     "page": 23,
+     "figures": [
+      {
+       "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p23_1.png",
+       "alt": "Notes diagram — The Series LCR Circuit and AC Power",
+       "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.23",
+       "page": 23
+      }
+     ]
+    },
+    {
+     "text": "As the driving frequency varies, the circuit changes character: at very low frequencies the capacitive reactance dominates and the circuit is capacitive (current leads by nearly $90^\\circ$); at very high frequencies the inductive reactance dominates and the circuit is inductive. Between them, impedance passes through its minimum where $X_L = X_C$.",
+     "marks": [
+      "capacitive",
+      "inductive",
+      "minimum"
+     ],
+     "page": 24
+    }
+   ],
+   "callout": {
+    "title": "Series LCR at a Glance",
+    "lines": [
+     "Voltages add as phasors, never as plain numbers",
+     "Z = √(R² + (X_L − X_C)²), tan φ = (X_L − X_C)/R",
+     "Power is spent in R alone: P = V_rms I_rms cos φ"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Graphs of source voltage and current versus time given for a series RLC circuit",
+     "move": "Whichever curve peaks first leads; read the phase from the value at t = 0 (half the peak means 30°), form Z̃ = Ṽ/Ĩ in polar form — its real part is R, its imaginary part is X_L − X_C — and get power from P = V_rms I_rms cos φ.",
+     "page": 40
+    },
+    {
+     "pattern": "Parallel branches with branch currents (or total current) given; find source voltage, total current or power factor",
+     "move": "For parallel circuits add current phasors, for series add voltage phasors: combine branch impedances as Z̃ = (Σ 1/Z̃_k)⁻¹ and read cos φ off the combined Z̃ = R + jX; a negative imaginary part means the current leads (capacitive).",
+     "page": 43
+    }
+   ],
+   "remember": [
+    "Amplitudes never add arithmetically: V ≠ V_L + V_R + V_C — instantaneous voltages add algebraically, amplitudes add only as phasors (page 23).",
+    "Do not mix peak and rms: V = IZ holds for both sets, but V_rms = V₀/√2 and i_rms = i_max/√2 must be applied consistently (page 22)."
+   ],
+   "subject": "Physics",
+   "topic": "The Series LCR Circuit and AC Power",
+   "title": "One current, three phasor voltages — and only the resistor spends power",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+   "bankTopic": "AC Circuits and Power in AC Circuits",
+   "pyqs": [
+    {
+     "qid": "ml7su4y4",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7z6q8v",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnrr9to7",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhsqf",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp63n1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdsr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7v1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j947",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ej4rlu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnutv2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ghxmda",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgeik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0eux0p",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg5jie1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd2r5a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpsrwh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd7vbge",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflvkm7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl0864",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl8966",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco8e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luz2u3rd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2umql",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vxltl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vy1s1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es39u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve9g6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaqd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gst30",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3ofn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rcl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s20yo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29eno",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc57cv4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i2g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpy8ybu",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldohdscu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpm229z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpng9k5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2rai3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsad6ef",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbiyqa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtzw3xk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldui18qn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldujqk2f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp0cep6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjkmq5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyf3l3z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zyj8b",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo77jpr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7gfpq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqv7t89",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiq56yz",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547cca4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54x17ph",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m1te8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56a70y8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56afv0x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qnm6k",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d6736",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59p78c8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59qaaf0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5aknwm4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbu66y",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3toi9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4iiyq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w325pc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dyqydu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f4u1ke",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmfkts",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6go8ch7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p51yr7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgzf86",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpnqvvj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqcms4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqbc8pz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqf6xhj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krstzh54",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsv7oe0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw8vbh1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwcgvnw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryx1618",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks17s7bk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktabwe96",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbriwma",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfodray",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth5cv9x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqyc7e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudwt78p",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "8OGOKavxUO7OfLwZaI1klt2p82o",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8vt2YCngI2nQxFRMNo1klukf8rq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LQAcqTOc0HtLHUGrvo1kmkalj6z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "MPaJt6x2pBRCtKDVY91kmj28zdc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SqC8mex5Z0YEMvwrZ81kltjmg8c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "VF3xHLQMu4uzx3s5Dr1kmkrhkv9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "XypluqVNzJh3Dh6K3o1klroxzmw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "azQBwvklhqtxqqn4pP1kltha5wu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "drcpQeI6nE0zuYmBRD1kmlvm9lc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "gQhRMzmtxQbTm9HQHU1kmkrijd1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hF94OJCRU38FHo9ewG1klrx1qb1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "nH2aE2MWNH3oD5egKk1klrymbpp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rZe3uUOxwxTFT9b0EE1klrz9r98",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "sllZCVBCjsoJIpQFaK1kmhpj37e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ssDfoVbytyEM2abSbb1klt249qz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "44MzeCC1nuPxzqf3q5jgy2xukf15pezu",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VEEt9YXhR16lconjbojgy2xukexwg41v",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "daWQCwZz5379riDFnM7k9k2k5dolaqg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ftYWCKEbBX1ANDU6Gijgy2xukg0kk5t5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qefVorS2uEXC7q9z647k9k2k5l5yars",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HUVQ6DDsSGbrT6U5Fs08q",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SxYBTBePrEFrTUvxCfLI5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kOvprkYFwIeXUlt3fP03J",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "qfDj6DNEGPaAx4oS19SbE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "wfr9c3vxd7eO8KhD",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "wwtanXWySkKGKkJvWaaD7",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "h17MQANUOWM7bVSn9Bq9s",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3wobvu",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l22w6vpm",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfejkq",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfj7op",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "qbVVQJ5xx7tlSAN0",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31cqjjx",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4mcdoxg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "thulUeTMEHlNKBZ2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4es9en",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg839iud",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq5ri",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "YEww4HpdQL4O8otA",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "iLTAg7jdqZg8KmtF",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "uRbFUgJGpog2DiZu",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "SmqZd8MnGBgCzzBp",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "lydY8ehUtKC26aZ0",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "oi26w9o1iXOCTXgv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Resonance, Bandwidth and Quality Factor": {
+   "chapter": "Alternating Current",
+   "covered": true,
+   "given": "Physics · Alternating Current",
+   "find": "At ω₀ the reactances cancel; R decides how sharp the peak is, never where it sits",
+   "sources": [
+    {
+     "n": 1,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 2,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/26.png"
+    },
+    {
+     "n": 3,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/28.png"
+    },
+    {
+     "n": 4,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/29.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\omega_0 = \\frac{1}{\\sqrt{LC}}, \\qquad I_{res} = I_{max} = \\frac{V}{R}",
+     "label": "Series resonance: frequency and current (Z = R, cos φ = 1)",
+     "source": 1
+    },
+    {
+     "tex": "Q = \\frac{\\omega_0}{\\Delta\\omega} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\qquad \\Delta\\omega = \\frac{R}{L}",
+     "label": "Quality factor and bandwidth",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\Delta\\omega",
+     "meaning": "bandwidth between half-power frequencies"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "At resonance $X_L = X_C$, so $\\tilde{Z}$ is purely real, $Z = R$, the current is maximum and in phase with the source, and the average power is maximum too. In general, resonance in an AC circuit means that $Z$ is real. $R$ never shifts $\\omega_0 = 1/\\sqrt{LC}$.",
+     "source": 1
+    },
+    {
+     "text": "The half-power frequencies are where the average power falls to half its resonant value: the current there is $I_{max}/\\sqrt{2}$, which requires the impedance magnitude to rise to $\\sqrt{2}R$. Solving gives the two half-power angular frequencies, whose geometric mean is $\\omega_0$ — power at $\\omega_0/\\eta$ and at $\\eta\\,\\omega_0$ is the same.",
+     "source": 1
+    },
+    {
+     "text": "The difference of the half-power angular frequencies is the bandwidth, $\\Delta\\omega = R/L$. When $R$ is small the half-power frequencies sit nearly symmetrically about $\\omega_0$, at $\\omega_0 \\pm R/2L$.",
+     "source": 2
+    },
+    {
+     "text": "The quality factor $Q = \\omega_0/\\Delta\\omega = \\frac{1}{R}\\sqrt{L/C}$ measures the sharpness of the resonance peak: the larger $Q$, the sharper the peak. $Q$ is dimensionless, while $\\Delta\\omega = R/L$ carries dimensions of frequency. Resistance sets the bandwidth and hence $Q$ — it never moves $\\omega_0$.",
+     "source": 2
+    },
+    {
+     "text": "Resonance in a parallel circuit behaves oppositely to the series case: it minimises the source current (and maximises the impedance) instead of maximising the current.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "At resonance $X_L = X_C$, so $\\tilde{Z}$ is purely real, $Z = R$, the current is maximum and in phase with the source, and the average power is maximum too. In general, resonance in an AC circuit means that $Z$ is real. $R$ never shifts $\\omega_0 = 1/\\sqrt{LC}$.",
+     "marks": [
+      "purely real",
+      "maximum"
+     ],
+     "page": 25
+    },
+    {
+     "text": "The half-power frequencies are where the average power falls to half its resonant value: the current there is $I_{max}/\\sqrt{2}$, which requires the impedance magnitude to rise to $\\sqrt{2}R$. Solving gives the two half-power angular frequencies, whose geometric mean is $\\omega_0$ — power at $\\omega_0/\\eta$ and at $\\eta\\,\\omega_0$ is the same.",
+     "marks": [
+      "half-power frequencies",
+      "geometric mean"
+     ],
+     "page": 25,
+     "figures": [
+      {
+       "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p25_1.png",
+       "alt": "Notes diagram — Resonance, Bandwidth and Quality Factor",
+       "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.25",
+       "page": 25
+      }
+     ]
+    },
+    {
+     "text": "The difference of the half-power angular frequencies is the bandwidth, $\\Delta\\omega = R/L$. When $R$ is small the half-power frequencies sit nearly symmetrically about $\\omega_0$, at $\\omega_0 \\pm R/2L$.",
+     "marks": [
+      "bandwidth",
+      "$\\Delta\\omega = R/L$"
+     ],
+     "page": 26
+    },
+    {
+     "text": "The quality factor $Q = \\omega_0/\\Delta\\omega = \\frac{1}{R}\\sqrt{L/C}$ measures the sharpness of the resonance peak: the larger $Q$, the sharper the peak. $Q$ is dimensionless, while $\\Delta\\omega = R/L$ carries dimensions of frequency. Resistance sets the bandwidth and hence $Q$ — it never moves $\\omega_0$.",
+     "marks": [
+      "quality factor",
+      "sharpness"
+     ],
+     "page": 26
+    },
+    {
+     "text": "Resonance in a parallel circuit behaves oppositely to the series case: it minimises the source current (and maximises the impedance) instead of maximising the current.",
+     "marks": [
+      "minimises the source current"
+     ],
+     "page": 29
+    }
+   ],
+   "callout": {
+    "title": "Resonance Numbers",
+    "lines": [
+     "ω₀ = 1/√(LC) — R cannot move it",
+     "Half power: I = I_max/√2, |Z| = √2 R, and ω₀ = √(ω₁ω₂)",
+     "Bandwidth Δω = R/L; Q = ω₀/Δω = (1/R)√(L/C)"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Current is maximum at one frequency, or equal at two frequencies ω₀/η and ηω₀, and a component value is missing",
+     "move": "Equal currents mean equal impedances, so resonance sits at the geometric mean, ω₀ = √(ω₁ω₂) = 1/√(LC); set Z(ω₁) = Z(ω₂) or use the current ratio to fix Z/R, then solve for L or C.",
+     "page": 28
+    }
+   ],
+   "remember": [
+    "Resonance in a parallel circuit minimises the source current — the opposite of the series case (page 29).",
+    "Doubling R halves Q and doubles the bandwidth but leaves ω₀ exactly where it was."
+   ],
+   "subject": "Physics",
+   "topic": "Resonance, Bandwidth and Quality Factor",
+   "title": "At ω₀ the reactances cancel; R decides how sharp the peak is, never where it sits",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+   "bankTopic": "Quality Factor",
+   "pyqs": [
+    {
+     "qid": "1ldyemcnl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyr6n5v",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "gIZPhIbsx762wdakI71klriw8n1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "rqaFZ6jbWJ8liGdw1Djgy2xukfrpjmiy",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "rdKd8e6bBqQc6MiC",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Transformers": {
+   "chapter": "Alternating Current",
+   "covered": true,
+   "given": "Physics · Alternating Current",
+   "find": "Turns ratio sets the voltages; energy conservation sets the currents",
+   "sources": [
+    {
+     "n": 1,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 2,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 3,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/31.png"
+    },
+    {
+     "n": 4,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/35.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{V_P}{V_S} = \\frac{N_P}{N_S}, \\qquad \\frac{I_P}{I_S} = \\frac{N_S}{N_P}",
+     "label": "Ideal transformer: voltage and current ratios",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "N_P, N_S",
+     "meaning": "turns in primary and secondary coils"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A transformer increases or decreases the voltage at which power is supplied. It consists of two coils wound on a ferromagnetic core; the core increases the magnetic field several times and ensures that the flux per turn is nearly the same for the primary and secondary coils.",
+     "source": 1
+    },
+    {
+     "text": "Since the voltage across a coil is proportional to its flux linkage, and flux linkage is proportional to the number of turns, the primary and secondary voltages stand in the turns ratio $V_P/V_S = N_P/N_S$. In an ideal transformer there is no energy loss, so energy conservation gives $V_P I_P = V_S I_S$ — the currents stand in the inverse turns ratio. The quantity $V_P/I_P$ acts as an effective resistance as seen by the primary.",
+     "source": 2
+    },
+    {
+     "text": "A real transformer has losses: copper losses ($i^2R$ heating in the windings, which do have finite resistance), iron losses (heat from eddy currents driven by the alternating field in the core), flux leakage (field lines escaping into the surrounding space), and hysteresis and humming losses. Efficiency is the output power over the input power, with the losses subtracted.",
+     "source": 2
+    },
+    {
+     "text": "If $N_S > N_P$ the transformer steps up, if $N_S < N_P$ it steps down, and if $N_S = N_P$ it is an isolator. To reduce iron losses the core is made of laminated sheets rather than a single solid block — the laminations limit the paths available for eddy currents.",
+     "source": 3
+    },
+    {
+     "text": "Long-distance transmission is done at very high voltage for one reason: at fixed delivered power, raising the voltage lowers the line current, and the line loss $I^2R$ and the voltage drop $IR$ along the line fall with it. A step-up transformer at the plant and a step-down near the consumer make the saving possible.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A transformer increases or decreases the voltage at which power is supplied. It consists of two coils wound on a ferromagnetic core; the core increases the magnetic field several times and ensures that the flux per turn is nearly the same for the primary and secondary coils.",
+     "marks": [
+      "ferromagnetic core",
+      "flux per turn is nearly the same"
+     ],
+     "page": 29
+    },
+    {
+     "text": "Since the voltage across a coil is proportional to its flux linkage, and flux linkage is proportional to the number of turns, the primary and secondary voltages stand in the turns ratio $V_P/V_S = N_P/N_S$. In an ideal transformer there is no energy loss, so energy conservation gives $V_P I_P = V_S I_S$ — the currents stand in the inverse turns ratio. The quantity $V_P/I_P$ acts as an effective resistance as seen by the primary.",
+     "marks": [
+      "turns ratio",
+      "effective resistance"
+     ],
+     "page": 30
+    },
+    {
+     "text": "A real transformer has losses: copper losses ($i^2R$ heating in the windings, which do have finite resistance), iron losses (heat from eddy currents driven by the alternating field in the core), flux leakage (field lines escaping into the surrounding space), and hysteresis and humming losses. Efficiency is the output power over the input power, with the losses subtracted.",
+     "marks": [
+      "copper losses",
+      "iron losses",
+      "flux leakage"
+     ],
+     "page": 30
+    },
+    {
+     "text": "If $N_S > N_P$ the transformer steps up, if $N_S < N_P$ it steps down, and if $N_S = N_P$ it is an isolator. To reduce iron losses the core is made of laminated sheets rather than a single solid block — the laminations limit the paths available for eddy currents.",
+     "marks": [
+      "steps up",
+      "isolator",
+      "laminated sheets"
+     ],
+     "page": 31
+    },
+    {
+     "text": "Long-distance transmission is done at very high voltage for one reason: at fixed delivered power, raising the voltage lowers the line current, and the line loss $I^2R$ and the voltage drop $IR$ along the line fall with it. A step-up transformer at the plant and a step-down near the consumer make the saving possible.",
+     "marks": [
+      "very high voltage",
+      "line loss"
+     ],
+     "page": 35,
+     "figures": [
+      {
+       "src": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p35_1.png",
+       "alt": "Notes diagram — Transformers",
+       "title": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf · p.35",
+       "page": 35
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "Transformer Rules",
+    "lines": [
+     "V_P/V_S = N_P/N_S; I_P/I_S = N_S/N_P (ideal)",
+     "Step up: N_S > N_P; step down: N_S < N_P; equal turns: isolator",
+     "Laminated core → smaller eddy (iron) loss"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Power transmission: plant must deliver a stated power over a line of known resistance; required supply and step-up ratio asked",
+     "move": "Line current comes from the delivered power at the transmission voltage, I = P/V; line loss is I²R and the drop is IR; the plant must supply delivered power plus line loss, and the step-up must cover load voltage plus line drop.",
+     "page": 35
+    }
+   ],
+   "remember": [
+    "Copper loss lives in the windings (I²R), iron loss in the core (eddy currents) — laminating the core attacks only the iron loss."
+   ],
+   "subject": "Physics",
+   "topic": "Transformers",
+   "title": "Turns ratio sets the voltages; energy conservation sets the currents",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+   "bankTopic": "AC Generator and Transformer",
+   "pyqs": [
+    {
+     "qid": "1lsgcytzp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscp19dg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnybebc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldof1u9u",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh26dblz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw2z2d",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akkd0b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "8CPmBDixfWDFHXnbW51klriszba",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "bjXPIxd9tlzVZDL10y1kmipnmkp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "2kCrUXgD1yzCfozAGg18hoxe66ijvzt10aj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kPyJ0TmCbYPBMTmJgIOhO",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "XwJxzLYmUSZz6swhWBbPV",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nxysc9",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "miSvleiDv9GBrw0o",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "6Ec6OxBh8BJj2TNa",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "4607qdKnqCzVxh96",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

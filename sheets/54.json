@@ -1,0 +1,2478 @@
+{
+ "chapter": {
+  "chapter": "Magnetic Field",
+  "covered": true,
+  "given": "Physics · Magnetic Field",
+  "find": "One Current Element, Every Field",
+  "sources": [
+   {
+    "n": 1,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 7,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 9,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 10,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/15.png"
+   },
+   {
+    "n": 11,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/19.png"
+   },
+   {
+    "n": 12,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 13,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 14,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/30.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{i\\,d\\vec{l} \\times \\vec{r}}{r^3}",
+    "label": "Biot–Savart law: field of a current element",
+    "source": 1
+   },
+   {
+    "tex": "\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{q\\,\\vec{v} \\times \\vec{r}}{r^3}",
+    "label": "Field of a moving point charge",
+    "source": 3
+   },
+   {
+    "tex": "\\vec{B} = \\frac{\\vec{v} \\times \\vec{E}}{c^2}",
+    "label": "Field of a moving charge or translating charged body from its known electric field ($v \\ll c$)",
+    "source": 4
+   },
+   {
+    "tex": "B = \\frac{\\mu_0 i}{4\\pi R} \\left[ \\sin\\alpha + \\sin\\beta \\right]",
+    "label": "Finite line segment; $\\alpha, \\beta$ signed angles from the perpendicular",
+    "source": 5
+   },
+   {
+    "tex": "B = \\frac{\\mu_0 I}{2\\pi R}",
+    "label": "Infinite wire; for a semi-infinite wire it is half of this, $\\mu_0 I/4\\pi R$",
+    "source": 6
+   },
+   {
+    "tex": "B = \\frac{\\mu_0 i \\theta}{4\\pi R}",
+    "label": "Arc at its centre of curvature; full loop ($\\theta = 2\\pi$) gives $\\mu_0 i/2R$",
+    "source": 7
+   },
+   {
+    "tex": "B = \\frac{\\mu_0 i}{2} \\cdot \\frac{R^2}{(z^2 + R^2)^{3/2}}",
+    "label": "On the axis of a circular loop, distance $z$ from its centre (multiply by $N$ for $N$ turns)",
+    "source": 7
+   },
+   {
+    "tex": "B = \\frac{\\mu_0 n i}{2} \\left[ \\sin\\alpha + \\sin\\beta \\right]",
+    "label": "On the axis of a finite solenoid; well inside a long one $\\alpha = \\beta = 90^\\circ$ and $B = \\mu_0 n i$, at the end face $B = \\mu_0 n i/2$",
+    "source": 9
+   },
+   {
+    "tex": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}",
+    "label": "Ampere's law: circulation equals $\\mu_0$ times the signed enclosed current",
+    "source": 11
+   },
+   {
+    "tex": "B = \\frac{\\mu_0 J r}{2} \\quad (r < R), \\qquad B = \\frac{\\mu_0 J R^2}{2r} \\quad (r > R)",
+    "label": "Solid cylindrical conductor with uniform current density $J$: linear inside, $1/r$ outside, maximum at the surface",
+    "source": 12
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\mu_0",
+    "meaning": "permeability of free space, $4\\pi \\times 10^{-7}$ Tm/A"
+   },
+   {
+    "symbol": "i\\,d\\vec{l}",
+    "meaning": "current element, directed along local current flow"
+   },
+   {
+    "symbol": "\\vec{v}",
+    "meaning": "its velocity"
+   },
+   {
+    "symbol": "q",
+    "meaning": "moving charge"
+   },
+   {
+    "symbol": "\\vec{E}",
+    "meaning": "electric field produced by the charge at the same point"
+   },
+   {
+    "symbol": "c",
+    "meaning": "speed of light, $1/\\sqrt{\\mu_0 \\epsilon_0}$"
+   },
+   {
+    "symbol": "R",
+    "meaning": "perpendicular distance of the point from the wire"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "angle subtended by the arc, in radians"
+   },
+   {
+    "symbol": "n",
+    "meaning": "turns per unit length"
+   },
+   {
+    "symbol": "i_{enc}",
+    "meaning": "current enclosed by the directed loop, signed by the right-hand rule"
+   },
+   {
+    "symbol": "J",
+    "meaning": "current density"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Everything starts from one current element: $d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{i\\,d\\vec{l} \\times \\vec{r}}{r^3}$. Every field in the chapter — wire, arc, loop, solenoid — is this integrated or superposed, never a new law.",
+    "source": 1
+   },
+   {
+    "text": "A current element's field lines are concentric closed circles, so net magnetic flux through any closed surface is zero: $\\oint \\vec{B} \\cdot d\\vec{S} = 0$, i.e. $\\vec{\\nabla} \\cdot \\vec{B} = 0$. Magnetic monopoles do not exist; field lines never end.",
+    "source": 2
+   },
+   {
+    "text": "A moving charge is a current element: $\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{q\\,\\vec{v} \\times \\vec{r}}{r^3}$, zero along the line of motion. If the charge's electric field is known, skip Biot–Savart: $\\vec{B} = (\\vec{v} \\times \\vec{E})/c^2$ — this also works for a whole translating charged body.",
+    "source": 3
+   },
+   {
+    "text": "The standard results are one integration each: finite segment $\\to$ infinite wire, arc $\\to$ full loop, loop axis $\\to$ point dipole. Far away a loop is a magnetic dipole with $\\vec{B}_a = \\frac{\\mu_0}{4\\pi} \\frac{2\\vec{m}}{r^3}$ on the axis and half that, reversed, at the equator — an exact parallel of the electric dipole, with $\\vec{\\tau} = \\vec{m} \\times \\vec{B}$ and $U = -\\vec{m} \\cdot \\vec{B}$.",
+    "source": 8
+   },
+   {
+    "text": "Ampere's law trades integration for symmetry: $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}$. Only enclosed current counts — currents outside the loop contribute nothing to the circulation. With a well-chosen Amperian loop it gives the cylinder, solenoid, toroid and current sheet in a few lines.",
+    "source": 11
+   }
+  ],
+  "core": [
+   {
+    "text": "Everything starts from one current element: $d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{i\\,d\\vec{l} \\times \\vec{r}}{r^3}$. Every field in the chapter — wire, arc, loop, solenoid — is this integrated or superposed, never a new law.",
+    "marks": [
+     "one current element",
+     "integrated or superposed"
+    ],
+    "page": 1
+   },
+   {
+    "text": "A current element's field lines are concentric closed circles, so net magnetic flux through any closed surface is zero: $\\oint \\vec{B} \\cdot d\\vec{S} = 0$, i.e. $\\vec{\\nabla} \\cdot \\vec{B} = 0$. Magnetic monopoles do not exist; field lines never end.",
+    "marks": [
+     "closed circles",
+     "Magnetic monopoles do not exist"
+    ],
+    "page": 2,
+    "figures": [
+     {
+      "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p2_1.png",
+      "alt": "Notes diagram — Biot-Savart and Ampere's Law",
+      "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.2",
+      "page": 2
+     }
+    ]
+   },
+   {
+    "text": "A moving charge is a current element: $\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{q\\,\\vec{v} \\times \\vec{r}}{r^3}$, zero along the line of motion. If the charge's electric field is known, skip Biot–Savart: $\\vec{B} = (\\vec{v} \\times \\vec{E})/c^2$ — this also works for a whole translating charged body.",
+    "marks": [
+     "A moving charge is a current element",
+     "$\\vec{B} = (\\vec{v} \\times \\vec{E})/c^2$"
+    ],
+    "page": 3
+   },
+   {
+    "text": "The standard results are one integration each: finite segment $\\to$ infinite wire, arc $\\to$ full loop, loop axis $\\to$ point dipole. Far away a loop is a magnetic dipole with $\\vec{B}_a = \\frac{\\mu_0}{4\\pi} \\frac{2\\vec{m}}{r^3}$ on the axis and half that, reversed, at the equator — an exact parallel of the electric dipole, with $\\vec{\\tau} = \\vec{m} \\times \\vec{B}$ and $U = -\\vec{m} \\cdot \\vec{B}$.",
+    "marks": [
+     "point dipole",
+     "exact parallel of the electric dipole"
+    ],
+    "page": 11,
+    "figures": [
+     {
+      "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p11_1.png",
+      "alt": "Notes diagram — Biot-Savart and Ampere's Law",
+      "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.11",
+      "page": 11
+     }
+    ]
+   },
+   {
+    "text": "Ampere's law trades integration for symmetry: $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}$. Only enclosed current counts — currents outside the loop contribute nothing to the circulation. With a well-chosen Amperian loop it gives the cylinder, solenoid, toroid and current sheet in a few lines.",
+    "marks": [
+     "Only enclosed current counts",
+     "Amperian loop"
+    ],
+    "page": 19
+   }
+  ],
+  "callout": {
+   "lines": [
+    "$\\alpha$ and $\\beta$ are signed, measured from the perpendicular to the conductor",
+    "$\\alpha$ along the current, $\\beta$ against it — the same signed pair runs both the line segment and the solenoid"
+   ],
+   "title": "Signed Angles"
+  },
+  "patterns": [
+   {
+    "pattern": "Current enters a regular polygon frame (equal side resistances) at one vertex and leaves at another; field at the centre",
+    "move": "Superpose two tap patterns — in at one vertex, out $I/n$ at every vertex, and the mirror — mirror-image branches carry equal currents and cancel at the centre, entry/exit lines pass through it: net field zero. Same for any regular polygon, even a circle with radial entry and exit",
+    "page": 7
+   },
+   {
+    "pattern": "A bent wire made of straight parts and circular arcs; field at a marked point (often the arc's centre)",
+    "move": "Split into pieces and add vectorially: each arc contributes $\\frac{\\mu_0 i}{2R} \\times \\frac{\\theta}{2\\pi}$, each straight segment $\\frac{\\mu_0 i}{4\\pi R}[\\sin\\alpha + \\sin\\beta]$, directions from the right-hand thumb rule",
+    "page": 13
+   },
+   {
+    "pattern": "Field inside or outside a thick wire of uniform current density",
+    "move": "Take a circular Amperian loop about the axis: inside, only the fraction $J \\pi r^2$ is enclosed so $B \\propto r$; outside, the whole current is enclosed so $B \\propto 1/r$; the two meet at the surface, where $B$ is maximum",
+    "page": 20
+   },
+   {
+    "pattern": "A cylindrical cavity cut off-axis inside a current-carrying cylinder; field inside the cavity",
+    "move": "Model the cavity as superposition of $+\\vec{J}$ (full cylinder) and $-\\vec{J}$ (cavity cylinder): $\\vec{B} = \\frac{\\mu_0}{2} \\vec{J} \\times \\vec{l}$, uniform everywhere inside the cavity, where $\\vec{l}$ joins the two axes",
+    "page": 21
+   },
+   {
+    "pattern": "A flat spiral of $N$ tight turns between radii $a$ and $b$; field at the centre",
+    "move": "Turns per unit thickness are $N/(b-a)$; take a ring element of thickness $dr$ at radius $r$, use the loop-centre field $\\mu_0 i/2r$ for it, and integrate: $B = \\frac{\\mu_0 N I}{2(b-a)} \\ln(b/a)$",
+    "page": 15
+   },
+   {
+    "pattern": "$\\int \\vec{B} \\cdot d\\vec{l}$ asked along an awkward open path, e.g. the full axis of a current loop from $-\\infty$ to $+\\infty$",
+    "move": "Use reciprocity: swap the roles — send the same current down an infinite wire on that path and read the integral as the circulation around the loop, so Ampere's law gives $\\mu_0 I$ directly, for any such threading path",
+    "page": 30
+   }
+  ],
+  "remember": [
+   "$\\alpha$ and $\\beta$ are signed: a segment on the 'wrong' side of the perpendicular enters with a negative angle — dropping the sign flips a term (pages 6, 13).",
+   "A point on the extension of the wire itself has $B = 0$ — every current element gives zero there (page 6).",
+   "Semi-infinite wire is exactly half the infinite wire, $\\mu_0 I/4\\pi R$ — do not quote $\\mu_0 I/2\\pi R$ for it (page 7).",
+   "In Ampere's law the sign of an enclosed current is set by its angle with the loop's directed area normal (acute = positive); currents outside the loop add nothing to the circulation (pages 18–19).",
+   "Inside an infinite solenoid $B = \\mu_0 n i$ everywhere and zero outside, but at the end face it drops to exactly half, $\\mu_0 n i/2$ (page 23)."
+  ],
+  "subject": "Physics",
+  "topic": "Biot-Savart and Ampere's Law",
+  "title": "One Current Element, Every Field",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Biot–Savart Law and Gauss's Law for Magnetism",
+    "title": "One current element, integrated or superposed, makes every field in the chapter",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 70
+   },
+   {
+    "name": "Magnetic Field of a Moving Charge",
+    "title": "A moving charge is a current element — and if you know its E, you already know its B",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 4
+   },
+   {
+    "name": "Fields of Wires, Arcs, Loops and Solenoids",
+    "title": "Every standard field is one Biot–Savart integration with signed angles",
+    "counts": {
+     "core": 6,
+     "formulas": 5,
+     "patterns": 3,
+     "remember": 3
+    },
+    "pyqCount": 70
+   },
+   {
+    "name": "Ampere's Circuital Law",
+    "title": "Circulation counts only the current a loop encloses — and only its sign matters",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 12
+   },
+   {
+    "name": "Ampere's Law at Work: Cylinder, Solenoid, Toroid and Current Sheet",
+    "title": "With symmetry, one Amperian loop replaces every Biot–Savart integral",
+    "counts": {
+     "core": 6,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 12
+   },
+   {
+    "name": "Differential Ampere's Law, Reciprocity and Magnetic Pressure",
+    "title": "The same law in local form — and two tricks that turn hard integrals into one-liners",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 12
+   }
+  ]
+ },
+ "topics": {
+  "Biot–Savart Law and Gauss's Law for Magnetism": {
+   "chapter": "Magnetic Field",
+   "covered": true,
+   "given": "Physics · Magnetic Field",
+   "find": "One current element, integrated or superposed, makes every field in the chapter",
+   "sources": [
+    {
+     "n": 1,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/2.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{i\\,d\\vec{l} \\times \\vec{r}}{r^3}",
+     "label": "Biot–Savart law: field of a current element",
+     "source": 1
+    },
+    {
+     "tex": "\\oint \\vec{B} \\cdot d\\vec{S} = 0",
+     "label": "Gauss's law for magnetism: net flux through any closed surface is zero",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\mu_0",
+     "meaning": "permeability of free space, $4\\pi \\times 10^{-7}$ Tm/A"
+    },
+    {
+     "symbol": "i\\,d\\vec{l}",
+     "meaning": "current element, directed along local current flow"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Everything starts from one current element: $d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{i\\,d\\vec{l} \\times \\vec{r}}{r^3}$, where the current element $i\\,d\\vec{l}$ is a directed vector along the local current flow (opposite to the electron drift). Every field in the chapter — wire, arc, loop, solenoid — is this integrated or superposed, never a new law. Here $\\mu_0 = 4\\pi \\times 10^{-7}$ Tm/A is the permeability of free space.",
+     "source": 1
+    },
+    {
+     "text": "A current element produces a tangential magnetic field pattern in the form of concentric circles, so its field lines form closed lines. If we draw a Gaussian surface in space, every field line entering it must also leave it, so the net magnetic flux through the surface due to a current element is zero.",
+     "source": 1
+    },
+    {
+     "text": "Since any configuration of currents is composed of current elements, the result holds for arbitrary currents: the net magnetic flux through any closed surface is always zero, $\\oint \\vec{B} \\cdot d\\vec{S} = 0$. This is Gauss's law for magnetism, one of Maxwell's fundamental equations. It also proves that magnetic field lines always form closed loops — a line with an end could be trapped inside a small Gaussian surface and give non-zero flux.",
+     "source": 2
+    },
+    {
+     "text": "Applying Gauss's law to a small cuboid and shrinking it gives the differential form $\\vec{\\nabla} \\cdot \\vec{B} = 0$: the divergence of $\\vec B$ vanishes everywhere. Magnetic monopoles do not exist; field lines never end.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Everything starts from one current element: $d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{i\\,d\\vec{l} \\times \\vec{r}}{r^3}$, where the current element $i\\,d\\vec{l}$ is a directed vector along the local current flow (opposite to the electron drift). Every field in the chapter — wire, arc, loop, solenoid — is this integrated or superposed, never a new law. Here $\\mu_0 = 4\\pi \\times 10^{-7}$ Tm/A is the permeability of free space.",
+     "marks": [
+      "one current element",
+      "integrated or superposed"
+     ],
+     "page": 1
+    },
+    {
+     "text": "A current element produces a tangential magnetic field pattern in the form of concentric circles, so its field lines form closed lines. If we draw a Gaussian surface in space, every field line entering it must also leave it, so the net magnetic flux through the surface due to a current element is zero.",
+     "marks": [
+      "concentric circles",
+      "closed lines"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Biot–Savart Law and Gauss's Law for Magnetism",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "Since any configuration of currents is composed of current elements, the result holds for arbitrary currents: the net magnetic flux through any closed surface is always zero, $\\oint \\vec{B} \\cdot d\\vec{S} = 0$. This is Gauss's law for magnetism, one of Maxwell's fundamental equations. It also proves that magnetic field lines always form closed loops — a line with an end could be trapped inside a small Gaussian surface and give non-zero flux.",
+     "marks": [
+      "Gauss's law for magnetism",
+      "closed loops"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Biot–Savart Law and Gauss's Law for Magnetism",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "Applying Gauss's law to a small cuboid and shrinking it gives the differential form $\\vec{\\nabla} \\cdot \\vec{B} = 0$: the divergence of $\\vec B$ vanishes everywhere. Magnetic monopoles do not exist; field lines never end.",
+     "marks": [
+      "$\\vec{\\nabla} \\cdot \\vec{B} = 0$",
+      "Magnetic monopoles do not exist"
+     ],
+     "page": 2
+    }
+   ],
+   "callout": {
+    "title": "Why Monopoles Cannot Exist",
+    "lines": [
+     "Field lines of every current element are closed circles",
+     "So flux in = flux out for any closed surface: ∮ B · dS = 0",
+     "A monopole would be a field line ending — Gauss's law forbids it"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Field of an arbitrary current configuration at a point",
+     "move": "Break the configuration into current elements, write dB for each from Biot–Savart, and superpose — integrating where the geometry is continuous.",
+     "page": 1
+    }
+   ],
+   "remember": [
+    "Magnetic monopoles do not exist: ∮ B · dS = 0 for every closed surface, however the currents inside are arranged."
+   ],
+   "subject": "Physics",
+   "topic": "Biot–Savart Law and Gauss's Law for Magnetism",
+   "title": "One current element, integrated or superposed, makes every field in the chapter",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+   "bankTopic": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+   "pyqs": [
+    {
+     "qid": "ml7sj673",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p5kv",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrktpsu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qkgtjp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rjz7x8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6kg1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdwc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dfw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnfepu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunofb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuro2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg6z8kk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgdo9b3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4j6we",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lscq0w1e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8hit8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblkiz1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es35t",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc58ehc",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxffrw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldof7otr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsanxdr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsogf9h",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspgpze",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtzpc2e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduh5pkk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwqnmpd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldydj6mi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvsbrve",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyrcozl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh24yfpg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25y0ny",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo6x4hj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvqyva",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569abkd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59p3xqc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4bmf5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2hdwb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmluyc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nso1d9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p68h3j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks18e29k",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta8799v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfn5nqx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth2q1zt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjmzsh5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmqdiqv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dmhKqMoSYyM95CbNG31kmj1zx26",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "njNUpnV0KZlgCj0CJD1kmkaazbt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "vytOi1aoyfyBo1hwSq1kmkr3o48",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "yQxQFbjWuaPDxeGEri1klrx359q",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ym8Ufjf4ERdX6s42Ajgy2xuketzv183",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VcReOlDT8osNmmOyLc7k9k2k5hhaa55",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "gHQvNc1ZLPP8aXrrRLjgy2xukf24nnfz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0GXgqSiobvpcWL9JF4Px4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TJteEvhVtRYzb5bZbW3rsa0w2w9jwzjyd8u",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YKGpulYXgSS9JYnYG4u3d",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "i7RjAPQQbWR7YrMMlf3rsa0w2w9jx3dntoy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "mM0giEihQWvSvTKLwfV4X",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ue0ZrEiwYks1ZfPOGqhdW",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xYDEspQh1XCXovpIlS3rsa0w2w9jx7ipya8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "iOVtqRFyzIOL0auuW4PAO",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "liSnQLs1rbNsiHJs",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "tW4AspHuiLFEFKSKBMl8v",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "r83EucwoXDFQfFmh",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "e34tGaWytOB3jjc1",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "XGHTDADGHf20gLhp",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "aMzGAKu0xbErsKMz",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "WD0q2YvOYRHe34OB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "WlHhKqTXJQRnMjVA",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Magnetic Field of a Moving Charge": {
+   "chapter": "Magnetic Field",
+   "covered": true,
+   "given": "Physics · Magnetic Field",
+   "find": "A moving charge is a current element — and if you know its E, you already know its B",
+   "sources": [
+    {
+     "n": 1,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{q\\,\\vec{v} \\times \\vec{r}}{r^3}",
+     "label": "Field of a moving point charge",
+     "source": 1
+    },
+    {
+     "tex": "\\vec{B} = \\frac{\\vec{v} \\times \\vec{E}}{c^2}",
+     "label": "Field of a moving charge or translating charged body from its known electric field (v much less than c)",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\vec{v}",
+     "meaning": "its velocity"
+    },
+    {
+     "symbol": "q",
+     "meaning": "moving charge"
+    },
+    {
+     "symbol": "\\vec{E}",
+     "meaning": "electric field produced by the charge at the same point"
+    },
+    {
+     "symbol": "c",
+     "meaning": "speed of light, $1/\\sqrt{\\mu_0 \\epsilon_0}$"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A moving charge is a current element: replacing the element's charge-times-drift by a single charge $q$ moving with velocity $\\vec v$ gives $\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{q\\,\\vec{v} \\times \\vec{r}}{r^3}$. Just as for a current element, the field lines are concentric circles centred on the line of motion, and the magnetic field along the line of motion is zero.",
+     "source": 1
+    },
+    {
+     "text": "If the charge's electric field at the point is known, Biot–Savart can be skipped entirely: $\\vec{B} = (\\vec{v} \\times \\vec{E})/c^2$, with $c = 1/\\sqrt{\\mu_0\\epsilon_0}$. This is not a coincidence but a consequence of Maxwell's equations.",
+     "source": 1
+    },
+    {
+     "text": "The same shortcut works for a whole charged rigid body translating with velocity $\\vec v$: if $\\vec E$ is the electric field the body produces at a point, the magnetic field there is $\\vec B = (\\vec v \\times \\vec E)/c^2$, summed over the whole body. A translating geometry whose electrostatic field is known therefore gives up its magnetic field for free.",
+     "source": 2
+    },
+    {
+     "text": "Newton's third law in its standard form fails for magnetic forces: for two suitably moving charges, the magnetic field of one at the other's location can be zero while the second exerts a magnetic force on the first. Linear momentum is still conserved once the momentum carried by the electromagnetic field itself is counted — a photon is a manifestation of a time-varying field and carries energy $h\\nu$ and momentum $h/\\lambda$.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "A moving charge is a current element: replacing the element's charge-times-drift by a single charge $q$ moving with velocity $\\vec v$ gives $\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{q\\,\\vec{v} \\times \\vec{r}}{r^3}$. Just as for a current element, the field lines are concentric circles centred on the line of motion, and the magnetic field along the line of motion is zero.",
+     "marks": [
+      "A moving charge is a current element",
+      "along the line of motion is zero"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Magnetic Field of a Moving Charge",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "If the charge's electric field at the point is known, Biot–Savart can be skipped entirely: $\\vec{B} = (\\vec{v} \\times \\vec{E})/c^2$, with $c = 1/\\sqrt{\\mu_0\\epsilon_0}$. This is not a coincidence but a consequence of Maxwell's equations.",
+     "marks": [
+      "$\\vec{B} = (\\vec{v} \\times \\vec{E})/c^2$"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The same shortcut works for a whole charged rigid body translating with velocity $\\vec v$: if $\\vec E$ is the electric field the body produces at a point, the magnetic field there is $\\vec B = (\\vec v \\times \\vec E)/c^2$, summed over the whole body. A translating geometry whose electrostatic field is known therefore gives up its magnetic field for free.",
+     "marks": [
+      "translating with velocity",
+      "for free"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Newton's third law in its standard form fails for magnetic forces: for two suitably moving charges, the magnetic field of one at the other's location can be zero while the second exerts a magnetic force on the first. Linear momentum is still conserved once the momentum carried by the electromagnetic field itself is counted — a photon is a manifestation of a time-varying field and carries energy $h\\nu$ and momentum $h/\\lambda$.",
+     "marks": [
+      "Newton's third law",
+      "momentum carried by the electromagnetic field"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — Magnetic Field of a Moving Charge",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "The v × E Shortcut",
+    "lines": [
+     "B = (v × E)/c² at the same point, for charge or whole body",
+     "Needs the electric field at that point first",
+     "Field is zero along the line of motion"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Magnetic field at the centre of a moving charged body (e.g. an open cubical box with surface charge) asked",
+     "move": "Find the electrostatic field at that point first from Gauss's law, then apply B = (v × E)/c² — if v is parallel to E there, the field is zero.",
+     "page": 4
+    }
+   ],
+   "remember": [
+    "The B = (v × E)/c² relation is a low-speed (v ≪ c) result — it comes from μ₀ε₀ = 1/c²."
+   ],
+   "subject": "Physics",
+   "topic": "Magnetic Field of a Moving Charge",
+   "title": "A moving charge is a current element — and if you know its E, you already know its B",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+   "bankTopic": "Magnetic Field of Moving Charge",
+   "pyqs": [
+    {
+     "qid": "m9fnutvk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgq23whb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh016ns7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh31li4v",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    }
+   ]
+  },
+  "Fields of Wires, Arcs, Loops and Solenoids": {
+   "chapter": "Magnetic Field",
+   "covered": true,
+   "given": "Physics · Magnetic Field",
+   "find": "Every standard field is one Biot–Savart integration with signed angles",
+   "sources": [
+    {
+     "n": 1,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 2,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 3,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 4,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 5,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 6,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/15.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "B = \\frac{\\mu_0 i}{4\\pi R} \\left[ \\sin\\alpha + \\sin\\beta \\right]",
+     "label": "Finite line segment; α, β signed angles from the perpendicular",
+     "source": 1
+    },
+    {
+     "tex": "B = \\frac{\\mu_0 I}{2\\pi R}",
+     "label": "Infinite wire; for a semi-infinite wire it is half of this, μ₀I/4πR",
+     "source": 2
+    },
+    {
+     "tex": "B = \\frac{\\mu_0 i \\theta}{4\\pi R}",
+     "label": "Arc at its centre of curvature; full loop (θ = 2π) gives μ₀i/2R",
+     "source": 3
+    },
+    {
+     "tex": "B = \\frac{\\mu_0 i}{2} \\cdot \\frac{R^2}{(z^2 + R^2)^{3/2}}",
+     "label": "On the axis of a circular loop, distance z from its centre (multiply by N for N turns)",
+     "source": 3
+    },
+    {
+     "tex": "B = \\frac{\\mu_0 n i}{2} \\left[ \\sin\\alpha + \\sin\\beta \\right]",
+     "label": "On the axis of a finite solenoid; well inside a long one α = β = 90° and B = μ₀ni, at the end face B = μ₀ni/2",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "R",
+     "meaning": "perpendicular distance of the point from the wire"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle subtended by the arc, in radians"
+    },
+    {
+     "symbol": "n",
+     "meaning": "turns per unit length"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For a finite line segment, integrating the current-element field gives $B = \\frac{\\mu_0 i}{4\\pi R}[\\sin\\alpha + \\sin\\beta]$, where $R$ is the perpendicular distance of the point from the wire. The angles $\\alpha$ and $\\beta$ are signed values measured from the perpendicular to the conductor: $\\alpha$ along the current, $\\beta$ against it. If the point lies on the extension of the wire itself, the field there is zero — it is zero individually due to each current element.",
+     "source": 1
+    },
+    {
+     "text": "Letting the segment extend to infinity on both sides ($\\alpha = \\beta = 90^\\circ$) gives the infinite wire, $B = \\mu_0 I/2\\pi R$. A semi-infinite wire, with one end level with the point, gives exactly half of this, $\\mu_0 I/4\\pi R$. The field due to any line current is always along its skew perpendicular, with direction from the right-hand thumb rule.",
+     "source": 2
+    },
+    {
+     "text": "For a current arc, every element is at the same distance $R$ from the centre of curvature and contributes in the same direction, so the field at the centre is $B = \\mu_0 i\\theta/4\\pi R$ — for a complete loop ($\\theta = 2\\pi$) this is $\\mu_0 i/2R$, i.e. the arc is simply the fraction $\\theta/2\\pi$ of a full loop. Direction: curl the fingers of the right hand along the arc current; the thumb gives the field at the centre.",
+     "source": 3
+    },
+    {
+     "text": "On the axis of a circular loop the radial components from opposite elements cancel and only the axial components add, giving $B = \\frac{\\mu_0 i}{2} \\cdot \\frac{R^2}{(z^2 + R^2)^{3/2}}$ (times $N$ for $N$ turns). In terms of the loop's magnetic moment this reads $B = \\frac{\\mu_0}{4\\pi} \\cdot \\frac{2m}{z^3}$ far away.",
+     "source": 3
+    },
+    {
+     "text": "Far from a loop ($z \\gg R$) the loop is a point magnetic dipole: the axial field is $\\vec{B}_a = \\frac{\\mu_0}{4\\pi} \\frac{2\\vec{m}}{r^3}$ and the equatorial field is half that, reversed — an exact parallel of the electric dipole, with $\\vec{\\tau} = \\vec{m} \\times \\vec{B}$ and $U = -\\vec{m} \\cdot \\vec{B}$. The only difference is that magnetic field lines form perfectly closed loops while electric monopoles exist and magnetic ones do not.",
+     "source": 4
+    },
+    {
+     "text": "A solenoid is a stack of coaxial loops. Summing the loop-axis field over the stack with the same signed-angle pair gives $B = \\frac{\\mu_0 n i}{2}[\\sin\\alpha + \\sin\\beta]$ on the axis. For a point well inside a very long solenoid $\\alpha = \\beta = 90^\\circ$ and $B = \\mu_0 n i$; at the centre of an end face one angle is $0$ and $B = \\mu_0 n i/2$.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "For a finite line segment, integrating the current-element field gives $B = \\frac{\\mu_0 i}{4\\pi R}[\\sin\\alpha + \\sin\\beta]$, where $R$ is the perpendicular distance of the point from the wire. The angles $\\alpha$ and $\\beta$ are signed values measured from the perpendicular to the conductor: $\\alpha$ along the current, $\\beta$ against it. If the point lies on the extension of the wire itself, the field there is zero — it is zero individually due to each current element.",
+     "marks": [
+      "signed values",
+      "extension of the wire"
+     ],
+     "page": 6,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p6_1.png",
+       "alt": "Notes diagram — Fields of Wires, Arcs, Loops and Solenoids",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.6",
+       "page": 6
+      }
+     ]
+    },
+    {
+     "text": "Letting the segment extend to infinity on both sides ($\\alpha = \\beta = 90^\\circ$) gives the infinite wire, $B = \\mu_0 I/2\\pi R$. A semi-infinite wire, with one end level with the point, gives exactly half of this, $\\mu_0 I/4\\pi R$. The field due to any line current is always along its skew perpendicular, with direction from the right-hand thumb rule.",
+     "marks": [
+      "exactly half"
+     ],
+     "page": 7
+    },
+    {
+     "text": "For a current arc, every element is at the same distance $R$ from the centre of curvature and contributes in the same direction, so the field at the centre is $B = \\mu_0 i\\theta/4\\pi R$ — for a complete loop ($\\theta = 2\\pi$) this is $\\mu_0 i/2R$, i.e. the arc is simply the fraction $\\theta/2\\pi$ of a full loop. Direction: curl the fingers of the right hand along the arc current; the thumb gives the field at the centre.",
+     "marks": [
+      "fraction $\\theta/2\\pi$ of a full loop"
+     ],
+     "page": 10
+    },
+    {
+     "text": "On the axis of a circular loop the radial components from opposite elements cancel and only the axial components add, giving $B = \\frac{\\mu_0 i}{2} \\cdot \\frac{R^2}{(z^2 + R^2)^{3/2}}$ (times $N$ for $N$ turns). In terms of the loop's magnetic moment this reads $B = \\frac{\\mu_0}{4\\pi} \\cdot \\frac{2m}{z^3}$ far away.",
+     "marks": [
+      "radial components",
+      "cancel"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Far from a loop ($z \\gg R$) the loop is a point magnetic dipole: the axial field is $\\vec{B}_a = \\frac{\\mu_0}{4\\pi} \\frac{2\\vec{m}}{r^3}$ and the equatorial field is half that, reversed — an exact parallel of the electric dipole, with $\\vec{\\tau} = \\vec{m} \\times \\vec{B}$ and $U = -\\vec{m} \\cdot \\vec{B}$. The only difference is that magnetic field lines form perfectly closed loops while electric monopoles exist and magnetic ones do not.",
+     "marks": [
+      "point magnetic dipole",
+      "exact parallel of the electric dipole"
+     ],
+     "page": 11,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p11_1.png",
+       "alt": "Notes diagram — Fields of Wires, Arcs, Loops and Solenoids",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.11",
+       "page": 11
+      }
+     ]
+    },
+    {
+     "text": "A solenoid is a stack of coaxial loops. Summing the loop-axis field over the stack with the same signed-angle pair gives $B = \\frac{\\mu_0 n i}{2}[\\sin\\alpha + \\sin\\beta]$ on the axis. For a point well inside a very long solenoid $\\alpha = \\beta = 90^\\circ$ and $B = \\mu_0 n i$; at the centre of an end face one angle is $0$ and $B = \\mu_0 n i/2$.",
+     "marks": [
+      "stack of coaxial loops",
+      "end face"
+     ],
+     "page": 13
+    }
+   ],
+   "callout": {
+    "title": "Signed Angles",
+    "lines": [
+     "$\\alpha$ and $\\beta$ are signed, measured from the perpendicular to the conductor",
+     "$\\alpha$ along the current, $\\beta$ against it — the same signed pair runs both the line segment and the solenoid"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Current enters a regular polygon frame (equal side resistances) at one vertex and leaves at another; field at the centre",
+     "move": "Superpose two tap patterns — in at one vertex, out I/n at every vertex, and the mirror — mirror-image branches carry equal currents and cancel at the centre, entry/exit lines pass through it: net field zero. Same for any regular polygon, even a circle with radial entry and exit.",
+     "page": 7
+    },
+    {
+     "pattern": "A bent wire made of straight parts and circular arcs; field at a marked point (often the arc's centre)",
+     "move": "Split into pieces and add vectorially: each arc contributes $\\frac{\\mu_0 i}{2R} \\times \\frac{\\theta}{2\\pi}$, each straight segment $\\frac{\\mu_0 i}{4\\pi R}[\\sin\\alpha + \\sin\\beta]$, directions from the right-hand thumb rule.",
+     "page": 13
+    },
+    {
+     "pattern": "A flat spiral of N tight turns between radii a and b; field at the centre",
+     "move": "Turns per unit thickness are N/(b−a); take a ring element of thickness dr at radius r, use the loop-centre field μ₀i/2r for it, and integrate: B = (μ₀NI/2(b−a)) ln(b/a).",
+     "page": 15
+    }
+   ],
+   "remember": [
+    "$\\alpha$ and $\\beta$ are signed: a segment on the 'wrong' side of the perpendicular enters with a negative angle — dropping the sign flips a term (pages 6, 13).",
+    "A point on the extension of the wire itself has B = 0 — every current element gives zero there (page 6).",
+    "Semi-infinite wire is exactly half the infinite wire, μ₀I/4πR — do not quote μ₀I/2πR for it (page 7)."
+   ],
+   "subject": "Physics",
+   "topic": "Fields of Wires, Arcs, Loops and Solenoids",
+   "title": "Every standard field is one Biot–Savart integration with signed angles",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+   "bankTopic": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+   "pyqs": [
+    {
+     "qid": "ml7sj673",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p5kv",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrktpsu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qkgtjp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rjz7x8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6kg1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvdwc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dfw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnfepu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunofb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuro2",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsg6z8kk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgdo9b3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4j6we",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lscq0w1e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd8hit8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblkiz1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es35t",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc58ehc",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxffrw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldof7otr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsanxdr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsogf9h",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspgpze",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtzpc2e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduh5pkk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwqnmpd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldydj6mi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvsbrve",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyrcozl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh24yfpg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25y0ny",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo6x4hj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvqyva",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569abkd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59p3xqc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4bmf5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2hdwb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gmluyc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nso1d9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p68h3j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks18e29k",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kta8799v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfn5nqx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth2q1zt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjmzsh5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmqdiqv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dmhKqMoSYyM95CbNG31kmj1zx26",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "njNUpnV0KZlgCj0CJD1kmkaazbt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "vytOi1aoyfyBo1hwSq1kmkr3o48",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "yQxQFbjWuaPDxeGEri1klrx359q",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ym8Ufjf4ERdX6s42Ajgy2xuketzv183",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VcReOlDT8osNmmOyLc7k9k2k5hhaa55",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "gHQvNc1ZLPP8aXrrRLjgy2xukf24nnfz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0GXgqSiobvpcWL9JF4Px4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TJteEvhVtRYzb5bZbW3rsa0w2w9jwzjyd8u",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YKGpulYXgSS9JYnYG4u3d",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "i7RjAPQQbWR7YrMMlf3rsa0w2w9jx3dntoy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "mM0giEihQWvSvTKLwfV4X",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ue0ZrEiwYks1ZfPOGqhdW",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xYDEspQh1XCXovpIlS3rsa0w2w9jx7ipya8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "iOVtqRFyzIOL0auuW4PAO",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "liSnQLs1rbNsiHJs",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "tW4AspHuiLFEFKSKBMl8v",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "r83EucwoXDFQfFmh",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "e34tGaWytOB3jjc1",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "XGHTDADGHf20gLhp",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "aMzGAKu0xbErsKMz",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "WD0q2YvOYRHe34OB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "WlHhKqTXJQRnMjVA",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Ampere's Circuital Law": {
+   "chapter": "Magnetic Field",
+   "covered": true,
+   "given": "Physics · Magnetic Field",
+   "find": "Circulation counts only the current a loop encloses — and only its sign matters",
+   "sources": [
+    {
+     "n": 1,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 2,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 3,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 4,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 5,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/20.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}",
+     "label": "Ampere's law: circulation equals μ₀ times the signed enclosed current",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "i_{enc}",
+     "meaning": "current enclosed by the directed loop, signed by the right-hand rule"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A directed loop is any closed path to which we have assigned a sense of traversal; its area normal is then fixed by the right-hand rule — curl the fingers along the sense of the loop and the thumb gives the direction of the area normal. The circulation of $\\vec B$ over the loop is $\\oint \\vec{B} \\cdot d\\vec{l}$.",
+     "source": 1
+    },
+    {
+     "text": "For an infinite wire, the circulation over any loop depends only on the net angle the loop subtends on the wire, not on the loop's absolute distances: each element contributes in proportion to its angular width $d\\theta$. A full turn around the wire therefore always gives the same circulation, whatever the loop's shape — even for a three-dimensional loop, because only the tangential projection of $d\\vec l$ contributes.",
+     "source": 2
+    },
+    {
+     "text": "For a wire outside the loop, the contributions cancel pairwise: in every angular sector the two crossings contribute equal magnitudes with opposite signs (one makes an acute angle with $\\vec B \\cdot d\\vec l$, the other obtuse), so the total circulation due to an outside wire is zero.",
+     "source": 3
+    },
+    {
+     "text": "To find the sign of a current enclosed by a loop, see whether its crossing direction makes an acute angle with the directed area normal (positive) or an obtuse angle (negative). Ampere's law then states: the circulation of the magnetic field along any directed loop equals $\\mu_0$ times the signed current enclosed by the loop, $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}$. Currents outside the loop do not contribute to the net circulation.",
+     "source": 4
+    },
+    {
+     "text": "Ampere's law in this form requires that there be no time-varying electric flux through the Amperian loop; when such flux is present the law is modified to the Ampere–Maxwell law, with an extra term from the rate of change of electric flux.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "A directed loop is any closed path to which we have assigned a sense of traversal; its area normal is then fixed by the right-hand rule — curl the fingers along the sense of the loop and the thumb gives the direction of the area normal. The circulation of $\\vec B$ over the loop is $\\oint \\vec{B} \\cdot d\\vec{l}$.",
+     "marks": [
+      "directed loop",
+      "circulation"
+     ],
+     "page": 16,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p16_1.png",
+       "alt": "Notes diagram — Ampere's Circuital Law",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.16",
+       "page": 16
+      }
+     ]
+    },
+    {
+     "text": "For an infinite wire, the circulation over any loop depends only on the net angle the loop subtends on the wire, not on the loop's absolute distances: each element contributes in proportion to its angular width $d\\theta$. A full turn around the wire therefore always gives the same circulation, whatever the loop's shape — even for a three-dimensional loop, because only the tangential projection of $d\\vec l$ contributes.",
+     "marks": [
+      "only on the net angle",
+      "tangential projection"
+     ],
+     "page": 17
+    },
+    {
+     "text": "For a wire outside the loop, the contributions cancel pairwise: in every angular sector the two crossings contribute equal magnitudes with opposite signs (one makes an acute angle with $\\vec B \\cdot d\\vec l$, the other obtuse), so the total circulation due to an outside wire is zero.",
+     "marks": [
+      "cancel pairwise",
+      "outside the loop"
+     ],
+     "page": 18
+    },
+    {
+     "text": "To find the sign of a current enclosed by a loop, see whether its crossing direction makes an acute angle with the directed area normal (positive) or an obtuse angle (negative). Ampere's law then states: the circulation of the magnetic field along any directed loop equals $\\mu_0$ times the signed current enclosed by the loop, $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}$. Currents outside the loop do not contribute to the net circulation.",
+     "marks": [
+      "acute angle",
+      "Ampere's law"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p19_1.png",
+       "alt": "Notes diagram — Ampere's Circuital Law",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    },
+    {
+     "text": "Ampere's law in this form requires that there be no time-varying electric flux through the Amperian loop; when such flux is present the law is modified to the Ampere–Maxwell law, with an extra term from the rate of change of electric flux.",
+     "marks": [
+      "Ampere–Maxwell law"
+     ],
+     "page": 20
+    }
+   ],
+   "callout": {
+    "title": "Signing Enclosed Currents",
+    "lines": [
+     "Fix the loop's sense; the area normal follows by the right-hand rule",
+     "Crossing at an acute angle to the normal: positive current",
+     "Obtuse angle: negative current",
+     "Outside currents add nothing to the circulation"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Circulation of a wire's field asked along an irregular or open-looking path around the wire",
+     "move": "Only the net angle swept around the wire matters: a full encirclement gives μ₀I, a partial sweep gives μ₀I × (angle/2π), and a path that does not net-encircle the wire gives zero.",
+     "page": 17
+    }
+   ],
+   "remember": [
+    "In Ampere's law the sign of an enclosed current is set by its angle with the loop's directed area normal (acute = positive); currents outside the loop add nothing to the circulation (pages 18–19)."
+   ],
+   "subject": "Physics",
+   "topic": "Ampere's Circuital Law",
+   "title": "Circulation counts only the current a loop encloses — and only its sign matters",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+   "bankTopic": "Ampere's Circuital Law",
+   "pyqs": [
+    {
+     "qid": "ml7xknjs",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjznxx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dm8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2rw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit8bo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve5u6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4nve",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s26vs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akmwj9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "avMlH1RhAdrmbqPST07k9k2k5i7yq8c",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Pq5oxzvCxCgfQOaJ",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "VcuO2F4nkDvpy1BN",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Ampere's Law at Work: Cylinder, Solenoid, Toroid and Current Sheet": {
+   "chapter": "Magnetic Field",
+   "covered": true,
+   "given": "Physics · Magnetic Field",
+   "find": "With symmetry, one Amperian loop replaces every Biot–Savart integral",
+   "sources": [
+    {
+     "n": 1,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 2,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 3,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 4,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 5,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/26.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "B = \\frac{\\mu_0 J r}{2} \\quad (r < R), \\qquad B = \\frac{\\mu_0 J R^2}{2r} \\quad (r > R)",
+     "label": "Solid cylindrical conductor with uniform current density J: linear inside, 1/r outside, maximum at the surface",
+     "source": 1
+    },
+    {
+     "tex": "B = \\mu_0 n i",
+     "label": "Inside the bore of a toroid (and everywhere inside an infinite solenoid)",
+     "source": 5
+    },
+    {
+     "tex": "B = \\frac{\\mu_0 \\alpha}{2}",
+     "label": "Field on either side of an infinite current sheet",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "J",
+     "meaning": "current density"
+    },
+    {
+     "symbol": "R",
+     "meaning": "radius of the conductor"
+    },
+    {
+     "symbol": "n",
+     "meaning": "turns per unit length"
+    },
+    {
+     "symbol": "\\alpha",
+     "meaning": "current per unit width of the sheet"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For a solid cylindrical conductor with uniform current density $J$, a circular Amperian loop about the axis encloses only the fraction $J\\pi r^2$ inside, so $B \\propto r$ there; outside, the whole current is enclosed and $B \\propto 1/r$. The field increases linearly inside, declines hyperbolically outside, and is maximum at the surface — the exact magnetic analogue of the charged cylinder's electric field.",
+     "source": 1
+    },
+    {
+     "text": "Inside an infinite solenoid the field is not only axial on the axis: an Amperian rectangle straddling an off-axis point shows the field there equals the axial value, so the field everywhere inside an infinite solenoid, away from the ends, is the uniform $B = \\mu_0 n i$. The same style of loop, pushed partly outside, shows the field everywhere outside the infinite solenoid is zero.",
+     "source": 3
+    },
+    {
+     "text": "At the end face of an infinite solenoid the axial field is exactly half the interior value: join two such solenoids end to end and the end-face point becomes a point well inside the joint solenoid, so $2B_{end} = \\mu_0 n i$ and $B_{end} = \\mu_0 n i/2$. Consistently, only half the field lines reach the end face; the rest flare out through the curved surface near the ends of a real solenoid.",
+     "source": 3
+    },
+    {
+     "text": "A toroid is a coil wound on a torus. Applying Ampere's law to a circular loop inside the bore, the field there is $B = \\mu_0 n i$ with $n$ the turns per unit length along the ring; for a point outside the toroid the Amperian loop encloses no net current and the field is zero. (Real windings also advance along the ring, leaving a small ring-like field outside.)",
+     "source": 5
+    },
+    {
+     "text": "For an infinite sheet of current, symmetry forces the field to be parallel to the sheet and oppositely directed on the two sides; an Amperian rectangle straddling the sheet then gives $B = \\mu_0\\alpha/2$ on each side, where $\\alpha$ is the current per unit width — independent of distance from the sheet.",
+     "source": 5
+    },
+    {
+     "text": "The windings of a solenoid repel each other radially: the field jumps from $\\mu_0 n i$ just inside the winding layer to zero just outside, and the average field acting on the surface current produces an outward magnetic pressure that tries to expand the solenoid — the same formula applies to a spinning charged shell.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "For a solid cylindrical conductor with uniform current density $J$, a circular Amperian loop about the axis encloses only the fraction $J\\pi r^2$ inside, so $B \\propto r$ there; outside, the whole current is enclosed and $B \\propto 1/r$. The field increases linearly inside, declines hyperbolically outside, and is maximum at the surface — the exact magnetic analogue of the charged cylinder's electric field.",
+     "marks": [
+      "maximum at the surface"
+     ],
+     "page": 20
+    },
+    {
+     "text": "Inside an infinite solenoid the field is not only axial on the axis: an Amperian rectangle straddling an off-axis point shows the field there equals the axial value, so the field everywhere inside an infinite solenoid, away from the ends, is the uniform $B = \\mu_0 n i$. The same style of loop, pushed partly outside, shows the field everywhere outside the infinite solenoid is zero.",
+     "marks": [
+      "everywhere inside",
+      "zero"
+     ],
+     "page": 23,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p23_1.png",
+       "alt": "Notes diagram — Ampere's Law at Work: Cylinder, Solenoid, Toroid and Current Sheet",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.23",
+       "page": 23
+      }
+     ]
+    },
+    {
+     "text": "At the end face of an infinite solenoid the axial field is exactly half the interior value: join two such solenoids end to end and the end-face point becomes a point well inside the joint solenoid, so $2B_{end} = \\mu_0 n i$ and $B_{end} = \\mu_0 n i/2$. Consistently, only half the field lines reach the end face; the rest flare out through the curved surface near the ends of a real solenoid.",
+     "marks": [
+      "exactly half",
+      "flare out"
+     ],
+     "page": 23
+    },
+    {
+     "text": "A toroid is a coil wound on a torus. Applying Ampere's law to a circular loop inside the bore, the field there is $B = \\mu_0 n i$ with $n$ the turns per unit length along the ring; for a point outside the toroid the Amperian loop encloses no net current and the field is zero. (Real windings also advance along the ring, leaving a small ring-like field outside.)",
+     "marks": [
+      "toroid",
+      "no net current"
+     ],
+     "page": 26,
+     "figures": [
+      {
+       "src": "/diagrams/54_MAGNETIC_FIELD_NOTES_T24J1_min/p26_1.png",
+       "alt": "Notes diagram — Ampere's Law at Work: Cylinder, Solenoid, Toroid and Current Sheet",
+       "title": "54 MAGNETIC FIELD NOTES T24J1-min.pdf · p.26",
+       "page": 26
+      }
+     ]
+    },
+    {
+     "text": "For an infinite sheet of current, symmetry forces the field to be parallel to the sheet and oppositely directed on the two sides; an Amperian rectangle straddling the sheet then gives $B = \\mu_0\\alpha/2$ on each side, where $\\alpha$ is the current per unit width — independent of distance from the sheet.",
+     "marks": [
+      "infinite sheet of current",
+      "independent of distance"
+     ],
+     "page": 26
+    },
+    {
+     "text": "The windings of a solenoid repel each other radially: the field jumps from $\\mu_0 n i$ just inside the winding layer to zero just outside, and the average field acting on the surface current produces an outward magnetic pressure that tries to expand the solenoid — the same formula applies to a spinning charged shell.",
+     "marks": [
+      "magnetic pressure",
+      "expand the solenoid"
+     ],
+     "page": 25
+    }
+   ],
+   "callout": {
+    "title": "The Ampere Toolkit",
+    "lines": [
+     "Thick wire: B ∝ r inside, ∝ 1/r outside, maximum at the surface",
+     "Infinite solenoid: μ₀ni everywhere inside, zero outside, μ₀ni/2 at the end face",
+     "Toroid: μ₀ni inside the bore, zero outside",
+     "Current sheet: μ₀α/2 on each side, at any distance"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Field inside or outside a thick wire of uniform current density",
+     "move": "Take a circular Amperian loop about the axis: inside, only the fraction Jπr² is enclosed so B ∝ r; outside, the whole current is enclosed so B ∝ 1/r; the two meet at the surface, where B is maximum.",
+     "page": 20
+    },
+    {
+     "pattern": "A cylindrical cavity cut off-axis inside a current-carrying cylinder; field inside the cavity",
+     "move": "Model the cavity as superposition of +J (full cylinder) and −J (cavity cylinder): B = (μ₀/2) J × l, uniform everywhere inside the cavity, where l joins the two axes.",
+     "page": 21
+    }
+   ],
+   "remember": [
+    "Inside an infinite solenoid B = μ₀ni everywhere and zero outside, but at the end face it drops to exactly half, μ₀ni/2 (page 23)."
+   ],
+   "subject": "Physics",
+   "topic": "Ampere's Law at Work: Cylinder, Solenoid, Toroid and Current Sheet",
+   "title": "With symmetry, one Amperian loop replaces every Biot–Savart integral",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+   "bankTopic": "Ampere's Circuital Law",
+   "pyqs": [
+    {
+     "qid": "ml7xknjs",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjznxx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dm8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2rw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit8bo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve5u6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4nve",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s26vs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akmwj9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "avMlH1RhAdrmbqPST07k9k2k5i7yq8c",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Pq5oxzvCxCgfQOaJ",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "VcuO2F4nkDvpy1BN",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Differential Ampere's Law, Reciprocity and Magnetic Pressure": {
+   "chapter": "Magnetic Field",
+   "covered": true,
+   "given": "Physics · Magnetic Field",
+   "find": "The same law in local form — and two tricks that turn hard integrals into one-liners",
+   "sources": [
+    {
+     "n": 1,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 2,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 3,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/31.png"
+    },
+    {
+     "n": 4,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 5,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 39,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/39.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\nabla \\times \\vec{B} = \\mu_0 \\vec{J}",
+     "label": "Differential form of Ampere's law",
+     "source": 3
+    },
+    {
+     "tex": "U = -i\\phi",
+     "label": "Potential energy of a current loop in terms of the external flux through it",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\vec{J}",
+     "meaning": "current density"
+    },
+    {
+     "symbol": "\\phi",
+     "meaning": "flux of the external field through the loop"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The magnetic field integral reciprocity theorem: for two arbitrary curves, the circulation of the field along one curve when current flows in the other is the same whichever curve carries the current — $\\oint \\vec B \\cdot d\\vec l$ is symmetric between the two circuits, irrespective of their shapes. The proof matches the two fields element by element through the scalar triple product, which is a volume and so is the same read either way.",
+     "source": 1
+    },
+    {
+     "text": "Applying Ampere's law to a tiny rectangular loop and shrinking it gives the differential form $\\nabla \\times \\vec{B} = \\mu_0 \\vec{J}$: the curl of $\\vec B$ at a point equals $\\mu_0$ times the local current density. With time-varying electric fields this becomes the Ampere–Maxwell law; in free space devoid of currents and time-varying fields it reduces to $\\nabla \\times \\vec{B} = 0$. Given a field, the current density in a region can be read off from its curl.",
+     "source": 3
+    },
+    {
+     "text": "The potential energy of a current loop in an external field can be built by splitting the loop into infinitesimal rectangular sub-loops, each contributing $-i\\,\\vec B \\cdot d\\vec S$; the sum gives $U = -i\\phi$, where $\\phi$ is the flux of the external field through the loop — the loop version of $U = -\\vec m \\cdot \\vec B$.",
+     "source": 4
+    },
+    {
+     "text": "A current-carrying surface feels both a pressure and a shear stress from the magnetic field: resolving the fields just above and just below the sheet into the sheet's own field and the field of the rest of the universe, the force per unit area is set by the external field acting on the surface current — its normal component is the magnetic pressure and its tangential component the shear stress.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "The magnetic field integral reciprocity theorem: for two arbitrary curves, the circulation of the field along one curve when current flows in the other is the same whichever curve carries the current — $\\oint \\vec B \\cdot d\\vec l$ is symmetric between the two circuits, irrespective of their shapes. The proof matches the two fields element by element through the scalar triple product, which is a volume and so is the same read either way.",
+     "marks": [
+      "reciprocity",
+      "irrespective of their shapes"
+     ],
+     "page": 29
+    },
+    {
+     "text": "Applying Ampere's law to a tiny rectangular loop and shrinking it gives the differential form $\\nabla \\times \\vec{B} = \\mu_0 \\vec{J}$: the curl of $\\vec B$ at a point equals $\\mu_0$ times the local current density. With time-varying electric fields this becomes the Ampere–Maxwell law; in free space devoid of currents and time-varying fields it reduces to $\\nabla \\times \\vec{B} = 0$. Given a field, the current density in a region can be read off from its curl.",
+     "marks": [
+      "$\\nabla \\times \\vec{B} = \\mu_0 \\vec{J}$",
+      "local current density"
+     ],
+     "page": 31
+    },
+    {
+     "text": "The potential energy of a current loop in an external field can be built by splitting the loop into infinitesimal rectangular sub-loops, each contributing $-i\\,\\vec B \\cdot d\\vec S$; the sum gives $U = -i\\phi$, where $\\phi$ is the flux of the external field through the loop — the loop version of $U = -\\vec m \\cdot \\vec B$.",
+     "marks": [
+      "$U = -i\\phi$"
+     ],
+     "page": 32
+    },
+    {
+     "text": "A current-carrying surface feels both a pressure and a shear stress from the magnetic field: resolving the fields just above and just below the sheet into the sheet's own field and the field of the rest of the universe, the force per unit area is set by the external field acting on the surface current — its normal component is the magnetic pressure and its tangential component the shear stress.",
+     "marks": [
+      "pressure and a shear stress"
+     ],
+     "page": 39
+    }
+   ],
+   "callout": {
+    "title": "Reciprocity in One Line",
+    "lines": [
+     "∮ B · dl along path 2 due to current in path 1",
+     "= ∮ B · dl along path 1 due to the same current in path 2",
+     "So: put the current in the easy path and read the integral off Ampere's law"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "∫ B · dl asked along an awkward open path, e.g. the full axis of a current loop from −∞ to +∞",
+     "move": "Use reciprocity: swap the roles — send the same current down an infinite wire on that path and read the integral as the circulation around the loop, so Ampere's law gives μ₀I directly, for any such threading path.",
+     "page": 30
+    }
+   ],
+   "remember": [
+    "Reciprocity needs the same current in both arrangements — it equates two circulations, not two fields."
+   ],
+   "subject": "Physics",
+   "topic": "Differential Ampere's Law, Reciprocity and Magnetic Pressure",
+   "title": "The same law in local form — and two tricks that turn hard integrals into one-liners",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+   "bankTopic": "Ampere's Circuital Law",
+   "pyqs": [
+    {
+     "qid": "ml7xknjs",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjznxx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v43dm8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2rw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyit8bo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve5u6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4nve",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s26vs",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akmwj9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "avMlH1RhAdrmbqPST07k9k2k5i7yq8c",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Pq5oxzvCxCgfQOaJ",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "VcuO2F4nkDvpy1BN",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

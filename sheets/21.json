@@ -1,0 +1,2462 @@
+{
+ "chapter": {
+  "chapter": "Angular Momentum and 3D Rotation",
+  "covered": true,
+  "given": "Physics · Angular Momentum and 3D Rotation",
+  "find": "Choose the Point, Conserve L, Add the Omegas",
+  "sources": [
+   {
+    "n": 1,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/7.png"
+   },
+   {
+    "n": 7,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/14.png"
+   },
+   {
+    "n": 9,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/17.png"
+   },
+   {
+    "n": 10,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/19.png"
+   },
+   {
+    "n": 11,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/22.png"
+   },
+   {
+    "n": 12,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 25,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/25.png"
+   },
+   {
+    "n": 13,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 26,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/26.png"
+   },
+   {
+    "n": 14,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 28,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/28.png"
+   },
+   {
+    "n": 15,
+    "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/30.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\frac{dA}{dt} = \\frac{|\\vec L|}{2m}",
+    "label": "Areal velocity in central-force motion",
+    "source": 2
+   },
+   {
+    "tex": "L = mr^{2}\\dot{\\theta}",
+    "label": "Angular momentum in polar coordinates",
+    "source": 2
+   },
+   {
+    "tex": "U_{eff}(r) = U(r) + \\frac{L^{2}}{2mr^{2}}",
+    "label": "Effective potential energy",
+    "source": 3
+   },
+   {
+    "tex": "E = U_{eff}(r) + \\frac{1}{2}m\\dot{r}^{2}",
+    "label": "Energy as a 1D problem in r",
+    "source": 3
+   },
+   {
+    "tex": "\\vec L_O = M(\\vec r_{cm} \\times \\vec V_{cm}) + I_{cm}\\vec\\omega",
+    "label": "Angular momentum in general plane motion",
+    "source": 6
+   },
+   {
+    "tex": "\\vec H = \\int \\vec\\tau\\,dt = \\Delta\\vec L",
+    "label": "Angular impulse–momentum theorem",
+    "source": 8
+   },
+   {
+    "tex": "\\vec\\omega_{13} = \\vec\\omega_{12} + \\vec\\omega_{23}",
+    "label": "Angular velocity addition theorem",
+    "source": 11
+   },
+   {
+    "tex": "\\vec L = I_x\\omega_x\\hat i + I_y\\omega_y\\hat j + I_z\\omega_z\\hat k",
+    "label": "Angular momentum about a point, principal axes",
+    "source": 12
+   },
+   {
+    "tex": "KE = \\frac{1}{2}\\vec L \\cdot \\vec\\omega",
+    "label": "Kinetic energy in rotation about a point",
+    "source": 14
+   },
+   {
+    "tex": "\\Omega = \\frac{mgl}{I\\omega_s}",
+    "label": "Precession frequency of a fast top",
+    "source": 15
+   }
+  ],
+  "symbols": [],
+  "concepts": [
+   {
+    "text": "For a central force $\\vec F = F(r)\\hat r$, $\\vec r \\times \\vec F = 0$ about the centre, so $\\vec L_O$ is constant: the orbit is planar and the areal velocity $dA/dt = |\\vec L|/2m$ is constant.",
+    "source": 1
+   },
+   {
+    "text": "Fold the tangential kinetic energy into an effective potential: the 2D central problem becomes a 1D problem in $r$ alone, and $r_{min}, r_{max}$ are simply where $E = U_{eff}(r)$.",
+    "source": 3
+   },
+   {
+    "text": "In general plane motion, $\\vec L_O = M(\\vec r_{cm} \\times \\vec V_{cm}) + I_{cm}\\vec\\omega$: angular momentum of the CM as a point mass, plus spin about the CM. Conserve it about any point where net torque vanishes.",
+    "source": 6
+   },
+   {
+    "text": "For sudden blows and collisions use angular impulse: $\\vec H = \\Delta\\vec L$. If net external angular impulse about a point is zero, $\\vec L$ about that point survives the collision, even when energy and linear momentum do not.",
+    "source": 8
+   },
+   {
+    "text": "In 3D, angular velocities add as vectors and, about principal axes, $\\vec L = I_x\\omega_x\\hat i + I_y\\omega_y\\hat j + I_z\\omega_z\\hat k$ — so $\\vec L$ need not be parallel to $\\vec\\omega$, and a rotating $\\vec L$ gives precession via $\\vec\\tau = d\\vec L/dt$.",
+    "source": 12
+   }
+  ],
+  "core": [
+   {
+    "text": "For a central force $\\vec F = F(r)\\hat r$, $\\vec r \\times \\vec F = 0$ about the centre, so $\\vec L_O$ is constant: the orbit is planar and the areal velocity $dA/dt = |\\vec L|/2m$ is constant.",
+    "marks": [
+     "$\\vec L_O$ is constant",
+     "areal velocity"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p1_1.png",
+      "alt": "Notes diagram — Angular Momentum, Precession",
+      "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "Fold the tangential kinetic energy into an effective potential: the 2D central problem becomes a 1D problem in $r$ alone, and $r_{min}, r_{max}$ are simply where $E = U_{eff}(r)$.",
+    "marks": [
+     "effective potential",
+     "$E = U_{eff}(r)$"
+    ],
+    "page": 3
+   },
+   {
+    "text": "In general plane motion, $\\vec L_O = M(\\vec r_{cm} \\times \\vec V_{cm}) + I_{cm}\\vec\\omega$: angular momentum of the CM as a point mass, plus spin about the CM. Conserve it about any point where net torque vanishes.",
+    "marks": [
+     "$\\vec L_O = M(\\vec r_{cm} \\times \\vec V_{cm}) + I_{cm}\\vec\\omega$",
+     "net torque vanishes"
+    ],
+    "page": 7
+   },
+   {
+    "text": "For sudden blows and collisions use angular impulse: $\\vec H = \\Delta\\vec L$. If net external angular impulse about a point is zero, $\\vec L$ about that point survives the collision, even when energy and linear momentum do not.",
+    "marks": [
+     "$\\vec H = \\Delta\\vec L$",
+     "survives the collision"
+    ],
+    "page": 14
+   },
+   {
+    "text": "In 3D, angular velocities add as vectors and, about principal axes, $\\vec L = I_x\\omega_x\\hat i + I_y\\omega_y\\hat j + I_z\\omega_z\\hat k$ — so $\\vec L$ need not be parallel to $\\vec\\omega$, and a rotating $\\vec L$ gives precession via $\\vec\\tau = d\\vec L/dt$.",
+    "marks": [
+     "angular velocities add as vectors",
+     "$\\vec L$ need not be parallel to $\\vec\\omega$"
+    ],
+    "page": 25
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Pin a stick from O to the CM and pull it along $\\vec V_{cm}$.",
+    "The sense it would rotate in is the sign of $M(\\vec r_{cm} \\times \\vec V_{cm})$.",
+    "$L = \\pm M(r_\\perp V_{cm}) \\pm I_{cm}\\omega$ — fix each sign separately."
+   ],
+   "title": "Pivot and Stick Method"
+  },
+  "patterns": [
+   {
+    "pattern": "Maximum/minimum distance in a central field or spring orbit asked",
+    "move": "At the extremes $\\dot r = 0$, so set $E = U_{eff}(r)$ — or conserve $L$ and $E$ together; the resulting quadratic in $x^2$ gives both extremes.",
+    "page": 6
+   },
+   {
+    "pattern": "Ball slides, then starts rolling without slipping; friction unknown",
+    "move": "Conserve $L$ about the contact line/point: torque of friction, $N$ and $mg$ about it is zero, so no detail of friction is needed.",
+    "page": 10
+   },
+   {
+    "pattern": "Particle comes from infinity with impact parameter $b$; will it be captured?",
+    "move": "Find $U_{eff}^{max}$ from $dU_{eff}/dr = 0$; capture needs $E > U_{eff}^{max}$, with $L = mv_0b$ and $E = \\frac{1}{2}mv_0^2$ at infinity.",
+    "page": 5
+   },
+   {
+    "pattern": "Ball collides with a free or pivoted stick/rod, collision elastic",
+    "move": "Write conservation of $L$ about the CM or the pivot, plus linear momentum (free case) and restitution $e=1$ at the impact point; solve for $v$, $V$ and $\\omega$.",
+    "page": 17
+   },
+   {
+    "pattern": "Cylinder rolling towards a step, or a spoke/pencil hitting a new pivot",
+    "move": "Conserve $L$ about the step edge/new pivot — normal and friction act through it — then use energy afterwards for climbing or terminal speed.",
+    "page": 19
+   },
+   {
+    "pattern": "Inclined rod, top or gyroscope precessing steadily; find angle or $\\Omega$",
+    "move": "Get $\\vec L$ from principal axes; only its horizontal component rotates, so $dL/dt = L_H\\Omega$; equate to the gravity torque about the pivot.",
+    "page": 26
+   }
+  ],
+  "remember": [
+   "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs — $P$ itself is the instantaneous axis in its own frame.",
+   "In a sudden collision, ignore angular impulse of small forces like gravity and spring force; over a long duration you cannot.",
+   "Writing angular impulse about a point on the body (not a ground point) needs a pseudo impulse $-m\\Delta\\vec v$ at the CM.",
+   "$\\vec L$ and $\\vec\\omega$ are parallel only for a principal axis (or equal principal moments); otherwise $\\vec\\omega$ must change even with zero torque to keep $\\vec L$ fixed.",
+   "Proper angular velocity includes precession too: $\\vec\\omega = \\vec\\Omega + \\vec\\omega_s$, not just the spin."
+  ],
+  "subject": "Physics",
+  "topic": "Angular Momentum, Precession",
+  "title": "Choose the Point, Conserve L, Add the Omegas",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Central Forces: Conservation of Angular Momentum",
+    "title": "A central force has no torque about its centre, so L is fixed — and the orbit is planar",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 3
+   },
+   {
+    "name": "The Effective Potential and Orbital Extremes",
+    "title": "Add the centrifugal barrier to U(r) and the orbit becomes a one-dimensional energy problem",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Angular Momentum of a Rigid Body in Plane Motion",
+    "title": "L about any point = the CM treated as a point mass, plus spin about the CM",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 62
+   },
+   {
+    "name": "Angular Impulse and Collisions",
+    "title": "Integrate torque over the blow: angular impulse is the change in L, and L survives when the impulse about your point is zero",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 62
+   },
+   {
+    "name": "Rotation in 3D: Chasles' Theorem and Adding Angular Velocities",
+    "title": "Any motion is a translation plus a rotation — and angular velocities add like vectors",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Angular Momentum in 3D and Precession",
+    "title": "In 3D, L is built component-wise from principal moments — and a rotating L is precession",
+    "counts": {
+     "core": 6,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 62
+   },
+   {
+    "name": "Angular Momentum of Variable-Particle Systems",
+    "title": "For flowing systems, torque balances the angular momentum carried away by the stream",
+    "counts": {
+     "core": 3,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Central Forces: Conservation of Angular Momentum": {
+   "chapter": "Angular Momentum and 3D Rotation",
+   "covered": true,
+   "given": "Physics · Angular Momentum and 3D Rotation",
+   "find": "A central force has no torque about its centre, so L is fixed — and the orbit is planar",
+   "sources": [
+    {
+     "n": 1,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/3.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{dA}{dt} = \\frac{|\\vec L|}{2m}",
+     "label": "Areal velocity in central-force motion",
+     "source": 2
+    },
+    {
+     "tex": "L = mr^{2}\\dot{\\theta}",
+     "label": "Angular momentum in polar coordinates",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "For a central force $\\vec F = F(r)\\hat r$, $\\vec r \\times \\vec F = 0$ about the centre, so $\\vec L_O$ is constant: the orbit is planar and the areal velocity $dA/dt = |\\vec L|/2m$ is constant.",
+     "source": 1
+    },
+    {
+     "text": "Planarity is a direction statement: $\\vec L = \\vec r \\times m\\vec v$ is perpendicular to the plane of $\\vec r$ and $\\vec v$, and since $\\vec L$ is conserved, that normal never moves — the plane containing $\\vec r$ and $\\vec v$ never changes, so the whole trajectory lies in one fixed plane through the centre.",
+     "source": 1
+    },
+    {
+     "text": "The area swept by the line joining the centre to the particle grows at $dA/dt = |\\vec L|/2m$: in time $dt$ the particle moves $\\vec v\\,dt$ and the swept triangle has area $\\frac{1}{2}|\\vec r \\times \\vec v\\,dt|$. Since $\\vec L$ is constant, the line sweeps out equal areas in equal intervals of time — Kepler's second law, for any central force.",
+     "source": 2
+    },
+    {
+     "text": "In polar coordinates the angular momentum takes the working form $L = mr^{2}\\dot{\\theta}$: only the tangential velocity $r\\dot\\theta$ contributes, because the radial component of velocity is parallel to $\\vec r$ and crosses to zero. This is the equation that later trades $\\dot\\theta$ for the constant $L$ everywhere it appears.",
+     "source": 2
+    },
+    {
+     "text": "The notes' method for a full trajectory: write down the two conserved quantities, energy $E$ and angular momentum $L$, from the initial conditions, use them to eliminate variables until a differential equation in one variable remains, and first reduce with $E$ and $L$, then integrate one variable at a time — $r(t)$ first, then $\\theta(t)$ from $L = mr^2\\dot\\theta$.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "For a central force $\\vec F = F(r)\\hat r$, $\\vec r \\times \\vec F = 0$ about the centre, so $\\vec L_O$ is constant: the orbit is planar and the areal velocity $dA/dt = |\\vec L|/2m$ is constant.",
+     "marks": [
+      "$\\vec L_O$ is constant",
+      "areal velocity"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p1_1.png",
+       "alt": "Notes diagram — Central Forces: Conservation of Angular Momentum",
+       "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "Planarity is a direction statement: $\\vec L = \\vec r \\times m\\vec v$ is perpendicular to the plane of $\\vec r$ and $\\vec v$, and since $\\vec L$ is conserved, that normal never moves — the plane containing $\\vec r$ and $\\vec v$ never changes, so the whole trajectory lies in one fixed plane through the centre.",
+     "marks": [
+      "the plane containing $\\vec r$ and $\\vec v$ never changes"
+     ],
+     "page": 1
+    },
+    {
+     "text": "The area swept by the line joining the centre to the particle grows at $dA/dt = |\\vec L|/2m$: in time $dt$ the particle moves $\\vec v\\,dt$ and the swept triangle has area $\\frac{1}{2}|\\vec r \\times \\vec v\\,dt|$. Since $\\vec L$ is constant, the line sweeps out equal areas in equal intervals of time — Kepler's second law, for any central force.",
+     "marks": [
+      "equal areas in equal intervals of time"
+     ],
+     "page": 2
+    },
+    {
+     "text": "In polar coordinates the angular momentum takes the working form $L = mr^{2}\\dot{\\theta}$: only the tangential velocity $r\\dot\\theta$ contributes, because the radial component of velocity is parallel to $\\vec r$ and crosses to zero. This is the equation that later trades $\\dot\\theta$ for the constant $L$ everywhere it appears.",
+     "marks": [
+      "$L = mr^{2}\\dot{\\theta}$"
+     ],
+     "page": 2
+    },
+    {
+     "text": "The notes' method for a full trajectory: write down the two conserved quantities, energy $E$ and angular momentum $L$, from the initial conditions, use them to eliminate variables until a differential equation in one variable remains, and first reduce with $E$ and $L$, then integrate one variable at a time — $r(t)$ first, then $\\theta(t)$ from $L = mr^2\\dot\\theta$.",
+     "marks": [
+      "first reduce with $E$ and $L$, then integrate one variable at a time"
+     ],
+     "page": 2
+    }
+   ],
+   "callout": {
+    "lines": [
+     "A central force points along $\\vec r$, so its torque about the centre is identically zero.",
+     "Hence $\\vec L$ about the centre is a constant vector — fixed magnitude and fixed direction.",
+     "Fixed direction of $\\vec L$ is exactly the statement that the orbit stays in one plane."
+    ],
+    "title": "Why Central Forces Conserve L"
+   },
+   "patterns": [
+    {
+     "pattern": "Initial position and velocity given in a central field; trajectory or $r(t)$, $\\theta(t)$ asked",
+     "move": "Compute $L$ and $E$ from the initial data, eliminate $\\dot\\theta$ using $L = mr^2\\dot\\theta$, and integrate the resulting single-variable equation for $r(t)$; then get $\\theta(t)$ from the same $L$ relation.",
+     "page": 3
+    }
+   ],
+   "remember": [
+    "Conservation holds about the centre of the field — the one point every force line passes through. About any other point the torque is generally not zero.",
+    "Mechanical energy is also conserved in a central field, because central forces here are conservative — the pair $(E, L)$ is the complete toolkit."
+   ],
+   "subject": "Physics",
+   "topic": "Central Forces: Conservation of Angular Momentum",
+   "title": "A central force has no torque about its centre, so L is fixed — and the orbit is planar",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+   "bankTopic": "Angular Momentum Conservation",
+   "pyqs": [
+    {
+     "qid": "ml8t8l7h",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrjwycu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutuj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    }
+   ]
+  },
+  "The Effective Potential and Orbital Extremes": {
+   "chapter": "Angular Momentum and 3D Rotation",
+   "covered": true,
+   "given": "Physics · Angular Momentum and 3D Rotation",
+   "find": "Add the centrifugal barrier to U(r) and the orbit becomes a one-dimensional energy problem",
+   "sources": [
+    {
+     "n": 1,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/5.png"
+    },
+    {
+     "n": 4,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/6.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "U_{eff}(r) = U(r) + \\frac{L^{2}}{2mr^{2}}",
+     "label": "Effective potential energy",
+     "source": 1
+    },
+    {
+     "tex": "E = U_{eff}(r) + \\frac{1}{2}m\\dot{r}^{2}",
+     "label": "Energy as a 1D problem in r",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Fold the tangential kinetic energy into an effective potential: the 2D central problem becomes a 1D problem in $r$ alone, and $r_{min}, r_{max}$ are simply where $E = U_{eff}(r)$.",
+     "source": 1
+    },
+    {
+     "text": "The construction is one substitution: energy reads $E = U(r) + \\frac{1}{2}m\\dot r^2 + \\frac{1}{2}mr^2\\dot\\theta^2$, and replacing $\\dot\\theta$ by $L/mr^2$ turns the last term into $L^2/2mr^2$ — a repulsive centrifugal barrier. Defining $U_{eff}(r) = U(r) + \\frac{L^{2}}{2mr^{2}}$ leaves $E = U_{eff}(r) + \\frac{1}{2}m\\dot r^2$, the energy equation of a 1D particle.",
+     "source": 1
+    },
+    {
+     "text": "At a turning point the radial velocity reverses, so $\\dot r = 0$ there and the energy equation collapses to $E = U_{eff}(r)$. The allowed motion is the set of $r$ with $U_{eff}(r) \\leq E$; a particle trapped in a valley of $U_{eff}$ oscillates between its two turning radii, while near a peak the orbit is unstable and may spiral out to infinity or in to the origin.",
+     "source": 2
+    },
+    {
+     "text": "For a particle arriving from infinity with impact parameter $b$, the data at infinity are $L = mv_0b$ and $E = \\frac{1}{2}mv_0^2$. Whether it reaches the origin is decided by the barrier: capture needs $E > U_{eff}^{max}$, where the maximum is located from $dU_{eff}/dr = 0$; below the barrier top the particle turns around at some $r_{min}$ and escapes again.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Fold the tangential kinetic energy into an effective potential: the 2D central problem becomes a 1D problem in $r$ alone, and $r_{min}, r_{max}$ are simply where $E = U_{eff}(r)$.",
+     "marks": [
+      "effective potential",
+      "$E = U_{eff}(r)$"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The construction is one substitution: energy reads $E = U(r) + \\frac{1}{2}m\\dot r^2 + \\frac{1}{2}mr^2\\dot\\theta^2$, and replacing $\\dot\\theta$ by $L/mr^2$ turns the last term into $L^2/2mr^2$ — a repulsive centrifugal barrier. Defining $U_{eff}(r) = U(r) + \\frac{L^{2}}{2mr^{2}}$ leaves $E = U_{eff}(r) + \\frac{1}{2}m\\dot r^2$, the energy equation of a 1D particle.",
+     "marks": [
+      "$U_{eff}(r) = U(r) + \\frac{L^{2}}{2mr^{2}}$"
+     ],
+     "page": 3
+    },
+    {
+     "text": "At a turning point the radial velocity reverses, so $\\dot r = 0$ there and the energy equation collapses to $E = U_{eff}(r)$. The allowed motion is the set of $r$ with $U_{eff}(r) \\leq E$; a particle trapped in a valley of $U_{eff}$ oscillates between its two turning radii, while near a peak the orbit is unstable and may spiral out to infinity or in to the origin.",
+     "marks": [
+      "a turning point the radial velocity reverses"
+     ],
+     "page": 4
+    },
+    {
+     "text": "For a particle arriving from infinity with impact parameter $b$, the data at infinity are $L = mv_0b$ and $E = \\frac{1}{2}mv_0^2$. Whether it reaches the origin is decided by the barrier: capture needs $E > U_{eff}^{max}$, where the maximum is located from $dU_{eff}/dr = 0$; below the barrier top the particle turns around at some $r_{min}$ and escapes again.",
+     "marks": [
+      "capture needs $E > U_{eff}^{max}$"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p5_1.png",
+       "alt": "Notes diagram — The Effective Potential and Orbital Extremes",
+       "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Add the centrifugal term $L^2/2mr^2$ to $U(r)$ and the 2D orbit becomes a 1D problem.",
+     "Turning points are exactly where $E = U_{eff}(r)$.",
+     "A particle is trapped only if $E$ sits in a valley of $U_{eff}$; at a peak the orbit is unstable."
+    ],
+    "title": "One Graph Answers the Orbit"
+   },
+   "patterns": [
+    {
+     "pattern": "Particle comes from infinity with impact parameter $b$; will it be captured?",
+     "move": "Find $U_{eff}^{max}$ from $dU_{eff}/dr = 0$; capture needs $E > U_{eff}^{max}$, with $L = mv_0b$ and $E = \\frac{1}{2}mv_0^2$ at infinity.",
+     "page": 5
+    },
+    {
+     "pattern": "Maximum/minimum distance in a central field or spring orbit asked",
+     "move": "At the extremes $\\dot r = 0$, so set $E = U_{eff}(r)$ — or conserve $L$ and $E$ together; the resulting quadratic in $x^2$ gives both extremes.",
+     "page": 6
+    }
+   ],
+   "remember": [
+    "The centrifugal term $L^2/2mr^2$ is not a real potential — it is tangential kinetic energy in disguise, and it changes if $L$ changes.",
+    "At $r_{min}$ and $r_{max}$ the velocity is purely tangential; using $v = L/mr$ there closes most extreme-distance problems in two lines."
+   ],
+   "subject": "Physics",
+   "topic": "The Effective Potential and Orbital Extremes",
+   "title": "Add the centrifugal barrier to U(r) and the orbit becomes a one-dimensional energy problem",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Angular Momentum of a Rigid Body in Plane Motion": {
+   "chapter": "Angular Momentum and 3D Rotation",
+   "covered": true,
+   "given": "Physics · Angular Momentum and 3D Rotation",
+   "find": "L about any point = the CM treated as a point mass, plus spin about the CM",
+   "sources": [
+    {
+     "n": 1,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 2,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 3,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 4,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/10.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec L_O = M(\\vec r_{cm} \\times \\vec V_{cm}) + I_{cm}\\vec\\omega",
+     "label": "Angular momentum in general plane motion",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "In general plane motion, $\\vec L_O = M(\\vec r_{cm} \\times \\vec V_{cm}) + I_{cm}\\vec\\omega$: angular momentum of the CM as a point mass, plus spin about the CM. Conserve it about any point where net torque vanishes.",
+     "source": 1
+    },
+    {
+     "text": "The decomposition is exact, not an approximation: expanding each particle's $\\vec r_i \\times m_i\\vec v_i$ about the CM produces four sums, and the two cross terms vanish identically — one because $\\sum m_i\\vec r_i' = 0$ about the CM, the other because the total momentum in the CM frame is zero. What survives is precisely the orbital term plus the spin term.",
+     "source": 1
+    },
+    {
+     "text": "In plane motion the notes treat $\\vec L$ as a signed scalar: $L_O = \\pm M(r_\\perp V_{cm}) \\pm I_{cm}\\omega$, each sign fixed by whether that contribution is clockwise or anticlockwise. The sign of the orbital term is the one students get wrong, and it is exactly what the pivot-and-stick construction in the callout is for.",
+     "source": 2
+    },
+    {
+     "text": "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs, because from $P$'s own frame $P$ is the instantaneous axis and $L = I_P\\omega$, while about the coincident ground point the orbital-plus-spin formula applies. The notes add that $L$ is the same about every point on the line through the contact parallel to $\\vec V_{cm}$, since the perpendicular distance entering the orbital term is unchanged.",
+     "source": 3
+    },
+    {
+     "text": "The conservation law is just $\\vec\\tau = d\\vec L/dt$ read backwards: if net external torque about a point is zero, $L$ about that point is conserved — for a single body and for a system alike, because internal torques cancel in pairs. The whole skill is choosing the point: one where the unknown forces (friction, normal, hinge) have no moment.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "In general plane motion, $\\vec L_O = M(\\vec r_{cm} \\times \\vec V_{cm}) + I_{cm}\\vec\\omega$: angular momentum of the CM as a point mass, plus spin about the CM. Conserve it about any point where net torque vanishes.",
+     "marks": [
+      "$\\vec L_O = M(\\vec r_{cm} \\times \\vec V_{cm}) + I_{cm}\\vec\\omega$",
+      "net torque vanishes"
+     ],
+     "page": 7
+    },
+    {
+     "text": "The decomposition is exact, not an approximation: expanding each particle's $\\vec r_i \\times m_i\\vec v_i$ about the CM produces four sums, and the two cross terms vanish identically — one because $\\sum m_i\\vec r_i' = 0$ about the CM, the other because the total momentum in the CM frame is zero. What survives is precisely the orbital term plus the spin term.",
+     "marks": [
+      "the two cross terms vanish identically"
+     ],
+     "page": 7
+    },
+    {
+     "text": "In plane motion the notes treat $\\vec L$ as a signed scalar: $L_O = \\pm M(r_\\perp V_{cm}) \\pm I_{cm}\\omega$, each sign fixed by whether that contribution is clockwise or anticlockwise. The sign of the orbital term is the one students get wrong, and it is exactly what the pivot-and-stick construction in the callout is for.",
+     "marks": [
+      "treat $\\vec L$ as a signed scalar"
+     ],
+     "page": 8
+    },
+    {
+     "text": "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs, because from $P$'s own frame $P$ is the instantaneous axis and $L = I_P\\omega$, while about the coincident ground point the orbital-plus-spin formula applies. The notes add that $L$ is the same about every point on the line through the contact parallel to $\\vec V_{cm}$, since the perpendicular distance entering the orbital term is unchanged.",
+     "marks": [
+      "on the rolling disc is not point $P'$ fixed on the ground"
+     ],
+     "page": 9
+    },
+    {
+     "text": "The conservation law is just $\\vec\\tau = d\\vec L/dt$ read backwards: if net external torque about a point is zero, $L$ about that point is conserved — for a single body and for a system alike, because internal torques cancel in pairs. The whole skill is choosing the point: one where the unknown forces (friction, normal, hinge) have no moment.",
+     "marks": [
+      "if net external torque about a point is zero, $L$ about that point is conserved"
+     ],
+     "page": 9
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Pin a stick from O to the CM and pull it along $\\vec V_{cm}$.",
+     "The sense it would rotate in is the sign of $M(\\vec r_{cm} \\times \\vec V_{cm})$.",
+     "$L = \\pm M(r_\\perp V_{cm}) \\pm I_{cm}\\omega$ — fix each sign separately."
+    ],
+    "title": "Pivot and Stick Method"
+   },
+   "patterns": [
+    {
+     "pattern": "Ball slides, then starts rolling without slipping; friction unknown",
+     "move": "Conserve $L$ about the contact line/point: torque of friction, $N$ and $mg$ about it is zero, so no detail of friction is needed.",
+     "page": 10
+    }
+   ],
+   "remember": [
+    "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs — $P$ itself is the instantaneous axis in its own frame.",
+    "Fix the sign of the orbital term and the spin term separately; they can oppose each other."
+   ],
+   "subject": "Physics",
+   "topic": "Angular Momentum of a Rigid Body in Plane Motion",
+   "title": "L about any point = the CM treated as a point mass, plus spin about the CM",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+   "bankTopic": "Angular Momentum",
+   "pyqs": [
+    {
+     "qid": "ml7xozjb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ncw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xpay5",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6qvblt7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ghxmvv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg70wif",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgd0f2p",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd8digo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm7qam",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsanle50",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3vefxa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvd5g2",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwb8k6",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsbawjd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgsxfqv2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguyo8ek",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvr89zh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56a962e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bgm1n",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krunysm5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfjwrjv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth5aj8v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmwpjl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kuccuaes",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "IerYEirovFn3oJiZwY1kmkr269n",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "WuHXW7gUgdMYj1BN9V1kluncx9i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hUSqhRBf0fDVvJ6Kcr1kmj1x5wy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3we6V8BsX7efGEzb5rjgy2xukfrmar8l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BE7hgZymN0E2d9uhFNjgy2xukf6jrqfg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ORHXeUlrsLE7ptAwiHjgy2xukfosn6jf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "Z1v8NC8U95YrjXGxT6jgy2xukexxod6m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bEtWbedAMiaQUiRiUYjgy2xukf258opx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "oXr1x48VLDRKi13kts7k9k2k5lbu1m2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uR7FEcBbUtA0FRhi44jgy2xukff3xry6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xgguUJAR2MMkuQ4aev7k9k2k5gveqgd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0jF0u1j47RGMUIQmtSBcR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BB37dhi23beZlYOKqrims",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EZjw0xKukrq96OTweT4Ds",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OcTjHmAdk2nhPme9embPM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TXtHJA41WkRrlyAFFuWkc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "VK6Sm9R4lqQmcdH1T63rsa0w2w9jx3mfm29",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2loNcUjIP1k2lGyy23rsa0w2w9jwzk8ih4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "z1qdq6HCwPf3AM1IfK3rsa0w2w9jwzjh440",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "HRkylduSggaJhiDbwMiV4",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "crjCDv302BO85Lym",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "75ehPmtUXS2jAEDnNm3jF",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4WVhMgVTWppG6pbXPQVF",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "YMVV3KozPCDPdANi",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "stJ0TCk5KyuMwNNB",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "integer"
+    },
+    {
+     "qid": "1l2230gek",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l223q4dr",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "0P1oWpeepv5X83HE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AwZzYzzQhitZZmL",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfmh97d6",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wao7i",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "QQ11TAciudDuQhyM",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "5l4RYg5NGcZktK2L",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwucle",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "2yrP77y91dEoBdH3",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZnaV6RylgRhrevz",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "74sEsWoySBVGwUIk",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "sjBaZtw9eMc4pxFP",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Angular Impulse and Collisions": {
+   "chapter": "Angular Momentum and 3D Rotation",
+   "covered": true,
+   "given": "Physics · Angular Momentum and 3D Rotation",
+   "find": "Integrate torque over the blow: angular impulse is the change in L, and L survives when the impulse about your point is zero",
+   "sources": [
+    {
+     "n": 1,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/14.png"
+    },
+    {
+     "n": 2,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/15.png"
+    },
+    {
+     "n": 3,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 4,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/17.png"
+    },
+    {
+     "n": 5,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/19.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec H = \\int \\vec\\tau\\,dt = \\Delta\\vec L",
+     "label": "Angular impulse–momentum theorem",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "For sudden blows and collisions use angular impulse: $\\vec H = \\Delta\\vec L$. If net external angular impulse about a point is zero, $\\vec L$ about that point survives the collision, even when energy and linear momentum do not.",
+     "source": 1
+    },
+    {
+     "text": "The angular impulse of a sudden impulse $\\vec J$ applied at position $\\vec r$ from $O$ is $\\vec H = \\vec r \\times \\vec J$; for ordinary forces it is the time integral of torque, $\\vec H = \\int \\vec\\tau\\,dt$, and the first formula is just the second with $\\vec r$ constant during the brief blow. Integrating $\\vec\\tau = d\\vec L/dt$ over the event gives the theorem $\\vec H_{net} = \\Delta\\vec L$ about any point or axis.",
+     "source": 1
+    },
+    {
+     "text": "During a sudden phenomenon — a collision, a string going taut — ignore the angular impulse of small forces during a sudden event: gravity and spring forces act for a vanishingly short time and contribute negligible impulse. Over a long duration the same neglect is illegitimate; the distinction is the duration, not the force.",
+     "source": 2
+    },
+    {
+     "text": "Writing the angular impulse equation about a point that belongs to the body (rather than a ground point) needs a correction: the point itself suddenly acquires velocity, so add a pseudo impulse $-m\\Delta\\vec v$ at the CM to account for the non-inertial jump of the frame. About a ground point coincident with the body point at the instant of the blow, no such term appears.",
+     "source": 3
+    },
+    {
+     "text": "In a collision, if the net external angular impulse about some point is zero, $L$ about that point is conserved. For a free collision every impulse is internal, so $L$ can be conserved about any axis perpendicular to the plane of motion; for a pivoted body, conserve $L$ about the pivot, because the pivot impulse has no moment about its own point.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "For sudden blows and collisions use angular impulse: $\\vec H = \\Delta\\vec L$. If net external angular impulse about a point is zero, $\\vec L$ about that point survives the collision, even when energy and linear momentum do not.",
+     "marks": [
+      "$\\vec H = \\Delta\\vec L$",
+      "survives the collision"
+     ],
+     "page": 14
+    },
+    {
+     "text": "The angular impulse of a sudden impulse $\\vec J$ applied at position $\\vec r$ from $O$ is $\\vec H = \\vec r \\times \\vec J$; for ordinary forces it is the time integral of torque, $\\vec H = \\int \\vec\\tau\\,dt$, and the first formula is just the second with $\\vec r$ constant during the brief blow. Integrating $\\vec\\tau = d\\vec L/dt$ over the event gives the theorem $\\vec H_{net} = \\Delta\\vec L$ about any point or axis.",
+     "marks": [
+      "$\\vec H = \\vec r \\times \\vec J$"
+     ],
+     "page": 14
+    },
+    {
+     "text": "During a sudden phenomenon — a collision, a string going taut — ignore the angular impulse of small forces during a sudden event: gravity and spring forces act for a vanishingly short time and contribute negligible impulse. Over a long duration the same neglect is illegitimate; the distinction is the duration, not the force.",
+     "marks": [
+      "ignore the angular impulse of small forces during a sudden event"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Writing the angular impulse equation about a point that belongs to the body (rather than a ground point) needs a correction: the point itself suddenly acquires velocity, so add a pseudo impulse $-m\\Delta\\vec v$ at the CM to account for the non-inertial jump of the frame. About a ground point coincident with the body point at the instant of the blow, no such term appears.",
+     "marks": [
+      "a pseudo impulse $-m\\Delta\\vec v$ at the CM"
+     ],
+     "page": 16
+    },
+    {
+     "text": "In a collision, if the net external angular impulse about some point is zero, $L$ about that point is conserved. For a free collision every impulse is internal, so $L$ can be conserved about any axis perpendicular to the plane of motion; for a pivoted body, conserve $L$ about the pivot, because the pivot impulse has no moment about its own point.",
+     "marks": [
+      "for a pivoted body, conserve $L$ about the pivot"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p17_1.png",
+       "alt": "Notes diagram — Angular Impulse and Collisions",
+       "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Sudden event? Switch from torque to impulse: $\\vec H = \\Delta\\vec L$.",
+     "Small steady forces (gravity, springs) contribute negligible impulse during a brief blow — ignore them.",
+     "Large contact impulses are internal or act through your chosen point — that is what makes $L$ survive."
+    ],
+    "title": "Collisions Run on Impulse"
+   },
+   "patterns": [
+    {
+     "pattern": "Ball collides with a free or pivoted stick/rod, collision elastic",
+     "move": "Write conservation of $L$ about the CM or the pivot, plus linear momentum (free case) and restitution $e=1$ at the impact point; solve for $v$, $V$ and $\\omega$.",
+     "page": 17
+    },
+    {
+     "pattern": "Cylinder rolling towards a step, or a spoke/pencil hitting a new pivot",
+     "move": "Conserve $L$ about the step edge/new pivot — normal and friction act through it — then use energy afterwards for climbing or terminal speed.",
+     "page": 19
+    }
+   ],
+   "remember": [
+    "In a sudden collision, ignore angular impulse of small forces like gravity and spring force; over a long duration you cannot.",
+    "Writing angular impulse about a point on the body (not a ground point) needs a pseudo impulse $-m\\Delta\\vec v$ at the CM."
+   ],
+   "subject": "Physics",
+   "topic": "Angular Impulse and Collisions",
+   "title": "Integrate torque over the blow: angular impulse is the change in L, and L survives when the impulse about your point is zero",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+   "bankTopic": "Angular Momentum",
+   "pyqs": [
+    {
+     "qid": "ml7xozjb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ncw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xpay5",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6qvblt7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ghxmvv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg70wif",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgd0f2p",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd8digo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm7qam",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsanle50",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3vefxa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvd5g2",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwb8k6",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsbawjd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgsxfqv2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguyo8ek",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvr89zh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56a962e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bgm1n",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krunysm5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfjwrjv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth5aj8v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmwpjl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kuccuaes",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "IerYEirovFn3oJiZwY1kmkr269n",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "WuHXW7gUgdMYj1BN9V1kluncx9i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hUSqhRBf0fDVvJ6Kcr1kmj1x5wy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3we6V8BsX7efGEzb5rjgy2xukfrmar8l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BE7hgZymN0E2d9uhFNjgy2xukf6jrqfg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ORHXeUlrsLE7ptAwiHjgy2xukfosn6jf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "Z1v8NC8U95YrjXGxT6jgy2xukexxod6m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bEtWbedAMiaQUiRiUYjgy2xukf258opx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "oXr1x48VLDRKi13kts7k9k2k5lbu1m2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uR7FEcBbUtA0FRhi44jgy2xukff3xry6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xgguUJAR2MMkuQ4aev7k9k2k5gveqgd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0jF0u1j47RGMUIQmtSBcR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BB37dhi23beZlYOKqrims",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EZjw0xKukrq96OTweT4Ds",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OcTjHmAdk2nhPme9embPM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TXtHJA41WkRrlyAFFuWkc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "VK6Sm9R4lqQmcdH1T63rsa0w2w9jx3mfm29",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2loNcUjIP1k2lGyy23rsa0w2w9jwzk8ih4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "z1qdq6HCwPf3AM1IfK3rsa0w2w9jwzjh440",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "HRkylduSggaJhiDbwMiV4",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "crjCDv302BO85Lym",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "75ehPmtUXS2jAEDnNm3jF",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4WVhMgVTWppG6pbXPQVF",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "YMVV3KozPCDPdANi",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "stJ0TCk5KyuMwNNB",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "integer"
+    },
+    {
+     "qid": "1l2230gek",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l223q4dr",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "0P1oWpeepv5X83HE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AwZzYzzQhitZZmL",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfmh97d6",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wao7i",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "QQ11TAciudDuQhyM",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "5l4RYg5NGcZktK2L",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwucle",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "2yrP77y91dEoBdH3",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZnaV6RylgRhrevz",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "74sEsWoySBVGwUIk",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "sjBaZtw9eMc4pxFP",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Rotation in 3D: Chasles' Theorem and Adding Angular Velocities": {
+   "chapter": "Angular Momentum and 3D Rotation",
+   "covered": true,
+   "given": "Physics · Angular Momentum and 3D Rotation",
+   "find": "Any motion is a translation plus a rotation — and angular velocities add like vectors",
+   "sources": [
+    {
+     "n": 1,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 2,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/21.png"
+    },
+    {
+     "n": 3,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/22.png"
+    },
+    {
+     "n": 4,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/37.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec\\omega_{13} = \\vec\\omega_{12} + \\vec\\omega_{23}",
+     "label": "Angular velocity addition theorem",
+     "source": 3
+    },
+    {
+     "tex": "\\vec{v} = \\vec{\\omega} \\times \\vec{r}",
+     "label": "Velocity of a point in general rotation about a base point",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "For a body with one point fixed, rotation about a fixed point always has an instantaneous axis: however the body is turned, there are two diametrically opposite points of its enveloping sphere with zero instantaneous velocity, and the line joining them is the instantaneous axis, along which $\\vec\\omega$ points. With time this axis itself moves — the body is not rotating about a fixed line, only about a fixed point.",
+     "source": 1
+    },
+    {
+     "text": "Chasles' theorem: the most general motion of a rigid body is, at every instant, a translation of any chosen point plus rotation about an axis through it. From that point the body always appears to be purely rotating, which is why $\\vec v = \\vec\\omega \\times \\vec r$ relative to any base point works in full 3D, not just for fixed-axis rotation.",
+     "source": 2
+    },
+    {
+     "text": "Angular velocities add as vectors across nested frames: if frame $S_2$ rotates with $\\vec\\omega_{12}$ relative to $S_1$ and $S_3$ with $\\vec\\omega_{23}$ relative to $S_2$, then $S_3$ rotates with $\\vec\\omega_{13} = \\vec\\omega_{12} + \\vec\\omega_{23}$ relative to $S_1$. The proof is just that linear velocities add, and each velocity is a cross product with the same $\\vec r$.",
+     "source": 3
+    },
+    {
+     "text": "Working inside a rotating frame (as in the JEE Advanced problem of a block sliding in a slot on a rotating disc) brings three pseudo forces: Coriolis, centrifugal and Euler pseudo forces, plus $-m\\vec a$ if the frame's origin itself accelerates. In that problem the wall reaction is the Coriolis term $2m\\,\\vec\\omega \\times \\vec v_{rel}$, and the radial motion follows from energy in the rotating frame with the centrifugal potential.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "For a body with one point fixed, rotation about a fixed point always has an instantaneous axis: however the body is turned, there are two diametrically opposite points of its enveloping sphere with zero instantaneous velocity, and the line joining them is the instantaneous axis, along which $\\vec\\omega$ points. With time this axis itself moves — the body is not rotating about a fixed line, only about a fixed point.",
+     "marks": [
+      "rotation about a fixed point always has an instantaneous axis"
+     ],
+     "page": 20,
+     "figures": [
+      {
+       "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p20_1.png",
+       "alt": "Notes diagram — Rotation in 3D: Chasles' Theorem and Adding Angular Velocities",
+       "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.20",
+       "page": 20
+      }
+     ]
+    },
+    {
+     "text": "Chasles' theorem: the most general motion of a rigid body is, at every instant, a translation of any chosen point plus rotation about an axis through it. From that point the body always appears to be purely rotating, which is why $\\vec v = \\vec\\omega \\times \\vec r$ relative to any base point works in full 3D, not just for fixed-axis rotation.",
+     "marks": [
+      "translation of any chosen point plus rotation about an axis through it"
+     ],
+     "page": 21
+    },
+    {
+     "text": "Angular velocities add as vectors across nested frames: if frame $S_2$ rotates with $\\vec\\omega_{12}$ relative to $S_1$ and $S_3$ with $\\vec\\omega_{23}$ relative to $S_2$, then $S_3$ rotates with $\\vec\\omega_{13} = \\vec\\omega_{12} + \\vec\\omega_{23}$ relative to $S_1$. The proof is just that linear velocities add, and each velocity is a cross product with the same $\\vec r$.",
+     "marks": [
+      "Angular velocities add as vectors"
+     ],
+     "page": 22,
+     "figures": [
+      {
+       "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p22_1.png",
+       "alt": "Notes diagram — Rotation in 3D: Chasles' Theorem and Adding Angular Velocities",
+       "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.22",
+       "page": 22
+      }
+     ]
+    },
+    {
+     "text": "Working inside a rotating frame (as in the JEE Advanced problem of a block sliding in a slot on a rotating disc) brings three pseudo forces: Coriolis, centrifugal and Euler pseudo forces, plus $-m\\vec a$ if the frame's origin itself accelerates. In that problem the wall reaction is the Coriolis term $2m\\,\\vec\\omega \\times \\vec v_{rel}$, and the radial motion follows from energy in the rotating frame with the centrifugal potential.",
+     "marks": [
+      "Coriolis, centrifugal and Euler pseudo forces"
+     ],
+     "page": 37
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Chasles: any motion = translation of one chosen point + rotation about an axis through that point.",
+     "The rotation part is the same whichever point you choose — only the translation changes.",
+     "Angular velocities of successive frames simply add as vectors."
+    ],
+    "title": "One Motion, Two Parts"
+   },
+   "patterns": [
+    {
+     "pattern": "Sphere or disc simultaneously spinning about one axis and precessing about another — find the net angular velocity",
+     "move": "Name the spin frame and the precessing frame, assign each its angular velocity vector, and add them; the resultant $\\vec\\omega$ traces a cone about the precession axis.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "Proper angular velocity includes precession too: $\\vec\\omega = \\vec\\Omega + \\vec\\omega_s$, not just the spin.",
+    "The instantaneous axis in 3D rotation about a point generally moves; do not treat it as a fixed axle."
+   ],
+   "subject": "Physics",
+   "topic": "Rotation in 3D: Chasles' Theorem and Adding Angular Velocities",
+   "title": "Any motion is a translation plus a rotation — and angular velocities add like vectors",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Angular Momentum in 3D and Precession": {
+   "chapter": "Angular Momentum and 3D Rotation",
+   "covered": true,
+   "given": "Physics · Angular Momentum and 3D Rotation",
+   "find": "In 3D, L is built component-wise from principal moments — and a rotating L is precession",
+   "sources": [
+    {
+     "n": 1,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 2,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/25.png"
+    },
+    {
+     "n": 3,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/26.png"
+    },
+    {
+     "n": 4,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/28.png"
+    },
+    {
+     "n": 5,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/29.png"
+    },
+    {
+     "n": 6,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/30.png"
+    },
+    {
+     "n": 7,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 33,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/33.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec L = I_x\\omega_x\\hat i + I_y\\omega_y\\hat j + I_z\\omega_z\\hat k",
+     "label": "Angular momentum about a point, principal axes",
+     "source": 2
+    },
+    {
+     "tex": "KE = \\frac{1}{2}\\vec L \\cdot \\vec\\omega",
+     "label": "Kinetic energy in rotation about a point",
+     "source": 4
+    },
+    {
+     "tex": "\\Omega = \\frac{mgl}{I\\omega_s}",
+     "label": "Precession frequency of a fast top",
+     "source": 6
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "In 3D, angular velocities add as vectors and, about principal axes, $\\vec L = I_x\\omega_x\\hat i + I_y\\omega_y\\hat j + I_z\\omega_z\\hat k$ — so $\\vec L$ need not be parallel to $\\vec\\omega$, and a rotating $\\vec L$ gives precession via $\\vec\\tau = d\\vec L/dt$.",
+     "source": 2
+    },
+    {
+     "text": "For general axes the formula is heavier: $L_x = I_x\\omega_x - I_{xy}\\omega_y - I_{xz}\\omega_z$ and cyclically — with products of inertia, each component of $\\vec L$ mixes all three components of $\\vec\\omega$. Choosing principal axes is what kills the mixing terms, which is why every 3D problem in the notes starts by locating them.",
+     "source": 1
+    },
+    {
+     "text": "Because $\\vec L$ and $\\vec\\omega$ are generally not parallel, $\\vec\\omega$ must change even with zero torque: with no external torque $\\vec L$ is fixed in space, and unless the body spins about a principal axis (or two principal moments are equal), the only way to keep $\\vec L$ fixed is for $\\vec\\omega$ itself to keep moving. Torque-free motion is not, in general, steady rotation.",
+     "source": 2
+    },
+    {
+     "text": "Kinetic energy in rotation about a point has the compact form $KE = \\frac{1}{2}\\vec L \\cdot \\vec\\omega$, proved by writing each particle's energy as $\\frac{1}{2}m_i\\vec v_i \\cdot (\\vec\\omega \\times \\vec r_i)$ and regrouping into $\\vec L$. For general motion it combines with the CM split: $KE = \\frac{1}{2}MV_{cm}^2 + \\frac{1}{2}\\vec L_{cm} \\cdot \\vec\\omega$.",
+     "source": 4
+    },
+    {
+     "text": "For a fast top the spin dominates, so $\\vec L \\approx I\\omega_s$ along the symmetry axis. Gravity's torque about the tip is horizontal, and only the horizontal component of $\\vec L$ rotates, changing at rate $L\\sin\\theta\\,\\Omega$; equating this to $mgl\\sin\\theta$ gives the precession frequency $\\Omega = \\frac{mgl}{I\\omega_s}$ — which grows as the spin $\\omega_s$ decays, exactly as real tops behave.",
+     "source": 5
+    },
+    {
+     "text": "A gyroscope that is forced to precess demands a torque to change its $\\vec L$, and the reaction couple pitches the vehicle: a ship turning with a spinning propeller, or an aircraft with a turbine shaft, experiences a couple about the pitch axis (in the notes' example the nose tends to dip and the tail to rise). The required torque magnitude is $L\\Omega = I\\omega_s\\Omega$ about the third, mutually perpendicular axis.",
+     "source": 7
+    }
+   ],
+   "core": [
+    {
+     "text": "In 3D, angular velocities add as vectors and, about principal axes, $\\vec L = I_x\\omega_x\\hat i + I_y\\omega_y\\hat j + I_z\\omega_z\\hat k$ — so $\\vec L$ need not be parallel to $\\vec\\omega$, and a rotating $\\vec L$ gives precession via $\\vec\\tau = d\\vec L/dt$.",
+     "marks": [
+      "angular velocities add as vectors",
+      "$\\vec L$ need not be parallel to $\\vec\\omega$"
+     ],
+     "page": 25
+    },
+    {
+     "text": "For general axes the formula is heavier: $L_x = I_x\\omega_x - I_{xy}\\omega_y - I_{xz}\\omega_z$ and cyclically — with products of inertia, each component of $\\vec L$ mixes all three components of $\\vec\\omega$. Choosing principal axes is what kills the mixing terms, which is why every 3D problem in the notes starts by locating them.",
+     "marks": [
+      "with products of inertia, each component of $\\vec L$ mixes all three components of $\\vec\\omega$"
+     ],
+     "page": 24
+    },
+    {
+     "text": "Because $\\vec L$ and $\\vec\\omega$ are generally not parallel, $\\vec\\omega$ must change even with zero torque: with no external torque $\\vec L$ is fixed in space, and unless the body spins about a principal axis (or two principal moments are equal), the only way to keep $\\vec L$ fixed is for $\\vec\\omega$ itself to keep moving. Torque-free motion is not, in general, steady rotation.",
+     "marks": [
+      "$\\vec\\omega$ must change even with zero torque"
+     ],
+     "page": 25
+    },
+    {
+     "text": "Kinetic energy in rotation about a point has the compact form $KE = \\frac{1}{2}\\vec L \\cdot \\vec\\omega$, proved by writing each particle's energy as $\\frac{1}{2}m_i\\vec v_i \\cdot (\\vec\\omega \\times \\vec r_i)$ and regrouping into $\\vec L$. For general motion it combines with the CM split: $KE = \\frac{1}{2}MV_{cm}^2 + \\frac{1}{2}\\vec L_{cm} \\cdot \\vec\\omega$.",
+     "marks": [
+      "$KE = \\frac{1}{2}\\vec L \\cdot \\vec\\omega$"
+     ],
+     "page": 28,
+     "figures": [
+      {
+       "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p28_1.png",
+       "alt": "Notes diagram — Angular Momentum in 3D and Precession",
+       "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.28",
+       "page": 28
+      }
+     ]
+    },
+    {
+     "text": "For a fast top the spin dominates, so $\\vec L \\approx I\\omega_s$ along the symmetry axis. Gravity's torque about the tip is horizontal, and only the horizontal component of $\\vec L$ rotates, changing at rate $L\\sin\\theta\\,\\Omega$; equating this to $mgl\\sin\\theta$ gives the precession frequency $\\Omega = \\frac{mgl}{I\\omega_s}$ — which grows as the spin $\\omega_s$ decays, exactly as real tops behave.",
+     "marks": [
+      "only the horizontal component of $\\vec L$ rotates"
+     ],
+     "page": 29,
+     "figures": [
+      {
+       "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p29_1.png",
+       "alt": "Notes diagram — Angular Momentum in 3D and Precession",
+       "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.29",
+       "page": 29
+      }
+     ]
+    },
+    {
+     "text": "A gyroscope that is forced to precess demands a torque to change its $\\vec L$, and the reaction couple pitches the vehicle: a ship turning with a spinning propeller, or an aircraft with a turbine shaft, experiences a couple about the pitch axis (in the notes' example the nose tends to dip and the tail to rise). The required torque magnitude is $L\\Omega = I\\omega_s\\Omega$ about the third, mutually perpendicular axis.",
+     "marks": [
+      "the reaction couple pitches the vehicle"
+     ],
+     "page": 33
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Build $\\vec L$ component-wise from the principal moments.",
+     "Only the horizontal part of $\\vec L$ rotates; $dL/dt = L_H\\Omega$.",
+     "Set that equal to the gravity torque about the pivot and $\\Omega$ falls out."
+    ],
+    "title": "Precession in Three Steps"
+   },
+   "patterns": [
+    {
+     "pattern": "Inclined rod, top or gyroscope precessing steadily; find angle or $\\Omega$",
+     "move": "Get $\\vec L$ from principal axes; only its horizontal component rotates, so $dL/dt = L_H\\Omega$; equate to the gravity torque about the pivot.",
+     "page": 26
+    }
+   ],
+   "remember": [
+    "$\\vec L$ and $\\vec\\omega$ are parallel only for a principal axis (or equal principal moments); otherwise $\\vec\\omega$ must change even with zero torque to keep $\\vec L$ fixed.",
+    "The precession formula $\\Omega = mgl/(I\\omega_s)$ assumes spin dominates ($\\omega_s \\gg \\Omega$); the exact treatment must include the angular momentum of precession itself."
+   ],
+   "subject": "Physics",
+   "topic": "Angular Momentum in 3D and Precession",
+   "title": "In 3D, L is built component-wise from principal moments — and a rotating L is precession",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+   "bankTopic": "Angular Momentum",
+   "pyqs": [
+    {
+     "qid": "ml7xozjb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ncw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xpay5",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6qvblt7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ghxmvv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg70wif",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgd0f2p",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd8digo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm7qam",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsanle50",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3vefxa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvd5g2",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwb8k6",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsbawjd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgsxfqv2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguyo8ek",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvr89zh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56a962e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bgm1n",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krunysm5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfjwrjv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth5aj8v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmwpjl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kuccuaes",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "IerYEirovFn3oJiZwY1kmkr269n",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "WuHXW7gUgdMYj1BN9V1kluncx9i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hUSqhRBf0fDVvJ6Kcr1kmj1x5wy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3we6V8BsX7efGEzb5rjgy2xukfrmar8l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BE7hgZymN0E2d9uhFNjgy2xukf6jrqfg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ORHXeUlrsLE7ptAwiHjgy2xukfosn6jf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "Z1v8NC8U95YrjXGxT6jgy2xukexxod6m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bEtWbedAMiaQUiRiUYjgy2xukf258opx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "oXr1x48VLDRKi13kts7k9k2k5lbu1m2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uR7FEcBbUtA0FRhi44jgy2xukff3xry6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xgguUJAR2MMkuQ4aev7k9k2k5gveqgd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0jF0u1j47RGMUIQmtSBcR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BB37dhi23beZlYOKqrims",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EZjw0xKukrq96OTweT4Ds",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OcTjHmAdk2nhPme9embPM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TXtHJA41WkRrlyAFFuWkc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "VK6Sm9R4lqQmcdH1T63rsa0w2w9jx3mfm29",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2loNcUjIP1k2lGyy23rsa0w2w9jwzk8ih4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "z1qdq6HCwPf3AM1IfK3rsa0w2w9jwzjh440",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "HRkylduSggaJhiDbwMiV4",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "crjCDv302BO85Lym",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "75ehPmtUXS2jAEDnNm3jF",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4WVhMgVTWppG6pbXPQVF",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "YMVV3KozPCDPdANi",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "stJ0TCk5KyuMwNNB",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "integer"
+    },
+    {
+     "qid": "1l2230gek",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l223q4dr",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "0P1oWpeepv5X83HE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AwZzYzzQhitZZmL",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfmh97d6",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wao7i",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "QQ11TAciudDuQhyM",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "5l4RYg5NGcZktK2L",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwucle",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "2yrP77y91dEoBdH3",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZnaV6RylgRhrevz",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "74sEsWoySBVGwUIk",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "sjBaZtw9eMc4pxFP",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Angular Momentum of Variable-Particle Systems": {
+   "chapter": "Angular Momentum and 3D Rotation",
+   "covered": true,
+   "given": "Physics · Angular Momentum and 3D Rotation",
+   "find": "For flowing systems, torque balances the angular momentum carried away by the stream",
+   "sources": [
+    {
+     "n": 1,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 39,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/39.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "For variable-particle (flowing) systems the angular version of the variable-mass law holds: net torque equals the rate of creation of angular momentum, just as net force equals the rate of creation of linear momentum for the liquid. In steady flow the torque on the fluid is the difference between the angular momentum flux out of the exits and into the entries, summed over all inlets and outlets.",
+     "source": 1
+    },
+    {
+     "text": "If the container itself has angular acceleration, the bookkeeping must also account for the fluid still inside the pipes, whose angular momentum is being created by the container's angular acceleration. The flux-difference formula alone is complete only when the container is not angularly accelerating.",
+     "source": 1
+    },
+    {
+     "text": "The lawn-sprinkler example runs entirely on this balance: there is no external torque about the vertical axis, so the rate at which the ejected water creates clockwise angular momentum must equal the rate at which the sprinkler gains anticlockwise angular momentum — which fixes the sprinkler's angular acceleration from the flow rate, the nozzle radius and its moment of inertia.",
+     "source": 1
+    }
+   ],
+   "core": [
+    {
+     "text": "For variable-particle (flowing) systems the angular version of the variable-mass law holds: net torque equals the rate of creation of angular momentum, just as net force equals the rate of creation of linear momentum for the liquid. In steady flow the torque on the fluid is the difference between the angular momentum flux out of the exits and into the entries, summed over all inlets and outlets.",
+     "marks": [
+      "net torque equals the rate of creation of angular momentum"
+     ],
+     "page": 39,
+     "figures": [
+      {
+       "src": "/diagrams/21_ANGULAR_MOMENTUM_AND_3D_ROTATION_NOTES_T25J1_min/p39_1.png",
+       "alt": "Notes diagram — Angular Momentum of Variable-Particle Systems",
+       "title": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf · p.39",
+       "page": 39
+      }
+     ]
+    },
+    {
+     "text": "If the container itself has angular acceleration, the bookkeeping must also account for the fluid still inside the pipes, whose angular momentum is being created by the container's angular acceleration. The flux-difference formula alone is complete only when the container is not angularly accelerating.",
+     "marks": [
+      "account for the fluid still inside the pipes"
+     ],
+     "page": 39
+    },
+    {
+     "text": "The lawn-sprinkler example runs entirely on this balance: there is no external torque about the vertical axis, so the rate at which the ejected water creates clockwise angular momentum must equal the rate at which the sprinkler gains anticlockwise angular momentum — which fixes the sprinkler's angular acceleration from the flow rate, the nozzle radius and its moment of inertia.",
+     "marks": [
+      "ejected water creates clockwise angular momentum"
+     ],
+     "page": 39
+    }
+   ],
+   "callout": {
+    "lines": [
+     "For flowing systems, torque equals the rate of creation of angular momentum.",
+     "What flows out carrying angular momentum must be balanced by what the container gains, or by an external torque."
+    ],
+    "title": "Angular Momentum Can Be Created by Flow"
+   },
+   "patterns": [
+    {
+     "pattern": "Rotating sprinkler or reaction turbine starting from rest — find angular acceleration or terminal speed",
+     "move": "Set external torque about the axis to zero and balance angular momentum flux of the ejected stream against $I\\alpha$ of the container; then track how the flux changes once the container is itself rotating.",
+     "page": 39
+    }
+   ],
+   "remember": [
+    "Do not apply rigid-body $\\tau = I\\alpha$ to the fluid alone — for flowing systems the flux of angular momentum through inlets and outlets is part of the balance."
+   ],
+   "subject": "Physics",
+   "topic": "Angular Momentum of Variable-Particle Systems",
+   "title": "For flowing systems, torque balances the angular momentum carried away by the stream",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

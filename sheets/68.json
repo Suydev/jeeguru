@@ -1,0 +1,789 @@
+{
+ "chapter": {
+  "chapter": "X Rays",
+  "covered": true,
+  "given": "Physics · X Rays",
+  "find": "Cut-off, Characteristic Lines and Moseley's Law",
+  "sources": [
+   {
+    "n": 1,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 6,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 7,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 8,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 9,
+    "file": "68 X RAYS NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/9.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\lambda_0 = \\frac{hc}{eV_0}",
+    "label": "Cut-off (threshold) wavelength of the continuous spectrum",
+    "source": 1
+   },
+   {
+    "tex": "h\\nu_{K\\alpha} = Rhc\\,(Z-1)^2\\left[1 - \\frac{1}{4}\\right]",
+    "label": "Kα photon energy from the Bohr model with screening",
+    "source": 3
+   },
+   {
+    "tex": "\\sqrt{\\nu_{K\\alpha}} \\approx \\sqrt{\\frac{3Rc}{4}}\\,(Z-1)",
+    "label": "Square-root frequency of the Kα line",
+    "source": 3
+   },
+   {
+    "tex": "\\sqrt{\\nu} = a(Z-b)",
+    "label": "Moseley's law",
+    "source": 4
+   },
+   {
+    "tex": "\\nu = A(Z-b)^2, \\quad A = \\frac{3Rc}{4} \\approx 2.5 \\times 10^{15}\\ \\text{Hz}",
+    "label": "Moseley's law, frequency form; b = 1 for Kα, 7.4 for Lα",
+    "source": 4
+   },
+   {
+    "tex": "\\lambda_{K\\alpha} = \\frac{4\\lambda_0}{3(Z-1)^2}",
+    "label": "Kα wavelength used in the worked examples (λ0 = 911 Å)",
+    "source": 6
+   },
+   {
+    "tex": "2d\\sin\\theta = n\\lambda",
+    "label": "Bragg's law for X-ray diffraction from crystal planes",
+    "source": 5
+   },
+   {
+    "tex": "E_{K\\infty} = \\frac{hc}{\\lambda_{K\\infty}}",
+    "label": "K-shell binding energy from the K absorption-edge (short-wave cut-off) wavelength",
+    "source": 9
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "V_0",
+    "meaning": "accelerating potential"
+   },
+   {
+    "symbol": "\\lambda_0",
+    "meaning": "minimum wavelength"
+   },
+   {
+    "symbol": "R",
+    "meaning": "Rydberg constant"
+   },
+   {
+    "symbol": "Z",
+    "meaning": "atomic number of target"
+   },
+   {
+    "symbol": "a",
+    "meaning": "constant"
+   },
+   {
+    "symbol": "b",
+    "meaning": "screening constant"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "glancing angle with the plane"
+   },
+   {
+    "symbol": "d",
+    "meaning": "spacing between atomic planes"
+   },
+   {
+    "symbol": "n",
+    "meaning": "order"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "X-ray production is the reverse photoelectric effect: in a Coolidge tube, electrons from a hot filament are accelerated through $5\\ \\text{kV}$ to $10^5$ V and strike a cooled target metal, which emits photons at the expense of electron energy. X-rays typically have $\\lambda$ of the order of $1\\ \\text{Å}$.",
+    "source": 1
+   },
+   {
+    "text": "Electrons braked in random collisions in the target give bremsstrahlung: photons of any wavelength from the cut-off $\\lambda_0$ to $\\infty$. This is the continuous spectrum, and its shortest wavelength is set only by the accelerating voltage.",
+    "source": 2
+   },
+   {
+    "text": "If an incident electron knocks out an inner-shell electron, an outer electron jumps in to fill the vacancy and emits a characteristic photon, exactly as in de-excitation of hydrogen-like atoms. The line is named by the vacated shell and the jump: $K_\\alpha$ is $L \\to K$, $K_\\beta$ is $M \\to K$.",
+    "source": 2
+   },
+   {
+    "text": "For a $K$-shell vacancy, the remaining $K$ electron screens the nucleus, so the jumping electron sees an effective charge $(Z-1)e$. Characteristic frequencies then follow the Bohr formula with $Z \\to Z-1$ — this is the physics behind Moseley's law, $\\sqrt{\\nu}$ varying linearly with $Z$.",
+    "source": 3
+   },
+   {
+    "text": "A crystal is a natural 3D diffraction grating: its interatomic spacing is of the order of the X-ray wavelength, so beams reflected from successive atomic planes interfere constructively only in specific directions, giving the Laue pattern and Bragg's law.",
+    "source": 4
+   }
+  ],
+  "core": [
+   {
+    "text": "X-ray production is the reverse photoelectric effect: in a Coolidge tube, electrons from a hot filament are accelerated through $5\\ \\text{kV}$ to $10^5$ V and strike a cooled target metal, which emits photons at the expense of electron energy. X-rays typically have $\\lambda$ of the order of $1\\ \\text{Å}$.",
+    "marks": [
+     "reverse photoelectric effect",
+     "order of $1\\ \\text{Å}$"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/68_X_RAYS_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Coolidge Tube and Moseley's Law",
+      "title": "68 X RAYS NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "Electrons braked in random collisions in the target give bremsstrahlung: photons of any wavelength from the cut-off $\\lambda_0$ to $\\infty$. This is the continuous spectrum, and its shortest wavelength is set only by the accelerating voltage.",
+    "marks": [
+     "bremsstrahlung",
+     "set only by the accelerating voltage"
+    ],
+    "page": 2
+   },
+   {
+    "text": "If an incident electron knocks out an inner-shell electron, an outer electron jumps in to fill the vacancy and emits a characteristic photon, exactly as in de-excitation of hydrogen-like atoms. The line is named by the vacated shell and the jump: $K_\\alpha$ is $L \\to K$, $K_\\beta$ is $M \\to K$.",
+    "marks": [
+     "characteristic photon",
+     "$K_\\alpha$ is $L \\to K$"
+    ],
+    "page": 2,
+    "figures": [
+     {
+      "src": "/diagrams/68_X_RAYS_NOTES_T24J1_min/p2_1.png",
+      "alt": "Notes diagram — Coolidge Tube and Moseley's Law",
+      "title": "68 X RAYS NOTES T24J1-min.pdf · p.2",
+      "page": 2
+     }
+    ]
+   },
+   {
+    "text": "For a $K$-shell vacancy, the remaining $K$ electron screens the nucleus, so the jumping electron sees an effective charge $(Z-1)e$. Characteristic frequencies then follow the Bohr formula with $Z \\to Z-1$ — this is the physics behind Moseley's law, $\\sqrt{\\nu}$ varying linearly with $Z$.",
+    "marks": [
+     "effective charge $(Z-1)e$",
+     "$\\sqrt{\\nu}$ varying linearly with $Z$"
+    ],
+    "page": 3
+   },
+   {
+    "text": "A crystal is a natural 3D diffraction grating: its interatomic spacing is of the order of the X-ray wavelength, so beams reflected from successive atomic planes interfere constructively only in specific directions, giving the Laue pattern and Bragg's law.",
+    "marks": [
+     "natural 3D diffraction grating",
+     "Bragg's law"
+    ],
+    "page": 4
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Kβ photons are more energetic than Kα photons (M → K beats L → K).",
+    "But the Kα peak is higher: a K vacancy is far more likely to be filled from the L shell than from the M shell."
+   ],
+   "title": "Kβ vs Kα"
+  },
+  "patterns": [
+   {
+    "pattern": "Kα wavelength of one element given for another element",
+    "move": "Use Moseley as a ratio: $\\lambda \\propto 1/(Z-1)^2$, so $\\lambda_{Cu}/\\lambda_{Fe} = [(Z_{Fe}-1)/(Z_{Cu}-1)]^2$.",
+    "page": 5
+   },
+   {
+    "pattern": "Find Z, or count elements between two given Kα wavelengths",
+    "move": "Invert Moseley: $Z = \\sqrt{4\\lambda_0/3\\lambda} + 1$ for each wavelength, then read off or count the atomic numbers.",
+    "page": 6
+   },
+   {
+    "pattern": "Tube voltage asked, with the gap between the Kα line and the short-wave cut-off given",
+    "move": "Get $\\lambda_{K\\alpha}$ from Moseley, subtract the gap to get the cut-off $\\lambda_c$, then $eV = hc/\\lambda_c$.",
+    "page": 6
+   },
+   {
+    "pattern": "Will the K series be observed at this tube voltage / why are K lines missing for one target?",
+    "move": "Compare the electron energy $eV$ with the K excitation energy ($K \\to \\infty$, the absorption edge). No K lines if $eV$ falls short, however strong the continuous spectrum.",
+    "page": 7
+   },
+   {
+    "pattern": "Voltage changes and the interval between the Kα line and the cut-off changes by a stated factor",
+    "move": "Compute both cut-offs from $\\lambda = hc/eV$, write the interval ratio to solve for the fixed $\\lambda_{K\\alpha}$, then invert Moseley for Z.",
+    "page": 7
+   },
+   {
+    "pattern": "Difference between K and L absorption-edge frequencies given, find the metal",
+    "move": "Draw the level diagram: $\\nu_{K\\alpha} = \\nu_{K\\infty} - \\nu_{L\\infty} = A(Z-1)^2$, and solve for Z; Bragg questions are the same direct move, $\\lambda = 2d\\sin\\theta$ with $n = 1$.",
+    "page": 8
+   }
+  ],
+  "remember": [
+   "Characteristic wavelengths depend only on the target, never on the tube voltage or filament current; doubling V halves only the cut-off wavelength (JEE 2020).",
+   "Kβ is more energetic than Kα, but the Kα peak is taller — do not read peak height as photon energy.",
+   "To produce Kα at all, the incident electron must reach the K → ∞ energy (K absorption edge / exciting potential), not merely the Kα photon energy.",
+   "Use (Z − 1), not Z, for K lines — the surviving K electron screens one unit of nuclear charge; for Lα the screening constant is b = 7.4.",
+   "Watch the wording on frequency differences: a stated Δω is an angular frequency, so a factor of 2π enters before using ν = A(Z − 1)²."
+  ],
+  "subject": "Physics",
+  "topic": "Coolidge Tube and Moseley's Law",
+  "title": "Cut-off, Characteristic Lines and Moseley's Law",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Production of X-Rays and the Continuous Spectrum",
+    "title": "Fast electrons stopped in a target pay out photons",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Characteristic X-Rays and Moseley's Law",
+    "title": "Inner-shell vacancies print the target's fingerprint",
+    "counts": {
+     "core": 4,
+     "formulas": 5,
+     "patterns": 5,
+     "remember": 4
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "X-Ray Diffraction and Bragg's Law",
+    "title": "A crystal is a grating with Å-sized slits",
+    "counts": {
+     "core": 2,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Production of X-Rays and the Continuous Spectrum": {
+   "chapter": "X Rays",
+   "covered": true,
+   "given": "Physics · X Rays",
+   "find": "Fast electrons stopped in a target pay out photons",
+   "sources": [
+    {
+     "n": 1,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/10.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\lambda_0 = \\frac{hc}{eV_0}",
+     "label": "Cut-off (threshold) wavelength of the continuous spectrum",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "V_0",
+     "meaning": "accelerating potential"
+    },
+    {
+     "symbol": "\\lambda_0",
+     "meaning": "minimum wavelength"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "X-ray production is the reverse photoelectric effect: in a Coolidge tube, electrons from a hot filament are accelerated through $5\\ \\text{kV}$ to $10^5$ V and strike a cooled target metal, which emits photons at the expense of electron energy. X-rays typically have $\\lambda$ of the order of $1\\ \\text{Å}$.",
+     "source": 1
+    },
+    {
+     "text": "Electrons braked in random collisions in the target give bremsstrahlung: photons of any wavelength from the cut-off $\\lambda_0$ to $\\infty$. This is the continuous spectrum, and its shortest wavelength is set only by the accelerating voltage.",
+     "source": 2
+    },
+    {
+     "text": "The cut-off is the all-in collision: an electron that gives its entire kinetic energy $eV_0$ to one photon produces the shortest possible wavelength, $\\lambda_0 = hc/eV_0$. Every other collision shares the energy out, so all other photons are longer.",
+     "source": 1
+    },
+    {
+     "text": "Beyond the physics, the notes close with the uses of X-rays in medical diagnosis and medical therapy — the same penetrating, ionising photons that the tube produces, put to imaging and treatment.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "X-ray production is the reverse photoelectric effect: in a Coolidge tube, electrons from a hot filament are accelerated through $5\\ \\text{kV}$ to $10^5$ V and strike a cooled target metal, which emits photons at the expense of electron energy. X-rays typically have $\\lambda$ of the order of $1\\ \\text{Å}$.",
+     "marks": [
+      "reverse photoelectric effect",
+      "order of $1\\ \\text{Å}$"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/68_X_RAYS_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Production of X-Rays and the Continuous Spectrum",
+       "title": "68 X RAYS NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "Electrons braked in random collisions in the target give bremsstrahlung: photons of any wavelength from the cut-off $\\lambda_0$ to $\\infty$. This is the continuous spectrum, and its shortest wavelength is set only by the accelerating voltage.",
+     "marks": [
+      "bremsstrahlung",
+      "set only by the accelerating voltage"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/68_X_RAYS_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Production of X-Rays and the Continuous Spectrum",
+       "title": "68 X RAYS NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "The cut-off is the all-in collision: an electron that gives its entire kinetic energy $eV_0$ to one photon produces the shortest possible wavelength, $\\lambda_0 = hc/eV_0$. Every other collision shares the energy out, so all other photons are longer.",
+     "marks": [
+      "entire kinetic energy $eV_0$ to one photon",
+      "$\\lambda_0 = hc/eV_0$"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Beyond the physics, the notes close with the uses of X-rays in medical diagnosis and medical therapy — the same penetrating, ionising photons that the tube produces, put to imaging and treatment.",
+     "marks": [
+      "medical diagnosis and medical therapy",
+      "penetrating, ionising photons"
+     ],
+     "page": 10
+    }
+   ],
+   "callout": {
+    "title": "What the controls change",
+    "lines": [
+     "Tube voltage V → sets only the cut-off λ₀ = hc/eV",
+     "Filament current → sets how many electrons, i.e. intensity",
+     "Target material → sets the characteristic lines, never the cut-off law"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Tube voltage changed: what happens to the spectrum?",
+     "move": "Recompute only the cut-off from λ₀ = hc/eV; characteristic line positions do not move with V",
+     "page": 2
+    }
+   ],
+   "remember": [
+    "Characteristic wavelengths depend only on the target, never on the tube voltage or filament current; doubling V halves only the cut-off wavelength.",
+    "The continuous spectrum starts at λ₀ and runs to ∞ — there is no longest-wavelength edge to compute."
+   ],
+   "subject": "Physics",
+   "topic": "Production of X-Rays and the Continuous Spectrum",
+   "title": "Fast electrons stopped in a target pay out photons",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "68 X RAYS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Characteristic X-Rays and Moseley's Law": {
+   "chapter": "X Rays",
+   "covered": true,
+   "given": "Physics · X Rays",
+   "find": "Inner-shell vacancies print the target's fingerprint",
+   "sources": [
+    {
+     "n": 1,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 2,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 3,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 4,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 5,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 6,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 7,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 8,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/9.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "h\\nu_{K\\alpha} = Rhc\\,(Z-1)^2\\left[1 - \\frac{1}{4}\\right]",
+     "label": "Kα photon energy from the Bohr model with screening",
+     "source": 2
+    },
+    {
+     "tex": "\\sqrt{\\nu} = a(Z-b)",
+     "label": "Moseley's law",
+     "source": 3
+    },
+    {
+     "tex": "\\nu = A(Z-b)^2, \\quad A = \\frac{3Rc}{4} \\approx 2.5 \\times 10^{15}\\ \\text{Hz}",
+     "label": "Moseley's law, frequency form; b = 1 for Kα, 7.4 for Lα",
+     "source": 3
+    },
+    {
+     "tex": "\\lambda_{K\\alpha} = \\frac{4\\lambda_0}{3(Z-1)^2}",
+     "label": "Kα wavelength used in the worked examples (λ0 = 911 Å)",
+     "source": 5
+    },
+    {
+     "tex": "E_{K\\infty} = \\frac{hc}{\\lambda_{K\\infty}}",
+     "label": "K-shell binding energy from the K absorption-edge (short-wave cut-off) wavelength",
+     "source": 8
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "R",
+     "meaning": "Rydberg constant"
+    },
+    {
+     "symbol": "Z",
+     "meaning": "atomic number of target"
+    },
+    {
+     "symbol": "a",
+     "meaning": "constant"
+    },
+    {
+     "symbol": "b",
+     "meaning": "screening constant"
+    },
+    {
+     "symbol": "\\lambda_0",
+     "meaning": "hydrogen series-limit wavelength, 911 Å"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "If an incident electron knocks out an inner-shell electron, an outer electron jumps in to fill the vacancy and emits a characteristic photon, exactly as in de-excitation of hydrogen-like atoms. The line is named by the vacated shell and the jump: $K_\\alpha$ is $L \\to K$, $K_\\beta$ is $M \\to K$.",
+     "source": 1
+    },
+    {
+     "text": "For a $K$-shell vacancy, the remaining $K$ electron screens the nucleus, so the jumping electron sees an effective charge $(Z-1)e$. Characteristic frequencies then follow the Bohr formula with $Z \\to Z-1$ — this is the physics behind Moseley's law, $\\sqrt{\\nu}$ varying linearly with $Z$.",
+     "source": 2
+    },
+    {
+     "text": "$K_\\beta$ photons are more energetic than $K_\\alpha$ photons, because $M \\to K$ is a bigger drop than $L \\to K$; but the $K_\\alpha$ peak is higher, because a $K$ vacancy is far more likely to be filled from the $L$ shell than from the $M$ shell.",
+     "source": 2
+    },
+    {
+     "text": "A $K$ line appears only if the incident electron can first create the vacancy: its energy must reach the $K \\to \\infty$ excitation energy (the $K$ absorption edge), which is larger than the $K_\\alpha$ photon energy itself. The $K$-shell binding energy is read straight off that edge: $E_{K\\infty} = hc/\\lambda_{K\\infty}$.",
+     "source": 8
+    }
+   ],
+   "core": [
+    {
+     "text": "If an incident electron knocks out an inner-shell electron, an outer electron jumps in to fill the vacancy and emits a characteristic photon, exactly as in de-excitation of hydrogen-like atoms. The line is named by the vacated shell and the jump: $K_\\alpha$ is $L \\to K$, $K_\\beta$ is $M \\to K$.",
+     "marks": [
+      "characteristic photon",
+      "$K_\\alpha$ is $L \\to K$"
+     ],
+     "page": 2
+    },
+    {
+     "text": "For a $K$-shell vacancy, the remaining $K$ electron screens the nucleus, so the jumping electron sees an effective charge $(Z-1)e$. Characteristic frequencies then follow the Bohr formula with $Z \\to Z-1$ — this is the physics behind Moseley's law, $\\sqrt{\\nu}$ varying linearly with $Z$.",
+     "marks": [
+      "effective charge $(Z-1)e$",
+      "$\\sqrt{\\nu}$ varying linearly with $Z$"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/68_X_RAYS_NOTES_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Characteristic X-Rays and Moseley's Law",
+       "title": "68 X RAYS NOTES T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "$K_\\beta$ photons are more energetic than $K_\\alpha$ photons, because $M \\to K$ is a bigger drop than $L \\to K$; but the $K_\\alpha$ peak is higher, because a $K$ vacancy is far more likely to be filled from the $L$ shell than from the $M$ shell.",
+     "marks": [
+      "$K_\\beta$ photons are more energetic",
+      "$K_\\alpha$ peak is higher"
+     ],
+     "page": 3
+    },
+    {
+     "text": "A $K$ line appears only if the incident electron can first create the vacancy: its energy must reach the $K \\to \\infty$ excitation energy (the $K$ absorption edge), which is larger than the $K_\\alpha$ photon energy itself. The $K$-shell binding energy is read straight off that edge: $E_{K\\infty} = hc/\\lambda_{K\\infty}$.",
+     "marks": [
+      "$K$ absorption edge",
+      "$E_{K\\infty} = hc/\\lambda_{K\\infty}$"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/68_X_RAYS_NOTES_T24J1_min/p9_1.png",
+       "alt": "Notes diagram — Characteristic X-Rays and Moseley's Law",
+       "title": "68 X RAYS NOTES T24J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "Kβ vs Kα",
+    "lines": [
+     "Kβ photons are more energetic than Kα photons (M → K beats L → K).",
+     "But the Kα peak is higher: a K vacancy is far more likely to be filled from the L shell than from the M shell."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Kα wavelength of one element given for another element",
+     "move": "Use Moseley as a ratio: $\\lambda \\propto 1/(Z-1)^2$, so $\\lambda_{Cu}/\\lambda_{Fe} = [(Z_{Fe}-1)/(Z_{Cu}-1)]^2$.",
+     "page": 5
+    },
+    {
+     "pattern": "Find Z, or count elements between two given Kα wavelengths",
+     "move": "Invert Moseley: $Z = \\sqrt{4\\lambda_0/3\\lambda} + 1$ for each wavelength, then read off or count the atomic numbers.",
+     "page": 6
+    },
+    {
+     "pattern": "Tube voltage asked, with the gap between the Kα line and the short-wave cut-off given",
+     "move": "Get $\\lambda_{K\\alpha}$ from Moseley, subtract the gap to get the cut-off $\\lambda_c$, then $eV = hc/\\lambda_c$.",
+     "page": 6
+    },
+    {
+     "pattern": "Will the K series be observed at this tube voltage / why are K lines missing for one target?",
+     "move": "Compare the electron energy $eV$ with the K excitation energy ($K \\to \\infty$, the absorption edge). No K lines if $eV$ falls short, however strong the continuous spectrum.",
+     "page": 7
+    },
+    {
+     "pattern": "Difference between K and L absorption-edge frequencies given, find the metal",
+     "move": "Draw the level diagram: $\\nu_{K\\alpha} = \\nu_{K\\infty} - \\nu_{L\\infty} = A(Z-1)^2$, and solve for Z",
+     "page": 8
+    }
+   ],
+   "remember": [
+    "Kβ is more energetic than Kα, but the Kα peak is taller — do not read peak height as photon energy.",
+    "To produce Kα at all, the incident electron must reach the K → ∞ energy (K absorption edge / exciting potential), not merely the Kα photon energy.",
+    "Use (Z − 1), not Z, for K lines — the surviving K electron screens one unit of nuclear charge; for Lα the screening constant is b = 7.4.",
+    "Watch the wording on frequency differences: a stated Δω is an angular frequency, so a factor of 2π enters before using ν = A(Z − 1)²."
+   ],
+   "subject": "Physics",
+   "topic": "Characteristic X-Rays and Moseley's Law",
+   "title": "Inner-shell vacancies print the target's fingerprint",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "68 X RAYS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "X-Ray Diffraction and Bragg's Law": {
+   "chapter": "X Rays",
+   "covered": true,
+   "given": "Physics · X Rays",
+   "find": "A crystal is a grating with Å-sized slits",
+   "sources": [
+    {
+     "n": 1,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "2d\\sin\\theta = n\\lambda",
+     "label": "Bragg's law for X-ray diffraction from crystal planes",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\theta",
+     "meaning": "glancing angle with the plane"
+    },
+    {
+     "symbol": "d",
+     "meaning": "spacing between atomic planes"
+    },
+    {
+     "symbol": "n",
+     "meaning": "order"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A crystal is a natural 3D diffraction grating: its interatomic spacing is of the order of the X-ray wavelength, so beams reflected from successive atomic planes interfere constructively only in specific directions, giving the Laue pattern and Bragg's law.",
+     "source": 1
+    },
+    {
+     "text": "In Bragg's picture the angle $\\theta$ is the glancing angle measured from the plane itself, not from the normal, and the path difference between neighbouring planes is $2d\\sin\\theta$. Constructive interference needs this to be a whole number of wavelengths, $2d\\sin\\theta = n\\lambda$.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "A crystal is a natural 3D diffraction grating: its interatomic spacing is of the order of the X-ray wavelength, so beams reflected from successive atomic planes interfere constructively only in specific directions, giving the Laue pattern and Bragg's law.",
+     "marks": [
+      "natural 3D diffraction grating",
+      "Laue pattern"
+     ],
+     "page": 4,
+     "figures": [
+      {
+       "src": "/diagrams/68_X_RAYS_NOTES_T24J1_min/p4_1.png",
+       "alt": "Notes diagram — X-Ray Diffraction and Bragg's Law",
+       "title": "68 X RAYS NOTES T24J1-min.pdf · p.4",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "text": "In Bragg's picture the angle $\\theta$ is the glancing angle measured from the plane itself, not from the normal, and the path difference between neighbouring planes is $2d\\sin\\theta$. Constructive interference needs this to be a whole number of wavelengths, $2d\\sin\\theta = n\\lambda$.",
+     "marks": [
+      "glancing angle measured from the plane itself",
+      "path difference between neighbouring planes is $2d\\sin\\theta$"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/68_X_RAYS_NOTES_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — X-Ray Diffraction and Bragg's Law",
+       "title": "68 X RAYS NOTES T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "Angle trap",
+    "lines": [
+     "θ in Bragg's law is measured from the plane (glancing angle).",
+     "If a problem gives the angle from the normal, use 90° − that angle."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Crystal plane spacing and glancing angle given: find the wavelength, or the highest order possible",
+     "move": "Direct Bragg move, $\\lambda = 2d\\sin\\theta$ with $n = 1$; the highest order is the largest n keeping $n\\lambda \\le 2d$",
+     "page": 5
+    }
+   ],
+   "remember": [
+    "Bragg's θ is the glancing angle with the plane — feeding in the angle from the normal is the standard slip.",
+    "Diffraction works only because d and λ are the same order (~1 Å); visible light cannot diffract off atomic planes."
+   ],
+   "subject": "Physics",
+   "topic": "X-Ray Diffraction and Bragg's Law",
+   "title": "A crystal is a grating with Å-sized slits",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "68 X RAYS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

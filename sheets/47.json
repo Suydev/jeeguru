@@ -1,0 +1,3603 @@
+{
+ "chapter": {
+  "chapter": "Sound Waves",
+  "covered": true,
+  "given": "Physics · Sound Waves",
+  "find": "Displacement, Pressure and the Doppler Effect",
+  "sources": [
+   {
+    "n": 1,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 7,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/17.png"
+   },
+   {
+    "n": 9,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 10,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/23.png"
+   },
+   {
+    "n": 11,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 24,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/24.png"
+   },
+   {
+    "n": 12,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 25,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/25.png"
+   },
+   {
+    "n": 13,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 27,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/27.png"
+   },
+   {
+    "n": 14,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/30.png"
+   },
+   {
+    "n": 15,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 31,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/31.png"
+   },
+   {
+    "n": 16,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 35,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/35.png"
+   },
+   {
+    "n": 17,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 38,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/38.png"
+   },
+   {
+    "n": 18,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 43,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/43.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\epsilon(x) = \\frac{dy}{dx} = \\frac{dV}{V}",
+    "label": "Volumetric strain from displacement wave",
+    "source": 3
+   },
+   {
+    "tex": "p = -B\\frac{\\partial y}{\\partial x}",
+    "label": "Excess pressure from displacement wave",
+    "source": 4
+   },
+   {
+    "tex": "v = \\sqrt{\\frac{B}{\\rho}}",
+    "label": "Speed of longitudinal wave in a fluid",
+    "source": 5
+   },
+   {
+    "tex": "v = \\sqrt{\\frac{\\gamma P}{\\rho}} = \\sqrt{\\frac{\\gamma RT}{M}}",
+    "label": "Speed of sound in a gas (Laplace correction)",
+    "source": 5
+   },
+   {
+    "tex": "p_{\\max} = BAk",
+    "label": "Pressure amplitude of a sinusoidal sound wave",
+    "source": 6
+   },
+   {
+    "tex": "I_{avg} = \\frac{p_m^2}{2\\rho v}",
+    "label": "Average intensity in terms of pressure amplitude",
+    "source": 7
+   },
+   {
+    "tex": "\\beta = 10\\log_{10}\\left(\\frac{I}{I_0}\\right)",
+    "label": "Loudness level in decibels",
+    "source": 8
+   },
+   {
+    "tex": "\\nu = \\frac{nv}{2L}",
+    "label": "Natural frequencies, pipe open at both ends",
+    "source": 10
+   },
+   {
+    "tex": "\\nu = (2n+1)\\frac{v}{4L}",
+    "label": "Natural frequencies, pipe closed at one end",
+    "source": 11
+   },
+   {
+    "tex": "\\nu' = \\nu\\left[\\frac{c - v_o\\cos\\phi}{c - v_s\\cos\\theta}\\right]",
+    "label": "General Doppler formula, oblique motion",
+    "source": 17
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\epsilon",
+    "meaning": "volumetric strain"
+   },
+   {
+    "symbol": "x",
+    "meaning": "natural coordinate"
+   },
+   {
+    "symbol": "y",
+    "meaning": "particle displacement"
+   },
+   {
+    "symbol": "B",
+    "meaning": "bulk modulus"
+   },
+   {
+    "symbol": "p",
+    "meaning": "excess (gauge) pressure"
+   },
+   {
+    "symbol": "\\rho",
+    "meaning": "density"
+   },
+   {
+    "symbol": "M",
+    "meaning": "molar mass"
+   },
+   {
+    "symbol": "P",
+    "meaning": "pressure"
+   },
+   {
+    "symbol": "\\gamma",
+    "meaning": "adiabatic index"
+   },
+   {
+    "symbol": "A",
+    "meaning": "displacement amplitude"
+   },
+   {
+    "symbol": "k",
+    "meaning": "wave number"
+   },
+   {
+    "symbol": "p_m",
+    "meaning": "excess pressure amplitude"
+   },
+   {
+    "symbol": "I_0",
+    "meaning": "reference intensity, $10^{-12}\\,\\mathrm{W/m^2}$"
+   },
+   {
+    "symbol": "L",
+    "meaning": "pipe length"
+   },
+   {
+    "symbol": "n",
+    "meaning": "harmonic number"
+   },
+   {
+    "symbol": "2n+1",
+    "meaning": "harmonic number"
+   },
+   {
+    "symbol": "\\theta, \\phi",
+    "meaning": "angles with the line joining source and observer"
+   },
+   {
+    "symbol": "c",
+    "meaning": "speed of sound"
+   },
+   {
+    "symbol": "v_o",
+    "meaning": "observer speed"
+   },
+   {
+    "symbol": "v_s",
+    "meaning": "source speed"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Sound is a longitudinal wave: particles oscillate to and fro along the direction of travel, making compressions and rarefactions. It is plotted like a transverse wave, but the $y$ value is the particle displacement from its natural position, not a height.",
+    "source": 1
+   },
+   {
+    "text": "Read the displacement graph by its slope: negative slope of $y$ vs $x$ means particles pile up (compression, high pressure), positive slope means they spread out (rarefaction, low pressure).",
+    "source": 2
+   },
+   {
+    "text": "Strain and excess pressure are both fixed by the slope of the displacement wave: $\\epsilon = \\partial y/\\partial x$ and $p = -B\\,\\partial y/\\partial x$. Pressure and density waves stay in phase with each other and sit $\\pi/2$ away from the displacement wave.",
+    "source": 4
+   },
+   {
+    "text": "Reflection decides the pipe modes: at a closed end the displacement wave takes a $\\pi$ shift (node) and the pressure wave none (antinode); at an open end it is exactly reversed. So an open pipe gives all harmonics, a closed pipe only odd ones.",
+    "source": 9
+   },
+   {
+    "text": "Superposition runs the rest of the chapter: coherent sources give interference set by $\\Delta\\phi = \\Delta\\phi_0 - \\frac{2\\pi}{\\lambda}\\Delta r$, slightly different frequencies give beats, and relative motion of source and observer gives the Doppler shift.",
+    "source": 14
+   }
+  ],
+  "core": [
+   {
+    "text": "Sound is a longitudinal wave: particles oscillate to and fro along the direction of travel, making compressions and rarefactions. It is plotted like a transverse wave, but the $y$ value is the particle displacement from its natural position, not a height.",
+    "marks": [
+     "longitudinal wave",
+     "particle displacement"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Read the displacement graph by its slope: negative slope of $y$ vs $x$ means particles pile up (compression, high pressure), positive slope means they spread out (rarefaction, low pressure).",
+    "marks": [
+     "negative slope",
+     "compression"
+    ],
+    "page": 2
+   },
+   {
+    "text": "Strain and excess pressure are both fixed by the slope of the displacement wave: $\\epsilon = \\partial y/\\partial x$ and $p = -B\\,\\partial y/\\partial x$. Pressure and density waves stay in phase with each other and sit $\\pi/2$ away from the displacement wave.",
+    "marks": [
+     "$p = -B\\,\\partial y/\\partial x$",
+     "$\\pi/2$ away"
+    ],
+    "page": 4,
+    "figures": [
+     {
+      "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p4_1.png",
+      "alt": "Notes diagram — Sound Waves",
+      "title": "47 SOUND WAVES T24J1-min.pdf · p.4",
+      "page": 4
+     }
+    ]
+   },
+   {
+    "text": "Reflection decides the pipe modes: at a closed end the displacement wave takes a $\\pi$ shift (node) and the pressure wave none (antinode); at an open end it is exactly reversed. So an open pipe gives all harmonics, a closed pipe only odd ones.",
+    "marks": [
+     "all harmonics",
+     "only odd ones"
+    ],
+    "page": 21
+   },
+   {
+    "text": "Superposition runs the rest of the chapter: coherent sources give interference set by $\\Delta\\phi = \\Delta\\phi_0 - \\frac{2\\pi}{\\lambda}\\Delta r$, slightly different frequencies give beats, and relative motion of source and observer gives the Doppler shift.",
+    "marks": [
+     "interference",
+     "Doppler shift"
+    ],
+    "page": 30,
+    "figures": [
+     {
+      "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p30_1.png",
+      "alt": "Notes diagram — Sound Waves",
+      "title": "47 SOUND WAVES T24J1-min.pdf · p.30",
+      "page": 30
+     }
+    ]
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Phase vs time: write $y = A\\sin(\\omega t - kx)$",
+    "Phase vs space: write $y = A\\sin(kx - \\omega t)$"
+   ],
+   "title": "Which Form for Phase?"
+  },
+  "patterns": [
+   {
+    "pattern": "Pressure amplitude, frequency, $B$ and sound speed given; displacement amplitude asked",
+    "move": "Use $p_{\\max} = BAk$ with $k = \\omega/v$, so $A = p_{\\max}v/(B\\omega)$.",
+    "page": 7
+   },
+   {
+    "pattern": "An overtone of a closed pipe equals a harmonic of an open pipe; compare other overtones",
+    "move": "Convert everything to harmonic numbers first: open pipe $\\nu = nv/2L$ with overtone $= n-1$; closed pipe $\\nu = (2n+1)v/4L$ with harmonic $= 2n+1$. Equate to fix the length ratio, then scale.",
+    "page": 25
+   },
+   {
+    "pattern": "Resonance column: first and second resonance lengths recorded",
+    "move": "Write $l_1 + e = \\lambda/4$ and $l_2 + e = 3\\lambda/4$; subtract to kill the end correction: $v = 2\\nu(l_2 - l_1)$ and $e = (l_2 - 3l_1)/2$.",
+    "page": 27
+   },
+   {
+    "pattern": "Two loudspeakers driven in phase; find frequencies of maxima or minima at a point",
+    "move": "Compute the path difference $\\Delta r$ from the geometry; maxima need $\\Delta r = n\\lambda$, minima $\\Delta r = (2n-1)\\lambda/2$; convert with $\\lambda = v/\\nu$.",
+    "page": 31
+   },
+   {
+    "pattern": "Unknown fork makes beats with a known fork, and wax loading changes the beat count",
+    "move": "Beat frequency gives two candidates, $\\nu \\pm \\nu_{beat}$. Wax lowers a fork's frequency: if beats decrease on loading, the unknown fork was the higher one.",
+    "page": 35
+   },
+   {
+    "pattern": "Sound reflected from a moving object; beats between direct and reflected sound",
+    "move": "Double Doppler: the reflector first acts as a moving observer, then as a moving source re-emitting the shifted frequency; beats are the gap between direct and twice-shifted frequencies.",
+    "page": 43
+   }
+  ],
+  "remember": [
+   "Closed pipe: only odd harmonics, starting at $v/4L$; open pipe: all harmonics, starting at $v/2L$ — never swap them.",
+   "If the displacement wave takes a $\\pi$ shift at a boundary, the pressure wave does not, and vice versa.",
+   "End correction $e = 0.3D = 0.6r$ is added once per open end: $l_{eff} = l + e$ (closed) or $l + 2e$ (open).",
+   "Doppler signs by common sense, one mover at a time: shrinking distance raises the frequency. Source values are taken at the instant of emission, observer values at the instant of reception.",
+   "For JEE, always use $I_0 = 10^{-12}\\,\\mathrm{W/m^2}$ in loudness, even if a problem states a different threshold."
+  ],
+  "subject": "Physics",
+  "topic": "Sound Waves",
+  "title": "Displacement, Pressure and the Doppler Effect",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Displacement, Strain and Pressure Waves",
+    "title": "One slope of the displacement graph gives the strain, the pressure and the density",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 69
+   },
+   {
+    "name": "Speed of Sound, Energy, Intensity and Loudness",
+    "title": "Elasticity over inertia sets the speed; pressure amplitude sets the intensity",
+    "counts": {
+     "core": 6,
+     "formulas": 5,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 69
+   },
+   {
+    "name": "Reflection of Sound and Standing Waves in Organ Pipes",
+    "title": "Pipe modes are nothing but the reflection rules at the two ends, fitted to the length",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
+    },
+    "pyqCount": 57
+   },
+   {
+    "name": "Interference of Sound Waves",
+    "title": "Add the pressures, and let the total phase difference decide loud and silent",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 57
+   },
+   {
+    "name": "Beats",
+    "title": "Beats are interference in time: the loudness itself oscillates at $|\\nu_1 - \\nu_2|$",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 57
+   },
+   {
+    "name": "The Doppler Effect",
+    "title": "Source motion changes the wavelength; observer motion changes the rate of meeting wavefronts",
+    "counts": {
+     "core": 8,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 40
+   }
+  ]
+ },
+ "topics": {
+  "Displacement, Strain and Pressure Waves": {
+   "chapter": "Sound Waves",
+   "covered": true,
+   "given": "Physics · Sound Waves",
+   "find": "One slope of the displacement graph gives the strain, the pressure and the density",
+   "sources": [
+    {
+     "n": 1,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\epsilon(x) = \\frac{dy}{dx} = \\frac{dV}{V}",
+     "label": "Volumetric strain from displacement wave",
+     "source": 3
+    },
+    {
+     "tex": "p = -B\\frac{\\partial y}{\\partial x}",
+     "label": "Excess pressure from displacement wave",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\epsilon",
+     "meaning": "volumetric strain"
+    },
+    {
+     "symbol": "x",
+     "meaning": "natural coordinate"
+    },
+    {
+     "symbol": "y",
+     "meaning": "particle displacement"
+    },
+    {
+     "symbol": "B",
+     "meaning": "bulk modulus"
+    },
+    {
+     "symbol": "p",
+     "meaning": "excess (gauge) pressure"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Sound is a longitudinal wave: particles oscillate to and fro along the direction of travel, making compressions and rarefactions. It is plotted like a transverse wave, but the $y$ value is the particle displacement from its natural position, not a height.",
+     "source": 1
+    },
+    {
+     "text": "Read the displacement graph by its slope: negative slope of $y$ vs $x$ means particles pile up (compression, high pressure), positive slope means they spread out (rarefaction, low pressure). The notes generate the wave by displacing a row of particles and reading off where they crowd together and where they thin out.",
+     "source": 2
+    },
+    {
+     "text": "The link between the displacement wave and the state of the medium is the strain: a layer of the medium originally of thickness $dx$ changes thickness by $dy$, so the volumetric strain is $\\epsilon = \\frac{dy}{dx} = \\frac{dV}{V}$. Everything else in the chapter — pressure, energy, intensity — is built on this one slope.",
+     "source": 3
+    },
+    {
+     "text": "Strain and excess pressure are both fixed by the slope of the displacement wave: $\\epsilon = \\partial y/\\partial x$ and $p = -B\\,\\partial y/\\partial x$. Pressure and density waves stay in phase with each other and sit $\\pi/2$ away from the displacement wave.",
+     "source": 4
+    },
+    {
+     "text": "Following the two waves through space and time: where the displacement wave crosses zero with negative slope, the pressure wave peaks (a compression); where displacement is at an extreme, the slope is zero and the excess pressure vanishes. So pressure is maximum where displacement is zero, and the displacement and pressure graphs are the same shape shifted by a quarter cycle — read one off the other by the sign of the slope.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Sound is a longitudinal wave: particles oscillate to and fro along the direction of travel, making compressions and rarefactions. It is plotted like a transverse wave, but the $y$ value is the particle displacement from its natural position, not a height.",
+     "marks": [
+      "longitudinal wave",
+      "particle displacement"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Read the displacement graph by its slope: negative slope of $y$ vs $x$ means particles pile up (compression, high pressure), positive slope means they spread out (rarefaction, low pressure). The notes generate the wave by displacing a row of particles and reading off where they crowd together and where they thin out.",
+     "marks": [
+      "negative slope",
+      "compression"
+     ],
+     "page": 2
+    },
+    {
+     "text": "The link between the displacement wave and the state of the medium is the strain: a layer of the medium originally of thickness $dx$ changes thickness by $dy$, so the volumetric strain is $\\epsilon = \\frac{dy}{dx} = \\frac{dV}{V}$. Everything else in the chapter — pressure, energy, intensity — is built on this one slope.",
+     "marks": [
+      "volumetric strain",
+      "$\\epsilon = \\frac{dy}{dx} = \\frac{dV}{V}$"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Displacement, Strain and Pressure Waves",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "Strain and excess pressure are both fixed by the slope of the displacement wave: $\\epsilon = \\partial y/\\partial x$ and $p = -B\\,\\partial y/\\partial x$. Pressure and density waves stay in phase with each other and sit $\\pi/2$ away from the displacement wave.",
+     "marks": [
+      "$p = -B\\,\\partial y/\\partial x$",
+      "$\\pi/2$ away"
+     ],
+     "page": 4,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p4_1.png",
+       "alt": "Notes diagram — Displacement, Strain and Pressure Waves",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.4",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "text": "Following the two waves through space and time: where the displacement wave crosses zero with negative slope, the pressure wave peaks (a compression); where displacement is at an extreme, the slope is zero and the excess pressure vanishes. So pressure is maximum where displacement is zero, and the displacement and pressure graphs are the same shape shifted by a quarter cycle — read one off the other by the sign of the slope.",
+     "marks": [
+      "pressure is maximum where displacement is zero",
+      "sign of the slope"
+     ],
+     "page": 5
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Phase vs time: write $y = A\\sin(\\omega t - kx)$",
+     "Phase vs space: write $y = A\\sin(kx - \\omega t)$"
+    ],
+    "title": "Which Form for Phase?"
+   },
+   "patterns": [
+    {
+     "pattern": "Displacement wave equation given; pressure wave equation or pressure amplitude asked",
+     "move": "Differentiate the displacement wave, multiply by $-B$: $p = -B\\,\\partial y/\\partial x$; the pressure amplitude is $BAk$ and the pressure wave is shifted $\\pi/2$ from the displacement wave.",
+     "page": 4
+    }
+   ],
+   "remember": [
+    "The $y$ on a sound-wave graph is a displacement along the direction of travel, not a height — never read it as a transverse wave.",
+    "Pressure peaks where displacement is zero (with negative slope); displacement peaks where excess pressure is zero."
+   ],
+   "subject": "Physics",
+   "topic": "Displacement, Strain and Pressure Waves",
+   "title": "One slope of the displacement graph gives the strain, the pressure and the density",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "47 SOUND WAVES T24J1-min.pdf",
+   "bankTopic": "Basic of Waves and Progressive Waves",
+   "pyqs": [
+    {
+     "qid": "ml89h7f9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p62r",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkcmqn",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb92i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xt1i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9oa23",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnod3o",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2pk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e8b438",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut39",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmmj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc4u",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg71zjn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgxgqv0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6e2vu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve49a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25iu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb29gyo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofk8r1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldujmgbz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldye5kc3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp11j31",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrjvfdb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguye4t5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvrlanb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyfgqv6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyy5pt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liipw400",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l547mvg0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56vbh22",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5alcytx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2qtor",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqb0us",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krswjuay",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3d6HU9Wj9D6P3EXmzW1kltjplxc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "CSMNhNZ3by0JbBLv2p1klt3gom2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "MP7OCgdzOAK4bfZ4Vj1kmk7usxc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SrsXOTYkGXmH4jH1a01klro19wm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "APAConvaEa3JPbTzze7k9k2k5hgyp97",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "B0Jecr48H1IJRiCs1Xjgy2xukev0j9v4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "IedRVvf4ePGbKxJOmkjgy2xukeu3qoi4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K67KN8aXxmZ0aVS0LNjgy2xukff4m7wg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UVhA9cbd0cmeABRTkWjgy2xukf237ezt",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VzV2m7NC9fsU8uYnup7k9k2k5dkt9w7",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BYmFhNw4xdzmbhiLZpkm8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EGhlHU9UoLuqxFE6E63rsa0w2w9jx7i5dk8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "H61a7txwgKg17fypuWvj8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "NvTjG9c3TSiLaGrvlNUf9",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SR6QkQKvEU37EApJ9Zw53",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ishxRlvOA3XL98ow4g1KA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xZ8LeI5xN7BtecvFcY3rsa0w2w9jx3puwbf",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "B9xnNpMaJ5UPp6lIpimJT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "CMBFz9IyO51LtRUL",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "hDSwe4zz1mcwvD0MbthSZ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "3t4KmgffUYFooQYDUqQCd",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "DsXUQa82lLgbJ7xBa7AO9",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3x47mu",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3xiazk",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p856lx",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "qFw7NC5XFLugusBz",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfnytxsr",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5fcqs",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfwp5fj3",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg3iicqa",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "fCvli4kKhHJGaEzV",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguonaif",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq3nq",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "9xfFS0a6p88PwPh5",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "Kn7AWK9rxGnehYwl",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Speed of Sound, Energy, Intensity and Loudness": {
+   "chapter": "Sound Waves",
+   "covered": true,
+   "given": "Physics · Sound Waves",
+   "find": "Elasticity over inertia sets the speed; pressure amplitude sets the intensity",
+   "sources": [
+    {
+     "n": 1,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 2,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 3,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 4,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 5,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/17.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "v = \\sqrt{\\frac{B}{\\rho}}",
+     "label": "Speed of longitudinal wave in a fluid",
+     "source": 1
+    },
+    {
+     "tex": "v = \\sqrt{\\frac{\\gamma P}{\\rho}} = \\sqrt{\\frac{\\gamma RT}{M}}",
+     "label": "Speed of sound in a gas (Laplace correction)",
+     "source": 1
+    },
+    {
+     "tex": "p_{\\max} = BAk",
+     "label": "Pressure amplitude of a sinusoidal sound wave",
+     "source": 2
+    },
+    {
+     "tex": "I_{avg} = \\frac{p_m^2}{2\\rho v}",
+     "label": "Average intensity in terms of pressure amplitude",
+     "source": 3
+    },
+    {
+     "tex": "\\beta = 10\\log_{10}\\left(\\frac{I}{I_0}\\right)",
+     "label": "Loudness level in decibels",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "B",
+     "meaning": "bulk modulus"
+    },
+    {
+     "symbol": "\\rho",
+     "meaning": "density"
+    },
+    {
+     "symbol": "M",
+     "meaning": "molar mass"
+    },
+    {
+     "symbol": "P",
+     "meaning": "pressure"
+    },
+    {
+     "symbol": "\\gamma",
+     "meaning": "adiabatic index"
+    },
+    {
+     "symbol": "A",
+     "meaning": "displacement amplitude"
+    },
+    {
+     "symbol": "k",
+     "meaning": "wave number"
+    },
+    {
+     "symbol": "p_m",
+     "meaning": "excess pressure amplitude"
+    },
+    {
+     "symbol": "I_0",
+     "meaning": "reference intensity, $10^{-12}\\,\\mathrm{W/m^2}$"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The speed of a longitudinal wave comes from applying Newton's second law on a volume element of the medium and comparing with the wave equation: $v = \\sqrt{B/\\rho}$ in a fluid, with the corresponding elastic modulus replacing $B$ in solids. Stiffer medium, faster wave; denser medium, slower wave.",
+     "source": 1
+    },
+    {
+     "text": "For a gas the compressions and rarefactions happen so fast that practically no heat flows, so $B$ must be the adiabatic bulk modulus $B = \\gamma P$ — this is the Laplace correction to Newton's isothermal guess. It gives $v = \\sqrt{\\gamma P/\\rho} = \\sqrt{\\gamma RT/M}$: sound speed in a gas rises with $\\sqrt{T}$ and does not depend on pressure at fixed temperature.",
+     "source": 1
+    },
+    {
+     "text": "A sinusoidal sound wave of displacement amplitude $A$ carries a pressure amplitude $p_{\\max} = BAk$. The notes model a slab of air as an air-spring: the excess pressure does work as the layer is compressed, which is the starting point for the energy carried by the wave.",
+     "source": 2
+    },
+    {
+     "text": "Intensity is the average power crossing unit area, and in terms of the pressure amplitude it is $I_{avg} = \\frac{p_m^2}{2\\rho v}$. Like the string wave, the sound wave's energy density splits between kinetic energy of the moving particles and elastic energy of compression, and intensity is that energy density carried along at the wave speed.",
+     "source": 3
+    },
+    {
+     "text": "A point source emitting equally in all directions spreads its power over the sphere $4\\pi r^2$, so intensity obeys the inverse square law and the amplitude falls as $1/r$. The surfaces of constant phase are concentric spheres — wavefronts — and the direction of propagation is everywhere perpendicular to the wavefront. For cylindrically symmetric propagation the spreading is over $2\\pi r$ instead, so intensity falls as $1/r$.",
+     "source": 4
+    },
+    {
+     "text": "Loudness is measured on a logarithmic scale because the ear responds to ratios, not differences: $\\beta = 10\\log_{10}(I/I_0)$ decibels, with the reference intensity $I_0 = 10^{-12}\\,\\mathrm{W/m^2}$, the minimum audible intensity at $1$ kHz. Ten times the intensity is $+10$ dB, whatever the starting level.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "The speed of a longitudinal wave comes from applying Newton's second law on a volume element of the medium and comparing with the wave equation: $v = \\sqrt{B/\\rho}$ in a fluid, with the corresponding elastic modulus replacing $B$ in solids. Stiffer medium, faster wave; denser medium, slower wave.",
+     "marks": [
+      "$v = \\sqrt{B/\\rho}$",
+      "Newton's second law on a volume element"
+     ],
+     "page": 6
+    },
+    {
+     "text": "For a gas the compressions and rarefactions happen so fast that practically no heat flows, so $B$ must be the adiabatic bulk modulus $B = \\gamma P$ — this is the Laplace correction to Newton's isothermal guess. It gives $v = \\sqrt{\\gamma P/\\rho} = \\sqrt{\\gamma RT/M}$: sound speed in a gas rises with $\\sqrt{T}$ and does not depend on pressure at fixed temperature.",
+     "marks": [
+      "Laplace correction",
+      "adiabatic bulk modulus"
+     ],
+     "page": 6
+    },
+    {
+     "text": "A sinusoidal sound wave of displacement amplitude $A$ carries a pressure amplitude $p_{\\max} = BAk$. The notes model a slab of air as an air-spring: the excess pressure does work as the layer is compressed, which is the starting point for the energy carried by the wave.",
+     "marks": [
+      "$p_{\\max} = BAk$",
+      "an air-spring"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Intensity is the average power crossing unit area, and in terms of the pressure amplitude it is $I_{avg} = \\frac{p_m^2}{2\\rho v}$. Like the string wave, the sound wave's energy density splits between kinetic energy of the moving particles and elastic energy of compression, and intensity is that energy density carried along at the wave speed.",
+     "marks": [
+      "energy density",
+      "$I_{avg} = \\frac{p_m^2}{2\\rho v}$"
+     ],
+     "page": 10
+    },
+    {
+     "text": "A point source emitting equally in all directions spreads its power over the sphere $4\\pi r^2$, so intensity obeys the inverse square law and the amplitude falls as $1/r$. The surfaces of constant phase are concentric spheres — wavefronts — and the direction of propagation is everywhere perpendicular to the wavefront. For cylindrically symmetric propagation the spreading is over $2\\pi r$ instead, so intensity falls as $1/r$.",
+     "marks": [
+      "inverse square law",
+      "amplitude falls as $1/r$"
+     ],
+     "page": 11,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p11_1.png",
+       "alt": "Notes diagram — Speed of Sound, Energy, Intensity and Loudness",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.11",
+       "page": 11
+      }
+     ]
+    },
+    {
+     "text": "Loudness is measured on a logarithmic scale because the ear responds to ratios, not differences: $\\beta = 10\\log_{10}(I/I_0)$ decibels, with the reference intensity $I_0 = 10^{-12}\\,\\mathrm{W/m^2}$, the minimum audible intensity at $1$ kHz. Ten times the intensity is $+10$ dB, whatever the starting level.",
+     "marks": [
+      "logarithmic scale",
+      "$I_0 = 10^{-12}\\,\\mathrm{W/m^2}$"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p17_1.png",
+       "alt": "Notes diagram — Speed of Sound, Energy, Intensity and Loudness",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Pressure amplitude, frequency, $B$ and sound speed given; displacement amplitude asked",
+     "move": "Use $p_{\\max} = BAk$ with $k = \\omega/v$, so $A = p_{\\max}v/(B\\omega)$.",
+     "page": 7
+    },
+    {
+     "pattern": "Loudness levels at two distances from a point source, or intensities to be combined",
+     "move": "Convert each level difference to an intensity ratio with $\\Delta\\beta = 10\\log_{10}(I_2/I_1)$; for a point source use $I \\propto 1/r^2$ to move between distances.",
+     "page": 17
+    }
+   ],
+   "remember": [
+    "For JEE, always use $I_0 = 10^{-12}\\,\\mathrm{W/m^2}$ in loudness, even if a problem states a different threshold.",
+    "Sound speed in a gas depends on temperature ($\\propto \\sqrt{T}$), not on pressure — raising $P$ at fixed $T$ raises $\\rho$ in the same ratio."
+   ],
+   "subject": "Physics",
+   "topic": "Speed of Sound, Energy, Intensity and Loudness",
+   "title": "Elasticity over inertia sets the speed; pressure amplitude sets the intensity",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "47 SOUND WAVES T24J1-min.pdf",
+   "bankTopic": "Basic of Waves and Progressive Waves",
+   "pyqs": [
+    {
+     "qid": "ml89h7f9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml98p62r",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkcmqn",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb92i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xt1i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9oa23",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnod3o",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2pk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e8b438",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut39",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmmj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc4u",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg71zjn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgxgqv0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6e2vu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve49a",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25iu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb29gyo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofk8r1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldujmgbz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldye5kc3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp11j31",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrjvfdb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguye4t5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvrlanb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyfgqv6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyy5pt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liipw400",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l547mvg0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56vbh22",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5alcytx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2qtor",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krpqb0us",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krswjuay",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3d6HU9Wj9D6P3EXmzW1kltjplxc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "CSMNhNZ3by0JbBLv2p1klt3gom2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "MP7OCgdzOAK4bfZ4Vj1kmk7usxc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "SrsXOTYkGXmH4jH1a01klro19wm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "APAConvaEa3JPbTzze7k9k2k5hgyp97",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "B0Jecr48H1IJRiCs1Xjgy2xukev0j9v4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "IedRVvf4ePGbKxJOmkjgy2xukeu3qoi4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K67KN8aXxmZ0aVS0LNjgy2xukff4m7wg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UVhA9cbd0cmeABRTkWjgy2xukf237ezt",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VzV2m7NC9fsU8uYnup7k9k2k5dkt9w7",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BYmFhNw4xdzmbhiLZpkm8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EGhlHU9UoLuqxFE6E63rsa0w2w9jx7i5dk8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "H61a7txwgKg17fypuWvj8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "NvTjG9c3TSiLaGrvlNUf9",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SR6QkQKvEU37EApJ9Zw53",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ishxRlvOA3XL98ow4g1KA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xZ8LeI5xN7BtecvFcY3rsa0w2w9jx3puwbf",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "B9xnNpMaJ5UPp6lIpimJT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "CMBFz9IyO51LtRUL",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "hDSwe4zz1mcwvD0MbthSZ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "3t4KmgffUYFooQYDUqQCd",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "DsXUQa82lLgbJ7xBa7AO9",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3x47mu",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3xiazk",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p856lx",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "qFw7NC5XFLugusBz",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfnytxsr",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5fcqs",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfwp5fj3",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg3iicqa",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "fCvli4kKhHJGaEzV",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguonaif",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq3nq",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "9xfFS0a6p88PwPh5",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "Kn7AWK9rxGnehYwl",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Reflection of Sound and Standing Waves in Organ Pipes": {
+   "chapter": "Sound Waves",
+   "covered": true,
+   "given": "Physics · Sound Waves",
+   "find": "Pipe modes are nothing but the reflection rules at the two ends, fitted to the length",
+   "sources": [
+    {
+     "n": 1,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 2,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 3,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 4,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 5,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 6,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 7,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 8,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/27.png"
+    },
+    {
+     "n": 9,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/28.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\nu = \\frac{nv}{2L}",
+     "label": "Natural frequencies, pipe open at both ends",
+     "source": 5
+    },
+    {
+     "tex": "\\nu = (2n+1)\\frac{v}{4L}",
+     "label": "Natural frequencies, pipe closed at one end",
+     "source": 6
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "L",
+     "meaning": "pipe length"
+    },
+    {
+     "symbol": "n",
+     "meaning": "harmonic number"
+    },
+    {
+     "symbol": "2n+1",
+     "meaning": "harmonic number"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Sound reflecting between two gases is handled exactly like the string junction: at a massless partition the conditions are continuity of displacement and equality of pressure on the two sides. Solving them gives the reflected and transmitted pressure and displacement waves for the boundary.",
+     "source": 1
+    },
+    {
+     "text": "Pressure and displacement waves reflect oppositely: if the displacement wave takes a $\\pi$ shift at a boundary, the pressure wave does not, and vice versa. This single rule is what decides nodes and antinodes at every pipe end that follows.",
+     "source": 2
+    },
+    {
+     "text": "Reflection decides the pipe modes: at a closed end the displacement wave takes a $\\pi$ shift (node) and the pressure wave none (antinode); at an open end it is exactly reversed. So an open pipe gives all harmonics, a closed pipe only odd ones.",
+     "source": 3
+    },
+    {
+     "text": "The standing waves in an organ pipe are the superposition of the incident wave and the reflected wave from the ends: a pipe open at both ends has a displacement antinode at an open end and a node-equivalent pattern that fits $L = n\\lambda/2$; a pipe closed at one end fits $L = (2n+1)\\lambda/4$. Different notes are produced by changing the effective length of the pipe.",
+     "source": 4
+    },
+    {
+     "text": "In practice the displacement antinode at an open end sits a little outside the pipe: the end correction $e = 0.3D = 0.6r$ is added once per open end, so the effective length is $l_{eff} = l + e$ for a closed pipe and $l + 2e$ for an open pipe. Forgetting it shifts every resonance length the experiment measures.",
+     "source": 7
+    },
+    {
+     "text": "Kundt's tube turns the standing wave into a measuring instrument: dust in the air column is swept away from the displacement antinodes and collects in heaps at the nodes, so the wavelength of sound in air is twice the distance between two successive heaps. Coupled with a rod vibrating in its fundamental longitudinal mode, the same setup measures the speed of sound or the Young's modulus of the rod.",
+     "source": 9
+    }
+   ],
+   "core": [
+    {
+     "text": "Sound reflecting between two gases is handled exactly like the string junction: at a massless partition the conditions are continuity of displacement and equality of pressure on the two sides. Solving them gives the reflected and transmitted pressure and displacement waves for the boundary.",
+     "marks": [
+      "continuity of displacement",
+      "massless partition"
+     ],
+     "page": 18
+    },
+    {
+     "text": "Pressure and displacement waves reflect oppositely: if the displacement wave takes a $\\pi$ shift at a boundary, the pressure wave does not, and vice versa. This single rule is what decides nodes and antinodes at every pipe end that follows.",
+     "marks": [
+      "takes a $\\pi$ shift",
+      "the pressure wave does not"
+     ],
+     "page": 19
+    },
+    {
+     "text": "Reflection decides the pipe modes: at a closed end the displacement wave takes a $\\pi$ shift (node) and the pressure wave none (antinode); at an open end it is exactly reversed. So an open pipe gives all harmonics, a closed pipe only odd ones.",
+     "marks": [
+      "all harmonics",
+      "only odd ones"
+     ],
+     "page": 21
+    },
+    {
+     "text": "The standing waves in an organ pipe are the superposition of the incident wave and the reflected wave from the ends: a pipe open at both ends has a displacement antinode at an open end and a node-equivalent pattern that fits $L = n\\lambda/2$; a pipe closed at one end fits $L = (2n+1)\\lambda/4$. Different notes are produced by changing the effective length of the pipe.",
+     "marks": [
+      "superposition of the incident wave and the reflected wave",
+      "displacement antinode at an open end"
+     ],
+     "page": 22,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p22_1.png",
+       "alt": "Notes diagram — Reflection of Sound and Standing Waves in Organ Pipes",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.22",
+       "page": 22
+      }
+     ]
+    },
+    {
+     "text": "In practice the displacement antinode at an open end sits a little outside the pipe: the end correction $e = 0.3D = 0.6r$ is added once per open end, so the effective length is $l_{eff} = l + e$ for a closed pipe and $l + 2e$ for an open pipe. Forgetting it shifts every resonance length the experiment measures.",
+     "marks": [
+      "end correction",
+      "$e = 0.3D = 0.6r$"
+     ],
+     "page": 25
+    },
+    {
+     "text": "Kundt's tube turns the standing wave into a measuring instrument: dust in the air column is swept away from the displacement antinodes and collects in heaps at the nodes, so the wavelength of sound in air is twice the distance between two successive heaps. Coupled with a rod vibrating in its fundamental longitudinal mode, the same setup measures the speed of sound or the Young's modulus of the rod.",
+     "marks": [
+      "Kundt's tube",
+      "distance between two successive heaps"
+     ],
+     "page": 28,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p28_1.png",
+       "alt": "Notes diagram — Reflection of Sound and Standing Waves in Organ Pipes",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.28",
+       "page": 28
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "An overtone of a closed pipe equals a harmonic of an open pipe; compare other overtones",
+     "move": "Convert everything to harmonic numbers first: open pipe $\\nu = nv/2L$ with overtone $= n-1$; closed pipe $\\nu = (2n+1)v/4L$ with harmonic $= 2n+1$. Equate to fix the length ratio, then scale.",
+     "page": 25
+    },
+    {
+     "pattern": "Resonance column: first and second resonance lengths recorded",
+     "move": "Write $l_1 + e = \\lambda/4$ and $l_2 + e = 3\\lambda/4$; subtract to kill the end correction: $v = 2\\nu(l_2 - l_1)$ and $e = (l_2 - 3l_1)/2$.",
+     "page": 27
+    }
+   ],
+   "remember": [
+    "Closed pipe: only odd harmonics, starting at $v/4L$; open pipe: all harmonics, starting at $v/2L$ — never swap them.",
+    "If the displacement wave takes a $\\pi$ shift at a boundary, the pressure wave does not, and vice versa.",
+    "End correction $e = 0.3D = 0.6r$ is added once per open end: $l_{eff} = l + e$ (closed) or $l + 2e$ (open)."
+   ],
+   "subject": "Physics",
+   "topic": "Reflection of Sound and Standing Waves in Organ Pipes",
+   "title": "Pipe modes are nothing but the reflection rules at the two ends, fitted to the length",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "47 SOUND WAVES T24J1-min.pdf",
+   "bankTopic": "Superposition and Reflection of Waves",
+   "pyqs": [
+    {
+     "qid": "ml7zfdfq",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dnisox",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7xb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpri7e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblmve2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gst3k",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpuuk1b",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspztjv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyr5ir2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh02f07b",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo7izws",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vnq26",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m8uyl",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56a1cwz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ikuis",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bchhvr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c3wc9l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6koful5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "0zXuZhUDKLmKtGvzuf1klunfw2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktagv595",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbuqgfe",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfom98x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth60nhw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "4zNX5MOlnum4HLonYF1kmiq1enu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "UcGyT2yc2Dc0vbsolj1klryf526",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "IZxmnnFa29NVFrr8Kw7k9k2k5kukxcz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "s0OKiThrw7Ybc7Wqljjgy2xukfg7w1tf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "v0ZzHvZpHuNn1LTcyH7k9k2k5imbtht",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lQXnV3sD0eAwt62kk1kjk4i9xs",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4clTZBYdW9mQhKJbri3rsa0w2w9jx7h05fo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "8db4RgUWh6H8WZ7RsBLsv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BSmHsmAOmza0pgAjen3rsa0w2w9jwziuwp7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MnhNQRDhUTsaArZEjsflg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RqdKo0zso7OIYksYdH1kjk4ypuk",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YJMd4iaaeH19BbSBnmZFC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "dDpBFrPerkbjbOX4uj3AN",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ByFST1My0fWBuOJJ",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "PynHqSorfmS3cl4y",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "rTKNtTaUgcoKrODk",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "8lkteBYRtX19xRffyc1klmgyoev",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "cnyozyez95rIrvz7",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "RlVVlZOTtXsqA7DF",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lh4d34",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31gohtu",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "q2cA0vGmAh7nOY9G",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqrkra",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "JrmC9oOmB9ar6zq3",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4f6k3w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4g4990",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "BOo8T7fZF1xCgKO3",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguonafu",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguonaky",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "R72cAxAJntbMHhze",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "QsfC42VBdLAKECVD",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "pLQ7IRnOZQeVfyYK",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "9Ich0KInX8771D3Q",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "pvjyp3ZHeVkb48LJ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Interference of Sound Waves": {
+   "chapter": "Sound Waves",
+   "covered": true,
+   "given": "Physics · Sound Waves",
+   "find": "Add the pressures, and let the total phase difference decide loud and silent",
+   "sources": [
+    {
+     "n": 1,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 2,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 3,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/31.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta\\phi = \\Delta\\phi_0 - \\frac{2\\pi}{\\lambda}\\Delta r",
+     "label": "Phase difference between two coherent sound waves at a point",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\Delta r",
+     "meaning": "path difference"
+    },
+    {
+     "symbol": "\\Delta\\phi_0",
+     "meaning": "initial phase difference of the sources"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Interference needs coherent sources: sources oscillating with the same frequency while maintaining a constant phase difference between them. With coherent sources the excess pressures add, $p = p_1 + p_2$, and the resultant intensity at a point is fixed by the phase difference between the two waves there — $2\\pi$ (in phase) giving perfectly constructive interference and $\\pi$ (opposite phase) giving perfectly destructive interference.",
+     "source": 1
+    },
+    {
+     "text": "The phase difference at any location has two contributions: $\\Delta\\phi = \\Delta\\phi_0 - \\frac{2\\pi}{\\lambda}\\Delta r$, where $\\Delta\\phi_0$ is the initial phase difference of the sources and $\\Delta r$ is the path difference from the two sources to the point. Maxima and minima are decided by the total, never by the path difference alone.",
+     "source": 2
+    },
+    {
+     "text": "The notes work the standard geometry: two loudspeakers driven in phase, and the maxima and minima at a point found by computing the path difference from the geometry — maxima need $\\Delta r = n\\lambda$, minima $\\Delta r = (2n-1)\\lambda/2$, converted with $\\lambda = v/\\nu$ when the question asks for frequencies instead of positions.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Interference needs coherent sources: sources oscillating with the same frequency while maintaining a constant phase difference between them. With coherent sources the excess pressures add, $p = p_1 + p_2$, and the resultant intensity at a point is fixed by the phase difference between the two waves there — $2\\pi$ (in phase) giving perfectly constructive interference and $\\pi$ (opposite phase) giving perfectly destructive interference.",
+     "marks": [
+      "coherent sources",
+      "constant phase difference"
+     ],
+     "page": 29,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p29_1.png",
+       "alt": "Notes diagram — Interference of Sound Waves",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.29",
+       "page": 29
+      }
+     ]
+    },
+    {
+     "text": "The phase difference at any location has two contributions: $\\Delta\\phi = \\Delta\\phi_0 - \\frac{2\\pi}{\\lambda}\\Delta r$, where $\\Delta\\phi_0$ is the initial phase difference of the sources and $\\Delta r$ is the path difference from the two sources to the point. Maxima and minima are decided by the total, never by the path difference alone.",
+     "marks": [
+      "$\\Delta\\phi = \\Delta\\phi_0 - \\frac{2\\pi}{\\lambda}\\Delta r$",
+      "initial phase difference of the sources"
+     ],
+     "page": 30,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p30_1.png",
+       "alt": "Notes diagram — Interference of Sound Waves",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.30",
+       "page": 30
+      }
+     ]
+    },
+    {
+     "text": "The notes work the standard geometry: two loudspeakers driven in phase, and the maxima and minima at a point found by computing the path difference from the geometry — maxima need $\\Delta r = n\\lambda$, minima $\\Delta r = (2n-1)\\lambda/2$, converted with $\\lambda = v/\\nu$ when the question asks for frequencies instead of positions.",
+     "marks": [
+      "two loudspeakers driven in phase",
+      "path difference from the geometry"
+     ],
+     "page": 31
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Two loudspeakers driven in phase; find frequencies of maxima or minima at a point",
+     "move": "Compute the path difference $\\Delta r$ from the geometry; maxima need $\\Delta r = n\\lambda$, minima $\\Delta r = (2n-1)\\lambda/2$; convert with $\\lambda = v/\\nu$.",
+     "page": 31
+    }
+   ],
+   "remember": [
+    "Decide maxima and minima from the total phase difference — a source phase difference $\\Delta\\phi_0$ shifts every maximum and minimum.",
+    "Interference redistributes energy; it does not create or destroy it — the minima are paid for by the maxima."
+   ],
+   "subject": "Physics",
+   "topic": "Interference of Sound Waves",
+   "title": "Add the pressures, and let the total phase difference decide loud and silent",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "47 SOUND WAVES T24J1-min.pdf",
+   "bankTopic": "Superposition and Reflection of Waves",
+   "pyqs": [
+    {
+     "qid": "ml7zfdfq",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dnisox",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7xb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpri7e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblmve2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gst3k",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpuuk1b",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspztjv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyr5ir2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh02f07b",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo7izws",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vnq26",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m8uyl",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56a1cwz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ikuis",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bchhvr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c3wc9l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6koful5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "0zXuZhUDKLmKtGvzuf1klunfw2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktagv595",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbuqgfe",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfom98x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth60nhw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "4zNX5MOlnum4HLonYF1kmiq1enu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "UcGyT2yc2Dc0vbsolj1klryf526",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "IZxmnnFa29NVFrr8Kw7k9k2k5kukxcz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "s0OKiThrw7Ybc7Wqljjgy2xukfg7w1tf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "v0ZzHvZpHuNn1LTcyH7k9k2k5imbtht",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lQXnV3sD0eAwt62kk1kjk4i9xs",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4clTZBYdW9mQhKJbri3rsa0w2w9jx7h05fo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "8db4RgUWh6H8WZ7RsBLsv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BSmHsmAOmza0pgAjen3rsa0w2w9jwziuwp7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MnhNQRDhUTsaArZEjsflg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RqdKo0zso7OIYksYdH1kjk4ypuk",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YJMd4iaaeH19BbSBnmZFC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "dDpBFrPerkbjbOX4uj3AN",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ByFST1My0fWBuOJJ",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "PynHqSorfmS3cl4y",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "rTKNtTaUgcoKrODk",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "8lkteBYRtX19xRffyc1klmgyoev",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "cnyozyez95rIrvz7",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "RlVVlZOTtXsqA7DF",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lh4d34",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31gohtu",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "q2cA0vGmAh7nOY9G",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqrkra",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "JrmC9oOmB9ar6zq3",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4f6k3w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4g4990",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "BOo8T7fZF1xCgKO3",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguonafu",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguonaky",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "R72cAxAJntbMHhze",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "QsfC42VBdLAKECVD",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "pLQ7IRnOZQeVfyYK",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "9Ich0KInX8771D3Q",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "pvjyp3ZHeVkb48LJ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Beats": {
+   "chapter": "Sound Waves",
+   "covered": true,
+   "given": "Physics · Sound Waves",
+   "find": "Beats are interference in time: the loudness itself oscillates at $|\\nu_1 - \\nu_2|$",
+   "sources": [
+    {
+     "n": 1,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/35.png"
+    },
+    {
+     "n": 2,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/36.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\nu_{beat} = |\\nu_1 - \\nu_2|",
+     "label": "Beat frequency of two close frequencies",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Two sound waves of slightly different frequencies superpose into beats: the loudness rises and falls at the beat frequency $\\nu_{beat} = |\\nu_1 - \\nu_2|$. The notes also view it with phasors — relative to one wave's phasor the other appears to rotate at $\\omega_2 - \\omega_1$, and a loud sound is heard whenever the two phasors align.",
+     "source": 1
+    },
+    {
+     "text": "A beat count alone leaves two candidates for an unknown frequency, $\\nu \\pm \\nu_{beat}$. The tie-breaker is loading: wax lowers a fork's frequency (filing raises it), so if beats decrease on loading, the unknown fork was the higher one — in the notes' example, $3$ beats per second with a $384$ Hz fork and decreasing beats on waxing fix the unknown at $387$ Hz, not $381$ Hz.",
+     "source": 1
+    },
+    {
+     "text": "With three or more frequencies the picture complicates: for equal amplitudes the beat frequency is the difference of the highest and lowest frequencies, but with unequal amplitudes the observed beat frequency can be less than this. In general that difference is only the maximum possible beat frequency, and finding the actual beats of an arbitrary mixture requires plotting the superposition.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Two sound waves of slightly different frequencies superpose into beats: the loudness rises and falls at the beat frequency $\\nu_{beat} = |\\nu_1 - \\nu_2|$. The notes also view it with phasors — relative to one wave's phasor the other appears to rotate at $\\omega_2 - \\omega_1$, and a loud sound is heard whenever the two phasors align.",
+     "marks": [
+      "beat frequency",
+      "$\\nu_{beat} = |\\nu_1 - \\nu_2|$"
+     ],
+     "page": 35
+    },
+    {
+     "text": "A beat count alone leaves two candidates for an unknown frequency, $\\nu \\pm \\nu_{beat}$. The tie-breaker is loading: wax lowers a fork's frequency (filing raises it), so if beats decrease on loading, the unknown fork was the higher one — in the notes' example, $3$ beats per second with a $384$ Hz fork and decreasing beats on waxing fix the unknown at $387$ Hz, not $381$ Hz.",
+     "marks": [
+      "two candidates",
+      "wax lowers a fork's frequency"
+     ],
+     "page": 35
+    },
+    {
+     "text": "With three or more frequencies the picture complicates: for equal amplitudes the beat frequency is the difference of the highest and lowest frequencies, but with unequal amplitudes the observed beat frequency can be less than this. In general that difference is only the maximum possible beat frequency, and finding the actual beats of an arbitrary mixture requires plotting the superposition.",
+     "marks": [
+      "difference of the highest and lowest frequencies",
+      "maximum possible beat frequency"
+     ],
+     "page": 36,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p36_1.png",
+       "alt": "Notes diagram — Beats",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.36",
+       "page": 36
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Unknown fork makes beats with a known fork, and wax loading changes the beat count",
+     "move": "Beat frequency gives two candidates, $\\nu \\pm \\nu_{beat}$. Wax lowers a fork's frequency: if beats decrease on loading, the unknown fork was the higher one.",
+     "page": 35
+    },
+    {
+     "pattern": "Two identical wires sounded together produce beats after the tension of one is changed slightly",
+     "move": "Frequency of a string goes as $\\sqrt{T}$, so a beat count $b$ against an identical wire gives the fractional tension change through $\\nu' = \\nu \\pm b$ and $\\Delta T/T \\approx 2\\Delta\\nu/\\nu$.",
+     "page": 35
+    }
+   ],
+   "remember": [
+    "Beats give $\\nu \\pm \\nu_{beat}$ — never report one value until a loading or filing test breaks the tie.",
+    "Waxing lowers a fork's frequency; filing raises it. Beats decreasing after waxing means the unknown started higher."
+   ],
+   "subject": "Physics",
+   "topic": "Beats",
+   "title": "Beats are interference in time: the loudness itself oscillates at $|\\nu_1 - \\nu_2|$",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "47 SOUND WAVES T24J1-min.pdf",
+   "bankTopic": "Superposition and Reflection of Waves",
+   "pyqs": [
+    {
+     "qid": "ml7zfdfq",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dnisox",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7xb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpri7e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblmve2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gst3k",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpuuk1b",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspztjv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyr5ir2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh02f07b",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo7izws",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vnq26",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m8uyl",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56a1cwz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ikuis",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bchhvr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c3wc9l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6koful5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "0zXuZhUDKLmKtGvzuf1klunfw2z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktagv595",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbuqgfe",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfom98x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth60nhw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "4zNX5MOlnum4HLonYF1kmiq1enu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "UcGyT2yc2Dc0vbsolj1klryf526",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "IZxmnnFa29NVFrr8Kw7k9k2k5kukxcz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "s0OKiThrw7Ybc7Wqljjgy2xukfg7w1tf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "v0ZzHvZpHuNn1LTcyH7k9k2k5imbtht",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lQXnV3sD0eAwt62kk1kjk4i9xs",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4clTZBYdW9mQhKJbri3rsa0w2w9jx7h05fo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "8db4RgUWh6H8WZ7RsBLsv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BSmHsmAOmza0pgAjen3rsa0w2w9jwziuwp7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MnhNQRDhUTsaArZEjsflg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RqdKo0zso7OIYksYdH1kjk4ypuk",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YJMd4iaaeH19BbSBnmZFC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "dDpBFrPerkbjbOX4uj3AN",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ByFST1My0fWBuOJJ",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "PynHqSorfmS3cl4y",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "rTKNtTaUgcoKrODk",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "8lkteBYRtX19xRffyc1klmgyoev",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "cnyozyez95rIrvz7",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "RlVVlZOTtXsqA7DF",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lh4d34",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31gohtu",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "q2cA0vGmAh7nOY9G",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfwqrkra",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "JrmC9oOmB9ar6zq3",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4f6k3w",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4g4990",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "BOo8T7fZF1xCgKO3",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguonafu",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguonaky",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "R72cAxAJntbMHhze",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "QsfC42VBdLAKECVD",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "pLQ7IRnOZQeVfyYK",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "9Ich0KInX8771D3Q",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "pvjyp3ZHeVkb48LJ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "The Doppler Effect": {
+   "chapter": "Sound Waves",
+   "covered": true,
+   "given": "Physics · Sound Waves",
+   "find": "Source motion changes the wavelength; observer motion changes the rate of meeting wavefronts",
+   "sources": [
+    {
+     "n": 1,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/38.png"
+    },
+    {
+     "n": 2,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 40,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/40.png"
+    },
+    {
+     "n": 3,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 43,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/43.png"
+    },
+    {
+     "n": 4,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 44,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/44.png"
+    },
+    {
+     "n": 5,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 46,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/46.png"
+    },
+    {
+     "n": 6,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 51,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/51.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\nu' = \\nu\\left[\\frac{c - v_o\\cos\\phi}{c - v_s\\cos\\theta}\\right]",
+     "label": "General Doppler formula, oblique motion",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\theta, \\phi",
+     "meaning": "angles with the line joining source and observer"
+    },
+    {
+     "symbol": "c",
+     "meaning": "speed of sound"
+    },
+    {
+     "symbol": "v_o",
+     "meaning": "observer speed"
+    },
+    {
+     "symbol": "v_s",
+     "meaning": "source speed"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "When the source or the observer moves, the observed frequency differs from the emitted frequency — the Doppler effect. A moving observer intercepts wavefronts faster or slower than a stationary one; a moving source changes the wavelength itself, crowding the wavefronts together ahead of it and spreading them behind it.",
+     "source": 1
+    },
+    {
+     "text": "The general derivation uses only the components along the line joining source and observer: if the source velocity makes angle $\\theta$ and the observer velocity angle $\\phi$ with that line, then $\\nu' = \\nu\\left[\\frac{c - v_o\\cos\\phi}{c - v_s\\cos\\theta}\\right]$. Source quantities are taken at the instant of emission, observer quantities at the instant of reception.",
+     "source": 1
+    },
+    {
+     "text": "For collinear motion the general formula reduces to the familiar table of cases, and the notes' rule is to decide the signs by common sense, one mover at a time: if a motion shrinks the source–observer distance, it raises the observed frequency — a $+$ effect in the numerator for the observer, a $-$ in the denominator for the source.",
+     "source": 2
+    },
+    {
+     "text": "The wavelength in any direction depends only on the source's motion, never on the observer's: to find the wavelength, freeze the observer and let the moving source lay down its wavefronts. The observer's motion changes only how fast those wavefronts are met, i.e. the frequency, not their spacing.",
+     "source": 2
+    },
+    {
+     "text": "Reflection from a moving object is a double Doppler shift: the reflector first acts as a moving observer, receiving a shifted frequency, then as a moving source re-emitting that frequency. Beats between the direct sound and the twice-shifted reflected sound are the standard way the effect is measured.",
+     "source": 3
+    },
+    {
+     "text": "Wind is a moving medium: convert the velocities of source, reflector and listener into the frame of the medium first, then apply the standard Doppler formula in that frame. The same section handles the oblique approach — only the components along the line joining the source's position at emission to the listener's position at reception enter.",
+     "source": 4
+    },
+    {
+     "text": "For an accelerated source the observed frequency varies continuously: find the source's velocity at the instant of emission of the particular wavefront being received (using the kinematics, and the travel time of the sound), and the observer's state at the instant of reception. Each received wavefront carries its own emission instant, so the frequency is a function of time.",
+     "source": 5
+    },
+    {
+     "text": "A supersonic source outruns its own wavefronts, which pile up on a conical surface of high pressure — a shock wave, heard as a sonic boom. Sound rays, the directions of energy travel, stay perpendicular to the wavefronts throughout, which is the picture that makes the crowding of wavefronts ahead of a moving source (and the cone behind a supersonic one) visible.",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "When the source or the observer moves, the observed frequency differs from the emitted frequency — the Doppler effect. A moving observer intercepts wavefronts faster or slower than a stationary one; a moving source changes the wavelength itself, crowding the wavefronts together ahead of it and spreading them behind it.",
+     "marks": [
+      "Doppler effect",
+      "crowding the wavefronts together"
+     ],
+     "page": 38,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p38_1.png",
+       "alt": "Notes diagram — The Doppler Effect",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.38",
+       "page": 38
+      }
+     ]
+    },
+    {
+     "text": "The general derivation uses only the components along the line joining source and observer: if the source velocity makes angle $\\theta$ and the observer velocity angle $\\phi$ with that line, then $\\nu' = \\nu\\left[\\frac{c - v_o\\cos\\phi}{c - v_s\\cos\\theta}\\right]$. Source quantities are taken at the instant of emission, observer quantities at the instant of reception.",
+     "marks": [
+      "line joining source and observer",
+      "components along the line joining source and observer"
+     ],
+     "page": 38
+    },
+    {
+     "text": "For collinear motion the general formula reduces to the familiar table of cases, and the notes' rule is to decide the signs by common sense, one mover at a time: if a motion shrinks the source–observer distance, it raises the observed frequency — a $+$ effect in the numerator for the observer, a $-$ in the denominator for the source.",
+     "marks": [
+      "decide the signs by common sense",
+      "shrinks the source–observer distance",
+      "raises the observed frequency"
+     ],
+     "page": 40
+    },
+    {
+     "text": "The wavelength in any direction depends only on the source's motion, never on the observer's: to find the wavelength, freeze the observer and let the moving source lay down its wavefronts. The observer's motion changes only how fast those wavefronts are met, i.e. the frequency, not their spacing.",
+     "marks": [
+      "depends only on the source's motion",
+      "never on the observer's",
+      "only on the source"
+     ],
+     "page": 40,
+     "figures": [
+      {
+       "src": "/diagrams/47_SOUND_WAVES_T24J1_min/p40_1.png",
+       "alt": "Notes diagram — The Doppler Effect",
+       "title": "47 SOUND WAVES T24J1-min.pdf · p.40",
+       "page": 40
+      }
+     ]
+    },
+    {
+     "text": "Reflection from a moving object is a double Doppler shift: the reflector first acts as a moving observer, receiving a shifted frequency, then as a moving source re-emitting that frequency. Beats between the direct sound and the twice-shifted reflected sound are the standard way the effect is measured.",
+     "marks": [
+      "double Doppler",
+      "moving observer",
+      "moving source re-emitting that frequency"
+     ],
+     "page": 43
+    },
+    {
+     "text": "Wind is a moving medium: convert the velocities of source, reflector and listener into the frame of the medium first, then apply the standard Doppler formula in that frame. The same section handles the oblique approach — only the components along the line joining the source's position at emission to the listener's position at reception enter.",
+     "marks": [
+      "frame of the medium",
+      "Wind is a moving medium"
+     ],
+     "page": 44
+    },
+    {
+     "text": "For an accelerated source the observed frequency varies continuously: find the source's velocity at the instant of emission of the particular wavefront being received (using the kinematics, and the travel time of the sound), and the observer's state at the instant of reception. Each received wavefront carries its own emission instant, so the frequency is a function of time.",
+     "marks": [
+      "velocity at the instant of emission",
+      "observed frequency varies continuously"
+     ],
+     "page": 46
+    },
+    {
+     "text": "A supersonic source outruns its own wavefronts, which pile up on a conical surface of high pressure — a shock wave, heard as a sonic boom. Sound rays, the directions of energy travel, stay perpendicular to the wavefronts throughout, which is the picture that makes the crowding of wavefronts ahead of a moving source (and the cone behind a supersonic one) visible.",
+     "marks": [
+      "shock wave",
+      "supersonic source"
+     ],
+     "page": 51
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Sound reflected from a moving object; beats between direct and reflected sound",
+     "move": "Double Doppler: the reflector first acts as a moving observer, then as a moving source re-emitting the shifted frequency; beats are the gap between direct and twice-shifted frequencies.",
+     "page": 43
+    },
+    {
+     "pattern": "Doppler shift asked with wind blowing between source and listener",
+     "move": "Shift every velocity into the wind's frame first, then apply the ordinary Doppler formula with those relative velocities.",
+     "page": 44
+    }
+   ],
+   "remember": [
+    "Doppler signs by common sense, one mover at a time: shrinking distance raises the frequency. Source values are taken at the instant of emission, observer values at the instant of reception.",
+    "Wavelength depends only on the source's motion; the observer's motion changes only the rate at which wavefronts arrive."
+   ],
+   "subject": "Physics",
+   "topic": "The Doppler Effect",
+   "title": "Source motion changes the wavelength; observer motion changes the rate of meeting wavefronts",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "47 SOUND WAVES T24J1-min.pdf",
+   "bankTopic": "Doppler Effect",
+   "pyqs": [
+    {
+     "qid": "lwpvsvv4",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldspadeh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtzzfbb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgswkwfl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh017qcw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh262no6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiq9dh0",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiqadk4",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qc1t6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w3dm0l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6f5rrff",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gnnztl",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6mbki0f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krpq7gh1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktag4ips",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte79ots",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudti9hl",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "gbmanywZXVz64mKueG1klrp3ah1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "SnKKcB2x4K79oGV17g7k9k2k5f7qel2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hHz0hj0lEMSO0UBsvujgy2xukfahqmr0",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "jxwkx4ONjuEghsZq9tjgy2xukfl34vez",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ECXQtYbodUIg95yuaHdt1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IonAJbkd0JptMiHOYO1kjbj6uci",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "SpUIuJrk4YBMGww1p4Iko",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "i5pnbyKL1RZWoPSsSe18hoxe66ijvztf4yl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "jFjezGAIX0ffZW5UK93rsa0w2w9jx3sa7hv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "l25sS5PIYF23EuyYXSlOP",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "l48AhpYxhb8JRSAuT53rsa0w2w9jx7gevqh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "oFaY37SfwT0dHIv9g43rsa0w2w9jwzj67bh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BVOU7UdVCNvscWtoYT6jT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "2KcecQ7w09psggxN",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "0Fwiygymg2EzQ4hkTO1klf14vl3",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "60X1nzX2V8xmSQS3CmPfZ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "bsRPs9UNc7doIecsOnarW",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nx24i5",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "yxTAPJuvAMAiwuzv",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31g34mz",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lg4f3gth",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4fdey5",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "4MofO2vKfhMQ6Pth",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

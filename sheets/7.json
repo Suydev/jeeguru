@@ -1,0 +1,1926 @@
+{
+ "chapter": {
+  "chapter": "Kinematics Motion In 2D",
+  "covered": true,
+  "given": "Physics · Kinematics Motion In 2D",
+  "find": "Split the Motion: Components, Tangents, and One Acceleration",
+  "sources": [
+   {
+    "n": 1,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/3.png"
+   },
+   {
+    "n": 3,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/6.png"
+   },
+   {
+    "n": 4,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/7.png"
+   },
+   {
+    "n": 5,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/8.png"
+   },
+   {
+    "n": 6,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/9.png"
+   },
+   {
+    "n": 7,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/12.png"
+   },
+   {
+    "n": 9,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/17.png"
+   },
+   {
+    "n": 10,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/18.png"
+   },
+   {
+    "n": 11,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/19.png"
+   },
+   {
+    "n": 12,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 24,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/24.png"
+   },
+   {
+    "n": 13,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 25,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/25.png"
+   },
+   {
+    "n": 14,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 29,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/29.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\vec{v} = \\frac{dx}{dt}\\hat{i} + \\frac{dy}{dt}\\hat{j} + \\frac{dz}{dt}\\hat{k} = \\frac{d\\vec{r}}{dt}",
+    "label": "Instantaneous velocity in components",
+    "source": 1
+   },
+   {
+    "tex": "a_t = \\frac{dv}{dt} = v\\frac{dv}{dl}",
+    "label": "Tangential acceleration = rate of change of speed",
+    "source": 3
+   },
+   {
+    "tex": "R = \\frac{v^2}{a_n}",
+    "label": "Radius of curvature from normal acceleration",
+    "source": 4
+   },
+   {
+    "tex": "T = \\frac{2u\\sin\\theta}{g}",
+    "label": "Time of flight, ground to ground",
+    "source": 6
+   },
+   {
+    "tex": "R = \\frac{u^2\\sin 2\\theta}{g}",
+    "label": "Range, ground to ground",
+    "source": 6
+   },
+   {
+    "tex": "H = \\frac{u^2\\sin^2\\theta}{2g}",
+    "label": "Maximum height above point of projection",
+    "source": 7
+   },
+   {
+    "tex": "y = x\\tan\\theta\\left[1 - \\frac{x}{R}\\right]",
+    "label": "Trajectory equation, range form",
+    "source": 7
+   },
+   {
+    "tex": "R = \\frac{2u^2\\sin(\\theta - \\beta)\\cos\\theta}{g\\cos^2\\beta}",
+    "label": "Range up an incline of angle beta",
+    "source": 10
+   },
+   {
+    "tex": "u_{min} = \\sqrt{g(R + h)}",
+    "label": "Minimum speed to hit a point at distance R, height h",
+    "source": 11
+   },
+   {
+    "tex": "\\vec{a} = \\left(\\ddot{r} - \\omega^2 r\\right)\\hat{r} + \\left(r\\alpha + 2\\omega\\dot{r}\\right)\\hat{\\theta}",
+    "label": "Acceleration in polar coordinates",
+    "source": 14
+   }
+  ],
+  "symbols": [],
+  "concepts": [
+   {
+    "text": "2D and 3D motion is 1D motion run independently along each axis: $\\vec{v} = d\\vec{r}/dt$ and $\\vec{a} = d\\vec{v}/dt = d^2\\vec{r}/dt^2$, taken component by component. The velocity is always along the tangent to the path.",
+    "source": 1
+   },
+   {
+    "text": "Split acceleration along and across the velocity: tangential acceleration $a_t = dv/dt$ changes only the speed, normal acceleration $a_n = v^2/R$ changes only the direction. Hence the radius of curvature is $R = v^2/a_n$.",
+    "source": 3
+   },
+   {
+    "text": "A projectile is the split made concrete: $a_x = 0$, $a_y = -g$, so the horizontal component never changes and the vertical motion is uniformly accelerated. The trajectory in range form, $y = x\\tan\\theta\\,(1 - x/R)$, does most of the chapter's work.",
+    "source": 6
+   },
+   {
+    "text": "On an incline, rotate the axes to lie along and perpendicular to the plane: $a_x = -g\\sin\\beta$, $a_y = -g\\cos\\beta$, and every flat-ground result reappears with $\\theta - \\beta$ in place of $\\theta$. Maximum range comes when the launch direction bisects the vertical and the incline.",
+    "source": 9
+   },
+   {
+    "text": "Gravity cancels between two projectiles, so their relative velocity is constant and each sees the other move in a straight line. In polar coordinates the unit vectors themselves rotate, $\\dot{\\hat{r}} = \\omega\\hat{\\theta}$ and $\\dot{\\hat{\\theta}} = -\\omega\\hat{r}$, which is what generates the $\\omega^2 r$ and $2\\omega\\dot{r}$ terms in acceleration.",
+    "source": 12
+   }
+  ],
+  "core": [
+   {
+    "text": "2D and 3D motion is 1D motion run independently along each axis: $\\vec{v} = d\\vec{r}/dt$ and $\\vec{a} = d\\vec{v}/dt = d^2\\vec{r}/dt^2$, taken component by component. The velocity is always along the tangent to the path.",
+    "marks": [
+     "independently along each axis",
+     "always along the tangent"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Split acceleration along and across the velocity: tangential acceleration $a_t = dv/dt$ changes only the speed, normal acceleration $a_n = v^2/R$ changes only the direction. Hence the radius of curvature is $R = v^2/a_n$.",
+    "marks": [
+     "changes only the speed",
+     "$R = v^2/a_n$"
+    ],
+    "page": 6,
+    "figures": [
+     {
+      "src": "/diagrams/7_KINEMATICS_MOTION_IN_2D_NOTES_T25J1_min/p6_1.png",
+      "alt": "Notes diagram — Curvilinear and Projectile Motion",
+      "title": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf · p.6",
+      "page": 6
+     }
+    ]
+   },
+   {
+    "text": "A projectile is the split made concrete: $a_x = 0$, $a_y = -g$, so the horizontal component never changes and the vertical motion is uniformly accelerated. The trajectory in range form, $y = x\\tan\\theta\\,(1 - x/R)$, does most of the chapter's work.",
+    "marks": [
+     "$a_x = 0$, $a_y = -g$",
+     "range form"
+    ],
+    "page": 9
+   },
+   {
+    "text": "On an incline, rotate the axes to lie along and perpendicular to the plane: $a_x = -g\\sin\\beta$, $a_y = -g\\cos\\beta$, and every flat-ground result reappears with $\\theta - \\beta$ in place of $\\theta$. Maximum range comes when the launch direction bisects the vertical and the incline.",
+    "marks": [
+     "along and perpendicular to the plane",
+     "bisects the vertical and the incline"
+    ],
+    "page": 17
+   },
+   {
+    "text": "Gravity cancels between two projectiles, so their relative velocity is constant and each sees the other move in a straight line. In polar coordinates the unit vectors themselves rotate, $\\dot{\\hat{r}} = \\omega\\hat{\\theta}$ and $\\dot{\\hat{\\theta}} = -\\omega\\hat{r}$, which is what generates the $\\omega^2 r$ and $2\\omega\\dot{r}$ terms in acceleration.",
+    "marks": [
+     "relative velocity is constant",
+     "unit vectors themselves rotate"
+    ],
+    "page": 24
+   }
+  ],
+  "callout": {
+   "title": "Minimum Speed to Hit a Point",
+   "lines": [
+    "$u_{min} = \\sqrt{g(R + h)}$",
+    "Imagine an incline from the launch point to the target: $R$ is the target's distance, $h$ its height above launch — negative if the point lies below."
+   ]
+  },
+  "patterns": [
+   {
+    "pattern": "Position given as $x(t)$, $y(t)$ (trigonometric or exponential); find distance travelled or the angle between velocity and acceleration",
+    "move": "Differentiate each component twice; speed is $\\sqrt{v_x^2 + v_y^2}$ (here constant, $a\\omega$, so distance $= a\\omega\\tau$), and $\\vec{v} \\cdot \\vec{a} = 0$ settles the angle as $90^\\circ$.",
+    "page": 3
+   },
+   {
+    "pattern": "Trajectory $y = ax - bx^2$ given, acceleration constant along $-y$ only; find the velocity at the origin",
+    "move": "Differentiate the trajectory twice with respect to $t$; $d^2x/dt^2 = 0$ then forces $v_x = \\sqrt{w/2b}$, and one more use of $dy/dt$ at $x = 0$ gives $v_y$.",
+    "page": 3
+   },
+   {
+    "pattern": "$w_\\tau = a$ and $w_n = bt^4$ given, particle starting from rest; find $R$ and total acceleration versus distance covered $l$",
+    "move": "Use $w_\\tau = v\\,dv/dl$ to get $v^2 = 2al$ and $v = at$ to rewrite $w_n$ in terms of $l$; then $R = v^2/w_n$ and $w = \\sqrt{w_n^2 + w_\\tau^2}$.",
+    "page": 8
+   },
+   {
+    "pattern": "Horizontal distance between the two points where the projectile is at a height $\\eta H$ (e.g. a ball just clearing two poles)",
+    "move": "Treat the range form of the trajectory as a quadratic in $x$; the difference of its roots is $\\Delta x = R\\sqrt{1 - \\eta}$, and the time between the points is $T\\sqrt{1 - \\eta}$.",
+    "page": 12
+   },
+   {
+    "pattern": "Data given for complementary launch angles: heights $H_1, H_2$ or flight times $T_1, T_2$ at the same speed",
+    "move": "Add the heights using $\\sin^2\\theta + \\cos^2\\theta = 1$: $u = \\sqrt{2g(H_1 + H_2)}$ and $R = 4\\sqrt{H_1 H_2}$; from the times, $\\tan\\theta = T_1/T_2$ and $R = \\tfrac{1}{2}gT_1T_2$.",
+    "page": 12
+   },
+   {
+    "pattern": "Two projectiles launched simultaneously: will they collide, or what is their minimum separation?",
+    "move": "Shift to one projectile's frame, where the other moves in a straight line at constant relative velocity; collision needs that velocity aimed exactly along the initial relative position, and minimum separation is the perpendicular distance in that frame.",
+    "page": 25
+   }
+  ],
+  "remember": [
+   "Radius of curvature is purely a shape property of the curve — it does not depend on the speed of travel, so a constant speed may be assumed to find it.",
+   "Sign of $a_t$ is read off the angle between $\\vec{a}$ and $\\vec{v}$: acute means speed increasing, obtuse means speed decreasing.",
+   "The trajectory equation and its range form stay true below ground level; in $u_{min} = \\sqrt{g(R+h)}$, $h$ is negative below launch but $R$ is always positive.",
+   "Projection down the incline needs no new derivation — substitute $\\beta \\to -\\beta$ in every up-the-incline formula.",
+   "In polar coordinates $\\hat{\\theta}$ is perpendicular to $\\vec{r}$, not the tangent to the path; take $\\theta$ positive anticlockwise only, or use the vector formulas.",
+   "For maximum range on an incline, the landing velocity is perpendicular to the launching velocity.",
+   "Velocity at the highest point is $u\\cos\\theta$, not zero: the kinetic energy there is $K\\cos^2\\theta$ of the launch value — the notes use exactly this $\\frac{1}{2}m(u\\cos\\theta)^2$ term in the energy-conservation step on page 15."
+  ],
+  "subject": "Physics",
+  "topic": "Curvilinear and Projectile Motion",
+  "title": "Split the Motion: Components, Tangents, and One Acceleration",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Motion in a Plane: Components of Velocity and Acceleration",
+    "title": "Run the 1D motion independently along each axis",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 1
+   },
+   {
+    "name": "Tangential and Normal Acceleration, Radius of Curvature",
+    "title": "Split acceleration along the velocity and across it",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Projectile Motion: Ground to Ground",
+    "title": "Horizontal motion never changes; vertical motion is uniformly accelerated",
+    "counts": {
+     "core": 6,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 58
+   },
+   {
+    "name": "Projectile Motion on an Incline, Minimum Speed and the Safety Envelope",
+    "title": "Rotate the axes to the plane, and the flat-ground results return",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 58
+   },
+   {
+    "name": "One Projectile Seen From Another",
+    "title": "Gravity cancels, so the other projectile moves in a straight line",
+    "counts": {
+     "core": 4,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 17
+   },
+   {
+    "name": "Motion in Polar Coordinates",
+    "title": "The unit vectors rotate, and that rotation creates extra acceleration terms",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Motion in a Plane: Components of Velocity and Acceleration": {
+   "chapter": "Kinematics Motion In 2D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 2D",
+   "find": "Run the 1D motion independently along each axis",
+   "sources": [
+    {
+     "n": 1,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/3.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{v} = \\frac{dx}{dt}\\hat{i} + \\frac{dy}{dt}\\hat{j} + \\frac{dz}{dt}\\hat{k} = \\frac{d\\vec{r}}{dt}",
+     "label": "Instantaneous velocity in components",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "2D and 3D motion is 1D motion run independently along each axis: $\\vec{v} = d\\vec{r}/dt$ and $\\vec{a} = d\\vec{v}/dt = d^2\\vec{r}/dt^2$, taken component by component. The velocity is always along the tangent to the path.",
+     "source": 1
+    },
+    {
+     "text": "Each component obeys its own differential equation, so a position given as $x(t)$ and $y(t)$ is differentiated component-wise once for velocity and twice for acceleration, and the speed is the magnitude $\\sqrt{v_x^2+v_y^2}$ of the resulting vector.",
+     "source": 2
+    },
+    {
+     "text": "For motion where the components are trigonometric, the speed can come out constant even though velocity keeps changing direction; in the worked example the speed is constant, so distance travelled is simply speed multiplied by time.",
+     "source": 3
+    },
+    {
+     "text": "The angle between velocity and acceleration is settled by their dot product: where $\\vec{v} \\cdot \\vec{a} = 0$ the two are perpendicular, which for the circular-type examples in the notes is true at every instant.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "2D and 3D motion is 1D motion run independently along each axis: $\\vec{v} = d\\vec{r}/dt$ and $\\vec{a} = d\\vec{v}/dt = d^2\\vec{r}/dt^2$, taken component by component. The velocity is always along the tangent to the path.",
+     "marks": [
+      "independently along each axis",
+      "always along the tangent"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/7_KINEMATICS_MOTION_IN_2D_NOTES_T25J1_min/p1_1.png",
+       "alt": "Notes diagram — Motion in a Plane: Components of Velocity and Acceleration",
+       "title": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "Each component obeys its own differential equation, so a position given as $x(t)$ and $y(t)$ is differentiated component-wise once for velocity and twice for acceleration, and the speed is the magnitude $\\sqrt{v_x^2+v_y^2}$ of the resulting vector.",
+     "marks": [
+      "component-wise",
+      "magnitude"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/7_KINEMATICS_MOTION_IN_2D_NOTES_T25J1_min/p2_1.png",
+       "alt": "Notes diagram — Motion in a Plane: Components of Velocity and Acceleration",
+       "title": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "For motion where the components are trigonometric, the speed can come out constant even though velocity keeps changing direction; in the worked example the speed is constant, so distance travelled is simply speed multiplied by time.",
+     "marks": [
+      "speed can come out constant",
+      "distance travelled is simply speed multiplied by time"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The angle between velocity and acceleration is settled by their dot product: where $\\vec{v} \\cdot \\vec{a} = 0$ the two are perpendicular, which for the circular-type examples in the notes is true at every instant.",
+     "marks": [
+      "dot product",
+      "perpendicular"
+     ],
+     "page": 3
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Position given as $x(t)$, $y(t)$ (trigonometric or exponential); find distance travelled or the angle between velocity and acceleration",
+     "move": "Differentiate each component twice; speed is $\\sqrt{v_x^2 + v_y^2}$ (here constant, $a\\omega$, so distance $= a\\omega\\tau$), and $\\vec{v} \\cdot \\vec{a} = 0$ settles the angle as $90^\\circ$.",
+     "page": 3
+    },
+    {
+     "pattern": "Trajectory $y = ax - bx^2$ given, acceleration constant along $-y$ only; find the velocity at the origin",
+     "move": "Differentiate the trajectory twice with respect to $t$; $d^2x/dt^2 = 0$ then forces $v_x = \\sqrt{w/2b}$, and one more use of $dy/dt$ at $x = 0$ gives $v_y$.",
+     "page": 3
+    }
+   ],
+   "remember": [
+    "Velocity is along the tangent to the path, but acceleration in general is not — it points wherever the change of the velocity vector points."
+   ],
+   "subject": "Physics",
+   "topic": "Motion in a Plane: Components of Velocity and Acceleration",
+   "title": "Run the 1D motion independently along each axis",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+   "bankTopic": "Motion in a Plane",
+   "pyqs": [
+    {
+     "qid": "mp9vjxn6",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Tangential and Normal Acceleration, Radius of Curvature": {
+   "chapter": "Kinematics Motion In 2D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 2D",
+   "find": "Split acceleration along the velocity and across it",
+   "sources": [
+    {
+     "n": 1,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/6.png"
+    },
+    {
+     "n": 2,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 3,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 4,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/11.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "a_t = \\frac{dv}{dt} = v\\frac{dv}{dl}",
+     "label": "Tangential acceleration = rate of change of speed",
+     "source": 1
+    },
+    {
+     "tex": "R = \\frac{v^2}{a_n}",
+     "label": "Radius of curvature from normal acceleration",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Split acceleration along and across the velocity: tangential acceleration $a_t = dv/dt$ changes only the speed, normal acceleration $a_n = v^2/R$ changes only the direction. Hence the radius of curvature is $R = v^2/a_n$.",
+     "source": 1
+    },
+    {
+     "text": "The tangential acceleration is also $a_t = v\\,dv/dl$ where $l$ is distance along the path, which is the form to use when speed is given against distance rather than against time.",
+     "source": 1
+    },
+    {
+     "text": "The sign of $a_t$ is read off the angle between $\\vec{a}$ and $\\vec{v}$: an acute angle means the speed is increasing, an obtuse angle means the speed is decreasing, because only the component of acceleration along velocity can change the speed.",
+     "source": 2
+    },
+    {
+     "text": "Radius of curvature is purely a shape property of the curve — it does not depend on the speed of travel, so a constant speed may be assumed to find it, for example when computing the radius of curvature of a projectile's path at a general point.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Split acceleration along and across the velocity: tangential acceleration $a_t = dv/dt$ changes only the speed, normal acceleration $a_n = v^2/R$ changes only the direction. Hence the radius of curvature is $R = v^2/a_n$.",
+     "marks": [
+      "changes only the speed",
+      "$R = v^2/a_n$"
+     ],
+     "page": 6,
+     "figures": [
+      {
+       "src": "/diagrams/7_KINEMATICS_MOTION_IN_2D_NOTES_T25J1_min/p6_1.png",
+       "alt": "Notes diagram — Tangential and Normal Acceleration, Radius of Curvature",
+       "title": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf · p.6",
+       "page": 6
+      }
+     ]
+    },
+    {
+     "text": "The tangential acceleration is also $a_t = v\\,dv/dl$ where $l$ is distance along the path, which is the form to use when speed is given against distance rather than against time.",
+     "marks": [
+      "$a_t = v\\,dv/dl$",
+      "distance along the path"
+     ],
+     "page": 6
+    },
+    {
+     "text": "The sign of $a_t$ is read off the angle between $\\vec{a}$ and $\\vec{v}$: an acute angle means the speed is increasing, an obtuse angle means the speed is decreasing, because only the component of acceleration along velocity can change the speed.",
+     "marks": [
+      "acute angle means the speed is increasing",
+      "obtuse angle means the speed is decreasing"
+     ],
+     "page": 7,
+     "figures": [
+      {
+       "src": "/diagrams/7_KINEMATICS_MOTION_IN_2D_NOTES_T25J1_min/p7_1.png",
+       "alt": "Notes diagram — Tangential and Normal Acceleration, Radius of Curvature",
+       "title": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf · p.7",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "text": "Radius of curvature is purely a shape property of the curve — it does not depend on the speed of travel, so a constant speed may be assumed to find it, for example when computing the radius of curvature of a projectile's path at a general point.",
+     "marks": [
+      "shape property of the curve",
+      "does not depend on the speed"
+     ],
+     "page": 11
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "$w_\\tau = a$ and $w_n = bt^4$ given, particle starting from rest; find $R$ and total acceleration versus distance covered $l$",
+     "move": "Use $w_\\tau = v\\,dv/dl$ to get $v^2 = 2al$ and $v = at$ to rewrite $w_n$ in terms of $l$; then $R = v^2/w_n$ and $w = \\sqrt{w_n^2 + w_\\tau^2}$.",
+     "page": 8
+    }
+   ],
+   "remember": [
+    "Radius of curvature is purely a shape property of the curve — it does not depend on the speed of travel, so a constant speed may be assumed to find it.",
+    "Sign of $a_t$ is read off the angle between $\\vec{a}$ and $\\vec{v}$: acute means speed increasing, obtuse means speed decreasing."
+   ],
+   "subject": "Physics",
+   "topic": "Tangential and Normal Acceleration, Radius of Curvature",
+   "title": "Split acceleration along the velocity and across it",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Projectile Motion: Ground to Ground": {
+   "chapter": "Kinematics Motion In 2D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 2D",
+   "find": "Horizontal motion never changes; vertical motion is uniformly accelerated",
+   "sources": [
+    {
+     "n": 1,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/10.png"
+    },
+    {
+     "n": 3,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/12.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "T = \\frac{2u\\sin\\theta}{g}",
+     "label": "Time of flight, ground to ground",
+     "source": 1
+    },
+    {
+     "tex": "R = \\frac{u^2\\sin 2\\theta}{g}",
+     "label": "Range, ground to ground",
+     "source": 1
+    },
+    {
+     "tex": "H = \\frac{u^2\\sin^2\\theta}{2g}",
+     "label": "Maximum height above point of projection",
+     "source": 2
+    },
+    {
+     "tex": "y = x\\tan\\theta\\left[1 - \\frac{x}{R}\\right]",
+     "label": "Trajectory equation, range form",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "A projectile is the split made concrete: $a_x = 0$, $a_y = -g$, so the horizontal component never changes and the vertical motion is uniformly accelerated. The trajectory in range form, $y = x\\tan\\theta\\,(1 - x/R)$, does most of the chapter's work.",
+     "source": 1
+    },
+    {
+     "text": "For ground-to-ground flight the time of flight is $T = \\frac{2u\\sin\\theta}{g}$, fixed entirely by the vertical component of launch velocity, and the range is $R = \\frac{u^2\\sin 2\\theta}{g}$.",
+     "source": 1
+    },
+    {
+     "text": "The maximum height above the point of projection is $H = \\frac{u^2\\sin^2\\theta}{2g}$, and at the highest point the velocity is $u\\cos\\theta$, not zero — only the vertical component vanishes there.",
+     "source": 2
+    },
+    {
+     "text": "The trajectory equation in range form stays true below ground level as well, so it can be used for targets below the launch point, with care about signs in the related minimum-speed formula.",
+     "source": 2
+    },
+    {
+     "text": "For complementary launch angles at the same speed, the heights add cleanly because $\\sin^2\\theta + \\cos^2\\theta = 1$: the notes obtain $u = \\sqrt{2g(H_1+H_2)}$ and $R = 4\\sqrt{H_1H_2}$, and from the two flight times $\\tan\\theta = T_1/T_2$ and $R = \\frac{1}{2}gT_1T_2$.",
+     "source": 3
+    },
+    {
+     "text": "The horizontal distance between the two points where the projectile is at a height $\\eta H$ comes from treating the range form as a quadratic in $x$: the difference of its roots is $\\Delta x = R\\sqrt{1-\\eta}$, and the time between the points is $T\\sqrt{1-\\eta}$.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "A projectile is the split made concrete: $a_x = 0$, $a_y = -g$, so the horizontal component never changes and the vertical motion is uniformly accelerated. The trajectory in range form, $y = x\\tan\\theta\\,(1 - x/R)$, does most of the chapter's work.",
+     "marks": [
+      "$a_x = 0$, $a_y = -g$",
+      "range form"
+     ],
+     "page": 9
+    },
+    {
+     "text": "For ground-to-ground flight the time of flight is $T = \\frac{2u\\sin\\theta}{g}$, fixed entirely by the vertical component of launch velocity, and the range is $R = \\frac{u^2\\sin 2\\theta}{g}$.",
+     "marks": [
+      "time of flight",
+      "vertical component of launch velocity"
+     ],
+     "page": 9
+    },
+    {
+     "text": "The maximum height above the point of projection is $H = \\frac{u^2\\sin^2\\theta}{2g}$, and at the highest point the velocity is $u\\cos\\theta$, not zero — only the vertical component vanishes there.",
+     "marks": [
+      "maximum height",
+      "velocity is $u\\cos\\theta$, not zero"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The trajectory equation in range form stays true below ground level as well, so it can be used for targets below the launch point, with care about signs in the related minimum-speed formula.",
+     "marks": [
+      "stays true below ground level",
+      "targets below the launch point"
+     ],
+     "page": 10
+    },
+    {
+     "text": "For complementary launch angles at the same speed, the heights add cleanly because $\\sin^2\\theta + \\cos^2\\theta = 1$: the notes obtain $u = \\sqrt{2g(H_1+H_2)}$ and $R = 4\\sqrt{H_1H_2}$, and from the two flight times $\\tan\\theta = T_1/T_2$ and $R = \\frac{1}{2}gT_1T_2$.",
+     "marks": [
+      "complementary launch angles",
+      "heights add cleanly"
+     ],
+     "page": 12
+    },
+    {
+     "text": "The horizontal distance between the two points where the projectile is at a height $\\eta H$ comes from treating the range form as a quadratic in $x$: the difference of its roots is $\\Delta x = R\\sqrt{1-\\eta}$, and the time between the points is $T\\sqrt{1-\\eta}$.",
+     "marks": [
+      "quadratic in $x$",
+      "difference of its roots"
+     ],
+     "page": 12
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Horizontal distance between the two points where the projectile is at a height $\\eta H$ (e.g. a ball just clearing two poles)",
+     "move": "Treat the range form of the trajectory as a quadratic in $x$; the difference of its roots is $\\Delta x = R\\sqrt{1 - \\eta}$, and the time between the points is $T\\sqrt{1 - \\eta}$.",
+     "page": 12
+    },
+    {
+     "pattern": "Data given for complementary launch angles: heights $H_1, H_2$ or flight times $T_1, T_2$ at the same speed",
+     "move": "Add the heights using $\\sin^2\\theta + \\cos^2\\theta = 1$: $u = \\sqrt{2g(H_1 + H_2)}$ and $R = 4\\sqrt{H_1 H_2}$; from the times, $\\tan\\theta = T_1/T_2$ and $R = \\tfrac{1}{2}gT_1T_2$.",
+     "page": 12
+    }
+   ],
+   "remember": [
+    "Velocity at the highest point is $u\\cos\\theta$, not zero: the kinetic energy there is $\\cos^2\\theta$ of the launch value.",
+    "The trajectory equation and its range form stay true below ground level; do not discard them for targets below launch."
+   ],
+   "subject": "Physics",
+   "topic": "Projectile Motion: Ground to Ground",
+   "title": "Horizontal motion never changes; vertical motion is uniformly accelerated",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+   "bankTopic": "Projectile Motion",
+   "pyqs": [
+    {
+     "qid": "mnswhs9q",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qk8hvk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb94i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uq3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulviyk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnrsuo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e3ocqp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j8cn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur6y",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbfa",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg6q118",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc42dju",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsf2c9hr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vxm48",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vec4o",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3xmamv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s25lo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofpzui",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpjmv71",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtymbtk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldye79sy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswxwfv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguyit55",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvrj2my",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxx3mgg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqw4iu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01di29",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24d4cw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7i1br",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vi0gs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pde0b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58cecmx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bcceac",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c2upa5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w1teip",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w1xu86",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f59icd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gn91d5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gnevp4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6i08jhz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jk4syj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p5woub",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbq4cbo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfndfkj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth0r2rj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmncywt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "RYaTrkX64f11MNp5vg1klulspsw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1jmv4n4kvg5j2lwmpD3rsa0w2w9jx3m3zs1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "3kApqFurJe6TMWclaiRfv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "QOwadpx2jFaE8RI05e3rsa0w2w9jx3aboes",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RS2kF4dWR8yra2pq6r3rsa0w2w9jx7pix10",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xyWMmXYRgE7jKZJV",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "haPdUvKfscDSHeJt",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "MELyuSXzxqi9f8q1",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "c0mxFZH47FebQVdS",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "RGEl2z5XwI22hTpF",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "gEIilE53zPLVu7ub",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "LRr2aKrWHi1D7pDg",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Projectile Motion on an Incline, Minimum Speed and the Safety Envelope": {
+   "chapter": "Kinematics Motion In 2D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 2D",
+   "find": "Rotate the axes to the plane, and the flat-ground results return",
+   "sources": [
+    {
+     "n": 1,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/17.png"
+    },
+    {
+     "n": 2,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 3,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/19.png"
+    },
+    {
+     "n": 4,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/20.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "R = \\frac{2u^2\\sin(\\theta - \\beta)\\cos\\theta}{g\\cos^2\\beta}",
+     "label": "Range up an incline of angle beta",
+     "source": 2
+    },
+    {
+     "tex": "u_{min} = \\sqrt{g(R + h)}",
+     "label": "Minimum speed to hit a point at distance R, height h",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "On an incline, rotate the axes to lie along and perpendicular to the plane: $a_x = -g\\sin\\beta$, $a_y = -g\\cos\\beta$, and every flat-ground result reappears with $\\theta - \\beta$ in place of $\\theta$. Maximum range comes when the launch direction bisects the vertical and the incline.",
+     "source": 1
+    },
+    {
+     "text": "The range up an incline of angle $\\beta$ is $R = \\frac{2u^2\\sin(\\theta-\\beta)\\cos\\theta}{g\\cos^2\\beta}$, and projection down the incline needs no new derivation — substitute $\\beta \\to -\\beta$ in every up-the-incline formula.",
+     "source": 2
+    },
+    {
+     "text": "For maximum range on an incline, the landing velocity is perpendicular to the launching velocity — a quick check on any maximum-range answer on a plane.",
+     "source": 2
+    },
+    {
+     "text": "The minimum speed to hit a given point is $u_{min} = \\sqrt{g(R + h)}$, where $R$ is the target's distance and $h$ its height above launch, negative if the point lies below; the notes reach it by imagining an incline from the launch point to the target.",
+     "source": 3
+    },
+    {
+     "text": "The safety envelope is the boundary of the region a projectile of given speed can reach at all: points outside it cannot be hit at any launch angle, which is exactly the condition behind the minimum-speed result.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "On an incline, rotate the axes to lie along and perpendicular to the plane: $a_x = -g\\sin\\beta$, $a_y = -g\\cos\\beta$, and every flat-ground result reappears with $\\theta - \\beta$ in place of $\\theta$. Maximum range comes when the launch direction bisects the vertical and the incline.",
+     "marks": [
+      "along and perpendicular to the plane",
+      "bisects the vertical and the incline"
+     ],
+     "page": 17
+    },
+    {
+     "text": "The range up an incline of angle $\\beta$ is $R = \\frac{2u^2\\sin(\\theta-\\beta)\\cos\\theta}{g\\cos^2\\beta}$, and projection down the incline needs no new derivation — substitute $\\beta \\to -\\beta$ in every up-the-incline formula.",
+     "marks": [
+      "range up an incline",
+      "$\\beta \\to -\\beta$"
+     ],
+     "page": 18
+    },
+    {
+     "text": "For maximum range on an incline, the landing velocity is perpendicular to the launching velocity — a quick check on any maximum-range answer on a plane.",
+     "marks": [
+      "landing velocity is perpendicular to the launching velocity",
+      "maximum range on an incline"
+     ],
+     "page": 18,
+     "figures": [
+      {
+       "src": "/diagrams/7_KINEMATICS_MOTION_IN_2D_NOTES_T25J1_min/p18_1.png",
+       "alt": "Notes diagram — Projectile Motion on an Incline, Minimum Speed and the Safety Envelope",
+       "title": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf · p.18",
+       "page": 18
+      }
+     ]
+    },
+    {
+     "text": "The minimum speed to hit a given point is $u_{min} = \\sqrt{g(R + h)}$, where $R$ is the target's distance and $h$ its height above launch, negative if the point lies below; the notes reach it by imagining an incline from the launch point to the target.",
+     "marks": [
+      "minimum speed to hit a given point",
+      "imagining an incline"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/7_KINEMATICS_MOTION_IN_2D_NOTES_T25J1_min/p19_1.png",
+       "alt": "Notes diagram — Projectile Motion on an Incline, Minimum Speed and the Safety Envelope",
+       "title": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    },
+    {
+     "text": "The safety envelope is the boundary of the region a projectile of given speed can reach at all: points outside it cannot be hit at any launch angle, which is exactly the condition behind the minimum-speed result.",
+     "marks": [
+      "safety envelope",
+      "cannot be hit at any launch angle"
+     ],
+     "page": 20
+    }
+   ],
+   "callout": {
+    "title": "Minimum Speed to Hit a Point",
+    "lines": [
+     "$u_{min} = \\sqrt{g(R + h)}$",
+     "Imagine an incline from the launch point to the target: $R$ is the target's distance, $h$ its height above launch — negative if the point lies below."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Projectile launched up (or down) an incline; range or maximum range asked",
+     "move": "Rotate axes to the incline, use $\\theta-\\beta$ in place of $\\theta$, and for maximum range use the bisecting direction; for down-the-incline, flip the sign of $\\beta$.",
+     "page": 18
+    },
+    {
+     "pattern": "Minimum launch speed that can reach a stated target point",
+     "move": "Use $u_{min} = \\sqrt{g(R+h)}$ with $h$ signed — negative when the point lies below launch, while $R$ is always positive.",
+     "page": 19
+    }
+   ],
+   "remember": [
+    "Projection down the incline needs no new derivation — substitute $\\beta \\to -\\beta$ in every up-the-incline formula.",
+    "In $u_{min} = \\sqrt{g(R+h)}$, $h$ is negative below launch but $R$ is always positive."
+   ],
+   "subject": "Physics",
+   "topic": "Projectile Motion on an Incline, Minimum Speed and the Safety Envelope",
+   "title": "Rotate the axes to the plane, and the flat-ground results return",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+   "bankTopic": "Projectile Motion",
+   "pyqs": [
+    {
+     "qid": "mnswhs9q",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qk8hvk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvb94i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uq3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulviyk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnrsuo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e3ocqp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j8cn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur6y",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgbfa",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg6q118",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc42dju",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsf2c9hr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vxm48",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vec4o",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3xmamv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s25lo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldofpzui",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpjmv71",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtymbtk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldye79sy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswxwfv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguyit55",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvrj2my",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxx3mgg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqw4iu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh01di29",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24d4cw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7i1br",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vi0gs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pde0b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58cecmx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bcceac",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c2upa5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w1teip",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w1xu86",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f59icd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gn91d5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gnevp4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6i08jhz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jk4syj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p5woub",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbq4cbo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfndfkj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth0r2rj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmncywt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "RYaTrkX64f11MNp5vg1klulspsw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1jmv4n4kvg5j2lwmpD3rsa0w2w9jx3m3zs1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "3kApqFurJe6TMWclaiRfv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "QOwadpx2jFaE8RI05e3rsa0w2w9jx3aboes",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RS2kF4dWR8yra2pq6r3rsa0w2w9jx7pix10",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xyWMmXYRgE7jKZJV",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "haPdUvKfscDSHeJt",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "MELyuSXzxqi9f8q1",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "c0mxFZH47FebQVdS",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "RGEl2z5XwI22hTpF",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "gEIilE53zPLVu7ub",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "LRr2aKrWHi1D7pDg",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "One Projectile Seen From Another": {
+   "chapter": "Kinematics Motion In 2D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 2D",
+   "find": "Gravity cancels, so the other projectile moves in a straight line",
+   "sources": [
+    {
+     "n": 1,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/23.png"
+    },
+    {
+     "n": 2,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 3,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/25.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Gravity cancels between two projectiles, so their relative velocity is constant and each sees the other move in a straight line — the relative acceleration of two bodies both in free fall is zero.",
+     "source": 2
+    },
+    {
+     "text": "Because the relative motion is a straight line at constant velocity, collision of two projectiles launched simultaneously requires that relative velocity to be aimed exactly along the initial relative position of the two.",
+     "source": 3
+    },
+    {
+     "text": "If they do not collide, their minimum separation is the perpendicular distance from one projectile to the other's straight-line relative path in that frame.",
+     "source": 3
+    },
+    {
+     "text": "When the two bodies are projected simultaneously from the same point, their positions differ only through their launch velocities: the $-\\frac{1}{2}gt^2$ term is common to both position equations, so the relative position is simply the difference of the two launch motions, growing linearly with time.",
+     "source": 1
+    }
+   ],
+   "core": [
+    {
+     "text": "Gravity cancels between two projectiles, so their relative velocity is constant and each sees the other move in a straight line — the relative acceleration of two bodies both in free fall is zero.",
+     "marks": [
+      "Gravity cancels",
+      "relative velocity is constant"
+     ],
+     "page": 24
+    },
+    {
+     "text": "Because the relative motion is a straight line at constant velocity, collision of two projectiles launched simultaneously requires that relative velocity to be aimed exactly along the initial relative position of the two.",
+     "marks": [
+      "aimed exactly along the initial relative position",
+      "collision"
+     ],
+     "page": 25
+    },
+    {
+     "text": "If they do not collide, their minimum separation is the perpendicular distance from one projectile to the other's straight-line relative path in that frame.",
+     "marks": [
+      "minimum separation is the perpendicular distance",
+      "straight-line relative path"
+     ],
+     "page": 25
+    },
+    {
+     "text": "When the two bodies are projected simultaneously from the same point, their positions differ only through their launch velocities: the $-\\frac{1}{2}gt^2$ term is common to both position equations, so the relative position is simply the difference of the two launch motions, growing linearly with time.",
+     "marks": [
+      "projected simultaneously from the same point",
+      "relative position is simply"
+     ],
+     "page": 23
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Two projectiles launched simultaneously: will they collide, or what is their minimum separation?",
+     "move": "Shift to one projectile's frame, where the other moves in a straight line at constant relative velocity; collision needs that velocity aimed exactly along the initial relative position, and minimum separation is the perpendicular distance in that frame.",
+     "page": 25
+    }
+   ],
+   "remember": [
+    "Relative motion of two projectiles is never a parabola — in either projectile's frame the other travels straight, because both share the same $\\vec{g}$."
+   ],
+   "subject": "Physics",
+   "topic": "One Projectile Seen From Another",
+   "title": "Gravity cancels, so the other projectile moves in a straight line",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+   "bankTopic": "Relative Motion in Two Dimension",
+   "pyqs": [
+    {
+     "qid": "m6qn64o3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v42g89",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc2sfsy",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6npzmwm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "pluW1uWZzhcGoy2coR1krpltdw4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "vqJtPg0eqiAK91QJmL1kmioyfet",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FallPqJDbo23S96oK07k9k2k5hhu0w3",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "GKMvkPtNqzarOhl79djgy2xukfga79hh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UkRHjiSuqelinbY9pF7k9k2k5gya6di",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZxjUBxMWqDW8EEUc0z7k9k2k5l8xvqh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hDRWmi5w2yihs2aXhHjgy2xukf6dfz1n",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EX0cmRwaf0Nbuoj1pnaQd",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IEMsrMGJtZxDTzgVgsHBJ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "sdkRni7JNbzv7DlroNM0I",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7tfsktGFYJZKOBp6KaCtV",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "pBN5sjfn3CUEa9mv",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "K6sHbSdpjPN2aJY5",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Motion in Polar Coordinates": {
+   "chapter": "Kinematics Motion In 2D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 2D",
+   "find": "The unit vectors rotate, and that rotation creates extra acceleration terms",
+   "sources": [
+    {
+     "n": 1,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 2,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/28.png"
+    },
+    {
+     "n": 3,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/29.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{a} = \\left(\\ddot{r} - \\omega^2 r\\right)\\hat{r} + \\left(r\\alpha + 2\\omega\\dot{r}\\right)\\hat{\\theta}",
+     "label": "Acceleration in polar coordinates",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "In polar coordinates the unit vectors themselves rotate, $\\dot{\\hat{r}} = \\omega\\hat{\\theta}$ and $\\dot{\\hat{\\theta}} = -\\omega\\hat{r}$, which is what generates the $\\omega^2 r$ and $2\\omega\\dot{r}$ terms in acceleration.",
+     "source": 1
+    },
+    {
+     "text": "Differentiating the position $\\vec{r} = r\\hat{r}$ twice, using those rotating unit vectors, gives the acceleration $\\vec{a} = (\\ddot{r} - \\omega^2 r)\\hat{r} + (r\\alpha + 2\\omega\\dot{r})\\hat{\\theta}$, with a radial part and a transverse part.",
+     "source": 3
+    },
+    {
+     "text": "In polar coordinates $\\hat{\\theta}$ is perpendicular to $\\vec{r}$, not the tangent to the path, and $\\theta$ is taken positive anticlockwise only — otherwise sign errors enter the transverse terms.",
+     "source": 3
+    },
+    {
+     "text": "Velocity in polar coordinates splits the same way: $\\dot{r}$ represents the radial component of velocity and $r\\omega$ the tangential component, and the vector formula works irrespective of whether the particle is rotating clockwise or anticlockwise, because $\\vec{\\omega}$ itself changes direction with the sense of rotation.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "In polar coordinates the unit vectors themselves rotate, $\\dot{\\hat{r}} = \\omega\\hat{\\theta}$ and $\\dot{\\hat{\\theta}} = -\\omega\\hat{r}$, which is what generates the $\\omega^2 r$ and $2\\omega\\dot{r}$ terms in acceleration.",
+     "marks": [
+      "unit vectors themselves rotate",
+      "generates"
+     ],
+     "page": 24
+    },
+    {
+     "text": "Differentiating the position $\\vec{r} = r\\hat{r}$ twice, using those rotating unit vectors, gives the acceleration $\\vec{a} = (\\ddot{r} - \\omega^2 r)\\hat{r} + (r\\alpha + 2\\omega\\dot{r})\\hat{\\theta}$, with a radial part and a transverse part.",
+     "marks": [
+      "radial part and a transverse part",
+      "Differentiating the position"
+     ],
+     "page": 29
+    },
+    {
+     "text": "In polar coordinates $\\hat{\\theta}$ is perpendicular to $\\vec{r}$, not the tangent to the path, and $\\theta$ is taken positive anticlockwise only — otherwise sign errors enter the transverse terms.",
+     "marks": [
+      "perpendicular to $\\vec{r}$, not the tangent",
+      "positive anticlockwise only"
+     ],
+     "page": 29
+    },
+    {
+     "text": "Velocity in polar coordinates splits the same way: $\\dot{r}$ represents the radial component of velocity and $r\\omega$ the tangential component, and the vector formula works irrespective of whether the particle is rotating clockwise or anticlockwise, because $\\vec{\\omega}$ itself changes direction with the sense of rotation.",
+     "marks": [
+      "radial component of velocity",
+      "irrespective of whether"
+     ],
+     "page": 28
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "In polar coordinates $\\hat{\\theta}$ is perpendicular to $\\vec{r}$, not the tangent to the path; take $\\theta$ positive anticlockwise only, or use the vector formulas."
+   ],
+   "subject": "Physics",
+   "topic": "Motion in Polar Coordinates",
+   "title": "The unit vectors rotate, and that rotation creates extra acceleration terms",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

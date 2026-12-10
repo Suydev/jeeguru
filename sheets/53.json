@@ -1,0 +1,2995 @@
+{
+ "chapter": {
+  "chapter": "Magnetic Force And Torque",
+  "covered": true,
+  "given": "Physics · Magnetic Force And Torque",
+  "find": "Circles, Helices and Torque in a Magnetic Field",
+  "sources": [
+   {
+    "n": 1,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 5,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 6,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 7,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 8,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 9,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/17.png"
+   },
+   {
+    "n": 10,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/23.png"
+   },
+   {
+    "n": 11,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 29,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/29.png"
+   },
+   {
+    "n": 12,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/30.png"
+   },
+   {
+    "n": 13,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 33,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/33.png"
+   },
+   {
+    "n": 14,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 35,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/35.png"
+   },
+   {
+    "n": 15,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 39,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/39.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\vec F = q\\,\\vec v \\times \\vec B",
+    "label": "Magnetic force on a moving charge",
+    "source": 1
+   },
+   {
+    "tex": "R = \\frac{mv}{qB}",
+    "label": "Radius of circular path (v ⊥ B)",
+    "source": 2
+   },
+   {
+    "tex": "\\theta = \\sin^{-1}\\left(\\frac{d}{R}\\right)",
+    "label": "Deviation through a field strip of width d, entered normally",
+    "source": 3
+   },
+   {
+    "tex": "\\lambda = \\frac{2\\pi m v \\cos\\theta}{qB}",
+    "label": "Pitch of the helix",
+    "source": 5
+   },
+   {
+    "tex": "\\vec F = q\\left(\\vec E + \\vec v \\times \\vec B\\right)",
+    "label": "Lorentz force",
+    "source": 7
+   },
+   {
+    "tex": "|dL| = \\frac{q\\,d\\phi}{2\\pi}",
+    "label": "Angular momentum change crossing an annulus of axial field, from the flux crossed",
+    "source": 10
+   },
+   {
+    "tex": "v = \\frac{E}{B}",
+    "label": "Velocity selector: speed that passes crossed E and B undeflected",
+    "source": 15
+   },
+   {
+    "tex": "\\vec F = I\\,\\vec l \\times \\vec B",
+    "label": "Force on any wire in uniform B; l joins the end points",
+    "source": 11
+   },
+   {
+    "tex": "\\vec m = I\\vec A",
+    "label": "Magnetic moment of a current loop",
+    "source": 12
+   },
+   {
+    "tex": "\\vec\\tau = \\vec m \\times \\vec B",
+    "label": "Torque on a current loop (any shape)",
+    "source": 13
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "B",
+    "meaning": "magnetic field"
+   },
+   {
+    "symbol": "q",
+    "meaning": "charge"
+   },
+   {
+    "symbol": "v",
+    "meaning": "velocity"
+   },
+   {
+    "symbol": "R",
+    "meaning": "path radius"
+   },
+   {
+    "symbol": "d",
+    "meaning": "strip width"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "angle between v and B"
+   },
+   {
+    "symbol": "\\phi",
+    "meaning": "magnetic flux"
+   },
+   {
+    "symbol": "I",
+    "meaning": "current"
+   },
+   {
+    "symbol": "A",
+    "meaning": "area vector, right-hand thumb rule"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "A moving charge feels $\\vec F = q\\,\\vec v \\times \\vec B$: no force at rest or moving parallel to $\\vec B$. Since $\\vec F \\perp \\vec v$, the force does no work — it can only turn the velocity, never change the speed or kinetic energy.",
+    "source": 1
+   },
+   {
+    "text": "With $\\vec v \\perp \\vec B$ the turn is a perfect circle: $qvB = mv^2/R$ gives $R = mv/qB$. The period $T = 2\\pi m/qB$ depends only on the specific charge $\\alpha = q/m$ — speed fixes the radius, never the period, so a deuteron and an $\\alpha$-particle share the same $T$.",
+    "source": 2
+   },
+   {
+    "text": "With $\\vec v$ at an angle to $\\vec B$, split it: $v_{\\parallel} = v\\cos\\theta$ drifts unchanged along $\\vec B$ while $v_{\\perp} = v\\sin\\theta$ circles. The result is a helix of Larmor radius $R = mv\\sin\\theta/qB$ and pitch $\\lambda = v_{\\parallel}T$.",
+    "source": 4
+   },
+   {
+    "text": "In crossed $\\vec E$ and $\\vec B$ use the full Lorentz force. A charge released from rest with $\\vec E \\perp \\vec B$ traces a cycloid: in the frame moving at $E/B$ along $\\vec E \\times \\vec B$ it simply circles, and that moving centre is the guiding centre. Gravity joins in as an effective field $\\vec E_{\\text{eff}} = \\vec E + m\\vec g/q$.",
+    "source": 8
+   },
+   {
+    "text": "A wire is a system of moving charges, so $d\\vec F = I\\,d\\vec l \\times \\vec B$; in uniform $\\vec B$ the whole wire feels $\\vec F = I\\,\\vec l \\times \\vec B$ with $\\vec l$ joining its end points. A loop is then a magnetic dipole $\\vec m = I\\vec A$: it feels torque $\\vec\\tau = \\vec m \\times \\vec B$ and carries energy $U = -\\vec m \\cdot \\vec B$, exactly like an electric dipole.",
+    "source": 13
+   }
+  ],
+  "core": [
+   {
+    "text": "A moving charge feels $\\vec F = q\\,\\vec v \\times \\vec B$: no force at rest or moving parallel to $\\vec B$. Since $\\vec F \\perp \\vec v$, the force does no work — it can only turn the velocity, never change the speed or kinetic energy.",
+    "marks": [
+     "does no work"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Lorentz Force And Motion",
+      "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "With $\\vec v \\perp \\vec B$ the turn is a perfect circle: $qvB = mv^2/R$ gives $R = mv/qB$. The period $T = 2\\pi m/qB$ depends only on the specific charge $\\alpha = q/m$ — speed fixes the radius, never the period, so a deuteron and an $\\alpha$-particle share the same $T$.",
+    "marks": [
+     "speed fixes the radius, never the period"
+    ],
+    "page": 2
+   },
+   {
+    "text": "With $\\vec v$ at an angle to $\\vec B$, split it: $v_{\\parallel} = v\\cos\\theta$ drifts unchanged along $\\vec B$ while $v_{\\perp} = v\\sin\\theta$ circles. The result is a helix of Larmor radius $R = mv\\sin\\theta/qB$ and pitch $\\lambda = v_{\\parallel}T$.",
+    "marks": [
+     "a helix"
+    ],
+    "page": 6
+   },
+   {
+    "text": "In crossed $\\vec E$ and $\\vec B$ use the full Lorentz force. A charge released from rest with $\\vec E \\perp \\vec B$ traces a cycloid: in the frame moving at $E/B$ along $\\vec E \\times \\vec B$ it simply circles, and that moving centre is the guiding centre. Gravity joins in as an effective field $\\vec E_{\\text{eff}} = \\vec E + m\\vec g/q$.",
+    "marks": [
+     "traces a cycloid",
+     "guiding centre"
+    ],
+    "page": 16
+   },
+   {
+    "text": "A wire is a system of moving charges, so $d\\vec F = I\\,d\\vec l \\times \\vec B$; in uniform $\\vec B$ the whole wire feels $\\vec F = I\\,\\vec l \\times \\vec B$ with $\\vec l$ joining its end points. A loop is then a magnetic dipole $\\vec m = I\\vec A$: it feels torque $\\vec\\tau = \\vec m \\times \\vec B$ and carries energy $U = -\\vec m \\cdot \\vec B$, exactly like an electric dipole.",
+    "marks": [
+     "$\\vec\\tau = \\vec m \\times \\vec B$"
+    ],
+    "page": 33
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Guiding centre speed: v₀ = E/B, along E × B",
+    "Rolling radius: R = v₀/ω = mE/qB², ω = qB/m",
+    "Path touches the rolling line every λ = 2πR",
+    "Greatest distance from the line: h = 2R"
+   ],
+   "title": "Released From Rest, E ⊥ B"
+  },
+  "patterns": [
+   {
+    "pattern": "Given B and the particle's acceleration as vectors, find an unknown component",
+    "move": "Force is ⊥ B, so acceleration is too: set a · B = 0 and solve.",
+    "page": 2
+   },
+   {
+    "pattern": "Particle crosses a strip or circular region of B and exits deviated",
+    "move": "Draw the full circle of radius R first, then read the deviation from its geometry — sin θ = d/R for normal entry; if the sin⁻¹ argument exceeds 1, it exits from the entry side.",
+    "page": 3
+   },
+   {
+    "pattern": "Slightly divergent beam refocuses at a distance l for two field values B₁, B₂",
+    "move": "l must be an integer multiple of the pitch at each field — n pitches at B₁, (n+1) at B₂; eliminate n and use ½mv² = qV to get q/m.",
+    "page": 8
+   },
+   {
+    "pattern": "Particle must pass crossed E and B straight, then bend in a second field (mass spectrometer)",
+    "move": "Straight passage needs qE = qvB, so v = E/B; then the semicircle radius r = mv/qB₀ in region II gives q/m = E/rBB₀.",
+    "page": 39
+   },
+   {
+    "pattern": "Charge released from rest, or projected, in E ⊥ B — find extremes of the path",
+    "move": "Shift to the guiding-centre frame moving at E/B along E × B: there the motion is a plain circle of radius v/ω; compare the relative speed with v₀ to name the path — equal: cycloid, less: inferior trochoid, more: superior trochoid.",
+    "page": 17
+   },
+   {
+    "pattern": "Open wire or coil deflects in B and settles against gravity (three-sided square, balance coil)",
+    "move": "Complete the loop with an imaginary equal-and-opposite current along the axis — its torque is zero — then balance τ = m × B against the gravitational torque of each part.",
+    "page": 35
+   }
+  ],
+  "remember": [
+   "Magnetic force does no work: speed and kinetic energy never change in B alone — with friction present, only friction eats the energy.",
+   "Period and gyro-frequency are independent of projection speed; only the radius grows with speed.",
+   "If the sin⁻¹ argument for a strip crossing comes out greater than 1, the particle cannot cross — it emerges from the same side.",
+   "Sign of the charge flips the sense of rotation: right-hand thumb rule along B gives the electron's sense; a positive charge rotates oppositely.",
+   "A closed loop in uniform B feels zero net force, and any wire's force depends only on its end points, not its shape."
+  ],
+  "subject": "Physics",
+  "topic": "Lorentz Force And Motion",
+  "title": "Circles, Helices and Torque in a Magnetic Field",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Magnetic Force and Circular Motion of a Charged Particle",
+    "title": "The magnetic force only turns the velocity — it never speeds the particle up",
+    "counts": {
+     "core": 7,
+     "formulas": 5,
+     "patterns": 3,
+     "remember": 4
+    },
+    "pyqCount": 60
+   },
+   {
+    "name": "Motion in Crossed Electric and Magnetic Fields",
+    "title": "Add the electric force and circles become helices of changing pitch and rolling cycloids",
+    "counts": {
+     "core": 7,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
+    },
+    "pyqCount": 60
+   },
+   {
+    "name": "Angular Momentum Change, Magnetic Flux and the Cyclotron",
+    "title": "Crossing an axial field trades angular momentum for flux — and the cyclotron exploits the fixed period",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 60
+   },
+   {
+    "name": "Force on a Current-Carrying Wire",
+    "title": "A wire is a system of moving charges, so its force depends only on its end points",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 43
+   },
+   {
+    "name": "Magnetic Moment and Torque on a Current Loop",
+    "title": "A loop is a magnetic dipole: torque turns it, and the field stores its energy",
+    "counts": {
+     "core": 5,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 21
+   },
+   {
+    "name": "Measuring with Magnetic Forces: Hall Effect, Velocity Selector and Galvanometer",
+    "title": "Three instruments that read charge, speed and current off magnetic forces",
+    "counts": {
+     "core": 6,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 5
+   }
+  ]
+ },
+ "topics": {
+  "Magnetic Force and Circular Motion of a Charged Particle": {
+   "chapter": "Magnetic Force And Torque",
+   "covered": true,
+   "given": "Physics · Magnetic Force And Torque",
+   "find": "The magnetic force only turns the velocity — it never speeds the particle up",
+   "sources": [
+    {
+     "n": 1,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 6,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 7,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/8.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec F = q\\,\\vec v \\times \\vec B",
+     "label": "Magnetic force on a moving charge",
+     "source": 1
+    },
+    {
+     "tex": "R = \\frac{mv}{qB}",
+     "label": "Radius of circular path (v perpendicular to B)",
+     "source": 2
+    },
+    {
+     "tex": "T = \\frac{2\\pi m}{qB}",
+     "label": "Time period of revolution — independent of speed",
+     "source": 2
+    },
+    {
+     "tex": "\\theta = \\sin^{-1}\\left(\\frac{d}{R}\\right)",
+     "label": "Deviation through a field strip of width d, entered normally",
+     "source": 3
+    },
+    {
+     "tex": "\\lambda = \\frac{2\\pi m v \\cos\\theta}{qB}",
+     "label": "Pitch of the helix",
+     "source": 6
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "q",
+     "meaning": "charge"
+    },
+    {
+     "symbol": "v",
+     "meaning": "velocity"
+    },
+    {
+     "symbol": "B",
+     "meaning": "magnetic field"
+    },
+    {
+     "symbol": "R",
+     "meaning": "path radius"
+    },
+    {
+     "symbol": "d",
+     "meaning": "strip width"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle between v and B"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A moving charge feels $\\vec F = q\\,\\vec v \\times \\vec B$: no force at rest or moving parallel to $\\vec B$. The unit of magnetic field is the tesla (weber/m$^2$).",
+     "source": 1
+    },
+    {
+     "text": "Since $\\vec F \\perp \\vec v$ always, the magnetic force does no work on a charged particle and hence cannot change its kinetic energy. A particle experiencing only magnetic force has zero tangential acceleration — it has only centripetal acceleration, so its speed stays constant while its direction keeps turning.",
+     "source": 2
+    },
+    {
+     "text": "With $\\vec v \\perp \\vec B$ the turn is a perfect circle: $qvB = mv^2/R$ gives $R = mv/qB$. The angular speed is $\\omega = qB/m$, so the period $T = 2\\pi m/qB$ depends only on the specific charge $\\alpha = q/m$ — speed fixes the radius, never the period.",
+     "source": 2
+    },
+    {
+     "text": "The ratio of charge to mass of a particle is called its specific charge, $\\alpha = q/m$. Particles having the same specific charge have the same angular frequency and hence the same time period of revolution — a deuteron and an $\\alpha$-particle, for instance, share the same $T$ even though their masses and charges differ.",
+     "source": 3
+    },
+    {
+     "text": "When a charged particle crosses a strip of uniform magnetic field of width $d$, entered normally, its angle of deviation comes from the geometry of the full circle of radius $R$: $\\sin\\theta = d/R$. The key idea is to visualise the complete circle first and then work out the trigonometric relation — the centre of the circle may lie inside or outside the field region.",
+     "source": 3
+    },
+    {
+     "text": "If the argument of the $\\sin^{-1}$ comes out greater than 1, the particle cannot cross the strip at all: it turns inside the field and emerges from the same side it entered. The borderline case $d = R$ gives a full $180^\\circ$ turn, a semicircular path inside the strip.",
+     "source": 4
+    },
+    {
+     "text": "With $\\vec v$ at an angle to $\\vec B$, split it: $v_{\\parallel} = v\\cos\\theta$ drifts unchanged along $\\vec B$ (that component feels no force) while $v_{\\perp} = v\\sin\\theta$ circles. The result is a helix. The radius of the enveloping cylinder of the helix is called the Larmor radius (also gyro radius or cyclotron radius), and the angle the velocity makes with $\\vec B$ is the pitch angle.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "A moving charge feels $\\vec F = q\\,\\vec v \\times \\vec B$: no force at rest or moving parallel to $\\vec B$. The unit of magnetic field is the tesla (weber/m$^2$).",
+     "marks": [
+      "no force at rest"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Magnetic Force and Circular Motion of a Charged Particle",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "Since $\\vec F \\perp \\vec v$ always, the magnetic force does no work on a charged particle and hence cannot change its kinetic energy. A particle experiencing only magnetic force has zero tangential acceleration — it has only centripetal acceleration, so its speed stays constant while its direction keeps turning.",
+     "marks": [
+      "does no work",
+      "only centripetal acceleration"
+     ],
+     "page": 2
+    },
+    {
+     "text": "With $\\vec v \\perp \\vec B$ the turn is a perfect circle: $qvB = mv^2/R$ gives $R = mv/qB$. The angular speed is $\\omega = qB/m$, so the period $T = 2\\pi m/qB$ depends only on the specific charge $\\alpha = q/m$ — speed fixes the radius, never the period.",
+     "marks": [
+      "speed fixes the radius, never the period"
+     ],
+     "page": 2
+    },
+    {
+     "text": "The ratio of charge to mass of a particle is called its specific charge, $\\alpha = q/m$. Particles having the same specific charge have the same angular frequency and hence the same time period of revolution — a deuteron and an $\\alpha$-particle, for instance, share the same $T$ even though their masses and charges differ.",
+     "marks": [
+      "specific charge",
+      "same time period of revolution"
+     ],
+     "page": 3
+    },
+    {
+     "text": "When a charged particle crosses a strip of uniform magnetic field of width $d$, entered normally, its angle of deviation comes from the geometry of the full circle of radius $R$: $\\sin\\theta = d/R$. The key idea is to visualise the complete circle first and then work out the trigonometric relation — the centre of the circle may lie inside or outside the field region.",
+     "marks": [
+      "visualise the complete circle"
+     ],
+     "page": 3
+    },
+    {
+     "text": "If the argument of the $\\sin^{-1}$ comes out greater than 1, the particle cannot cross the strip at all: it turns inside the field and emerges from the same side it entered. The borderline case $d = R$ gives a full $180^\\circ$ turn, a semicircular path inside the strip.",
+     "marks": [
+      "emerges from the same side",
+      "full $180^\\circ$ turn"
+     ],
+     "page": 4
+    },
+    {
+     "text": "With $\\vec v$ at an angle to $\\vec B$, split it: $v_{\\parallel} = v\\cos\\theta$ drifts unchanged along $\\vec B$ (that component feels no force) while $v_{\\perp} = v\\sin\\theta$ circles. The result is a helix. The radius of the enveloping cylinder of the helix is called the Larmor radius (also gyro radius or cyclotron radius), and the angle the velocity makes with $\\vec B$ is the pitch angle.",
+     "marks": [
+      "a helix",
+      "Larmor radius",
+      "pitch angle"
+     ],
+     "page": 6,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p6_1.png",
+       "alt": "Notes diagram — Magnetic Force and Circular Motion of a Charged Particle",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.6",
+       "page": 6
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "Crossing a Field Strip",
+    "lines": [
+     "Draw the full circle of radius R first, then read the geometry off it",
+     "Normal entry: sin θ = d/R",
+     "If d/R > 1 the particle turns back and exits from the entry side",
+     "d = R gives a semicircular turn of 180°"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Given B and the particle's acceleration as vectors, find an unknown component",
+     "move": "Force is perpendicular to B, so acceleration is too: set a · B = 0 and solve.",
+     "page": 2
+    },
+    {
+     "pattern": "Particle crosses a strip or circular region of B and exits deviated",
+     "move": "Draw the full circle of radius R first, then read the deviation from its geometry — sin θ = d/R for normal entry; if the sin⁻¹ argument exceeds 1, it exits from the entry side.",
+     "page": 3
+    },
+    {
+     "pattern": "Slightly divergent beam refocuses at a distance l for two field values B₁, B₂",
+     "move": "l must be an integer multiple of the pitch at each field — n pitches at B₁, (n+1) at B₂; eliminate n and use ½mv² = qV to get q/m.",
+     "page": 8
+    }
+   ],
+   "remember": [
+    "Magnetic force does no work: speed and kinetic energy never change in B alone — with friction present, only friction eats the energy.",
+    "Period and gyro-frequency are independent of projection speed; only the radius grows with speed.",
+    "If the sin⁻¹ argument for a strip crossing comes out greater than 1, the particle cannot cross — it emerges from the same side.",
+    "Sign of the charge flips the sense of rotation: right-hand thumb along B gives the electron's sense; a positive charge rotates oppositely."
+   ],
+   "subject": "Physics",
+   "topic": "Magnetic Force and Circular Motion of a Charged Particle",
+   "title": "The magnetic force only turns the velocity — it never speeds the particle up",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+   "bankTopic": "Motion of Charged Particle Inside Magnetic Field",
+   "pyqs": [
+    {
+     "qid": "ml89h77t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl5j5r",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnrqo3lf",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhty1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp62so",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6a8d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v42le1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v42mhq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o7vn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7zn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j89t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgcl8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc32bux",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6qgul",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm35m3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfmddke",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwcs49",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxk95",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erkz0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gt3f7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s23vh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyxeca",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l547812a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v8asd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56ae8wt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56v2m4k",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56wm1ay",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bwspu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2th4o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw733z8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte69jp5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "D0jAySzWBvwUwcOQpr1kmlwcext",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FHjoZQLTmfNqRQWwKq1krpl002t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfQ4e49iMRXffj5wIf1klrwuhzn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "kDrLrq5o2c3K8WOPuZ1kmip7mtw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HAw7elx2SfCdIOdGgZ7k9k2k5ifgabe",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "P3IG6oQEjh1clZLcPYjgy2xukfroqfgp",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "PA8JFkDL20IZ471iR17k9k2k5kvsfoc",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Sof0CpNW0oYg8v0zHSjgy2xukev3chc8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "V46x9roylASfAQC16ujgy2xukexw7kh8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VPKVoc6rAwW1VD5guH7k9k2k5f5pv7d",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lyPUniC3ncJ9t0zHgM7k9k2k5gv6z8m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "u58TQpoeoKjvwh0SYojgy2xukfrt30bu",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hGv8KjfmOp16zCFU9zh5r",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "iAmybRMkOBHuVkSVj1SOR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kUXhT9NQy8v4C09UvD3rsa0w2w9jx7gofnj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lAxukhrRP7yjilTrpanlb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "teeU6YJyPE1qwtbOggba5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xWqgc29lzk7NdmzBN618hoxe66ijvznewue",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YG1ipWqGon3ZiT8o",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "jxdyQ6JihE8vcBRQJbQFO",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Z7qZVyyY6ldy6RGo",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "mR02r09kEHwQ2JAA",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "v8i5CSQx8aqHN0vI",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "5sKeXZMKLAq6wH9x",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "3T315GLeBvEfQ4bL",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "fMKsHQ9vzJQezDA8",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "v0t6m0y8QTPXGOyR",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "WoHSqfJ9YhjtYb6d",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "oz4aSIdP398XDmLy",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Motion in Crossed Electric and Magnetic Fields": {
+   "chapter": "Magnetic Force And Torque",
+   "covered": true,
+   "given": "Physics · Magnetic Force And Torque",
+   "find": "Add the electric force and circles become helices of changing pitch and rolling cycloids",
+   "sources": [
+    {
+     "n": 1,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 3,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 4,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 5,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 6,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 7,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/22.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec F = q\\left(\\vec E + \\vec v \\times \\vec B\\right)",
+     "label": "Lorentz force",
+     "source": 1
+    },
+    {
+     "tex": "R = \\frac{mE}{qB^2}",
+     "label": "Rolling radius of the cycloid for a charge released from rest in E perpendicular to B",
+     "source": 4
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The net electromagnetic force on a charged particle is the Lorentz force, $\\vec F = q(\\vec E + \\vec v \\times \\vec B)$ — a simple superposition of the electric and magnetic forces.",
+     "source": 1
+    },
+    {
+     "text": "When $\\vec E \\parallel \\vec B$, the electric field provides no acceleration in the plane perpendicular to $\\vec B$, so the circular projection keeps a constant Larmor radius, while along $\\vec B$ the motion is uniformly accelerated with $a = Eq/m$. The trajectory is a helix of variable pitch.",
+     "source": 1
+    },
+    {
+     "text": "For uniform (unaccelerated) motion the net force must vanish: $q(\\vec E + \\vec v \\times \\vec B) = 0$. A gravitational field can be accommodated inside an effective electric field, $\\vec E_{eff} = \\vec E + m\\vec g/q$, because gravity, like a constant electric field, applies a constant force.",
+     "source": 2
+    },
+    {
+     "text": "It is often convenient to shift to a frame in which $\\vec E$ vanishes, leaving only magnetic forces to handle. In a frame moving with velocity $\\vec V$ the fields transform (non-relativistically) so that the components of $\\vec E$ and $\\vec B$ parallel to $\\vec V$ remain unchanged, and choosing $\\vec V$ along $\\vec E \\times \\vec B$ with magnitude $E/B$ kills the electric field.",
+     "source": 3
+    },
+    {
+     "text": "A charge released from rest with $\\vec E \\perp \\vec B$ traces a cycloid: in the frame moving at $E/B$ along $\\vec E \\times \\vec B$ it simply circles, and that moving centre is the guiding centre. The motion is exactly that of a point on the rim of a rolling cylinder, and the plane of motion is perpendicular to $\\vec B$.",
+     "source": 4
+    },
+    {
+     "text": "If instead of being released from rest the particle is projected in the plane perpendicular to $\\vec B$, the path depends on the projection speed measured in the guiding-centre frame: equal to the rolling speed gives a cycloid, less gives an inferior trochoid, and more gives a superior trochoid.",
+     "source": 5
+    },
+    {
+     "text": "A constant gravitational field crossed with a magnetic field is handled by the same trochoid theory: model gravity as an equivalent electric field $\\vec E = m\\vec g/q$, i.e. set by the specific charge, and apply the standard rolling-cylinder results.",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "The net electromagnetic force on a charged particle is the Lorentz force, $\\vec F = q(\\vec E + \\vec v \\times \\vec B)$ — a simple superposition of the electric and magnetic forces.",
+     "marks": [
+      "Lorentz force"
+     ],
+     "page": 9
+    },
+    {
+     "text": "When $\\vec E \\parallel \\vec B$, the electric field provides no acceleration in the plane perpendicular to $\\vec B$, so the circular projection keeps a constant Larmor radius, while along $\\vec B$ the motion is uniformly accelerated with $a = Eq/m$. The trajectory is a helix of variable pitch.",
+     "marks": [
+      "helix of variable pitch",
+      "uniformly accelerated"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p9_1.png",
+       "alt": "Notes diagram — Motion in Crossed Electric and Magnetic Fields",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    },
+    {
+     "text": "For uniform (unaccelerated) motion the net force must vanish: $q(\\vec E + \\vec v \\times \\vec B) = 0$. A gravitational field can be accommodated inside an effective electric field, $\\vec E_{eff} = \\vec E + m\\vec g/q$, because gravity, like a constant electric field, applies a constant force.",
+     "marks": [
+      "net force must vanish",
+      "effective electric field"
+     ],
+     "page": 11
+    },
+    {
+     "text": "It is often convenient to shift to a frame in which $\\vec E$ vanishes, leaving only magnetic forces to handle. In a frame moving with velocity $\\vec V$ the fields transform (non-relativistically) so that the components of $\\vec E$ and $\\vec B$ parallel to $\\vec V$ remain unchanged, and choosing $\\vec V$ along $\\vec E \\times \\vec B$ with magnitude $E/B$ kills the electric field.",
+     "marks": [
+      "shift to a frame"
+     ],
+     "page": 14
+    },
+    {
+     "text": "A charge released from rest with $\\vec E \\perp \\vec B$ traces a cycloid: in the frame moving at $E/B$ along $\\vec E \\times \\vec B$ it simply circles, and that moving centre is the guiding centre. The motion is exactly that of a point on the rim of a rolling cylinder, and the plane of motion is perpendicular to $\\vec B$.",
+     "marks": [
+      "traces a cycloid",
+      "guiding centre",
+      "rolling cylinder"
+     ],
+     "page": 16
+    },
+    {
+     "text": "If instead of being released from rest the particle is projected in the plane perpendicular to $\\vec B$, the path depends on the projection speed measured in the guiding-centre frame: equal to the rolling speed gives a cycloid, less gives an inferior trochoid, and more gives a superior trochoid.",
+     "marks": [
+      "inferior trochoid",
+      "superior trochoid"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p17_1.png",
+       "alt": "Notes diagram — Motion in Crossed Electric and Magnetic Fields",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    },
+    {
+     "text": "A constant gravitational field crossed with a magnetic field is handled by the same trochoid theory: model gravity as an equivalent electric field $\\vec E = m\\vec g/q$, i.e. set by the specific charge, and apply the standard rolling-cylinder results.",
+     "marks": [
+      "equivalent electric field"
+     ],
+     "page": 19
+    }
+   ],
+   "callout": {
+    "title": "Released From Rest, E ⊥ B",
+    "lines": [
+     "Guiding centre speed: v₀ = E/B, along E × B",
+     "Rolling radius: R = v₀/ω = mE/qB², ω = qB/m",
+     "Path touches the rolling line every λ = 2πR",
+     "Greatest distance from the line: h = 2R"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Charge released from rest, or projected, in E ⊥ B — find extremes of the path",
+     "move": "Shift to the guiding-centre frame moving at E/B along E × B: there the motion is a plain circle of radius v/ω; compare the relative speed with v₀ to name the path — equal: cycloid, less: inferior trochoid, more: superior trochoid.",
+     "page": 17
+    },
+    {
+     "pattern": "Find the highest and lowest points (y-extremes) of a trochoid path",
+     "move": "Locate the guiding centre first: it starts at a distance v_rel/ω from the release point, with the rolling radius R = v_rel/ω; the extremes are then the centre's height plus and minus R.",
+     "page": 22
+    }
+   ],
+   "remember": [
+    "In crossed fields the speed at any point can be found from the work–energy theorem using only the displacement along E, because the magnetic field does no work.",
+    "The drift of the guiding centre is always along E × B, whichever sign the charge carries.",
+    "Gravity enters crossed-field problems only through the effective field mg/q — a heavy, weakly charged particle drifts very differently from a light one."
+   ],
+   "subject": "Physics",
+   "topic": "Motion in Crossed Electric and Magnetic Fields",
+   "title": "Add the electric force and circles become helices of changing pitch and rolling cycloids",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+   "bankTopic": "Motion of Charged Particle Inside Magnetic Field",
+   "pyqs": [
+    {
+     "qid": "ml89h77t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl5j5r",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnrqo3lf",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhty1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp62so",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6a8d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v42le1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v42mhq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o7vn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7zn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j89t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgcl8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc32bux",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6qgul",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm35m3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfmddke",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwcs49",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxk95",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erkz0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gt3f7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s23vh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyxeca",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l547812a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v8asd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56ae8wt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56v2m4k",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56wm1ay",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bwspu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2th4o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw733z8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte69jp5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "D0jAySzWBvwUwcOQpr1kmlwcext",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FHjoZQLTmfNqRQWwKq1krpl002t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfQ4e49iMRXffj5wIf1klrwuhzn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "kDrLrq5o2c3K8WOPuZ1kmip7mtw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HAw7elx2SfCdIOdGgZ7k9k2k5ifgabe",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "P3IG6oQEjh1clZLcPYjgy2xukfroqfgp",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "PA8JFkDL20IZ471iR17k9k2k5kvsfoc",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Sof0CpNW0oYg8v0zHSjgy2xukev3chc8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "V46x9roylASfAQC16ujgy2xukexw7kh8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VPKVoc6rAwW1VD5guH7k9k2k5f5pv7d",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lyPUniC3ncJ9t0zHgM7k9k2k5gv6z8m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "u58TQpoeoKjvwh0SYojgy2xukfrt30bu",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hGv8KjfmOp16zCFU9zh5r",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "iAmybRMkOBHuVkSVj1SOR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kUXhT9NQy8v4C09UvD3rsa0w2w9jx7gofnj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lAxukhrRP7yjilTrpanlb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "teeU6YJyPE1qwtbOggba5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xWqgc29lzk7NdmzBN618hoxe66ijvznewue",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YG1ipWqGon3ZiT8o",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "jxdyQ6JihE8vcBRQJbQFO",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Z7qZVyyY6ldy6RGo",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "mR02r09kEHwQ2JAA",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "v8i5CSQx8aqHN0vI",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "5sKeXZMKLAq6wH9x",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "3T315GLeBvEfQ4bL",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "fMKsHQ9vzJQezDA8",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "v0t6m0y8QTPXGOyR",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "WoHSqfJ9YhjtYb6d",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "oz4aSIdP398XDmLy",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Angular Momentum Change, Magnetic Flux and the Cyclotron": {
+   "chapter": "Magnetic Force And Torque",
+   "covered": true,
+   "given": "Physics · Magnetic Force And Torque",
+   "find": "Crossing an axial field trades angular momentum for flux — and the cyclotron exploits the fixed period",
+   "sources": [
+    {
+     "n": 1,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 2,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 3,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 4,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/26.png"
+    },
+    {
+     "n": 5,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/27.png"
+    },
+    {
+     "n": 6,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/38.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "|dL| = \\frac{q\\,d\\phi}{2\\pi}",
+     "label": "Angular momentum change crossing an annulus of axial field, from the flux crossed",
+     "source": 2
+    },
+    {
+     "tex": "v = \\frac{qBR}{m}",
+     "label": "Exit speed from a cyclotron of dee radius R",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\phi",
+     "meaning": "magnetic flux"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Magnetic flux through a patch is defined exactly like electric flux, $\\phi = \\int \\vec B \\cdot d\\vec S$. For cylindrically symmetric axial fields this flux controls how much a crossing particle's angular momentum changes.",
+     "source": 1
+    },
+    {
+     "text": "As a charged particle crosses an annulus of an axial magnetic field, the magnetic torque about the axis changes its angular momentum in proportion to the flux it crosses: $|dL| = q\\,d\\phi/2\\pi$. Summed over the whole region, the total change in angular momentum is fixed by the total flux crossed, whatever the detailed field profile.",
+     "source": 2
+    },
+    {
+     "text": "A cyclotron accelerates ions using two D-shaped electrodes (dees) in a perpendicular magnetic field. The particle circles with angular frequency $\\omega = qB/m$; each time it crosses the gap it gains kinetic energy from the alternating voltage, so its radius grows, and the polarity of the voltage must reverse every half circle — the frequency of the alternating voltage exactly matches the angular frequency of revolution.",
+     "source": 4
+    },
+    {
+     "text": "If the radius of the dee is $R$, the particle leaves with speed $v = qBR/m$, fixed by $R = mv/qB$. The number of gap crossings follows from the work–energy theorem: the total energy gained is the charge times the gap voltage summed over all passes.",
+     "source": 4
+    },
+    {
+     "text": "Any odd multiple of the base frequency $qB/2\\pi m$ also does the cyclotron's job: the particle may complete 1, 3, 5… half-cycles per voltage cycle and still meet a reversed polarity at every gap crossing.",
+     "source": 5
+    },
+    {
+     "text": "A magnetic bottle uses two coils producing very strong fields at the ends to confine high-energy charged particles, which spiral back and forth between the strong-field regions. The same trapping in Earth's field concentrates solar-wind particles near the poles, where they ionise oxygen and nitrogen and produce the aurora borealis (northern lights).",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "Magnetic flux through a patch is defined exactly like electric flux, $\\phi = \\int \\vec B \\cdot d\\vec S$. For cylindrically symmetric axial fields this flux controls how much a crossing particle's angular momentum changes.",
+     "marks": [
+      "Magnetic flux"
+     ],
+     "page": 22
+    },
+    {
+     "text": "As a charged particle crosses an annulus of an axial magnetic field, the magnetic torque about the axis changes its angular momentum in proportion to the flux it crosses: $|dL| = q\\,d\\phi/2\\pi$. Summed over the whole region, the total change in angular momentum is fixed by the total flux crossed, whatever the detailed field profile.",
+     "marks": [
+      "$|dL| = q\\,d\\phi/2\\pi$",
+      "total flux crossed"
+     ],
+     "page": 23,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p23_1.png",
+       "alt": "Notes diagram — Angular Momentum Change, Magnetic Flux and the Cyclotron",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.23",
+       "page": 23
+      }
+     ]
+    },
+    {
+     "text": "A cyclotron accelerates ions using two D-shaped electrodes (dees) in a perpendicular magnetic field. The particle circles with angular frequency $\\omega = qB/m$; each time it crosses the gap it gains kinetic energy from the alternating voltage, so its radius grows, and the polarity of the voltage must reverse every half circle — the frequency of the alternating voltage exactly matches the angular frequency of revolution.",
+     "marks": [
+      "cyclotron",
+      "radius grows",
+      "every half circle"
+     ],
+     "page": 26,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p26_1.png",
+       "alt": "Notes diagram — Angular Momentum Change, Magnetic Flux and the Cyclotron",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.26",
+       "page": 26
+      }
+     ]
+    },
+    {
+     "text": "If the radius of the dee is $R$, the particle leaves with speed $v = qBR/m$, fixed by $R = mv/qB$. The number of gap crossings follows from the work–energy theorem: the total energy gained is the charge times the gap voltage summed over all passes.",
+     "marks": [
+      "$v = qBR/m$"
+     ],
+     "page": 26
+    },
+    {
+     "text": "Any odd multiple of the base frequency $qB/2\\pi m$ also does the cyclotron's job: the particle may complete 1, 3, 5… half-cycles per voltage cycle and still meet a reversed polarity at every gap crossing.",
+     "marks": [
+      "odd multiple"
+     ],
+     "page": 27
+    },
+    {
+     "text": "A magnetic bottle uses two coils producing very strong fields at the ends to confine high-energy charged particles, which spiral back and forth between the strong-field regions. The same trapping in Earth's field concentrates solar-wind particles near the poles, where they ionise oxygen and nitrogen and produce the aurora borealis (northern lights).",
+     "marks": [
+      "magnetic bottle",
+      "aurora borealis"
+     ],
+     "page": 38
+    }
+   ],
+   "callout": {
+    "title": "Cyclotron in One View",
+    "lines": [
+     "Revolution frequency qB/2πm never changes as the particle speeds up",
+     "The alternating voltage must reverse every half circle",
+     "Exit speed is set by the dee radius alone: v = qBR/m",
+     "Odd multiples of the base frequency also work"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Particle launched radially into a cylindrically symmetric axial field; angle of emergence asked",
+     "move": "Use the flux rule: total ΔL = qΦ/2π with Φ the total flux crossed; the final angular momentum is mvR sin θ, so solve for the angle θ between velocity and the radial direction.",
+     "page": 24
+    },
+    {
+     "pattern": "Cyclotron: final kinetic energy, dee voltage or operating frequency asked",
+     "move": "Exit speed comes from the dee radius, v = qBR/m; total energy gain is NqV over N gap passes; the supply frequency is qB/2πm or any odd multiple of it.",
+     "page": 27
+    }
+   ],
+   "remember": [
+    "The cyclotron works only because the period is independent of speed and radius — the same fact that makes T = 2πm/qB so important.",
+    "Angular momentum change in an axial field is bought with flux: ΔL = qΦ/2π, with no need to follow the detailed trajectory."
+   ],
+   "subject": "Physics",
+   "topic": "Angular Momentum Change, Magnetic Flux and the Cyclotron",
+   "title": "Crossing an axial field trades angular momentum for flux — and the cyclotron exploits the fixed period",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+   "bankTopic": "Motion of Charged Particle Inside Magnetic Field",
+   "pyqs": [
+    {
+     "qid": "ml89h77t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrl5j5r",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnrqo3lf",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhty1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp62so",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6a8d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v42le1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v42mhq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o7vn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j7zn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j89t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgcl8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc32bux",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6qgul",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm35m3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfmddke",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwcs49",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxk95",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erkz0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gt3f7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s23vh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyxeca",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l547812a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v8asd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56ae8wt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56v2m4k",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56wm1ay",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bwspu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2th4o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw733z8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte69jp5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "D0jAySzWBvwUwcOQpr1kmlwcext",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FHjoZQLTmfNqRQWwKq1krpl002t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfQ4e49iMRXffj5wIf1klrwuhzn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "kDrLrq5o2c3K8WOPuZ1kmip7mtw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HAw7elx2SfCdIOdGgZ7k9k2k5ifgabe",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "P3IG6oQEjh1clZLcPYjgy2xukfroqfgp",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "PA8JFkDL20IZ471iR17k9k2k5kvsfoc",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Sof0CpNW0oYg8v0zHSjgy2xukev3chc8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "V46x9roylASfAQC16ujgy2xukexw7kh8",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VPKVoc6rAwW1VD5guH7k9k2k5f5pv7d",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lyPUniC3ncJ9t0zHgM7k9k2k5gv6z8m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "u58TQpoeoKjvwh0SYojgy2xukfrt30bu",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hGv8KjfmOp16zCFU9zh5r",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "iAmybRMkOBHuVkSVj1SOR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kUXhT9NQy8v4C09UvD3rsa0w2w9jx7gofnj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lAxukhrRP7yjilTrpanlb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "teeU6YJyPE1qwtbOggba5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xWqgc29lzk7NdmzBN618hoxe66ijvznewue",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YG1ipWqGon3ZiT8o",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "jxdyQ6JihE8vcBRQJbQFO",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Z7qZVyyY6ldy6RGo",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "mR02r09kEHwQ2JAA",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "v8i5CSQx8aqHN0vI",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "5sKeXZMKLAq6wH9x",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "3T315GLeBvEfQ4bL",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "fMKsHQ9vzJQezDA8",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "v0t6m0y8QTPXGOyR",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "WoHSqfJ9YhjtYb6d",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "oz4aSIdP398XDmLy",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Force on a Current-Carrying Wire": {
+   "chapter": "Magnetic Force And Torque",
+   "covered": true,
+   "given": "Physics · Magnetic Force And Torque",
+   "find": "A wire is a system of moving charges, so its force depends only on its end points",
+   "sources": [
+    {
+     "n": 1,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/28.png"
+    },
+    {
+     "n": 2,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 3,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 44,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/44.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec F = I\\,\\vec l \\times \\vec B",
+     "label": "Force on any wire in uniform B; l joins the end points",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "I",
+     "meaning": "current"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For a system of several particles in a uniform magnetic field, the net force is $\\vec F = Q\\,\\vec v_c \\times \\vec B$, where $Q$ is the net charge of the system and $\\vec v_c$ is the velocity of the centre of charge. This one result covers forces on all charged moving bodies.",
+     "source": 1
+    },
+    {
+     "text": "A current-carrying wire is such a system: for a small element with free-electron density $n$, cross-section $A$ and drift velocity $\\vec v_d$, the force works out to $d\\vec F = I\\,d\\vec l \\times \\vec B$, where $d\\vec l$ points along the current density (opposite to the electron drift).",
+     "source": 1
+    },
+    {
+     "text": "In a uniform field the total force on an arbitrarily shaped wire is $\\vec F = I\\,\\vec l \\times \\vec B$, where $\\vec l$ joins the initial and final points of the wire. The net force is independent of the exact shape of the wire and depends only on its end points; for a complete loop $\\vec l = 0$, so the net force is zero.",
+     "source": 2
+    },
+    {
+     "text": "For straight thin wires in uniform fields, the effective point of application of the magnetic force can be taken at the midpoint of the wire, because the force is uniformly distributed along it.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "For a system of several particles in a uniform magnetic field, the net force is $\\vec F = Q\\,\\vec v_c \\times \\vec B$, where $Q$ is the net charge of the system and $\\vec v_c$ is the velocity of the centre of charge. This one result covers forces on all charged moving bodies.",
+     "marks": [
+      "centre of charge"
+     ],
+     "page": 28,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p28_1.png",
+       "alt": "Notes diagram — Force on a Current-Carrying Wire",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.28",
+       "page": 28
+      }
+     ]
+    },
+    {
+     "text": "A current-carrying wire is such a system: for a small element with free-electron density $n$, cross-section $A$ and drift velocity $\\vec v_d$, the force works out to $d\\vec F = I\\,d\\vec l \\times \\vec B$, where $d\\vec l$ points along the current density (opposite to the electron drift).",
+     "marks": [
+      "$d\\vec F = I\\,d\\vec l \\times \\vec B$"
+     ],
+     "page": 28
+    },
+    {
+     "text": "In a uniform field the total force on an arbitrarily shaped wire is $\\vec F = I\\,\\vec l \\times \\vec B$, where $\\vec l$ joins the initial and final points of the wire. The net force is independent of the exact shape of the wire and depends only on its end points; for a complete loop $\\vec l = 0$, so the net force is zero.",
+     "marks": [
+      "only on its end points",
+      "net force is zero"
+     ],
+     "page": 29
+    },
+    {
+     "text": "For straight thin wires in uniform fields, the effective point of application of the magnetic force can be taken at the midpoint of the wire, because the force is uniformly distributed along it.",
+     "marks": [
+      "midpoint of the wire"
+     ],
+     "page": 29
+    }
+   ],
+   "callout": {
+    "title": "The End-Point Rule",
+    "lines": [
+     "Uniform B: F = I l × B with l joining the two ends",
+     "Shape of the wire between the ends does not matter",
+     "Closed loop in uniform B: net force exactly zero"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "A flexible wire carrying current in a magnetic field hangs under tension",
+     "move": "Balance tension against the magnetic force on a small element: with T, B and I all constant along the wire, the radius of curvature comes out constant — the wire must take the shape of a circular arc.",
+     "page": 44
+    }
+   ],
+   "remember": [
+    "A closed loop in uniform B feels zero net force, and any wire's force depends only on its end points, not its shape."
+   ],
+   "subject": "Physics",
+   "topic": "Force on a Current-Carrying Wire",
+   "title": "A wire is a system of moving charges, so its force depends only on its end points",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+   "bankTopic": "Force and Torque on Current Carrying Conductor",
+   "pyqs": [
+    {
+     "qid": "m9fnurpn",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd5orfk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6aaap",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2u3y2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv0vyunc",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gt4pj",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v49mv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldoh635e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr0sqbd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws6scp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldydajd8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp0hliq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp0xzx8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgswj9wf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvvzd6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v0hef",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55k8zrb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ilx70",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbrxqi",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c2otts",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dyoqw4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6mab4jz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nslh5v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgtjxx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbvnckg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ATIiDeCu8dxdAfjFxA1kmkrlf0y",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "TsixCqbp2jAzncJxD07k9k2k5l2kg1k",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uIBTaJbFo3GFdZgSqzjgy2xukg0az5a0",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "w7TJS3KDVAdtQBc94fjgy2xukfganc8b",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "z0jSA3ydEFG2cbKV67jgy2xukf15ar28",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "2qeCNfqnysklKZZjcjP7T",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kgLpohur2xA2AvAgaUgm0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "nJ5jF5BL3W8bXNcy5e18hoxe66ijvzsube6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "seqhEB9BDu57xBsDYsWqi",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xlLSzxL50RcjwKmuJZ2nE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Drlzzr2yckzbHOLvHl6fy",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "oOaec27q1PPGSb1TLUOXI",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "PgUpIGk8YOYt90whzkLyo",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "o5riZKrbzx4V3Ck1",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "4ZYUjrq0ioOu6LyS",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "HT6CyvbQWbymnkIw",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "J8pfqa0brgNq1AMv",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "DaFGDCYOPs7FhyoY",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Magnetic Moment and Torque on a Current Loop": {
+   "chapter": "Magnetic Force And Torque",
+   "covered": true,
+   "given": "Physics · Magnetic Force And Torque",
+   "find": "A loop is a magnetic dipole: torque turns it, and the field stores its energy",
+   "sources": [
+    {
+     "n": 1,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 2,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/31.png"
+    },
+    {
+     "n": 3,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 4,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 33,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/33.png"
+    },
+    {
+     "n": 5,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 34,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/34.png"
+    },
+    {
+     "n": 6,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/35.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec m = I\\vec A",
+     "label": "Magnetic moment of a current loop",
+     "source": 1
+    },
+    {
+     "tex": "\\vec\\tau = \\vec m \\times \\vec B",
+     "label": "Torque on a current loop (any shape)",
+     "source": 4
+    },
+    {
+     "tex": "U = -\\vec m \\cdot \\vec B",
+     "label": "Potential energy of a current loop in a magnetic field",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "A",
+     "meaning": "area vector, right-hand thumb rule"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "If a current loop carries current $I$, its magnetic moment is $\\vec m = I\\vec A$, where the area vector is defined by the right-hand thumb rule: curl the fingers along the current and the thumb gives $\\vec A$, whose magnitude is the area enclosed. For multi-turn coils the moments of the turns add.",
+     "source": 1
+    },
+    {
+     "text": "The magnetic moment of a three-dimensional loop is found by breaking it into several planar loops — imagine equal and opposite currents along shared edges so that planar loops form in each coordinate plane, then add their moments as vectors.",
+     "source": 1
+    },
+    {
+     "text": "A spinning charged particle is an equivalent current loop: its magnetic moment and angular momentum stand in the fixed ratio $m/L = q/2m_{particle}$, known as the gyromagnetic ratio. The same ratio holds for any uniformly charged spinning rigid body, so its magnetic moment follows directly from its angular momentum.",
+     "source": 3
+    },
+    {
+     "text": "The magnetic forces on a current loop form a couple whose torque is $\\vec\\tau = \\vec m \\times \\vec B$. Although this is proved first for a rectangular loop, it holds for arbitrary loops, because any arbitrary loop can be modelled as a collection of small rectangular loops whose interior currents cancel. The magnetic moment behaves exactly like an electric dipole moment for torque purposes.",
+     "source": 4
+    },
+    {
+     "text": "By the same work argument used for an electric dipole, the potential energy of a current loop is $U = -\\vec m \\cdot \\vec B$. In a non-uniform field a magnetic dipole also feels a net force, by formulae exactly parallel to the electric-dipole case (in free space, where $\\nabla \\times \\vec B = 0$ away from currents).",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "If a current loop carries current $I$, its magnetic moment is $\\vec m = I\\vec A$, where the area vector is defined by the right-hand thumb rule: curl the fingers along the current and the thumb gives $\\vec A$, whose magnitude is the area enclosed. For multi-turn coils the moments of the turns add.",
+     "marks": [
+      "$\\vec m = I\\vec A$",
+      "right-hand thumb rule"
+     ],
+     "page": 30,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p30_1.png",
+       "alt": "Notes diagram — Magnetic Moment and Torque on a Current Loop",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.30",
+       "page": 30
+      }
+     ]
+    },
+    {
+     "text": "The magnetic moment of a three-dimensional loop is found by breaking it into several planar loops — imagine equal and opposite currents along shared edges so that planar loops form in each coordinate plane, then add their moments as vectors.",
+     "marks": [
+      "several planar loops"
+     ],
+     "page": 30
+    },
+    {
+     "text": "A spinning charged particle is an equivalent current loop: its magnetic moment and angular momentum stand in the fixed ratio $m/L = q/2m_{particle}$, known as the gyromagnetic ratio. The same ratio holds for any uniformly charged spinning rigid body, so its magnetic moment follows directly from its angular momentum.",
+     "marks": [
+      "gyromagnetic ratio"
+     ],
+     "page": 32
+    },
+    {
+     "text": "The magnetic forces on a current loop form a couple whose torque is $\\vec\\tau = \\vec m \\times \\vec B$. Although this is proved first for a rectangular loop, it holds for arbitrary loops, because any arbitrary loop can be modelled as a collection of small rectangular loops whose interior currents cancel. The magnetic moment behaves exactly like an electric dipole moment for torque purposes.",
+     "marks": [
+      "$\\vec\\tau = \\vec m \\times \\vec B$",
+      "exactly like an electric dipole"
+     ],
+     "page": 33
+    },
+    {
+     "text": "By the same work argument used for an electric dipole, the potential energy of a current loop is $U = -\\vec m \\cdot \\vec B$. In a non-uniform field a magnetic dipole also feels a net force, by formulae exactly parallel to the electric-dipole case (in free space, where $\\nabla \\times \\vec B = 0$ away from currents).",
+     "marks": [
+      "$U = -\\vec m \\cdot \\vec B$",
+      "net force"
+     ],
+     "page": 34
+    }
+   ],
+   "callout": {
+    "title": "The Dipole Trio",
+    "lines": [
+     "Moment: m = IA, direction by the right-hand thumb rule",
+     "Torque: τ = m × B — turns the loop towards alignment",
+     "Energy: U = −m · B — least when m is parallel to B"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Open wire or coil deflects in B and settles against gravity (three-sided square, balance coil)",
+     "move": "Complete the loop with an imaginary equal-and-opposite current along the axis — its torque is zero — then balance τ = m × B against the gravitational torque of each part.",
+     "page": 35
+    },
+    {
+     "pattern": "Magnetic moment of a flat spiral of many tight turns",
+     "move": "Take a thin shell of the spiral at radius r: turns per unit thickness times the moment of one turn, then integrate over the radial thickness.",
+     "page": 31
+    }
+   ],
+   "remember": [
+    "The torque of a couple is independent of the point about which it is calculated — τ = m × B can be applied about any pivot directly.",
+    "A loop in uniform B can feel torque without any net force; a net force on a dipole needs a non-uniform field."
+   ],
+   "subject": "Physics",
+   "topic": "Magnetic Moment and Torque on a Current Loop",
+   "title": "A loop is a magnetic dipole: torque turns it, and the field stores its energy",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+   "bankTopic": "Magnetic Moment",
+   "pyqs": [
+    {
+     "qid": "luxwem58",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb29fxq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc57o0m",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpkb8vo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr26gfm",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtzeohw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i1glss",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p6c1fz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktagsd9j",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6z3bn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjqdxfw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "7ex2GeeMpa163y6Q0Cjgy2xukg09scko",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "FIA4lmu30DoiGg7s2bjgy2xukfahce4k",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HGmKedilh1JT1A1XVnjgy2xukexwn6da",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "NHTCnOkEnWQEmeBkFljgy2xukfl3q9zw",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "DWnCemVRIjYUnDTsgPP9j",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PizvXf9IurDfSmeCbKck5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "R1fpR3Et0NXNzqMI3k3rsa0w2w9jwziets2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "zctkNho8M3hSAoizBFZkd",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "oJqaOE9TjfnZrMmEPPXr2",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "EyqEBAMhZ9COVcq4",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Measuring with Magnetic Forces: Hall Effect, Velocity Selector and Galvanometer": {
+   "chapter": "Magnetic Force And Torque",
+   "covered": true,
+   "given": "Physics · Magnetic Force And Torque",
+   "find": "Three instruments that read charge, speed and current off magnetic forces",
+   "sources": [
+    {
+     "n": 1,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/36.png"
+    },
+    {
+     "n": 2,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 39,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/39.png"
+    },
+    {
+     "n": 3,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 40,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/40.png"
+    },
+    {
+     "n": 4,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 41,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/41.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "v = \\frac{E}{B}",
+     "label": "Velocity selector: speed that passes crossed E and B undeflected",
+     "source": 2
+    },
+    {
+     "tex": "I = \\frac{C\\theta}{NAB}",
+     "label": "Galvanometer current for a deflection θ",
+     "source": 3
+    },
+    {
+     "tex": "S_i = \\frac{NAB}{C}",
+     "label": "Current sensitivity of a moving coil galvanometer",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "C",
+     "meaning": "torsional constant of the spring"
+    },
+    {
+     "symbol": "N",
+     "meaning": "number of turns"
+    },
+    {
+     "symbol": "A",
+     "meaning": "coil area"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The Hall effect settled whether current in conductors is carried by positive or negative charges. With a cross magnetic field applied to a current-carrying cuboid, electrons are pushed to the rear face, which builds up negative charge (had the carriers been positive, the rear face would have built up positive charge instead). The voltmeter across the faces confirmed the flow is due to negative charges — electrons.",
+     "source": 1
+    },
+    {
+     "text": "In the steady state the transverse electric field from the accumulated charge exactly balances the transverse magnetic force on the carriers: $eE = ev_dB$, so $E = v_dB$ and the Hall voltage across a slab of width $d$ is $V = v_dBd$. Combining this with $I = nev_dA$ gives the carrier density $n$ from a measured Hall voltage — for sodium it comes out the same as the number of atoms per unit volume.",
+     "source": 1
+    },
+    {
+     "text": "A velocity selector uses crossed electric and magnetic fields: only particles for which $qE = qvB$ move straight through, so every particle escaping the selector has the single velocity $v = E/B$, adjustable through the ratio $E/B$.",
+     "source": 2
+    },
+    {
+     "text": "A mass spectrometer couples a velocity selector to a second region of pure magnetic field, where the selected ions bend in a semicircle of radius $r = mv/qB_0$. The landing position then measures the specific charge, $q/m = E/(rBB_0)$, and so separates the isotopes in an ion mixture.",
+     "source": 2
+    },
+    {
+     "text": "A moving coil galvanometer is a rectangular coil of $N$ turns on a soft-iron core, pivoted in a radial magnetic field. Because the field is radial, it always lies in the plane of the coil, so the torque is simply $NIAB$ at every deflection. Equilibrium against the torsional spring, $NIAB = C\\theta$, makes the deflection proportional to the current: $I = C\\theta/NAB$.",
+     "source": 3
+    },
+    {
+     "text": "Current sensitivity — deflection per unit current — is $S_i = NAB/C$, improved by more turns, larger area, stronger field or a softer spring, at the cost of range. Voltage sensitivity, however, cannot be improved by increasing the number of turns: the coil resistance grows with $N$ in the same proportion, so voltage sensitivity is independent of $N$.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "The Hall effect settled whether current in conductors is carried by positive or negative charges. With a cross magnetic field applied to a current-carrying cuboid, electrons are pushed to the rear face, which builds up negative charge (had the carriers been positive, the rear face would have built up positive charge instead). The voltmeter across the faces confirmed the flow is due to negative charges — electrons.",
+     "marks": [
+      "Hall effect",
+      "negative charges"
+     ],
+     "page": 36,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p36_1.png",
+       "alt": "Notes diagram — Measuring with Magnetic Forces: Hall Effect, Velocity Selector and Galvanometer",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.36",
+       "page": 36
+      }
+     ]
+    },
+    {
+     "text": "In the steady state the transverse electric field from the accumulated charge exactly balances the transverse magnetic force on the carriers: $eE = ev_dB$, so $E = v_dB$ and the Hall voltage across a slab of width $d$ is $V = v_dBd$. Combining this with $I = nev_dA$ gives the carrier density $n$ from a measured Hall voltage — for sodium it comes out the same as the number of atoms per unit volume.",
+     "marks": [
+      "balances the transverse magnetic force",
+      "carrier density"
+     ],
+     "page": 36
+    },
+    {
+     "text": "A velocity selector uses crossed electric and magnetic fields: only particles for which $qE = qvB$ move straight through, so every particle escaping the selector has the single velocity $v = E/B$, adjustable through the ratio $E/B$.",
+     "marks": [
+      "velocity selector",
+      "$v = E/B$"
+     ],
+     "page": 39,
+     "figures": [
+      {
+       "src": "/diagrams/53_MAGNETIC_FORCE_AND_TORQUE_NOTES_T24J1_min/p39_1.png",
+       "alt": "Notes diagram — Measuring with Magnetic Forces: Hall Effect, Velocity Selector and Galvanometer",
+       "title": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf · p.39",
+       "page": 39
+      }
+     ]
+    },
+    {
+     "text": "A mass spectrometer couples a velocity selector to a second region of pure magnetic field, where the selected ions bend in a semicircle of radius $r = mv/qB_0$. The landing position then measures the specific charge, $q/m = E/(rBB_0)$, and so separates the isotopes in an ion mixture.",
+     "marks": [
+      "mass spectrometer",
+      "separates the isotopes"
+     ],
+     "page": 39
+    },
+    {
+     "text": "A moving coil galvanometer is a rectangular coil of $N$ turns on a soft-iron core, pivoted in a radial magnetic field. Because the field is radial, it always lies in the plane of the coil, so the torque is simply $NIAB$ at every deflection. Equilibrium against the torsional spring, $NIAB = C\\theta$, makes the deflection proportional to the current: $I = C\\theta/NAB$.",
+     "marks": [
+      "radial magnetic field",
+      "deflection proportional to the current"
+     ],
+     "page": 40
+    },
+    {
+     "text": "Current sensitivity — deflection per unit current — is $S_i = NAB/C$, improved by more turns, larger area, stronger field or a softer spring, at the cost of range. Voltage sensitivity, however, cannot be improved by increasing the number of turns: the coil resistance grows with $N$ in the same proportion, so voltage sensitivity is independent of $N$.",
+     "marks": [
+      "independent of $N$"
+     ],
+     "page": 41
+    }
+   ],
+   "callout": {
+    "title": "Galvanometer Sensitivities",
+    "lines": [
+     "Current sensitivity Sᵢ = NAB/C — more turns help",
+     "Voltage sensitivity does not improve with N — resistance grows with N too",
+     "Radial field is what keeps torque = NIAB at every angle"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Particle must pass crossed E and B straight, then bend in a second field (mass spectrometer)",
+     "move": "Straight passage needs qE = qvB, so v = E/B; then the semicircle radius r = mv/qB₀ in region II gives q/m = E/rBB₀.",
+     "page": 39
+    }
+   ],
+   "remember": [
+    "In the Hall setup the sign of the transverse voltage tells you the sign of the charge carriers — that was the whole point of the experiment.",
+    "Increasing N raises a galvanometer's current sensitivity but leaves its voltage sensitivity unchanged."
+   ],
+   "subject": "Physics",
+   "topic": "Measuring with Magnetic Forces: Hall Effect, Velocity Selector and Galvanometer",
+   "title": "Three instruments that read charge, speed and current off magnetic forces",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+   "bankTopic": "Moving Coil Galvanometer",
+   "pyqs": [
+    {
+     "qid": "lsanefm9",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6ma6x90",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "QiSWUeEsoD2u36EhIHjgy2xukf3w1q14",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "i8pSsyXVoRGZM78gF6zAq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uxH4yPevE4UqwfbsYX6cZ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

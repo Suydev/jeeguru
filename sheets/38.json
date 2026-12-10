@@ -1,0 +1,3004 @@
+{
+ "chapter": {
+  "chapter": "Thermodynamics: Heat Engines and Second Law",
+  "covered": true,
+  "given": "Physics · Thermodynamics: Heat Engines and Second Law",
+  "find": "Engines, Carnot Limit and Entropy",
+  "sources": [
+   {
+    "n": 1,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 6,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 7,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 9,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 10,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 11,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/19.png"
+   },
+   {
+    "n": 12,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 13,
+    "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/22.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\eta = \\frac{W_{out}}{|Q_h|} = 1 - \\frac{|Q_c|}{|Q_h|}",
+    "label": "Efficiency of a heat engine",
+    "source": 1
+   },
+   {
+    "tex": "\\mathrm{COP}_R = \\frac{|Q_c|}{W}",
+    "label": "Coefficient of performance of a refrigerator (cooling mode)",
+    "source": 4
+   },
+   {
+    "tex": "\\mathrm{COP}_{HP} = \\frac{|Q_h|}{W}",
+    "label": "Coefficient of performance of a heat pump (heating mode)",
+    "source": 4
+   },
+   {
+    "tex": "\\eta_C = 1 - \\frac{T_L}{T_H}",
+    "label": "Efficiency of a Carnot engine",
+    "source": 5
+   },
+   {
+    "tex": "\\mathrm{COP}_{HP} = \\frac{T_H}{T_H - T_L} = \\frac{1}{\\eta_{CE}}",
+    "label": "Carnot heat pump COP (heating mode)",
+    "source": 6
+   },
+   {
+    "tex": "\\eta = \\frac{\\sum \\Delta W}{\\sum \\Delta Q_+}",
+    "label": "Efficiency of an arbitrary cycle — denominator counts only the positive heats supplied",
+    "source": 7
+   },
+   {
+    "tex": "\\eta_{Otto} = 1 - \\frac{1}{(V_1/V_2)^{\\gamma - 1}}",
+    "label": "Efficiency of the Otto cycle (two adiabats, two isochores)",
+    "source": 8
+   },
+   {
+    "tex": "\\Delta S = \\frac{nf}{2}R \\ln\\left(\\frac{T_2}{T_1}\\right) + nR \\ln\\left(\\frac{V_2}{V_1}\\right)",
+    "label": "Entropy change of an ideal gas between two states",
+    "source": 9
+   },
+   {
+    "tex": "S = k \\ln \\Omega",
+    "label": "Statistical (Boltzmann) definition of entropy",
+    "source": 11
+   },
+   {
+    "tex": "\\oint \\frac{\\delta Q}{T} \\le 0",
+    "label": "Clausius inequality — equals zero for a reversible cycle, negative for an irreversible one",
+    "source": 12
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "Q_c",
+    "meaning": "heat rejected to cold reservoir"
+   },
+   {
+    "symbol": "Q_h",
+    "meaning": "heat absorbed from hot reservoir"
+   },
+   {
+    "symbol": "W",
+    "meaning": "work done on the heat pump"
+   },
+   {
+    "symbol": "T_H",
+    "meaning": "hot reservoir temperature (K)"
+   },
+   {
+    "symbol": "T_L",
+    "meaning": "cold reservoir temperature (K)"
+   },
+   {
+    "symbol": "\\eta_{CE}",
+    "meaning": "Carnot engine efficiency between the same reservoirs"
+   },
+   {
+    "symbol": "V_1/V_2",
+    "meaning": "volume ratio of the cycle"
+   },
+   {
+    "symbol": "\\gamma",
+    "meaning": "adiabatic exponent"
+   },
+   {
+    "symbol": "f",
+    "meaning": "degrees of freedom of the gas"
+   },
+   {
+    "symbol": "\\Omega",
+    "meaning": "number of microstates of the macrostate"
+   },
+   {
+    "symbol": "k",
+    "meaning": "Boltzmann constant"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "A heat engine absorbs $|Q_h|$ from a hot reservoir, rejects $|Q_c|$ to a cold one, and over one full cycle $\\Delta U = 0$, so the net work is $W = |Q_h| - |Q_c|$ and $\\eta = 1 - |Q_c|/|Q_h|$.",
+    "source": 1
+   },
+   {
+    "text": "Second law, two faces: Kelvin–Planck — no cyclic engine can convert heat from a single reservoir entirely into work; Clausius — heat cannot pass from cold to hot as the sole effect, without work input.",
+    "source": 1
+   },
+   {
+    "text": "A refrigerator or heat pump is an engine run backwards: work input pumps heat from the cold reservoir to the hot one. The same machine is a refrigerator if the cold side ($Q_c$) is the useful one, a heat pump if the hot side ($Q_h$) is.",
+    "source": 3
+   },
+   {
+    "text": "The Carnot cycle — two isotherms joined by two adiabats — is completely reversible, so it caps every real engine between the same reservoirs: $\\eta_C = 1 - T_L/T_H$, with $|Q_H| : |Q_L| = T_H : T_L$, whatever the working fluid.",
+    "source": 5
+   },
+   {
+    "text": "Entropy is a state property: $\\Delta S = \\int dQ_{rev}/T$ depends only on the end states, so even when a change is irreversible, calculate $\\Delta S$ along an imagined reversible path between the same states; over any complete cycle $\\Delta S = 0$.",
+    "source": 9
+   }
+  ],
+  "core": [
+   {
+    "text": "A heat engine absorbs $|Q_h|$ from a hot reservoir, rejects $|Q_c|$ to a cold one, and over one full cycle $\\Delta U = 0$, so the net work is $W = |Q_h| - |Q_c|$ and $\\eta = 1 - |Q_c|/|Q_h|$.",
+    "marks": [
+     "net work is $W = |Q_h| - |Q_c|$"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Second law, two faces: Kelvin–Planck — no cyclic engine can convert heat from a single reservoir entirely into work; Clausius — heat cannot pass from cold to hot as the sole effect, without work input.",
+    "marks": [
+     "no cyclic engine can convert heat from a single reservoir entirely into work"
+    ],
+    "page": 1
+   },
+   {
+    "text": "A refrigerator or heat pump is an engine run backwards: work input pumps heat from the cold reservoir to the hot one. The same machine is a refrigerator if the cold side ($Q_c$) is the useful one, a heat pump if the hot side ($Q_h$) is.",
+    "marks": [
+     "an engine run backwards"
+    ],
+    "page": 3,
+    "figures": [
+     {
+      "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p3_1.png",
+      "alt": "Notes diagram — Heat Engines and Entropy",
+      "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.3",
+      "page": 3
+     }
+    ]
+   },
+   {
+    "text": "The Carnot cycle — two isotherms joined by two adiabats — is completely reversible, so it caps every real engine between the same reservoirs: $\\eta_C = 1 - T_L/T_H$, with $|Q_H| : |Q_L| = T_H : T_L$, whatever the working fluid.",
+    "marks": [
+     "completely reversible",
+     "$\\eta_C = 1 - T_L/T_H$"
+    ],
+    "page": 8
+   },
+   {
+    "text": "Entropy is a state property: $\\Delta S = \\int dQ_{rev}/T$ depends only on the end states, so even when a change is irreversible, calculate $\\Delta S$ along an imagined reversible path between the same states; over any complete cycle $\\Delta S = 0$.",
+    "marks": [
+     "state property",
+     "imagined reversible path"
+    ],
+    "page": 13
+   }
+  ],
+  "callout": {
+   "lines": [
+    "COP (heating) $= \\dfrac{T_H}{T_H - T_L} = \\dfrac{1}{\\eta_{CE}}$",
+    "COP (cooling) $= \\mathrm{COP}_{HP} - 1$ — always exactly one less"
+   ],
+   "title": "One Machine, Two COPs"
+  },
+  "patterns": [
+   {
+    "pattern": "Engine described by heats absorbed and rejected per cycle, sometimes with rpm",
+    "move": "$\\eta = 1 - |Q_c|/|Q_h|$, $W = |Q_h| - |Q_c|$ per cycle; power = work per cycle × cycles per second.",
+    "page": 2
+   },
+   {
+    "pattern": "Refrigerator with given COP and power input must freeze or cool a sample",
+    "move": "Heat to be extracted $Q_L = ms\\Delta T + mL$; use $\\mathrm{COP} = Q_L/W$ with $W = P \\times t$ to get the time.",
+    "page": 4
+   },
+   {
+    "pattern": "Minimum power to drive a Carnot heat pump keeping a house warm against a known heat loss",
+    "move": "Set $\\dot Q_H$ equal to the heat-loss rate, use $\\mathrm{COP}_{HP} = T_H/(T_H - T_L)$ with temperatures in kelvin; Carnot COP is maximum, so this work is the theoretical minimum.",
+    "page": 9
+   },
+   {
+    "pattern": "A $P$–$V$ diagram cycle (mixed adiabat, isochore, isobar legs) — find efficiency",
+    "move": "Get missing corner pressures from the adiabat/isochore through known points; heat enters only on the heating legs ($\\Delta Q_H = \\Delta U$ on an isochore, $nC_P\\Delta T$ on an isobar); $\\eta = 1 - |Q_c|/Q_H$, net work = enclosed area.",
+    "page": 11
+   },
+   {
+    "pattern": "Entropy change in a free expansion or other irreversible change",
+    "move": "Never use the actual $\\Delta Q$ (zero here). Imagine the reversible isotherm between the same states: $\\Delta S = nR\\ln(V_2/V_1)$ — $nR\\ln 2$ when the volume doubles.",
+    "page": 14
+   },
+   {
+    "pattern": "An inventor's claimed engine, or a reversible engine exchanging heat with several reservoirs",
+    "move": "Test the claim with Clausius: $\\oint \\delta Q/T > 0$ means impossible. For a reversible multi-reservoir engine, solve energy balance ($\\Delta U = 0$) together with $\\sum Q_i/T_i = 0$.",
+    "page": 22
+   }
+  ],
+  "remember": [
+   "Free expansion: $Q = 0$ does NOT give $\\Delta S = 0$ — the notes cross that solution out as WRONG; $\\Delta S$ is defined only through the reversible path.",
+   "Every Carnot efficiency and COP formula takes absolute temperature — convert °C to kelvin first.",
+   "For a general cycle, $\\eta$ divides by $\\sum \\Delta Q_+$, the heat actually supplied — never by the net heat of the cycle.",
+   "Clockwise on a $P$–$V$ diagram = net work out (engine); anticlockwise = net work in (refrigerator). All engine cycles must be clockwise.",
+   "An irreversible process cannot be drawn on a $P$–$V$ diagram — pressure and temperature are undefined mid-process; only its initial and final states can be plotted."
+  ],
+  "subject": "Physics",
+  "topic": "Heat Engines and Entropy",
+  "title": "Engines, Carnot Limit and Entropy",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Heat Engines and Efficiency",
+    "title": "A cycle turns part of the absorbed heat into work — never all of it",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 47
+   },
+   {
+    "name": "Refrigerators, Heat Pumps and Coefficient of Performance",
+    "title": "An engine run backwards — the useful side decides its name",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 47
+   },
+   {
+    "name": "Reversible Processes and the Carnot Engine",
+    "title": "Two isotherms, two adiabats — the ceiling on every engine",
+    "counts": {
+     "core": 7,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 47
+   },
+   {
+    "name": "Efficiency of Arbitrary Cycles and the Otto Cycle",
+    "title": "Count only the heat actually supplied — ΣQ₊ in the denominator",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 47
+   },
+   {
+    "name": "Entropy: A State Property",
+    "title": "ΔS = ∫dQ_rev/T — compute it on an imagined reversible path",
+    "counts": {
+     "core": 7,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 47
+   },
+   {
+    "name": "Statistical Entropy and the Clausius Inequality",
+    "title": "S = k ln Ω, and ∮δQ/T ≤ 0 as the impossibility test",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 47
+   }
+  ]
+ },
+ "topics": {
+  "Heat Engines and Efficiency": {
+   "chapter": "Thermodynamics: Heat Engines and Second Law",
+   "covered": true,
+   "given": "Physics · Thermodynamics: Heat Engines and Second Law",
+   "find": "A cycle turns part of the absorbed heat into work — never all of it",
+   "sources": [
+    {
+     "n": 1,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/2.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\eta = \\frac{W_{out}}{|Q_h|} = 1 - \\frac{|Q_c|}{|Q_h|}",
+     "label": "Efficiency of a heat engine",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "Q_c",
+     "meaning": "heat rejected to cold reservoir"
+    },
+    {
+     "symbol": "Q_h",
+     "meaning": "heat absorbed from hot reservoir"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A heat engine absorbs $|Q_h|$ from a hot reservoir, rejects $|Q_c|$ to a cold one, and over one full cycle $\\Delta U = 0$, so the net work is $W = |Q_h| - |Q_c|$ and $\\eta = 1 - |Q_c|/|Q_h|$.",
+     "source": 1
+    },
+    {
+     "text": "An engine is a device which absorbs energy from a reservoir at a high temperature and converts a portion of it into work while rejecting a portion to a cold reservoir; it works through a working fluid which undergoes various thermodynamic processes in a cycle. In practice an engine might absorb heat not just at a single temperature but at multiple temperatures.",
+     "source": 1
+    },
+    {
+     "text": "Thermal efficiency is defined as the ratio of the net work done by the engine during one cycle to the energy input at the higher temperature during the cycle. Because the cycle closes, $\\Delta U = 0$ over it, so the first law gives $W = |Q_h| - |Q_c|$ directly — efficiency is a statement about the two heats alone.",
+     "source": 1
+    },
+    {
+     "text": "Kelvin–Planck statement of the second law: it is impossible to construct an engine working in a cycle which produces no other effect than absorbing energy by heat from a reservoir and doing an equal amount of work. A perfect engine would be spontaneously creating ordered energy (work — think of the coordinated movement of a piston) from disordered energy (the random motion of particles in a hot gas), which the statistical reading of the second law forbids.",
+     "source": 1
+    }
+   ],
+   "core": [
+    {
+     "text": "A heat engine absorbs $|Q_h|$ from a hot reservoir, rejects $|Q_c|$ to a cold one, and over one full cycle $\\Delta U = 0$, so the net work is $W = |Q_h| - |Q_c|$ and $\\eta = 1 - |Q_c|/|Q_h|$.",
+     "marks": [
+      "net work is $W = |Q_h| - |Q_c|$"
+     ],
+     "page": 1
+    },
+    {
+     "text": "An engine is a device which absorbs energy from a reservoir at a high temperature and converts a portion of it into work while rejecting a portion to a cold reservoir; it works through a working fluid which undergoes various thermodynamic processes in a cycle. In practice an engine might absorb heat not just at a single temperature but at multiple temperatures.",
+     "marks": [
+      "working fluid",
+      "multiple temperatures"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Thermal efficiency is defined as the ratio of the net work done by the engine during one cycle to the energy input at the higher temperature during the cycle. Because the cycle closes, $\\Delta U = 0$ over it, so the first law gives $W = |Q_h| - |Q_c|$ directly — efficiency is a statement about the two heats alone.",
+     "marks": [
+      "Thermal efficiency",
+      "ratio of the net work done"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Kelvin–Planck statement of the second law: it is impossible to construct an engine working in a cycle which produces no other effect than absorbing energy by heat from a reservoir and doing an equal amount of work. A perfect engine would be spontaneously creating ordered energy (work — think of the coordinated movement of a piston) from disordered energy (the random motion of particles in a hot gas), which the statistical reading of the second law forbids.",
+     "marks": [
+      "Kelvin–Planck",
+      "no other effect"
+     ],
+     "page": 1
+    }
+   ],
+   "callout": {
+    "title": "Efficiency Is Bookkeeping, Not Machinery",
+    "lines": [
+     "$\\eta = W_{out}/|Q_h|$ needs only the two heats and the cycle condition $\\Delta U = 0$.",
+     "Power output = work per cycle × cycles per second — with rpm given, divide by 60."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Engine described by heats absorbed and rejected per cycle, sometimes with rpm",
+     "move": "$\\eta = 1 - |Q_c|/|Q_h|$, $W = |Q_h| - |Q_c|$ per cycle; power = work per cycle × cycles per second.",
+     "page": 2
+    }
+   ],
+   "remember": [
+    "Efficiency is defined against the heat absorbed at the higher temperature only — heat absorbed at lower temperatures, or the net heat, never goes in the denominator of the basic definition."
+   ],
+   "subject": "Physics",
+   "topic": "Heat Engines and Efficiency",
+   "title": "A cycle turns part of the absorbed heat into work — never all of it",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+   "bankTopic": "Heat Engine, Second Law of Thermodynamics and Carnot Engine",
+   "pyqs": [
+    {
+     "qid": "m6qii9iz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ob5c",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawb7g3t",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnworck",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhfwgx",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqur5l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqviazo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5483qc2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qmd8v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bijgh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ijgf4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5alc1sa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbl49x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c46yz5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f53yvo",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kmx21m",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "15PT3ecaawI6Kbi8LJ1kmj23zfg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6w1ni",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks187ong",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbqzp0c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnqaa7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth149jy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BnmZYkFfYDNyoLUBzw1kmlwefq8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "I7dw0uEpcvcMBX2MZj1klt3do62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "RKOYBPFhHRD07iuEMO1kmipsnfx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "yLUyEKPYz5fH375RlF1krpnjo62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ItzARgxtJ9CJXBBJ4djgy2xukg0ke51h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "NuxytMibRl3h3NGKI27k9k2k5dvc6b2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "QS4ZcyMJdk443k3cjA7k9k2k5f6xbew",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SOIoQ2EtVqhTYZTT7kjgy2xukf3vu0by",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YOHWYHPs42eHgxmoAW7k9k2k5hhd3jm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xd7t0aD2TJTqw95Ktvjgy2xukexs4mpk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6bTdWbWPdLzOC3vtj63rsa0w2w9jx6npibb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfYMtIq0aTJhvuQMLF1kjjzdslw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pRID0jWeYKu2ZY4CARM1E",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "phx9mpdrL9aIsIyBmz0DO",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PelYGN8O5IXGz2Rr98D38",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SY78JKoWeSqfjMNZXUPpA",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "fzKtUzu87ZcX2uYIKV73y",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Iz17cSfHMjJJWg4l5rSta",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3zv2p9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "integer"
+    },
+    {
+     "qid": "XUJPrP94lyynMqBY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "ll28TYiUNdK3T3C8",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "xtb6QZaDjV0NExA7",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "DaO8lQ0ROBSNJEVc",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "VacjsjpKL2W4g2Lg",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "RApybweB29crwEgo",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Refrigerators, Heat Pumps and Coefficient of Performance": {
+   "chapter": "Thermodynamics: Heat Engines and Second Law",
+   "covered": true,
+   "given": "Physics · Thermodynamics: Heat Engines and Second Law",
+   "find": "An engine run backwards — the useful side decides its name",
+   "sources": [
+    {
+     "n": 1,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/4.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\mathrm{COP}_R = \\frac{|Q_c|}{W}",
+     "label": "Coefficient of performance of a refrigerator (cooling mode)",
+     "source": 2
+    },
+    {
+     "tex": "\\mathrm{COP}_{HP} = \\frac{|Q_h|}{W}",
+     "label": "Coefficient of performance of a heat pump (heating mode)",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "W",
+     "meaning": "work done on the heat pump"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A refrigerator or heat pump is an engine run backwards: work input pumps heat from the cold reservoir to the hot one. The same machine is a refrigerator if the cold side ($Q_c$) is the useful one, a heat pump if the hot side ($Q_h$) is.",
+     "source": 1
+    },
+    {
+     "text": "Clausius statement of the second law: it is impossible to construct a machine working in a cycle whose sole effect is to transfer energy continuously by heat from an object at low temperature to an object at higher temperature without input of energy by work — the 'impossible heat pump'. Together with Kelvin–Planck, these are the two faces of the second law used throughout the chapter.",
+     "source": 1
+    },
+    {
+     "text": "For a refrigerator the purpose is to pump as much heat as possible from the colder temperature by expending as little work as possible, so its coefficient of performance is $\\mathrm{COP}_R = |Q_c|/W$ — energy transferred at low temperature over work done on the heat pump. For a heat pump the desirable part is the heat supplied at high temperature, so $\\mathrm{COP}_{HP} = |Q_h|/W$.",
+     "source": 2
+    },
+    {
+     "text": "Since $|Q_h| = |Q_c| + W$ over a cycle, the two COPs of the same machine differ by exactly one: $\\mathrm{COP}_{HP} = \\mathrm{COP}_R + 1$. A household refrigerator illustrates the double identity: it extracts heat from the vegetables and rejects it to the room using the compressor's work — if the purpose were to heat the room, the very same refrigerator would be counted a heat pump.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "A refrigerator or heat pump is an engine run backwards: work input pumps heat from the cold reservoir to the hot one. The same machine is a refrigerator if the cold side ($Q_c$) is the useful one, a heat pump if the hot side ($Q_h$) is.",
+     "marks": [
+      "an engine run backwards"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Refrigerators, Heat Pumps and Coefficient of Performance",
+       "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "Clausius statement of the second law: it is impossible to construct a machine working in a cycle whose sole effect is to transfer energy continuously by heat from an object at low temperature to an object at higher temperature without input of energy by work — the 'impossible heat pump'. Together with Kelvin–Planck, these are the two faces of the second law used throughout the chapter.",
+     "marks": [
+      "Clausius statement",
+      "without input of energy by work"
+     ],
+     "page": 3
+    },
+    {
+     "text": "For a refrigerator the purpose is to pump as much heat as possible from the colder temperature by expending as little work as possible, so its coefficient of performance is $\\mathrm{COP}_R = |Q_c|/W$ — energy transferred at low temperature over work done on the heat pump. For a heat pump the desirable part is the heat supplied at high temperature, so $\\mathrm{COP}_{HP} = |Q_h|/W$.",
+     "marks": [
+      "coefficient of performance",
+      "as little work as possible"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Since $|Q_h| = |Q_c| + W$ over a cycle, the two COPs of the same machine differ by exactly one: $\\mathrm{COP}_{HP} = \\mathrm{COP}_R + 1$. A household refrigerator illustrates the double identity: it extracts heat from the vegetables and rejects it to the room using the compressor's work — if the purpose were to heat the room, the very same refrigerator would be counted a heat pump.",
+     "marks": [
+      "differ by exactly one"
+     ],
+     "page": 4
+    }
+   ],
+   "callout": {
+    "title": "One Machine, Two COPs",
+    "lines": [
+     "COP (heating) $= \\dfrac{T_H}{T_H - T_L} = \\dfrac{1}{\\eta_{CE}}$",
+     "COP (cooling) $= \\mathrm{COP}_{HP} - 1$ — always exactly one less"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Refrigerator with given COP and power input must freeze or cool a sample",
+     "move": "Heat to be extracted $Q_L = ms\\Delta T + mL$; use $\\mathrm{COP} = Q_L/W$ with $W = P \\times t$ to get the time.",
+     "page": 4
+    }
+   ],
+   "remember": [
+    "COP is not an efficiency: it can exceed 1, because it measures heat moved per unit work, not a fraction of an input converted."
+   ],
+   "subject": "Physics",
+   "topic": "Refrigerators, Heat Pumps and Coefficient of Performance",
+   "title": "An engine run backwards — the useful side decides its name",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+   "bankTopic": "Heat Engine, Second Law of Thermodynamics and Carnot Engine",
+   "pyqs": [
+    {
+     "qid": "m6qii9iz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ob5c",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawb7g3t",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnworck",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhfwgx",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqur5l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqviazo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5483qc2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qmd8v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bijgh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ijgf4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5alc1sa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbl49x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c46yz5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f53yvo",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kmx21m",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "15PT3ecaawI6Kbi8LJ1kmj23zfg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6w1ni",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks187ong",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbqzp0c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnqaa7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth149jy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BnmZYkFfYDNyoLUBzw1kmlwefq8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "I7dw0uEpcvcMBX2MZj1klt3do62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "RKOYBPFhHRD07iuEMO1kmipsnfx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "yLUyEKPYz5fH375RlF1krpnjo62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ItzARgxtJ9CJXBBJ4djgy2xukg0ke51h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "NuxytMibRl3h3NGKI27k9k2k5dvc6b2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "QS4ZcyMJdk443k3cjA7k9k2k5f6xbew",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SOIoQ2EtVqhTYZTT7kjgy2xukf3vu0by",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YOHWYHPs42eHgxmoAW7k9k2k5hhd3jm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xd7t0aD2TJTqw95Ktvjgy2xukexs4mpk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6bTdWbWPdLzOC3vtj63rsa0w2w9jx6npibb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfYMtIq0aTJhvuQMLF1kjjzdslw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pRID0jWeYKu2ZY4CARM1E",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "phx9mpdrL9aIsIyBmz0DO",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PelYGN8O5IXGz2Rr98D38",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SY78JKoWeSqfjMNZXUPpA",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "fzKtUzu87ZcX2uYIKV73y",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Iz17cSfHMjJJWg4l5rSta",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3zv2p9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "integer"
+    },
+    {
+     "qid": "XUJPrP94lyynMqBY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "ll28TYiUNdK3T3C8",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "xtb6QZaDjV0NExA7",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "DaO8lQ0ROBSNJEVc",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "VacjsjpKL2W4g2Lg",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "RApybweB29crwEgo",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Reversible Processes and the Carnot Engine": {
+   "chapter": "Thermodynamics: Heat Engines and Second Law",
+   "covered": true,
+   "given": "Physics · Thermodynamics: Heat Engines and Second Law",
+   "find": "Two isotherms, two adiabats — the ceiling on every engine",
+   "sources": [
+    {
+     "n": 1,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 2,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 3,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 4,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/9.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\eta_C = 1 - \\frac{T_L}{T_H}",
+     "label": "Efficiency of a Carnot engine",
+     "source": 3
+    },
+    {
+     "tex": "\\mathrm{COP}_{HP} = \\frac{T_H}{T_H - T_L} = \\frac{1}{\\eta_{CE}}",
+     "label": "Carnot heat pump COP (heating mode)",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "T_H",
+     "meaning": "hot reservoir temperature (K)"
+    },
+    {
+     "symbol": "T_L",
+     "meaning": "cold reservoir temperature (K)"
+    },
+    {
+     "symbol": "\\eta_{CE}",
+     "meaning": "Carnot engine efficiency between the same reservoirs"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "In a reversible process the system can be returned to its initial condition along the same path on a $P$–$V$ diagram, and every point along the path is an equilibrium state, so pressure and temperature of the gas can be defined. The conditions: all heat transfers should occur across infinitesimal temperature differences, all piston movements should be infinitesimally slow (across infinitesimal pressure differences), and there should be no internal friction in the system.",
+     "source": 1
+    },
+    {
+     "text": "Free expansion shows why irreversibility is unavoidable in practice: to restore the gas afterwards, the surroundings must spend organised energy compressing it, and the heat the gas then releases cannot be fully converted back to work (Kelvin–Planck), so there is a net effect on the surroundings — organised energy has been converted to unorganised energy. During the free expansion itself we cannot talk about the pressure of the gas until a new equilibrium is established, so irreversible processes cannot be represented on a $P$–$V$ diagram. All practical processes are irreversible; a very slow process is approximately reversible.",
+     "source": 1
+    },
+    {
+     "text": "The Carnot cycle — two isotherms joined by two adiabats — is completely reversible, so it caps every real engine between the same reservoirs: $\\eta_C = 1 - T_L/T_H$, with $|Q_H| : |Q_L| = T_H : T_L$, whatever the working fluid.",
+     "source": 3
+    },
+    {
+     "text": "Carnot's theorem: no real (irreversible) engine operating between two reservoirs can be more efficient than a Carnot engine operating between the same two reservoirs. The proof couples a hypothetical super-engine to a reversed Carnot engine whose work input exactly matches the super-engine's output; the combined device then pumps heat from cold to hot with no net work — contradicting the Clausius statement.",
+     "source": 2
+    },
+    {
+     "text": "Carnot's second principle: any two reversible engines operating between the same pair of reservoirs have the same efficiency, irrespective of the working fluid. Reversed, the Carnot cycle becomes the Carnot refrigerator: exactly the same cycle with all heat and work interactions reversed, heat absorbed from the low-temperature reservoir and rejected at high temperature with the help of work input.",
+     "source": 2
+    },
+    {
+     "text": "The efficiency derivation uses the adiabats to link the volume ratios: for the two adiabats $TV^{\\gamma-1} = \\text{const}$ gives $V_3/V_4 = V_2/V_1$, so the isothermal heats $|Q_H| = nRT_H\\ln(V_2/V_1)$ and $|Q_L| = nRT_L\\ln(V_3/V_4)$ stand in the ratio $T_H : T_L$, and the logarithms cancel in $\\eta = 1 - |Q_L|/|Q_H|$.",
+     "source": 3
+    },
+    {
+     "text": "Run as a heat pump, the Carnot machine has the maximum possible COP: $\\mathrm{COP}_{HP} = \\frac{T_H}{T_H - T_L} = \\frac{1}{\\eta_{CE}}$. In the notes' house-heating example the heat loss rate is set equal to $\\dot Q_H$ and the resulting work rate — about 3.32 kW — is the theoretical minimum; the actual required work will be more.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "In a reversible process the system can be returned to its initial condition along the same path on a $P$–$V$ diagram, and every point along the path is an equilibrium state, so pressure and temperature of the gas can be defined. The conditions: all heat transfers should occur across infinitesimal temperature differences, all piston movements should be infinitesimally slow (across infinitesimal pressure differences), and there should be no internal friction in the system.",
+     "marks": [
+      "every point along the path is an equilibrium state",
+      "no internal friction"
+     ],
+     "page": 5
+    },
+    {
+     "text": "Free expansion shows why irreversibility is unavoidable in practice: to restore the gas afterwards, the surroundings must spend organised energy compressing it, and the heat the gas then releases cannot be fully converted back to work (Kelvin–Planck), so there is a net effect on the surroundings — organised energy has been converted to unorganised energy. During the free expansion itself we cannot talk about the pressure of the gas until a new equilibrium is established, so irreversible processes cannot be represented on a $P$–$V$ diagram. All practical processes are irreversible; a very slow process is approximately reversible.",
+     "marks": [
+      "net effect on the surroundings",
+      "cannot be represented on a $P$–$V$ diagram"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — Reversible Processes and the Carnot Engine",
+       "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "text": "The Carnot cycle — two isotherms joined by two adiabats — is completely reversible, so it caps every real engine between the same reservoirs: $\\eta_C = 1 - T_L/T_H$, with $|Q_H| : |Q_L| = T_H : T_L$, whatever the working fluid.",
+     "marks": [
+      "completely reversible",
+      "$\\eta_C = 1 - T_L/T_H$"
+     ],
+     "page": 8
+    },
+    {
+     "text": "Carnot's theorem: no real (irreversible) engine operating between two reservoirs can be more efficient than a Carnot engine operating between the same two reservoirs. The proof couples a hypothetical super-engine to a reversed Carnot engine whose work input exactly matches the super-engine's output; the combined device then pumps heat from cold to hot with no net work — contradicting the Clausius statement.",
+     "marks": [
+      "Carnot's theorem",
+      "contradicting the Clausius statement"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Carnot's second principle: any two reversible engines operating between the same pair of reservoirs have the same efficiency, irrespective of the working fluid. Reversed, the Carnot cycle becomes the Carnot refrigerator: exactly the same cycle with all heat and work interactions reversed, heat absorbed from the low-temperature reservoir and rejected at high temperature with the help of work input.",
+     "marks": [
+      "same efficiency, irrespective of the working fluid",
+      "Carnot refrigerator"
+     ],
+     "page": 7,
+     "figures": [
+      {
+       "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p7_1.png",
+       "alt": "Notes diagram — Reversible Processes and the Carnot Engine",
+       "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.7",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "text": "The efficiency derivation uses the adiabats to link the volume ratios: for the two adiabats $TV^{\\gamma-1} = \\text{const}$ gives $V_3/V_4 = V_2/V_1$, so the isothermal heats $|Q_H| = nRT_H\\ln(V_2/V_1)$ and $|Q_L| = nRT_L\\ln(V_3/V_4)$ stand in the ratio $T_H : T_L$, and the logarithms cancel in $\\eta = 1 - |Q_L|/|Q_H|$.",
+     "marks": [
+      "volume ratios",
+      "logarithms cancel"
+     ],
+     "page": 8
+    },
+    {
+     "text": "Run as a heat pump, the Carnot machine has the maximum possible COP: $\\mathrm{COP}_{HP} = \\frac{T_H}{T_H - T_L} = \\frac{1}{\\eta_{CE}}$. In the notes' house-heating example the heat loss rate is set equal to $\\dot Q_H$ and the resulting work rate — about 3.32 kW — is the theoretical minimum; the actual required work will be more.",
+     "marks": [
+      "theoretical minimum"
+     ],
+     "page": 9
+    }
+   ],
+   "callout": {
+    "title": "Kelvin or Nothing",
+    "lines": [
+     "Every Carnot efficiency and COP takes absolute temperatures.",
+     "Convert °C to kelvin before touching $1 - T_L/T_H$ — the most common way these questions are lost."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Minimum power to drive a Carnot heat pump keeping a house warm against a known heat loss",
+     "move": "Set $\\dot Q_H$ equal to the heat-loss rate, use $\\mathrm{COP}_{HP} = T_H/(T_H - T_L)$ with temperatures in kelvin; Carnot COP is maximum, so this work is the theoretical minimum.",
+     "page": 9
+    }
+   ],
+   "remember": [
+    "An irreversible process cannot be drawn on a $P$–$V$ diagram — pressure and temperature are undefined mid-process; only its initial and final states can be plotted.",
+    "No engine between two reservoirs beats Carnot, and every reversible engine between them merely ties Carnot — claims violating either are impossible on sight."
+   ],
+   "subject": "Physics",
+   "topic": "Reversible Processes and the Carnot Engine",
+   "title": "Two isotherms, two adiabats — the ceiling on every engine",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+   "bankTopic": "Heat Engine, Second Law of Thermodynamics and Carnot Engine",
+   "pyqs": [
+    {
+     "qid": "m6qii9iz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ob5c",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawb7g3t",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnworck",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhfwgx",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqur5l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqviazo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5483qc2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qmd8v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bijgh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ijgf4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5alc1sa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbl49x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c46yz5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f53yvo",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kmx21m",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "15PT3ecaawI6Kbi8LJ1kmj23zfg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6w1ni",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks187ong",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbqzp0c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnqaa7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth149jy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BnmZYkFfYDNyoLUBzw1kmlwefq8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "I7dw0uEpcvcMBX2MZj1klt3do62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "RKOYBPFhHRD07iuEMO1kmipsnfx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "yLUyEKPYz5fH375RlF1krpnjo62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ItzARgxtJ9CJXBBJ4djgy2xukg0ke51h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "NuxytMibRl3h3NGKI27k9k2k5dvc6b2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "QS4ZcyMJdk443k3cjA7k9k2k5f6xbew",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SOIoQ2EtVqhTYZTT7kjgy2xukf3vu0by",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YOHWYHPs42eHgxmoAW7k9k2k5hhd3jm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xd7t0aD2TJTqw95Ktvjgy2xukexs4mpk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6bTdWbWPdLzOC3vtj63rsa0w2w9jx6npibb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfYMtIq0aTJhvuQMLF1kjjzdslw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pRID0jWeYKu2ZY4CARM1E",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "phx9mpdrL9aIsIyBmz0DO",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PelYGN8O5IXGz2Rr98D38",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SY78JKoWeSqfjMNZXUPpA",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "fzKtUzu87ZcX2uYIKV73y",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Iz17cSfHMjJJWg4l5rSta",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3zv2p9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "integer"
+    },
+    {
+     "qid": "XUJPrP94lyynMqBY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "ll28TYiUNdK3T3C8",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "xtb6QZaDjV0NExA7",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "DaO8lQ0ROBSNJEVc",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "VacjsjpKL2W4g2Lg",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "RApybweB29crwEgo",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Efficiency of Arbitrary Cycles and the Otto Cycle": {
+   "chapter": "Thermodynamics: Heat Engines and Second Law",
+   "covered": true,
+   "given": "Physics · Thermodynamics: Heat Engines and Second Law",
+   "find": "Count only the heat actually supplied — ΣQ₊ in the denominator",
+   "sources": [
+    {
+     "n": 1,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 2,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/11.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\eta = \\frac{\\sum \\Delta W}{\\sum \\Delta Q_+}",
+     "label": "Efficiency of an arbitrary cycle — denominator counts only the positive heats supplied",
+     "source": 1
+    },
+    {
+     "tex": "\\eta_{Otto} = 1 - \\frac{1}{(V_1/V_2)^{\\gamma - 1}}",
+     "label": "Efficiency of the Otto cycle (two adiabats, two isochores)",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "V_1/V_2",
+     "meaning": "volume ratio of the cycle"
+    },
+    {
+     "symbol": "\\gamma",
+     "meaning": "adiabatic exponent"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Engines considered so far exchanged heat only at constant temperatures, but a cycle can exchange heat at varying temperatures of the working fluid — along isobaric or isochoric legs, for instance. For such cycles, while considering energy expenditure we only count the heat which is positive, i.e. supplied to the system, so efficiency is $\\eta = \\frac{\\sum \\Delta W}{\\sum \\Delta Q_+}$.",
+     "source": 1
+    },
+    {
+     "text": "The area under (enclosed by) the $P$–$V$ diagram represents the work done in the cycle: during the expansion legs the work is positive and during compression negative, and the net work is the enclosed area. Thus all engine cycles must be clockwise; had the cycle been anticlockwise, the net work would have been negative — that is a refrigeration cycle.",
+     "source": 1
+    },
+    {
+     "text": "The Otto cycle comprises two adiabatic and two isochoric processes; heat is supplied at constant volume and rejected at constant volume, so with $\\Delta U = 0$ over the cycle, $\\eta = 1 - |Q_c|/|Q_h|$ with both heats of the form $nC_V\\Delta T$. Using the adiabats to relate the corner temperatures collapses the answer to the volume ratio alone: $\\eta_{Otto} = 1 - \\frac{1}{(V_1/V_2)^{\\gamma-1}}$ — a higher compression ratio means a higher efficiency.",
+     "source": 1
+    },
+    {
+     "text": "For a mixed-leg cycle drawn on a $P$–$V$ diagram, the working routine is: find missing corner pressures from the adiabat or isotherm passing through the known points; count heat in only on the heating legs — $\\Delta Q = \\Delta U$ on an isochore, $nC_P\\Delta T$ on an isobar; the notes' worked cycle (adiabat, isochoric heating, isobaric cooling) comes out at $\\eta = 31.9\\%$.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Engines considered so far exchanged heat only at constant temperatures, but a cycle can exchange heat at varying temperatures of the working fluid — along isobaric or isochoric legs, for instance. For such cycles, while considering energy expenditure we only count the heat which is positive, i.e. supplied to the system, so efficiency is $\\eta = \\frac{\\sum \\Delta W}{\\sum \\Delta Q_+}$.",
+     "marks": [
+      "only count the heat which is positive",
+      "\\sum \\Delta Q_+"
+     ],
+     "page": 10,
+     "figures": [
+      {
+       "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p10_1.png",
+       "alt": "Notes diagram — Efficiency of Arbitrary Cycles and the Otto Cycle",
+       "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.10",
+       "page": 10
+      }
+     ]
+    },
+    {
+     "text": "The area under (enclosed by) the $P$–$V$ diagram represents the work done in the cycle: during the expansion legs the work is positive and during compression negative, and the net work is the enclosed area. Thus all engine cycles must be clockwise; had the cycle been anticlockwise, the net work would have been negative — that is a refrigeration cycle.",
+     "marks": [
+      "all engine cycles must be clockwise"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The Otto cycle comprises two adiabatic and two isochoric processes; heat is supplied at constant volume and rejected at constant volume, so with $\\Delta U = 0$ over the cycle, $\\eta = 1 - |Q_c|/|Q_h|$ with both heats of the form $nC_V\\Delta T$. Using the adiabats to relate the corner temperatures collapses the answer to the volume ratio alone: $\\eta_{Otto} = 1 - \\frac{1}{(V_1/V_2)^{\\gamma-1}}$ — a higher compression ratio means a higher efficiency.",
+     "marks": [
+      "Otto cycle",
+      "volume ratio alone"
+     ],
+     "page": 10
+    },
+    {
+     "text": "For a mixed-leg cycle drawn on a $P$–$V$ diagram, the working routine is: find missing corner pressures from the adiabat or isotherm passing through the known points; count heat in only on the heating legs — $\\Delta Q = \\Delta U$ on an isochore, $nC_P\\Delta T$ on an isobar; the notes' worked cycle (adiabat, isochoric heating, isobaric cooling) comes out at $\\eta = 31.9\\%$.",
+     "marks": [
+      "count heat in only on the heating legs"
+     ],
+     "page": 11
+    }
+   ],
+   "callout": {
+    "title": "The Denominator Trap",
+    "lines": [
+     "$\\eta = \\sum\\Delta W / \\sum\\Delta Q_+$ — legs where the gas rejects heat contribute nothing to the denominator.",
+     "Using net heat $\\sum \\Delta Q$ instead silently sets $\\eta = 1$ for every cycle, since net heat equals net work."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "A $P$–$V$ diagram cycle (mixed adiabat, isochore, isobar legs) — find efficiency",
+     "move": "Get missing corner pressures from the adiabat/isochore through known points; heat enters only on the heating legs ($\\Delta Q_H = \\Delta U$ on an isochore, $nC_P\\Delta T$ on an isobar); $\\eta = 1 - |Q_c|/Q_H$, net work = enclosed area.",
+     "page": 11
+    }
+   ],
+   "remember": [
+    "For a general cycle, $\\eta$ divides by $\\sum \\Delta Q_+$, the heat actually supplied — never by the net heat of the cycle.",
+    "Clockwise on a $P$–$V$ diagram = net work out (engine); anticlockwise = net work in (refrigerator). All engine cycles must be clockwise."
+   ],
+   "subject": "Physics",
+   "topic": "Efficiency of Arbitrary Cycles and the Otto Cycle",
+   "title": "Count only the heat actually supplied — ΣQ₊ in the denominator",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+   "bankTopic": "Heat Engine, Second Law of Thermodynamics and Carnot Engine",
+   "pyqs": [
+    {
+     "qid": "m6qii9iz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ob5c",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawb7g3t",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnworck",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhfwgx",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqur5l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqviazo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5483qc2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qmd8v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bijgh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ijgf4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5alc1sa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbl49x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c46yz5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f53yvo",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kmx21m",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "15PT3ecaawI6Kbi8LJ1kmj23zfg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6w1ni",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks187ong",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbqzp0c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnqaa7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth149jy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BnmZYkFfYDNyoLUBzw1kmlwefq8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "I7dw0uEpcvcMBX2MZj1klt3do62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "RKOYBPFhHRD07iuEMO1kmipsnfx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "yLUyEKPYz5fH375RlF1krpnjo62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ItzARgxtJ9CJXBBJ4djgy2xukg0ke51h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "NuxytMibRl3h3NGKI27k9k2k5dvc6b2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "QS4ZcyMJdk443k3cjA7k9k2k5f6xbew",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SOIoQ2EtVqhTYZTT7kjgy2xukf3vu0by",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YOHWYHPs42eHgxmoAW7k9k2k5hhd3jm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xd7t0aD2TJTqw95Ktvjgy2xukexs4mpk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6bTdWbWPdLzOC3vtj63rsa0w2w9jx6npibb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfYMtIq0aTJhvuQMLF1kjjzdslw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pRID0jWeYKu2ZY4CARM1E",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "phx9mpdrL9aIsIyBmz0DO",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PelYGN8O5IXGz2Rr98D38",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SY78JKoWeSqfjMNZXUPpA",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "fzKtUzu87ZcX2uYIKV73y",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Iz17cSfHMjJJWg4l5rSta",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3zv2p9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "integer"
+    },
+    {
+     "qid": "XUJPrP94lyynMqBY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "ll28TYiUNdK3T3C8",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "xtb6QZaDjV0NExA7",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "DaO8lQ0ROBSNJEVc",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "VacjsjpKL2W4g2Lg",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "RApybweB29crwEgo",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Entropy: A State Property": {
+   "chapter": "Thermodynamics: Heat Engines and Second Law",
+   "covered": true,
+   "given": "Physics · Thermodynamics: Heat Engines and Second Law",
+   "find": "ΔS = ∫dQ_rev/T — compute it on an imagined reversible path",
+   "sources": [
+    {
+     "n": 1,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 2,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 3,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 4,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 5,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/17.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta S = \\frac{nf}{2}R \\ln\\left(\\frac{T_2}{T_1}\\right) + nR \\ln\\left(\\frac{V_2}{V_1}\\right)",
+     "label": "Entropy change of an ideal gas between two states",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "f",
+     "meaning": "degrees of freedom of the gas"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A quantity whose value depends on the path followed is a path property — work done and heat supplied in going from one state to another are examples. A quantity whose value depends only on the state of the system, not the path followed in achieving it, is a state property, like $U$, $T$ and $P$; changes in state properties depend only on the initial and final states.",
+     "source": 1
+    },
+    {
+     "text": "Entropy is a state property: $\\Delta S = \\int dQ_{rev}/T$ depends only on the end states, so even when a change is irreversible, calculate $\\Delta S$ along an imagined reversible path between the same states; over any complete cycle $\\Delta S = 0$.",
+     "source": 2
+    },
+    {
+     "text": "The proof for an ideal gas is direct: $\\Delta S = \\frac{nf}{2}R\\ln\\frac{T_2}{T_1} + nR\\ln\\frac{V_2}{V_1}$ comes out of integrating $dQ_{rev}/T$ using $dU$ and $P\\,dV$, and the result contains only the end states — the equation of the path was never needed, which is exactly what makes $S$ a state property.",
+     "source": 2
+    },
+    {
+     "text": "During irreversible processes the temperature of the gas is not well defined and the process cannot be represented on a $P$–$V$ diagram; however the initial and final states can always be represented, and for entropy change calculation this is sufficient. Even if the change is happening irreversibly, entropy change is always calculated by imagining a reversible process between the initial and final states.",
+     "source": 2
+    },
+    {
+     "text": "In any reversible adiabatic process $dQ_{rev}$ is always zero, so $\\Delta S = 0$: a reversible adiabatic process is also an isentropic process. Applied leg by leg to the Carnot cycle — entropy gained on the hot isotherm, lost on the cold isotherm, unchanged on both adiabats — the total entropy change over the cycle is zero, as it must be for a state property.",
+     "source": 4
+    },
+    {
+     "text": "Entropy changes of ordinary substances use the same integral with $dQ_{rev} = ms\\,dT$: heating 1 kg of water from $0^\\circ\\mathrm{C}$ to $100^\\circ\\mathrm{C}$ gives $\\Delta S = ms\\ln\\frac{373}{273} \\approx 1311\\ \\mathrm{J/K}$ in the notes' numbers, and when hot and cold water mix irreversibly, the hot water's entropy loss (computed on its reversible cooling path) is smaller in magnitude than the cold water's gain — the total entropy of the mixture increases.",
+     "source": 4
+    },
+    {
+     "text": "The state-property conclusion can also be reached from cycles: any arbitrary cycle can be approximated by a combination of several infinitesimal Carnot cycles — each segment replaced by an adiabat–isotherm–adiabat path with the same work and internal-energy change — and since the entropy change in any Carnot cycle is zero, the entropy change in any arbitrary cycle is also zero. On a $T$–$S$ diagram, the area under a curve is the heat supplied in the process, adiabats are vertical (isentropic) lines, and the work of a cycle is the area it encloses.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "A quantity whose value depends on the path followed is a path property — work done and heat supplied in going from one state to another are examples. A quantity whose value depends only on the state of the system, not the path followed in achieving it, is a state property, like $U$, $T$ and $P$; changes in state properties depend only on the initial and final states.",
+     "marks": [
+      "path property",
+      "state property"
+     ],
+     "page": 12
+    },
+    {
+     "text": "Entropy is a state property: $\\Delta S = \\int dQ_{rev}/T$ depends only on the end states, so even when a change is irreversible, calculate $\\Delta S$ along an imagined reversible path between the same states; over any complete cycle $\\Delta S = 0$.",
+     "marks": [
+      "state property",
+      "imagined reversible path"
+     ],
+     "page": 13
+    },
+    {
+     "text": "The proof for an ideal gas is direct: $\\Delta S = \\frac{nf}{2}R\\ln\\frac{T_2}{T_1} + nR\\ln\\frac{V_2}{V_1}$ comes out of integrating $dQ_{rev}/T$ using $dU$ and $P\\,dV$, and the result contains only the end states — the equation of the path was never needed, which is exactly what makes $S$ a state property.",
+     "marks": [
+      "only the end states"
+     ],
+     "page": 13
+    },
+    {
+     "text": "During irreversible processes the temperature of the gas is not well defined and the process cannot be represented on a $P$–$V$ diagram; however the initial and final states can always be represented, and for entropy change calculation this is sufficient. Even if the change is happening irreversibly, entropy change is always calculated by imagining a reversible process between the initial and final states.",
+     "marks": [
+      "always calculated by imagining a reversible process"
+     ],
+     "page": 13
+    },
+    {
+     "text": "In any reversible adiabatic process $dQ_{rev}$ is always zero, so $\\Delta S = 0$: a reversible adiabatic process is also an isentropic process. Applied leg by leg to the Carnot cycle — entropy gained on the hot isotherm, lost on the cold isotherm, unchanged on both adiabats — the total entropy change over the cycle is zero, as it must be for a state property.",
+     "marks": [
+      "isentropic process",
+      "entropy change over the cycle is zero"
+     ],
+     "page": 15,
+     "figures": [
+      {
+       "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p15_1.png",
+       "alt": "Notes diagram — Entropy: A State Property",
+       "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.15",
+       "page": 15
+      }
+     ]
+    },
+    {
+     "text": "Entropy changes of ordinary substances use the same integral with $dQ_{rev} = ms\\,dT$: heating 1 kg of water from $0^\\circ\\mathrm{C}$ to $100^\\circ\\mathrm{C}$ gives $\\Delta S = ms\\ln\\frac{373}{273} \\approx 1311\\ \\mathrm{J/K}$ in the notes' numbers, and when hot and cold water mix irreversibly, the hot water's entropy loss (computed on its reversible cooling path) is smaller in magnitude than the cold water's gain — the total entropy of the mixture increases.",
+     "marks": [
+      "total entropy of the mixture increases"
+     ],
+     "page": 15
+    },
+    {
+     "text": "The state-property conclusion can also be reached from cycles: any arbitrary cycle can be approximated by a combination of several infinitesimal Carnot cycles — each segment replaced by an adiabat–isotherm–adiabat path with the same work and internal-energy change — and since the entropy change in any Carnot cycle is zero, the entropy change in any arbitrary cycle is also zero. On a $T$–$S$ diagram, the area under a curve is the heat supplied in the process, adiabats are vertical (isentropic) lines, and the work of a cycle is the area it encloses.",
+     "marks": [
+      "infinitesimal Carnot cycles",
+      "$T$–$S$ diagram"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p17_1.png",
+       "alt": "Notes diagram — Entropy: A State Property",
+       "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "The Wrong Solution the Notes Cross Out",
+    "lines": [
+     "Free expansion: $\\Delta Q = 0$ along the actual path — concluding $\\Delta S = 0$ from that is marked WRONG.",
+     "$\\Delta S$ is defined only through the reversible path: for expansion into double volume, $\\Delta S = nR\\ln 2$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Entropy change in a free expansion or other irreversible change",
+     "move": "Never use the actual $\\Delta Q$ (zero here). Imagine the reversible isotherm between the same states: $\\Delta S = nR\\ln(V_2/V_1)$ — $nR\\ln 2$ when the volume doubles.",
+     "page": 14
+    },
+    {
+     "pattern": "Hot and cold water (or two bodies) are mixed — total entropy change asked",
+     "move": "Find the common final temperature by calorimetry, then compute each body's $\\Delta S = ms\\ln(T_f/T_i)$ on its own reversible path and add; the total comes out positive.",
+     "page": 15
+    }
+   ],
+   "remember": [
+    "Free expansion: $Q = 0$ does NOT give $\\Delta S = 0$ — the notes cross that solution out as WRONG; $\\Delta S$ is defined only through the reversible path.",
+    "Reversible adiabatic and isentropic are the same thing; an irreversible adiabatic (free expansion) is not — its $\\Delta S$ is positive."
+   ],
+   "subject": "Physics",
+   "topic": "Entropy: A State Property",
+   "title": "ΔS = ∫dQ_rev/T — compute it on an imagined reversible path",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+   "bankTopic": "Heat Engine, Second Law of Thermodynamics and Carnot Engine",
+   "pyqs": [
+    {
+     "qid": "m6qii9iz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ob5c",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawb7g3t",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnworck",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhfwgx",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqur5l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqviazo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5483qc2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qmd8v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bijgh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ijgf4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5alc1sa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbl49x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c46yz5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f53yvo",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kmx21m",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "15PT3ecaawI6Kbi8LJ1kmj23zfg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6w1ni",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks187ong",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbqzp0c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnqaa7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth149jy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BnmZYkFfYDNyoLUBzw1kmlwefq8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "I7dw0uEpcvcMBX2MZj1klt3do62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "RKOYBPFhHRD07iuEMO1kmipsnfx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "yLUyEKPYz5fH375RlF1krpnjo62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ItzARgxtJ9CJXBBJ4djgy2xukg0ke51h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "NuxytMibRl3h3NGKI27k9k2k5dvc6b2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "QS4ZcyMJdk443k3cjA7k9k2k5f6xbew",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SOIoQ2EtVqhTYZTT7kjgy2xukf3vu0by",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YOHWYHPs42eHgxmoAW7k9k2k5hhd3jm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xd7t0aD2TJTqw95Ktvjgy2xukexs4mpk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6bTdWbWPdLzOC3vtj63rsa0w2w9jx6npibb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfYMtIq0aTJhvuQMLF1kjjzdslw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pRID0jWeYKu2ZY4CARM1E",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "phx9mpdrL9aIsIyBmz0DO",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PelYGN8O5IXGz2Rr98D38",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SY78JKoWeSqfjMNZXUPpA",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "fzKtUzu87ZcX2uYIKV73y",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Iz17cSfHMjJJWg4l5rSta",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3zv2p9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "integer"
+    },
+    {
+     "qid": "XUJPrP94lyynMqBY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "ll28TYiUNdK3T3C8",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "xtb6QZaDjV0NExA7",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "DaO8lQ0ROBSNJEVc",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "VacjsjpKL2W4g2Lg",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "RApybweB29crwEgo",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Statistical Entropy and the Clausius Inequality": {
+   "chapter": "Thermodynamics: Heat Engines and Second Law",
+   "covered": true,
+   "given": "Physics · Thermodynamics: Heat Engines and Second Law",
+   "find": "S = k ln Ω, and ∮δQ/T ≤ 0 as the impossibility test",
+   "sources": [
+    {
+     "n": 1,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 2,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 3,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 4,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 5,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 6,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/25.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "S = k \\ln \\Omega",
+     "label": "Statistical (Boltzmann) definition of entropy",
+     "source": 2
+    },
+    {
+     "tex": "\\oint \\frac{\\delta Q}{T} \\le 0",
+     "label": "Clausius inequality — equals zero for a reversible cycle, negative for an irreversible one",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\Omega",
+     "meaning": "number of microstates of the macrostate"
+    },
+    {
+     "symbol": "k",
+     "meaning": "Boltzmann constant"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A macrostate is a constraint on a system of particles — for a gas under a piston, the total number of particles, total energy and total volume. A microstate is the exact possible state of the system under those macroscopic constraints — the particular positions and velocities of every particle. Even with four coins, the microstates with two heads and two tails are much more probable than all heads or all tails, and the effect becomes far more pronounced as the number of particles increases.",
+     "source": 1
+    },
+    {
+     "text": "Each microstate is equally probable, but there are exponentially more ways of producing some types of microstate than others — the number of ways of distributing gas particles with all of them in the left half of a room is exponentially lower than the number with nearly equal numbers in both halves. Microstates keep switching randomly, so a system is found in the type of microstate which has more number of ways of generation.",
+     "source": 2
+    },
+    {
+     "text": "Statistical (Boltzmann) definition of entropy: $S = k\\ln\\Omega$ for a macrostate with $\\Omega$ possible microstates, so $\\Delta S = k\\ln(\\Omega_f/\\Omega_i)$. Counting spatial arrangements for a gas expanding to double its volume — each particle's available positions double — gives $\\Delta S = Nk\\ln 2 = nR\\ln 2$, the same expression the thermodynamic definition gave; the notes omit energy permutations there because the total internal energy, and hence their count, is unchanged.",
+     "source": 2
+    },
+    {
+     "text": "In Boltzmann's formulation all microstates are considered equally probable; Gibbs gave a more comprehensive formulation which accounts for the fact that in certain thermodynamic systems all microstates might not be equally probable.",
+     "source": 3
+    },
+    {
+     "text": "Clausius inequality: for any thermodynamic cycle, reversible or irreversible, the cyclic integral $\\oint \\frac{\\delta Q}{T}$ is always less than or equal to zero — zero for a reversible cycle, negative for an irreversible one. It can be understood from engine theory: an irreversible engine rejects more heat at the low temperature than a Carnot engine doing the same job, which drives the integral negative.",
+     "source": 3
+    },
+    {
+     "text": "The inequality is the working test for claimed engines and for multi-reservoir machines: for a reversible engine exchanging heat with several reservoirs, energy balance over the cycle ($\\Delta U = 0$) together with $\\sum Q_i/T_i = 0$ determines the unknown heats — in the notes' three-reservoir example, absorbing 1200 J at the top temperature and doing 200 J of work forces the middle reservoir to gain 1200 J while the third loses 200 J, with reservoir entropy changes of $+4.5$ and $-1.5$ in the units used.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "A macrostate is a constraint on a system of particles — for a gas under a piston, the total number of particles, total energy and total volume. A microstate is the exact possible state of the system under those macroscopic constraints — the particular positions and velocities of every particle. Even with four coins, the microstates with two heads and two tails are much more probable than all heads or all tails, and the effect becomes far more pronounced as the number of particles increases.",
+     "marks": [
+      "macrostate",
+      "microstate"
+     ],
+     "page": 18,
+     "figures": [
+      {
+       "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p18_1.png",
+       "alt": "Notes diagram — Statistical Entropy and the Clausius Inequality",
+       "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.18",
+       "page": 18
+      }
+     ]
+    },
+    {
+     "text": "Each microstate is equally probable, but there are exponentially more ways of producing some types of microstate than others — the number of ways of distributing gas particles with all of them in the left half of a room is exponentially lower than the number with nearly equal numbers in both halves. Microstates keep switching randomly, so a system is found in the type of microstate which has more number of ways of generation.",
+     "marks": [
+      "exponentially more ways",
+      "keep switching randomly"
+     ],
+     "page": 19
+    },
+    {
+     "text": "Statistical (Boltzmann) definition of entropy: $S = k\\ln\\Omega$ for a macrostate with $\\Omega$ possible microstates, so $\\Delta S = k\\ln(\\Omega_f/\\Omega_i)$. Counting spatial arrangements for a gas expanding to double its volume — each particle's available positions double — gives $\\Delta S = Nk\\ln 2 = nR\\ln 2$, the same expression the thermodynamic definition gave; the notes omit energy permutations there because the total internal energy, and hence their count, is unchanged.",
+     "marks": [
+      "Statistical (Boltzmann) definition of entropy",
+      "$S = k\\ln\\Omega$"
+     ],
+     "page": 19
+    },
+    {
+     "text": "In Boltzmann's formulation all microstates are considered equally probable; Gibbs gave a more comprehensive formulation which accounts for the fact that in certain thermodynamic systems all microstates might not be equally probable.",
+     "marks": [
+      "Gibbs"
+     ],
+     "page": 21
+    },
+    {
+     "text": "Clausius inequality: for any thermodynamic cycle, reversible or irreversible, the cyclic integral $\\oint \\frac{\\delta Q}{T}$ is always less than or equal to zero — zero for a reversible cycle, negative for an irreversible one. It can be understood from engine theory: an irreversible engine rejects more heat at the low temperature than a Carnot engine doing the same job, which drives the integral negative.",
+     "marks": [
+      "Clausius inequality",
+      "always less than or equal to zero"
+     ],
+     "page": 21
+    },
+    {
+     "text": "The inequality is the working test for claimed engines and for multi-reservoir machines: for a reversible engine exchanging heat with several reservoirs, energy balance over the cycle ($\\Delta U = 0$) together with $\\sum Q_i/T_i = 0$ determines the unknown heats — in the notes' three-reservoir example, absorbing 1200 J at the top temperature and doing 200 J of work forces the middle reservoir to gain 1200 J while the third loses 200 J, with reservoir entropy changes of $+4.5$ and $-1.5$ in the units used.",
+     "marks": [
+      "$\\sum Q_i/T_i = 0$"
+     ],
+     "page": 23,
+     "figures": [
+      {
+       "src": "/diagrams/38_THERMODYNAMICS_HEAT_ENGINES_AND_SECOND_LAW_T24J1_min/p23_1.png",
+       "alt": "Notes diagram — Statistical Entropy and the Clausius Inequality",
+       "title": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf · p.23",
+       "page": 23
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "Impossibility Detector",
+    "lines": [
+     "Compute $\\oint \\delta Q/T$ for the claimed cycle, with heats signed (absorbed +, rejected −) and temperatures in kelvin.",
+     "Result $> 0$: the claim violates the Clausius inequality — impossible, whatever the inventor says."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "An inventor's claimed engine, or a reversible engine exchanging heat with several reservoirs",
+     "move": "Test the claim with Clausius: $\\oint \\delta Q/T > 0$ means impossible. For a reversible multi-reservoir engine, solve energy balance ($\\Delta U = 0$) together with $\\sum Q_i/T_i = 0$.",
+     "page": 22
+    },
+    {
+     "pattern": "At what volume does a gas in a given non-polytropic process have maximum entropy?",
+     "move": "Write $dS$ for the ideal gas from $dQ = dU + P\\,dV$ along the process, set $dS/dV = 0$ at the maximum and solve for $V$.",
+     "page": 25
+    }
+   ],
+   "remember": [
+    "Entropy counts arrangements: a macrostate that can be made in more ways has higher $S$, and isolated systems drift towards it — that is the statistical content of the second law.",
+    "Signs in $\\oint \\delta Q/T$: heat absorbed is positive, heat rejected negative; a single sign slip turns an impossible engine into a 'possible' one."
+   ],
+   "subject": "Physics",
+   "topic": "Statistical Entropy and the Clausius Inequality",
+   "title": "S = k ln Ω, and ∮δQ/T ≤ 0 as the impossibility test",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+   "bankTopic": "Heat Engine, Second Law of Thermodynamics and Carnot Engine",
+   "pyqs": [
+    {
+     "qid": "m6qii9iz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ob5c",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawb7g3t",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnworck",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhfwgx",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqur5l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqviazo",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5483qc2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qmd8v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bijgh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ijgf4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5alc1sa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbl49x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c46yz5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f53yvo",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kmx21m",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "15PT3ecaawI6Kbi8LJ1kmj23zfg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw6w1ni",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks187ong",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbqzp0c",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfnqaa7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth149jy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BnmZYkFfYDNyoLUBzw1kmlwefq8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "I7dw0uEpcvcMBX2MZj1klt3do62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "RKOYBPFhHRD07iuEMO1kmipsnfx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "yLUyEKPYz5fH375RlF1krpnjo62",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ItzARgxtJ9CJXBBJ4djgy2xukg0ke51h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "NuxytMibRl3h3NGKI27k9k2k5dvc6b2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "QS4ZcyMJdk443k3cjA7k9k2k5f6xbew",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SOIoQ2EtVqhTYZTT7kjgy2xukf3vu0by",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "YOHWYHPs42eHgxmoAW7k9k2k5hhd3jm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xd7t0aD2TJTqw95Ktvjgy2xukexs4mpk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6bTdWbWPdLzOC3vtj63rsa0w2w9jx6npibb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RfYMtIq0aTJhvuQMLF1kjjzdslw",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pRID0jWeYKu2ZY4CARM1E",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "phx9mpdrL9aIsIyBmz0DO",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PelYGN8O5IXGz2Rr98D38",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "SY78JKoWeSqfjMNZXUPpA",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "fzKtUzu87ZcX2uYIKV73y",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "Iz17cSfHMjJJWg4l5rSta",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ky3zv2p9",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "integer"
+    },
+    {
+     "qid": "XUJPrP94lyynMqBY",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "ll28TYiUNdK3T3C8",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "xtb6QZaDjV0NExA7",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "DaO8lQ0ROBSNJEVc",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "VacjsjpKL2W4g2Lg",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "RApybweB29crwEgo",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

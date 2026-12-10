@@ -1,0 +1,5434 @@
+{
+ "chapter": {
+  "chapter": "Electromagnetic Waves",
+  "covered": true,
+  "given": "Physics · Electromagnetic Waves",
+  "find": "Displacement Current and the Travelling EM Wave",
+  "sources": [
+   {
+    "n": 1,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 4,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 5,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 6,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 7,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 8,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 9,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 10,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/15.png"
+   },
+   {
+    "n": 11,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 12,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/17.png"
+   },
+   {
+    "n": 13,
+    "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/22.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "i_d = \\epsilon_0 \\frac{d\\Phi_E}{dt}",
+    "label": "Displacement current",
+    "source": 1
+   },
+   {
+    "tex": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 \\left[ i + \\epsilon_0 \\frac{d\\Phi_E}{dt} \\right]",
+    "label": "Ampère–Maxwell law",
+    "source": 2
+   },
+   {
+    "tex": "\\frac{E_m}{B_m} = \\frac{E}{B} = \\frac{\\omega}{k} = c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}",
+    "label": "Field ratio in a travelling wave",
+    "source": 3
+   },
+   {
+    "tex": "v = \\frac{1}{\\sqrt{\\mu \\epsilon}} = \\frac{c}{\\sqrt{K}}, \\qquad n = \\frac{c}{v} = \\sqrt{K}",
+    "label": "Speed and refractive index in a dielectric",
+    "source": 5
+   },
+   {
+    "tex": "u = u_E + u_B = \\frac{1}{2} \\epsilon_0 E^2 + \\frac{B^2}{2\\mu_0}, \\qquad u_E = u_B = \\frac{u}{2}",
+    "label": "Energy density of an EM wave",
+    "source": 6
+   },
+   {
+    "tex": "\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}",
+    "label": "Poynting vector (notes write it as I)",
+    "source": 7
+   },
+   {
+    "tex": "I = \\frac{1}{2} \\frac{E_m B_m}{\\mu_0} = \\frac{B_m^2 c}{2\\mu_0} = \\frac{1}{2} \\epsilon_0 E_m^2 c",
+    "label": "Average intensity of a sinusoidal wave",
+    "source": 10
+   },
+   {
+    "tex": "\\vec{u} = \\frac{\\vec{I}}{c}",
+    "label": "Momentum flow per unit area per unit time",
+    "source": 8
+   },
+   {
+    "tex": "P_r = \\frac{I}{c} \\cos^2\\theta = u \\cos^2\\theta, \\qquad \\sigma_s = \\frac{I}{c} \\cos\\theta \\sin\\theta",
+    "label": "Radiation pressure and shear stress, perfectly absorbing surface",
+    "source": 11
+   },
+   {
+    "tex": "P_r = 2u \\cos^2\\theta = \\frac{2I}{c} \\cos^2\\theta, \\qquad \\sigma_s = 0",
+    "label": "Radiation pressure, perfectly reflecting surface",
+    "source": 12
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\Phi_E",
+    "meaning": "electric flux through the Amperian surface"
+   },
+   {
+    "symbol": "i",
+    "meaning": "conduction current"
+   },
+   {
+    "symbol": "K",
+    "meaning": "dielectric constant"
+   },
+   {
+    "symbol": "n",
+    "meaning": "refractive index"
+   },
+   {
+    "symbol": "B_m",
+    "meaning": "magnetic field amplitude"
+   },
+   {
+    "symbol": "E_m",
+    "meaning": "electric field amplitude"
+   },
+   {
+    "symbol": "\\vec{u}",
+    "meaning": "momentum flow vector, numerically equal to energy density"
+   },
+   {
+    "symbol": "\\sigma_s",
+    "meaning": "shear stress"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "angle of incidence from the normal"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Ampère's law fails for a charging capacitor: two surfaces on the same loop give different currents. Maxwell fixes it with a displacement current $i_d = \\epsilon_0 \\frac{d\\Phi_E}{dt}$ through the gap, exactly equal to the conduction current in the wire.",
+    "source": 1
+   },
+   {
+    "text": "Faraday's law creates an electric field from changing magnetic flux; the Ampère–Maxwell law creates a magnetic field from changing electric flux. Chained together, the two fields regenerate each other and propagate through space as an EM wave.",
+    "source": 2
+   },
+   {
+    "text": "In a plane wave $\\vec E$ and $\\vec B$ are both perpendicular to the direction of propagation and to each other, vary with the same frequency and wavelength, and are in phase — maxima of both occur at the same points and times.",
+    "source": 3
+   },
+   {
+    "text": "In a dielectric the wave slows to $v = c/\\sqrt{K}$ for non-ferromagnetic media, so the refractive index is $n = \\sqrt{K}$. On refraction the frequency stays the same; only the wavelength changes.",
+    "source": 5
+   },
+   {
+    "text": "The wave's energy is shared equally between its electric and magnetic parts, flows along $\\vec E \\times \\vec B$ as the Poynting vector, and carries momentum — which is why radiation exerts pressure on a surface.",
+    "source": 6
+   }
+  ],
+  "core": [
+   {
+    "text": "Ampère's law fails for a charging capacitor: two surfaces on the same loop give different currents. Maxwell fixes it with a displacement current $i_d = \\epsilon_0 \\frac{d\\Phi_E}{dt}$ through the gap, exactly equal to the conduction current in the wire.",
+    "marks": [
+     "displacement current",
+     "exactly equal to the conduction current"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Faraday's law creates an electric field from changing magnetic flux; the Ampère–Maxwell law creates a magnetic field from changing electric flux. Chained together, the two fields regenerate each other and propagate through space as an EM wave.",
+    "marks": [
+     "regenerate each other"
+    ],
+    "page": 2
+   },
+   {
+    "text": "In a plane wave $\\vec E$ and $\\vec B$ are both perpendicular to the direction of propagation and to each other, vary with the same frequency and wavelength, and are in phase — maxima of both occur at the same points and times.",
+    "marks": [
+     "in phase"
+    ],
+    "page": 5
+   },
+   {
+    "text": "In a dielectric the wave slows to $v = c/\\sqrt{K}$ for non-ferromagnetic media, so the refractive index is $n = \\sqrt{K}$. On refraction the frequency stays the same; only the wavelength changes.",
+    "marks": [
+     "frequency stays the same"
+    ],
+    "page": 8
+   },
+   {
+    "text": "The wave's energy is shared equally between its electric and magnetic parts, flows along $\\vec E \\times \\vec B$ as the Poynting vector, and carries momentum — which is why radiation exerts pressure on a surface.",
+    "marks": [
+     "shared equally",
+     "radiation exerts pressure"
+    ],
+    "page": 9
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Wide beam on a hemisphere of radius R: net force is the same for a perfectly absorbing and a perfectly reflecting surface",
+    "F = (I/c) × πR² — the projected disc area decides it"
+   ],
+   "title": "Hemisphere Special Case"
+  },
+  "patterns": [
+   {
+    "pattern": "Electric field of a wave is given; find the magnetic field wave",
+    "move": "Use $\\vec\\nabla \\times \\vec{E} = -\\partial \\vec{B}/\\partial t$ with the determinant, or the quick form $\\vec{B} = \\frac{\\hat{k} \\times \\vec{E}}{c}$; direction from $\\hat{B} = \\hat{c} \\times \\hat{E}$.",
+    "page": 7
+   },
+   {
+    "pattern": "$B_y = B_m \\sin(kx + \\omega t)$ given; find wavelength, frequency and the E expression",
+    "move": "Read $k$ and $\\omega$ off the argument: $\\lambda = 2\\pi/k$, $\\nu = \\omega/2\\pi$. Then $E_m = cB_m$, fix $\\hat{E}$ from $\\hat{E} \\times \\hat{B} = \\hat{c}$, and write E with the same phase — no need to solve the PDE.",
+    "page": 14
+   },
+   {
+    "pattern": "Magnetic field between the plates of a charging capacitor at radius r inside the plates",
+    "move": "Take an Amperian loop of radius $r$: only the fraction $\\pi r^2/\\pi a^2$ of the displacement flux links it, giving $B \\times 2\\pi r = \\mu_0 \\epsilon_0 \\frac{d}{dt}\\left[\\frac{\\sigma}{\\epsilon_0} \\pi r^2\\right]$.",
+    "page": 13
+   },
+   {
+    "pattern": "Fields at a distance from a bulb or point source of power P and efficiency η",
+    "move": "Spread the radiated power over a sphere: $I = \\eta P / 4\\pi r^2 = \\frac{1}{2} \\epsilon_0 E_m^2 c$; solve for $E_{rms}$, then $B_{rms} = E_{rms}/c$.",
+    "page": 15
+   },
+   {
+    "pattern": "Radiation force on a hemisphere or curved absorbing surface in a wide beam",
+    "move": "Net force depends only on momentum absorbed per unit time — replace the surface by its shadow disc: $F = \\frac{I}{c} \\times \\pi R^2$. For a reflector, integrate cap elements with $P_r = \\frac{2I}{c}\\cos^2\\theta$ and keep only the vertical components.",
+    "page": 17
+   },
+   {
+    "pattern": "Wave enters a dielectric of index n with no loss; compare field amplitudes before and after",
+    "move": "Equate intensity on both sides, $I = uc$ in space and $I = uv$ in the medium: $\\frac{E_o}{E_d} = \\sqrt{n}$ while $\\frac{B_o}{B_d} = \\frac{1}{\\sqrt{n}}$. With a reflected fraction η, multiply the incident intensity by $(1 - \\eta)$ first.",
+    "page": 22
+   }
+  ],
+  "remember": [
+   "On refraction the frequency never changes — the wavelength does, because the speed drops to c/n.",
+   "An unspecified field of an EM wave means the rms field: $E_{rms} = E_m/\\sqrt{2}$ and $B_{rms} = B_m/\\sqrt{2}$.",
+   "Normal incidence: radiation pressure is I/c on a perfect absorber but 2I/c on a perfect reflector, and a reflector has zero shear stress.",
+   "For a hemisphere the radiation force is identical for perfect absorption and perfect reflection — a special case to remember, not re-derive.",
+   "The spectrum has no sharp divisions; bands are separated roughly by how the waves are produced or detected."
+  ],
+  "subject": "Physics",
+  "topic": "Maxwell, Energy and Radiation Pressure",
+  "title": "Displacement Current and the Travelling EM Wave",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Displacement Current and Maxwell's Equations",
+    "title": "A changing electric field is a source of magnetic field",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 135
+   },
+   {
+    "name": "The Travelling Plane EM Wave",
+    "title": "E and B cross, in phase, moving at c",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 135
+   },
+   {
+    "name": "EM Waves in a Dielectric Medium",
+    "title": "The wave slows, the frequency does not",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 135
+   },
+   {
+    "name": "Energy, Poynting Vector and Intensity",
+    "title": "Energy flows along E × B, half electric, half magnetic",
+    "counts": {
+     "core": 5,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 135
+   },
+   {
+    "name": "Radiation Pressure and Shear Stress",
+    "title": "Light pushes — twice as hard on a mirror",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 135
+   },
+   {
+    "name": "The Electromagnetic Spectrum",
+    "title": "One family, divided only by how waves are made and caught",
+    "counts": {
+     "core": 3,
+     "formulas": 0,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 21
+   }
+  ]
+ },
+ "topics": {
+  "Displacement Current and Maxwell's Equations": {
+   "chapter": "Electromagnetic Waves",
+   "covered": true,
+   "given": "Physics · Electromagnetic Waves",
+   "find": "A changing electric field is a source of magnetic field",
+   "sources": [
+    {
+     "n": 1,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/13.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "i_d = \\epsilon_0 \\frac{d\\Phi_E}{dt}",
+     "label": "Displacement current",
+     "source": 1
+    },
+    {
+     "tex": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 \\left[ i + \\epsilon_0 \\frac{d\\Phi_E}{dt} \\right]",
+     "label": "Ampère–Maxwell law",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\Phi_E",
+     "meaning": "electric flux through the Amperian surface"
+    },
+    {
+     "symbol": "i",
+     "meaning": "conduction current"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Ampère's law fails for a charging capacitor: two surfaces on the same loop give different currents. Maxwell fixes it with a displacement current $i_d = \\epsilon_0 \\frac{d\\Phi_E}{dt}$ through the gap, exactly equal to the conduction current in the wire.",
+     "source": 1
+    },
+    {
+     "text": "The check is direct: between the plates the field is $\\sigma/\\epsilon_0$, so the electric flux through the gap surface is $\\sigma A/\\epsilon_0$ and its rate of change, multiplied by $\\epsilon_0$, is precisely the rate at which charge reaches the plate — the conduction current. The displacement current is not a new current flowing through the gap; it is the term that makes the total current continuous across the gap.",
+     "source": 2
+    },
+    {
+     "text": "With the extra term, Ampère's law becomes the Ampère–Maxwell law, one of the four Maxwell equations that govern electrodynamic fields in space; in magnetic materials and dielectrics these laws need further modification. The four equations together are the fundamental laws of electrodynamics.",
+     "source": 2
+    },
+    {
+     "text": "Faraday's law creates an electric field from changing magnetic flux; the Ampère–Maxwell law creates a magnetic field from changing electric flux. Chained together, the two fields regenerate each other and propagate through space as an EM wave.",
+     "source": 2
+    },
+    {
+     "text": "Maxwell's equations predict waves moving at the speed of light, and Hertz's experiments verified the prediction: a spark across the transmitting coil was almost instantaneously followed by a spark in the receiver coil, so invisible waves carrying energy must travel through space. The waves were also shown to refract, reflect, form stationary waves, polarize, interfere and diffract — exactly like visible light, which is itself just another form of EM wave.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Ampère's law fails for a charging capacitor: two surfaces on the same loop give different currents. Maxwell fixes it with a displacement current $i_d = \\epsilon_0 \\frac{d\\Phi_E}{dt}$ through the gap, exactly equal to the conduction current in the wire.",
+     "marks": [
+      "displacement current",
+      "exactly equal to the conduction current"
+     ],
+     "page": 1
+    },
+    {
+     "text": "The check is direct: between the plates the field is $\\sigma/\\epsilon_0$, so the electric flux through the gap surface is $\\sigma A/\\epsilon_0$ and its rate of change, multiplied by $\\epsilon_0$, is precisely the rate at which charge reaches the plate — the conduction current. The displacement current is not a new current flowing through the gap; it is the term that makes the total current continuous across the gap.",
+     "marks": [
+      "precisely the rate at which charge reaches the plate",
+      "makes the total current continuous"
+     ],
+     "page": 2
+    },
+    {
+     "text": "With the extra term, Ampère's law becomes the Ampère–Maxwell law, one of the four Maxwell equations that govern electrodynamic fields in space; in magnetic materials and dielectrics these laws need further modification. The four equations together are the fundamental laws of electrodynamics.",
+     "marks": [
+      "Ampère–Maxwell law",
+      "fundamental laws of electrodynamics"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Faraday's law creates an electric field from changing magnetic flux; the Ampère–Maxwell law creates a magnetic field from changing electric flux. Chained together, the two fields regenerate each other and propagate through space as an EM wave.",
+     "marks": [
+      "regenerate each other"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Maxwell's equations predict waves moving at the speed of light, and Hertz's experiments verified the prediction: a spark across the transmitting coil was almost instantaneously followed by a spark in the receiver coil, so invisible waves carrying energy must travel through space. The waves were also shown to refract, reflect, form stationary waves, polarize, interfere and diffract — exactly like visible light, which is itself just another form of EM wave.",
+     "marks": [
+      "invisible waves carrying energy must travel through space",
+      "visible light, which is itself just another form of EM wave"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/59_ELECTROMAGNETIC_WAVES_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Displacement Current and Maxwell's Equations",
+       "title": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Magnetic field between the plates of a charging capacitor at radius r inside the plates",
+     "move": "Take an Amperian loop of radius $r$: only the fraction $\\pi r^2/\\pi a^2$ of the displacement flux links it, giving $B \\times 2\\pi r = \\mu_0 \\epsilon_0 \\frac{d}{dt}\\left[\\frac{\\sigma}{\\epsilon_0} \\pi r^2\\right]$.",
+     "page": 13
+    }
+   ],
+   "remember": [
+    "The displacement current through the capacitor gap equals the conduction current in the wires — never treat the gap as breaking the current.",
+    "Maxwell's equations hold in every inertial frame; that is why the EM wave speed comes out $c$ for every observer."
+   ],
+   "subject": "Physics",
+   "topic": "Displacement Current and Maxwell's Equations",
+   "title": "A changing electric field is a source of magnetic field",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+   "bankTopic": "Displacement Current and Properties of EM Waves",
+   "pyqs": [
+    {
+     "qid": "ml8t8nbm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nth",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml8t8phd",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkzh21",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr196d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnsik89i",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhvqv",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qipm5v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qitf4v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rjs1lu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5v1y",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6srn3vo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xt2i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9nsib",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4ngdo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dopns",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgdfsz5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3rg5e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpkphx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5dntd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6nvzl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflup2v",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan1vgp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweb5k",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9clsu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxsz4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsw9i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29elu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nqe",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnw4zqr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpncw54",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr379ya",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsa8zxf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspc6fa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhw3w4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr9mnf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyelb09",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozyf20",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2j714",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswh6t1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxxzet",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrnazv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwty7j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25dl4z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zrxuq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipl6gj",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547xmzx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vu5to",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55kidqb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569d42t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56v7nwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c31uc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c4m2t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59p8cqw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akrd1g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bc6h11",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3zqv4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2wlzw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0kafr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jibjjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6knllmm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nsuzar",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6riap6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqb8ril",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsucbx4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kruly8xw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krytb7sk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktag20eg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbnruai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte6j88r",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfojayy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth6e908",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjp2itf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpsv5d",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "22x68qbuY07XT7kjSm1klt3kd0a",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "3c4eolf0hGdecIPLjE1kmj4bxcs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "4pGMJe7sGmmXJrQfvD1kltk6r8u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "7wGYP8oBZmpaPHqp421kmlvdfre",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BUn4ZIxEiwIbjPs3uF1klrord1l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "INnagC7ldNSMlgnAfP1kmhovr2p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "K3jHRRzJrO3vnyrNVH1klrimo97",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "O3jI5IHglvDMs9OL6h1kmkqzygi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "oq6jfusfmyOTHVVEz31kmhol9dz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "w6k4Dp7xKRzdYTeAkh1kmkcicua",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "zYlLM2PrkgSuI0D0J61kmkc59oz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2fu620cxEZwIT2qKGqjgy2xukexrl14m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "B1LCvQE5DtsMKP0cLJjgy2xukf3v4mfs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EbHIkuASeOhQAXqWBI7k9k2k5f970fh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HyCaeOcNWIDUKna9s97k9k2k5l1tg9x",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZFlhDyck55AuP9tKijgy2xukfewe6if",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KtdVH1xq0D0pZMPsVKjgy2xukfxnxzld",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UOvglC2aM95pkP0b7Qjgy2xukfrunzzc",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "a1MqrQXt4uNz66BZM27k9k2k5i7uvtf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bP9cEHcrjWMrP7atGljgy2xukfaju4vh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eOSqxQ3fk1N3k8MNARjgy2xukeuuwq8h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "khhPnOKuzztVxQ3cpjjgy2xukf14w4zh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lBP1uqrgpsW4RQjldT7k9k2k5dqw8pe",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lK7D0NhsPKaMPgSnrh7k9k2k5hgokbk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0Wbpv63JwP2DxfnRkBNk1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1LlGm8iaXGIVASHSRiyob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4h15SmLI1oiMVNjgrcgK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C2BB46HIaHRpRBwZuExwp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "H7wcIWefcCVwIWMeIqsoL",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OGDauNWQqHAueUxnYl6MR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P0WbmgrjOu7wPyt29yZyJ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PsPvuNusKi6XOgeKA4XQ2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TjqrGqGQBr1N4wheYCOUn",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V3bZ7JTDqq0H2lEDHj3rsa0w2w9jwzjtoa5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "amgMUaNdXU3Gg6NY7J3rsa0w2w9jx6qdavc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "eKBoT4kkGKQmAuKU4a1MH",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gJvYizNTcQVvWKiIF9I8P",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "puOt4a2DT6bNbLLn7S18hoxe66ijvznkqu6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xqMtPR5EhmDNdUJo613rsa0w2w9jx3o70xv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7QJHfUb2rbcw2ZM9",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "9rtzfmbrvwaNUyK78Dx2u",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "GxtRoslcEoZq4BXsVoB26",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "UTh8q6q8A8nWcKcX",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "u4OOC5iKqsLL5PvFiJxx0",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "5vHGPLXaXO7wEvKW1xmXB",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "E6BKvbsKQ4NY5NWUO6QFe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "Nnvxd2WOqLWVhesKIzedo",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "oSQas33DHhkgyhZa",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "vduIu2V5MwArzdRKU6sWR",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "282LzDMYWQcD2x5P",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "MdoFpfEwQALFcvucqsvSB",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mtYykazmyYZmdXIUprpn0",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "nQtB2JGrvzWCy68tx2sRj",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p7o1i8",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "4c5niHBpA9z8BUuz",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "0wLwhn6cgC3UkhIR",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "K9vgBPLdLg2CsG9j",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCRQrB6VurpfAStv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "y8OHX2USJUdhvFvW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "xG2EBDunp2W3GzgQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "The Travelling Plane EM Wave": {
+   "chapter": "Electromagnetic Waves",
+   "covered": true,
+   "given": "Physics · Electromagnetic Waves",
+   "find": "E and B cross, in phase, moving at c",
+   "sources": [
+    {
+     "n": 1,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 3,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 5,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/14.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{E_m}{B_m} = \\frac{E}{B} = \\frac{\\omega}{k} = c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}",
+     "label": "Field ratio in a travelling wave",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "An oscillating electric dipole radiates: a dipole antenna generates EM radiation by creating an electric dipole with a periodically oscillating dipole moment, and the maximum energy is radiated perpendicular to the direction of oscillation.",
+     "source": 1
+    },
+    {
+     "text": "At sufficiently large distances from the source the wavefront can be approximated as planar, and over a small region the wave is treated as a plane wave. In a plane wave $\\vec E$ and $\\vec B$ are both perpendicular to the direction of propagation and to each other, vary with the same frequency and wavelength, and are in phase — maxima of both occur at the same points and times.",
+     "source": 2
+    },
+    {
+     "text": "The wave travels along $\\vec E \\times \\vec B$, with the cyclic relations among the three directions working just like $\\hat{i} \\times \\hat{j} = \\hat{k}$. For a sinusoidal wave $E = E_m \\sin(kx - \\omega t)$ and $B = B_m \\sin(kx - \\omega t)$, the amplitudes obey $E_m/B_m = E/B = \\omega/k = c$.",
+     "source": 2
+    },
+    {
+     "text": "Applying Faraday's law to a small loop in the wave and the Ampère–Maxwell law to a second loop gives two coupled relations between the field gradients; differentiating one with respect to position and the other with respect to time produces the one-dimensional wave equation, whose speed must be $c = 1/\\sqrt{\\mu_0\\epsilon_0}$. No particular frame was chosen anywhere in the derivation, and Maxwell's equations are valid in every inertial frame — so the speed of EM waves in free space is $c$ for every observer, which is where Galilean relativity fails and Einsteinian relativity begins.",
+     "source": 3
+    },
+    {
+     "text": "For a wave travelling in an arbitrary direction the notes give operator forms of Faraday's and Ampère's laws for solving directly for the unknown field, and the quick relation $\\vec{B} = \\frac{\\hat{k} \\times \\vec{E}}{c}$ where $\\hat{k}$ is the propagation direction. Even a stationary (standing) field pattern can be handled this way, as the worked example of a standing electric field shows.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "An oscillating electric dipole radiates: a dipole antenna generates EM radiation by creating an electric dipole with a periodically oscillating dipole moment, and the maximum energy is radiated perpendicular to the direction of oscillation.",
+     "marks": [
+      "periodically oscillating dipole moment",
+      "maximum energy is radiated perpendicular"
+     ],
+     "page": 4
+    },
+    {
+     "text": "At sufficiently large distances from the source the wavefront can be approximated as planar, and over a small region the wave is treated as a plane wave. In a plane wave $\\vec E$ and $\\vec B$ are both perpendicular to the direction of propagation and to each other, vary with the same frequency and wavelength, and are in phase — maxima of both occur at the same points and times.",
+     "marks": [
+      "approximated as planar",
+      "in phase"
+     ],
+     "page": 5
+    },
+    {
+     "text": "The wave travels along $\\vec E \\times \\vec B$, with the cyclic relations among the three directions working just like $\\hat{i} \\times \\hat{j} = \\hat{k}$. For a sinusoidal wave $E = E_m \\sin(kx - \\omega t)$ and $B = B_m \\sin(kx - \\omega t)$, the amplitudes obey $E_m/B_m = E/B = \\omega/k = c$.",
+     "marks": [
+      "travels along $\\vec E \\times \\vec B$",
+      "cyclic relations"
+     ],
+     "page": 5
+    },
+    {
+     "text": "Applying Faraday's law to a small loop in the wave and the Ampère–Maxwell law to a second loop gives two coupled relations between the field gradients; differentiating one with respect to position and the other with respect to time produces the one-dimensional wave equation, whose speed must be $c = 1/\\sqrt{\\mu_0\\epsilon_0}$. No particular frame was chosen anywhere in the derivation, and Maxwell's equations are valid in every inertial frame — so the speed of EM waves in free space is $c$ for every observer, which is where Galilean relativity fails and Einsteinian relativity begins.",
+     "marks": [
+      "one-dimensional wave equation",
+      "$c$ for every observer"
+     ],
+     "page": 6,
+     "figures": [
+      {
+       "src": "/diagrams/59_ELECTROMAGNETIC_WAVES_T24J1_min/p6_1.png",
+       "alt": "Notes diagram — The Travelling Plane EM Wave",
+       "title": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf · p.6",
+       "page": 6
+      }
+     ]
+    },
+    {
+     "text": "For a wave travelling in an arbitrary direction the notes give operator forms of Faraday's and Ampère's laws for solving directly for the unknown field, and the quick relation $\\vec{B} = \\frac{\\hat{k} \\times \\vec{E}}{c}$ where $\\hat{k}$ is the propagation direction. Even a stationary (standing) field pattern can be handled this way, as the worked example of a standing electric field shows.",
+     "marks": [
+      "solving directly for the unknown field",
+      "standing electric field"
+     ],
+     "page": 7
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Electric field of a wave is given; find the magnetic field wave",
+     "move": "Use $\\vec\\nabla \\times \\vec{E} = -\\partial \\vec{B}/\\partial t$ with the determinant, or the quick form $\\vec{B} = \\frac{\\hat{k} \\times \\vec{E}}{c}$; direction from $\\hat{B} = \\hat{c} \\times \\hat{E}$.",
+     "page": 7
+    },
+    {
+     "pattern": "$B_y = B_m \\sin(kx + \\omega t)$ given; find wavelength, frequency and the E expression",
+     "move": "Read $k$ and $\\omega$ off the argument: $\\lambda = 2\\pi/k$, $\\nu = \\omega/2\\pi$. Then $E_m = cB_m$, fix $\\hat{E}$ from $\\hat{E} \\times \\hat{B} = \\hat{c}$, and write E with the same phase — no need to solve the PDE.",
+     "page": 14
+    }
+   ],
+   "remember": [
+    "$\\vec E$ and $\\vec B$ are in phase in a travelling wave — if one is a sine of $(kx - \\omega t)$, so is the other, with the same argument.",
+    "Direction first, magnitude second: get $\\hat{B}$ from $\\hat{c} \\times \\hat{E}$ (cyclic), then use $B_m = E_m/c$."
+   ],
+   "subject": "Physics",
+   "topic": "The Travelling Plane EM Wave",
+   "title": "E and B cross, in phase, moving at c",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+   "bankTopic": "Displacement Current and Properties of EM Waves",
+   "pyqs": [
+    {
+     "qid": "ml8t8nbm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nth",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml8t8phd",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkzh21",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr196d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnsik89i",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhvqv",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qipm5v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qitf4v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rjs1lu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5v1y",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6srn3vo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xt2i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9nsib",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4ngdo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dopns",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgdfsz5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3rg5e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpkphx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5dntd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6nvzl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflup2v",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan1vgp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweb5k",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9clsu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxsz4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsw9i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29elu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nqe",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnw4zqr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpncw54",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr379ya",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsa8zxf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspc6fa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhw3w4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr9mnf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyelb09",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozyf20",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2j714",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswh6t1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxxzet",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrnazv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwty7j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25dl4z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zrxuq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipl6gj",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547xmzx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vu5to",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55kidqb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569d42t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56v7nwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c31uc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c4m2t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59p8cqw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akrd1g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bc6h11",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3zqv4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2wlzw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0kafr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jibjjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6knllmm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nsuzar",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6riap6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqb8ril",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsucbx4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kruly8xw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krytb7sk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktag20eg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbnruai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte6j88r",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfojayy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth6e908",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjp2itf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpsv5d",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "22x68qbuY07XT7kjSm1klt3kd0a",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "3c4eolf0hGdecIPLjE1kmj4bxcs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "4pGMJe7sGmmXJrQfvD1kltk6r8u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "7wGYP8oBZmpaPHqp421kmlvdfre",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BUn4ZIxEiwIbjPs3uF1klrord1l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "INnagC7ldNSMlgnAfP1kmhovr2p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "K3jHRRzJrO3vnyrNVH1klrimo97",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "O3jI5IHglvDMs9OL6h1kmkqzygi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "oq6jfusfmyOTHVVEz31kmhol9dz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "w6k4Dp7xKRzdYTeAkh1kmkcicua",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "zYlLM2PrkgSuI0D0J61kmkc59oz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2fu620cxEZwIT2qKGqjgy2xukexrl14m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "B1LCvQE5DtsMKP0cLJjgy2xukf3v4mfs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EbHIkuASeOhQAXqWBI7k9k2k5f970fh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HyCaeOcNWIDUKna9s97k9k2k5l1tg9x",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZFlhDyck55AuP9tKijgy2xukfewe6if",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KtdVH1xq0D0pZMPsVKjgy2xukfxnxzld",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UOvglC2aM95pkP0b7Qjgy2xukfrunzzc",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "a1MqrQXt4uNz66BZM27k9k2k5i7uvtf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bP9cEHcrjWMrP7atGljgy2xukfaju4vh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eOSqxQ3fk1N3k8MNARjgy2xukeuuwq8h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "khhPnOKuzztVxQ3cpjjgy2xukf14w4zh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lBP1uqrgpsW4RQjldT7k9k2k5dqw8pe",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lK7D0NhsPKaMPgSnrh7k9k2k5hgokbk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0Wbpv63JwP2DxfnRkBNk1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1LlGm8iaXGIVASHSRiyob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4h15SmLI1oiMVNjgrcgK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C2BB46HIaHRpRBwZuExwp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "H7wcIWefcCVwIWMeIqsoL",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OGDauNWQqHAueUxnYl6MR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P0WbmgrjOu7wPyt29yZyJ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PsPvuNusKi6XOgeKA4XQ2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TjqrGqGQBr1N4wheYCOUn",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V3bZ7JTDqq0H2lEDHj3rsa0w2w9jwzjtoa5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "amgMUaNdXU3Gg6NY7J3rsa0w2w9jx6qdavc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "eKBoT4kkGKQmAuKU4a1MH",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gJvYizNTcQVvWKiIF9I8P",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "puOt4a2DT6bNbLLn7S18hoxe66ijvznkqu6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xqMtPR5EhmDNdUJo613rsa0w2w9jx3o70xv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7QJHfUb2rbcw2ZM9",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "9rtzfmbrvwaNUyK78Dx2u",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "GxtRoslcEoZq4BXsVoB26",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "UTh8q6q8A8nWcKcX",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "u4OOC5iKqsLL5PvFiJxx0",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "5vHGPLXaXO7wEvKW1xmXB",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "E6BKvbsKQ4NY5NWUO6QFe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "Nnvxd2WOqLWVhesKIzedo",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "oSQas33DHhkgyhZa",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "vduIu2V5MwArzdRKU6sWR",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "282LzDMYWQcD2x5P",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "MdoFpfEwQALFcvucqsvSB",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mtYykazmyYZmdXIUprpn0",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "nQtB2JGrvzWCy68tx2sRj",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p7o1i8",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "4c5niHBpA9z8BUuz",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "0wLwhn6cgC3UkhIR",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "K9vgBPLdLg2CsG9j",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCRQrB6VurpfAStv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "y8OHX2USJUdhvFvW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "xG2EBDunp2W3GzgQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "EM Waves in a Dielectric Medium": {
+   "chapter": "Electromagnetic Waves",
+   "covered": true,
+   "given": "Physics · Electromagnetic Waves",
+   "find": "The wave slows, the frequency does not",
+   "sources": [
+    {
+     "n": 1,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 2,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 3,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 4,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/24.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "v = \\frac{1}{\\sqrt{\\mu \\epsilon}} = \\frac{c}{\\sqrt{K}}, \\qquad n = \\frac{c}{v} = \\sqrt{K}",
+     "label": "Speed and refractive index in a dielectric",
+     "source": 1
+    },
+    {
+     "tex": "\\frac{E_o}{E_d} = \\sqrt{n}, \\qquad \\frac{B_o}{B_d} = \\frac{1}{\\sqrt{n}}",
+     "label": "Field amplitudes on entering a dielectric of index n (no loss)",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "K",
+     "meaning": "dielectric constant"
+    },
+    {
+     "symbol": "n",
+     "meaning": "refractive index"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Just as in free space the speed is $1/\\sqrt{\\mu_0\\epsilon_0}$, in a material medium the speed is $v = 1/\\sqrt{\\mu\\epsilon}$ with the medium's permeability and permittivity. For non-ferromagnetic materials $\\mu_r \\approx 1$, so $v = c/\\sqrt{K}$ where $K$ is the dielectric constant.",
+     "source": 1
+    },
+    {
+     "text": "In a dielectric the wave slows to $v = c/\\sqrt{K}$ for non-ferromagnetic media, so the refractive index is $n = \\sqrt{K}$. On refraction the frequency stays the same; only the wavelength changes.",
+     "source": 1
+    },
+    {
+     "text": "The dielectric constant is frequency dependent, which is the origin of dispersion in transparent dielectrics. Water's static dielectric constant is nearly 80, which would suggest a refractive index near 9, but at visible frequencies the index is only about $4/3$ — the $K$ that enters $n = \\sqrt{K}$ is the value at the wave's own frequency, not the static value. Over a wider frequency range the index is not even strictly monotonic.",
+     "source": 2
+    },
+    {
+     "text": "In a dielectric the displacement current is written with the medium's permittivity, $i_d = \\epsilon \\, d\\Phi_E/dt$, and the Ampère–Maxwell law is modified accordingly. The displacement current density is simply the displacement current per unit area perpendicular to the field.",
+     "source": 4
+    },
+    {
+     "text": "In a poorly conducting medium both currents exist together: the conduction current density follows the field itself while the displacement current density follows its rate of change, so the two are a quarter-cycle out of phase and their amplitude ratio is set by $\\sigma/(\\epsilon\\epsilon_0\\omega)$ — conduction wins at low frequency, displacement at high frequency.",
+     "source": 5
+    },
+    {
+     "text": "With no loss, the intensity entering a dielectric must equal the intensity inside it, and since intensity is (energy density) $\\times$ (speed), the slower speed forces a larger energy density. Working this through gives the electric amplitude falling by $\\sqrt{n}$ on entry while the magnetic amplitude rises by $\\sqrt{n}$; if a fraction of the light is reflected first, multiply the incident intensity by the transmitted fraction before equating.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Just as in free space the speed is $1/\\sqrt{\\mu_0\\epsilon_0}$, in a material medium the speed is $v = 1/\\sqrt{\\mu\\epsilon}$ with the medium's permeability and permittivity. For non-ferromagnetic materials $\\mu_r \\approx 1$, so $v = c/\\sqrt{K}$ where $K$ is the dielectric constant.",
+     "marks": [
+      "in a material medium the speed is",
+      "$v = c/\\sqrt{K}$"
+     ],
+     "page": 8
+    },
+    {
+     "text": "In a dielectric the wave slows to $v = c/\\sqrt{K}$ for non-ferromagnetic media, so the refractive index is $n = \\sqrt{K}$. On refraction the frequency stays the same; only the wavelength changes.",
+     "marks": [
+      "frequency stays the same",
+      "only the wavelength changes"
+     ],
+     "page": 8
+    },
+    {
+     "text": "The dielectric constant is frequency dependent, which is the origin of dispersion in transparent dielectrics. Water's static dielectric constant is nearly 80, which would suggest a refractive index near 9, but at visible frequencies the index is only about $4/3$ — the $K$ that enters $n = \\sqrt{K}$ is the value at the wave's own frequency, not the static value. Over a wider frequency range the index is not even strictly monotonic.",
+     "marks": [
+      "frequency dependent",
+      "the value at the wave's own frequency"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/59_ELECTROMAGNETIC_WAVES_T24J1_min/p9_1.png",
+       "alt": "Notes diagram — EM Waves in a Dielectric Medium",
+       "title": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    },
+    {
+     "text": "In a dielectric the displacement current is written with the medium's permittivity, $i_d = \\epsilon \\, d\\Phi_E/dt$, and the Ampère–Maxwell law is modified accordingly. The displacement current density is simply the displacement current per unit area perpendicular to the field.",
+     "marks": [
+      "displacement current per unit area"
+     ],
+     "page": 23
+    },
+    {
+     "text": "In a poorly conducting medium both currents exist together: the conduction current density follows the field itself while the displacement current density follows its rate of change, so the two are a quarter-cycle out of phase and their amplitude ratio is set by $\\sigma/(\\epsilon\\epsilon_0\\omega)$ — conduction wins at low frequency, displacement at high frequency.",
+     "marks": [
+      "a quarter-cycle out of phase",
+      "conduction wins at low frequency"
+     ],
+     "page": 24
+    },
+    {
+     "text": "With no loss, the intensity entering a dielectric must equal the intensity inside it, and since intensity is (energy density) $\\times$ (speed), the slower speed forces a larger energy density. Working this through gives the electric amplitude falling by $\\sqrt{n}$ on entry while the magnetic amplitude rises by $\\sqrt{n}$; if a fraction of the light is reflected first, multiply the incident intensity by the transmitted fraction before equating.",
+     "marks": [
+      "electric amplitude falling by $\\sqrt{n}$",
+      "magnetic amplitude rises by $\\sqrt{n}$"
+     ],
+     "page": 22
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Wave enters a dielectric of index n with no loss; compare field amplitudes before and after",
+     "move": "Equate intensity on both sides, $I = uc$ in space and $I = uv$ in the medium: $\\frac{E_o}{E_d} = \\sqrt{n}$ while $\\frac{B_o}{B_d} = \\frac{1}{\\sqrt{n}}$. With a reflected fraction $\\eta$, multiply the incident intensity by $(1 - \\eta)$ first.",
+     "page": 22
+    }
+   ],
+   "remember": [
+    "On refraction the frequency never changes — the wavelength does, because the speed drops to $c/n$.",
+    "Never use the static dielectric constant (80 for water) for light: $n = \\sqrt{K}$ needs $K$ at optical frequencies."
+   ],
+   "subject": "Physics",
+   "topic": "EM Waves in a Dielectric Medium",
+   "title": "The wave slows, the frequency does not",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+   "bankTopic": "Displacement Current and Properties of EM Waves",
+   "pyqs": [
+    {
+     "qid": "ml8t8nbm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nth",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml8t8phd",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkzh21",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr196d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnsik89i",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhvqv",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qipm5v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qitf4v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rjs1lu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5v1y",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6srn3vo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xt2i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9nsib",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4ngdo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dopns",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgdfsz5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3rg5e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpkphx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5dntd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6nvzl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflup2v",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan1vgp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweb5k",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9clsu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxsz4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsw9i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29elu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nqe",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnw4zqr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpncw54",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr379ya",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsa8zxf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspc6fa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhw3w4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr9mnf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyelb09",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozyf20",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2j714",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswh6t1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxxzet",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrnazv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwty7j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25dl4z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zrxuq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipl6gj",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547xmzx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vu5to",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55kidqb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569d42t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56v7nwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c31uc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c4m2t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59p8cqw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akrd1g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bc6h11",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3zqv4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2wlzw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0kafr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jibjjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6knllmm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nsuzar",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6riap6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqb8ril",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsucbx4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kruly8xw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krytb7sk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktag20eg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbnruai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte6j88r",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfojayy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth6e908",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjp2itf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpsv5d",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "22x68qbuY07XT7kjSm1klt3kd0a",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "3c4eolf0hGdecIPLjE1kmj4bxcs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "4pGMJe7sGmmXJrQfvD1kltk6r8u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "7wGYP8oBZmpaPHqp421kmlvdfre",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BUn4ZIxEiwIbjPs3uF1klrord1l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "INnagC7ldNSMlgnAfP1kmhovr2p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "K3jHRRzJrO3vnyrNVH1klrimo97",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "O3jI5IHglvDMs9OL6h1kmkqzygi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "oq6jfusfmyOTHVVEz31kmhol9dz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "w6k4Dp7xKRzdYTeAkh1kmkcicua",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "zYlLM2PrkgSuI0D0J61kmkc59oz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2fu620cxEZwIT2qKGqjgy2xukexrl14m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "B1LCvQE5DtsMKP0cLJjgy2xukf3v4mfs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EbHIkuASeOhQAXqWBI7k9k2k5f970fh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HyCaeOcNWIDUKna9s97k9k2k5l1tg9x",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZFlhDyck55AuP9tKijgy2xukfewe6if",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KtdVH1xq0D0pZMPsVKjgy2xukfxnxzld",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UOvglC2aM95pkP0b7Qjgy2xukfrunzzc",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "a1MqrQXt4uNz66BZM27k9k2k5i7uvtf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bP9cEHcrjWMrP7atGljgy2xukfaju4vh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eOSqxQ3fk1N3k8MNARjgy2xukeuuwq8h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "khhPnOKuzztVxQ3cpjjgy2xukf14w4zh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lBP1uqrgpsW4RQjldT7k9k2k5dqw8pe",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lK7D0NhsPKaMPgSnrh7k9k2k5hgokbk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0Wbpv63JwP2DxfnRkBNk1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1LlGm8iaXGIVASHSRiyob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4h15SmLI1oiMVNjgrcgK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C2BB46HIaHRpRBwZuExwp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "H7wcIWefcCVwIWMeIqsoL",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OGDauNWQqHAueUxnYl6MR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P0WbmgrjOu7wPyt29yZyJ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PsPvuNusKi6XOgeKA4XQ2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TjqrGqGQBr1N4wheYCOUn",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V3bZ7JTDqq0H2lEDHj3rsa0w2w9jwzjtoa5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "amgMUaNdXU3Gg6NY7J3rsa0w2w9jx6qdavc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "eKBoT4kkGKQmAuKU4a1MH",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gJvYizNTcQVvWKiIF9I8P",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "puOt4a2DT6bNbLLn7S18hoxe66ijvznkqu6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xqMtPR5EhmDNdUJo613rsa0w2w9jx3o70xv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7QJHfUb2rbcw2ZM9",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "9rtzfmbrvwaNUyK78Dx2u",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "GxtRoslcEoZq4BXsVoB26",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "UTh8q6q8A8nWcKcX",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "u4OOC5iKqsLL5PvFiJxx0",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "5vHGPLXaXO7wEvKW1xmXB",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "E6BKvbsKQ4NY5NWUO6QFe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "Nnvxd2WOqLWVhesKIzedo",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "oSQas33DHhkgyhZa",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "vduIu2V5MwArzdRKU6sWR",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "282LzDMYWQcD2x5P",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "MdoFpfEwQALFcvucqsvSB",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mtYykazmyYZmdXIUprpn0",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "nQtB2JGrvzWCy68tx2sRj",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p7o1i8",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "4c5niHBpA9z8BUuz",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "0wLwhn6cgC3UkhIR",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "K9vgBPLdLg2CsG9j",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCRQrB6VurpfAStv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "y8OHX2USJUdhvFvW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "xG2EBDunp2W3GzgQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Energy, Poynting Vector and Intensity": {
+   "chapter": "Electromagnetic Waves",
+   "covered": true,
+   "given": "Physics · Electromagnetic Waves",
+   "find": "Energy flows along E × B, half electric, half magnetic",
+   "sources": [
+    {
+     "n": 1,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 3,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 4,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 5,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 6,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/25.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "u = u_E + u_B = \\frac{1}{2} \\epsilon_0 E^2 + \\frac{B^2}{2\\mu_0}, \\qquad u_E = u_B = \\frac{u}{2}",
+     "label": "Energy density of an EM wave",
+     "source": 1
+    },
+    {
+     "tex": "\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}",
+     "label": "Poynting vector (notes write it as I)",
+     "source": 3
+    },
+    {
+     "tex": "I = \\frac{1}{2} \\frac{E_m B_m}{\\mu_0} = \\frac{B_m^2 c}{2\\mu_0} = \\frac{1}{2} \\epsilon_0 E_m^2 c",
+     "label": "Average intensity of a sinusoidal wave",
+     "source": 5
+    },
+    {
+     "tex": "\\vec{u} = \\frac{\\vec{I}}{c}",
+     "label": "Momentum flow per unit area per unit time",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "B_m",
+     "meaning": "magnetic field amplitude"
+    },
+    {
+     "symbol": "E_m",
+     "meaning": "electric field amplitude"
+    },
+    {
+     "symbol": "\\vec{u}",
+     "meaning": "momentum flow vector, numerically equal to energy density"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The energy density of the wave is the sum of its electric part $\\frac{1}{2}\\epsilon_0 E^2$ and magnetic part $B^2/2\\mu_0$. Using $E = cB$ the two parts come out equal: the wave's energy is shared equally between its electric and magnetic parts, flows along $\\vec E \\times \\vec B$ as the Poynting vector, and carries momentum — which is why radiation exerts pressure on a surface.",
+     "source": 1
+    },
+    {
+     "text": "In time $dt$ the wave advances $c\\,dt$, so all the energy in the slab of volume $A \\cdot c\\,dt$ crosses the area $A$: intensity, the energy crossing per unit time per unit area, is $I = uc$. The Poynting vector is the vector with this magnitude along the propagation direction, $\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}$ in the notes' notation.",
+     "source": 2
+    },
+    {
+     "text": "The flux of the Poynting vector through a patch depends only on the projection of the patch perpendicular to the vector, and the total electromagnetic power flowing into or out of any volume is the surface integral of the Poynting vector over its boundary.",
+     "source": 3
+    },
+    {
+     "text": "Energy in an electrical circuit does not flow inside the wires: the wires guide it, but the energy flow happens through the surrounding space, along $\\vec E \\times \\vec B$ — out of the battery into space, and from space into the resistor, where it is dissipated as heat. The same Poynting calculation over a resistor's surface returns exactly the familiar $I^2R$ dissipation.",
+     "source": 3
+    },
+    {
+     "text": "For a sinusoidal wave the average electric energy density is $\\frac{1}{4}\\epsilon_0 E_m^2$, the magnetic average is the same, and the average intensity is $I = \\frac{1}{2}\\epsilon_0 E_m^2 c$. Fields quoted without qualification for an EM wave mean the rms fields, $E_{rms} = E_m/\\sqrt{2}$ and $B_{rms} = B_m/\\sqrt{2}$.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "The energy density of the wave is the sum of its electric part $\\frac{1}{2}\\epsilon_0 E^2$ and magnetic part $B^2/2\\mu_0$. Using $E = cB$ the two parts come out equal: the wave's energy is shared equally between its electric and magnetic parts, flows along $\\vec E \\times \\vec B$ as the Poynting vector, and carries momentum — which is why radiation exerts pressure on a surface.",
+     "marks": [
+      "shared equally",
+      "radiation exerts pressure"
+     ],
+     "page": 9
+    },
+    {
+     "text": "In time $dt$ the wave advances $c\\,dt$, so all the energy in the slab of volume $A \\cdot c\\,dt$ crosses the area $A$: intensity, the energy crossing per unit time per unit area, is $I = uc$. The Poynting vector is the vector with this magnitude along the propagation direction, $\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}$ in the notes' notation.",
+     "marks": [
+      "intensity, the energy crossing per unit time per unit area",
+      "$I = uc$"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The flux of the Poynting vector through a patch depends only on the projection of the patch perpendicular to the vector, and the total electromagnetic power flowing into or out of any volume is the surface integral of the Poynting vector over its boundary.",
+     "marks": [
+      "only on the projection of the patch",
+      "total electromagnetic power flowing into or out"
+     ],
+     "page": 11
+    },
+    {
+     "text": "Energy in an electrical circuit does not flow inside the wires: the wires guide it, but the energy flow happens through the surrounding space, along $\\vec E \\times \\vec B$ — out of the battery into space, and from space into the resistor, where it is dissipated as heat. The same Poynting calculation over a resistor's surface returns exactly the familiar $I^2R$ dissipation.",
+     "marks": [
+      "the energy flow happens through the surrounding space",
+      "exactly the familiar $I^2R$ dissipation"
+     ],
+     "page": 11,
+     "figures": [
+      {
+       "src": "/diagrams/59_ELECTROMAGNETIC_WAVES_T24J1_min/p11_1.png",
+       "alt": "Notes diagram — Energy, Poynting Vector and Intensity",
+       "title": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf · p.11",
+       "page": 11
+      }
+     ]
+    },
+    {
+     "text": "For a sinusoidal wave the average electric energy density is $\\frac{1}{4}\\epsilon_0 E_m^2$, the magnetic average is the same, and the average intensity is $I = \\frac{1}{2}\\epsilon_0 E_m^2 c$. Fields quoted without qualification for an EM wave mean the rms fields, $E_{rms} = E_m/\\sqrt{2}$ and $B_{rms} = B_m/\\sqrt{2}$.",
+     "marks": [
+      "average intensity is",
+      "mean the rms fields"
+     ],
+     "page": 15
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Fields at a distance from a bulb or point source of power P and efficiency η",
+     "move": "Spread the radiated power over a sphere: $I = \\eta P / 4\\pi r^2 = \\frac{1}{2} \\epsilon_0 E_m^2 c$; solve for $E_{rms}$, then $B_{rms} = E_{rms}/c$.",
+     "page": 15
+    },
+    {
+     "pattern": "Energy reaching a ball of radius R placed in a wave in a dielectric medium",
+     "move": "Intensity in the medium uses its own speed, and the ball intercepts the beam over its cross-section $\\pi R^2$: energy $= I \\times \\pi R^2 \\times t$.",
+     "page": 25
+    }
+   ],
+   "remember": [
+    "An unspecified field of an EM wave means the rms field: $E_{rms} = E_m/\\sqrt{2}$ and $B_{rms} = B_m/\\sqrt{2}$.",
+    "Electric and magnetic energy densities are equal at every instant in a travelling wave — if a calculation gives different averages, it is wrong."
+   ],
+   "subject": "Physics",
+   "topic": "Energy, Poynting Vector and Intensity",
+   "title": "Energy flows along E × B, half electric, half magnetic",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+   "bankTopic": "Displacement Current and Properties of EM Waves",
+   "pyqs": [
+    {
+     "qid": "ml8t8nbm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nth",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml8t8phd",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkzh21",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr196d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnsik89i",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhvqv",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qipm5v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qitf4v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rjs1lu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5v1y",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6srn3vo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xt2i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9nsib",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4ngdo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dopns",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgdfsz5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3rg5e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpkphx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5dntd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6nvzl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflup2v",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan1vgp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweb5k",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9clsu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxsz4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsw9i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29elu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nqe",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnw4zqr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpncw54",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr379ya",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsa8zxf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspc6fa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhw3w4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr9mnf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyelb09",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozyf20",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2j714",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswh6t1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxxzet",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrnazv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwty7j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25dl4z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zrxuq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipl6gj",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547xmzx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vu5to",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55kidqb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569d42t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56v7nwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c31uc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c4m2t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59p8cqw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akrd1g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bc6h11",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3zqv4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2wlzw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0kafr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jibjjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6knllmm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nsuzar",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6riap6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqb8ril",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsucbx4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kruly8xw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krytb7sk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktag20eg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbnruai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte6j88r",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfojayy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth6e908",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjp2itf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpsv5d",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "22x68qbuY07XT7kjSm1klt3kd0a",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "3c4eolf0hGdecIPLjE1kmj4bxcs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "4pGMJe7sGmmXJrQfvD1kltk6r8u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "7wGYP8oBZmpaPHqp421kmlvdfre",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BUn4ZIxEiwIbjPs3uF1klrord1l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "INnagC7ldNSMlgnAfP1kmhovr2p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "K3jHRRzJrO3vnyrNVH1klrimo97",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "O3jI5IHglvDMs9OL6h1kmkqzygi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "oq6jfusfmyOTHVVEz31kmhol9dz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "w6k4Dp7xKRzdYTeAkh1kmkcicua",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "zYlLM2PrkgSuI0D0J61kmkc59oz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2fu620cxEZwIT2qKGqjgy2xukexrl14m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "B1LCvQE5DtsMKP0cLJjgy2xukf3v4mfs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EbHIkuASeOhQAXqWBI7k9k2k5f970fh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HyCaeOcNWIDUKna9s97k9k2k5l1tg9x",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZFlhDyck55AuP9tKijgy2xukfewe6if",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KtdVH1xq0D0pZMPsVKjgy2xukfxnxzld",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UOvglC2aM95pkP0b7Qjgy2xukfrunzzc",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "a1MqrQXt4uNz66BZM27k9k2k5i7uvtf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bP9cEHcrjWMrP7atGljgy2xukfaju4vh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eOSqxQ3fk1N3k8MNARjgy2xukeuuwq8h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "khhPnOKuzztVxQ3cpjjgy2xukf14w4zh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lBP1uqrgpsW4RQjldT7k9k2k5dqw8pe",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lK7D0NhsPKaMPgSnrh7k9k2k5hgokbk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0Wbpv63JwP2DxfnRkBNk1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1LlGm8iaXGIVASHSRiyob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4h15SmLI1oiMVNjgrcgK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C2BB46HIaHRpRBwZuExwp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "H7wcIWefcCVwIWMeIqsoL",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OGDauNWQqHAueUxnYl6MR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P0WbmgrjOu7wPyt29yZyJ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PsPvuNusKi6XOgeKA4XQ2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TjqrGqGQBr1N4wheYCOUn",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V3bZ7JTDqq0H2lEDHj3rsa0w2w9jwzjtoa5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "amgMUaNdXU3Gg6NY7J3rsa0w2w9jx6qdavc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "eKBoT4kkGKQmAuKU4a1MH",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gJvYizNTcQVvWKiIF9I8P",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "puOt4a2DT6bNbLLn7S18hoxe66ijvznkqu6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xqMtPR5EhmDNdUJo613rsa0w2w9jx3o70xv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7QJHfUb2rbcw2ZM9",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "9rtzfmbrvwaNUyK78Dx2u",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "GxtRoslcEoZq4BXsVoB26",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "UTh8q6q8A8nWcKcX",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "u4OOC5iKqsLL5PvFiJxx0",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "5vHGPLXaXO7wEvKW1xmXB",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "E6BKvbsKQ4NY5NWUO6QFe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "Nnvxd2WOqLWVhesKIzedo",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "oSQas33DHhkgyhZa",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "vduIu2V5MwArzdRKU6sWR",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "282LzDMYWQcD2x5P",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "MdoFpfEwQALFcvucqsvSB",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mtYykazmyYZmdXIUprpn0",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "nQtB2JGrvzWCy68tx2sRj",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p7o1i8",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "4c5niHBpA9z8BUuz",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "0wLwhn6cgC3UkhIR",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "K9vgBPLdLg2CsG9j",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCRQrB6VurpfAStv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "y8OHX2USJUdhvFvW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "xG2EBDunp2W3GzgQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Radiation Pressure and Shear Stress": {
+   "chapter": "Electromagnetic Waves",
+   "covered": true,
+   "given": "Physics · Electromagnetic Waves",
+   "find": "Light pushes — twice as hard on a mirror",
+   "sources": [
+    {
+     "n": 1,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 2,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 3,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 4,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 5,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/19.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "P_r = \\frac{I}{c} \\cos^2\\theta = u \\cos^2\\theta, \\qquad \\sigma_s = \\frac{I}{c} \\cos\\theta \\sin\\theta",
+     "label": "Radiation pressure and shear stress, perfectly absorbing surface",
+     "source": 2
+    },
+    {
+     "tex": "P_r = 2u \\cos^2\\theta = \\frac{2I}{c} \\cos^2\\theta, \\qquad \\sigma_s = 0",
+     "label": "Radiation pressure, perfectly reflecting surface",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\sigma_s",
+     "meaning": "shear stress"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle of incidence from the normal"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A photon carries $E = pc$, so the momentum flow per unit time per unit area is the Poynting vector divided by $c$. This momentum flow is numerically equal to the energy density $u$, and it has the dimensions of pressure — that equality is the whole basis of radiation-pressure calculations.",
+     "source": 1
+    },
+    {
+     "text": "For a perfectly absorbing surface at incidence angle $\\theta$, all the momentum arriving on a patch is transferred to it. The normal component of force per unit area is the radiation pressure $P_r = \\frac{I}{c}\\cos^2\\theta$, and the tangential component is the shear stress $\\sigma_s = \\frac{I}{c}\\cos\\theta\\sin\\theta$. At normal incidence the pressure is simply $I/c$ and the shear stress vanishes.",
+     "source": 2
+    },
+    {
+     "text": "For a beam of material particles the same geometry applies with the kinetic energy density in place of $u$, but the momentum carried for a given energy is double the photon value ($p = 2\\,KE/v$ for a particle, against $p = E/c$ for a photon), so both the pressure and the shear stress pick up a factor of 2.",
+     "source": 2
+    },
+    {
+     "text": "With a perfectly reflecting surface the normal component of the photons' momentum reverses, so its change is double that for a perfectly absorbing surface, while the tangential momentum is unchanged. Hence there is no shear stress on a perfect reflector, and the pressure is just double the absorbing value, $P_r = 2u\\cos^2\\theta$. For a partly reflecting surface with reflectivity $\\eta$ the pressure interpolates between the two extremes.",
+     "source": 3
+    },
+    {
+     "text": "For a wide beam falling on a hemisphere, the net force can be found without integrating: an absorbing surface feels a force that depends only on the momentum absorbed per unit time, so the hemisphere can be replaced by the disc that intercepts the same energy — its shadow. Doing the reflector case honestly by integrating cap elements with only vertical components surviving gives exactly the same result, $F = \\frac{I}{c}\\pi R^2$, for perfect absorption, perfect reflection, and even partial reflection.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A photon carries $E = pc$, so the momentum flow per unit time per unit area is the Poynting vector divided by $c$. This momentum flow is numerically equal to the energy density $u$, and it has the dimensions of pressure — that equality is the whole basis of radiation-pressure calculations.",
+     "marks": [
+      "numerically equal to the energy density $u$",
+      "dimensions of pressure"
+     ],
+     "page": 13
+    },
+    {
+     "text": "For a perfectly absorbing surface at incidence angle $\\theta$, all the momentum arriving on a patch is transferred to it. The normal component of force per unit area is the radiation pressure $P_r = \\frac{I}{c}\\cos^2\\theta$, and the tangential component is the shear stress $\\sigma_s = \\frac{I}{c}\\cos\\theta\\sin\\theta$. At normal incidence the pressure is simply $I/c$ and the shear stress vanishes.",
+     "marks": [
+      "all the momentum arriving on a patch is transferred",
+      "At normal incidence the pressure is simply $I/c$"
+     ],
+     "page": 16,
+     "figures": [
+      {
+       "src": "/diagrams/59_ELECTROMAGNETIC_WAVES_T24J1_min/p16_1.png",
+       "alt": "Notes diagram — Radiation Pressure and Shear Stress",
+       "title": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf · p.16",
+       "page": 16
+      }
+     ]
+    },
+    {
+     "text": "For a beam of material particles the same geometry applies with the kinetic energy density in place of $u$, but the momentum carried for a given energy is double the photon value ($p = 2\\,KE/v$ for a particle, against $p = E/c$ for a photon), so both the pressure and the shear stress pick up a factor of 2.",
+     "marks": [
+      "double the photon value",
+      "pick up a factor of 2"
+     ],
+     "page": 16
+    },
+    {
+     "text": "With a perfectly reflecting surface the normal component of the photons' momentum reverses, so its change is double that for a perfectly absorbing surface, while the tangential momentum is unchanged. Hence there is no shear stress on a perfect reflector, and the pressure is just double the absorbing value, $P_r = 2u\\cos^2\\theta$. For a partly reflecting surface with reflectivity $\\eta$ the pressure interpolates between the two extremes.",
+     "marks": [
+      "tangential momentum is unchanged",
+      "no shear stress on a perfect reflector"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/59_ELECTROMAGNETIC_WAVES_T24J1_min/p17_1.png",
+       "alt": "Notes diagram — Radiation Pressure and Shear Stress",
+       "title": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    },
+    {
+     "text": "For a wide beam falling on a hemisphere, the net force can be found without integrating: an absorbing surface feels a force that depends only on the momentum absorbed per unit time, so the hemisphere can be replaced by the disc that intercepts the same energy — its shadow. Doing the reflector case honestly by integrating cap elements with only vertical components surviving gives exactly the same result, $F = \\frac{I}{c}\\pi R^2$, for perfect absorption, perfect reflection, and even partial reflection.",
+     "marks": [
+      "depends only on the momentum absorbed per unit time",
+      "exactly the same result"
+     ],
+     "page": 18
+    }
+   ],
+   "callout": {
+    "title": "Hemisphere Special Case",
+    "lines": [
+     "Wide beam on a hemisphere of radius R: net force is the same for a perfectly absorbing and a perfectly reflecting surface",
+     "F = (I/c) × πR² — the projected disc area decides it"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Radiation force on a hemisphere or curved absorbing surface in a wide beam",
+     "move": "Net force depends only on momentum absorbed per unit time — replace the surface by its shadow disc: $F = \\frac{I}{c} \\times \\pi R^2$. For a reflector, integrate cap elements with $P_r = \\frac{2I}{c}\\cos^2\\theta$ and keep only the vertical components.",
+     "page": 17
+    },
+    {
+     "pattern": "Light along the body diagonal of a cube; force for absorbing and for reflecting faces",
+     "move": "Find the force on one illuminated face (normals along the edges, incidence angle from the body diagonal) and multiply by 3 by symmetry; for the reflector use the doubled normal pressure on each face.",
+     "page": 19
+    }
+   ],
+   "remember": [
+    "Normal incidence: radiation pressure is I/c on a perfect absorber but 2I/c on a perfect reflector, and a reflector has zero shear stress.",
+    "For a hemisphere the radiation force is identical for perfect absorption and perfect reflection — a special case to remember, not re-derive."
+   ],
+   "subject": "Physics",
+   "topic": "Radiation Pressure and Shear Stress",
+   "title": "Light pushes — twice as hard on a mirror",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+   "bankTopic": "Displacement Current and Properties of EM Waves",
+   "pyqs": [
+    {
+     "qid": "ml8t8nbm",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8nth",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "ml8t8phd",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrkzh21",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr196d",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnsik89i",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhvqv",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qipm5v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qitf4v",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rjs1lu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5v1y",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6srn3vo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xt2i",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvqc",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9nsib",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4ngdo",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dopns",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgdfsz5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3rg5e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpkphx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5dntd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6nvzl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflup2v",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan1vgp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxweb5k",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luy9clsu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxsz4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsw9i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29elu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nqe",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnw4zqr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpncw54",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr379ya",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsa8zxf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspc6fa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhw3w4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr9mnf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyelb09",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozyf20",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2j714",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswh6t1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxxzet",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrnazv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwty7j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25dl4z",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zrxuq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipl6gj",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547xmzx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54vu5to",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55kidqb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569d42t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56v7nwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c31uc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c4m2t",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59p8cqw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akrd1g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bc6h11",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c3zqv4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2wlzw",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i0kafr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jibjjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6knllmm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nsuzar",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6riap6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqb8ril",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsucbx4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kruly8xw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krytb7sk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktag20eg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbnruai",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte6j88r",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfojayy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth6e908",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjp2itf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpsv5d",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "22x68qbuY07XT7kjSm1klt3kd0a",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "3c4eolf0hGdecIPLjE1kmj4bxcs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "4pGMJe7sGmmXJrQfvD1kltk6r8u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "7wGYP8oBZmpaPHqp421kmlvdfre",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "BUn4ZIxEiwIbjPs3uF1klrord1l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "INnagC7ldNSMlgnAfP1kmhovr2p",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "K3jHRRzJrO3vnyrNVH1klrimo97",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "O3jI5IHglvDMs9OL6h1kmkqzygi",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "oq6jfusfmyOTHVVEz31kmhol9dz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "w6k4Dp7xKRzdYTeAkh1kmkcicua",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "zYlLM2PrkgSuI0D0J61kmkc59oz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "2fu620cxEZwIT2qKGqjgy2xukexrl14m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "B1LCvQE5DtsMKP0cLJjgy2xukf3v4mfs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EbHIkuASeOhQAXqWBI7k9k2k5f970fh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HyCaeOcNWIDUKna9s97k9k2k5l1tg9x",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZFlhDyck55AuP9tKijgy2xukfewe6if",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KtdVH1xq0D0pZMPsVKjgy2xukfxnxzld",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UOvglC2aM95pkP0b7Qjgy2xukfrunzzc",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "a1MqrQXt4uNz66BZM27k9k2k5i7uvtf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bP9cEHcrjWMrP7atGljgy2xukfaju4vh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eOSqxQ3fk1N3k8MNARjgy2xukeuuwq8h",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "khhPnOKuzztVxQ3cpjjgy2xukf14w4zh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lBP1uqrgpsW4RQjldT7k9k2k5dqw8pe",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lK7D0NhsPKaMPgSnrh7k9k2k5hgokbk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0Wbpv63JwP2DxfnRkBNk1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "1LlGm8iaXGIVASHSRiyob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4h15SmLI1oiMVNjgrcgK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "C2BB46HIaHRpRBwZuExwp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "H7wcIWefcCVwIWMeIqsoL",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OGDauNWQqHAueUxnYl6MR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P0WbmgrjOu7wPyt29yZyJ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PsPvuNusKi6XOgeKA4XQ2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TjqrGqGQBr1N4wheYCOUn",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V3bZ7JTDqq0H2lEDHj3rsa0w2w9jwzjtoa5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "amgMUaNdXU3Gg6NY7J3rsa0w2w9jx6qdavc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "eKBoT4kkGKQmAuKU4a1MH",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gJvYizNTcQVvWKiIF9I8P",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "puOt4a2DT6bNbLLn7S18hoxe66ijvznkqu6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xqMtPR5EhmDNdUJo613rsa0w2w9jx3o70xv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7QJHfUb2rbcw2ZM9",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "9rtzfmbrvwaNUyK78Dx2u",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "GxtRoslcEoZq4BXsVoB26",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "UTh8q6q8A8nWcKcX",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "u4OOC5iKqsLL5PvFiJxx0",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "5vHGPLXaXO7wEvKW1xmXB",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "E6BKvbsKQ4NY5NWUO6QFe",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "Nnvxd2WOqLWVhesKIzedo",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "oSQas33DHhkgyhZa",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "vduIu2V5MwArzdRKU6sWR",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "282LzDMYWQcD2x5P",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "MdoFpfEwQALFcvucqsvSB",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "mtYykazmyYZmdXIUprpn0",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "nQtB2JGrvzWCy68tx2sRj",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p7o1i8",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "4c5niHBpA9z8BUuz",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "0wLwhn6cgC3UkhIR",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "K9vgBPLdLg2CsG9j",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCRQrB6VurpfAStv",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "y8OHX2USJUdhvFvW",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "xG2EBDunp2W3GzgQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "The Electromagnetic Spectrum": {
+   "chapter": "Electromagnetic Waves",
+   "covered": true,
+   "given": "Physics · Electromagnetic Waves",
+   "find": "One family, divided only by how waves are made and caught",
+   "sources": [
+    {
+     "n": 1,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 3,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/21.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "There is no sharp division between one kind of wave and the next; the division is roughly based on how the waves are produced or detected. The bands of the spectrum shade into each other, so a wave near a boundary can reasonably be described either way.",
+     "source": 2
+    },
+    {
+     "text": "Visible light is only a narrow slice of this family: Maxwell's waves were shown to refract, reflect, form stationary waves, polarize, interfere and diffract exactly like visible light, and to travel at exactly the same speed $3 \\times 10^8$ m/s — visible light happens to be just another form of electromagnetic wave.",
+     "source": 1
+    },
+    {
+     "text": "The notes devote a page each to the uses of the different bands and to how each band is produced and detected — the two organising ideas of the whole spectrum section, since production and detection are what separate the bands in the first place.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "There is no sharp division between one kind of wave and the next; the division is roughly based on how the waves are produced or detected. The bands of the spectrum shade into each other, so a wave near a boundary can reasonably be described either way.",
+     "marks": [
+      "no sharp division",
+      "how the waves are produced or detected"
+     ],
+     "page": 20
+    },
+    {
+     "text": "Visible light is only a narrow slice of this family: Maxwell's waves were shown to refract, reflect, form stationary waves, polarize, interfere and diffract exactly like visible light, and to travel at exactly the same speed $3 \\times 10^8$ m/s — visible light happens to be just another form of electromagnetic wave.",
+     "marks": [
+      "visible light happens to be just another form of electromagnetic wave"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The notes devote a page each to the uses of the different bands and to how each band is produced and detected — the two organising ideas of the whole spectrum section, since production and detection are what separate the bands in the first place.",
+     "marks": [
+      "uses of the different bands",
+      "production and detection are what separate the bands"
+     ],
+     "page": 21
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "The spectrum has no sharp divisions; bands are separated roughly by how the waves are produced or detected."
+   ],
+   "subject": "Physics",
+   "topic": "The Electromagnetic Spectrum",
+   "title": "One family, divided only by how waves are made and caught",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+   "bankTopic": "EM Spectrum",
+   "pyqs": [
+    {
+     "qid": "ml98p4hq",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v42ygx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erjny",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20u5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldog4ddy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrhh4x2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6iorp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnys79e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57q65ka",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58i2ej5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p5a0dm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "MyDXxdIgrukOhwRk5V1klroi84o",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "z6QXxTMVv3AwSf32Cj1klt3ogw7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1FaB6PXo2jufHbi6fPjgy2xukf6dxkff",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "j4bezf75HbErwCQpP8jgy2xukfl2kjj2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6w6lQuuDWsYO91LpgAp50",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "WAwUW3jVZsfVH4PGnJHx0",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "H1N8OkCJzvninLLpHWFlJ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "a7xKiRv48F5oj9oH",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "k7ytCLWB74M9WShStuaww",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "9TyLi4Ad66ficdgT",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

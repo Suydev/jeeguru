@@ -1,0 +1,1810 @@
+{
+ "chapter": {
+  "chapter": "Temperature And Thermometry",
+  "covered": true,
+  "given": "Physics · Temperature And Thermometry",
+  "find": "Temperature, Scales and Thermometers",
+  "sources": [
+   {
+    "n": 1,
+    "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 6,
+    "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 7,
+    "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 8,
+    "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/8.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "T = T_m + \\left(\\frac{T_b - T_m}{l_b - l_m}\\right)(l - l_m)",
+    "label": "General two-point linear scale — temperature from any thermometric property (here column length l)",
+    "source": 2
+   },
+   {
+    "tex": "{}^\\circ\\mathrm{C} = \\left(\\frac{l - l_m}{l_b - l_m}\\right) \\times 100",
+    "label": "Celsius (centigrade) scale: ice point 0, steam point 100",
+    "source": 2
+   },
+   {
+    "tex": "{}^\\circ\\mathrm{F} = 32 + 180 \\times \\left(\\frac{l - l_m}{l_b - l_m}\\right)",
+    "label": "Fahrenheit scale: ice point 32, steam point 212",
+    "source": 2
+   },
+   {
+    "tex": "{}^\\circ\\mathrm{F} = 32 + \\frac{9}{5}\\,{}^\\circ\\mathrm{C}",
+    "label": "Fahrenheit–Celsius conversion, from eliminating the common length fraction",
+    "source": 3
+   },
+   {
+    "tex": "T({}^\\circ\\mathrm{P}) = \\left(\\frac{R - R_m}{R_b - R_m}\\right) \\times 100",
+    "label": "Resistance thermometer — temperature on the platinum scale from resistance R",
+    "source": 3
+   },
+   {
+    "tex": "T({}^\\circ\\mathrm{C}) = \\frac{P - P_m}{P_b - P_m} \\times 100",
+    "label": "Constant-volume gas thermometer — temperature from pressure P at fixed volume",
+    "source": 3
+   },
+   {
+    "tex": "T = \\frac{P}{P_{tr}} \\times 273.16\\ \\mathrm{K}",
+    "label": "Kelvin scale — zero at zero gas pressure, 273.16 at the triple point of water",
+    "source": 4
+   },
+   {
+    "tex": "R_t = R_0\\left(1 + \\alpha\\theta + \\beta\\theta^2\\right)",
+    "label": "Actual (non-linear) variation of platinum resistance with Celsius temperature θ",
+    "source": 5
+   },
+   {
+    "tex": "{}^\\circ\\mathrm{r} = \\frac{4}{5}\\,{}^\\circ\\mathrm{C}",
+    "label": "Réaumur–Celsius conversion (Réaumur: ice point 0, boiling point 80)",
+    "source": 7
+   },
+   {
+    "tex": "{}^\\circ\\mathrm{F} = 32 + {}^\\circ\\mathrm{r} \\times \\frac{9}{4}",
+    "label": "Fahrenheit–Réaumur conversion",
+    "source": 7
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "T_b",
+    "meaning": "temperature assigned at boiling (steam) point"
+   },
+   {
+    "symbol": "T_m",
+    "meaning": "temperature assigned at melting (ice) point"
+   },
+   {
+    "symbol": "l_m, l_b",
+    "meaning": "property values at the ice and steam points"
+   },
+   {
+    "symbol": "R_b",
+    "meaning": "resistance at the steam point"
+   },
+   {
+    "symbol": "R_m",
+    "meaning": "resistance at the ice point"
+   },
+   {
+    "symbol": "P_b",
+    "meaning": "pressure at the steam point"
+   },
+   {
+    "symbol": "P_m",
+    "meaning": "pressure at the ice point"
+   },
+   {
+    "symbol": "P_{tr}",
+    "meaning": "pressure at the triple point of water"
+   },
+   {
+    "symbol": "R_0",
+    "meaning": "resistance at 0 °C"
+   },
+   {
+    "symbol": "alpha, beta",
+    "meaning": "constants of the platinum wire (written α, β on the page)"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Two bodies in contact that exchange no energy at the macroscopic level are in thermal equilibrium and are at the same temperature. Temperature is in a way a measure of the average energy per degree of freedom possessed by the particles of a substance.",
+    "source": 1
+   },
+   {
+    "text": "Zeroth law: if bodies $A$ and $B$ are in thermal equilibrium, and $A$ and $C$ are also in thermal equilibrium, then $B$ and $C$ are in thermal equilibrium too. This law forms the basis of measurement of temperature — one thermometer can certify that two bodies share a temperature.",
+    "source": 1
+   },
+   {
+    "text": "A scale is built, not found: choose a property of a substance that changes monotonically on heating (mercury column length, resistance, gas pressure), note its value at two standardised states such as the melting and boiling points of water, assign values there, and make a linear fit between temperature and the property. The definition is completely arbitrary — the property and the assigned values are free choices.",
+    "source": 1
+   },
+   {
+    "text": "Two thermometers forced to agree at the ice point and steam point still disagree at all other temperatures, because different monotonic functions between the same starting and end points may have different shapes. A reading therefore belongs to its own scale — the notes insist on the word \"platinum scale\" for a platinum thermometer's reading.",
+    "source": 5
+   },
+   {
+    "text": "Temperature cannot fall indefinitely: if the molecules of a gas stopped colliding with the walls, its pressure would be zero, and setting $P = 0$ in the gas-thermometer formula gives about $-273.16^\\circ\\mathrm{C}$. Temperatures below this cannot exist — it is the theoretically minimum achievable temperature, and the zero of the Kelvin scale.",
+    "source": 4
+   }
+  ],
+  "core": [
+   {
+    "text": "Two bodies in contact that exchange no energy at the macroscopic level are in thermal equilibrium and are at the same temperature. Temperature is in a way a measure of the average energy per degree of freedom possessed by the particles of a substance.",
+    "marks": [
+     "thermal equilibrium",
+     "energy per degree of freedom"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Zeroth law: if bodies $A$ and $B$ are in thermal equilibrium, and $A$ and $C$ are also in thermal equilibrium, then $B$ and $C$ are in thermal equilibrium too. This law forms the basis of measurement of temperature — one thermometer can certify that two bodies share a temperature.",
+    "marks": [
+     "Zeroth law",
+     "basis of measurement of temperature"
+    ],
+    "page": 1
+   },
+   {
+    "text": "A scale is built, not found: choose a property of a substance that changes monotonically on heating (mercury column length, resistance, gas pressure), note its value at two standardised states such as the melting and boiling points of water, assign values there, and make a linear fit between temperature and the property. The definition is completely arbitrary — the property and the assigned values are free choices.",
+    "marks": [
+     "changes monotonically",
+     "completely arbitrary"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Two thermometers forced to agree at the ice point and steam point still disagree at all other temperatures, because different monotonic functions between the same starting and end points may have different shapes. A reading therefore belongs to its own scale — the notes insist on the word \"platinum scale\" for a platinum thermometer's reading.",
+    "marks": [
+     "still disagree",
+     "platinum scale"
+    ],
+    "page": 5
+   },
+   {
+    "text": "Temperature cannot fall indefinitely: if the molecules of a gas stopped colliding with the walls, its pressure would be zero, and setting $P = 0$ in the gas-thermometer formula gives about $-273.16^\\circ\\mathrm{C}$. Temperatures below this cannot exist — it is the theoretically minimum achievable temperature, and the zero of the Kelvin scale.",
+    "marks": [
+     "minimum achievable temperature",
+     "Kelvin scale"
+    ],
+    "page": 4
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Ice point and steam point can be made to match on every thermometer.",
+    "In between, each property curves its own way — platinum and mercury thermometers disagree in general, even though they agree at both fixed points."
+   ],
+   "title": "Agree Only at the Fixed Points"
+  },
+  "patterns": [
+   {
+    "pattern": "Constant-volume thermometer: pressures given at 0 °C, 100 °C and at an unknown temperature",
+    "move": "Put pressure in place of length in the general two-point formula: $T = 0 + \\frac{P - P_m}{P_b - P_m} \\times 100$ — the notes get $17.6^\\circ\\mathrm{C}$.",
+    "page": 4
+   },
+   {
+    "pattern": "Resistance thermometer: resistances at ice point, steam point and a third state (boiling point of sulphur)",
+    "move": "Same linear formula with $R$ as the property: $T = \\frac{R - R_m}{R_b - R_m} \\times 100$ gives $400^\\circ$ — and the answer must be quoted on the platinum scale.",
+    "page": 5
+   },
+   {
+    "pattern": "True resistance law is quadratic, $R_t = R_0(1 + \\alpha\\theta + \\beta\\theta^2)$, but the thermometer is read on its linear scale at a bath of 50 °C",
+    "move": "Compute $R_m$, $R_b$ and $R$ at $\\theta = 50$ from the quadratic law, then feed them into the linear platinum formula — the reading comes out $50.4^\\circ\\mathrm{P}$, not 50.",
+    "page": 6
+   },
+   {
+    "pattern": "Convert between two named scales (Réaumur ↔ Celsius, Fahrenheit ↔ Réaumur)",
+    "move": "Write each scale as its fixed-point value plus the same fraction $\\frac{l - l_m}{l_b - l_m}$ times its range, then eliminate the fraction between the two equations.",
+    "page": 7
+   },
+   {
+    "pattern": "At what temperature do two scales read the same numerical value? (Réaumur vs Fahrenheit; arbitrary scales X and Y with given ice/boiling points)",
+    "move": "Build the conversion between the scales by eliminating the property fraction, set both readings equal to $x$, and solve — e.g. $-25.6^\\circ\\mathrm{F} = -25.6^\\circ\\mathrm{r}$, and $60^\\circ\\mathrm{X} = 60^\\circ\\mathrm{Y}$ for the arbitrary pair.",
+    "page": 7
+   },
+   {
+    "pattern": "Two absolute scales X and Y define the triple point of water as 300 °X and 450 °Y — relate $T_X$ and $T_Y$",
+    "move": "On an absolute scale temperature is proportional to $P/P_{tr}$ times the triple-point value, so the readings stand in the ratio of the triple-point values: ${}^\\circ\\mathrm{X} = \\frac{2}{3}\\,{}^\\circ\\mathrm{Y}$.",
+    "page": 8
+   }
+  ],
+  "remember": [
+   "Matching ice and steam points does NOT make two thermometers agree elsewhere — different properties curve differently between the fixed points.",
+   "Always name the scale of a non-standard thermometer's reading (e.g. 400° on the platinum scale, 50.4 °P) — it is not a Celsius value.",
+   "No temperature below $-273.16^\\circ\\mathrm{C}$ can exist; absolute zero is where an ideal gas would exert zero pressure.",
+   "Fahrenheit conversions carry the +32 offset from its ice point — dropping it is the standard conversion error.",
+   "Every scale conversion in this chapter is one move: write both scales with the same property fraction and eliminate it."
+  ],
+  "subject": "Physics",
+  "topic": "Temperature Scales and Thermometers",
+  "title": "Temperature, Scales and Thermometers",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Thermal Equilibrium and the Zeroth Law",
+    "title": "Same temperature means no net energy exchange",
+    "counts": {
+     "core": 3,
+     "formulas": 0,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 35
+   },
+   {
+    "name": "Defining a Temperature Scale",
+    "title": "A scale is built, not found: two fixed points and a straight line",
+    "counts": {
+     "core": 3,
+     "formulas": 4,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 29
+   },
+   {
+    "name": "Resistance and Constant-Volume Gas Thermometers",
+    "title": "Two workhorse thermometers — and why their readings carry the scale's name",
+    "counts": {
+     "core": 4,
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 2
+    },
+    "pyqCount": 29
+   },
+   {
+    "name": "Absolute Zero and the Kelvin Scale",
+    "title": "Zero pressure of an ideal gas fixes nature's own zero",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 29
+   },
+   {
+    "name": "Converting Between Scales and Equal Readings",
+    "title": "Every conversion is one move: eliminate the property fraction",
+    "counts": {
+     "core": 3,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 29
+   }
+  ]
+ },
+ "topics": {
+  "Thermal Equilibrium and the Zeroth Law": {
+   "chapter": "Temperature And Thermometry",
+   "covered": true,
+   "given": "Physics · Temperature And Thermometry",
+   "find": "Same temperature means no net energy exchange",
+   "sources": [
+    {
+     "n": 1,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/1.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Two bodies in contact that exchange no energy at the macroscopic level are in thermal equilibrium and are at the same temperature. Temperature is in a way a measure of the average energy per degree of freedom possessed by the particles of a substance: a hotter body has more energy per degree of freedom than a colder one, and the two keep exchanging energy until the energy per degree of freedom is equalised.",
+     "source": 1
+    },
+    {
+     "text": "Zeroth law: if bodies $A$ and $B$ are in thermal equilibrium, and $A$ and $C$ are also in thermal equilibrium, then $B$ and $C$ are in thermal equilibrium too. This law forms the basis of measurement of temperature — one thermometer can certify that two bodies share a temperature.",
+     "source": 1
+    },
+    {
+     "text": "The thermometer itself is an application of the zeroth law: if the length of a mercury column is the same when the thermometer is kept in contact with two different bodies, then those two bodies must be at the same temperature, because each is separately in equilibrium with the thermometer.",
+     "source": 1
+    }
+   ],
+   "core": [
+    {
+     "text": "Two bodies in contact that exchange no energy at the macroscopic level are in thermal equilibrium and are at the same temperature. Temperature is in a way a measure of the average energy per degree of freedom possessed by the particles of a substance: a hotter body has more energy per degree of freedom than a colder one, and the two keep exchanging energy until the energy per degree of freedom is equalised.",
+     "marks": [
+      "thermal equilibrium",
+      "energy per degree of freedom"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Zeroth law: if bodies $A$ and $B$ are in thermal equilibrium, and $A$ and $C$ are also in thermal equilibrium, then $B$ and $C$ are in thermal equilibrium too. This law forms the basis of measurement of temperature — one thermometer can certify that two bodies share a temperature.",
+     "marks": [
+      "Zeroth law",
+      "basis of measurement of temperature"
+     ],
+     "page": 1
+    },
+    {
+     "text": "The thermometer itself is an application of the zeroth law: if the length of a mercury column is the same when the thermometer is kept in contact with two different bodies, then those two bodies must be at the same temperature, because each is separately in equilibrium with the thermometer.",
+     "marks": [
+      "same temperature"
+     ],
+     "page": 1
+    }
+   ],
+   "callout": {
+    "title": "Why a Thermometer Works at All",
+    "lines": [
+     "The zeroth law is what lets one small instrument compare two bodies it never brings together.",
+     "Equal thermometer reading with each body separately forces the two bodies to be in equilibrium with each other."
+    ]
+   },
+   "patterns": [],
+   "remember": [
+    "Thermal equilibrium is about zero net macroscopic energy exchange, not about the two bodies having equal total energy — a small hot body and a large cold body can be in equilibrium only when their temperatures match."
+   ],
+   "subject": "Physics",
+   "topic": "Thermal Equilibrium and the Zeroth Law",
+   "title": "Same temperature means no net energy exchange",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+   "bankTopic": "Zeroth and First Law of Thermodynamics",
+   "pyqs": [
+    {
+     "qid": "mnrrh22a",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mnswhx4b",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5pbd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurdj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mawph1uk",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpmdsvk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldso98ll",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgux5x4q",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrk9lj",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24e1qg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipoo3i",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55k0pa7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntrlhg",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktabqj29",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3L4Q827tOxhWqGHdNu1kmhod4hp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "R0fjEpIjLlBYS4EGun1klunkp9k",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "yPFnNl9HyCTpiXAvGE1klryterv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "wJDE8sSU01TMh8SGDyjgy2xukf6jdpsi",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0Otom2zDGN8dI3K4V618hoxe66ijvzmyznh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "S6LMZmds9WoEyNaGUt3ux",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "XxHabjszhMGgkvqJRC3rsa0w2w9jx3nw01t",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "y19eEzWDrACMhzqjoTBQB",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "683rpjMXhDLouRJw",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "P9Fouq9mZEjw6rnL",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jkt82",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "3YZYD3TTq3QaD6mB",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "fcs8i3JM6xyXAx18",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "PmDqYapGVC61Vaxd",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "hdE5LHQQ2DFLO5q2",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lge08wvy",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "GVbxj9WNrUvCGbJM",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "seRcS8mEhAdmW7ja",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "Jmxp9s6IgC7sI2V0",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "RLq4YosFZvKtBtcC",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "VbcbsEYA92IvPgf7",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Defining a Temperature Scale": {
+   "chapter": "Temperature And Thermometry",
+   "covered": true,
+   "given": "Physics · Temperature And Thermometry",
+   "find": "A scale is built, not found: two fixed points and a straight line",
+   "sources": [
+    {
+     "n": 1,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/3.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "T = T_m + \\left(\\frac{T_b - T_m}{l_b - l_m}\\right)(l - l_m)",
+     "label": "General two-point linear scale — temperature from any thermometric property (here column length l)",
+     "source": 2
+    },
+    {
+     "tex": "{}^\\circ\\mathrm{C} = \\left(\\frac{l - l_m}{l_b - l_m}\\right) \\times 100",
+     "label": "Celsius (centigrade) scale: ice point 0, steam point 100",
+     "source": 2
+    },
+    {
+     "tex": "{}^\\circ\\mathrm{F} = 32 + 180 \\times \\left(\\frac{l - l_m}{l_b - l_m}\\right)",
+     "label": "Fahrenheit scale: ice point 32, steam point 212",
+     "source": 2
+    },
+    {
+     "tex": "{}^\\circ\\mathrm{F} = 32 + \\frac{9}{5}\\,{}^\\circ\\mathrm{C}",
+     "label": "Fahrenheit–Celsius conversion, from eliminating the common length fraction",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "T_b",
+     "meaning": "temperature assigned at boiling (steam) point"
+    },
+    {
+     "symbol": "T_m",
+     "meaning": "temperature assigned at melting (ice) point"
+    },
+    {
+     "symbol": "l_m, l_b",
+     "meaning": "property values at the ice and steam points"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A scale is built, not found: choose a property of a substance that changes monotonically on heating (mercury column length, resistance, gas pressure), note its value at two standardised states such as the melting and boiling points of water, assign values there, and make a linear fit between temperature and the property. The definition is completely arbitrary — the property and the assigned values are free choices.",
+     "source": 1
+    },
+    {
+     "text": "With the column length $l_m$ at the ice point assigned $T_m$ and $l_b$ at the steam point assigned $T_b$, every other temperature is read off the straight line through the two points $(l_m, T_m)$ and $(l_b, T_b)$. The Celsius scale assigns 0 and 100 to these points; the Fahrenheit scale assigns 32 and 212, which is why its formula carries both a different range (180) and the +32 offset.",
+     "source": 2
+    },
+    {
+     "text": "The same construction works for any property: replace the length $l$ by resistance $R$ or by gas pressure $P$ and the identical two-point formula gives the temperature on that property's scale. Nothing in the construction prefers one property over another.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "A scale is built, not found: choose a property of a substance that changes monotonically on heating (mercury column length, resistance, gas pressure), note its value at two standardised states such as the melting and boiling points of water, assign values there, and make a linear fit between temperature and the property. The definition is completely arbitrary — the property and the assigned values are free choices.",
+     "marks": [
+      "changes monotonically",
+      "completely arbitrary"
+     ],
+     "page": 1
+    },
+    {
+     "text": "With the column length $l_m$ at the ice point assigned $T_m$ and $l_b$ at the steam point assigned $T_b$, every other temperature is read off the straight line through the two points $(l_m, T_m)$ and $(l_b, T_b)$. The Celsius scale assigns 0 and 100 to these points; the Fahrenheit scale assigns 32 and 212, which is why its formula carries both a different range (180) and the +32 offset.",
+     "marks": [
+      "straight line"
+     ],
+     "page": 2
+    },
+    {
+     "text": "The same construction works for any property: replace the length $l$ by resistance $R$ or by gas pressure $P$ and the identical two-point formula gives the temperature on that property's scale. Nothing in the construction prefers one property over another.",
+     "marks": [
+      "any property"
+     ],
+     "page": 2
+    }
+   ],
+   "callout": {
+    "title": "One Formula Behind Every Scale",
+    "lines": [
+     "$T = T_m + \\dfrac{T_b - T_m}{l_b - l_m}(l - l_m)$ — every named scale is this line with different numbers plugged in.",
+     "Celsius: $T_m = 0$, $T_b = 100$. Fahrenheit: $T_m = 32$, $T_b = 212$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Convert between Celsius and Fahrenheit, or find where a conversion formula comes from",
+     "move": "Write each scale as its fixed-point value plus the same fraction $\\frac{l - l_m}{l_b - l_m}$ times its range, then eliminate the fraction between the two equations.",
+     "page": 3
+    }
+   ],
+   "remember": [
+    "Fahrenheit conversions carry the +32 offset from its ice point — dropping it is the standard conversion error.",
+    "The two fixed points and the linear fit are choices, not facts of nature — a different property or different assigned values gives a different, equally valid scale."
+   ],
+   "subject": "Physics",
+   "topic": "Defining a Temperature Scale",
+   "title": "A scale is built, not found: two fixed points and a straight line",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+   "bankTopic": "Thermometry and Thermal Expansion",
+   "pyqs": [
+    {
+     "qid": "m6v43dgv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut77",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxt1h",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtypeq4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeykd2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguxgj70",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyran38",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw3hus",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54ukkoa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59m1icq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dzyev1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsxywxj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "6fCurmHX8XxbNl9yVO1kmipketj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JisOssqBPNfh4cC2bO1klrxlnfl",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "nOINpzjUPZIIlg9XAV1klrhg8al",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "QZOG01f63XnOZPoM2vjgy2xukfl319dk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uj2YyPhGGVg1OVm5Yi7k9k2k5duluhl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "yyC60k4DnxkwfO9w1xjgy2xukexrvjsd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "D3NcFbtZorNToyDMnYLtC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "F0SevcTd4K0G7oXKPhPGI",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xixUBcsElOF06DLf7WOnG",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OQw0DGU5ITOsOm5I",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "PkfQ4yGV8oKsws68z31oe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCMGKOq1PZGleFvceyXci",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "6YFVwjLK0Brr3s1U",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "MJHAY2QMC17AIT7U",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "cE2dTyqEJkwu2BREMOFsV",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "8JDX8fI8MpvmmvRm",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "N1h7rsvq6Fvk1DqP",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    }
+   ]
+  },
+  "Resistance and Constant-Volume Gas Thermometers": {
+   "chapter": "Temperature And Thermometry",
+   "covered": true,
+   "given": "Physics · Temperature And Thermometry",
+   "find": "Two workhorse thermometers — and why their readings carry the scale's name",
+   "sources": [
+    {
+     "n": 1,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 4,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/6.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "T({}^\\circ\\mathrm{P}) = \\left(\\frac{R - R_m}{R_b - R_m}\\right) \\times 100",
+     "label": "Resistance thermometer — temperature on the platinum scale from resistance R",
+     "source": 1
+    },
+    {
+     "tex": "T({}^\\circ\\mathrm{C}) = \\frac{P - P_m}{P_b - P_m} \\times 100",
+     "label": "Constant-volume gas thermometer — temperature from pressure P at fixed volume",
+     "source": 1
+    },
+    {
+     "tex": "R_t = R_0\\left(1 + \\alpha\\theta + \\beta\\theta^2\\right)",
+     "label": "Actual (non-linear) variation of platinum resistance with Celsius temperature θ",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "R_b",
+     "meaning": "resistance at the steam point"
+    },
+    {
+     "symbol": "R_m",
+     "meaning": "resistance at the ice point"
+    },
+    {
+     "symbol": "P_b",
+     "meaning": "pressure at the steam point"
+    },
+    {
+     "symbol": "P_m",
+     "meaning": "pressure at the ice point"
+    },
+    {
+     "symbol": "R_0",
+     "meaning": "resistance at 0 °C"
+    },
+    {
+     "symbol": "alpha, beta",
+     "meaning": "constants of the platinum wire (written α, β on the page)"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A resistance thermometer uses the fact that the electrical resistance of a metal changes with temperature: measure the wire's resistance at $0^\\circ\\mathrm{C}$ and at $100^\\circ\\mathrm{C}$, fit a straight line between the two points, and read any other temperature from the resistance on that line.",
+     "source": 1
+    },
+    {
+     "text": "A constant-volume gas thermometer uses the pressure of a gas, which increases on heating when the volume is held fixed — the volume is maintained constant by adjusting the mercury level in a tube as the pressure tries to change. Temperature is then read from pressure by the same two-point linear formula.",
+     "source": 1
+    },
+    {
+     "text": "Two thermometers forced to agree at the ice point and steam point still disagree at all other temperatures, because different monotonic functions between the same starting and end points may have different shapes. A reading therefore belongs to its own scale — the notes insist on the word \"platinum scale\" for a platinum thermometer's reading.",
+     "source": 3
+    },
+    {
+     "text": "The disagreement is not a rounding error: platinum's resistance actually follows a quadratic law in the true Celsius temperature, so when its values at 0, 50 and $100^\\circ\\mathrm{C}$ are fed into the linear platinum formula, a bath truly at $50^\\circ\\mathrm{C}$ reads $50.4^\\circ\\mathrm{P}$ — close to, but not equal to, the mercury reading.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A resistance thermometer uses the fact that the electrical resistance of a metal changes with temperature: measure the wire's resistance at $0^\\circ\\mathrm{C}$ and at $100^\\circ\\mathrm{C}$, fit a straight line between the two points, and read any other temperature from the resistance on that line.",
+     "marks": [
+      "resistance of a metal changes with temperature"
+     ],
+     "page": 3
+    },
+    {
+     "text": "A constant-volume gas thermometer uses the pressure of a gas, which increases on heating when the volume is held fixed — the volume is maintained constant by adjusting the mercury level in a tube as the pressure tries to change. Temperature is then read from pressure by the same two-point linear formula.",
+     "marks": [
+      "volume is maintained constant"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/33_TEMPERATURE_AND_THERMOMETRY_NOTES_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Resistance and Constant-Volume Gas Thermometers",
+       "title": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "Two thermometers forced to agree at the ice point and steam point still disagree at all other temperatures, because different monotonic functions between the same starting and end points may have different shapes. A reading therefore belongs to its own scale — the notes insist on the word \"platinum scale\" for a platinum thermometer's reading.",
+     "marks": [
+      "still disagree",
+      "platinum scale"
+     ],
+     "page": 5
+    },
+    {
+     "text": "The disagreement is not a rounding error: platinum's resistance actually follows a quadratic law in the true Celsius temperature, so when its values at 0, 50 and $100^\\circ\\mathrm{C}$ are fed into the linear platinum formula, a bath truly at $50^\\circ\\mathrm{C}$ reads $50.4^\\circ\\mathrm{P}$ — close to, but not equal to, the mercury reading.",
+     "marks": [
+      "quadratic law"
+     ],
+     "page": 6
+    }
+   ],
+   "callout": {
+    "title": "Agree Only at the Fixed Points",
+    "lines": [
+     "Ice point and steam point can be made to match on every thermometer.",
+     "In between, each property curves its own way — platinum and mercury thermometers disagree in general, even though they agree at both fixed points."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Constant-volume thermometer: pressures given at 0 °C, 100 °C and at an unknown temperature",
+     "move": "Put pressure in place of length in the general two-point formula: $T = 0 + \\frac{P - P_m}{P_b - P_m} \\times 100$ — the notes get $17.6^\\circ\\mathrm{C}$.",
+     "page": 4
+    },
+    {
+     "pattern": "Resistance thermometer: resistances at ice point, steam point and a third state (boiling point of sulphur)",
+     "move": "Same linear formula with $R$ as the property: $T = \\frac{R - R_m}{R_b - R_m} \\times 100$ gives $400^\\circ$ — and the answer must be quoted on the platinum scale.",
+     "page": 5
+    },
+    {
+     "pattern": "True resistance law is quadratic, $R_t = R_0(1 + \\alpha\\theta + \\beta\\theta^2)$, but the thermometer is read on its linear scale at a bath of 50 °C",
+     "move": "Compute $R_m$, $R_b$ and $R$ at $\\theta = 50$ from the quadratic law, then feed them into the linear platinum formula — the reading comes out $50.4^\\circ\\mathrm{P}$, not 50.",
+     "page": 6
+    }
+   ],
+   "remember": [
+    "Matching ice and steam points does NOT make two thermometers agree elsewhere — different properties curve differently between the fixed points.",
+    "Always name the scale of a non-standard thermometer's reading (e.g. 400° on the platinum scale, 50.4 °P) — it is not a Celsius value."
+   ],
+   "subject": "Physics",
+   "topic": "Resistance and Constant-Volume Gas Thermometers",
+   "title": "Two workhorse thermometers — and why their readings carry the scale's name",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+   "bankTopic": "Thermometry and Thermal Expansion",
+   "pyqs": [
+    {
+     "qid": "m6v43dgv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut77",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxt1h",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtypeq4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeykd2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguxgj70",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyran38",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw3hus",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54ukkoa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59m1icq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dzyev1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsxywxj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "6fCurmHX8XxbNl9yVO1kmipketj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JisOssqBPNfh4cC2bO1klrxlnfl",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "nOINpzjUPZIIlg9XAV1klrhg8al",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "QZOG01f63XnOZPoM2vjgy2xukfl319dk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uj2YyPhGGVg1OVm5Yi7k9k2k5duluhl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "yyC60k4DnxkwfO9w1xjgy2xukexrvjsd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "D3NcFbtZorNToyDMnYLtC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "F0SevcTd4K0G7oXKPhPGI",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xixUBcsElOF06DLf7WOnG",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OQw0DGU5ITOsOm5I",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "PkfQ4yGV8oKsws68z31oe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCMGKOq1PZGleFvceyXci",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "6YFVwjLK0Brr3s1U",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "MJHAY2QMC17AIT7U",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "cE2dTyqEJkwu2BREMOFsV",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "8JDX8fI8MpvmmvRm",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "N1h7rsvq6Fvk1DqP",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    }
+   ]
+  },
+  "Absolute Zero and the Kelvin Scale": {
+   "chapter": "Temperature And Thermometry",
+   "covered": true,
+   "given": "Physics · Temperature And Thermometry",
+   "find": "Zero pressure of an ideal gas fixes nature's own zero",
+   "sources": [
+    {
+     "n": 1,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/8.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "T = \\frac{P}{P_{tr}} \\times 273.16\\ \\mathrm{K}",
+     "label": "Kelvin scale — zero at zero gas pressure, 273.16 at the triple point of water",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "P_{tr}",
+     "meaning": "pressure at the triple point of water"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Temperature cannot fall indefinitely: if the molecules of a gas stopped colliding with the walls, its pressure would be zero, and setting $P = 0$ in the gas-thermometer formula gives about $-273.16^\\circ\\mathrm{C}$. Temperatures below this cannot exist — it is the theoretically minimum achievable temperature, and the zero of the Kelvin scale.",
+     "source": 1
+    },
+    {
+     "text": "The Kelvin scale is built from two data points of its own: zero is assigned to the state where an ideal gas exerts no pressure, and 273.16 is assigned to the triple point of water. Temperature on this scale is then simply proportional to the gas pressure measured at constant volume, $T = (P/P_{tr}) \\times 273.16\\ \\mathrm{K}$.",
+     "source": 1
+    },
+    {
+     "text": "An absolute scale is one which reads numerically zero at $0\\ \\mathrm{K}$, when the gas pressure is zero. Any two absolute scales are therefore related by a pure ratio: each reading is the triple-point value of its own scale times the same fraction $P/P_{tr}$.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Temperature cannot fall indefinitely: if the molecules of a gas stopped colliding with the walls, its pressure would be zero, and setting $P = 0$ in the gas-thermometer formula gives about $-273.16^\\circ\\mathrm{C}$. Temperatures below this cannot exist — it is the theoretically minimum achievable temperature, and the zero of the Kelvin scale.",
+     "marks": [
+      "minimum achievable temperature",
+      "Kelvin scale"
+     ],
+     "page": 4
+    },
+    {
+     "text": "The Kelvin scale is built from two data points of its own: zero is assigned to the state where an ideal gas exerts no pressure, and 273.16 is assigned to the triple point of water. Temperature on this scale is then simply proportional to the gas pressure measured at constant volume, $T = (P/P_{tr}) \\times 273.16\\ \\mathrm{K}$.",
+     "marks": [
+      "triple point of water",
+      "proportional to the gas pressure"
+     ],
+     "page": 4
+    },
+    {
+     "text": "An absolute scale is one which reads numerically zero at $0\\ \\mathrm{K}$, when the gas pressure is zero. Any two absolute scales are therefore related by a pure ratio: each reading is the triple-point value of its own scale times the same fraction $P/P_{tr}$.",
+     "marks": [
+      "absolute scale"
+     ],
+     "page": 8
+    }
+   ],
+   "callout": {
+    "title": "Why Kelvin Needs No Ice or Steam Points",
+    "lines": [
+     "Its zero is fixed by physics (zero pressure), not by a chosen substance state.",
+     "Only one more point — the triple point of water at 273.16 — is needed to fix the size of the kelvin."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Two absolute scales X and Y define the triple point of water as 300 °X and 450 °Y — relate $T_X$ and $T_Y$",
+     "move": "On an absolute scale temperature is proportional to $P/P_{tr}$ times the triple-point value, so the readings stand in the ratio of the triple-point values: ${}^\\circ\\mathrm{X} = \\frac{2}{3}\\,{}^\\circ\\mathrm{Y}$.",
+     "page": 8
+    }
+   ],
+   "remember": [
+    "No temperature below $-273.16^\\circ\\mathrm{C}$ can exist; absolute zero is where an ideal gas would exert zero pressure.",
+    "On an absolute scale, converting between two such scales needs no offset — only the ratio of their triple-point values."
+   ],
+   "subject": "Physics",
+   "topic": "Absolute Zero and the Kelvin Scale",
+   "title": "Zero pressure of an ideal gas fixes nature's own zero",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+   "bankTopic": "Thermometry and Thermal Expansion",
+   "pyqs": [
+    {
+     "qid": "m6v43dgv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut77",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxt1h",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtypeq4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeykd2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguxgj70",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyran38",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw3hus",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54ukkoa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59m1icq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dzyev1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsxywxj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "6fCurmHX8XxbNl9yVO1kmipketj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JisOssqBPNfh4cC2bO1klrxlnfl",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "nOINpzjUPZIIlg9XAV1klrhg8al",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "QZOG01f63XnOZPoM2vjgy2xukfl319dk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uj2YyPhGGVg1OVm5Yi7k9k2k5duluhl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "yyC60k4DnxkwfO9w1xjgy2xukexrvjsd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "D3NcFbtZorNToyDMnYLtC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "F0SevcTd4K0G7oXKPhPGI",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xixUBcsElOF06DLf7WOnG",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OQw0DGU5ITOsOm5I",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "PkfQ4yGV8oKsws68z31oe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCMGKOq1PZGleFvceyXci",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "6YFVwjLK0Brr3s1U",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "MJHAY2QMC17AIT7U",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "cE2dTyqEJkwu2BREMOFsV",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "8JDX8fI8MpvmmvRm",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "N1h7rsvq6Fvk1DqP",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    }
+   ]
+  },
+  "Converting Between Scales and Equal Readings": {
+   "chapter": "Temperature And Thermometry",
+   "covered": true,
+   "given": "Physics · Temperature And Thermometry",
+   "find": "Every conversion is one move: eliminate the property fraction",
+   "sources": [
+    {
+     "n": 1,
+     "file": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/33%20TEMPERATURE%20AND%20THERMOMETRY%20NOTES%20T24J1-min.pdf/7.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "{}^\\circ\\mathrm{r} = \\frac{4}{5}\\,{}^\\circ\\mathrm{C}",
+     "label": "Réaumur–Celsius conversion (Réaumur: ice point 0, boiling point 80)",
+     "source": 1
+    },
+    {
+     "tex": "{}^\\circ\\mathrm{F} = 32 + {}^\\circ\\mathrm{r} \\times \\frac{9}{4}",
+     "label": "Fahrenheit–Réaumur conversion",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The Réaumur scale takes the ice point as 0 and the boiling point as 80. Writing both Réaumur and Celsius as the same property fraction times their ranges (80 and 100) and eliminating the fraction gives ${}^\\circ\\mathrm{r} = \\frac{4}{5}\\,{}^\\circ\\mathrm{C}$ — the conversion factor is just the ratio of the two ranges when both scales share the same zero.",
+     "source": 1
+    },
+    {
+     "text": "When the zeros differ, an offset survives the elimination: between Fahrenheit and Réaumur the same elimination gives ${}^\\circ\\mathrm{F} = 32 + {}^\\circ\\mathrm{r} \\times \\frac{9}{4}$, the 32 being Fahrenheit's ice-point value. The method never changes — only the fixed-point numbers do.",
+     "source": 1
+    },
+    {
+     "text": "To find where two scales read the same number, build the conversion between them, set both readings equal to the same unknown $x$, and solve. The notes work this for Réaumur against Fahrenheit, getting $-25.6^\\circ\\mathrm{F} = -25.6^\\circ\\mathrm{r}$, and for two arbitrary scales X and Y with given ice and boiling points, getting $60^\\circ\\mathrm{X} = 60^\\circ\\mathrm{Y}$.",
+     "source": 1
+    }
+   ],
+   "core": [
+    {
+     "text": "The Réaumur scale takes the ice point as 0 and the boiling point as 80. Writing both Réaumur and Celsius as the same property fraction times their ranges (80 and 100) and eliminating the fraction gives ${}^\\circ\\mathrm{r} = \\frac{4}{5}\\,{}^\\circ\\mathrm{C}$ — the conversion factor is just the ratio of the two ranges when both scales share the same zero.",
+     "marks": [
+      "Réaumur scale",
+      "ratio of the two ranges"
+     ],
+     "page": 7
+    },
+    {
+     "text": "When the zeros differ, an offset survives the elimination: between Fahrenheit and Réaumur the same elimination gives ${}^\\circ\\mathrm{F} = 32 + {}^\\circ\\mathrm{r} \\times \\frac{9}{4}$, the 32 being Fahrenheit's ice-point value. The method never changes — only the fixed-point numbers do.",
+     "marks": [
+      "offset survives"
+     ],
+     "page": 7
+    },
+    {
+     "text": "To find where two scales read the same number, build the conversion between them, set both readings equal to the same unknown $x$, and solve. The notes work this for Réaumur against Fahrenheit, getting $-25.6^\\circ\\mathrm{F} = -25.6^\\circ\\mathrm{r}$, and for two arbitrary scales X and Y with given ice and boiling points, getting $60^\\circ\\mathrm{X} = 60^\\circ\\mathrm{Y}$.",
+     "marks": [
+      "read the same number"
+     ],
+     "page": 7
+    }
+   ],
+   "callout": {
+    "title": "The One Move",
+    "lines": [
+     "Write both scales with the same fraction $\\frac{l - l_m}{l_b - l_m}$.",
+     "Eliminate the fraction — what remains is the conversion formula, offsets included automatically."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Convert between two named scales (Réaumur ↔ Celsius, Fahrenheit ↔ Réaumur)",
+     "move": "Write each scale as its fixed-point value plus the same fraction $\\frac{l - l_m}{l_b - l_m}$ times its range, then eliminate the fraction between the two equations.",
+     "page": 7
+    },
+    {
+     "pattern": "At what temperature do two scales read the same numerical value? (Réaumur vs Fahrenheit; arbitrary scales X and Y with given ice/boiling points)",
+     "move": "Build the conversion between the scales by eliminating the property fraction, set both readings equal to $x$, and solve — e.g. $-25.6^\\circ\\mathrm{F} = -25.6^\\circ\\mathrm{r}$, and $60^\\circ\\mathrm{X} = 60^\\circ\\mathrm{Y}$ for the arbitrary pair.",
+     "page": 7
+    }
+   ],
+   "remember": [
+    "Every scale conversion in this chapter is one move: write both scales with the same property fraction and eliminate it.",
+    "If the two scales share the same ice point, the conversion is a pure ratio of ranges; if not, expect an additive offset like Fahrenheit's 32."
+   ],
+   "subject": "Physics",
+   "topic": "Converting Between Scales and Equal Readings",
+   "title": "Every conversion is one move: eliminate the property fraction",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
+   "bankTopic": "Thermometry and Thermal Expansion",
+   "pyqs": [
+    {
+     "qid": "m6v43dgv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut77",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxt1h",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtypeq4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeykd2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguxgj70",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyran38",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldqw3hus",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l54ukkoa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59m1icq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dzyev1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krsxywxj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "6fCurmHX8XxbNl9yVO1kmipketj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JisOssqBPNfh4cC2bO1klrxlnfl",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "nOINpzjUPZIIlg9XAV1klrhg8al",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "QZOG01f63XnOZPoM2vjgy2xukfl319dk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uj2YyPhGGVg1OVm5Yi7k9k2k5duluhl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "yyC60k4DnxkwfO9w1xjgy2xukexrvjsd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "D3NcFbtZorNToyDMnYLtC",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "F0SevcTd4K0G7oXKPhPGI",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xixUBcsElOF06DLf7WOnG",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OQw0DGU5ITOsOm5I",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "PkfQ4yGV8oKsws68z31oe",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "jCMGKOq1PZGleFvceyXci",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "6YFVwjLK0Brr3s1U",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "MJHAY2QMC17AIT7U",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "cE2dTyqEJkwu2BREMOFsV",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "8JDX8fI8MpvmmvRm",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "N1h7rsvq6Fvk1DqP",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    }
+   ]
+  }
+ }
+}

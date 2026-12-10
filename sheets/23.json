@@ -1,0 +1,4493 @@
+{
+ "chapter": {
+  "chapter": "Fluid Dynamics",
+  "covered": true,
+  "given": "Physics · Fluid Dynamics",
+  "find": "Bernoulli Is Energy Per Unit Volume Along a Streamline",
+  "sources": [
+   {
+    "n": 1,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/3.png"
+   },
+   {
+    "n": 3,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/4.png"
+   },
+   {
+    "n": 4,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/7.png"
+   },
+   {
+    "n": 7,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/9.png"
+   },
+   {
+    "n": 8,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/10.png"
+   },
+   {
+    "n": 9,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/12.png"
+   },
+   {
+    "n": 10,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/13.png"
+   },
+   {
+    "n": 11,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/14.png"
+   },
+   {
+    "n": 12,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/15.png"
+   },
+   {
+    "n": 13,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/18.png"
+   },
+   {
+    "n": 14,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/21.png"
+   },
+   {
+    "n": 15,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 27,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/27.png"
+   },
+   {
+    "n": 16,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/30.png"
+   },
+   {
+    "n": 17,
+    "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+    "page": 35,
+    "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/35.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\frac{dy}{dx} = \\frac{v}{u}",
+    "label": "Equation of a streamline, u and v are x and y components of velocity",
+    "source": 3
+   },
+   {
+    "tex": "\\vec a = \\frac{\\partial \\vec V}{\\partial t} + (\\vec V \\cdot \\nabla)\\vec V",
+    "label": "Material (particle) acceleration",
+    "source": 5
+   },
+   {
+    "tex": "-\\nabla P + \\rho \\vec g = \\rho \\vec a",
+    "label": "Euler's equation for ideal (non-viscous) fluid",
+    "source": 6
+   },
+   {
+    "tex": "Q = A_1 V_1 = A_2 V_2",
+    "label": "Continuity equation, incompressible fluid",
+    "source": 8
+   },
+   {
+    "tex": "P + \\frac{1}{2}\\rho v^2 + \\rho g y = \\text{Constant}",
+    "label": "Bernoulli's theorem for incompressible ideal flow, along a streamline",
+    "source": 9
+   },
+   {
+    "tex": "P + \\frac{1}{2}\\rho v^2 + \\rho g h + \\rho a x = \\text{Constant}",
+    "label": "Bernoulli in a horizontally accelerated vessel, acceleration a along x",
+    "source": 11
+   },
+   {
+    "tex": "P + \\frac{1}{2}\\rho v^2 + \\rho g y - \\frac{1}{2}\\rho \\omega^2 r^2 = \\text{Constant}",
+    "label": "Bernoulli in a rotating vessel, v is velocity in the rotating frame",
+    "source": 12
+   },
+   {
+    "tex": "v = \\sqrt{\\frac{2gh}{1-(a/A)^2}}",
+    "label": "Exact efflux velocity, hole area a, vessel area A, depth h; reduces to sqrt(2gh) if a << A",
+    "source": 12
+   },
+   {
+    "tex": "V = \\sqrt{\\frac{2(P_{stag}-P)}{\\rho}} = \\sqrt{2g\\Delta h}",
+    "label": "Flow speed from Pitot tube and piezometer, stagnation minus static pressure",
+    "source": 13
+   },
+   {
+    "tex": "\\frac{x}{x-1}\\frac{P}{\\rho} + \\frac{v^2}{2} + gz = \\text{Constant}",
+    "label": "Euler/Bernoulli for polytropic flow P/rho^x = constant, x != 1",
+    "source": 17
+   }
+  ],
+  "symbols": [],
+  "concepts": [
+   {
+    "text": "Describe flow by field variables $\\vec V(x,y,z,t)$, $P(x,y,z,t)$, $\\rho(x,y,z,t)$ for a continuum of moving elements, not by tracking individual particles. For JEE, flow is mostly steady and uniform over a pipe cross-section.",
+    "source": 1
+   },
+   {
+    "text": "A streamline is tangent to the local velocity everywhere; its density is proportional to the local speed, and streamlines never intersect. Where one must take a U-turn at an obstacle the speed is zero — a stagnation point.",
+    "source": 2
+   },
+   {
+    "text": "Ideal flow is non-viscous, laminar, incompressible and irrotational. For it, mass conservation gives continuity and the work–energy theorem per unit volume gives Bernoulli — the two equations that solve almost every problem here.",
+    "source": 8
+   },
+   {
+    "text": "Bernoulli is not a new law: $P_1-P_2$ is pressure work per unit volume, $\\rho g(y_2-y_1)$ the change in potential energy per unit volume, and $\\frac12\\rho(v_2^2-v_1^2)$ the change in kinetic energy per unit volume.",
+    "source": 10
+   },
+   {
+    "text": "Change the frame or the fluid and Bernoulli changes only by an extra energy term: add $\\rho a x$ for a translating vessel, $-\\frac12\\rho\\omega^2 r^2$ for a rotating vessel, or replace $P/\\rho$ by $\\int dP/\\rho$ for a compressible flow.",
+    "source": 11
+   }
+  ],
+  "core": [
+   {
+    "text": "Describe flow by field variables $\\vec V(x,y,z,t)$, $P(x,y,z,t)$, $\\rho(x,y,z,t)$ for a continuum of moving elements, not by tracking individual particles. For JEE, flow is mostly steady and uniform over a pipe cross-section.",
+    "marks": [
+     "field variables",
+     "steady"
+    ],
+    "page": 1
+   },
+   {
+    "text": "A streamline is tangent to the local velocity everywhere; its density is proportional to the local speed, and streamlines never intersect. Where one must take a U-turn at an obstacle the speed is zero — a stagnation point.",
+    "marks": [
+     "tangent to the local velocity",
+     "stagnation point"
+    ],
+    "page": 3,
+    "figures": [
+     {
+      "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p3_1.png",
+      "alt": "Notes diagram — Continuity and Bernoulli",
+      "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.3",
+      "page": 3
+     }
+    ]
+   },
+   {
+    "text": "Ideal flow is non-viscous, laminar, incompressible and irrotational. For it, mass conservation gives continuity and the work–energy theorem per unit volume gives Bernoulli — the two equations that solve almost every problem here.",
+    "marks": [
+     "continuity",
+     "work–energy theorem per unit volume"
+    ],
+    "page": 10
+   },
+   {
+    "text": "Bernoulli is not a new law: $P_1-P_2$ is pressure work per unit volume, $\\rho g(y_2-y_1)$ the change in potential energy per unit volume, and $\\frac12\\rho(v_2^2-v_1^2)$ the change in kinetic energy per unit volume.",
+    "marks": [
+     "not a new law",
+     "per unit volume"
+    ],
+    "page": 13,
+    "figures": [
+     {
+      "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p13_1.png",
+      "alt": "Notes diagram — Continuity and Bernoulli",
+      "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.13",
+      "page": 13
+     }
+    ]
+   },
+   {
+    "text": "Change the frame or the fluid and Bernoulli changes only by an extra energy term: add $\\rho a x$ for a translating vessel, $-\\frac12\\rho\\omega^2 r^2$ for a rotating vessel, or replace $P/\\rho$ by $\\int dP/\\rho$ for a compressible flow.",
+    "marks": [
+     "extra energy term",
+     "$\\int dP/\\rho$"
+    ],
+    "page": 14
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Bernoulli applies between two points only if they lie on the same streamline.",
+    "Across different streamlines it is allowed only if the flow is irrotational: $\\oint \\vec v \\cdot d\\vec l = 0$, i.e. $\\nabla \\times \\vec v = 0$."
+   ],
+   "title": "Same Streamline Only"
+  },
+  "patterns": [
+   {
+    "pattern": "Velocity field given, e.g. $\\vec V = (0.5+0.8x)\\hat i + (1.5-0.8y)\\hat j$; find stagnation point and streamlines",
+    "move": "Set $u = v = 0$ for the stagnation point; write $dy/dx = v/u$, separate variables and integrate for the family of streamlines.",
+    "page": 5
+   },
+   {
+    "pattern": "Non-uniform velocity profile in a pipe, e.g. $v = 3(1-25r^2)$ m/s; find flow rate and average velocity",
+    "move": "Take an annulus $2\\pi r\\,dr$, $dQ = v(r)\\,2\\pi r\\,dr$, integrate; or use the velocity paraboloid volume $\\frac12\\pi r^2 h$. Then $V_{avg} = Q/A$.",
+    "page": 9
+   },
+   {
+    "pattern": "Hole in a tank, draining tank, or siphon outlet below the free surface",
+    "move": "Continuity $AV = av$ plus Bernoulli between surface and exit on one streamline; for a wide tank $v \\approx \\sqrt{2gh}$, and a prismatic surface falls with constant deceleration $-(a/A)^2 g$.",
+    "page": 15
+   },
+   {
+    "pattern": "Venturimeter: pipe narrows, manometer shows height difference h",
+    "move": "Continuity plus Bernoulli between inlet and throat, with manometer $P_1-P_2 = (\\rho_0-\\rho)gh$, to get the inlet velocity.",
+    "page": 21
+   },
+   {
+    "pattern": "Two tanks joined by a fine duct; find instantaneous speed or time for levels to equalise",
+    "move": "Treat pressure at the duct exit as the receiving tank's hydrostatic pressure, get $v = \\sqrt{2g(h_1-h_2)} = \\sqrt{2g\\Delta h}$, then write $dh/dt$ from the fall and rise rates and integrate.",
+    "page": 27
+   },
+   {
+    "pattern": "Rotating horizontal tube with a small orifice at the closed end; find exit speed relative to the tube",
+    "move": "Use rotating-frame Bernoulli with the $-\\frac12\\rho\\omega^2 r^2$ term between the open end and the orifice, taking the velocity at the open end as nearly zero.",
+    "page": 30
+   }
+  ],
+  "remember": [
+   "Steady flow can still accelerate particles: $\\partial \\vec V/\\partial t = 0$ kills only the first term of material acceleration, not the $(\\vec V \\cdot \\nabla)\\vec V$ term.",
+   "Average velocity $V_{avg} = Q/A$ cannot be used for momentum or kinetic-energy flow rates — integrate the elemental rates instead.",
+   "In a freely falling stream, not surrounded by any conduit, the pressure inside the stream is atmospheric.",
+   "A siphon fails by cavitation once $H + h \\ge P_0/\\rho g$ — about $10.31$ m for water; no ground pump can pull water from deeper than this.",
+   "Bernoulli needs steady, non-viscous, incompressible, streamlined flow with no shaft work and negligible heat transfer; viscosity or a turbine means adding head loss or head gain."
+  ],
+  "subject": "Physics",
+  "topic": "Continuity and Bernoulli",
+  "title": "Bernoulli Is Energy Per Unit Volume Along a Streamline",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Describing Flow: Fields, Streamlines and Flow Types",
+    "title": "Describe the field, not the particles — and let streamlines draw the picture",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 73
+   },
+   {
+    "name": "Material Acceleration and Euler's Equation",
+    "title": "A particle can accelerate in a steady flow — Euler turns that into pressure",
+    "counts": {
+     "core": 3,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 73
+   },
+   {
+    "name": "Flow Rate, Continuity and Ideal Flow",
+    "title": "What flows in must flow out — and average velocity is only for flow rate",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 73
+   },
+   {
+    "name": "Bernoulli's Equation and Its Moving-Frame Forms",
+    "title": "Bernoulli is the work–energy theorem per unit volume, with one extra term per new force",
+    "counts": {
+     "core": 5,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 73
+   },
+   {
+    "name": "Efflux, Siphons and Cavitation",
+    "title": "Torricelli's law runs holes and siphons — and cavitation caps both at about 10.3 m",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 73
+   },
+   {
+    "name": "Measuring Flow, Head and Head Loss",
+    "title": "Pitot and venturi read speeds from pressures — head bookkeeping handles the losses",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 3,
+     "remember": 2
+    },
+    "pyqCount": 73
+   },
+   {
+    "name": "Compressible Flow: Euler's Equation for Polytropic Processes",
+    "title": "For gases, replace P/ρ by ∫dP/ρ — the process law does the integral",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 73
+   }
+  ]
+ },
+ "topics": {
+  "Describing Flow: Fields, Streamlines and Flow Types": {
+   "chapter": "Fluid Dynamics",
+   "covered": true,
+   "given": "Physics · Fluid Dynamics",
+   "find": "Describe the field, not the particles — and let streamlines draw the picture",
+   "sources": [
+    {
+     "n": 1,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{dy}{dx} = \\frac{v}{u}",
+     "label": "Equation of a streamline, u and v are x and y components of velocity",
+     "source": 4
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Describe flow by field variables $\\vec V(x,y,z,t)$, $P(x,y,z,t)$, $\\rho(x,y,z,t)$ for a continuum of moving elements, not by tracking individual particles. For JEE, flow is mostly steady and uniform over a pipe cross-section.",
+     "source": 1
+    },
+    {
+     "text": "Flows are classified by the number of variables the velocity needs — one-, two- or three-dimensional — and in time: a flow is steady if the velocity at any point in the tube does not change with time, unsteady if it does. Steady or unsteady, the flow is uniform if the velocity is constant over the cross-section of the tube and non-uniform if it varies from point to point of the section. JEE work is mostly steady flow.",
+     "source": 2
+    },
+    {
+     "text": "By frictional effect, flow is laminar when fluid particles move in neat layers — concentric layers in cylinders, laminae along plane surfaces — each particle remaining confined to its layer; it is turbulent when, at high velocities and low viscosities, particles follow erratic paths and the fluid mixes. The region where both kinds coexist is the transition flow.",
+     "source": 3
+    },
+    {
+     "text": "A streamline is tangent to the local velocity everywhere; its density is proportional to the local speed, and streamlines never intersect. Where one must take a U-turn at an obstacle the speed is zero — a stagnation point.",
+     "source": 3
+    },
+    {
+     "text": "A bundle of streamlines surrounding a region of flow forms a streamtube, and in laminar streamlined flow the fluid moves through it as if it were an actual rigid pipe conduit. Where the streamtube is narrow the fluid flows faster — this follows directly from volume conservation, and it is the picture behind both continuity and Bernoulli.",
+     "source": 4
+    },
+    {
+     "text": "The equation of a streamline comes from the velocity being directed along it: resolving the velocity into components $u$ and $v$ gives $dy/dx = v/u$. Given the velocity field, integrate this and fix the arbitrary constant from the point through which the streamline is required.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Describe flow by field variables $\\vec V(x,y,z,t)$, $P(x,y,z,t)$, $\\rho(x,y,z,t)$ for a continuum of moving elements, not by tracking individual particles. For JEE, flow is mostly steady and uniform over a pipe cross-section.",
+     "marks": [
+      "field variables",
+      "continuum of moving elements"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Flows are classified by the number of variables the velocity needs — one-, two- or three-dimensional — and in time: a flow is steady if the velocity at any point in the tube does not change with time, unsteady if it does. Steady or unsteady, the flow is uniform if the velocity is constant over the cross-section of the tube and non-uniform if it varies from point to point of the section. JEE work is mostly steady flow.",
+     "marks": [
+      "does not change with time",
+      "constant over the cross-section"
+     ],
+     "page": 2
+    },
+    {
+     "text": "By frictional effect, flow is laminar when fluid particles move in neat layers — concentric layers in cylinders, laminae along plane surfaces — each particle remaining confined to its layer; it is turbulent when, at high velocities and low viscosities, particles follow erratic paths and the fluid mixes. The region where both kinds coexist is the transition flow.",
+     "marks": [
+      "neat layers",
+      "erratic paths",
+      "transition flow"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p3_1.png",
+       "alt": "Notes diagram — Describing Flow: Fields, Streamlines and Flow Types",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "A streamline is tangent to the local velocity everywhere; its density is proportional to the local speed, and streamlines never intersect. Where one must take a U-turn at an obstacle the speed is zero — a stagnation point.",
+     "marks": [
+      "tangent to the local velocity",
+      "stagnation point"
+     ],
+     "page": 3
+    },
+    {
+     "text": "A bundle of streamlines surrounding a region of flow forms a streamtube, and in laminar streamlined flow the fluid moves through it as if it were an actual rigid pipe conduit. Where the streamtube is narrow the fluid flows faster — this follows directly from volume conservation, and it is the picture behind both continuity and Bernoulli.",
+     "marks": [
+      "streamtube",
+      "Where the streamtube is narrow the fluid flows faster"
+     ],
+     "page": 4
+    },
+    {
+     "text": "The equation of a streamline comes from the velocity being directed along it: resolving the velocity into components $u$ and $v$ gives $dy/dx = v/u$. Given the velocity field, integrate this and fix the arbitrary constant from the point through which the streamline is required.",
+     "marks": [
+      "$dy/dx = v/u$",
+      "fix the arbitrary constant"
+     ],
+     "page": 4,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p4_1.png",
+       "alt": "Notes diagram — Describing Flow: Fields, Streamlines and Flow Types",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.4",
+       "page": 4
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Velocity field given, e.g. $\\vec V = (0.5+0.8x)\\hat i + (1.5-0.8y)\\hat j$; find stagnation point and streamlines",
+     "move": "Set $u = v = 0$ for the stagnation point; write $dy/dx = v/u$, separate variables and integrate for the family of streamlines.",
+     "page": 5
+    }
+   ],
+   "remember": [
+    "Streamlines never intersect — at an intersection the velocity would need two directions at once; the only zero-speed exception is a stagnation point."
+   ],
+   "subject": "Physics",
+   "topic": "Describing Flow: Fields, Streamlines and Flow Types",
+   "title": "Describe the field, not the particles — and let streamlines draw the picture",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "23 FLUID DYNAMICS T25J1-min.pdf",
+   "bankTopic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+   "pyqs": [
+    {
+     "qid": "mnrqye2z",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhqqb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xk44m",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uby",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6l53",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmtlb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xuhf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8vx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuraw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc61",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscq3vvz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd68gpq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6knig",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf2deu8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblgcp1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwderb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyuyi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefl7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gse1i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nro",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvw9zj",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzb3qt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsaqrqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbn7vf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldws8rkz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvti3ux",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyq4u8n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24geed",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547dzjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vm24w",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jyzkp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mdpo5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ufwdj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pxfvm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qy8zv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d85zm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hmu8q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akad4b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al9xtr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w210bb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9r89x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nrfi2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ekva3g",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0jzxi2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ayvw3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6glqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AdVxMyXjmWgWbeHlVF1kmlwsnez",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Cpsh7fqMj5qcaIUJqN1kmioeu2t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "DxIhix4LSp1PKXvWhOjgy2xukev0gy2l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K1rfGc0ZrAXE9xaQZv7k9k2k5incl3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qu6TMjO4cpKn4QSDdNjgy2xukg0bwhjs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eBVwJxHh1HpMhfPbOXjgy2xukfl4r23l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lQy32Qjm2ONVvQUCSnjgy2xukfnjy9jr",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "nVfXdosI464ErbTnj17k9k2k5f810o1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "pFf55H5aTHZtf74zJ1jgy2xukfambwaa",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "2zRpE5bM3prv0h6pd33rsa0w2w9jwzia0nc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "6b3uqOdsIiRkTBUOom2VA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V1d70uFZ8ROvCIn9CQ3rsa0w2w9jx7g9mqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lcunR0RKhClnAONLIE5Ep",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "rxt0Fog6gwyvaU1QQ4b5p",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lDWnjJ6foMzKFqoMnliOq",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecGfgNZQfUqjurmM",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "fe8pGKnjARWzPcjj0mZcg",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zKYU4HvflG95ynDXapiDJ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "CjbfLcy4zJjKtgSpFQ1klmjxf86",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jzja7",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17k5crh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5cf94",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfur1647",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfusr30p",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "uq8SZDqVxZWn6vtw",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "3xRnUDU1F67DjjNy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "JkHVxcDj4uuPeWCB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Material Acceleration and Euler's Equation": {
+   "chapter": "Fluid Dynamics",
+   "covered": true,
+   "given": "Physics · Fluid Dynamics",
+   "find": "A particle can accelerate in a steady flow — Euler turns that into pressure",
+   "sources": [
+    {
+     "n": 1,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/6.png"
+    },
+    {
+     "n": 2,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/7.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec a = \\frac{\\partial \\vec V}{\\partial t} + (\\vec V \\cdot \\nabla)\\vec V",
+     "label": "Material (particle) acceleration",
+     "source": 1
+    },
+    {
+     "tex": "-\\nabla P + \\rho \\vec g = \\rho \\vec a",
+     "label": "Euler's equation for ideal (non-viscous) fluid",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The acceleration of a fluid particle — the material acceleration — has two parts: the local change $\\partial \\vec V/\\partial t$ at a fixed point, and the convective part $(\\vec V \\cdot \\nabla)\\vec V$ from the particle moving into a region of different velocity. In steady flow the first term vanishes, but particles still accelerate through the second term: the velocity at a given point of the tube is not changing with time, yet a particle speeds up or slows down as it reaches another point of the tube.",
+     "source": 1
+    },
+    {
+     "text": "The acceleration field can be computed from the velocity field component by component, and just as velocity field lines (streamlines) are drawn from $dy/dx = v/u$, a family of acceleration field lines can be derived the same way from the acceleration components.",
+     "source": 1
+    },
+    {
+     "text": "Euler's equation is Newton's second law for an element of non-viscous fluid: balancing pressure forces on the faces of the element against gravity and its mass times acceleration gives $-\\nabla P + \\rho \\vec g = \\rho \\vec a$. No shearing forces appear, because a non-viscous liquid cannot provide any. The equation is used for finding the pressure field from the acceleration field.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "The acceleration of a fluid particle — the material acceleration — has two parts: the local change $\\partial \\vec V/\\partial t$ at a fixed point, and the convective part $(\\vec V \\cdot \\nabla)\\vec V$ from the particle moving into a region of different velocity. In steady flow the first term vanishes, but particles still accelerate through the second term: the velocity at a given point of the tube is not changing with time, yet a particle speeds up or slows down as it reaches another point of the tube.",
+     "marks": [
+      "material acceleration",
+      "particles still accelerate",
+      "second term"
+     ],
+     "page": 6
+    },
+    {
+     "text": "The acceleration field can be computed from the velocity field component by component, and just as velocity field lines (streamlines) are drawn from $dy/dx = v/u$, a family of acceleration field lines can be derived the same way from the acceleration components.",
+     "marks": [
+      "acceleration field",
+      "component by component"
+     ],
+     "page": 6
+    },
+    {
+     "text": "Euler's equation is Newton's second law for an element of non-viscous fluid: balancing pressure forces on the faces of the element against gravity and its mass times acceleration gives $-\\nabla P + \\rho \\vec g = \\rho \\vec a$. No shearing forces appear, because a non-viscous liquid cannot provide any. The equation is used for finding the pressure field from the acceleration field.",
+     "marks": [
+      "Newton's second law",
+      "No shearing forces appear",
+      "pressure field from the acceleration field"
+     ],
+     "page": 7,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p7_1.png",
+       "alt": "Notes diagram — Material Acceleration and Euler's Equation",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.7",
+       "page": 7
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A steady velocity field is given — calculate the material acceleration field at a point",
+     "move": "Steady flow kills only $\\partial \\vec V/\\partial t$; compute each component of $(\\vec V \\cdot \\nabla)\\vec V$ from the field, e.g. $a_x = u\\,\\partial u/\\partial x + v\\,\\partial u/\\partial y$, and assemble the vector.",
+     "page": 6
+    }
+   ],
+   "remember": [
+    "Steady flow can still accelerate particles: $\\partial \\vec V/\\partial t = 0$ kills only the first term of material acceleration, not the $(\\vec V \\cdot \\nabla)\\vec V$ term."
+   ],
+   "subject": "Physics",
+   "topic": "Material Acceleration and Euler's Equation",
+   "title": "A particle can accelerate in a steady flow — Euler turns that into pressure",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "23 FLUID DYNAMICS T25J1-min.pdf",
+   "bankTopic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+   "pyqs": [
+    {
+     "qid": "mnrqye2z",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhqqb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xk44m",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uby",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6l53",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmtlb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xuhf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8vx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuraw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc61",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscq3vvz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd68gpq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6knig",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf2deu8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblgcp1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwderb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyuyi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefl7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gse1i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nro",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvw9zj",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzb3qt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsaqrqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbn7vf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldws8rkz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvti3ux",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyq4u8n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24geed",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547dzjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vm24w",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jyzkp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mdpo5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ufwdj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pxfvm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qy8zv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d85zm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hmu8q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akad4b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al9xtr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w210bb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9r89x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nrfi2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ekva3g",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0jzxi2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ayvw3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6glqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AdVxMyXjmWgWbeHlVF1kmlwsnez",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Cpsh7fqMj5qcaIUJqN1kmioeu2t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "DxIhix4LSp1PKXvWhOjgy2xukev0gy2l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K1rfGc0ZrAXE9xaQZv7k9k2k5incl3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qu6TMjO4cpKn4QSDdNjgy2xukg0bwhjs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eBVwJxHh1HpMhfPbOXjgy2xukfl4r23l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lQy32Qjm2ONVvQUCSnjgy2xukfnjy9jr",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "nVfXdosI464ErbTnj17k9k2k5f810o1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "pFf55H5aTHZtf74zJ1jgy2xukfambwaa",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "2zRpE5bM3prv0h6pd33rsa0w2w9jwzia0nc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "6b3uqOdsIiRkTBUOom2VA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V1d70uFZ8ROvCIn9CQ3rsa0w2w9jx7g9mqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lcunR0RKhClnAONLIE5Ep",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "rxt0Fog6gwyvaU1QQ4b5p",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lDWnjJ6foMzKFqoMnliOq",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecGfgNZQfUqjurmM",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "fe8pGKnjARWzPcjj0mZcg",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zKYU4HvflG95ynDXapiDJ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "CjbfLcy4zJjKtgSpFQ1klmjxf86",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jzja7",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17k5crh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5cf94",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfur1647",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfusr30p",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "uq8SZDqVxZWn6vtw",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "3xRnUDU1F67DjjNy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "JkHVxcDj4uuPeWCB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Flow Rate, Continuity and Ideal Flow": {
+   "chapter": "Fluid Dynamics",
+   "covered": true,
+   "given": "Physics · Fluid Dynamics",
+   "find": "What flows in must flow out — and average velocity is only for flow rate",
+   "sources": [
+    {
+     "n": 1,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 2,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 3,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/10.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "Q = A_1 V_1 = A_2 V_2",
+     "label": "Continuity equation, incompressible fluid",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The volumetric flow rate through a section is $Q = \\vec V \\cdot \\vec A$ with area treated as a vector along its normal: cutting the pipe mouth at an angle enlarges the mouth's area but leaves $Q$ unchanged, because only the normal component of area counts (the shadow-area idea). For a non-uniform velocity field, integrate the elemental flow over infinitesimal streamtubes, $Q = \\int \\vec V \\cdot d\\vec A$.",
+     "source": 1
+    },
+    {
+     "text": "The average velocity over a cross-section is defined as $V_{avg} = Q/A$. This average can't be used for calculating momentum flow rate or kinetic-energy flow rate — for those, the elemental momentum and energy rates must be integrated over the section.",
+     "source": 1
+    },
+    {
+     "text": "Continuity is mass conservation for an incompressible fluid in a pipe with rigid walls: with no accumulation, the volumetric inflow rate equals the volumetric outflow rate, $A_1 V_1 = A_2 V_2$. If the velocity is not uniform over a section, the equation is applied to every infinitesimal streamtube separately.",
+     "source": 3
+    },
+    {
+     "text": "Ideal flow is non-viscous, laminar, incompressible and irrotational. For it, mass conservation gives continuity and the work–energy theorem per unit volume gives Bernoulli — the two equations that solve almost every problem here.",
+     "source": 3
+    },
+    {
+     "text": "Irrotational means the circulation vanishes, $\\oint \\vec v \\cdot d\\vec l = 0$ along any contour, i.e. $\\nabla \\times \\vec v = 0$: a paddle wheel placed anywhere in the flow will not rotate. This is the condition that later decides whether Bernoulli may be used across streamlines, not just along one.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The volumetric flow rate through a section is $Q = \\vec V \\cdot \\vec A$ with area treated as a vector along its normal: cutting the pipe mouth at an angle enlarges the mouth's area but leaves $Q$ unchanged, because only the normal component of area counts (the shadow-area idea). For a non-uniform velocity field, integrate the elemental flow over infinitesimal streamtubes, $Q = \\int \\vec V \\cdot d\\vec A$.",
+     "marks": [
+      "area treated as a vector",
+      "shadow-area",
+      "$Q = \\int \\vec V \\cdot d\\vec A$"
+     ],
+     "page": 8,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p8_1.png",
+       "alt": "Notes diagram — Flow Rate, Continuity and Ideal Flow",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.8",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "text": "The average velocity over a cross-section is defined as $V_{avg} = Q/A$. This average can't be used for calculating momentum flow rate or kinetic-energy flow rate — for those, the elemental momentum and energy rates must be integrated over the section.",
+     "marks": [
+      "$V_{avg} = Q/A$",
+      "can't be used for calculating momentum flow rate"
+     ],
+     "page": 8
+    },
+    {
+     "text": "Continuity is mass conservation for an incompressible fluid in a pipe with rigid walls: with no accumulation, the volumetric inflow rate equals the volumetric outflow rate, $A_1 V_1 = A_2 V_2$. If the velocity is not uniform over a section, the equation is applied to every infinitesimal streamtube separately.",
+     "marks": [
+      "no accumulation",
+      "$A_1 V_1 = A_2 V_2$",
+      "every infinitesimal streamtube"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Ideal flow is non-viscous, laminar, incompressible and irrotational. For it, mass conservation gives continuity and the work–energy theorem per unit volume gives Bernoulli — the two equations that solve almost every problem here.",
+     "marks": [
+      "continuity",
+      "work–energy theorem per unit volume"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Irrotational means the circulation vanishes, $\\oint \\vec v \\cdot d\\vec l = 0$ along any contour, i.e. $\\nabla \\times \\vec v = 0$: a paddle wheel placed anywhere in the flow will not rotate. This is the condition that later decides whether Bernoulli may be used across streamlines, not just along one.",
+     "marks": [
+      "paddle wheel",
+      "will not rotate"
+     ],
+     "page": 10
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Non-uniform velocity profile in a pipe, e.g. $v = 3(1-25r^2)$ m/s; find flow rate and average velocity",
+     "move": "Take an annulus $2\\pi r\\,dr$, $dQ = v(r)\\,2\\pi r\\,dr$, integrate; or use the velocity paraboloid volume $\\frac12\\pi r^2 h$. Then $V_{avg} = Q/A$.",
+     "page": 9
+    }
+   ],
+   "remember": [
+    "Average velocity $V_{avg} = Q/A$ cannot be used for momentum or kinetic-energy flow rates — integrate the elemental rates instead."
+   ],
+   "subject": "Physics",
+   "topic": "Flow Rate, Continuity and Ideal Flow",
+   "title": "What flows in must flow out — and average velocity is only for flow rate",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "23 FLUID DYNAMICS T25J1-min.pdf",
+   "bankTopic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+   "pyqs": [
+    {
+     "qid": "mnrqye2z",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhqqb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xk44m",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uby",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6l53",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmtlb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xuhf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8vx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuraw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc61",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscq3vvz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd68gpq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6knig",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf2deu8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblgcp1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwderb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyuyi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefl7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gse1i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nro",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvw9zj",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzb3qt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsaqrqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbn7vf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldws8rkz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvti3ux",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyq4u8n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24geed",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547dzjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vm24w",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jyzkp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mdpo5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ufwdj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pxfvm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qy8zv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d85zm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hmu8q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akad4b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al9xtr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w210bb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9r89x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nrfi2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ekva3g",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0jzxi2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ayvw3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6glqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AdVxMyXjmWgWbeHlVF1kmlwsnez",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Cpsh7fqMj5qcaIUJqN1kmioeu2t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "DxIhix4LSp1PKXvWhOjgy2xukev0gy2l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K1rfGc0ZrAXE9xaQZv7k9k2k5incl3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qu6TMjO4cpKn4QSDdNjgy2xukg0bwhjs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eBVwJxHh1HpMhfPbOXjgy2xukfl4r23l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lQy32Qjm2ONVvQUCSnjgy2xukfnjy9jr",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "nVfXdosI464ErbTnj17k9k2k5f810o1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "pFf55H5aTHZtf74zJ1jgy2xukfambwaa",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "2zRpE5bM3prv0h6pd33rsa0w2w9jwzia0nc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "6b3uqOdsIiRkTBUOom2VA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V1d70uFZ8ROvCIn9CQ3rsa0w2w9jx7g9mqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lcunR0RKhClnAONLIE5Ep",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "rxt0Fog6gwyvaU1QQ4b5p",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lDWnjJ6foMzKFqoMnliOq",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecGfgNZQfUqjurmM",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "fe8pGKnjARWzPcjj0mZcg",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zKYU4HvflG95ynDXapiDJ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "CjbfLcy4zJjKtgSpFQ1klmjxf86",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jzja7",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17k5crh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5cf94",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfur1647",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfusr30p",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "uq8SZDqVxZWn6vtw",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "3xRnUDU1F67DjjNy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "JkHVxcDj4uuPeWCB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Bernoulli's Equation and Its Moving-Frame Forms": {
+   "chapter": "Fluid Dynamics",
+   "covered": true,
+   "given": "Physics · Fluid Dynamics",
+   "find": "Bernoulli is the work–energy theorem per unit volume, with one extra term per new force",
+   "sources": [
+    {
+     "n": 1,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/13.png"
+    },
+    {
+     "n": 4,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/14.png"
+    },
+    {
+     "n": 5,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/15.png"
+    },
+    {
+     "n": 6,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/30.png"
+    },
+    {
+     "n": 7,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/32.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "P + \\frac{1}{2}\\rho v^2 + \\rho g y = \\text{Constant}",
+     "label": "Bernoulli's theorem for incompressible ideal flow, along a streamline",
+     "source": 2
+    },
+    {
+     "tex": "\\int \\frac{dP}{\\rho} + \\frac{v^2}{2} + gz = \\text{Constant}",
+     "label": "Bernoulli for arbitrary steady flow along a streamline (compressible or incompressible)",
+     "source": 2
+    },
+    {
+     "tex": "P + \\frac{1}{2}\\rho v^2 + \\rho g h + \\rho a x = \\text{Constant}",
+     "label": "Bernoulli in a horizontally accelerated vessel, acceleration a along x",
+     "source": 4
+    },
+    {
+     "tex": "P + \\frac{1}{2}\\rho v^2 + \\rho g y - \\frac{1}{2}\\rho \\omega^2 r^2 = \\text{Constant}",
+     "label": "Bernoulli in a rotating vessel, v is velocity in the rotating frame",
+     "source": 5
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Bernoulli is not a new law: $P_1-P_2$ is pressure work per unit volume, $\\rho g(y_2-y_1)$ the change in potential energy per unit volume, and $\\frac12\\rho(v_2^2-v_1^2)$ the change in kinetic energy per unit volume.",
+     "source": 3
+    },
+    {
+     "text": "The derivation follows a volume of liquid as it moves infinitesimally in the duct: the work done by pressure forces is $(P_1 - P_2)Q\\,dt$, the work of gravity and the change of kinetic energy are both read off the volume that disappears at the inlet and appears at the outlet, and the work–energy theorem then gives $P + \\frac12\\rho v^2 + \\rho g y = \\text{constant}$ between any two points on a streamline. If any other field force does work — a pseudo-force in an accelerated frame, a centrifugal force in a rotating frame — its work per unit volume is simply added.",
+     "source": 1
+    },
+    {
+     "text": "An alternate derivation applies Newton's law along a streamline to a small fluid element; since incompressibility is never used in it, the result holds for steady compressible flows too, in the general form $\\int dP/\\rho + v^2/2 + gz = \\text{constant}$ along a streamline. For incompressible flow $\\rho$ is constant, $\\int dP/\\rho$ becomes $P/\\rho$, and the familiar form returns.",
+     "source": 2
+    },
+    {
+     "text": "Change the frame or the fluid and Bernoulli changes only by an extra energy term: add $\\rho a x$ for a translating vessel, $-\\frac12\\rho\\omega^2 r^2$ for a rotating vessel, or replace $P/\\rho$ by $\\int dP/\\rho$ for a compressible flow.",
+     "source": 4
+    },
+    {
+     "text": "In a horizontally accelerated vessel the pseudo-force does work $\\rho a x$ per unit volume as the element moves along the streamline, so the constant becomes $P + \\frac12\\rho v^2 + \\rho g h + \\rho a x$. If the vessel also has a vertical component of acceleration $a_y$, $g$ in the equation is replaced by $g + a_y$. In a rotating vessel the centrifugal potential energy per unit volume enters with the opposite sign, $-\\frac12\\rho\\omega^2 r^2$, and the velocity in the equation is the velocity in the rotating frame.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Bernoulli is not a new law: $P_1-P_2$ is pressure work per unit volume, $\\rho g(y_2-y_1)$ the change in potential energy per unit volume, and $\\frac12\\rho(v_2^2-v_1^2)$ the change in kinetic energy per unit volume.",
+     "marks": [
+      "not a new law",
+      "per unit volume"
+     ],
+     "page": 13,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p13_1.png",
+       "alt": "Notes diagram — Bernoulli's Equation and Its Moving-Frame Forms",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.13",
+       "page": 13
+      }
+     ]
+    },
+    {
+     "text": "The derivation follows a volume of liquid as it moves infinitesimally in the duct: the work done by pressure forces is $(P_1 - P_2)Q\\,dt$, the work of gravity and the change of kinetic energy are both read off the volume that disappears at the inlet and appears at the outlet, and the work–energy theorem then gives $P + \\frac12\\rho v^2 + \\rho g y = \\text{constant}$ between any two points on a streamline. If any other field force does work — a pseudo-force in an accelerated frame, a centrifugal force in a rotating frame — its work per unit volume is simply added.",
+     "marks": [
+      "disappears at the inlet and appears at the outlet",
+      "work per unit volume is simply added"
+     ],
+     "page": 11,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p11_1.png",
+       "alt": "Notes diagram — Bernoulli's Equation and Its Moving-Frame Forms",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.11",
+       "page": 11
+      }
+     ]
+    },
+    {
+     "text": "An alternate derivation applies Newton's law along a streamline to a small fluid element; since incompressibility is never used in it, the result holds for steady compressible flows too, in the general form $\\int dP/\\rho + v^2/2 + gz = \\text{constant}$ along a streamline. For incompressible flow $\\rho$ is constant, $\\int dP/\\rho$ becomes $P/\\rho$, and the familiar form returns.",
+     "marks": [
+      "incompressibility is never used",
+      "steady compressible flows too"
+     ],
+     "page": 12
+    },
+    {
+     "text": "Change the frame or the fluid and Bernoulli changes only by an extra energy term: add $\\rho a x$ for a translating vessel, $-\\frac12\\rho\\omega^2 r^2$ for a rotating vessel, or replace $P/\\rho$ by $\\int dP/\\rho$ for a compressible flow.",
+     "marks": [
+      "extra energy term",
+      "$\\int dP/\\rho$"
+     ],
+     "page": 14
+    },
+    {
+     "text": "In a horizontally accelerated vessel the pseudo-force does work $\\rho a x$ per unit volume as the element moves along the streamline, so the constant becomes $P + \\frac12\\rho v^2 + \\rho g h + \\rho a x$. If the vessel also has a vertical component of acceleration $a_y$, $g$ in the equation is replaced by $g + a_y$. In a rotating vessel the centrifugal potential energy per unit volume enters with the opposite sign, $-\\frac12\\rho\\omega^2 r^2$, and the velocity in the equation is the velocity in the rotating frame.",
+     "marks": [
+      "$\\rho a x$ per unit volume",
+      "velocity in the rotating frame"
+     ],
+     "page": 14
+    }
+   ],
+   "callout": {
+    "title": "Same Streamline Only",
+    "lines": [
+     "Bernoulli applies between two points only if they lie on the same streamline.",
+     "Across different streamlines it is allowed only if the flow is irrotational: $\\oint \\vec v \\cdot d\\vec l = 0$, i.e. $\\nabla \\times \\vec v = 0$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Rotating horizontal tube with a small orifice at the closed end; find exit speed relative to the tube",
+     "move": "Use rotating-frame Bernoulli with the $-\\frac12\\rho\\omega^2 r^2$ term between the open end and the orifice, taking the velocity at the open end as nearly zero.",
+     "page": 30
+    },
+    {
+     "pattern": "A wide vessel holds two liquid layers (water below, kerosene above) with a hole at the bottom — find the efflux speed",
+     "move": "The two liquids are different, so Bernoulli cannot be applied straight from the top surface to the hole; take the pressure at the interface as the hydrostatic pressure of the upper column, then apply Bernoulli within the lower liquid — equivalently, convert the upper column into an equivalent column of the lower liquid and use Torricelli's law.",
+     "page": 32
+    }
+   ],
+   "remember": [
+    "Bernoulli between two points on different streamlines is simply wrong unless the flow is irrotational — the notes' counterexample manufactures $1 = 0$ from exactly this mistake."
+   ],
+   "subject": "Physics",
+   "topic": "Bernoulli's Equation and Its Moving-Frame Forms",
+   "title": "Bernoulli is the work–energy theorem per unit volume, with one extra term per new force",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "23 FLUID DYNAMICS T25J1-min.pdf",
+   "bankTopic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+   "pyqs": [
+    {
+     "qid": "mnrqye2z",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhqqb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xk44m",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uby",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6l53",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmtlb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xuhf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8vx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuraw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc61",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscq3vvz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd68gpq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6knig",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf2deu8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblgcp1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwderb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyuyi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefl7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gse1i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nro",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvw9zj",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzb3qt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsaqrqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbn7vf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldws8rkz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvti3ux",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyq4u8n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24geed",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547dzjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vm24w",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jyzkp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mdpo5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ufwdj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pxfvm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qy8zv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d85zm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hmu8q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akad4b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al9xtr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w210bb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9r89x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nrfi2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ekva3g",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0jzxi2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ayvw3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6glqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AdVxMyXjmWgWbeHlVF1kmlwsnez",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Cpsh7fqMj5qcaIUJqN1kmioeu2t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "DxIhix4LSp1PKXvWhOjgy2xukev0gy2l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K1rfGc0ZrAXE9xaQZv7k9k2k5incl3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qu6TMjO4cpKn4QSDdNjgy2xukg0bwhjs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eBVwJxHh1HpMhfPbOXjgy2xukfl4r23l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lQy32Qjm2ONVvQUCSnjgy2xukfnjy9jr",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "nVfXdosI464ErbTnj17k9k2k5f810o1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "pFf55H5aTHZtf74zJ1jgy2xukfambwaa",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "2zRpE5bM3prv0h6pd33rsa0w2w9jwzia0nc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "6b3uqOdsIiRkTBUOom2VA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V1d70uFZ8ROvCIn9CQ3rsa0w2w9jx7g9mqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lcunR0RKhClnAONLIE5Ep",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "rxt0Fog6gwyvaU1QQ4b5p",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lDWnjJ6foMzKFqoMnliOq",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecGfgNZQfUqjurmM",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "fe8pGKnjARWzPcjj0mZcg",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zKYU4HvflG95ynDXapiDJ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "CjbfLcy4zJjKtgSpFQ1klmjxf86",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jzja7",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17k5crh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5cf94",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfur1647",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfusr30p",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "uq8SZDqVxZWn6vtw",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "3xRnUDU1F67DjjNy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "JkHVxcDj4uuPeWCB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Efflux, Siphons and Cavitation": {
+   "chapter": "Fluid Dynamics",
+   "covered": true,
+   "given": "Physics · Fluid Dynamics",
+   "find": "Torricelli's law runs holes and siphons — and cavitation caps both at about 10.3 m",
+   "sources": [
+    {
+     "n": 1,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/15.png"
+    },
+    {
+     "n": 2,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 3,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/22.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "v = \\sqrt{\\frac{2gh}{1-(a/A)^2}}",
+     "label": "Exact efflux velocity, hole area a, vessel area A, depth h; reduces to sqrt(2gh) if a << A",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Torricelli's law is continuity plus Bernoulli between the free surface and a hole at depth $h$: with vessel area $A$, hole area $a$ and surface speed $V$, continuity gives $AV = av$ and Bernoulli then gives the exact efflux velocity $v = \\sqrt{2gh/(1-(a/A)^2)}$, which reduces to $\\sqrt{2gh}$ when $a \\ll A$. A stream that is freely falling, not surrounded by any conduit, has atmospheric pressure inside it — that is what lets the hole's exit pressure be set to $P_0$.",
+     "source": 1
+    },
+    {
+     "text": "In a prismatic vessel the surface falls with constant deceleration $-(a/A)^2 g$: from continuity the surface speed is $(a/A)\\sqrt{2gh}$, and the $v^2 = u^2 + 2(\\text{deceleration}) \\times (\\text{displacement})$ relation applied to the falling surface gives the constant deceleration directly. This is why draining times come out in square roots of heights — a tank that takes $1$ hour to empty completely takes only about $0.29$ hour to drain its first half.",
+     "source": 2
+    },
+    {
+     "text": "A siphon drains a tank through a tube whose outlet is below the free surface, and its analysis is exactly Torricelli's: the same continuity and Bernoulli equations give the same efflux velocity. The siphon can function only so long as the outlet is below the free surface of the water; the depth of the siphon tube inside the vessel has no effect on the efflux velocity, and neither does the height of the tube's crest — until cavitation intervenes.",
+     "source": 3
+    },
+    {
+     "text": "The least pressure in a siphon occurs at its highest point $B$. If that pressure falls too low the water vaporises there, a vapour cavity develops, and the siphon stops functioning — this condition is called cavitation. Since pressure cannot theoretically be negative, $P_B \\ge 0$ gives $H + h \\le P_0/\\rho g \\approx 10.31$ m for water, and practically cavitation starts before the theoretical limit because the boiling point drops at low pressure. For the same reason no pump placed on the ground can pull water from more than about $10.31$ m deep — which is why submersible pumps are used when the water table is low.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Torricelli's law is continuity plus Bernoulli between the free surface and a hole at depth $h$: with vessel area $A$, hole area $a$ and surface speed $V$, continuity gives $AV = av$ and Bernoulli then gives the exact efflux velocity $v = \\sqrt{2gh/(1-(a/A)^2)}$, which reduces to $\\sqrt{2gh}$ when $a \\ll A$. A stream that is freely falling, not surrounded by any conduit, has atmospheric pressure inside it — that is what lets the hole's exit pressure be set to $P_0$.",
+     "marks": [
+      "Torricelli's law",
+      "freely falling",
+      "atmospheric pressure inside it"
+     ],
+     "page": 15,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p15_1.png",
+       "alt": "Notes diagram — Efflux, Siphons and Cavitation",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.15",
+       "page": 15
+      }
+     ]
+    },
+    {
+     "text": "In a prismatic vessel the surface falls with constant deceleration $-(a/A)^2 g$: from continuity the surface speed is $(a/A)\\sqrt{2gh}$, and the $v^2 = u^2 + 2(\\text{deceleration}) \\times (\\text{displacement})$ relation applied to the falling surface gives the constant deceleration directly. This is why draining times come out in square roots of heights — a tank that takes $1$ hour to empty completely takes only about $0.29$ hour to drain its first half.",
+     "marks": [
+      "constant deceleration",
+      "square roots of heights"
+     ],
+     "page": 16
+    },
+    {
+     "text": "A siphon drains a tank through a tube whose outlet is below the free surface, and its analysis is exactly Torricelli's: the same continuity and Bernoulli equations give the same efflux velocity. The siphon can function only so long as the outlet is below the free surface of the water; the depth of the siphon tube inside the vessel has no effect on the efflux velocity, and neither does the height of the tube's crest — until cavitation intervenes.",
+     "marks": [
+      "exactly Torricelli's",
+      "no effect on the efflux velocity"
+     ],
+     "page": 22,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p22_1.png",
+       "alt": "Notes diagram — Efflux, Siphons and Cavitation",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.22",
+       "page": 22
+      }
+     ]
+    },
+    {
+     "text": "The least pressure in a siphon occurs at its highest point $B$. If that pressure falls too low the water vaporises there, a vapour cavity develops, and the siphon stops functioning — this condition is called cavitation. Since pressure cannot theoretically be negative, $P_B \\ge 0$ gives $H + h \\le P_0/\\rho g \\approx 10.31$ m for water, and practically cavitation starts before the theoretical limit because the boiling point drops at low pressure. For the same reason no pump placed on the ground can pull water from more than about $10.31$ m deep — which is why submersible pumps are used when the water table is low.",
+     "marks": [
+      "least pressure in a siphon",
+      "cavitation",
+      "10.31"
+     ],
+     "page": 22
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Hole in a tank, draining tank, or siphon outlet below the free surface",
+     "move": "Continuity $AV = av$ plus Bernoulli between surface and exit on one streamline; for a wide tank $v \\approx \\sqrt{2gh}$, and a prismatic surface falls with constant deceleration $-(a/A)^2 g$.",
+     "page": 15
+    }
+   ],
+   "remember": [
+    "A siphon fails by cavitation once $H + h \\ge P_0/\\rho g$ — about $10.31$ m for water; no ground pump can pull water from deeper than this.",
+    "In a freely falling stream, not surrounded by any conduit, the pressure inside the stream is atmospheric."
+   ],
+   "subject": "Physics",
+   "topic": "Efflux, Siphons and Cavitation",
+   "title": "Torricelli's law runs holes and siphons — and cavitation caps both at about 10.3 m",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "23 FLUID DYNAMICS T25J1-min.pdf",
+   "bankTopic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+   "pyqs": [
+    {
+     "qid": "mnrqye2z",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhqqb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xk44m",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uby",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6l53",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmtlb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xuhf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8vx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuraw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc61",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscq3vvz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd68gpq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6knig",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf2deu8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblgcp1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwderb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyuyi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefl7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gse1i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nro",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvw9zj",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzb3qt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsaqrqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbn7vf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldws8rkz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvti3ux",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyq4u8n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24geed",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547dzjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vm24w",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jyzkp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mdpo5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ufwdj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pxfvm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qy8zv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d85zm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hmu8q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akad4b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al9xtr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w210bb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9r89x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nrfi2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ekva3g",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0jzxi2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ayvw3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6glqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AdVxMyXjmWgWbeHlVF1kmlwsnez",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Cpsh7fqMj5qcaIUJqN1kmioeu2t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "DxIhix4LSp1PKXvWhOjgy2xukev0gy2l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K1rfGc0ZrAXE9xaQZv7k9k2k5incl3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qu6TMjO4cpKn4QSDdNjgy2xukg0bwhjs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eBVwJxHh1HpMhfPbOXjgy2xukfl4r23l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lQy32Qjm2ONVvQUCSnjgy2xukfnjy9jr",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "nVfXdosI464ErbTnj17k9k2k5f810o1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "pFf55H5aTHZtf74zJ1jgy2xukfambwaa",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "2zRpE5bM3prv0h6pd33rsa0w2w9jwzia0nc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "6b3uqOdsIiRkTBUOom2VA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V1d70uFZ8ROvCIn9CQ3rsa0w2w9jx7g9mqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lcunR0RKhClnAONLIE5Ep",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "rxt0Fog6gwyvaU1QQ4b5p",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lDWnjJ6foMzKFqoMnliOq",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecGfgNZQfUqjurmM",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "fe8pGKnjARWzPcjj0mZcg",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zKYU4HvflG95ynDXapiDJ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "CjbfLcy4zJjKtgSpFQ1klmjxf86",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jzja7",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17k5crh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5cf94",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfur1647",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfusr30p",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "uq8SZDqVxZWn6vtw",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "3xRnUDU1F67DjjNy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "JkHVxcDj4uuPeWCB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Measuring Flow, Head and Head Loss": {
+   "chapter": "Fluid Dynamics",
+   "covered": true,
+   "given": "Physics · Fluid Dynamics",
+   "find": "Pitot and venturi read speeds from pressures — head bookkeeping handles the losses",
+   "sources": [
+    {
+     "n": 1,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/17.png"
+    },
+    {
+     "n": 2,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 3,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/21.png"
+    },
+    {
+     "n": 4,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/25.png"
+    },
+    {
+     "n": 6,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/26.png"
+    },
+    {
+     "n": 7,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/27.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "V = \\sqrt{\\frac{2(P_{stag}-P)}{\\rho}} = \\sqrt{2g\\Delta h}",
+     "label": "Flow speed from Pitot tube and piezometer, stagnation minus static pressure",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Three pressures must be kept apart. The static pressure is the actual thermodynamic pressure of the fluid, read by a piezometer — a tube whose opening is perpendicular to the flow, which does not obstruct the flow or cause stagnation; if the liquid stands at height $h$ in it, the static gauge pressure is $\\rho g h$. The dynamic pressure $\\frac12\\rho v^2$ is the change in pressure when the fluid is brought to rest, and their sum is the stagnation pressure, $P_{stag} = P + \\frac12\\rho v^2$, measured by a Pitot tube whose opening faces the flow and brings the fluid to rest. A Pitot-static tube combines both openings so a manometer reads the dynamic pressure, and hence the velocity, directly.",
+     "source": 1
+    },
+    {
+     "text": "Hydrostatic pressure — the pressure due to the weight of the liquid — is added in a steady flow exactly as in a confined vessel when the fluid is not vertically accelerated: if a piezometer at the surface reads $P$, the pressure at a point a depth $d$ below it is $P + \\rho g d$. The sum of static, dynamic and hydrostatic pressures at a point is its total pressure, and the hydrostatic term depends on the reference level chosen.",
+     "source": 2
+    },
+    {
+     "text": "A venturimeter measures flow rate through a conduit: the pipe converges to a throat and diverges again, with a manometer across the inlet and the throat. Continuity links the two velocities, Bernoulli links the two pressures, and the manometer supplies the pressure difference — with mercury of density $\\rho_0$ in a fluid of density $\\rho$, $P_1 - P_2 = (\\rho_0 - \\rho)gh$ — from which the inlet velocity follows. For gases $\\rho/\\rho_0 \\ll 1$ and the fluid's density can be dropped from the manometer term.",
+     "source": 3
+    },
+    {
+     "text": "Dividing Bernoulli's equation by $\\rho g$ gives the head form: $P/\\rho g$ is the pressure head, $v^2/2g$ the velocity head, the height itself the gravitational head, and their sum the total head, constant along a streamline for ideal flow. Real flows lose mechanical energy to friction and turbulence: the energy lost per unit weight between two points is the head loss $h_l$ (the fluid loses $mgh_l$ in all), while a pump adds a head gain. The modified Bernoulli equation carries the loss on the downstream side: total head at $A$ $=$ total head at $B$ $+ h_l$, with $h_l$ replaced by $-h_{gain}$ for a pump.",
+     "source": 4
+    },
+    {
+     "text": "Bernoulli's theorem can be used only when the flow is steady, non-viscous and streamlined, the fluid incompressible, with no shaft work (no pump or turbine) and negligible heat transfer, since heat changes density. Head loss and head gain are the standard modifications that relax the no-friction and no-shaft-work conditions.",
+     "source": 5
+    },
+    {
+     "text": "For two tanks joined by a very fine duct, strict Bernoulli fails, but when the duct's radius is very small compared with the liquid heights, the pressure at the duct's exit may be taken as simply the hydrostatic pressure of the receiving vessel — a small volume discharged slowly under a deep ocean does not change the pressure near the ocean bed. With the surface velocities nearly zero, Bernoulli between the two surfaces then gives the instantaneous speed $v = \\sqrt{2g(h_1 - h_2)}$; the head loss here is the inelastic collision of the exiting particles with the receiving tank's liquid.",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "Three pressures must be kept apart. The static pressure is the actual thermodynamic pressure of the fluid, read by a piezometer — a tube whose opening is perpendicular to the flow, which does not obstruct the flow or cause stagnation; if the liquid stands at height $h$ in it, the static gauge pressure is $\\rho g h$. The dynamic pressure $\\frac12\\rho v^2$ is the change in pressure when the fluid is brought to rest, and their sum is the stagnation pressure, $P_{stag} = P + \\frac12\\rho v^2$, measured by a Pitot tube whose opening faces the flow and brings the fluid to rest. A Pitot-static tube combines both openings so a manometer reads the dynamic pressure, and hence the velocity, directly.",
+     "marks": [
+      "static pressure",
+      "stagnation pressure",
+      "Pitot tube"
+     ],
+     "page": 17
+    },
+    {
+     "text": "Hydrostatic pressure — the pressure due to the weight of the liquid — is added in a steady flow exactly as in a confined vessel when the fluid is not vertically accelerated: if a piezometer at the surface reads $P$, the pressure at a point a depth $d$ below it is $P + \\rho g d$. The sum of static, dynamic and hydrostatic pressures at a point is its total pressure, and the hydrostatic term depends on the reference level chosen.",
+     "marks": [
+      "hydrostatic pressure",
+      "total pressure",
+      "depends on the reference level"
+     ],
+     "page": 18,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p18_1.png",
+       "alt": "Notes diagram — Measuring Flow, Head and Head Loss",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.18",
+       "page": 18
+      }
+     ]
+    },
+    {
+     "text": "A venturimeter measures flow rate through a conduit: the pipe converges to a throat and diverges again, with a manometer across the inlet and the throat. Continuity links the two velocities, Bernoulli links the two pressures, and the manometer supplies the pressure difference — with mercury of density $\\rho_0$ in a fluid of density $\\rho$, $P_1 - P_2 = (\\rho_0 - \\rho)gh$ — from which the inlet velocity follows. For gases $\\rho/\\rho_0 \\ll 1$ and the fluid's density can be dropped from the manometer term.",
+     "marks": [
+      "venturimeter",
+      "converges to a throat",
+      "$P_1 - P_2 = (\\rho_0 - \\rho)gh$"
+     ],
+     "page": 21,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p21_1.png",
+       "alt": "Notes diagram — Measuring Flow, Head and Head Loss",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.21",
+       "page": 21
+      }
+     ]
+    },
+    {
+     "text": "Dividing Bernoulli's equation by $\\rho g$ gives the head form: $P/\\rho g$ is the pressure head, $v^2/2g$ the velocity head, the height itself the gravitational head, and their sum the total head, constant along a streamline for ideal flow. Real flows lose mechanical energy to friction and turbulence: the energy lost per unit weight between two points is the head loss $h_l$ (the fluid loses $mgh_l$ in all), while a pump adds a head gain. The modified Bernoulli equation carries the loss on the downstream side: total head at $A$ $=$ total head at $B$ $+ h_l$, with $h_l$ replaced by $-h_{gain}$ for a pump.",
+     "marks": [
+      "head form",
+      "pressure head",
+      "head loss"
+     ],
+     "page": 23
+    },
+    {
+     "text": "Bernoulli's theorem can be used only when the flow is steady, non-viscous and streamlined, the fluid incompressible, with no shaft work (no pump or turbine) and negligible heat transfer, since heat changes density. Head loss and head gain are the standard modifications that relax the no-friction and no-shaft-work conditions.",
+     "marks": [
+      "no shaft work",
+      "negligible heat transfer"
+     ],
+     "page": 25
+    },
+    {
+     "text": "For two tanks joined by a very fine duct, strict Bernoulli fails, but when the duct's radius is very small compared with the liquid heights, the pressure at the duct's exit may be taken as simply the hydrostatic pressure of the receiving vessel — a small volume discharged slowly under a deep ocean does not change the pressure near the ocean bed. With the surface velocities nearly zero, Bernoulli between the two surfaces then gives the instantaneous speed $v = \\sqrt{2g(h_1 - h_2)}$; the head loss here is the inelastic collision of the exiting particles with the receiving tank's liquid.",
+     "marks": [
+      "very fine duct",
+      "hydrostatic pressure of the receiving vessel",
+      "inelastic collision"
+     ],
+     "page": 26
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Venturimeter: pipe narrows, manometer shows height difference h",
+     "move": "Continuity plus Bernoulli between inlet and throat, with manometer $P_1-P_2 = (\\rho_0-\\rho)gh$, to get the inlet velocity.",
+     "page": 21
+    },
+    {
+     "pattern": "Two tanks joined by a fine duct; find instantaneous speed or time for levels to equalise",
+     "move": "Treat pressure at the duct exit as the receiving tank's hydrostatic pressure, get $v = \\sqrt{2g(h_1-h_2)} = \\sqrt{2g\\Delta h}$, then write $dh/dt$ from the fall and rise rates and integrate.",
+     "page": 27
+    },
+    {
+     "pattern": "Flow through a pipe with a stated head loss per unit length (Irodov-style)",
+     "move": "Total the head loss over the pipe's length, put it on the downstream side of the head-form Bernoulli equation between the tank surface and the exit, and solve for the exit speed.",
+     "page": 25
+    }
+   ],
+   "remember": [
+    "Bernoulli needs steady, non-viscous, incompressible, streamlined flow with no shaft work and negligible heat transfer; viscosity or a turbine means adding head loss or head gain.",
+    "Static pressure taps must be drilled carefully: an obstacle near the piezometer mouth slows or speeds the local flow and corrupts the static reading."
+   ],
+   "subject": "Physics",
+   "topic": "Measuring Flow, Head and Head Loss",
+   "title": "Pitot and venturi read speeds from pressures — head bookkeeping handles the losses",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "23 FLUID DYNAMICS T25J1-min.pdf",
+   "bankTopic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+   "pyqs": [
+    {
+     "qid": "mnrqye2z",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhqqb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xk44m",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uby",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6l53",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmtlb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xuhf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8vx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuraw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc61",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscq3vvz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd68gpq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6knig",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf2deu8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblgcp1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwderb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyuyi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefl7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gse1i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nro",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvw9zj",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzb3qt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsaqrqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbn7vf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldws8rkz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvti3ux",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyq4u8n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24geed",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547dzjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vm24w",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jyzkp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mdpo5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ufwdj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pxfvm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qy8zv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d85zm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hmu8q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akad4b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al9xtr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w210bb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9r89x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nrfi2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ekva3g",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0jzxi2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ayvw3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6glqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AdVxMyXjmWgWbeHlVF1kmlwsnez",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Cpsh7fqMj5qcaIUJqN1kmioeu2t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "DxIhix4LSp1PKXvWhOjgy2xukev0gy2l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K1rfGc0ZrAXE9xaQZv7k9k2k5incl3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qu6TMjO4cpKn4QSDdNjgy2xukg0bwhjs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eBVwJxHh1HpMhfPbOXjgy2xukfl4r23l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lQy32Qjm2ONVvQUCSnjgy2xukfnjy9jr",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "nVfXdosI464ErbTnj17k9k2k5f810o1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "pFf55H5aTHZtf74zJ1jgy2xukfambwaa",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "2zRpE5bM3prv0h6pd33rsa0w2w9jwzia0nc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "6b3uqOdsIiRkTBUOom2VA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V1d70uFZ8ROvCIn9CQ3rsa0w2w9jx7g9mqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lcunR0RKhClnAONLIE5Ep",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "rxt0Fog6gwyvaU1QQ4b5p",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lDWnjJ6foMzKFqoMnliOq",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecGfgNZQfUqjurmM",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "fe8pGKnjARWzPcjj0mZcg",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zKYU4HvflG95ynDXapiDJ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "CjbfLcy4zJjKtgSpFQ1klmjxf86",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jzja7",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17k5crh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5cf94",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfur1647",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfusr30p",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "uq8SZDqVxZWn6vtw",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "3xRnUDU1F67DjjNy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "JkHVxcDj4uuPeWCB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Compressible Flow: Euler's Equation for Polytropic Processes": {
+   "chapter": "Fluid Dynamics",
+   "covered": true,
+   "given": "Physics · Fluid Dynamics",
+   "find": "For gases, replace P/ρ by ∫dP/ρ — the process law does the integral",
+   "sources": [
+    {
+     "n": 1,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/35.png"
+    },
+    {
+     "n": 2,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/36.png"
+    },
+    {
+     "n": 3,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/37.png"
+    },
+    {
+     "n": 4,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/38.png"
+    },
+    {
+     "n": 5,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 39,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/39.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{x}{x-1}\\frac{P}{\\rho} + \\frac{v^2}{2} + gz = \\text{Constant}",
+     "label": "Euler/Bernoulli for polytropic flow P/rho^x = constant, x != 1",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "For gases the density changes along the flow, so the general steady-flow form $\\int dP/\\rho + v^2/2 + gz = \\text{constant}$ must be integrated with the process law: isothermal flow keeps $P/\\rho$ constant, adiabatic flow keeps $P/\\rho^{\\gamma}$ constant, and a general polytropic flow keeps $P/\\rho^{x}$ constant. Integrating $dP/\\rho$ for a polytropic process with $x \\ne 1$ gives the Euler–Bernoulli form $\\frac{x}{x-1}\\frac{P}{\\rho} + \\frac{v^2}{2} + gz = \\text{constant}$.",
+     "source": 1
+    },
+    {
+     "text": "The polytropic formula cannot be used at $x = 1$: for isothermal flow the integral must be done from basics, $\\int dP/\\rho = C \\int dP/P$ with $C = P/\\rho$ constant, giving a logarithmic term — the Bernoulli equation for isothermal flow carries $\\frac{P}{\\rho}\\ln P$ in place of $P/\\rho$. For an incompressible fluid ($x = 0$ in the notes' notation) the polytropic form reduces to the standard Bernoulli equation.",
+     "source": 2
+    },
+    {
+     "text": "The JEE Advanced 2022 problem runs the whole machinery: for adiabatic steady flow of a gas through a pipe of changing area, mass conservation $\\rho A v = \\text{constant}$ links the two sections, $P/\\rho^{\\gamma} = \\text{constant}$ links pressure and density, and Euler's equation $\\int dP/\\rho + v^2/2 + gz = \\text{constant}$ then fixes the heights — each option is tested by one of the three relations in turn.",
+     "source": 3
+    },
+    {
+     "text": "Bernoulli's consequence — high velocity means low pressure — is the working principle of the atomiser or spray gun: air is blown fast across the mouth of a tube dipping into liquid, the low pressure there creates a suction force, and the liquid rises, mixes with the air stream and is sprayed. The narrowing is placed exactly where the low pressure is wanted.",
+     "source": 5
+    },
+    {
+     "text": "A spinning ball feels the Magnus effect: the ball's rough surface drags the air at its top along with the spin and slows the air below, so the streamlines crowd at the top, the pressure there is lower, and a net force pushes the ball toward the low-pressure side — in the notes' example, upward, giving a flighted trajectory that travels farther before falling. Reversing the spin's direction produces a downward push or a sideways deflection instead.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "For gases the density changes along the flow, so the general steady-flow form $\\int dP/\\rho + v^2/2 + gz = \\text{constant}$ must be integrated with the process law: isothermal flow keeps $P/\\rho$ constant, adiabatic flow keeps $P/\\rho^{\\gamma}$ constant, and a general polytropic flow keeps $P/\\rho^{x}$ constant. Integrating $dP/\\rho$ for a polytropic process with $x \\ne 1$ gives the Euler–Bernoulli form $\\frac{x}{x-1}\\frac{P}{\\rho} + \\frac{v^2}{2} + gz = \\text{constant}$.",
+     "marks": [
+      "polytropic",
+      "$\\frac{x}{x-1}\\frac{P}{\\rho}"
+     ],
+     "page": 35,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p35_1.png",
+       "alt": "Notes diagram — Compressible Flow: Euler's Equation for Polytropic Processes",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.35",
+       "page": 35
+      }
+     ]
+    },
+    {
+     "text": "The polytropic formula cannot be used at $x = 1$: for isothermal flow the integral must be done from basics, $\\int dP/\\rho = C \\int dP/P$ with $C = P/\\rho$ constant, giving a logarithmic term — the Bernoulli equation for isothermal flow carries $\\frac{P}{\\rho}\\ln P$ in place of $P/\\rho$. For an incompressible fluid ($x = 0$ in the notes' notation) the polytropic form reduces to the standard Bernoulli equation.",
+     "marks": [
+      "logarithmic term",
+      "reduces to the standard Bernoulli equation"
+     ],
+     "page": 36
+    },
+    {
+     "text": "The JEE Advanced 2022 problem runs the whole machinery: for adiabatic steady flow of a gas through a pipe of changing area, mass conservation $\\rho A v = \\text{constant}$ links the two sections, $P/\\rho^{\\gamma} = \\text{constant}$ links pressure and density, and Euler's equation $\\int dP/\\rho + v^2/2 + gz = \\text{constant}$ then fixes the heights — each option is tested by one of the three relations in turn.",
+     "marks": [
+      "mass conservation",
+      "Euler's equation",
+      "three relations"
+     ],
+     "page": 37,
+     "figures": [
+      {
+       "src": "/diagrams/23_FLUID_DYNAMICS_T25J1_min/p37_1.png",
+       "alt": "Notes diagram — Compressible Flow: Euler's Equation for Polytropic Processes",
+       "title": "23 FLUID DYNAMICS T25J1-min.pdf · p.37",
+       "page": 37
+      }
+     ]
+    },
+    {
+     "text": "Bernoulli's consequence — high velocity means low pressure — is the working principle of the atomiser or spray gun: air is blown fast across the mouth of a tube dipping into liquid, the low pressure there creates a suction force, and the liquid rises, mixes with the air stream and is sprayed. The narrowing is placed exactly where the low pressure is wanted.",
+     "marks": [
+      "high velocity",
+      "low pressure",
+      "suction force"
+     ],
+     "page": 39
+    },
+    {
+     "text": "A spinning ball feels the Magnus effect: the ball's rough surface drags the air at its top along with the spin and slows the air below, so the streamlines crowd at the top, the pressure there is lower, and a net force pushes the ball toward the low-pressure side — in the notes' example, upward, giving a flighted trajectory that travels farther before falling. Reversing the spin's direction produces a downward push or a sideways deflection instead.",
+     "marks": [
+      "Magnus effect",
+      "streamlines crowd at the top",
+      "net force"
+     ],
+     "page": 39
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Adiabatic flow of a gas through a nozzle from an insulated tank into vacuum — find the exit velocity",
+     "move": "Apply Euler's equation for adiabatic flow between the tank (velocity nearly zero, height irrelevant for a gas) and the exit (pressure zero in vacuum); use $P/\\rho^{\\gamma}$ and the gas law to turn the $\\int dP/\\rho$ term into the tank's $P/\\rho$.",
+     "page": 38
+    }
+   ],
+   "remember": [
+    "Never put $x = 1$ into the polytropic formula — isothermal flow needs the logarithmic form, integrated from basics.",
+    "For gases, keep all three relations in play: $\\rho A v$ constant, the process law $P/\\rho^x$ constant, and Euler's equation; dropping one leaves the problem underdetermined."
+   ],
+   "subject": "Physics",
+   "topic": "Compressible Flow: Euler's Equation for Polytropic Processes",
+   "title": "For gases, replace P/ρ by ∫dP/ρ — the process law does the integral",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "23 FLUID DYNAMICS T25J1-min.pdf",
+   "bankTopic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+   "pyqs": [
+    {
+     "qid": "mnrqye2z",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhqqb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xk44m",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp5uby",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6l53",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmtlb",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xuhf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o8vx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnuraw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgc61",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscq3vvz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsd68gpq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6knig",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf2deu8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblgcp1",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwderb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyuyi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefl7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gse1i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57nro",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvw9zj",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzb3qt",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsaqrqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsbn7vf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldws8rkz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvti3ux",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyq4u8n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24geed",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547dzjv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vm24w",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jyzkp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mdpo5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ufwdj",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pxfvm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qy8zv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58d85zm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hmu8q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5akad4b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5al9xtr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w210bb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9r89x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nrfi2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ekva3g",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0jzxi2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1ayvw3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kte6glqk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "AdVxMyXjmWgWbeHlVF1kmlwsnez",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Cpsh7fqMj5qcaIUJqN1kmioeu2t",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "DxIhix4LSp1PKXvWhOjgy2xukev0gy2l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "K1rfGc0ZrAXE9xaQZv7k9k2k5incl3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Qu6TMjO4cpKn4QSDdNjgy2xukg0bwhjs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "eBVwJxHh1HpMhfPbOXjgy2xukfl4r23l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "lQy32Qjm2ONVvQUCSnjgy2xukfnjy9jr",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "nVfXdosI464ErbTnj17k9k2k5f810o1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "pFf55H5aTHZtf74zJ1jgy2xukfambwaa",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "2zRpE5bM3prv0h6pd33rsa0w2w9jwzia0nc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "6b3uqOdsIiRkTBUOom2VA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "V1d70uFZ8ROvCIn9CQ3rsa0w2w9jx7g9mqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lcunR0RKhClnAONLIE5Ep",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "rxt0Fog6gwyvaU1QQ4b5p",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lDWnjJ6foMzKFqoMnliOq",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "ecGfgNZQfUqjurmM",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "fe8pGKnjARWzPcjj0mZcg",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zKYU4HvflG95ynDXapiDJ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "CjbfLcy4zJjKtgSpFQ1klmjxf86",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17jzja7",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17k5crh",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5cf94",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfur1647",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfusr30p",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "uq8SZDqVxZWn6vtw",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "3xRnUDU1F67DjjNy",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "JkHVxcDj4uuPeWCB",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,6077 @@
+{
+ "chapter": {
+  "chapter": "Kinetic Theory of Gases",
+  "covered": true,
+  "given": "Physics · Kinetic Theory of Gases",
+  "find": "From Wall Collisions to PV = nRT",
+  "sources": [
+   {
+    "n": 1,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 7,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 8,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/15.png"
+   },
+   {
+    "n": 9,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 10,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/18.png"
+   },
+   {
+    "n": 11,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 12,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 13,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 25,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/25.png"
+   },
+   {
+    "n": 14,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 28,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/28.png"
+   },
+   {
+    "n": 15,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/30.png"
+   },
+   {
+    "n": 16,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 34,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/34.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "PV = nRT",
+    "label": "ideal gas equation, from wall collisions",
+    "source": 2
+   },
+   {
+    "tex": "v_{rms} = \\sqrt{\\frac{3P}{\\rho}} = \\sqrt{\\frac{3RT}{M}}",
+    "label": "rms speed in terms of T and M",
+    "source": 3
+   },
+   {
+    "tex": "f(v) = \\left(\\frac{m}{2\\pi kT}\\right)^{3/2} e^{-mv^2/2kT} \\times 4\\pi v^2",
+    "label": "Maxwell–Boltzmann probability density function",
+    "source": 7
+   },
+   {
+    "tex": "v_{mp} = \\sqrt{\\frac{2RT}{M}} = \\sqrt{\\frac{2kT}{m}}",
+    "label": "most probable speed — peak of f(v), from df(v)/dv = 0",
+    "source": 8
+   },
+   {
+    "tex": "v_{avg} = \\sqrt{\\frac{8RT}{\\pi M}} = \\sqrt{\\frac{8kT}{\\pi m}}",
+    "label": "average (mean) speed",
+    "source": 8
+   },
+   {
+    "tex": "\\nu = \\sqrt{2}\\,\\eta\\,\\pi D^2 \\bar{v}",
+    "label": "collision frequency (the √2 corrects for all particles moving)",
+    "source": 11
+   },
+   {
+    "tex": "\\lambda = \\frac{1}{\\sqrt{2}\\,\\eta\\,\\pi D^2}",
+    "label": "mean free path, λ = v̄τ",
+    "source": 11
+   },
+   {
+    "tex": "U = \\frac{nf}{2}RT",
+    "label": "internal energy from degrees of freedom (equipartition)",
+    "source": 14
+   },
+   {
+    "tex": "\\gamma = 1 + \\frac{2}{f}, \\quad C_V = \\frac{f}{2}R, \\quad C_P - C_V = R",
+    "label": "gamma and molar specific heats from f",
+    "source": 15
+   },
+   {
+    "tex": "\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT",
+    "label": "van der Waals equation for n moles",
+    "source": 13
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "R",
+    "meaning": "universal gas constant"
+   },
+   {
+    "symbol": "n",
+    "meaning": "moles"
+   },
+   {
+    "symbol": "M",
+    "meaning": "molar mass"
+   },
+   {
+    "symbol": "\\rho",
+    "meaning": "gas density"
+   },
+   {
+    "symbol": "k",
+    "meaning": "Boltzmann constant"
+   },
+   {
+    "symbol": "m",
+    "meaning": "particle mass"
+   },
+   {
+    "symbol": "D",
+    "meaning": "particle diameter"
+   },
+   {
+    "symbol": "\\bar{v}",
+    "meaning": "average speed"
+   },
+   {
+    "symbol": "\\eta",
+    "meaning": "particle density (particles per unit volume)"
+   },
+   {
+    "symbol": "\\lambda",
+    "meaning": "mean free path"
+   },
+   {
+    "symbol": "f",
+    "meaning": "degrees of freedom"
+   },
+   {
+    "symbol": "\\gamma",
+    "meaning": "Cp/Cv"
+   },
+   {
+    "symbol": "a",
+    "meaning": "attraction constant"
+   },
+   {
+    "symbol": "b",
+    "meaning": "excluded volume per mole = 4 × volume of 1 mol of molecules"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Pressure is momentum transfer: each particle bouncing off a wall changes momentum by $2mv_{x_i}$, and with no directional preference $\\sum v_x^2 = \\sum v_y^2 = \\sum v_z^2$, so one-third of the motion pushes on any wall — this gives $PV = nRT$.",
+    "source": 1
+   },
+   {
+    "text": "Temperature is kinetic energy in disguise: molar kinetic energy is proportional to $T$, so the average kinetic energy per molecule depends only on $T$ — at the same $T$ every gas has the same average KE, but lighter molecules move faster.",
+    "source": 2
+   },
+   {
+    "text": "Molecules do not share one speed: the Maxwell–Boltzmann curve spreads them out, the area under $f(v)$ between two speeds is the probability of finding a particle there, and the total area is 1. Always $v_{rms} > v_{avg} > v_{mp}$, in the ratio $1 : 0.92 : 0.816$, and the curve depends only on the ratio $M/T$.",
+    "source": 9
+   },
+   {
+    "text": "Between collisions a particle travels the mean free path $\\lambda$; the collision frequency $\\nu$ counts hits per second and the mean relaxation time is $\\tau = 1/\\nu$. The notes stress that $\\lambda$ is independent of temperature even though $\\tau$ and $\\bar{v}$ both depend on it.",
+    "source": 11
+   },
+   {
+    "text": "Equipartition splits energy equally: each degree of freedom carries $\\frac{1}{2}kT$ per particle, so $U = \\frac{f}{2}nRT$ with $f = 3$ (monoatomic), $5$ (diatomic), $6$ (non-linear polyatomic), excluding vibration. Real gases break the ideal assumptions; van der Waals repairs them with attraction ($a$) and excluded volume ($b$).",
+    "source": 14
+   }
+  ],
+  "core": [
+   {
+    "text": "Pressure is momentum transfer: each particle bouncing off a wall changes momentum by $2mv_{x_i}$, and with no directional preference $\\sum v_x^2 = \\sum v_y^2 = \\sum v_z^2$, so one-third of the motion pushes on any wall — this gives $PV = nRT$.",
+    "marks": [
+     "no directional preference",
+     "PV = nRT"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/36_KINETIC_THEORY_OF_GASES_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Speeds, Collisions and Equipartition",
+      "title": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "Temperature is kinetic energy in disguise: molar kinetic energy is proportional to $T$, so the average kinetic energy per molecule depends only on $T$ — at the same $T$ every gas has the same average KE, but lighter molecules move faster.",
+    "marks": [
+     "average kinetic energy per molecule depends only on $T$"
+    ],
+    "page": 2
+   },
+   {
+    "text": "Molecules do not share one speed: the Maxwell–Boltzmann curve spreads them out, the area under $f(v)$ between two speeds is the probability of finding a particle there, and the total area is 1. Always $v_{rms} > v_{avg} > v_{mp}$, in the ratio $1 : 0.92 : 0.816$, and the curve depends only on the ratio $M/T$.",
+    "marks": [
+     "total area is 1",
+     "v_{rms} > v_{avg} > v_{mp}"
+    ],
+    "page": 16
+   },
+   {
+    "text": "Between collisions a particle travels the mean free path $\\lambda$; the collision frequency $\\nu$ counts hits per second and the mean relaxation time is $\\tau = 1/\\nu$. The notes stress that $\\lambda$ is independent of temperature even though $\\tau$ and $\\bar{v}$ both depend on it.",
+    "marks": [
+     "mean free path",
+     "independent of temperature"
+    ],
+    "page": 20
+   },
+   {
+    "text": "Equipartition splits energy equally: each degree of freedom carries $\\frac{1}{2}kT$ per particle, so $U = \\frac{f}{2}nRT$ with $f = 3$ (monoatomic), $5$ (diatomic), $6$ (non-linear polyatomic), excluding vibration. Real gases break the ideal assumptions; van der Waals repairs them with attraction ($a$) and excluded volume ($b$).",
+    "marks": [
+     "each degree of freedom carries $\\frac{1}{2}kT$",
+     "U = \\frac{f}{2}nRT"
+    ],
+    "page": 28
+   }
+  ],
+  "callout": {
+   "lines": [
+    "γ_eff ≠ (n₁γ₁ + n₂γ₂)/(n₁ + n₂) — never average γ directly",
+    "First find f_eff = (n₁f₁ + n₂f₂)/(n₁ + n₂), then γ_eff = 1 + 2/f_eff"
+   ],
+   "title": "Blunder Alert"
+  },
+  "patterns": [
+   {
+    "pattern": "Gas let out of a rigid vessel, pressure drops by Δp at constant T — find mass released",
+    "move": "Use the difference form of the gas law: Δp·V = Δm·RT/M, then eliminate M using the density given at normal conditions.",
+    "page": 4
+   },
+   {
+    "pattern": "Mixture of two gases with total P, V, T and total mass given — find the mass ratio",
+    "move": "Write PV = (m₁/M₁ + m₂/M₂)RT alongside m = m₁ + m₂ and solve the pair.",
+    "page": 6
+   },
+   {
+    "pattern": "Vessel evacuated by a pump, stroke by stroke or continuously — pressure after n strokes / time t",
+    "move": "Each stroke multiplies pressure by V/(V + ΔV), a GP; for continuous pumping this becomes P = P₀e^(−Ct/V).",
+    "page": 7
+   },
+   {
+    "pattern": "A dN/dv graph (parabola, triangle) is given instead of the Maxwell curve — find N, rms speed, total KE",
+    "move": "Normalise first: the area under dN/dv equals the total number N₀; then integrate v² dN for v_rms and use KE = ½ M_total v_rms².",
+    "page": 18
+   },
+   {
+    "pattern": "Tiny hole in a heated furnace, inside and outside air effusing both ways — find the stationary pressure",
+    "move": "In steady state the effusion rates balance: ηᵢv̄ᵢ = ηₒv̄ₒ with ηv̄ ∝ P/√T, giving Pᵢ = Pₒ√(Tᵢ/Tₒ).",
+    "page": 21
+   },
+   {
+    "pattern": "Two vessels at the same temperature are connected — find the equilibrium pressure",
+    "move": "Conserve moles: add P₁V₁/T + P₂V₂/T and set equal to P(V₁ + V₂)/T; with no work and no heat exchange, T stays unchanged.",
+    "page": 34
+   }
+  ],
+  "remember": [
+   "In collision frequency and relaxation time use the average speed √(8RT/πM), not the rms speed.",
+   "Most probable kinetic energy does NOT correspond to the most probable speed — equal speed intervals map to larger energy intervals at higher speeds (dE = mv dv).",
+   "Vibrational degrees of freedom are ignored in JEE problems unless explicitly stated or implied.",
+   "Excluded volume b is 4 times the actual volume of the molecules, not equal to it.",
+   "A real gas pushes less than ideal at low pressure (inward attraction) and more at high pressure (repulsion dominates); it turns ideal only at low P and high T."
+  ],
+  "subject": "Physics",
+  "topic": "Speeds, Collisions and Equipartition",
+  "title": "From Wall Collisions to PV = nRT",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Kinetic Theory: Pressure from Wall Collisions",
+    "title": "Momentum transfer at the walls builds PV = nRT",
+    "counts": {
+     "core": 6,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 128
+   },
+   {
+    "name": "Gas Laws, Barometric Formula and Partial Pressures",
+    "title": "One equation, many costumes: Boyle, Charles, mixtures and pumping",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 4,
+     "remember": 1
+    },
+    "pyqCount": 128
+   },
+   {
+    "name": "Maxwell–Boltzmann Distribution and the Three Speeds",
+    "title": "Molecules spread over speeds; rms > average > most probable",
+    "counts": {
+     "core": 7,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 128
+   },
+   {
+    "name": "Collisions, Mean Free Path and Effusion",
+    "title": "Between collisions: λ, the relaxation time, and leaks through tiny holes",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 128
+   },
+   {
+    "name": "Real Gases and the van der Waals Equation",
+    "title": "Two repairs to the ideal gas: attraction a and excluded volume b",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 128
+   },
+   {
+    "name": "Degrees of Freedom and the Law of Equipartition",
+    "title": "Every quadratic energy term earns its own ½kT",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 0,
+     "remember": 2
+    },
+    "pyqCount": 58
+   },
+   {
+    "name": "Molar Specific Heats of a Gas and Mixtures",
+    "title": "C_V = fR/2, C_P = C_V + R, γ = 1 + 2/f — and never average γ",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 58
+   }
+  ]
+ },
+ "topics": {
+  "Kinetic Theory: Pressure from Wall Collisions": {
+   "chapter": "Kinetic Theory of Gases",
+   "covered": true,
+   "given": "Physics · Kinetic Theory of Gases",
+   "find": "Momentum transfer at the walls builds PV = nRT",
+   "sources": [
+    {
+     "n": 1,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/3.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "PV = nRT",
+     "label": "Ideal gas equation, from wall collisions",
+     "source": 2
+    },
+    {
+     "tex": "v_{rms} = \\sqrt{\\frac{3P}{\\rho}} = \\sqrt{\\frac{3RT}{M}}",
+     "label": "rms speed in terms of T and M",
+     "source": 3
+    },
+    {
+     "tex": "U = \\frac{3}{2}nRT = \\frac{3}{2}PV",
+     "label": "Total kinetic energy of a point-particle (monoatomic) gas",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "R",
+     "meaning": "universal gas constant"
+    },
+    {
+     "symbol": "n",
+     "meaning": "moles"
+    },
+    {
+     "symbol": "M",
+     "meaning": "molar mass"
+    },
+    {
+     "symbol": "\\rho",
+     "meaning": "gas density"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The ideal gas rests on explicit assumptions: the particles are always in random motion making perfectly elastic collisions with the vessel walls as well as with each other; the volume of the particles is negligible compared to the volume occupied by the gas; and the force of interaction between the particles is absent. Temperature of the gas is proportional to its kinetic energy.",
+     "source": 1
+    },
+    {
+     "text": "Pressure is momentum transfer: each particle bouncing off a wall changes momentum by $2mv_{x_i}$, and with no directional preference $\\sum v_x^2 = \\sum v_y^2 = \\sum v_z^2$, so one-third of the motion pushes on any wall — this gives $PV = nRT$.",
+     "source": 1
+    },
+    {
+     "text": "The root mean square velocity is defined as $v_{rms} = \\sqrt{\\langle v^2 \\rangle}$ over all particles, and the derivation gives pressure directly in terms of it: $P = \\frac{1}{3}\\rho v_{rms}^2$, where $\\rho$ is the density of the gas — total mass over total volume.",
+     "source": 2
+    },
+    {
+     "text": "Temperature is kinetic energy in disguise: molar kinetic energy is proportional to $T$, so the average kinetic energy per molecule depends only on $T$ — at the same $T$ every gas has the same average KE, but lighter molecules move faster.",
+     "source": 2
+    },
+    {
+     "text": "Writing $k = R/N_A$ with $N_A$ Avogadro's number gives the per-particle form $P = \\eta k T$, where $\\eta$ is the particle density (particles per unit volume) — the form to reach for when a problem gives pressure and asks how many particles are in a volume, as in the notes' best-vacuum example, which finds about $3.2 \\times 10^{10}$ particles per $\\mathrm{m^3}$ at $10^{-10}$ mm of Hg and $27^\\circ\\mathrm{C}$.",
+     "source": 3
+    },
+    {
+     "text": "The total kinetic energy of the gas follows at once: $U = \\frac{3}{2}nRT = \\frac{3}{2}PV$ for a point-particle (monoatomic) gas. Useful values: $R = 8.314\\ \\mathrm{J\\ mol^{-1}K^{-1}} \\approx 2\\ \\mathrm{cal\\ mol^{-1}K^{-1}} = 0.0821\\ \\mathrm{lit\\ atm\\ mol^{-1}K^{-1}}$ and $k = 1.38 \\times 10^{-23}\\ \\mathrm{J/K}$ per particle.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The ideal gas rests on explicit assumptions: the particles are always in random motion making perfectly elastic collisions with the vessel walls as well as with each other; the volume of the particles is negligible compared to the volume occupied by the gas; and the force of interaction between the particles is absent. Temperature of the gas is proportional to its kinetic energy.",
+     "marks": [
+      "perfectly elastic collisions",
+      "force of interaction between the particles is absent"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/36_KINETIC_THEORY_OF_GASES_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Kinetic Theory: Pressure from Wall Collisions",
+       "title": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "Pressure is momentum transfer: each particle bouncing off a wall changes momentum by $2mv_{x_i}$, and with no directional preference $\\sum v_x^2 = \\sum v_y^2 = \\sum v_z^2$, so one-third of the motion pushes on any wall — this gives $PV = nRT$.",
+     "marks": [
+      "no directional preference",
+      "PV = nRT"
+     ],
+     "page": 1
+    },
+    {
+     "text": "The root mean square velocity is defined as $v_{rms} = \\sqrt{\\langle v^2 \\rangle}$ over all particles, and the derivation gives pressure directly in terms of it: $P = \\frac{1}{3}\\rho v_{rms}^2$, where $\\rho$ is the density of the gas — total mass over total volume.",
+     "marks": [
+      "root mean square velocity"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Temperature is kinetic energy in disguise: molar kinetic energy is proportional to $T$, so the average kinetic energy per molecule depends only on $T$ — at the same $T$ every gas has the same average KE, but lighter molecules move faster.",
+     "marks": [
+      "average kinetic energy per molecule depends only on $T$"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Writing $k = R/N_A$ with $N_A$ Avogadro's number gives the per-particle form $P = \\eta k T$, where $\\eta$ is the particle density (particles per unit volume) — the form to reach for when a problem gives pressure and asks how many particles are in a volume, as in the notes' best-vacuum example, which finds about $3.2 \\times 10^{10}$ particles per $\\mathrm{m^3}$ at $10^{-10}$ mm of Hg and $27^\\circ\\mathrm{C}$.",
+     "marks": [
+      "per-particle form",
+      "particle density"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The total kinetic energy of the gas follows at once: $U = \\frac{3}{2}nRT = \\frac{3}{2}PV$ for a point-particle (monoatomic) gas. Useful values: $R = 8.314\\ \\mathrm{J\\ mol^{-1}K^{-1}} \\approx 2\\ \\mathrm{cal\\ mol^{-1}K^{-1}} = 0.0821\\ \\mathrm{lit\\ atm\\ mol^{-1}K^{-1}}$ and $k = 1.38 \\times 10^{-23}\\ \\mathrm{J/K}$ per particle.",
+     "marks": [
+      "total kinetic energy"
+     ],
+     "page": 3
+    }
+   ],
+   "callout": {
+    "title": "The One-Third Is the Whole Trick",
+    "lines": [
+     "Random motion has no favourite direction, so $\\langle v_x^2 \\rangle = \\frac{1}{3}\\langle v^2 \\rangle$.",
+     "That single step turns wall collisions into $P = \\frac{1}{3}\\rho v_{rms}^2$ and then into $PV = nRT$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Best vacuum achieved is given as a tiny pressure at room temperature — find the particle density",
+     "move": "Use the per-particle form $P = \\eta kT$, so $\\eta = P/kT$; convert the pressure from mm of Hg first.",
+     "page": 3
+    }
+   ],
+   "remember": [
+    "At the same temperature, all gases have the same average kinetic energy per molecule — but not the same speeds: $v_{rms} \\propto 1/\\sqrt{M}$."
+   ],
+   "subject": "Physics",
+   "topic": "Kinetic Theory: Pressure from Wall Collisions",
+   "title": "Momentum transfer at the walls builds PV = nRT",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+   "bankTopic": "Kinetic Theory of Gases and Gas Laws",
+   "pyqs": [
+    {
+     "qid": "ml7rrwgw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xg765",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqxet1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhy3f",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qn30hz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rju9yr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1zz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv987",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9ofmp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunrku",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e47c0d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutnx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm6r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmth",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgdgm07",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpgjpr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpmq3f",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5uul8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse68uaj",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1r1av",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfls6eq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan06k0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl72nk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco4g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyue8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaso",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4o98",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s23wk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29efa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i7u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxuc96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogfhjn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogglba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmjfey",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr10ozk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsb4on3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldugujbl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeadfl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozkn8g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjg437",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxcf9c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrb5w2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqtlfw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25jt13",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zqgi8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh30nbav",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvp4sz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnytfbn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipjiv7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiqe7o8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l546zhl8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547fxhp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v5c4q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55k1zzq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56uofhs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qkk8f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bmg2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ho01i",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q74cs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akciog",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bco4rh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c4eol6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2ab6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy94rt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f51n2q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jhlhju",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9z6gc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rhrrge",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqbuew2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krudowyj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwc2vcy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryt8uuz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktacm6k5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbngtlc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdyy2yp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0lyrk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktflyluw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth4rlyz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjpk972",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmvzpp7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudu8tzw",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudx9ptd",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JjZRQITqX850Etxikg1krplnl0i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "N3JuLFKtW3sxfqQhOM1kmlw1724",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "TCwXd5eQAWlgxYFmEc1kmip5f3b",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "d1Dh1z6cmtypQABGHM1kmhp8r9s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dGnJYy6YSyceBLcYZi1klrowfet",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "qbgzZqlj9cVKTf67ou1kltk9bzp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "u4N2icvMVOxcFhCpQ51klrocwqf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1R1dDAQKz8jgrDcPs8jgy2xukfaybjcx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "3BcpB0BRnUUtFWQqQ6jgy2xukexs1a92",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ATCvK0TjPxW97exwI2jgy2xukforqr2v",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "GJh69SLHEUOasOKiqpjgy2xukfgai58o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "MACCh4nSqypQKyWKt7jgy2xukg0b5qk1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SJnWiaUzWOmZnSwtBKjgy2xukfrv5ssd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZfN9md8GtxREfOhQBK7k9k2k5l8i62w",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "dw958HyEAv1F85NhVH7k9k2k5f77x3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hOz1govHnfWpYM2LcA7k9k2k5gvbmth",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ibtOK02U1yIoljgqUKjgy2xukfosjz4m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ysYAdKtQiaarBXb8ox7k9k2k5hhekk9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "5pwy59byT9YR4rK8OqSV8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTr5hgdLmQoTzg5DJ118hoxe66ijvztk4ph",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JlIUmv2W7LyEKKFnAIyr5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RuSGmRRXJ0ZX630YSSIeT",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SiUiqscAgq9DjtfucRX02",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "UIYDiPk7re8pX8vYHm3rsa0w2w9jx3ostqk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "aAVEJjHVxfZv6fLGg53rsa0w2w9jx7f8ml3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZBDPe1Cq1cODFtZq19AY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uTilrpd98X6CJSFoVauSV",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ujpmVbAmuT0MZd2xaM9Wv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v9sBRRddI5wqEP93Lg3rsa0w2w9jwzmkaqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DCoTCCZ9knY62yBW",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "FE1WYEGVIc6GkHzaYB4P8",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "GG5jnHCbuhvtaHRT",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2n8IDQQwOZwWfQOS8p3j",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "vkKkodUJbwcBvU05",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "YhU8ntjhA3gdUf83",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "68gcwX89JTTBSLOS",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfuncr2y",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wi3ve",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ew7dz",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "eot4OWRiDLKH5ynQ",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "lUwj8MqZ20HXY9Sj",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "CvgU46G7abcmnd4S",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "P4Acm3A1OxAjOz8l",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "Wtincm2iDoaGeqaC",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "XRCRiBlsQV1VCE8s",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4xLDHoo8t3QStkL",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Gas Laws, Barometric Formula and Partial Pressures": {
+   "chapter": "Kinetic Theory of Gases",
+   "covered": true,
+   "given": "Physics · Kinetic Theory of Gases",
+   "find": "One equation, many costumes: Boyle, Charles, mixtures and pumping",
+   "sources": [
+    {
+     "n": 1,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 4,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 5,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 6,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 34,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/34.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "P = P_0\\, e^{-Mgh/RT}",
+     "label": "Barometric formula — pressure at height h, isothermal atmosphere",
+     "source": 2
+    },
+    {
+     "tex": "M_{eff} = \\frac{\\sum n_i M_i}{\\sum n_i}",
+     "label": "Effective molar mass of a gas mixture",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "P_0",
+     "meaning": "pressure at the surface"
+    },
+    {
+     "symbol": "M",
+     "meaning": "molar mass of air"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The named gas laws were discovered before the rigorous kinetic theory but all of them follow from the ideal gas equation: at constant temperature $V \\propto 1/P$ (Boyle's law), at constant pressure $V \\propto T$ (Charles's law), and at constant volume $P \\propto T$ (Gay-Lussac's law).",
+     "source": 1
+    },
+    {
+     "text": "For air in gravity at constant temperature, balancing forces on a thin column gives $dP = -\\rho g\\,dh$; with $\\rho = PM/RT$ this integrates to the barometric formula $P = P_0 e^{-Mgh/RT}$ — pressure falls exponentially with height.",
+     "source": 2
+    },
+    {
+     "text": "In a mixture of gases, the net pressure on the vessel walls is due to collisions from both types of species: $P = p_1 + p_2$ where each partial pressure is what that gas would exert alone, $p_i = n_i RT/V$ — Dalton's law. Partial pressures are directly proportional to the numbers of moles of each gas.",
+     "source": 3
+    },
+    {
+     "text": "A mixture behaves like a single gas with an effective molar mass $M_{eff} = \\frac{\\sum n_i M_i}{\\sum n_i}$, the mole-weighted average of the component molar masses, so $PV = n_{total}RT$ and $P = \\rho RT/M_{eff}$ both hold for the mixture as a whole.",
+     "source": 3
+    },
+    {
+     "text": "When a pump removes a fixed extra volume $\\Delta V$ of gas per stroke at constant temperature, each stroke multiplies the pressure by $V/(V + \\Delta V)$: the pressure decreases in geometric progression, $P_n = P_0\\left(\\frac{V}{V+\\Delta V}\\right)^n$. If the pumping is continuous instead, the same bookkeeping in differential form gives exponential decay, $P = P_0 e^{-Ct/V}$.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "The named gas laws were discovered before the rigorous kinetic theory but all of them follow from the ideal gas equation: at constant temperature $V \\propto 1/P$ (Boyle's law), at constant pressure $V \\propto T$ (Charles's law), and at constant volume $P \\propto T$ (Gay-Lussac's law).",
+     "marks": [
+      "all of them follow from the ideal gas equation",
+      "Boyle's law"
+     ],
+     "page": 3
+    },
+    {
+     "text": "For air in gravity at constant temperature, balancing forces on a thin column gives $dP = -\\rho g\\,dh$; with $\\rho = PM/RT$ this integrates to the barometric formula $P = P_0 e^{-Mgh/RT}$ — pressure falls exponentially with height.",
+     "marks": [
+      "barometric formula",
+      "exponentially with height"
+     ],
+     "page": 4
+    },
+    {
+     "text": "In a mixture of gases, the net pressure on the vessel walls is due to collisions from both types of species: $P = p_1 + p_2$ where each partial pressure is what that gas would exert alone, $p_i = n_i RT/V$ — Dalton's law. Partial pressures are directly proportional to the numbers of moles of each gas.",
+     "marks": [
+      "partial pressure",
+      "directly proportional to the numbers of moles"
+     ],
+     "page": 5
+    },
+    {
+     "text": "A mixture behaves like a single gas with an effective molar mass $M_{eff} = \\frac{\\sum n_i M_i}{\\sum n_i}$, the mole-weighted average of the component molar masses, so $PV = n_{total}RT$ and $P = \\rho RT/M_{eff}$ both hold for the mixture as a whole.",
+     "marks": [
+      "effective molar mass"
+     ],
+     "page": 5
+    },
+    {
+     "text": "When a pump removes a fixed extra volume $\\Delta V$ of gas per stroke at constant temperature, each stroke multiplies the pressure by $V/(V + \\Delta V)$: the pressure decreases in geometric progression, $P_n = P_0\\left(\\frac{V}{V+\\Delta V}\\right)^n$. If the pumping is continuous instead, the same bookkeeping in differential form gives exponential decay, $P = P_0 e^{-Ct/V}$.",
+     "marks": [
+      "decreases in geometric progression"
+     ],
+     "page": 6
+    }
+   ],
+   "callout": {
+    "title": "Count Moles, Not Masses",
+    "lines": [
+     "Mixtures, leaks and connected vessels are all mole bookkeeping: write $n = PV/RT$ for every part.",
+     "Mass enters only through $n = m/M$ — for a mixture, through $M_{eff}$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Gas let out of a rigid vessel, pressure drops by Δp at constant T — find mass released",
+     "move": "Use the difference form of the gas law: Δp·V = Δm·RT/M, then eliminate M using the density given at normal conditions.",
+     "page": 4
+    },
+    {
+     "pattern": "Mixture of two gases with total P, V, T and total mass given — find the mass ratio",
+     "move": "Write PV = (m₁/M₁ + m₂/M₂)RT alongside m = m₁ + m₂ and solve the pair.",
+     "page": 6
+    },
+    {
+     "pattern": "Vessel evacuated by a pump, stroke by stroke or continuously — pressure after n strokes / time t",
+     "move": "Each stroke multiplies pressure by V/(V + ΔV), a GP; for continuous pumping this becomes P = P₀e^(−Ct/V).",
+     "page": 7
+    },
+    {
+     "pattern": "Two vessels at the same temperature are connected — find the equilibrium pressure",
+     "move": "Conserve moles: add P₁V₁/T + P₂V₂/T and set equal to P(V₁ + V₂)/T; with no work and no heat exchange, T stays unchanged.",
+     "page": 34
+    }
+   ],
+   "remember": [
+    "Partial pressure of a component is the pressure it would exert if it alone occupied the whole volume — not a share of the volume."
+   ],
+   "subject": "Physics",
+   "topic": "Gas Laws, Barometric Formula and Partial Pressures",
+   "title": "One equation, many costumes: Boyle, Charles, mixtures and pumping",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+   "bankTopic": "Kinetic Theory of Gases and Gas Laws",
+   "pyqs": [
+    {
+     "qid": "ml7rrwgw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xg765",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqxet1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhy3f",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qn30hz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rju9yr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1zz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv987",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9ofmp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunrku",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e47c0d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutnx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm6r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmth",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgdgm07",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpgjpr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpmq3f",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5uul8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse68uaj",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1r1av",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfls6eq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan06k0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl72nk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco4g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyue8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaso",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4o98",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s23wk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29efa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i7u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxuc96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogfhjn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogglba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmjfey",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr10ozk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsb4on3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldugujbl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeadfl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozkn8g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjg437",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxcf9c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrb5w2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqtlfw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25jt13",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zqgi8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh30nbav",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvp4sz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnytfbn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipjiv7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiqe7o8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l546zhl8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547fxhp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v5c4q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55k1zzq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56uofhs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qkk8f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bmg2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ho01i",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q74cs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akciog",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bco4rh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c4eol6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2ab6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy94rt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f51n2q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jhlhju",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9z6gc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rhrrge",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqbuew2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krudowyj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwc2vcy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryt8uuz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktacm6k5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbngtlc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdyy2yp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0lyrk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktflyluw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth4rlyz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjpk972",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmvzpp7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudu8tzw",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudx9ptd",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JjZRQITqX850Etxikg1krplnl0i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "N3JuLFKtW3sxfqQhOM1kmlw1724",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "TCwXd5eQAWlgxYFmEc1kmip5f3b",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "d1Dh1z6cmtypQABGHM1kmhp8r9s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dGnJYy6YSyceBLcYZi1klrowfet",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "qbgzZqlj9cVKTf67ou1kltk9bzp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "u4N2icvMVOxcFhCpQ51klrocwqf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1R1dDAQKz8jgrDcPs8jgy2xukfaybjcx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "3BcpB0BRnUUtFWQqQ6jgy2xukexs1a92",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ATCvK0TjPxW97exwI2jgy2xukforqr2v",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "GJh69SLHEUOasOKiqpjgy2xukfgai58o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "MACCh4nSqypQKyWKt7jgy2xukg0b5qk1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SJnWiaUzWOmZnSwtBKjgy2xukfrv5ssd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZfN9md8GtxREfOhQBK7k9k2k5l8i62w",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "dw958HyEAv1F85NhVH7k9k2k5f77x3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hOz1govHnfWpYM2LcA7k9k2k5gvbmth",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ibtOK02U1yIoljgqUKjgy2xukfosjz4m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ysYAdKtQiaarBXb8ox7k9k2k5hhekk9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "5pwy59byT9YR4rK8OqSV8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTr5hgdLmQoTzg5DJ118hoxe66ijvztk4ph",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JlIUmv2W7LyEKKFnAIyr5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RuSGmRRXJ0ZX630YSSIeT",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SiUiqscAgq9DjtfucRX02",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "UIYDiPk7re8pX8vYHm3rsa0w2w9jx3ostqk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "aAVEJjHVxfZv6fLGg53rsa0w2w9jx7f8ml3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZBDPe1Cq1cODFtZq19AY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uTilrpd98X6CJSFoVauSV",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ujpmVbAmuT0MZd2xaM9Wv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v9sBRRddI5wqEP93Lg3rsa0w2w9jwzmkaqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DCoTCCZ9knY62yBW",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "FE1WYEGVIc6GkHzaYB4P8",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "GG5jnHCbuhvtaHRT",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2n8IDQQwOZwWfQOS8p3j",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "vkKkodUJbwcBvU05",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "YhU8ntjhA3gdUf83",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "68gcwX89JTTBSLOS",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfuncr2y",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wi3ve",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ew7dz",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "eot4OWRiDLKH5ynQ",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "lUwj8MqZ20HXY9Sj",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "CvgU46G7abcmnd4S",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "P4Acm3A1OxAjOz8l",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "Wtincm2iDoaGeqaC",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "XRCRiBlsQV1VCE8s",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4xLDHoo8t3QStkL",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Maxwell–Boltzmann Distribution and the Three Speeds": {
+   "chapter": "Kinetic Theory of Gases",
+   "covered": true,
+   "given": "Physics · Kinetic Theory of Gases",
+   "find": "Molecules spread over speeds; rms > average > most probable",
+   "sources": [
+    {
+     "n": 1,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 3,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 4,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 5,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/18.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "f(v) = \\left(\\frac{m}{2\\pi kT}\\right)^{3/2} e^{-mv^2/2kT} \\times 4\\pi v^2",
+     "label": "Maxwell–Boltzmann probability density function",
+     "source": 2
+    },
+    {
+     "tex": "v_{mp} = \\sqrt{\\frac{2RT}{M}} = \\sqrt{\\frac{2kT}{m}}",
+     "label": "Most probable speed — peak of f(v), from df(v)/dv = 0",
+     "source": 3
+    },
+    {
+     "tex": "v_{avg} = \\sqrt{\\frac{8RT}{\\pi M}} = \\sqrt{\\frac{8kT}{\\pi m}}",
+     "label": "Average (mean) speed",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "k",
+     "meaning": "Boltzmann constant"
+    },
+    {
+     "symbol": "m",
+     "meaning": "particle mass"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "In any sample of gas the particles are in continuous random motion with various velocities; a statistical analysis gives the probability of finding particles between certain speeds, and this probability function is the Maxwell–Boltzmann distribution. Its basis is counting microstates: subject to fixed total particle number and total energy, some distributions of energy among particles have exponentially more permutations than others, so the system is almost always found in one of those overwhelmingly numerous states.",
+     "source": 1
+    },
+    {
+     "text": "The number of particles with speeds between $v$ and $v + dv$ is $dN = N f(v)\\,dv$; the fraction $f(v)\\,dv$ is the probability of finding a particle in that speed interval, and $f(v)$ is the probability density function — probability per unit velocity interval. The probability of finding a particle between two speeds is simply the area under the $f(v)$ versus $v$ graph between them.",
+     "source": 2
+    },
+    {
+     "text": "Very few particles move at very high or very low velocities: at high speeds the exponential factor $e^{-mv^2/2kT}$ kills the count, and at low speeds the $4\\pi v^2$ factor does. The total area under the $f(v)$ graph from 0 to $\\infty$ must be unity, because every particle has some velocity between 0 and $\\infty$.",
+     "source": 2
+    },
+    {
+     "text": "The graph peaks at the most probable velocity, found by maximising $f(v)$, i.e. setting $df(v)/dv = 0$, which gives $v_{mp} = \\sqrt{2kT/m}$. The average velocity is the mean $\\langle v \\rangle = \\int v f(v)\\,dv$, and the rms value computed from the distribution is exactly the $\\sqrt{3kT/m}$ that kinetic theory gave from wall collisions — the two routes agree.",
+     "source": 3
+    },
+    {
+     "text": "Molecules do not share one speed: the Maxwell–Boltzmann curve spreads them out, the area under $f(v)$ between two speeds is the probability of finding a particle there, and the total area is 1. Always $v_{rms} > v_{avg} > v_{mp}$, in the ratio $1 : 0.92 : 0.816$, and the curve depends only on the ratio $M/T$.",
+     "source": 4
+    },
+    {
+     "text": "As temperature increases, the fraction of particles moving at higher speeds increases and at low speeds decreases, and the peak lowers and shifts right; increasing molar mass does the opposite, since $f(v)$ depends on $M/T$ — if molar mass and temperature are increased in the same ratio, the distribution remains the same.",
+     "source": 4
+    },
+    {
+     "text": "Most probable kinetic energy does NOT correspond to the most probable speed — equal speed intervals map to larger energy intervals at higher speeds (dE = mv dv). Changing variables to $E = \\frac{1}{2}mv^2$ changes the very form of the distribution function, so its maximum sits at a different place; discrete intuition fails for continuous distributions.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "In any sample of gas the particles are in continuous random motion with various velocities; a statistical analysis gives the probability of finding particles between certain speeds, and this probability function is the Maxwell–Boltzmann distribution. Its basis is counting microstates: subject to fixed total particle number and total energy, some distributions of energy among particles have exponentially more permutations than others, so the system is almost always found in one of those overwhelmingly numerous states.",
+     "marks": [
+      "Maxwell–Boltzmann distribution",
+      "microstates"
+     ],
+     "page": 11
+    },
+    {
+     "text": "The number of particles with speeds between $v$ and $v + dv$ is $dN = N f(v)\\,dv$; the fraction $f(v)\\,dv$ is the probability of finding a particle in that speed interval, and $f(v)$ is the probability density function — probability per unit velocity interval. The probability of finding a particle between two speeds is simply the area under the $f(v)$ versus $v$ graph between them.",
+     "marks": [
+      "probability density function",
+      "area under the $f(v)$ versus $v$ graph"
+     ],
+     "page": 13
+    },
+    {
+     "text": "Very few particles move at very high or very low velocities: at high speeds the exponential factor $e^{-mv^2/2kT}$ kills the count, and at low speeds the $4\\pi v^2$ factor does. The total area under the $f(v)$ graph from 0 to $\\infty$ must be unity, because every particle has some velocity between 0 and $\\infty$.",
+     "marks": [
+      "total area under the $f(v)$ graph"
+     ],
+     "page": 13
+    },
+    {
+     "text": "The graph peaks at the most probable velocity, found by maximising $f(v)$, i.e. setting $df(v)/dv = 0$, which gives $v_{mp} = \\sqrt{2kT/m}$. The average velocity is the mean $\\langle v \\rangle = \\int v f(v)\\,dv$, and the rms value computed from the distribution is exactly the $\\sqrt{3kT/m}$ that kinetic theory gave from wall collisions — the two routes agree.",
+     "marks": [
+      "most probable velocity",
+      "two routes agree"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Molecules do not share one speed: the Maxwell–Boltzmann curve spreads them out, the area under $f(v)$ between two speeds is the probability of finding a particle there, and the total area is 1. Always $v_{rms} > v_{avg} > v_{mp}$, in the ratio $1 : 0.92 : 0.816$, and the curve depends only on the ratio $M/T$.",
+     "marks": [
+      "total area is 1",
+      "v_{rms} > v_{avg} > v_{mp}"
+     ],
+     "page": 16
+    },
+    {
+     "text": "As temperature increases, the fraction of particles moving at higher speeds increases and at low speeds decreases, and the peak lowers and shifts right; increasing molar mass does the opposite, since $f(v)$ depends on $M/T$ — if molar mass and temperature are increased in the same ratio, the distribution remains the same.",
+     "marks": [
+      "depends on $M/T$",
+      "distribution remains the same"
+     ],
+     "page": 16,
+     "figures": [
+      {
+       "src": "/diagrams/36_KINETIC_THEORY_OF_GASES_NOTES_T24J1_min/p16_1.png",
+       "alt": "Notes diagram — Maxwell–Boltzmann Distribution and the Three Speeds",
+       "title": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf · p.16",
+       "page": 16
+      }
+     ]
+    },
+    {
+     "text": "Most probable kinetic energy does NOT correspond to the most probable speed — equal speed intervals map to larger energy intervals at higher speeds (dE = mv dv). Changing variables to $E = \\frac{1}{2}mv^2$ changes the very form of the distribution function, so its maximum sits at a different place; discrete intuition fails for continuous distributions.",
+     "marks": [
+      "Most probable kinetic energy does NOT correspond to the most probable speed"
+     ],
+     "page": 16
+    }
+   ],
+   "callout": {
+    "title": "Three Speeds, One Ratio",
+    "lines": [
+     "$v_{rms} : v_{avg} : v_{mp} = \\sqrt{3} : \\sqrt{8/\\pi} : \\sqrt{2}$, i.e. $1 : 0.92 : 0.816$ in units of $\\sqrt{RT/M}$.",
+     "Same $T$, lighter gas: the whole curve stretches to higher speeds, area still 1."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "A dN/dv graph (parabola, triangle) is given instead of the Maxwell curve — find N, rms speed, total KE",
+     "move": "Normalise first: the area under dN/dv equals the total number N₀; then integrate v² dN for v_rms and use KE = ½ M_total v_rms².",
+     "page": 18
+    }
+   ],
+   "remember": [
+    "Most probable kinetic energy does NOT correspond to the most probable speed — equal speed intervals map to larger energy intervals at higher speeds (dE = mv dv).",
+    "The area under $f(v)$ is a probability, so it is dimensionless and totals exactly 1; the area under $dN/dv$ totals $N$."
+   ],
+   "subject": "Physics",
+   "topic": "Maxwell–Boltzmann Distribution and the Three Speeds",
+   "title": "Molecules spread over speeds; rms > average > most probable",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+   "bankTopic": "Kinetic Theory of Gases and Gas Laws",
+   "pyqs": [
+    {
+     "qid": "ml7rrwgw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xg765",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqxet1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhy3f",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qn30hz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rju9yr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1zz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv987",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9ofmp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunrku",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e47c0d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutnx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm6r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmth",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgdgm07",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpgjpr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpmq3f",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5uul8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse68uaj",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1r1av",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfls6eq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan06k0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl72nk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco4g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyue8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaso",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4o98",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s23wk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29efa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i7u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxuc96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogfhjn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogglba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmjfey",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr10ozk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsb4on3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldugujbl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeadfl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozkn8g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjg437",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxcf9c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrb5w2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqtlfw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25jt13",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zqgi8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh30nbav",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvp4sz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnytfbn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipjiv7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiqe7o8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l546zhl8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547fxhp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v5c4q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55k1zzq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56uofhs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qkk8f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bmg2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ho01i",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q74cs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akciog",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bco4rh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c4eol6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2ab6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy94rt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f51n2q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jhlhju",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9z6gc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rhrrge",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqbuew2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krudowyj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwc2vcy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryt8uuz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktacm6k5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbngtlc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdyy2yp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0lyrk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktflyluw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth4rlyz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjpk972",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmvzpp7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudu8tzw",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudx9ptd",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JjZRQITqX850Etxikg1krplnl0i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "N3JuLFKtW3sxfqQhOM1kmlw1724",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "TCwXd5eQAWlgxYFmEc1kmip5f3b",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "d1Dh1z6cmtypQABGHM1kmhp8r9s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dGnJYy6YSyceBLcYZi1klrowfet",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "qbgzZqlj9cVKTf67ou1kltk9bzp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "u4N2icvMVOxcFhCpQ51klrocwqf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1R1dDAQKz8jgrDcPs8jgy2xukfaybjcx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "3BcpB0BRnUUtFWQqQ6jgy2xukexs1a92",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ATCvK0TjPxW97exwI2jgy2xukforqr2v",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "GJh69SLHEUOasOKiqpjgy2xukfgai58o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "MACCh4nSqypQKyWKt7jgy2xukg0b5qk1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SJnWiaUzWOmZnSwtBKjgy2xukfrv5ssd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZfN9md8GtxREfOhQBK7k9k2k5l8i62w",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "dw958HyEAv1F85NhVH7k9k2k5f77x3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hOz1govHnfWpYM2LcA7k9k2k5gvbmth",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ibtOK02U1yIoljgqUKjgy2xukfosjz4m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ysYAdKtQiaarBXb8ox7k9k2k5hhekk9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "5pwy59byT9YR4rK8OqSV8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTr5hgdLmQoTzg5DJ118hoxe66ijvztk4ph",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JlIUmv2W7LyEKKFnAIyr5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RuSGmRRXJ0ZX630YSSIeT",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SiUiqscAgq9DjtfucRX02",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "UIYDiPk7re8pX8vYHm3rsa0w2w9jx3ostqk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "aAVEJjHVxfZv6fLGg53rsa0w2w9jx7f8ml3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZBDPe1Cq1cODFtZq19AY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uTilrpd98X6CJSFoVauSV",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ujpmVbAmuT0MZd2xaM9Wv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v9sBRRddI5wqEP93Lg3rsa0w2w9jwzmkaqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DCoTCCZ9knY62yBW",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "FE1WYEGVIc6GkHzaYB4P8",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "GG5jnHCbuhvtaHRT",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2n8IDQQwOZwWfQOS8p3j",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "vkKkodUJbwcBvU05",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "YhU8ntjhA3gdUf83",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "68gcwX89JTTBSLOS",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfuncr2y",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wi3ve",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ew7dz",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "eot4OWRiDLKH5ynQ",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "lUwj8MqZ20HXY9Sj",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "CvgU46G7abcmnd4S",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "P4Acm3A1OxAjOz8l",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "Wtincm2iDoaGeqaC",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "XRCRiBlsQV1VCE8s",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4xLDHoo8t3QStkL",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Collisions, Mean Free Path and Effusion": {
+   "chapter": "Kinetic Theory of Gases",
+   "covered": true,
+   "given": "Physics · Kinetic Theory of Gases",
+   "find": "Between collisions: λ, the relaxation time, and leaks through tiny holes",
+   "sources": [
+    {
+     "n": 1,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 2,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 3,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 4,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/22.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\nu = \\sqrt{2}\\,\\eta\\,\\pi D^2 \\bar{v}",
+     "label": "Collision frequency (the √2 corrects for all particles moving)",
+     "source": 2
+    },
+    {
+     "tex": "\\lambda = \\frac{1}{\\sqrt{2}\\,\\eta\\,\\pi D^2}",
+     "label": "Mean free path, λ = v̄τ",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "D",
+     "meaning": "particle diameter"
+    },
+    {
+     "symbol": "\\bar{v}",
+     "meaning": "average speed"
+    },
+    {
+     "symbol": "\\eta",
+     "meaning": "particle density (particles per unit volume)"
+    },
+    {
+     "symbol": "\\lambda",
+     "meaning": "mean free path"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The collision frequency is the number of collisions a gas particle makes with other particles per unit time. A simple swept-volume estimate — a particle of diameter $D$ sweeping a cylinder of cross-section $\\pi D^2$ at the average speed — counts the particles it meets, but it assumes the other particles are stationary; since they also move, the actual frequency is higher by a factor $\\sqrt{2}$.",
+     "source": 1
+    },
+    {
+     "text": "The mean relaxation time $\\tau$ is the average time elapsed between two successive collisions, mathematically the reciprocal of the collision frequency, $\\tau = 1/\\nu$. The notes insist: remember to use the average speed here and not the rms speed.",
+     "source": 2
+    },
+    {
+     "text": "Between collisions a particle travels the mean free path $\\lambda$; the collision frequency $\\nu$ counts hits per second and the mean relaxation time is $\\tau = 1/\\nu$. The notes stress that $\\lambda$ is independent of temperature even though $\\tau$ and $\\bar{v}$ both depend on it.",
+     "source": 2
+    },
+    {
+     "text": "The scale of these quantities at STP: estimating with particle diameter $2\\ \\text{Å}$ and $\\bar{v} = 485\\ \\mathrm{m/s}$, the notes find $\\lambda \\approx 2.09 \\times 10^{-7}\\ \\mathrm{m}$ and $\\tau \\approx 4.3 \\times 10^{-10}\\ \\mathrm{s}$ — a molecule collides billions of times per second yet travels hundreds of atomic diameters between hits.",
+     "source": 2
+    },
+    {
+     "text": "The number of collisions per unit area per unit time on a wall is $\\frac{1}{4}\\eta\\bar{v}$. If there is a very small opening in the gas tank, of the order of the mean free path or smaller, the gas leaking through it is called effusion, and its rate is proportional to $\\eta\\bar{v}$, i.e. to $P/\\sqrt{T}$ for a given gas. When gases mix through a hole much greater than the mean free path the phenomenon is diffusion; the rate of diffusion is also inversely proportional to the square root of molar mass — Graham's law of diffusion.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The collision frequency is the number of collisions a gas particle makes with other particles per unit time. A simple swept-volume estimate — a particle of diameter $D$ sweeping a cylinder of cross-section $\\pi D^2$ at the average speed — counts the particles it meets, but it assumes the other particles are stationary; since they also move, the actual frequency is higher by a factor $\\sqrt{2}$.",
+     "marks": [
+      "collision frequency",
+      "factor $\\sqrt{2}$"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/36_KINETIC_THEORY_OF_GASES_NOTES_T24J1_min/p19_1.png",
+       "alt": "Notes diagram — Collisions, Mean Free Path and Effusion",
+       "title": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    },
+    {
+     "text": "The mean relaxation time $\\tau$ is the average time elapsed between two successive collisions, mathematically the reciprocal of the collision frequency, $\\tau = 1/\\nu$. The notes insist: remember to use the average speed here and not the rms speed.",
+     "marks": [
+      "mean relaxation time",
+      "average speed here and not the rms speed"
+     ],
+     "page": 20
+    },
+    {
+     "text": "Between collisions a particle travels the mean free path $\\lambda$; the collision frequency $\\nu$ counts hits per second and the mean relaxation time is $\\tau = 1/\\nu$. The notes stress that $\\lambda$ is independent of temperature even though $\\tau$ and $\\bar{v}$ both depend on it.",
+     "marks": [
+      "mean free path",
+      "independent of temperature"
+     ],
+     "page": 20
+    },
+    {
+     "text": "The scale of these quantities at STP: estimating with particle diameter $2\\ \\text{Å}$ and $\\bar{v} = 485\\ \\mathrm{m/s}$, the notes find $\\lambda \\approx 2.09 \\times 10^{-7}\\ \\mathrm{m}$ and $\\tau \\approx 4.3 \\times 10^{-10}\\ \\mathrm{s}$ — a molecule collides billions of times per second yet travels hundreds of atomic diameters between hits.",
+     "marks": [
+      "billions of times per second"
+     ],
+     "page": 20
+    },
+    {
+     "text": "The number of collisions per unit area per unit time on a wall is $\\frac{1}{4}\\eta\\bar{v}$. If there is a very small opening in the gas tank, of the order of the mean free path or smaller, the gas leaking through it is called effusion, and its rate is proportional to $\\eta\\bar{v}$, i.e. to $P/\\sqrt{T}$ for a given gas. When gases mix through a hole much greater than the mean free path the phenomenon is diffusion; the rate of diffusion is also inversely proportional to the square root of molar mass — Graham's law of diffusion.",
+     "marks": [
+      "effusion",
+      "Graham's law of diffusion"
+     ],
+     "page": 21
+    }
+   ],
+   "callout": {
+    "title": "Which Speed Where",
+    "lines": [
+     "Collision frequency, relaxation time, effusion: always the average speed $\\bar{v} = \\sqrt{8RT/\\pi M}$.",
+     "Pressure and kinetic energy: the rms speed. Mixing the two is the standard error in this section."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Tiny hole in a heated furnace, inside and outside air effusing both ways — find the stationary pressure",
+     "move": "In steady state the effusion rates balance: ηᵢv̄ᵢ = ηₒv̄ₒ with ηv̄ ∝ P/√T, giving Pᵢ = Pₒ√(Tᵢ/Tₒ).",
+     "page": 21
+    },
+    {
+     "pattern": "Gas effuses out of a vessel through a pinhole while outside gas effuses in — how long until the inside pressure changes by a given amount?",
+     "move": "Write the net rate of change of particle number from $\\frac{1}{4}\\eta\\bar{v}A$ on both sides, convert to $dP/dt$ with $P = \\eta kT$, and integrate — the notes' exemplar-style answer comes out in days, and the notes flag the printed exemplar answer as incorrect.",
+     "page": 22
+    }
+   ],
+   "remember": [
+    "In collision frequency and relaxation time use the average speed √(8RT/πM), not the rms speed.",
+    "Mean free path depends on density and particle size only — heating at constant volume changes $\\tau$ but not $\\lambda$."
+   ],
+   "subject": "Physics",
+   "topic": "Collisions, Mean Free Path and Effusion",
+   "title": "Between collisions: λ, the relaxation time, and leaks through tiny holes",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+   "bankTopic": "Kinetic Theory of Gases and Gas Laws",
+   "pyqs": [
+    {
+     "qid": "ml7rrwgw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xg765",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqxet1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhy3f",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qn30hz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rju9yr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1zz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv987",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9ofmp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunrku",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e47c0d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutnx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm6r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmth",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgdgm07",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpgjpr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpmq3f",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5uul8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse68uaj",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1r1av",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfls6eq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan06k0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl72nk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco4g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyue8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaso",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4o98",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s23wk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29efa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i7u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxuc96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogfhjn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogglba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmjfey",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr10ozk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsb4on3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldugujbl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeadfl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozkn8g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjg437",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxcf9c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrb5w2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqtlfw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25jt13",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zqgi8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh30nbav",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvp4sz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnytfbn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipjiv7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiqe7o8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l546zhl8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547fxhp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v5c4q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55k1zzq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56uofhs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qkk8f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bmg2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ho01i",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q74cs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akciog",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bco4rh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c4eol6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2ab6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy94rt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f51n2q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jhlhju",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9z6gc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rhrrge",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqbuew2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krudowyj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwc2vcy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryt8uuz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktacm6k5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbngtlc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdyy2yp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0lyrk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktflyluw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth4rlyz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjpk972",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmvzpp7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudu8tzw",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudx9ptd",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JjZRQITqX850Etxikg1krplnl0i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "N3JuLFKtW3sxfqQhOM1kmlw1724",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "TCwXd5eQAWlgxYFmEc1kmip5f3b",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "d1Dh1z6cmtypQABGHM1kmhp8r9s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dGnJYy6YSyceBLcYZi1klrowfet",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "qbgzZqlj9cVKTf67ou1kltk9bzp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "u4N2icvMVOxcFhCpQ51klrocwqf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1R1dDAQKz8jgrDcPs8jgy2xukfaybjcx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "3BcpB0BRnUUtFWQqQ6jgy2xukexs1a92",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ATCvK0TjPxW97exwI2jgy2xukforqr2v",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "GJh69SLHEUOasOKiqpjgy2xukfgai58o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "MACCh4nSqypQKyWKt7jgy2xukg0b5qk1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SJnWiaUzWOmZnSwtBKjgy2xukfrv5ssd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZfN9md8GtxREfOhQBK7k9k2k5l8i62w",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "dw958HyEAv1F85NhVH7k9k2k5f77x3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hOz1govHnfWpYM2LcA7k9k2k5gvbmth",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ibtOK02U1yIoljgqUKjgy2xukfosjz4m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ysYAdKtQiaarBXb8ox7k9k2k5hhekk9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "5pwy59byT9YR4rK8OqSV8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTr5hgdLmQoTzg5DJ118hoxe66ijvztk4ph",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JlIUmv2W7LyEKKFnAIyr5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RuSGmRRXJ0ZX630YSSIeT",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SiUiqscAgq9DjtfucRX02",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "UIYDiPk7re8pX8vYHm3rsa0w2w9jx3ostqk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "aAVEJjHVxfZv6fLGg53rsa0w2w9jx7f8ml3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZBDPe1Cq1cODFtZq19AY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uTilrpd98X6CJSFoVauSV",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ujpmVbAmuT0MZd2xaM9Wv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v9sBRRddI5wqEP93Lg3rsa0w2w9jwzmkaqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DCoTCCZ9knY62yBW",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "FE1WYEGVIc6GkHzaYB4P8",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "GG5jnHCbuhvtaHRT",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2n8IDQQwOZwWfQOS8p3j",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "vkKkodUJbwcBvU05",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "YhU8ntjhA3gdUf83",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "68gcwX89JTTBSLOS",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfuncr2y",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wi3ve",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ew7dz",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "eot4OWRiDLKH5ynQ",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "lUwj8MqZ20HXY9Sj",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "CvgU46G7abcmnd4S",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "P4Acm3A1OxAjOz8l",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "Wtincm2iDoaGeqaC",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "XRCRiBlsQV1VCE8s",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4xLDHoo8t3QStkL",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Real Gases and the van der Waals Equation": {
+   "chapter": "Kinetic Theory of Gases",
+   "covered": true,
+   "given": "Physics · Kinetic Theory of Gases",
+   "find": "Two repairs to the ideal gas: attraction a and excluded volume b",
+   "sources": [
+    {
+     "n": 1,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 3,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 4,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 5,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 6,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 33,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/33.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT",
+     "label": "van der Waals equation for n moles",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "a",
+     "meaning": "attraction constant"
+    },
+    {
+     "symbol": "b",
+     "meaning": "excluded volume per mole = 4 × volume of 1 mol of molecules"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "In real gases the volume of a molecule is not literally zero, nor is the interaction force between particles zero: at very low separations this force is repulsion, while above a certain separation it becomes attractive. The equation of state therefore does not strictly obey the ideal gas equation — however, at low pressure and high temperature the behaviour becomes close to ideal.",
+     "source": 1
+    },
+    {
+     "text": "For the same volume and temperature, a real gas exerts smaller pressure at low pressures due to the inward attraction of molecules, whereas at high pressure repulsive forces dominate and the pressure becomes higher than the ideal value.",
+     "source": 1
+    },
+    {
+     "text": "Accounting for attraction: the pull on a particle near the wall is proportional to the number of particles surrounding it, and the number of particles per unit area near the wall is also proportional to particle density — so the reduction in pressure is proportional to the square of the particle density, i.e. to $a/V_m^2$ for one mole. The effective pressure driving the gas is therefore $P + a/V_m^2$.",
+     "source": 2
+    },
+    {
+     "text": "Accounting for finite size: the centres of any two solid-ball molecules cannot come closer than one diameter, so the volume excluded per pair works out to four times the molecule's own volume — the excluded volume per particle is $4V_{molecule}$, and for one mole the free volume is $V_m - b$ with $b = 4 \\times$ the volume of 1 mol of molecules. Combining both corrections gives the van der Waals equation.",
+     "source": 3
+    },
+    {
+     "text": "A van der Waals gas also stores potential energy in its attractions: on expanding, it must work against the internal attraction pressure $a/V_m^2$, giving a potential energy $-a/V_m$ (with the constant chosen zero at infinite volume). Its total energy for one mole is therefore $U = C_V T - a/V_m$ in the notes' form — kinetic part depending on $T$ alone, plus the volume-dependent potential part — and as $V_m \\to \\infty$ it reduces to the ideal-gas energy.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "In real gases the volume of a molecule is not literally zero, nor is the interaction force between particles zero: at very low separations this force is repulsion, while above a certain separation it becomes attractive. The equation of state therefore does not strictly obey the ideal gas equation — however, at low pressure and high temperature the behaviour becomes close to ideal.",
+     "marks": [
+      "not literally zero",
+      "low pressure and high temperature"
+     ],
+     "page": 9
+    },
+    {
+     "text": "For the same volume and temperature, a real gas exerts smaller pressure at low pressures due to the inward attraction of molecules, whereas at high pressure repulsive forces dominate and the pressure becomes higher than the ideal value.",
+     "marks": [
+      "smaller pressure at low pressures",
+      "repulsive forces dominate"
+     ],
+     "page": 9
+    },
+    {
+     "text": "Accounting for attraction: the pull on a particle near the wall is proportional to the number of particles surrounding it, and the number of particles per unit area near the wall is also proportional to particle density — so the reduction in pressure is proportional to the square of the particle density, i.e. to $a/V_m^2$ for one mole. The effective pressure driving the gas is therefore $P + a/V_m^2$.",
+     "marks": [
+      "proportional to the square of the particle density"
+     ],
+     "page": 23
+    },
+    {
+     "text": "Accounting for finite size: the centres of any two solid-ball molecules cannot come closer than one diameter, so the volume excluded per pair works out to four times the molecule's own volume — the excluded volume per particle is $4V_{molecule}$, and for one mole the free volume is $V_m - b$ with $b = 4 \\times$ the volume of 1 mol of molecules. Combining both corrections gives the van der Waals equation.",
+     "marks": [
+      "excluded volume per particle is $4V_{molecule}$"
+     ],
+     "page": 24,
+     "figures": [
+      {
+       "src": "/diagrams/36_KINETIC_THEORY_OF_GASES_NOTES_T24J1_min/p24_1.png",
+       "alt": "Notes diagram — Real Gases and the van der Waals Equation",
+       "title": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf · p.24",
+       "page": 24
+      }
+     ]
+    },
+    {
+     "text": "A van der Waals gas also stores potential energy in its attractions: on expanding, it must work against the internal attraction pressure $a/V_m^2$, giving a potential energy $-a/V_m$ (with the constant chosen zero at infinite volume). Its total energy for one mole is therefore $U = C_V T - a/V_m$ in the notes' form — kinetic part depending on $T$ alone, plus the volume-dependent potential part — and as $V_m \\to \\infty$ it reduces to the ideal-gas energy.",
+     "marks": [
+      "potential energy",
+      "reduces to the ideal-gas energy"
+     ],
+     "page": 25
+    }
+   ],
+   "callout": {
+    "title": "What a and b Mean",
+    "lines": [
+     "$a$: strength of attraction — it adds to the measured pressure, $P + an^2/V^2$, because the walls feel less than the gas's true push.",
+     "$b$: excluded volume — it subtracts from the container volume, $V - nb$, because the centres cannot use all of $V$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "A van der Waals gas at temperature T has density ρ; molar mass and constants a, b known — find the pressure",
+     "move": "Work per mole: molar volume $V_m = M/\\rho$, then $P = \\frac{RT}{V_m - b} - \\frac{a}{V_m^2}$ straight from the van der Waals equation.",
+     "page": 32
+    },
+    {
+     "pattern": "For a van der Waals gas, find $C_P - C_V$ as a function of T and V",
+     "move": "Start from $U = C_V T - a/V_m$ (so $C_V$ keeps its ideal value), write $dQ = dU + P\\,dV$ on each path and use the van der Waals equation for $P$; the notes' result reduces to $R$ only in the ideal limit.",
+     "page": 33
+    }
+   ],
+   "remember": [
+    "Excluded volume b is 4 times the actual volume of the molecules, not equal to it.",
+    "A real gas pushes less than ideal at low pressure (inward attraction) and more at high pressure (repulsion dominates); it turns ideal only at low P and high T."
+   ],
+   "subject": "Physics",
+   "topic": "Real Gases and the van der Waals Equation",
+   "title": "Two repairs to the ideal gas: attraction a and excluded volume b",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+   "bankTopic": "Kinetic Theory of Gases and Gas Laws",
+   "pyqs": [
+    {
+     "qid": "ml7rrwgw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7xg765",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrqxet1",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhy3f",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qn30hz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rju9yr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rke1zz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulv987",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9ofmp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunrku",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e47c0d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutnx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxm6r",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmth",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgdgm07",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpgjpr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpmq3f",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5uul8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse68uaj",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1r1av",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfls6eq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan06k0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbl72nk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco4g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyue8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3veaso",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4o98",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s23wk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29efa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57i7u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnxuc96",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogfhjn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldogglba",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmjfey",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr10ozk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsb4on3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldugujbl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldyeadfl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozkn8g",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrjg437",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsxcf9c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvrb5w2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyqtlfw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh25jt13",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zqgi8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh30nbav",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqvp4sz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnytfbn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipjiv7",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liiqe7o8",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l546zhl8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l547fxhp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v5c4q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55k1zzq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56uofhs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57qkk8f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bmg2b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ho01i",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q74cs",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5akciog",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bco4rh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c4eol6",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w2ab6v",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy94rt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f51n2q",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jhlhju",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6m9z6gc",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rhrrge",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqbuew2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krudowyj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwc2vcy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kryt8uuz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktacm6k5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbngtlc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdyy2yp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0lyrk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktflyluw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth4rlyz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjpk972",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmvzpp7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudu8tzw",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudx9ptd",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JjZRQITqX850Etxikg1krplnl0i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "N3JuLFKtW3sxfqQhOM1kmlw1724",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "TCwXd5eQAWlgxYFmEc1kmip5f3b",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "d1Dh1z6cmtypQABGHM1kmhp8r9s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dGnJYy6YSyceBLcYZi1klrowfet",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "qbgzZqlj9cVKTf67ou1kltk9bzp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "u4N2icvMVOxcFhCpQ51klrocwqf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1R1dDAQKz8jgrDcPs8jgy2xukfaybjcx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "3BcpB0BRnUUtFWQqQ6jgy2xukexs1a92",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ATCvK0TjPxW97exwI2jgy2xukforqr2v",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "GJh69SLHEUOasOKiqpjgy2xukfgai58o",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "MACCh4nSqypQKyWKt7jgy2xukg0b5qk1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SJnWiaUzWOmZnSwtBKjgy2xukfrv5ssd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZfN9md8GtxREfOhQBK7k9k2k5l8i62w",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "dw958HyEAv1F85NhVH7k9k2k5f77x3m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hOz1govHnfWpYM2LcA7k9k2k5gvbmth",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ibtOK02U1yIoljgqUKjgy2xukfosjz4m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ysYAdKtQiaarBXb8ox7k9k2k5hhekk9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "5pwy59byT9YR4rK8OqSV8",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "CTr5hgdLmQoTzg5DJ118hoxe66ijvztk4ph",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JlIUmv2W7LyEKKFnAIyr5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "RuSGmRRXJ0ZX630YSSIeT",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "SiUiqscAgq9DjtfucRX02",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "UIYDiPk7re8pX8vYHm3rsa0w2w9jx3ostqk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "aAVEJjHVxfZv6fLGg53rsa0w2w9jx7f8ml3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kZBDPe1Cq1cODFtZq19AY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "uTilrpd98X6CJSFoVauSV",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ujpmVbAmuT0MZd2xaM9Wv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "v9sBRRddI5wqEP93Lg3rsa0w2w9jwzmkaqj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DCoTCCZ9knY62yBW",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "FE1WYEGVIc6GkHzaYB4P8",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "GG5jnHCbuhvtaHRT",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2n8IDQQwOZwWfQOS8p3j",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "vkKkodUJbwcBvU05",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "YhU8ntjhA3gdUf83",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "68gcwX89JTTBSLOS",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfuncr2y",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wi3ve",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ew7dz",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "eot4OWRiDLKH5ynQ",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "lUwj8MqZ20HXY9Sj",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "CvgU46G7abcmnd4S",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "P4Acm3A1OxAjOz8l",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "Wtincm2iDoaGeqaC",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "XRCRiBlsQV1VCE8s",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "m4xLDHoo8t3QStkL",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Degrees of Freedom and the Law of Equipartition": {
+   "chapter": "Kinetic Theory of Gases",
+   "covered": true,
+   "given": "Physics · Kinetic Theory of Gases",
+   "find": "Every quadratic energy term earns its own ½kT",
+   "sources": [
+    {
+     "n": 1,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/26.png"
+    },
+    {
+     "n": 2,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/27.png"
+    },
+    {
+     "n": 3,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/28.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "U = \\frac{nf}{2}RT",
+     "label": "Internal energy from degrees of freedom (equipartition)",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "f",
+     "meaning": "degrees of freedom"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Each atom can possess kinetic energy by virtue of its velocity components along $x$, $y$ and $z$, so each atom has three degrees of freedom and a molecule of atomicity $N$ has $3N$ in total: its kinetic energy can be described using $3N$ quadratic terms. Every molecule has 3 translational degrees of freedom — pure translation of the centre of mass along the three directions.",
+     "source": 1
+    },
+    {
+     "text": "Rotational degrees of freedom are the minimum number of terms needed to describe the kinetic energy of a molecule in its centre-of-mass frame when it is not vibrating. A monoatomic gas has 0 rotational degrees of freedom (its moment of inertia is effectively zero); a diatomic molecule has 2, since rotation about its own axis carries negligible moment of inertia; a non-linear polyatomic molecule has 3, and a linear polyatomic molecule, like a diatomic one, has 2.",
+     "source": 1
+    },
+    {
+     "text": "Vibrational degrees of freedom are found by subtraction: $f_{vib} = 3N - f_{trans} - f_{rot}$ — for water, $9 - 3 - 3 = 3$. But molecules possess vibrational energy only at sufficiently high temperatures, and it is governed by the laws of quantum mechanics; in most JEE problems vibrational degrees of freedom are ignored unless implied or explicitly stated.",
+     "source": 2
+    },
+    {
+     "text": "Equipartition splits energy equally: each degree of freedom carries $\\frac{1}{2}kT$ per particle, so $U = \\frac{f}{2}nRT$ with $f = 3$ (monoatomic), $5$ (diatomic), $6$ (non-linear polyatomic), excluding vibration. Real gases break the ideal assumptions; van der Waals repairs them with attraction ($a$) and excluded volume ($b$).",
+     "source": 3
+    },
+    {
+     "text": "The law of equipartition of energy states that for any dynamic system in thermal equilibrium, the total energy of the system is equally divided among its degrees of freedom. The kinetic theory result for point particles, $U = \\frac{3}{2}nRT$ over 3 degrees of freedom, is what fixes the share: kinetic energy per particle per degree of freedom is $\\frac{1}{2}kT$.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Each atom can possess kinetic energy by virtue of its velocity components along $x$, $y$ and $z$, so each atom has three degrees of freedom and a molecule of atomicity $N$ has $3N$ in total: its kinetic energy can be described using $3N$ quadratic terms. Every molecule has 3 translational degrees of freedom — pure translation of the centre of mass along the three directions.",
+     "marks": [
+      "3 translational degrees of freedom"
+     ],
+     "page": 26
+    },
+    {
+     "text": "Rotational degrees of freedom are the minimum number of terms needed to describe the kinetic energy of a molecule in its centre-of-mass frame when it is not vibrating. A monoatomic gas has 0 rotational degrees of freedom (its moment of inertia is effectively zero); a diatomic molecule has 2, since rotation about its own axis carries negligible moment of inertia; a non-linear polyatomic molecule has 3, and a linear polyatomic molecule, like a diatomic one, has 2.",
+     "marks": [
+      "Rotational degrees of freedom",
+      "moment of inertia is effectively zero"
+     ],
+     "page": 26
+    },
+    {
+     "text": "Vibrational degrees of freedom are found by subtraction: $f_{vib} = 3N - f_{trans} - f_{rot}$ — for water, $9 - 3 - 3 = 3$. But molecules possess vibrational energy only at sufficiently high temperatures, and it is governed by the laws of quantum mechanics; in most JEE problems vibrational degrees of freedom are ignored unless implied or explicitly stated.",
+     "marks": [
+      "found by subtraction",
+      "ignored unless implied or explicitly stated"
+     ],
+     "page": 27
+    },
+    {
+     "text": "Equipartition splits energy equally: each degree of freedom carries $\\frac{1}{2}kT$ per particle, so $U = \\frac{f}{2}nRT$ with $f = 3$ (monoatomic), $5$ (diatomic), $6$ (non-linear polyatomic), excluding vibration. Real gases break the ideal assumptions; van der Waals repairs them with attraction ($a$) and excluded volume ($b$).",
+     "marks": [
+      "each degree of freedom carries $\\frac{1}{2}kT$",
+      "U = \\frac{f}{2}nRT"
+     ],
+     "page": 28
+    },
+    {
+     "text": "The law of equipartition of energy states that for any dynamic system in thermal equilibrium, the total energy of the system is equally divided among its degrees of freedom. The kinetic theory result for point particles, $U = \\frac{3}{2}nRT$ over 3 degrees of freedom, is what fixes the share: kinetic energy per particle per degree of freedom is $\\frac{1}{2}kT$.",
+     "marks": [
+      "law of equipartition of energy",
+      "equally divided among its degrees of freedom"
+     ],
+     "page": 28
+    }
+   ],
+   "callout": {
+    "title": "Counting f (Vibration Excluded)",
+    "lines": [
+     "Monoatomic: $f = 3$. Diatomic and linear polyatomic: $f = 5$. Non-linear polyatomic: $f = 6$.",
+     "Translation always contributes 3; only the rotation count changes with shape."
+    ]
+   },
+   "patterns": [],
+   "remember": [
+    "Vibrational degrees of freedom are ignored in JEE problems unless explicitly stated or implied.",
+    "A diatomic molecule rotates about only two axes — rotation about the bond axis has negligible moment of inertia and contributes nothing."
+   ],
+   "subject": "Physics",
+   "topic": "Degrees of Freedom and the Law of Equipartition",
+   "title": "Every quadratic energy term earns its own ½kT",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+   "bankTopic": "Degree of Freedom and Law of Equipartition of Energy",
+   "pyqs": [
+    {
+     "qid": "mnsik8d8",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhv3w",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6a6h",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunqq9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j3yu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j8xl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg6302e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3ypyg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd66tqi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflyhcu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbkmth3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erjlj",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gs2yl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb295f4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtz1qik",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr2dow",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp07l1w",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq223aw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxo6ar",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyfa78e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo65oa8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip89tq",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56ad3pb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ur4mp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59m787e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i1565s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kn0ylm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqcqw5r",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsvkz8e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktms90wo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudx7twu",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "807Tx8PLagOu2pPq951kluljren",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LMJLGCnPVhCdO9GPCd1kmj17vjo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "PesjmeqFYD1rQtwYSH1klt2kqz5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ZPVUTefqFsJbdP5DMp1kmj1c1mr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "eX8yeE0y1EWPcWf6JJ1kmkahn10",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "lRjiLALRPpRZfjdt4T1kmlhq3uw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "pOdOf6VyXLRgLinVL31klryaxou",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1EKCboxFA5pFgbXrh4jgy2xukfnghjiv",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "5NBpzaifV77DCCQV4pjgy2xukev1nbvn",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "JPEYJc3DN0sgCEnH4djgy2xukev3hx9u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "O373M1zCC6g9sU4ulkjgy2xuketz37vd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "RDmQjrHwITVPSW674bjgy2xukf3uj5cb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "YB1fHHIUFrxgNzeheIjgy2xukf24rxlm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "jafpTQWd84pVQfYxiyjgy2xukfrp43ac",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "qDAq65pyHyvDYKnkvR7k9k2k5i891ed",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xiKJhvpgWoxWIM22Lh1klgvtqxp",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0Hs2slbFMnthp8c8bAjFf",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9QIfFyuj1Z8TR45aMEH0d",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9nf3gTTSQl39QuM4a0yuj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OPkaZS430TtlRW6nulQ2f",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PGKTmHvWIYIXR6qqsZIsg",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "5o3HkcV1kyHmB6Ji",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "FDAMkN5fSAaDcX32dcjFi",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "7h3qR92aEuFBG8c2",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "YmZAm7igoXcSkQFa",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "Tzpk8lbOHfHs2Qln",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfmgvp4b",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Molar Specific Heats of a Gas and Mixtures": {
+   "chapter": "Kinetic Theory of Gases",
+   "covered": true,
+   "given": "Physics · Kinetic Theory of Gases",
+   "find": "C_V = fR/2, C_P = C_V + R, γ = 1 + 2/f — and never average γ",
+   "sources": [
+    {
+     "n": 1,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 2,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 3,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/31.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\gamma = 1 + \\frac{2}{f}, \\quad C_V = \\frac{f}{2}R, \\quad C_P - C_V = R",
+     "label": "Gamma and molar specific heats from f",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\gamma",
+     "meaning": "Cp/Cv"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The chapter states the first law here in passing — heat supplied to a system equals the change in its internal energy plus the work done by the system, $dQ = dU + dW$ — and builds the specific heats on it. Molar specific heat is the heat required per mole per unit rise in temperature, $C = \\frac{1}{n}\\frac{dQ}{dT}$, and in general it depends on the process involved: the more work is extracted from the gas while heat is supplied, the higher the specific heat.",
+     "source": 1
+    },
+    {
+     "text": "At constant volume the piston is locked, so even though the gas exerts a force, the displacement is zero and $dW = 0$; the first law then gives $dQ = dU$, and with $U = \\frac{f}{2}nRT$, $C_V = \\frac{f}{2}R$ — in the notes' phrase, $C_V$ is just an alias of $\\frac{f}{2}R$, read straight off the internal energy.",
+     "source": 1
+    },
+    {
+     "text": "At constant pressure the piston is free to move, maintaining constant pressure; now $dW = P\\,dV = nR\\,dT$ from $PV = nRT$, so $C_P = C_V + R$. The ratio $\\gamma = C_P/C_V$ (also called the adiabatic index or Laplace coefficient) is then $\\gamma = 1 + \\frac{2}{f}$: $\\gamma = 5/3$ for monoatomic ($f = 3$), $7/5$ for diatomic ($f = 5$) and $4/3$ for non-linear polyatomic ($f = 6$).",
+     "source": 2
+    },
+    {
+     "text": "For a mixture, internal energies add: $U = \\frac{n_1 f_1}{2}RT + \\frac{n_2 f_2}{2}RT$, so the mixture behaves with an effective degrees of freedom $f_{eff} = \\frac{n_1 f_1 + n_2 f_2}{n_1 + n_2}$ — the mole-weighted average of the $f$ values. The direct formula for $\\gamma_{eff}$ in terms of the component gammas is, in the notes' words, very cumbersome and complicated and should in general be avoided: first find $f_{eff}$, then $\\gamma_{eff} = 1 + 2/f_{eff}$.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The chapter states the first law here in passing — heat supplied to a system equals the change in its internal energy plus the work done by the system, $dQ = dU + dW$ — and builds the specific heats on it. Molar specific heat is the heat required per mole per unit rise in temperature, $C = \\frac{1}{n}\\frac{dQ}{dT}$, and in general it depends on the process involved: the more work is extracted from the gas while heat is supplied, the higher the specific heat.",
+     "marks": [
+      "depends on the process involved"
+     ],
+     "page": 29,
+     "figures": [
+      {
+       "src": "/diagrams/36_KINETIC_THEORY_OF_GASES_NOTES_T24J1_min/p29_1.png",
+       "alt": "Notes diagram — Molar Specific Heats of a Gas and Mixtures",
+       "title": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf · p.29",
+       "page": 29
+      }
+     ]
+    },
+    {
+     "text": "At constant volume the piston is locked, so even though the gas exerts a force, the displacement is zero and $dW = 0$; the first law then gives $dQ = dU$, and with $U = \\frac{f}{2}nRT$, $C_V = \\frac{f}{2}R$ — in the notes' phrase, $C_V$ is just an alias of $\\frac{f}{2}R$, read straight off the internal energy.",
+     "marks": [
+      "piston is locked",
+      "$C_V$ is just an alias"
+     ],
+     "page": 29
+    },
+    {
+     "text": "At constant pressure the piston is free to move, maintaining constant pressure; now $dW = P\\,dV = nR\\,dT$ from $PV = nRT$, so $C_P = C_V + R$. The ratio $\\gamma = C_P/C_V$ (also called the adiabatic index or Laplace coefficient) is then $\\gamma = 1 + \\frac{2}{f}$: $\\gamma = 5/3$ for monoatomic ($f = 3$), $7/5$ for diatomic ($f = 5$) and $4/3$ for non-linear polyatomic ($f = 6$).",
+     "marks": [
+      "adiabatic index",
+      "$\\gamma = 1 + \\frac{2}{f}$"
+     ],
+     "page": 30,
+     "figures": [
+      {
+       "src": "/diagrams/36_KINETIC_THEORY_OF_GASES_NOTES_T24J1_min/p30_1.png",
+       "alt": "Notes diagram — Molar Specific Heats of a Gas and Mixtures",
+       "title": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf · p.30",
+       "page": 30
+      }
+     ]
+    },
+    {
+     "text": "For a mixture, internal energies add: $U = \\frac{n_1 f_1}{2}RT + \\frac{n_2 f_2}{2}RT$, so the mixture behaves with an effective degrees of freedom $f_{eff} = \\frac{n_1 f_1 + n_2 f_2}{n_1 + n_2}$ — the mole-weighted average of the $f$ values. The direct formula for $\\gamma_{eff}$ in terms of the component gammas is, in the notes' words, very cumbersome and complicated and should in general be avoided: first find $f_{eff}$, then $\\gamma_{eff} = 1 + 2/f_{eff}$.",
+     "marks": [
+      "effective degrees of freedom",
+      "should in general be avoided"
+     ],
+     "page": 31
+    }
+   ],
+   "callout": {
+    "title": "Blunder Alert",
+    "lines": [
+     "γ_eff ≠ (n₁γ₁ + n₂γ₂)/(n₁ + n₂) — never average γ directly",
+     "First find f_eff = (n₁f₁ + n₂f₂)/(n₁ + n₂), then γ_eff = 1 + 2/f_eff"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Two gases with different atomicities are mixed — find the mixture's γ or its specific heats",
+     "move": "Average the degrees of freedom with mole weights, $f_{eff} = (n_1f_1 + n_2f_2)/(n_1+n_2)$, then $\\gamma_{eff} = 1 + 2/f_{eff}$ and $C_V = \\frac{f_{eff}}{2}R$.",
+     "page": 31
+    }
+   ],
+   "remember": [
+    "$C_P - C_V = R$ holds for an ideal gas; for a van der Waals gas the difference is not $R$ — do not carry the ideal result over.",
+    "Specific heat of a gas is not a property of the gas alone: it depends on the process, which is why $C_V$ and $C_P$ differ at all."
+   ],
+   "subject": "Physics",
+   "topic": "Molar Specific Heats of a Gas and Mixtures",
+   "title": "C_V = fR/2, C_P = C_V + R, γ = 1 + 2/f — and never average γ",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+   "bankTopic": "Degree of Freedom and Law of Equipartition of Energy",
+   "pyqs": [
+    {
+     "qid": "mnsik8d8",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhv3w",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp6a6h",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dunqq9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j3yu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j8xl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg6302e",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3ypyg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd66tqi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflyhcu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbkmth3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erjlj",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gs2yl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb295f4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtz1qik",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwr2dow",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp07l1w",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq223aw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxo6ar",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyfa78e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo65oa8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip89tq",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56ad3pb",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56ur4mp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59m787e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6i1565s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kn0ylm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqcqw5r",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsvkz8e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktms90wo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kudx7twu",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "807Tx8PLagOu2pPq951kluljren",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LMJLGCnPVhCdO9GPCd1kmj17vjo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "PesjmeqFYD1rQtwYSH1klt2kqz5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ZPVUTefqFsJbdP5DMp1kmj1c1mr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "eX8yeE0y1EWPcWf6JJ1kmkahn10",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "lRjiLALRPpRZfjdt4T1kmlhq3uw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "pOdOf6VyXLRgLinVL31klryaxou",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1EKCboxFA5pFgbXrh4jgy2xukfnghjiv",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "5NBpzaifV77DCCQV4pjgy2xukev1nbvn",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "JPEYJc3DN0sgCEnH4djgy2xukev3hx9u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "O373M1zCC6g9sU4ulkjgy2xuketz37vd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "RDmQjrHwITVPSW674bjgy2xukf3uj5cb",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "YB1fHHIUFrxgNzeheIjgy2xukf24rxlm",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "jafpTQWd84pVQfYxiyjgy2xukfrp43ac",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "qDAq65pyHyvDYKnkvR7k9k2k5i891ed",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xiKJhvpgWoxWIM22Lh1klgvtqxp",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0Hs2slbFMnthp8c8bAjFf",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9QIfFyuj1Z8TR45aMEH0d",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "9nf3gTTSQl39QuM4a0yuj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OPkaZS430TtlRW6nulQ2f",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PGKTmHvWIYIXR6qqsZIsg",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "5o3HkcV1kyHmB6Ji",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "FDAMkN5fSAaDcX32dcjFi",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "7h3qR92aEuFBG8c2",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "YmZAm7igoXcSkQFa",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "Tzpk8lbOHfHs2Qln",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfmgvp4b",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

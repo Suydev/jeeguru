@@ -1,0 +1,2406 @@
+{
+ "chapter": {
+  "chapter": "Electric Dipole",
+  "covered": true,
+  "given": "Physics · Electric Dipole",
+  "find": "Field, Potential and Force of a Dipole",
+  "sources": [
+   {
+    "n": 1,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 6,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 7,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 8,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 9,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 10,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 11,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/15.png"
+   },
+   {
+    "n": 12,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/17.png"
+   },
+   {
+    "n": 13,
+    "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+    "page": 24,
+    "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/24.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\vec p = \\sum q_i \\vec r_i",
+    "label": "Dipole moment of a net neutral distribution",
+    "source": 1
+   },
+   {
+    "tex": "\\vec p = Q\\left(\\vec r_+ - \\vec r_-\\right)",
+    "label": "Centre-of-charge form",
+    "source": 2
+   },
+   {
+    "tex": "\\vec E_a = \\frac{2k\\vec p\\, r}{\\left(r^2-a^2\\right)^2}",
+    "label": "Axial field, finite dipole",
+    "source": 4
+   },
+   {
+    "tex": "\\vec E_a = \\frac{2k\\vec p}{r^3}",
+    "label": "Axial field, point dipole (r >> a)",
+    "source": 4
+   },
+   {
+    "tex": "\\vec E_p = -\\frac{k\\vec p}{r^3}",
+    "label": "Equatorial field, point dipole — anti-parallel to p",
+    "source": 5
+   },
+   {
+    "tex": "E = \\frac{kp}{r^3}\\sqrt{1+3\\cos^2\\theta}",
+    "label": "Field magnitude at a general point",
+    "source": 6
+   },
+   {
+    "tex": "\\vec E = \\frac{k}{r^3}\\left[3\\left(\\vec p \\cdot \\hat r\\right)\\hat r - \\vec p\\right]",
+    "label": "Field of a point dipole in 3D, any direction",
+    "source": 7
+   },
+   {
+    "tex": "V = \\frac{kp\\cos\\theta}{r^2} = \\frac{k\\,\\vec p \\cdot \\vec r}{r^3}",
+    "label": "Potential due to a point dipole",
+    "source": 8
+   },
+   {
+    "tex": "U = -\\vec p \\cdot \\vec E",
+    "label": "Potential energy of a dipole in any field (excludes the charges' own interaction energy)",
+    "source": 9
+   },
+   {
+    "tex": "\\vec\\tau = \\vec p \\times \\vec E",
+    "label": "Torque on a dipole about its axis; magnitude pE sin theta",
+    "source": 12
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "q_i",
+    "meaning": "i-th charge"
+   },
+   {
+    "symbol": "r_i",
+    "meaning": "its position vector"
+   },
+   {
+    "symbol": "Q",
+    "meaning": "total positive charge"
+   },
+   {
+    "symbol": "r_+",
+    "meaning": "centre of positive charges"
+   },
+   {
+    "symbol": "r_-",
+    "meaning": "centre of negative charges"
+   },
+   {
+    "symbol": "a",
+    "meaning": "half the charge separation"
+   },
+   {
+    "symbol": "r",
+    "meaning": "distance from midpoint"
+   },
+   {
+    "symbol": "theta",
+    "meaning": "angle between p and r"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "A dipole is $+q$ and $-q$ separated by $2a$; its moment $\\vec p$ has magnitude $2qa$ and points from the negative charge to the positive charge. For any net neutral system, $\\vec p = \\sum q_i \\vec r_i$.",
+    "source": 1
+   },
+   {
+    "text": "Centre-of-charge method: concentrate all $+Q$ at the centre of the positive charges and all $-Q$ at the centre of the negative charges — then $\\vec p = Q(\\vec r_+ - \\vec r_-)$, exactly as centre of mass with charge as weight.",
+    "source": 2
+   },
+   {
+    "text": "A point dipole's field falls as $1/r^3$, not $1/r^2$. On the axis it is parallel to $\\vec p$; on the equator it is anti-parallel and, at the same distance, exactly half as strong.",
+    "source": 5
+   },
+   {
+    "text": "At an arbitrary point, resolve $\\vec p$ parallel and perpendicular to $\\vec r$: the parallel part acts as an axial dipole, the perpendicular part as an equatorial one. The same $E_r, E_\\theta$ come from differentiating the potential $V$, which proves the resolving is legitimate.",
+    "source": 6
+   },
+   {
+    "text": "Everything a dipole does in a field follows from $U = -\\vec p \\cdot \\vec E$: torque $\\vec\\tau = \\vec p \\times \\vec E$ turns it, $\\vec F = -\\nabla U$ pulls it in a non-uniform field, and minimum $U$ at $\\theta = 0^\\circ$ is its stable equilibrium.",
+    "source": 9
+   }
+  ],
+  "core": [
+   {
+    "text": "A dipole is $+q$ and $-q$ separated by $2a$; its moment $\\vec p$ has magnitude $2qa$ and points from the negative charge to the positive charge. For any net neutral system, $\\vec p = \\sum q_i \\vec r_i$.",
+    "marks": [
+     "from the negative charge to the positive charge",
+     "$\\vec p = \\sum q_i \\vec r_i$"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Dipole Field, Energy and Interactions",
+      "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "Centre-of-charge method: concentrate all $+Q$ at the centre of the positive charges and all $-Q$ at the centre of the negative charges — then $\\vec p = Q(\\vec r_+ - \\vec r_-)$, exactly as centre of mass with charge as weight.",
+    "marks": [
+     "Centre-of-charge method"
+    ],
+    "page": 2
+   },
+   {
+    "text": "A point dipole's field falls as $1/r^3$, not $1/r^2$. On the axis it is parallel to $\\vec p$; on the equator it is anti-parallel and, at the same distance, exactly half as strong.",
+    "marks": [
+     "falls as $1/r^3$",
+     "exactly half as strong"
+    ],
+    "page": 5,
+    "figures": [
+     {
+      "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p5_1.png",
+      "alt": "Notes diagram — Dipole Field, Energy and Interactions",
+      "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.5",
+      "page": 5
+     }
+    ]
+   },
+   {
+    "text": "At an arbitrary point, resolve $\\vec p$ parallel and perpendicular to $\\vec r$: the parallel part acts as an axial dipole, the perpendicular part as an equatorial one. The same $E_r, E_\\theta$ come from differentiating the potential $V$, which proves the resolving is legitimate.",
+    "marks": [
+     "resolve $\\vec p$ parallel and perpendicular to $\\vec r$"
+    ],
+    "page": 6
+   },
+   {
+    "text": "Everything a dipole does in a field follows from $U = -\\vec p \\cdot \\vec E$: torque $\\vec\\tau = \\vec p \\times \\vec E$ turns it, $\\vec F = -\\nabla U$ pulls it in a non-uniform field, and minimum $U$ at $\\theta = 0^\\circ$ is its stable equilibrium.",
+    "marks": [
+     "$U = -\\vec p \\cdot \\vec E$"
+    ],
+    "page": 9
+   }
+  ],
+  "callout": {
+   "lines": [
+    "Coaxial, same sense: $F = 6kp_1p_2/r^4$, they attract",
+    "Side-by-side parallel ($\\vec r \\perp \\vec p$): $F = 3kp_1p_2/r^4$, they repel",
+    "T-shape ($\\vec r \\perp$ one $\\vec p$, $\\parallel$ the other): $F = 3kp_1p_2/r^4$, force $\\perp \\vec r$",
+    "Memorise the magnitude; get the direction by common sense"
+   ],
+   "title": "Force Between Two Dipoles"
+  },
+  "patterns": [
+   {
+    "pattern": "Dipole moment of an extended neutral body (charged cone on a hemisphere, half-cones)",
+    "move": "Use centre of charge: find each part's centre of charge, concentrate ±Q there, take p = Q(r+ − r−).",
+    "page": 2
+   },
+   {
+    "pattern": "Half a shell/cone charged +, half −; dipole moment asked",
+    "move": "Fix direction by symmetry, then deform the body without changing that coordinate (squeeze the cone into two discs) — the component of p is conserved; finish with centres of charge of the discs.",
+    "page": 3
+   },
+   {
+    "pattern": "Field components at a general angle, or where is E perpendicular to p?",
+    "move": "Resolve p along and across r and use E_parallel = kp(3cos²θ − 1)/r³, E_perp = 3kp sinθ cosθ / r³; E ⊥ p when cosθ = ±1/√3, i.e. tanθ = ±√2.",
+    "page": 7
+   },
+   {
+    "pattern": "Dipole near a line charge / in a non-uniform field; force for different orientations of p",
+    "move": "Write U = −p·E with the known field, then F_r = −∂U/∂r (and F_θ = −(1/r)∂U/∂θ); p along the thread gives F = 0 by symmetry.",
+    "page": 14
+   },
+   {
+    "pattern": "Force or energy between two dipoles in a named configuration",
+    "move": "Put U = −p₂·E₁ using the first dipole's field, differentiate for F; or drop θ = 0° / 90° into the general result — coaxial F = 6kp₁p₂/r⁴, side-by-side and T-shape F = 3kp₁p₂/r⁴.",
+    "page": 15
+   },
+   {
+    "pattern": "Far field of a neutral system whose dipole moment is zero (charge at a ring's centre, two opposite discs, a quadrupole)",
+    "move": "Do not use the dipole formula. Superpose the parts and expand binomially, keeping the first surviving term — quadrupole V ~ 1/r³, E ~ 1/r⁴.",
+    "page": 24
+   }
+  ],
+  "remember": [
+   "Equatorial field is anti-parallel to p and half the axial field at the same distance — the most mixed-up pair in the chapter.",
+   "The clean 2kp/r³ and kp/r³ forms are point-dipole only (r >> a); for a finite dipole use the (r² − a²) form.",
+   "U = −p·E does not include the interaction energy of the dipole's own two charges.",
+   "In a non-uniform field the forces are not a couple: torque depends on the point taken and gains the extra term r × (p·∇)E.",
+   "If the net dipole moment is zero, the standard dipole result cannot be used — go to the binomial / quadrupole term."
+  ],
+  "subject": "Physics",
+  "topic": "Dipole Field, Energy and Interactions",
+  "title": "Field, Potential and Force of a Dipole",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Dipole Moment and the Centre-of-Charge Method",
+    "title": "Any neutral system has a dipole moment: total positive charge times the separation of the two charge centres",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 37
+   },
+   {
+    "name": "Field of a Dipole: Axial, Equatorial and General Points",
+    "title": "A dipole's field falls as $1/r^3$ — twice as strong on the axis as on the equator",
+    "counts": {
+     "core": 5,
+     "formulas": 5,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 37
+   },
+   {
+    "name": "Potential of a Dipole and Energy in an Electric Field",
+    "title": "One scalar, $U = -\\vec p \\cdot \\vec E$, runs everything a dipole does in a field",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 37
+   },
+   {
+    "name": "Force and Torque on a Dipole",
+    "title": "Uniform field: pure torque. Non-uniform field: a net force as well",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 37
+   },
+   {
+    "name": "Force and Energy Between Two Dipoles",
+    "title": "Put the second dipole's energy in the first dipole's field, then differentiate",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 37
+   },
+   {
+    "name": "Quadrupoles, Higher Multipoles and Polarizability",
+    "title": "When the dipole moment vanishes, the next term in the expansion takes over",
+    "counts": {
+     "core": 6,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Dipole Moment and the Centre-of-Charge Method": {
+   "chapter": "Electric Dipole",
+   "covered": true,
+   "given": "Physics · Electric Dipole",
+   "find": "Any neutral system has a dipole moment: total positive charge times the separation of the two charge centres",
+   "sources": [
+    {
+     "n": 1,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/3.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec p = \\sum q_i \\vec r_i",
+     "label": "Dipole moment of a net neutral distribution",
+     "source": 1
+    },
+    {
+     "tex": "\\vec p = Q\\left(\\vec r_+ - \\vec r_-\\right)",
+     "label": "Centre-of-charge form",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "q_i",
+     "meaning": "i-th charge"
+    },
+    {
+     "symbol": "r_i",
+     "meaning": "its position vector"
+    },
+    {
+     "symbol": "Q",
+     "meaning": "total positive charge"
+    },
+    {
+     "symbol": "r_+",
+     "meaning": "centre of positive charges"
+    },
+    {
+     "symbol": "r_-",
+     "meaning": "centre of negative charges"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A dipole is $+q$ and $-q$ separated by $2a$; its moment $\\vec p$ has magnitude $2qa$ and points from the negative charge to the positive charge. Dipoles matter because they occur naturally in molecules with charge separations at atomic length.",
+     "source": 1
+    },
+    {
+     "text": "For any net neutral system, $\\vec p = \\sum q_i \\vec r_i$ — and this general definition nowhere contradicts the two-charge one: applied to a charge pair it returns exactly $2qa$ in the same direction.",
+     "source": 1
+    },
+    {
+     "text": "Centre-of-charge method: concentrate all $+Q$ at the centre of the positive charges and all $-Q$ at the centre of the negative charges — then $\\vec p = Q(\\vec r_+ - \\vec r_-)$, exactly as centre of mass with charge as weight.",
+     "source": 2
+    },
+    {
+     "text": "Deforming a body without changing one coordinate leaves that component of $\\vec p$ unchanged: squeeze a half-positive, half-negative conical shell towards its axis and it becomes two uniformly charged discs whose charge centres are easy to find — pairwise dipoles have only been translated parallel to themselves, so the dipole moment is conserved.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "A dipole is $+q$ and $-q$ separated by $2a$; its moment $\\vec p$ has magnitude $2qa$ and points from the negative charge to the positive charge. Dipoles matter because they occur naturally in molecules with charge separations at atomic length.",
+     "marks": [
+      "from the negative charge to the positive charge"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Dipole Moment and the Centre-of-Charge Method",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "For any net neutral system, $\\vec p = \\sum q_i \\vec r_i$ — and this general definition nowhere contradicts the two-charge one: applied to a charge pair it returns exactly $2qa$ in the same direction.",
+     "marks": [
+      "$\\vec p = \\sum q_i \\vec r_i$",
+      "nowhere contradicts the two-charge one"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Centre-of-charge method: concentrate all $+Q$ at the centre of the positive charges and all $-Q$ at the centre of the negative charges — then $\\vec p = Q(\\vec r_+ - \\vec r_-)$, exactly as centre of mass with charge as weight.",
+     "marks": [
+      "Centre-of-charge method",
+      "with charge as weight"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Dipole Moment and the Centre-of-Charge Method",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "Deforming a body without changing one coordinate leaves that component of $\\vec p$ unchanged: squeeze a half-positive, half-negative conical shell towards its axis and it becomes two uniformly charged discs whose charge centres are easy to find — pairwise dipoles have only been translated parallel to themselves, so the dipole moment is conserved.",
+     "marks": [
+      "dipole moment is conserved",
+      "translated parallel to themselves"
+     ],
+     "page": 3
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Dipole moment of an extended neutral body (charged cone on a hemisphere, half-cones)",
+     "move": "Use centre of charge: find each part's centre of charge, concentrate ±Q there, take p = Q(r+ − r−).",
+     "page": 2
+    },
+    {
+     "pattern": "Half a shell/cone charged +, half −; dipole moment asked",
+     "move": "Fix direction by symmetry, then deform the body without changing that coordinate (squeeze the cone into two discs) — the component of p is conserved; finish with centres of charge of the discs.",
+     "page": 3
+    }
+   ],
+   "remember": [
+    "$\\vec p$ points from the negative charge to the positive charge — the opposite of the field direction inside the dipole itself."
+   ],
+   "subject": "Physics",
+   "topic": "Dipole Moment and the Centre-of-Charge Method",
+   "title": "Any neutral system has a dipole moment: total positive charge times the separation of the two charge centres",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Dipole",
+   "pyqs": [
+    {
+     "qid": "mnrkh415",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhu20",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wot44",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjniqh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qk8hxq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rku4kv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6l7t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn97u",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xud5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4qab0",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2kg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmz5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd3mbl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpvd13",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s2ssg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwopus",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq26pdf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrigha1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02ki8t",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30lxvl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip0rco",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bt72a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsumx7v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9cz57",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4YUwG2C3IiqkuiCYhp1klula5r4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HVoH4xklgH9aXRqiaG7k9k2k5imsmyi",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "U61buzOgQTZ10HCEVejgy2xukg0hgwyh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "gGbWzW9JHVwyus7bRNjgy2xukforjyj1",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "jh2lGjtN8Xt9uzaB8Pjgy2xukfngc64q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0GQFGTJppKQvxVmUEmeUg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7qGBQI5g6FaUnFhE4H3rsa0w2w9jx3b0zg2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EuWkFvBw78sfWVmpSx1kjjt8fng",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KPaeYrItv8MFtB7YxFggo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ucp9nRTjEoC3IHY8Fo3rsa0w2w9jx3mppe4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "q43QhB5cMFJGQJcqBWaNv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xrVhiRfWRwCdqiWVtFmi3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Fo1ZOjOFhYHueuPb",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Field of a Dipole: Axial, Equatorial and General Points": {
+   "chapter": "Electric Dipole",
+   "covered": true,
+   "given": "Physics · Electric Dipole",
+   "find": "A dipole's field falls as $1/r^3$ — twice as strong on the axis as on the equator",
+   "sources": [
+    {
+     "n": 1,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 3,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/7.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec E_a = \\frac{2k\\vec p\\, r}{\\left(r^2-a^2\\right)^2}",
+     "label": "Axial field, finite dipole",
+     "source": 1
+    },
+    {
+     "tex": "\\vec E_a = \\frac{2k\\vec p}{r^3}",
+     "label": "Axial field, point dipole (r >> a)",
+     "source": 1
+    },
+    {
+     "tex": "\\vec E_p = -\\frac{k\\vec p}{r^3}",
+     "label": "Equatorial field, point dipole — anti-parallel to p",
+     "source": 2
+    },
+    {
+     "tex": "E = \\frac{kp}{r^3}\\sqrt{1+3\\cos^2\\theta}",
+     "label": "Field magnitude at a general point",
+     "source": 3
+    },
+    {
+     "tex": "\\vec E = \\frac{k}{r^3}\\left[3\\left(\\vec p \\cdot \\hat r\\right)\\hat r - \\vec p\\right]",
+     "label": "Field of a point dipole in 3D, any direction",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "a",
+     "meaning": "half the charge separation"
+    },
+    {
+     "symbol": "r",
+     "meaning": "distance from midpoint"
+    },
+    {
+     "symbol": "theta",
+     "meaning": "angle between p and r"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A point dipole is an idealised dipole whose size tends to zero while the product $2qa$ stays finite. Point dipoles do not exist in practice, but at relatively large distances every dipole can be approximated as one — and any net neutral distribution viewed from very far behaves like a point dipole.",
+     "source": 1
+    },
+    {
+     "text": "On the axis, the fields of the two charges add along $\\vec p$; for a finite dipole the exact result carries $(r^2-a^2)^2$ in the denominator, and when $r \\gg a$ it reduces to $2k\\vec p/r^3$. Note that the field of a dipole diminishes with $1/r^3$ and not $1/r^2$, and its direction on the axis is the same as that of the dipole moment.",
+     "source": 1
+    },
+    {
+     "text": "On the perpendicular bisector (equator), symmetry makes the components parallel to the dipole cancel and those perpendicular to it add; the point-dipole field there is $-k\\vec p/r^3$ — at the same distance, exactly half as strong as on the axis, and anti-parallel to $\\vec p$.",
+     "source": 2
+    },
+    {
+     "text": "At an arbitrary point, resolve $\\vec p$ parallel and perpendicular to $\\vec r$: the parallel part acts as an axial dipole, the perpendicular part as an equatorial one, giving the radial and tangential components separately. The same $E_r, E_\\theta$ come from differentiating the potential $V$, which proves the resolving is legitimate.",
+     "source": 3
+    },
+    {
+     "text": "In 3D the field is $\\vec E = \\frac{k}{r^3}[3(\\vec p \\cdot \\hat r)\\hat r - \\vec p]$, built by generating the sine and cosine factors from cross and dot products. The field is perpendicular to $\\vec p$ where $\\cos\\theta = \\pm 1/\\sqrt{3}$, i.e. $\\tan\\theta = \\pm\\sqrt{2}$.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A point dipole is an idealised dipole whose size tends to zero while the product $2qa$ stays finite. Point dipoles do not exist in practice, but at relatively large distances every dipole can be approximated as one — and any net neutral distribution viewed from very far behaves like a point dipole.",
+     "marks": [
+      "size tends to zero",
+      "approximated as one"
+     ],
+     "page": 4,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p4_1.png",
+       "alt": "Notes diagram — Field of a Dipole: Axial, Equatorial and General Points",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.4",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "text": "On the axis, the fields of the two charges add along $\\vec p$; for a finite dipole the exact result carries $(r^2-a^2)^2$ in the denominator, and when $r \\gg a$ it reduces to $2k\\vec p/r^3$. Note that the field of a dipole diminishes with $1/r^3$ and not $1/r^2$, and its direction on the axis is the same as that of the dipole moment.",
+     "marks": [
+      "diminishes with $1/r^3$",
+      "same as that of the dipole moment"
+     ],
+     "page": 4
+    },
+    {
+     "text": "On the perpendicular bisector (equator), symmetry makes the components parallel to the dipole cancel and those perpendicular to it add; the point-dipole field there is $-k\\vec p/r^3$ — at the same distance, exactly half as strong as on the axis, and anti-parallel to $\\vec p$.",
+     "marks": [
+      "exactly half as strong",
+      "anti-parallel to $\\vec p$"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — Field of a Dipole: Axial, Equatorial and General Points",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "text": "At an arbitrary point, resolve $\\vec p$ parallel and perpendicular to $\\vec r$: the parallel part acts as an axial dipole, the perpendicular part as an equatorial one, giving the radial and tangential components separately. The same $E_r, E_\\theta$ come from differentiating the potential $V$, which proves the resolving is legitimate.",
+     "marks": [
+      "resolve $\\vec p$ parallel and perpendicular to $\\vec r$"
+     ],
+     "page": 6
+    },
+    {
+     "text": "In 3D the field is $\\vec E = \\frac{k}{r^3}[3(\\vec p \\cdot \\hat r)\\hat r - \\vec p]$, built by generating the sine and cosine factors from cross and dot products. The field is perpendicular to $\\vec p$ where $\\cos\\theta = \\pm 1/\\sqrt{3}$, i.e. $\\tan\\theta = \\pm\\sqrt{2}$.",
+     "marks": [
+      "$\\cos\\theta = \\pm 1/\\sqrt{3}$"
+     ],
+     "page": 7
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Field components at a general angle, or where is E perpendicular to p?",
+     "move": "Resolve p along and across r and use E_parallel = kp(3cos²θ − 1)/r³, E_perp = 3kp sinθ cosθ / r³; E ⊥ p when cosθ = ±1/√3, i.e. tanθ = ±√2.",
+     "page": 7
+    }
+   ],
+   "remember": [
+    "Equatorial field is anti-parallel to p and half the axial field at the same distance — the most mixed-up pair in the chapter.",
+    "The clean $2kp/r^3$ and $kp/r^3$ forms are point-dipole only ($r \\gg a$); for a finite dipole use the $(r^2 - a^2)$ form."
+   ],
+   "subject": "Physics",
+   "topic": "Field of a Dipole: Axial, Equatorial and General Points",
+   "title": "A dipole's field falls as $1/r^3$ — twice as strong on the axis as on the equator",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Dipole",
+   "pyqs": [
+    {
+     "qid": "mnrkh415",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhu20",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wot44",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjniqh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qk8hxq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rku4kv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6l7t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn97u",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xud5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4qab0",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2kg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmz5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd3mbl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpvd13",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s2ssg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwopus",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq26pdf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrigha1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02ki8t",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30lxvl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip0rco",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bt72a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsumx7v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9cz57",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4YUwG2C3IiqkuiCYhp1klula5r4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HVoH4xklgH9aXRqiaG7k9k2k5imsmyi",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "U61buzOgQTZ10HCEVejgy2xukg0hgwyh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "gGbWzW9JHVwyus7bRNjgy2xukforjyj1",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "jh2lGjtN8Xt9uzaB8Pjgy2xukfngc64q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0GQFGTJppKQvxVmUEmeUg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7qGBQI5g6FaUnFhE4H3rsa0w2w9jx3b0zg2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EuWkFvBw78sfWVmpSx1kjjt8fng",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KPaeYrItv8MFtB7YxFggo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ucp9nRTjEoC3IHY8Fo3rsa0w2w9jx3mppe4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "q43QhB5cMFJGQJcqBWaNv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xrVhiRfWRwCdqiWVtFmi3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Fo1ZOjOFhYHueuPb",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Potential of a Dipole and Energy in an Electric Field": {
+   "chapter": "Electric Dipole",
+   "covered": true,
+   "given": "Physics · Electric Dipole",
+   "find": "One scalar, $U = -\\vec p \\cdot \\vec E$, runs everything a dipole does in a field",
+   "sources": [
+    {
+     "n": 1,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 2,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 3,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 4,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/23.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "V = \\frac{kp\\cos\\theta}{r^2} = \\frac{k\\,\\vec p \\cdot \\vec r}{r^3}",
+     "label": "Potential due to a point dipole",
+     "source": 1
+    },
+    {
+     "tex": "U = -\\vec p \\cdot \\vec E",
+     "label": "Potential energy of a dipole in any field (excludes the charges' own interaction energy)",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The potential at a distant point is estimated by placing a compass at the point and cutting the dipole's axis with an arc, which turns the two distances into $r \\mp a\\cos\\theta$; for a point dipole this gives $V = kp\\cos\\theta/r^2$, falling as $1/r^2$ — one power faster than a monopole's potential.",
+     "source": 1
+    },
+    {
+     "text": "Differentiating this potential, $E_r = -\\partial V/\\partial r$ and $E_\\theta = -(1/r)\\partial V/\\partial\\theta$, returns exactly the components found earlier by resolving $\\vec p$ — thus vector resolution is a perfectly legitimate method for finding fields due to point dipoles.",
+     "source": 2
+    },
+    {
+     "text": "In a uniform field the potential is linear in position (plus a constant set by the choice of zero), so the energy of the dipole's two charges, $U = qV_+ - qV_-$, collapses to a single dot product.",
+     "source": 2
+    },
+    {
+     "text": "Everything a dipole does in a field follows from $U = -\\vec p \\cdot \\vec E$: minimum $U$ at $\\theta = 0^\\circ$ is its stable equilibrium, maximum at $180^\\circ$ the unstable one, and a dipole released from an arbitrary position generally oscillates about the stable orientation, with the angular-oscillation period set by $-\\partial^2 U/\\partial\\theta^2$ at equilibrium and its moment of inertia.",
+     "source": 2
+    },
+    {
+     "text": "The same $U = -\\vec p \\cdot \\vec E$ holds in a general (non-uniform) field: expand the potential at the negative charge's position about the positive charge's, and the first-order term is exactly $-\\vec p \\cdot \\vec E$ — the field that matters is the field at the dipole.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The potential at a distant point is estimated by placing a compass at the point and cutting the dipole's axis with an arc, which turns the two distances into $r \\mp a\\cos\\theta$; for a point dipole this gives $V = kp\\cos\\theta/r^2$, falling as $1/r^2$ — one power faster than a monopole's potential.",
+     "marks": [
+      "falling as $1/r^2$"
+     ],
+     "page": 8,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p8_1.png",
+       "alt": "Notes diagram — Potential of a Dipole and Energy in an Electric Field",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.8",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "text": "Differentiating this potential, $E_r = -\\partial V/\\partial r$ and $E_\\theta = -(1/r)\\partial V/\\partial\\theta$, returns exactly the components found earlier by resolving $\\vec p$ — thus vector resolution is a perfectly legitimate method for finding fields due to point dipoles.",
+     "marks": [
+      "vector resolution is a perfectly legitimate method"
+     ],
+     "page": 9
+    },
+    {
+     "text": "In a uniform field the potential is linear in position (plus a constant set by the choice of zero), so the energy of the dipole's two charges, $U = qV_+ - qV_-$, collapses to a single dot product.",
+     "marks": [
+      "collapses to a single dot product"
+     ],
+     "page": 9
+    },
+    {
+     "text": "Everything a dipole does in a field follows from $U = -\\vec p \\cdot \\vec E$: minimum $U$ at $\\theta = 0^\\circ$ is its stable equilibrium, maximum at $180^\\circ$ the unstable one, and a dipole released from an arbitrary position generally oscillates about the stable orientation, with the angular-oscillation period set by $-\\partial^2 U/\\partial\\theta^2$ at equilibrium and its moment of inertia.",
+     "marks": [
+      "$U = -\\vec p \\cdot \\vec E$",
+      "oscillates about the stable orientation"
+     ],
+     "page": 9
+    },
+    {
+     "text": "The same $U = -\\vec p \\cdot \\vec E$ holds in a general (non-uniform) field: expand the potential at the negative charge's position about the positive charge's, and the first-order term is exactly $-\\vec p \\cdot \\vec E$ — the field that matters is the field at the dipole.",
+     "marks": [
+      "holds in a general (non-uniform) field",
+      "first-order term"
+     ],
+     "page": 10,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p10_1.png",
+       "alt": "Notes diagram — Potential of a Dipole and Energy in an Electric Field",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.10",
+       "page": 10
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Dipole placed on the axis of a charged ring; where is stable equilibrium, and is the motion SHM?",
+     "move": "Use $U = -\\vec p \\cdot \\vec E$ with the ring's axial field: equilibrium sits where $\\vec p \\parallel \\vec E$ and $E$ is maximum; expand $U$ for small displacement — if the change in $U$ is proportional to $y^2$ (spring-like), the motion is SHM.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "$U = -\\vec p \\cdot \\vec E$ does not include the interaction energy of the dipole's own two charges."
+   ],
+   "subject": "Physics",
+   "topic": "Potential of a Dipole and Energy in an Electric Field",
+   "title": "One scalar, $U = -\\vec p \\cdot \\vec E$, runs everything a dipole does in a field",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Dipole",
+   "pyqs": [
+    {
+     "qid": "mnrkh415",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhu20",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wot44",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjniqh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qk8hxq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rku4kv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6l7t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn97u",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xud5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4qab0",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2kg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmz5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd3mbl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpvd13",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s2ssg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwopus",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq26pdf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrigha1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02ki8t",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30lxvl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip0rco",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bt72a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsumx7v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9cz57",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4YUwG2C3IiqkuiCYhp1klula5r4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HVoH4xklgH9aXRqiaG7k9k2k5imsmyi",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "U61buzOgQTZ10HCEVejgy2xukg0hgwyh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "gGbWzW9JHVwyus7bRNjgy2xukforjyj1",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "jh2lGjtN8Xt9uzaB8Pjgy2xukfngc64q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0GQFGTJppKQvxVmUEmeUg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7qGBQI5g6FaUnFhE4H3rsa0w2w9jx3b0zg2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EuWkFvBw78sfWVmpSx1kjjt8fng",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KPaeYrItv8MFtB7YxFggo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ucp9nRTjEoC3IHY8Fo3rsa0w2w9jx3mppe4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "q43QhB5cMFJGQJcqBWaNv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xrVhiRfWRwCdqiWVtFmi3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Fo1ZOjOFhYHueuPb",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Force and Torque on a Dipole": {
+   "chapter": "Electric Dipole",
+   "covered": true,
+   "given": "Physics · Electric Dipole",
+   "find": "Uniform field: pure torque. Non-uniform field: a net force as well",
+   "sources": [
+    {
+     "n": 1,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 4,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 5,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/17.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec\\tau = \\vec p \\times \\vec E",
+     "label": "Torque on a dipole about its axis; magnitude pE sin theta",
+     "source": 5
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Force follows from energy: $\\vec F = -\\nabla U$ with $U = -\\vec p \\cdot \\vec E$ and $\\vec p$ held constant gives $\\vec F = (\\vec p \\cdot \\nabla)\\vec E$ in compact operator form — a dipole is pulled by the field's variation along its own moment, so in a uniform field the net force is zero.",
+     "source": 1
+    },
+    {
+     "text": "The same result comes from a Taylor expansion: the force is $q$ times the field at the positive charge minus $q$ times the field at the negative charge, and expanding the second field about the first to first order reproduces $(\\vec p \\cdot \\nabla)\\vec E$ exactly.",
+     "source": 2
+    },
+    {
+     "text": "Force between a point charge and a dipole needs no new machinery: the most efficient method is $\\vec F = q\\vec E$ with $\\vec E$ the dipole's known field; the force on the dipole is just the negative of this.",
+     "source": 2
+    },
+    {
+     "text": "Torque about the dipole's own axis follows from rotating it slowly: the external torque's work equals the change in $U = -pE\\cos\\theta$, so the electrostatic torque is $-pE\\sin\\theta$, restoring in nature — vectorially $\\vec\\tau = \\vec p \\times \\vec E$, which tries to align the dipole with the field. For uniform fields this holds even for elongated dipoles.",
+     "source": 5
+    },
+    {
+     "text": "In non-uniform fields the forces on the dipole's charges do not form a couple: their torque depends on the point about which torque is taken, and in addition to $\\vec p \\times \\vec E$ one has to consider the torque due to the net force, $\\vec r \\times \\vec F$.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Force follows from energy: $\\vec F = -\\nabla U$ with $U = -\\vec p \\cdot \\vec E$ and $\\vec p$ held constant gives $\\vec F = (\\vec p \\cdot \\nabla)\\vec E$ in compact operator form — a dipole is pulled by the field's variation along its own moment, so in a uniform field the net force is zero.",
+     "marks": [
+      "$\\vec F = (\\vec p \\cdot \\nabla)\\vec E$",
+      "in a uniform field the net force is zero"
+     ],
+     "page": 11
+    },
+    {
+     "text": "The same result comes from a Taylor expansion: the force is $q$ times the field at the positive charge minus $q$ times the field at the negative charge, and expanding the second field about the first to first order reproduces $(\\vec p \\cdot \\nabla)\\vec E$ exactly.",
+     "marks": [
+      "Taylor expansion",
+      "to first order"
+     ],
+     "page": 12
+    },
+    {
+     "text": "Force between a point charge and a dipole needs no new machinery: the most efficient method is $\\vec F = q\\vec E$ with $\\vec E$ the dipole's known field; the force on the dipole is just the negative of this.",
+     "marks": [
+      "most efficient method",
+      "just the negative of this"
+     ],
+     "page": 12
+    },
+    {
+     "text": "Torque about the dipole's own axis follows from rotating it slowly: the external torque's work equals the change in $U = -pE\\cos\\theta$, so the electrostatic torque is $-pE\\sin\\theta$, restoring in nature — vectorially $\\vec\\tau = \\vec p \\times \\vec E$, which tries to align the dipole with the field. For uniform fields this holds even for elongated dipoles.",
+     "marks": [
+      "restoring in nature",
+      "align the dipole with the field"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p17_1.png",
+       "alt": "Notes diagram — Force and Torque on a Dipole",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    },
+    {
+     "text": "In non-uniform fields the forces on the dipole's charges do not form a couple: their torque depends on the point about which torque is taken, and in addition to $\\vec p \\times \\vec E$ one has to consider the torque due to the net force, $\\vec r \\times \\vec F$.",
+     "marks": [
+      "do not form a couple",
+      "depends on the point"
+     ],
+     "page": 17
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Dipole near a line charge / in a non-uniform field; force for different orientations of p",
+     "move": "Write U = −p·E with the known field, then F_r = −∂U/∂r (and F_θ = −(1/r)∂U/∂θ); p along the thread gives F = 0 by symmetry.",
+     "page": 14
+    },
+    {
+     "pattern": "Find where a point charge's field cancels a dipole's field",
+     "move": "Match the direction first: the two fields must be antiparallel, so equate the ratio of components (e.g. $E_y/E_x$) for the two fields, then match magnitudes.",
+     "page": 13
+    }
+   ],
+   "remember": [
+    "In a non-uniform field the forces are not a couple: torque depends on the point taken and gains the extra term $\\vec r \\times \\vec F$."
+   ],
+   "subject": "Physics",
+   "topic": "Force and Torque on a Dipole",
+   "title": "Uniform field: pure torque. Non-uniform field: a net force as well",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Dipole",
+   "pyqs": [
+    {
+     "qid": "mnrkh415",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhu20",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wot44",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjniqh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qk8hxq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rku4kv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6l7t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn97u",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xud5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4qab0",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2kg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmz5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd3mbl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpvd13",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s2ssg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwopus",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq26pdf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrigha1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02ki8t",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30lxvl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip0rco",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bt72a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsumx7v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9cz57",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4YUwG2C3IiqkuiCYhp1klula5r4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HVoH4xklgH9aXRqiaG7k9k2k5imsmyi",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "U61buzOgQTZ10HCEVejgy2xukg0hgwyh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "gGbWzW9JHVwyus7bRNjgy2xukforjyj1",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "jh2lGjtN8Xt9uzaB8Pjgy2xukfngc64q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0GQFGTJppKQvxVmUEmeUg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7qGBQI5g6FaUnFhE4H3rsa0w2w9jx3b0zg2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EuWkFvBw78sfWVmpSx1kjjt8fng",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KPaeYrItv8MFtB7YxFggo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ucp9nRTjEoC3IHY8Fo3rsa0w2w9jx3mppe4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "q43QhB5cMFJGQJcqBWaNv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xrVhiRfWRwCdqiWVtFmi3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Fo1ZOjOFhYHueuPb",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Force and Energy Between Two Dipoles": {
+   "chapter": "Electric Dipole",
+   "covered": true,
+   "given": "Physics · Electric Dipole",
+   "find": "Put the second dipole's energy in the first dipole's field, then differentiate",
+   "sources": [
+    {
+     "n": 1,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 2,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 3,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 4,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 5,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/21.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "F = \\frac{6kp_1p_2}{r^4}",
+     "label": "Force between coaxial dipoles, same sense (attraction)",
+     "source": 1
+    },
+    {
+     "tex": "F = \\frac{3kp_1p_2}{r^4}",
+     "label": "Force between side-by-side parallel dipoles (repulsion)",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "For two parallel dipoles at a general angle, the field of the first at the second's position is resolved into radial and tangential parts, the interaction energy is $U = -\\vec p_2 \\cdot \\vec E_1$, and $F_r = -\\partial U/\\partial r$, $F_\\theta = -(1/r)\\partial U/\\partial\\theta$ give both force components — every named configuration is then just a value of the angle.",
+     "source": 1
+    },
+    {
+     "text": "Coaxial dipoles in the same sense attract with $F = 6kp_1p_2/r^4$ — the $\\theta = 0$ case of the general result. Memorise the magnitude; get the direction by common sense.",
+     "source": 1
+    },
+    {
+     "text": "Side-by-side parallel dipoles ($\\vec r \\perp \\vec p$) repel with $F = 3kp_1p_2/r^4$ — the $\\theta = 90^\\circ$ case, exactly half the coaxial strength.",
+     "source": 2
+    },
+    {
+     "text": "In the T-shape, with $\\vec r$ perpendicular to one dipole and parallel to the other, the force is again $3kp_1p_2/r^4$ but directed perpendicular to $\\vec r$; its direction is found by asking which charge of the second dipole sits in the stronger field.",
+     "source": 2
+    },
+    {
+     "text": "For arbitrary orientations of two dipoles, resolve both dipoles parallel and perpendicular to $\\vec r$ and superpose the four pairwise interactions with proper attention to sign; if one dipole is along or across $\\vec r$, only two terms survive.",
+     "source": 3
+    },
+    {
+     "text": "The interaction energy itself is $U = -\\vec p_2 \\cdot \\vec E_1$ evaluated with the first dipole's field: coaxial same-sense dipoles have negative $U$ (attraction), antiparallel the positive of it, and the side-by-side parallel pair sits at half the coaxial magnitude with the opposite sign.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "For two parallel dipoles at a general angle, the field of the first at the second's position is resolved into radial and tangential parts, the interaction energy is $U = -\\vec p_2 \\cdot \\vec E_1$, and $F_r = -\\partial U/\\partial r$, $F_\\theta = -(1/r)\\partial U/\\partial\\theta$ give both force components — every named configuration is then just a value of the angle.",
+     "marks": [
+      "every named configuration is then just a value of the angle"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Coaxial dipoles in the same sense attract with $F = 6kp_1p_2/r^4$ — the $\\theta = 0$ case of the general result. Memorise the magnitude; get the direction by common sense.",
+     "marks": [
+      "$F = 6kp_1p_2/r^4$",
+      "get the direction by common sense"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Side-by-side parallel dipoles ($\\vec r \\perp \\vec p$) repel with $F = 3kp_1p_2/r^4$ — the $\\theta = 90^\\circ$ case, exactly half the coaxial strength.",
+     "marks": [
+      "repel",
+      "half the coaxial strength"
+     ],
+     "page": 16
+    },
+    {
+     "text": "In the T-shape, with $\\vec r$ perpendicular to one dipole and parallel to the other, the force is again $3kp_1p_2/r^4$ but directed perpendicular to $\\vec r$; its direction is found by asking which charge of the second dipole sits in the stronger field.",
+     "marks": [
+      "directed perpendicular to $\\vec r$",
+      "sits in the stronger field"
+     ],
+     "page": 16
+    },
+    {
+     "text": "For arbitrary orientations of two dipoles, resolve both dipoles parallel and perpendicular to $\\vec r$ and superpose the four pairwise interactions with proper attention to sign; if one dipole is along or across $\\vec r$, only two terms survive.",
+     "marks": [
+      "four pairwise interactions",
+      "only two terms survive"
+     ],
+     "page": 17
+    },
+    {
+     "text": "The interaction energy itself is $U = -\\vec p_2 \\cdot \\vec E_1$ evaluated with the first dipole's field: coaxial same-sense dipoles have negative $U$ (attraction), antiparallel the positive of it, and the side-by-side parallel pair sits at half the coaxial magnitude with the opposite sign.",
+     "marks": [
+      "interaction energy itself"
+     ],
+     "page": 18
+    }
+   ],
+   "callout": {
+    "title": "Force Between Two Dipoles",
+    "lines": [
+     "Coaxial, same sense: $F = 6kp_1p_2/r^4$, they attract",
+     "Side-by-side parallel ($\\vec r \\perp \\vec p$): $F = 3kp_1p_2/r^4$, they repel",
+     "T-shape ($\\vec r \\perp$ one $\\vec p$, $\\parallel$ the other): $F = 3kp_1p_2/r^4$, force $\\perp \\vec r$",
+     "Memorise the magnitude; get the direction by common sense"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Force or energy between two dipoles in a named configuration",
+     "move": "Put U = −p₂·E₁ using the first dipole's field, differentiate for F; or drop θ = 0° / 90° into the general result — coaxial F = 6kp₁p₂/r⁴, side-by-side and T-shape F = 3kp₁p₂/r⁴.",
+     "page": 15
+    },
+    {
+     "pattern": "A chain or row of dipoles; one end dipole is reversed — energy change asked",
+     "move": "Reversing a dipole flips the sign of each of its pairwise interaction energies; sum the changed pairs only.",
+     "page": 21
+    }
+   ],
+   "remember": [
+    "Dipole–dipole forces fall as $1/r^4$, not $1/r^3$: the force is a derivative of an interaction energy that itself falls as $1/r^3$."
+   ],
+   "subject": "Physics",
+   "topic": "Force and Energy Between Two Dipoles",
+   "title": "Put the second dipole's energy in the first dipole's field, then differentiate",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Dipole",
+   "pyqs": [
+    {
+     "qid": "mnrkh415",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnswhu20",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9wot44",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjniqh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qk8hxq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rku4kv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rp6l7t",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn97u",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xud5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4qab0",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j2kg",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmz5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgd3mbl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpvd13",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s2ssg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwopus",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq26pdf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgrigha1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02ki8t",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30lxvl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liip0rco",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58bt72a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsumx7v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9cz57",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4YUwG2C3IiqkuiCYhp1klula5r4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "HVoH4xklgH9aXRqiaG7k9k2k5imsmyi",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "U61buzOgQTZ10HCEVejgy2xukg0hgwyh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "gGbWzW9JHVwyus7bRNjgy2xukforjyj1",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "jh2lGjtN8Xt9uzaB8Pjgy2xukfngc64q",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "0GQFGTJppKQvxVmUEmeUg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7qGBQI5g6FaUnFhE4H3rsa0w2w9jx3b0zg2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EuWkFvBw78sfWVmpSx1kjjt8fng",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KPaeYrItv8MFtB7YxFggo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ucp9nRTjEoC3IHY8Fo3rsa0w2w9jx3mppe4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "q43QhB5cMFJGQJcqBWaNv",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xrVhiRfWRwCdqiWVtFmi3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Fo1ZOjOFhYHueuPb",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Quadrupoles, Higher Multipoles and Polarizability": {
+   "chapter": "Electric Dipole",
+   "covered": true,
+   "given": "Physics · Electric Dipole",
+   "find": "When the dipole moment vanishes, the next term in the expansion takes over",
+   "sources": [
+    {
+     "n": 1,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 2,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 3,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 4,
+     "file": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/42%20ELECTRIC%20DIPOLE%20NOTES%20T24J1-min.pdf/26.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "A dipole can be thought of as a monopole plus a negative monopole; adding a negative dipole — an opposite dipole — gives a quadrupole, and adding another quadrupole gives an octopole of eight point charges in all.",
+     "source": 1
+    },
+    {
+     "text": "Just as for a point dipole $V \\sim 1/r^2$ and $E \\sim 1/r^3$, for a quadrupole $V \\sim 1/r^3$ and $E \\sim 1/r^4$, and for an octopole the potential varies as $1/r^4$ and the field as $1/r^5$ — each higher multipole falls one power faster.",
+     "source": 1
+    },
+    {
+     "text": "If the net dipole moment of a neutral system is zero, the standard dipole result cannot be used: superpose the parts and expand binomially, keeping the first surviving term — for a quadrupole that means $V \\sim 1/r^3$ and $E \\sim 1/r^4$. The binomial expansion for negative and fractional powers is the working tool, and if the first-order term vanishes on simplification, the expansion must be carried to second order.",
+     "source": 2
+    },
+    {
+     "text": "On the axis of a quadrupole made of two opposed dipoles, superposing the two dipole fields and expanding gives the field in terms of the quadrupole moment $Q = 2qd^2$ — the same binomial move, done with fields instead of potentials.",
+     "source": 3
+    },
+    {
+     "text": "The better estimate of a dipole's own axial field is also a binomial correction: the exact finite-dipole result expanded beyond the leading $2kp/r^3$ term gives the next, higher-order term — a reminder that the point-dipole formula is the first term of an expansion.",
+     "source": 4
+    },
+    {
+     "text": "Polarizability: the tendency of a non-polar molecule to form a dipole moment when exposed to an external electric field, quantified as the dipole moment induced per unit electric field, $\\vec p = \\alpha \\vec E$. An induced dipole on a ring's axis is then pulled by the ring's non-uniform field, and the force on it is extremised where the field's own variation vanishes.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A dipole can be thought of as a monopole plus a negative monopole; adding a negative dipole — an opposite dipole — gives a quadrupole, and adding another quadrupole gives an octopole of eight point charges in all.",
+     "marks": [
+      "gives a quadrupole",
+      "an octopole of eight point charges"
+     ],
+     "page": 22
+    },
+    {
+     "text": "Just as for a point dipole $V \\sim 1/r^2$ and $E \\sim 1/r^3$, for a quadrupole $V \\sim 1/r^3$ and $E \\sim 1/r^4$, and for an octopole the potential varies as $1/r^4$ and the field as $1/r^5$ — each higher multipole falls one power faster.",
+     "marks": [
+      "each higher multipole falls one power faster"
+     ],
+     "page": 22,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p22_1.png",
+       "alt": "Notes diagram — Quadrupoles, Higher Multipoles and Polarizability",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.22",
+       "page": 22
+      }
+     ]
+    },
+    {
+     "text": "If the net dipole moment of a neutral system is zero, the standard dipole result cannot be used: superpose the parts and expand binomially, keeping the first surviving term — for a quadrupole that means $V \\sim 1/r^3$ and $E \\sim 1/r^4$. The binomial expansion for negative and fractional powers is the working tool, and if the first-order term vanishes on simplification, the expansion must be carried to second order.",
+     "marks": [
+      "first surviving term",
+      "carried to second order"
+     ],
+     "page": 24
+    },
+    {
+     "text": "On the axis of a quadrupole made of two opposed dipoles, superposing the two dipole fields and expanding gives the field in terms of the quadrupole moment $Q = 2qd^2$ — the same binomial move, done with fields instead of potentials.",
+     "marks": [
+      "quadrupole moment $Q = 2qd^2$"
+     ],
+     "page": 25
+    },
+    {
+     "text": "The better estimate of a dipole's own axial field is also a binomial correction: the exact finite-dipole result expanded beyond the leading $2kp/r^3$ term gives the next, higher-order term — a reminder that the point-dipole formula is the first term of an expansion.",
+     "marks": [
+      "first term of an expansion"
+     ],
+     "page": 26,
+     "figures": [
+      {
+       "src": "/diagrams/42_ELECTRIC_DIPOLE_NOTES_T24J1_min/p26_1.png",
+       "alt": "Notes diagram — Quadrupoles, Higher Multipoles and Polarizability",
+       "title": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf · p.26",
+       "page": 26
+      }
+     ]
+    },
+    {
+     "text": "Polarizability: the tendency of a non-polar molecule to form a dipole moment when exposed to an external electric field, quantified as the dipole moment induced per unit electric field, $\\vec p = \\alpha \\vec E$. An induced dipole on a ring's axis is then pulled by the ring's non-uniform field, and the force on it is extremised where the field's own variation vanishes.",
+     "marks": [
+      "dipole moment induced per unit electric field"
+     ],
+     "page": 26
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Far field of a neutral system whose dipole moment is zero (charge at a ring's centre, two opposite discs, a quadrupole)",
+     "move": "Do not use the dipole formula. Superpose the parts and expand binomially, keeping the first surviving term — quadrupole V ~ 1/r³, E ~ 1/r⁴.",
+     "page": 24
+    }
+   ],
+   "remember": [
+    "If the net dipole moment is zero, the standard dipole result cannot be used — go to the binomial / quadrupole term.",
+    "Force between two induced (polarised) dipoles falls faster than between permanent dipoles, because each induced moment itself grows with the other's field."
+   ],
+   "subject": "Physics",
+   "topic": "Quadrupoles, Higher Multipoles and Polarizability",
+   "title": "When the dipole moment vanishes, the next term in the expansion takes over",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

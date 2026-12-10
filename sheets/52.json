@@ -1,0 +1,1241 @@
+{
+ "chapter": {
+  "chapter": "RC Circuits",
+  "covered": true,
+  "given": "Physics · RC Circuits",
+  "find": "RC Transients and the Time Constant",
+  "sources": [
+   {
+    "n": 1,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 7,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 8,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 9,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 10,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/12.png"
+   },
+   {
+    "n": 11,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 12,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/15.png"
+   },
+   {
+    "n": 13,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 14,
+    "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/23.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "q = q_\\infty\\left(1 - e^{-t/\\tau}\\right), \\quad q_\\infty = C\\mathcal{E}",
+    "label": "charge while charging an uncharged capacitor",
+    "source": 1
+   },
+   {
+    "tex": "i = i_0 e^{-t/\\tau}, \\quad i_0 = \\frac{\\mathcal{E}}{R}",
+    "label": "current while charging",
+    "source": 1
+   },
+   {
+    "tex": "\\tau = RC",
+    "label": "time constant of a series RC circuit",
+    "source": 1
+   },
+   {
+    "tex": "V_C = \\mathcal{E}\\left(1 - e^{-t/\\tau}\\right), \\quad V_R = \\mathcal{E}e^{-t/\\tau}",
+    "label": "capacitor and resistor voltages while charging; they always add to \\mathcal{E}",
+    "source": 3
+   },
+   {
+    "tex": "\\Delta H = \\frac{1}{2}C\\mathcal{E}^2\\left(1 - e^{-2t/\\tau}\\right)",
+    "label": "heat dissipated up to time t while charging",
+    "source": 4
+   },
+   {
+    "tex": "q = q_0 + (q_\\infty - q_0)\\left(1 - e^{-t/\\tau}\\right), \\quad i_0 = \\frac{V - V_0}{R}",
+    "label": "further charging of a precharged capacitor, initial voltage V_0",
+    "source": 5
+   },
+   {
+    "tex": "i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}",
+    "label": "current through any branch of an RC circuit",
+    "source": 8
+   },
+   {
+    "tex": "Q = Q_0 e^{-t/RC}, \\quad V = V_0 e^{-t/\\tau}",
+    "label": "charge and voltage while discharging through a resistor",
+    "source": 10
+   },
+   {
+    "tex": "\\tau = \\rho\\varepsilon_0 k = \\rho\\varepsilon",
+    "label": "time constant of a leaky capacitor of any shape, resistivity $\\rho$ and dielectric constant k",
+    "source": 13
+   },
+   {
+    "tex": "I = \\frac{V}{\\rho}\\cdot\\frac{C}{\\varepsilon_0 k}",
+    "label": "leakage current of a dielectric-filled capacitor at voltage V",
+    "source": 12
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "\\tau",
+    "meaning": "time constant"
+   },
+   {
+    "symbol": "q_\\infty",
+    "meaning": "steady-state (saturation) charge"
+   },
+   {
+    "symbol": "i_0",
+    "meaning": "initial current"
+   },
+   {
+    "symbol": "V_C",
+    "meaning": "voltage across capacitor"
+   },
+   {
+    "symbol": "V_R",
+    "meaning": "voltage across resistor"
+   },
+   {
+    "symbol": "\\Delta H",
+    "meaning": "heat dissipated in the resistor"
+   },
+   {
+    "symbol": "V_0",
+    "meaning": "initial capacitor voltage (signed)"
+   },
+   {
+    "symbol": "q_0",
+    "meaning": "initial charge"
+   },
+   {
+    "symbol": "i_\\infty",
+    "meaning": "current at t = infinity, capacitor open"
+   },
+   {
+    "symbol": "Q_0",
+    "meaning": "initial charge"
+   },
+   {
+    "symbol": "\\rho",
+    "meaning": "resistivity of the medium"
+   },
+   {
+    "symbol": "k",
+    "meaning": "dielectric constant"
+   },
+   {
+    "symbol": "I",
+    "meaning": "leakage current"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "KVL on a series RC loop, $iR + q/C - \\mathcal{E} = 0$ with $i = dq/dt$, gives charging as an exponential approach: charge grows to $q_\\infty = C\\mathcal{E}$ while current decays from $\\mathcal{E}/R$, both set by $\\tau = RC$.",
+    "source": 1
+   },
+   {
+    "text": "An uncharged capacitor at $t = 0$ behaves like a short circuit, and in steady state like an open circuit. In one time constant it is about $63.2\\%$ charged; practically it is fully charged within a few time constants.",
+    "source": 2
+   },
+   {
+    "text": "Every quantity follows one master form, $X = X_\\infty + (X_0 - X_\\infty)e^{-t/\\tau}$: precharged charging and discharging are just special cases, found by recognising the effective EMF and superposing the original charge.",
+    "source": 8
+   },
+   {
+    "text": "For a single capacitor in a non-series network, Thevenise the rest of the circuit: $\\tau = R_{th}C$ and $q_\\infty = C\\mathcal{E}_{th}$, then work back to any branch current using its $i_0$ (capacitor shorted) and $i_\\infty$ (capacitor open).",
+    "source": 6
+   },
+   {
+    "text": "Energy bookkeeping while charging: $\\mathcal{E}i = i^2R + iq/C$ splits battery power into heat and storage. In complete charging from zero charge, exactly $50\\%$ is dissipated and $50\\%$ is stored.",
+    "source": 5
+   }
+  ],
+  "core": [
+   {
+    "text": "KVL on a series RC loop, $iR + q/C - \\mathcal{E} = 0$ with $i = dq/dt$, gives charging as an exponential approach: charge grows to $q_\\infty = C\\mathcal{E}$ while current decays from $\\mathcal{E}/R$, both set by $\\tau = RC$.",
+    "marks": [
+     "exponential approach",
+     "$\\tau = RC$"
+    ],
+    "page": 1
+   },
+   {
+    "text": "An uncharged capacitor at $t = 0$ behaves like a short circuit, and in steady state like an open circuit. In one time constant it is about $63.2\\%$ charged; practically it is fully charged within a few time constants.",
+    "marks": [
+     "short circuit",
+     "open circuit"
+    ],
+    "page": 2,
+    "figures": [
+     {
+      "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p2_1.png",
+      "alt": "Notes diagram — Charging and Discharging Transients",
+      "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.2",
+      "page": 2
+     }
+    ]
+   },
+   {
+    "text": "Every quantity follows one master form, $X = X_\\infty + (X_0 - X_\\infty)e^{-t/\\tau}$: precharged charging and discharging are just special cases, found by recognising the effective EMF and superposing the original charge.",
+    "marks": [
+     "one master form",
+     "effective EMF"
+    ],
+    "page": 9
+   },
+   {
+    "text": "For a single capacitor in a non-series network, Thevenise the rest of the circuit: $\\tau = R_{th}C$ and $q_\\infty = C\\mathcal{E}_{th}$, then work back to any branch current using its $i_0$ (capacitor shorted) and $i_\\infty$ (capacitor open).",
+    "marks": [
+     "Thevenise the rest of the circuit",
+     "$\\tau = R_{th}C$"
+    ],
+    "page": 7
+   },
+   {
+    "text": "Energy bookkeeping while charging: $\\mathcal{E}i = i^2R + iq/C$ splits battery power into heat and storage. In complete charging from zero charge, exactly $50\\%$ is dissipated and $50\\%$ is stored.",
+    "marks": [
+     "exactly $50\\%$ is dissipated and $50\\%$ is stored"
+    ],
+    "page": 6
+   }
+  ],
+  "callout": {
+   "lines": [
+    "$i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$",
+    "$V = V_\\infty + (V_0 - V_\\infty)e^{-t/\\tau}$",
+    "$q = q_\\infty + (q_0 - q_\\infty)e^{-t/\\tau}$",
+    "Know $\\tau$, $X_0$ and $X_\\infty$ — the whole time dependence follows."
+   ],
+   "title": "The Master Form"
+  },
+  "patterns": [
+   {
+    "pattern": "Charging graphs of two RC circuits compared (q–t or i–t curves)",
+    "move": "Same saturation charge gives $\\mathcal{E}_1C_1 = \\mathcal{E}_2C_2$; same initial current gives $\\mathcal{E}_1/R_1 = \\mathcal{E}_2/R_2$; the slower curve has the larger $RC$.",
+    "page": 3
+   },
+   {
+    "pattern": "One capacitor with several batteries and resistors, charge and battery current wanted as functions of time",
+    "move": "Thevenise to $\\mathcal{E}_{th}, R_{th}$, write $q(t)$ from the series formula, then get the battery current from its $i_0$ and $i_\\infty$ in $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$.",
+    "page": 8
+   },
+   {
+    "pattern": "Several capacitors in a DC network, steady-state charges asked",
+    "move": "Replace every capacitor by an open circuit, solve the plain resistor network, then use loop potential differences (and equal charges where a boundary traps charge) to get each capacitor's charge.",
+    "page": 11
+   },
+   {
+    "pattern": "Discharging graphs of two capacitors with the same initial charge",
+    "move": "Equal initial potential drops give $Q_1/C_1 = Q_2/C_2$, so $C_1 = C_2$; the curve whose tangent intercepts later has the larger $R C$.",
+    "page": 14
+   },
+   {
+    "pattern": "Parallel RC branches across a real battery with $R_1C_1 = R_2C_2$",
+    "move": "Points at the same fractional position in each branch stay equipotential at all times — fuse them, solve the simple series–parallel circuit, then split currents and charges in ratio.",
+    "page": 15
+   },
+   {
+    "pattern": "Total charge flown through a resistor until steady state is reached",
+    "move": "Write KVL with branch currents, then integrate: the integrals of the capacitor-branch currents are the final capacitor charges, known beforehand — no differential equation needed.",
+    "page": 23
+   }
+  ],
+  "remember": [
+   "$V_0$ of a precharged capacitor is a signed value: reversed initial polarity means substituting $-V_0$, which changes the effective EMF.",
+   "Discharging current comes out negative when its direction is taken as the charging direction — quote the magnitude $|i| = |i_0|e^{-t/\\tau}$ when only size is asked.",
+   "With several capacitors a unique time constant generally does not exist, unless the circuit reduces to series or parallel equivalents.",
+   "The rate of energy storage is zero at both $t = 0$ and $t = \\infty$; it is maximum at $t = \\tau\\ln 2$, value $\\mathcal{E}^2/4R$.",
+   "Through a zero-resistance path charge can flow suddenly: on switching, such capacitors charge instantly as if in series, and only then does the slow RC flow begin."
+  ],
+  "subject": "Physics",
+  "topic": "Charging and Discharging Transients",
+  "title": "RC Transients and the Time Constant",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Charging an Uncharged Capacitor",
+    "title": "One loop equation, one exponential — charge climbs, current dies",
+    "counts": {
+     "core": 4,
+     "formulas": 4,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Energy Bookkeeping and the Precharged Capacitor",
+    "title": "Half the battery's work is always burnt — and a precharged capacitor is just a shifted problem",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "RC Circuits in Networks: Thevenin and the Master Form",
+    "title": "Thevenise once, then every branch is initial value, final value, and one exponential",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Discharging and Parallel RC Branches",
+    "title": "Discharging is charging with the battery removed — same exponential, running down",
+    "counts": {
+     "core": 4,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "The Leaky Capacitor",
+    "title": "A leaky capacitor discharges through itself, on a clock set only by its dielectric",
+    "counts": {
+     "core": 3,
+     "formulas": 2,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Special RC Situations",
+    "title": "Many capacitors, square waves, and zero-resistance shortcuts",
+    "counts": {
+     "core": 3,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Charging an Uncharged Capacitor": {
+   "chapter": "RC Circuits",
+   "covered": true,
+   "given": "Physics · RC Circuits",
+   "find": "One loop equation, one exponential — charge climbs, current dies",
+   "sources": [
+    {
+     "n": 1,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/3.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "q = q_\\infty\\left(1 - e^{-t/\\tau}\\right), \\quad q_\\infty = C\\mathcal{E}",
+     "label": "charge while charging an uncharged capacitor",
+     "source": 1
+    },
+    {
+     "tex": "i = i_0 e^{-t/\\tau}, \\quad i_0 = \\frac{\\mathcal{E}}{R}",
+     "label": "current while charging",
+     "source": 1
+    },
+    {
+     "tex": "\\tau = RC",
+     "label": "time constant of a series RC circuit",
+     "source": 1
+    },
+    {
+     "tex": "V_C = \\mathcal{E}\\left(1 - e^{-t/\\tau}\\right), \\quad V_R = \\mathcal{E}e^{-t/\\tau}",
+     "label": "capacitor and resistor voltages while charging; they always add to \\mathcal{E}",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\tau",
+     "meaning": "time constant"
+    },
+    {
+     "symbol": "q_\\infty",
+     "meaning": "steady-state (saturation) charge"
+    },
+    {
+     "symbol": "i_0",
+     "meaning": "initial current"
+    },
+    {
+     "symbol": "V_C",
+     "meaning": "voltage across capacitor"
+    },
+    {
+     "symbol": "V_R",
+     "meaning": "voltage across resistor"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "KVL on a series RC loop, $iR + q/C - \\mathcal{E} = 0$ with $i = dq/dt$, gives charging as an exponential approach: charge grows to $q_\\infty = C\\mathcal{E}$ while current decays from $\\mathcal{E}/R$, both set by $\\tau = RC$.",
+     "source": 1
+    },
+    {
+     "text": "An uncharged capacitor at $t = 0$ behaves like a short circuit, and in steady state like an open circuit. In one time constant it is about $63.2\\%$ charged; practically it is fully charged within a few time constants.",
+     "source": 2
+    },
+    {
+     "text": "Theoretically it will take infinite time to charge a capacitor; however practically the capacitor is fully charged within a few time constants — about $63.2\\%$ in one time constant, $86.5\\%$ in two and $95\\%$ in three. Similarly the current decays drastically within a few time constants: to $36.8\\%$ of its initial value in one time constant, $13.5\\%$ in two, and $5\\%$ in three.",
+     "source": 2
+    },
+    {
+     "text": "While charging, the voltage across the capacitor grows as $V_C = \\mathcal{E}(1 - e^{-t/\\tau})$ and the voltage across the resistor falls as $V_R = \\mathcal{E}e^{-t/\\tau}$; note that at every instant the two always add up to $\\mathcal{E}$, the EMF of the battery — KVL leaves them no choice.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "KVL on a series RC loop, $iR + q/C - \\mathcal{E} = 0$ with $i = dq/dt$, gives charging as an exponential approach: charge grows to $q_\\infty = C\\mathcal{E}$ while current decays from $\\mathcal{E}/R$, both set by $\\tau = RC$.",
+     "marks": [
+      "exponential approach",
+      "$\\tau = RC$"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Charging an Uncharged Capacitor",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "An uncharged capacitor at $t = 0$ behaves like a short circuit, and in steady state like an open circuit. In one time constant it is about $63.2\\%$ charged; practically it is fully charged within a few time constants.",
+     "marks": [
+      "short circuit",
+      "open circuit"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Theoretically it will take infinite time to charge a capacitor; however practically the capacitor is fully charged within a few time constants — about $63.2\\%$ in one time constant, $86.5\\%$ in two and $95\\%$ in three. Similarly the current decays drastically within a few time constants: to $36.8\\%$ of its initial value in one time constant, $13.5\\%$ in two, and $5\\%$ in three.",
+     "marks": [
+      "fully charged within a few time constants",
+      "$36.8\\%$ of its initial value"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Charging an Uncharged Capacitor",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "While charging, the voltage across the capacitor grows as $V_C = \\mathcal{E}(1 - e^{-t/\\tau})$ and the voltage across the resistor falls as $V_R = \\mathcal{E}e^{-t/\\tau}$; note that at every instant the two always add up to $\\mathcal{E}$, the EMF of the battery — KVL leaves them no choice.",
+     "marks": [
+      "always add up to $\\mathcal{E}$"
+     ],
+     "page": 3
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Charging graphs of two RC circuits compared (q–t or i–t curves)",
+     "move": "Same saturation charge gives $\\mathcal{E}_1C_1 = \\mathcal{E}_2C_2$; same initial current gives $\\mathcal{E}_1/R_1 = \\mathcal{E}_2/R_2$; the slower curve has the larger $RC$.",
+     "page": 3
+    }
+   ],
+   "remember": [
+    "Read every RC circuit at its two easy instants first: an uncharged capacitor is a short circuit at $t = 0$ and an open circuit at $t = \\infty$ — $i_0$ and $i_\\infty$ frame everything in between."
+   ],
+   "subject": "Physics",
+   "topic": "Charging an Uncharged Capacitor",
+   "title": "One loop equation, one exponential — charge climbs, current dies",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Energy Bookkeeping and the Precharged Capacitor": {
+   "chapter": "RC Circuits",
+   "covered": true,
+   "given": "Physics · RC Circuits",
+   "find": "Half the battery's work is always burnt — and a precharged capacitor is just a shifted problem",
+   "sources": [
+    {
+     "n": 1,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 3,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/7.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta H = \\frac{1}{2}C\\mathcal{E}^2\\left(1 - e^{-2t/\\tau}\\right)",
+     "label": "heat dissipated up to time t while charging",
+     "source": 2
+    },
+    {
+     "tex": "q = q_0 + (q_\\infty - q_0)\\left(1 - e^{-t/\\tau}\\right), \\quad i_0 = \\frac{V - V_0}{R}",
+     "label": "further charging of a precharged capacitor, initial voltage V_0",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\Delta H",
+     "meaning": "heat dissipated in the resistor"
+    },
+    {
+     "symbol": "V_0",
+     "meaning": "initial capacitor voltage (signed)"
+    },
+    {
+     "symbol": "q_0",
+     "meaning": "initial charge"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Applying KVL, $iR + q/C = \\mathcal{E}$, and multiplying throughout by $i$ gives $\\mathcal{E}i = i^2R + iq/C$. This is simply an equation of energy conservation: $\\mathcal{E}i$ represents the rate of work done by the battery, the first term on the right represents the rate of heat dissipation, and the second term represents the rate of energy storage in the capacitor.",
+     "source": 1
+    },
+    {
+     "text": "The rate of energy storage, $iq/C$, is zero at $t = 0$ (no charge yet) and zero again at $t = \\infty$ (no current left); it is maximum in between, when $e^{-t/\\tau} = 1/2$, i.e. at $t = \\tau \\ln 2$, with maximum value $\\mathcal{E}^2/4R$. The heat dissipated up to time $t$ can be found either from the first law, $\\Delta H = \\Delta W_{bat} - \\Delta U$, or by integrating $i^2R$.",
+     "source": 2
+    },
+    {
+     "text": "During complete charging of a capacitor from zero charge, exactly $50\\%$ is dissipated and $50\\%$ is stored — the resistance decides only how fast the split happens, never the split itself.",
+     "source": 3
+    },
+    {
+     "text": "If the capacitor is precharged to a potential $V_0$, let $x$ be the additional charge flown from the battery at a general time after closing the switch. The KVL equation for $x$ is as if a battery of $V - V_0$ were connected, for the purpose of calculating the extra charge; hence the solutions can be written down directly: $q = q_0 + (q_\\infty - q_0)(1 - e^{-t/\\tau})$ and $i_0 = (V - V_0)/R$, where the second term represents the additional charge flown.",
+     "source": 3
+    },
+    {
+     "text": "Note that in the above analysis $V_0$ is a signed value: if the capacitor had the opposite initial polarity, $V_0$ must be substituted by $-V_0$. An easy way of dealing with such problems is to recognise the value of the effective EMF for the purpose of calculating the additional charge flow, and then superpose the original charge to find the net charge and net potential difference.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Applying KVL, $iR + q/C = \\mathcal{E}$, and multiplying throughout by $i$ gives $\\mathcal{E}i = i^2R + iq/C$. This is simply an equation of energy conservation: $\\mathcal{E}i$ represents the rate of work done by the battery, the first term on the right represents the rate of heat dissipation, and the second term represents the rate of energy storage in the capacitor.",
+     "marks": [
+      "rate of work done by the battery",
+      "rate of energy storage"
+     ],
+     "page": 4,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p4_1.png",
+       "alt": "Notes diagram — Energy Bookkeeping and the Precharged Capacitor",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.4",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "text": "The rate of energy storage, $iq/C$, is zero at $t = 0$ (no charge yet) and zero again at $t = \\infty$ (no current left); it is maximum in between, when $e^{-t/\\tau} = 1/2$, i.e. at $t = \\tau \\ln 2$, with maximum value $\\mathcal{E}^2/4R$. The heat dissipated up to time $t$ can be found either from the first law, $\\Delta H = \\Delta W_{bat} - \\Delta U$, or by integrating $i^2R$.",
+     "marks": [
+      "it is maximum in between",
+      "$t = \\tau \\ln 2$"
+     ],
+     "page": 5
+    },
+    {
+     "text": "During complete charging of a capacitor from zero charge, exactly $50\\%$ is dissipated and $50\\%$ is stored — the resistance decides only how fast the split happens, never the split itself.",
+     "marks": [
+      "exactly $50\\%$ is dissipated and $50\\%$ is stored"
+     ],
+     "page": 6
+    },
+    {
+     "text": "If the capacitor is precharged to a potential $V_0$, let $x$ be the additional charge flown from the battery at a general time after closing the switch. The KVL equation for $x$ is as if a battery of $V - V_0$ were connected, for the purpose of calculating the extra charge; hence the solutions can be written down directly: $q = q_0 + (q_\\infty - q_0)(1 - e^{-t/\\tau})$ and $i_0 = (V - V_0)/R$, where the second term represents the additional charge flown.",
+     "marks": [
+      "as if a battery of $V - V_0$ were connected",
+      "additional charge flown"
+     ],
+     "page": 6,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p6_1.png",
+       "alt": "Notes diagram — Energy Bookkeeping and the Precharged Capacitor",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.6",
+       "page": 6
+      }
+     ]
+    },
+    {
+     "text": "Note that in the above analysis $V_0$ is a signed value: if the capacitor had the opposite initial polarity, $V_0$ must be substituted by $-V_0$. An easy way of dealing with such problems is to recognise the value of the effective EMF for the purpose of calculating the additional charge flow, and then superpose the original charge to find the net charge and net potential difference.",
+     "marks": [
+      "$V_0$ is a signed value",
+      "superpose the original charge"
+     ],
+     "page": 7
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "$V_0$ of a precharged capacitor is a signed value: reversed initial polarity means substituting $-V_0$, which changes the effective EMF."
+   ],
+   "subject": "Physics",
+   "topic": "Energy Bookkeeping and the Precharged Capacitor",
+   "title": "Half the battery's work is always burnt — and a precharged capacitor is just a shifted problem",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "RC Circuits in Networks: Thevenin and the Master Form": {
+   "chapter": "RC Circuits",
+   "covered": true,
+   "given": "Physics · RC Circuits",
+   "find": "Thevenise once, then every branch is initial value, final value, and one exponential",
+   "sources": [
+    {
+     "n": 1,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 2,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 3,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 4,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 5,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/11.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}",
+     "label": "current through any branch of an RC circuit",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "i_0",
+     "meaning": "current at t = 0, capacitor shorted"
+    },
+    {
+     "symbol": "i_\\infty",
+     "meaning": "current at t = infinity, capacitor open"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For a single capacitor in a non-series network, Thevenise the rest of the circuit: $\\tau = R_{th}C$ and $q_\\infty = C\\mathcal{E}_{th}$, then work back to any branch current using its $i_0$ (capacitor shorted) and $i_\\infty$ (capacitor open).",
+     "source": 1
+    },
+    {
+     "text": "Every quantity follows one master form, $X = X_\\infty + (X_0 - X_\\infty)e^{-t/\\tau}$: precharged charging and discharging are just special cases, found by recognising the effective EMF and superposing the original charge.",
+     "source": 3
+    },
+    {
+     "text": "At any instant the capacitor behaves like a battery whose EMF changes with time while the other batteries in the circuit are constant; thus the current in any branch must be of the form $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$. For finding $i_0$ the capacitor is replaced by a short circuit, and for finding $i_\\infty$ the capacitor is replaced by an open circuit; the same form holds for voltage and for charge.",
+     "source": 2
+    },
+    {
+     "text": "In a circuit with multiple capacitors, final charges can still be found: at steady state the capacitors behave like open circuits, so the currents in the other branches can be readily found by replacing the capacitors by open circuits — the circuit is now a standard battery-and-resistors circuit. After figuring out the currents, we can figure out the various potential differences to work out the individual charges. Where a closed boundary traps charge, the charges on the capacitors inside it are linked: the net charge entering the boundary must equal that leaving it, at all times.",
+     "source": 4
+    },
+    {
+     "text": "In a circuit with multiple capacitors, in general it will not be possible to define a unique time constant — except for simple circuits which can be simplified into series or parallel equivalents. The steady-state charges are still well defined even when no single $\\tau$ exists.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "For a single capacitor in a non-series network, Thevenise the rest of the circuit: $\\tau = R_{th}C$ and $q_\\infty = C\\mathcal{E}_{th}$, then work back to any branch current using its $i_0$ (capacitor shorted) and $i_\\infty$ (capacitor open).",
+     "marks": [
+      "Thevenise the rest of the circuit",
+      "$\\tau = R_{th}C$"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Every quantity follows one master form, $X = X_\\infty + (X_0 - X_\\infty)e^{-t/\\tau}$: precharged charging and discharging are just special cases, found by recognising the effective EMF and superposing the original charge.",
+     "marks": [
+      "one master form",
+      "effective EMF"
+     ],
+     "page": 9
+    },
+    {
+     "text": "At any instant the capacitor behaves like a battery whose EMF changes with time while the other batteries in the circuit are constant; thus the current in any branch must be of the form $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$. For finding $i_0$ the capacitor is replaced by a short circuit, and for finding $i_\\infty$ the capacitor is replaced by an open circuit; the same form holds for voltage and for charge.",
+     "marks": [
+      "capacitor is replaced by a short circuit",
+      "capacitor is replaced by an open circuit"
+     ],
+     "page": 8,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p8_1.png",
+       "alt": "Notes diagram — RC Circuits in Networks: Thevenin and the Master Form",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.8",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "text": "In a circuit with multiple capacitors, final charges can still be found: at steady state the capacitors behave like open circuits, so the currents in the other branches can be readily found by replacing the capacitors by open circuits — the circuit is now a standard battery-and-resistors circuit. After figuring out the currents, we can figure out the various potential differences to work out the individual charges. Where a closed boundary traps charge, the charges on the capacitors inside it are linked: the net charge entering the boundary must equal that leaving it, at all times.",
+     "marks": [
+      "behave like open circuits",
+      "potential differences"
+     ],
+     "page": 10
+    },
+    {
+     "text": "In a circuit with multiple capacitors, in general it will not be possible to define a unique time constant — except for simple circuits which can be simplified into series or parallel equivalents. The steady-state charges are still well defined even when no single $\\tau$ exists.",
+     "marks": [
+      "not be possible to define a unique time constant",
+      "series or parallel equivalents"
+     ],
+     "page": 10,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p10_1.png",
+       "alt": "Notes diagram — RC Circuits in Networks: Thevenin and the Master Form",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.10",
+       "page": 10
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "lines": [
+     "$i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$",
+     "$V = V_\\infty + (V_0 - V_\\infty)e^{-t/\\tau}$",
+     "$q = q_\\infty + (q_0 - q_\\infty)e^{-t/\\tau}$",
+     "Know $\\tau$, $X_0$ and $X_\\infty$ — the whole time dependence follows."
+    ],
+    "title": "The Master Form"
+   },
+   "patterns": [
+    {
+     "pattern": "One capacitor with several batteries and resistors, charge and battery current wanted as functions of time",
+     "move": "Thevenise to $\\mathcal{E}_{th}, R_{th}$, write $q(t)$ from the series formula, then get the battery current from its $i_0$ and $i_\\infty$ in $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$.",
+     "page": 8
+    },
+    {
+     "pattern": "Several capacitors in a DC network, steady-state charges asked",
+     "move": "Replace every capacitor by an open circuit, solve the plain resistor network, then use loop potential differences (and equal charges where a boundary traps charge) to get each capacitor's charge.",
+     "page": 11
+    }
+   ],
+   "remember": [
+    "With several capacitors a unique time constant generally does not exist, unless the circuit reduces to series or parallel equivalents."
+   ],
+   "subject": "Physics",
+   "topic": "RC Circuits in Networks: Thevenin and the Master Form",
+   "title": "Thevenise once, then every branch is initial value, final value, and one exponential",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Discharging and Parallel RC Branches": {
+   "chapter": "RC Circuits",
+   "covered": true,
+   "given": "Physics · RC Circuits",
+   "find": "Discharging is charging with the battery removed — same exponential, running down",
+   "sources": [
+    {
+     "n": 1,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 2,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 3,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 4,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/15.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "Q = Q_0 e^{-t/RC}, \\quad V = V_0 e^{-t/\\tau}",
+     "label": "charge and voltage while discharging through a resistor",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "Q_0",
+     "meaning": "initial charge"
+    },
+    {
+     "symbol": "V_0",
+     "meaning": "initial voltage Q_0/C"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "In an RC discharging circuit the capacitor is initially charged and the switch is open; when the switch is closed the capacitor discharges through the resistor $R$. In principle this problem is similar to that of charging a precharged capacitor, except that here $\\mathcal{E} = 0$ — so we can directly write the solutions $Q = Q_0e^{-t/RC}$ and $V = V_0e^{-t/\\tau}$, with $q_\\infty = 0$ because finally the capacitor will get fully discharged.",
+     "source": 1
+    },
+    {
+     "text": "The discharging current comes out with a negative sign, because the current flows opposite to the direction shown (the charging direction). If we just want the magnitude of the discharging current, we can write $|i| = |i_0|e^{-t/\\tau}$ where $i_0 = V_0/R = Q_0/RC$.",
+     "source": 2
+    },
+    {
+     "text": "If there are several RC branches connected across an ideal battery (of zero internal resistance) in parallel, then each branch carries charge according to its own time constant: the branch currents decay independently as $i_1 = \\frac{\\mathcal{E}}{R_1}e^{-t/R_1C_1}$ and $i_2 = \\frac{\\mathcal{E}}{R_2}e^{-t/R_2C_2}$, since the ideal battery holds the same voltage across every branch at all times.",
+     "source": 3
+    },
+    {
+     "text": "When parallel RC branches across a real battery satisfy $R_1C_1 = R_2C_2$, the corresponding points $A$ and $B$ in the two branches are equipotential at all times: the potentials $V_A$ and $V_B$ are governed by the same first-order differential equation with the same initial conditions, so they have the same solution. Hence $A$ and $B$ can be fused together to form a simple series–parallel circuit, and the currents and charges then divide in appropriate ratios.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "In an RC discharging circuit the capacitor is initially charged and the switch is open; when the switch is closed the capacitor discharges through the resistor $R$. In principle this problem is similar to that of charging a precharged capacitor, except that here $\\mathcal{E} = 0$ — so we can directly write the solutions $Q = Q_0e^{-t/RC}$ and $V = V_0e^{-t/\\tau}$, with $q_\\infty = 0$ because finally the capacitor will get fully discharged.",
+     "marks": [
+      "similar to that of charging a precharged capacitor",
+      "here $\\mathcal{E} = 0$"
+     ],
+     "page": 12
+    },
+    {
+     "text": "The discharging current comes out with a negative sign, because the current flows opposite to the direction shown (the charging direction). If we just want the magnitude of the discharging current, we can write $|i| = |i_0|e^{-t/\\tau}$ where $i_0 = V_0/R = Q_0/RC$.",
+     "marks": [
+      "negative sign",
+      "magnitude of the discharging current"
+     ],
+     "page": 13,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p13_1.png",
+       "alt": "Notes diagram — Discharging and Parallel RC Branches",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.13",
+       "page": 13
+      }
+     ]
+    },
+    {
+     "text": "If there are several RC branches connected across an ideal battery (of zero internal resistance) in parallel, then each branch carries charge according to its own time constant: the branch currents decay independently as $i_1 = \\frac{\\mathcal{E}}{R_1}e^{-t/R_1C_1}$ and $i_2 = \\frac{\\mathcal{E}}{R_2}e^{-t/R_2C_2}$, since the ideal battery holds the same voltage across every branch at all times.",
+     "marks": [
+      "its own time constant"
+     ],
+     "page": 14
+    },
+    {
+     "text": "When parallel RC branches across a real battery satisfy $R_1C_1 = R_2C_2$, the corresponding points $A$ and $B$ in the two branches are equipotential at all times: the potentials $V_A$ and $V_B$ are governed by the same first-order differential equation with the same initial conditions, so they have the same solution. Hence $A$ and $B$ can be fused together to form a simple series–parallel circuit, and the currents and charges then divide in appropriate ratios.",
+     "marks": [
+      "equipotential at all times",
+      "the same solution"
+     ],
+     "page": 15,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p15_1.png",
+       "alt": "Notes diagram — Discharging and Parallel RC Branches",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.15",
+       "page": 15
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Discharging graphs of two capacitors with the same initial charge",
+     "move": "Equal initial potential drops give $Q_1/C_1 = Q_2/C_2$, so $C_1 = C_2$; the curve whose tangent intercepts later has the larger $R C$.",
+     "page": 14
+    },
+    {
+     "pattern": "Parallel RC branches across a real battery with $R_1C_1 = R_2C_2$",
+     "move": "Points at the same fractional position in each branch stay equipotential at all times — fuse them, solve the simple series–parallel circuit, then split currents and charges in ratio.",
+     "page": 15
+    }
+   ],
+   "remember": [
+    "Discharging current comes out negative when its direction is taken as the charging direction — quote the magnitude $|i| = |i_0|e^{-t/\\tau}$ when only size is asked."
+   ],
+   "subject": "Physics",
+   "topic": "Discharging and Parallel RC Branches",
+   "title": "Discharging is charging with the battery removed — same exponential, running down",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "The Leaky Capacitor": {
+   "chapter": "RC Circuits",
+   "covered": true,
+   "given": "Physics · RC Circuits",
+   "find": "A leaky capacitor discharges through itself, on a clock set only by its dielectric",
+   "sources": [
+    {
+     "n": 1,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 2,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 3,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/24.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "I = \\frac{V}{\\rho}\\cdot\\frac{C}{\\varepsilon_0 k}",
+     "label": "leakage current of a dielectric-filled capacitor at voltage V",
+     "source": 1
+    },
+    {
+     "tex": "\\tau = \\rho\\varepsilon_0 k = \\rho\\varepsilon",
+     "label": "time constant of a leaky capacitor of any shape, resistivity $\\rho$ and dielectric constant k",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "I",
+     "meaning": "leakage current"
+    },
+    {
+     "symbol": "\\rho",
+     "meaning": "resistivity of the medium"
+    },
+    {
+     "symbol": "k",
+     "meaning": "dielectric constant"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A real dielectric leaks, so a charged capacitor slowly discharges through its own dielectric. Slice the region between the conductors into thin layers between two nearby equipotentials: each layer has an elemental resistance $dR = \\rho\\,dl/A$ and an elemental capacitance, and combining them from one conductor to the other, the geometry cancels — for a capacitor of arbitrary shape the time constant is $\\tau = \\rho\\varepsilon_0 k = \\rho\\varepsilon$, set only by the medium filling it.",
+     "source": 2
+    },
+    {
+     "text": "Equivalently, a dielectric-filled capacitor held at voltage $V$ passes a steady leakage current $I = \\frac{V}{\\rho}\\cdot\\frac{C}{\\varepsilon_0 k}$ — it behaves like an ideal capacitor in parallel with a resistance $R = \\rho\\varepsilon_0 k/C$, which is exactly why its self-discharge time constant $RC$ comes out as $\\rho\\varepsilon_0 k$.",
+     "source": 1
+    },
+    {
+     "text": "The concentric spherical leaky capacitor shows the same cancellation at work: with $C = \\frac{4\\pi\\epsilon_0 k\\,ab}{b-a}$ and the resistance between the shells $R = \\frac{\\rho(b-a)}{4\\pi ab}$, the time constant is again $\\tau = RC = \\rho\\varepsilon_0 k$; the steady state current through the battery and the maximum charge on the capacitor then follow from the parallel $R$–$C$ picture.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "A real dielectric leaks, so a charged capacitor slowly discharges through its own dielectric. Slice the region between the conductors into thin layers between two nearby equipotentials: each layer has an elemental resistance $dR = \\rho\\,dl/A$ and an elemental capacitance, and combining them from one conductor to the other, the geometry cancels — for a capacitor of arbitrary shape the time constant is $\\tau = \\rho\\varepsilon_0 k = \\rho\\varepsilon$, set only by the medium filling it.",
+     "marks": [
+      "geometry cancels",
+      "$\\tau = \\rho\\varepsilon_0 k = \\rho\\varepsilon$"
+     ],
+     "page": 16,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p16_1.png",
+       "alt": "Notes diagram — The Leaky Capacitor",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.16",
+       "page": 16
+      }
+     ]
+    },
+    {
+     "text": "Equivalently, a dielectric-filled capacitor held at voltage $V$ passes a steady leakage current $I = \\frac{V}{\\rho}\\cdot\\frac{C}{\\varepsilon_0 k}$ — it behaves like an ideal capacitor in parallel with a resistance $R = \\rho\\varepsilon_0 k/C$, which is exactly why its self-discharge time constant $RC$ comes out as $\\rho\\varepsilon_0 k$.",
+     "marks": [
+      "leakage current"
+     ],
+     "page": 15
+    },
+    {
+     "text": "The concentric spherical leaky capacitor shows the same cancellation at work: with $C = \\frac{4\\pi\\epsilon_0 k\\,ab}{b-a}$ and the resistance between the shells $R = \\frac{\\rho(b-a)}{4\\pi ab}$, the time constant is again $\\tau = RC = \\rho\\varepsilon_0 k$; the steady state current through the battery and the maximum charge on the capacitor then follow from the parallel $R$–$C$ picture.",
+     "marks": [
+      "$\\tau = RC = \\rho\\varepsilon_0 k$",
+      "steady state current"
+     ],
+     "page": 24
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "The self-discharge time of a leaky capacitor does not depend on its size or shape at all — only on the filling medium's $\\rho$ and $k$."
+   ],
+   "subject": "Physics",
+   "topic": "The Leaky Capacitor",
+   "title": "A leaky capacitor discharges through itself, on a clock set only by its dielectric",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Special RC Situations": {
+   "chapter": "RC Circuits",
+   "covered": true,
+   "given": "Physics · RC Circuits",
+   "find": "Many capacitors, square waves, and zero-resistance shortcuts",
+   "sources": [
+    {
+     "n": 1,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 2,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 3,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 4,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/26.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The transient response of RC circuits with an arbitrary number of capacitors in arbitrary configurations can lead to complicated systems of simultaneous linear differential equations, which is beyond the scope of JEE; the notes still give a general procedure for one such problem. The tool is the differential operator $D$ (differentiation with respect to time), which in many ways behaves just like an algebraic variable: equations can be operated upon by suitable differential polynomials to eliminate variables and obtain a differential equation in a single variable, whose characteristic equation is solved exactly as for damped oscillations.",
+     "source": 1
+    },
+    {
+     "text": "For an RC circuit subjected to a square-tooth wave EMF, the initial response is not periodic; however, after a long time the potential difference across the capacitor becomes periodic, oscillating between a maximum value $V_{max}$ and a minimum value $V_{min}$. In the steady state, discharging from $V_{max}$ for one half-period reaches $V_{min}$, and charging back (breaking the capacitor into a battery plus an empty capacitor) for the next half-period returns to $V_{max}$ — these two relations fix both values. The current periodically reverses direction, and the area under the forward current graph equals the area under the reverse.",
+     "source": 3
+    },
+    {
+     "text": "For finite potential differences, any path with some finite resistance will have a finite charge flow rate — a finite charge cannot suddenly flow through it. However, for zero-resistance paths a sudden flow of charge is possible: if the capacitors can be charged without charge passing through any resistor, then immediately after closing the switch the capacitors will get charged as if they were in series. After this instant, the slow charge flow through the resistors is worked out by forming the differential equations, treating the resistors as open circuits when finding the charges at $t = 0^+$.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "The transient response of RC circuits with an arbitrary number of capacitors in arbitrary configurations can lead to complicated systems of simultaneous linear differential equations, which is beyond the scope of JEE; the notes still give a general procedure for one such problem. The tool is the differential operator $D$ (differentiation with respect to time), which in many ways behaves just like an algebraic variable: equations can be operated upon by suitable differential polynomials to eliminate variables and obtain a differential equation in a single variable, whose characteristic equation is solved exactly as for damped oscillations.",
+     "marks": [
+      "beyond the scope of JEE",
+      "differential operator"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p19_1.png",
+       "alt": "Notes diagram — Special RC Situations",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    },
+    {
+     "text": "For an RC circuit subjected to a square-tooth wave EMF, the initial response is not periodic; however, after a long time the potential difference across the capacitor becomes periodic, oscillating between a maximum value $V_{max}$ and a minimum value $V_{min}$. In the steady state, discharging from $V_{max}$ for one half-period reaches $V_{min}$, and charging back (breaking the capacitor into a battery plus an empty capacitor) for the next half-period returns to $V_{max}$ — these two relations fix both values. The current periodically reverses direction, and the area under the forward current graph equals the area under the reverse.",
+     "marks": [
+      "becomes periodic",
+      "oscillating between a maximum value"
+     ],
+     "page": 24
+    },
+    {
+     "text": "For finite potential differences, any path with some finite resistance will have a finite charge flow rate — a finite charge cannot suddenly flow through it. However, for zero-resistance paths a sudden flow of charge is possible: if the capacitors can be charged without charge passing through any resistor, then immediately after closing the switch the capacitors will get charged as if they were in series. After this instant, the slow charge flow through the resistors is worked out by forming the differential equations, treating the resistors as open circuits when finding the charges at $t = 0^+$.",
+     "marks": [
+      "sudden flow of charge is possible",
+      "as if they were in series"
+     ],
+     "page": 26,
+     "figures": [
+      {
+       "src": "/diagrams/52_RC_CIRCUITS_NOTES_T24J1_min/p26_1.png",
+       "alt": "Notes diagram — Special RC Situations",
+       "title": "52 RC CIRCUITS NOTES T24J1-min.pdf · p.26",
+       "page": 26
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Total charge flown through a resistor until steady state is reached",
+     "move": "Write KVL with branch currents, then integrate: the integrals of the capacitor-branch currents are the final capacitor charges, known beforehand — no differential equation needed.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "Through a zero-resistance path charge can flow suddenly: on switching, such capacitors charge instantly as if in series, and only then does the slow RC flow begin."
+   ],
+   "subject": "Physics",
+   "topic": "Special RC Situations",
+   "title": "Many capacitors, square waves, and zero-resistance shortcuts",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

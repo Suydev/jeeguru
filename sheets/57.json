@@ -1,0 +1,2987 @@
+{
+ "chapter": {
+  "chapter": "Inductance",
+  "covered": true,
+  "given": "Physics · Inductance",
+  "find": "Inductance, LR Transients and LC Oscillations",
+  "sources": [
+   {
+    "n": 1,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 6,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/9.png"
+   },
+   {
+    "n": 7,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 8,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 9,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 10,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 11,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/17.png"
+   },
+   {
+    "n": 12,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/22.png"
+   },
+   {
+    "n": 13,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/23.png"
+   },
+   {
+    "n": 14,
+    "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+    "page": 26,
+    "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/26.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\varepsilon = -L\\frac{di}{dt}",
+    "label": "Self-induced EMF",
+    "source": 1
+   },
+   {
+    "tex": "L = \\frac{N\\phi}{i}",
+    "label": "Inductance as flux linkage per unit current",
+    "source": 1
+   },
+   {
+    "tex": "L = \\frac{\\mu_0 N^2 A}{l}",
+    "label": "Long solenoid (air core); replace $\\mu_0$ by $\\mu$ for a filled core",
+    "source": 2
+   },
+   {
+    "tex": "U = \\frac{1}{2}Li^2",
+    "label": "Energy stored in an inductor",
+    "source": 3
+   },
+   {
+    "tex": "u = \\frac{B^2}{2\\mu_0}",
+    "label": "Magnetic energy density, valid everywhere in free space",
+    "source": 4
+   },
+   {
+    "tex": "i = i(t_0) + \\frac{1}{L}\\int_{t_0}^{t} V\\,dt",
+    "label": "Current through an inductor by integrating its voltage",
+    "source": 4
+   },
+   {
+    "tex": "i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}, \\quad \\tau = \\frac{L}{R}",
+    "label": "Universal LR growth/decay current",
+    "source": 6
+   },
+   {
+    "tex": "\\omega = \\frac{1}{\\sqrt{LC}}",
+    "label": "LC oscillation angular frequency",
+    "source": 10
+   },
+   {
+    "tex": "\\frac{Q_{\\max}^2}{2C} = \\frac{1}{2}LI_{\\max}^2",
+    "label": "LC energy conservation: peak charge energy equals peak current energy",
+    "source": 11
+   },
+   {
+    "tex": "M_{21} = \\frac{\\phi_{21}}{i_1} = M_{12} = \\frac{\\phi_{12}}{i_2} = M",
+    "label": "Mutual inductance and reciprocity",
+    "source": 14
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "L",
+    "meaning": "self inductance"
+   },
+   {
+    "symbol": "i",
+    "meaning": "current through the coil"
+   },
+   {
+    "symbol": "N",
+    "meaning": "number of turns"
+   },
+   {
+    "symbol": "\\phi",
+    "meaning": "flux through one turn"
+   },
+   {
+    "symbol": "A",
+    "meaning": "cross-section area"
+   },
+   {
+    "symbol": "l",
+    "meaning": "solenoid length"
+   },
+   {
+    "symbol": "u",
+    "meaning": "energy per unit volume"
+   },
+   {
+    "symbol": "V",
+    "meaning": "voltage across the inductor"
+   },
+   {
+    "symbol": "i_0",
+    "meaning": "initial current"
+   },
+   {
+    "symbol": "i_\\infty",
+    "meaning": "steady-state current"
+   },
+   {
+    "symbol": "\\phi_{21}",
+    "meaning": "flux linkage in coil 2 due to current in coil 1"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "A coil carrying current makes flux through itself; changing that current induces an EMF in the same coil — self induction. $L$ is flux linkage per unit current, and the EMF is $\\varepsilon = -L\\,di/dt$, the minus sign being Lenz's law.",
+    "source": 1
+   },
+   {
+    "text": "In loop law, replace an inductor by a battery of EMF $L\\,di/dt$ against the current. Its current cannot change suddenly — an abrupt jump would need infinite EMF — so at $t=0$ it behaves as an open circuit and in steady state as a short circuit.",
+    "source": 3
+   },
+   {
+    "text": "Every LR transient, growth or decay, obeys one formula: $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$ with $\\tau = L/R$. For a network, first Thevenin-reduce everything the inductor sees, then work backwards to the original circuit.",
+    "source": 6
+   },
+   {
+    "text": "An LC circuit is SHM in charge: $\\ddot q = -q/LC$, $\\omega = 1/\\sqrt{LC}$. Energy swaps between $q^2/2C$ (electric, like potential energy) and $\\tfrac12 Li^2$ (magnetic, like kinetic energy); their sum stays constant, and $q$ and $i$ are $90^\\circ$ out of phase.",
+    "source": 10
+   },
+   {
+    "text": "Mutual inductance is flux linkage in one coil per unit current in the other, and it is reciprocal: $M_{21} = M_{12} = M$. Its sign is a convention set by the assumed current directions — self and mutual fields in the same direction give $M$ positive; the dot convention removes the ambiguity.",
+    "source": 14
+   }
+  ],
+  "core": [
+   {
+    "text": "A coil carrying current makes flux through itself; changing that current induces an EMF in the same coil — self induction. $L$ is flux linkage per unit current, and the EMF is $\\varepsilon = -L\\,di/dt$, the minus sign being Lenz's law.",
+    "marks": [
+     "flux linkage per unit current",
+     "Lenz's law"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Self and Mutual Inductance",
+      "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "In loop law, replace an inductor by a battery of EMF $L\\,di/dt$ against the current. Its current cannot change suddenly — an abrupt jump would need infinite EMF — so at $t=0$ it behaves as an open circuit and in steady state as a short circuit.",
+    "marks": [
+     "cannot change suddenly",
+     "open circuit"
+    ],
+    "page": 3
+   },
+   {
+    "text": "Every LR transient, growth or decay, obeys one formula: $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$ with $\\tau = L/R$. For a network, first Thevenin-reduce everything the inductor sees, then work backwards to the original circuit.",
+    "marks": [
+     "one formula",
+     "Thevenin-reduce"
+    ],
+    "page": 9
+   },
+   {
+    "text": "An LC circuit is SHM in charge: $\\ddot q = -q/LC$, $\\omega = 1/\\sqrt{LC}$. Energy swaps between $q^2/2C$ (electric, like potential energy) and $\\tfrac12 Li^2$ (magnetic, like kinetic energy); their sum stays constant, and $q$ and $i$ are $90^\\circ$ out of phase.",
+    "marks": [
+     "SHM in charge",
+     "sum stays constant"
+    ],
+    "page": 16
+   },
+   {
+    "text": "Mutual inductance is flux linkage in one coil per unit current in the other, and it is reciprocal: $M_{21} = M_{12} = M$. Its sign is a convention set by the assumed current directions — self and mutual fields in the same direction give $M$ positive; the dot convention removes the ambiguity.",
+    "marks": [
+     "reciprocal",
+     "dot convention"
+    ],
+    "page": 26,
+    "figures": [
+     {
+      "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p26_1.png",
+      "alt": "Notes diagram — Self and Mutual Inductance",
+      "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.26",
+      "page": 26
+     }
+    ]
+   }
+  ],
+  "callout": {
+   "lines": [
+    "$L \\to m$, $i \\to v$, flux $Li \\to mv$",
+    "Forced switching: $\\sum L_i \\Delta i_i = 0$, just like $\\sum m_i \\Delta v_i = 0$"
+   ],
+   "title": "Inelastic Collision Analogy"
+  },
+  "patterns": [
+   {
+    "pattern": "Inductance of a geometry (coaxial cable, double tapeline) is asked",
+    "move": "Find $B$, take flux through the cross-section perpendicular to the field lines, then $L = \\phi/I$; if field exists inside the conductor material, switch to energy: $U = \\int B^2/2\\mu_0\\,d\\forall$ and $L = 2U/I^2$.",
+    "page": 23
+   },
+   {
+    "pattern": "Parallel inductors with given initial currents and a total $i(t)$",
+    "move": "Divide only the change $\\Delta i$ between branches in the inverse ratio of inductances, then add each branch's initial current to get its final current.",
+    "page": 7
+   },
+   {
+    "pattern": "Switch closed/opened in a circuit with several resistors and batteries",
+    "move": "Thevenin-reduce the network facing the inductor to get $\\varepsilon_{th}$, $R_{th}$ and $\\tau$; write $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$, time-shifting the exponent if the clock did not start at the switching instant.",
+    "page": 11
+   },
+   {
+    "pattern": "Mixed R, C, L circuit under DC (steady) conditions",
+    "move": "Replace every capacitor by an open circuit and every inductor by a short circuit, solve the purely resistive circuit, then read off energies $\\tfrac12 CV^2$ and $\\tfrac12 Li^2$.",
+    "page": 13
+   },
+   {
+    "pattern": "Switching suddenly forces two inductors into series with different currents",
+    "move": "Neither current can stay; both jump to a common value fixed by flux conservation $\\sum L_i \\Delta i_i = 0$ about the loop — the inelastic-collision rule.",
+    "page": 14
+   },
+   {
+    "pattern": "Perfectly conducting (superconducting) loop is rotated, or the external field is switched off",
+    "move": "Net EMF in a perfectly conducting loop is zero, so total flux through it never changes: set $Li$ equal to the lost external flux and solve for the induced current.",
+    "page": 22
+   }
+  ],
+  "remember": [
+   "In parallel, currents themselves do not divide in the inverse ratio of inductances — only the changes in currents do; forgetting the initial currents is the standard error.",
+   "With non-zero initial current, heat rate is $(i_0 + x)^2R$ for the additional current $x$, not $x^2R$.",
+   "The sign of $M$ is not absolute: flip the assumed direction of one current and the sign flips; in circuit diagrams use the dots, where $M$ is always taken positive.",
+   "Do not use $-\\vec m \\cdot \\vec B$ as potential energy when the magnetic moment itself changes during the process — it is valid only for constant $\\vec m$.",
+   "In steady state an inductor is a short circuit and a capacitor an open circuit; immediately after switching, the reverse picture holds for the inductor's current, which stays at its old value."
+  ],
+  "subject": "Physics",
+  "topic": "Self and Mutual Inductance",
+  "title": "Inductance, LR Transients and LC Oscillations",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Self Inductance and the Energy of an Inductor",
+    "title": "Flux linkage per unit current — and a circuit element that refuses sudden change",
+    "counts": {
+     "core": 8,
+     "formulas": 8,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 45
+   },
+   {
+    "name": "LR Growth and Decay Circuits",
+    "title": "One universal exponential — find i₀, i∞ and τ and the transient is done",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 45
+   },
+   {
+    "name": "Abrupt Switching, Flux Conservation and the Inductor Slider",
+    "title": "When currents are forced to jump, flux linkage plays the role of momentum",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 1
+    },
+    "pyqCount": 45
+   },
+   {
+    "name": "LC Oscillations",
+    "title": "Charge and current trade energy like position and velocity in SHM",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 45
+   },
+   {
+    "name": "Finding the Inductance of a Geometry",
+    "title": "Flux per unit current — or, when flux is ambiguous, energy per unit current squared",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 45
+   },
+   {
+    "name": "Mutual Inductance and Coupled Coils",
+    "title": "One M both ways — its sign is a convention, its size is capped by √(L₁L₂)",
+    "counts": {
+     "core": 6,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 45
+   }
+  ]
+ },
+ "topics": {
+  "Self Inductance and the Energy of an Inductor": {
+   "chapter": "Inductance",
+   "covered": true,
+   "given": "Physics · Inductance",
+   "find": "Flux linkage per unit current — and a circuit element that refuses sudden change",
+   "sources": [
+    {
+     "n": 1,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 6,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/7.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\varepsilon = -L\\frac{di}{dt}",
+     "label": "Self-induced EMF",
+     "source": 1
+    },
+    {
+     "tex": "L = \\frac{N\\phi}{i}",
+     "label": "Inductance as flux linkage per unit current",
+     "source": 1
+    },
+    {
+     "tex": "L = \\frac{\\mu_0 N^2 A}{l}",
+     "label": "Long solenoid (air core); replace μ₀ by μ for a filled core",
+     "source": 2
+    },
+    {
+     "tex": "U = \\frac{1}{2}Li^2",
+     "label": "Energy stored in an inductor",
+     "source": 3
+    },
+    {
+     "tex": "u = \\frac{B^2}{2\\mu_0}",
+     "label": "Magnetic energy density, valid everywhere in free space",
+     "source": 4
+    },
+    {
+     "tex": "i = i(t_0) + \\frac{1}{L}\\int_{t_0}^{t} V\\,dt",
+     "label": "Current through an inductor by integrating its voltage",
+     "source": 4
+    },
+    {
+     "tex": "L_{eq} = L_1 + L_2 + \\dots",
+     "label": "Inductors in series",
+     "source": 5
+    },
+    {
+     "tex": "\\frac{1}{L_{eq}} = \\frac{1}{L_1} + \\frac{1}{L_2} + \\dots",
+     "label": "Inductors in parallel",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "L",
+     "meaning": "self inductance"
+    },
+    {
+     "symbol": "i",
+     "meaning": "current through the coil"
+    },
+    {
+     "symbol": "N",
+     "meaning": "number of turns"
+    },
+    {
+     "symbol": "\\phi",
+     "meaning": "flux through one turn"
+    },
+    {
+     "symbol": "A",
+     "meaning": "cross-section area"
+    },
+    {
+     "symbol": "l",
+     "meaning": "solenoid length"
+    },
+    {
+     "symbol": "u",
+     "meaning": "energy per unit volume"
+    },
+    {
+     "symbol": "V",
+     "meaning": "voltage across the inductor"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A coil carrying current makes flux through itself; changing that current induces an EMF in the same coil — self induction. $L$ is flux linkage per unit current, $L = N\\phi/i$, and the EMF is $\\varepsilon = -L\\,di/dt$, the minus sign being Lenz's law: if the current is increasing, the induced EMF opposes it. The SI unit of inductance is the henry.",
+     "source": 1
+    },
+    {
+     "text": "For a long air-core solenoid, $B = \\mu_0 n i$ gives flux $\\mu_0 n i A$ per turn and total linkage $N$ times that, so $L = \\mu_0 N^2 A/l$. If the solenoid is filled with a material of permeability $\\mu$, replace $\\mu_0$ by $\\mu$. Inductors are also called coils or chokes.",
+     "source": 2
+    },
+    {
+     "text": "For applying the loop law, replace an inductor by a battery of EMF $L\\,di/dt$ placed against the current — it does not matter whether the current is increasing or decreasing. An ideal inductor has zero resistance, so the EMF and the potential difference across it are exactly equal and the net electric field inside it is always zero.",
+     "source": 2
+    },
+    {
+     "text": "An inductor's current cannot change suddenly under normal circumstances — an abrupt jump would need infinite EMF. So at the instant of switching it behaves as an open circuit (holding its old current), and in steady state as a short circuit.",
+     "source": 3
+    },
+    {
+     "text": "The work done by the battery against the self-induced EMF is stored, not dissipated: multiplying the loop equation by $i$ shows the battery's power $Li\\,di/dt$ going entirely into storage, giving $U = \\frac{1}{2}Li^2$. Unlike a resistor, an inductor dissipates no heat.",
+     "source": 3
+    },
+    {
+     "text": "Dividing a solenoid's stored energy by its volume gives the magnetic energy density $u = B^2/2\\mu_0$. Although derived from the special case of a solenoid, this expression is valid everywhere in free space — the exact magnetic analogue of the electric energy density.",
+     "source": 4
+    },
+    {
+     "text": "Because the voltage across an inductor is $L\\,di/dt$, the current is recovered by integrating the voltage: $i = i(t_0) + \\frac{1}{L}\\int_{t_0}^{t} V\\,dt$. The inductor remembers its history through the accumulated volt-seconds.",
+     "source": 4
+    },
+    {
+     "text": "Inductors combine like resistors for EMF purposes: in series the EMFs add, so $L_{eq} = L_1 + L_2 + \\dots$; in parallel the reciprocals add. But in parallel it is the changes in currents that divide in the inverse ratio of the inductances — the currents themselves do so only when the initial currents are zero. In a loop of pure inductors the loop law becomes $\\sum L_i\\,di_i = 0$ bookkeeping on the changes.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "A coil carrying current makes flux through itself; changing that current induces an EMF in the same coil — self induction. $L$ is flux linkage per unit current, $L = N\\phi/i$, and the EMF is $\\varepsilon = -L\\,di/dt$, the minus sign being Lenz's law: if the current is increasing, the induced EMF opposes it. The SI unit of inductance is the henry.",
+     "marks": [
+      "flux linkage per unit current",
+      "Lenz's law"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Self Inductance and the Energy of an Inductor",
+       "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "For a long air-core solenoid, $B = \\mu_0 n i$ gives flux $\\mu_0 n i A$ per turn and total linkage $N$ times that, so $L = \\mu_0 N^2 A/l$. If the solenoid is filled with a material of permeability $\\mu$, replace $\\mu_0$ by $\\mu$. Inductors are also called coils or chokes.",
+     "marks": [
+      "$L = \\mu_0 N^2 A/l$"
+     ],
+     "page": 2
+    },
+    {
+     "text": "For applying the loop law, replace an inductor by a battery of EMF $L\\,di/dt$ placed against the current — it does not matter whether the current is increasing or decreasing. An ideal inductor has zero resistance, so the EMF and the potential difference across it are exactly equal and the net electric field inside it is always zero.",
+     "marks": [
+      "battery of EMF",
+      "net electric field inside it is always zero"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Self Inductance and the Energy of an Inductor",
+       "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "An inductor's current cannot change suddenly under normal circumstances — an abrupt jump would need infinite EMF. So at the instant of switching it behaves as an open circuit (holding its old current), and in steady state as a short circuit.",
+     "marks": [
+      "cannot change suddenly",
+      "open circuit",
+      "short circuit"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The work done by the battery against the self-induced EMF is stored, not dissipated: multiplying the loop equation by $i$ shows the battery's power $Li\\,di/dt$ going entirely into storage, giving $U = \\frac{1}{2}Li^2$. Unlike a resistor, an inductor dissipates no heat.",
+     "marks": [
+      "stored, not dissipated",
+      "$U = \\frac{1}{2}Li^2$"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Dividing a solenoid's stored energy by its volume gives the magnetic energy density $u = B^2/2\\mu_0$. Although derived from the special case of a solenoid, this expression is valid everywhere in free space — the exact magnetic analogue of the electric energy density.",
+     "marks": [
+      "magnetic energy density",
+      "valid everywhere in free space"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Because the voltage across an inductor is $L\\,di/dt$, the current is recovered by integrating the voltage: $i = i(t_0) + \\frac{1}{L}\\int_{t_0}^{t} V\\,dt$. The inductor remembers its history through the accumulated volt-seconds.",
+     "marks": [
+      "integrating the voltage"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Inductors combine like resistors for EMF purposes: in series the EMFs add, so $L_{eq} = L_1 + L_2 + \\dots$; in parallel the reciprocals add. But in parallel it is the changes in currents that divide in the inverse ratio of the inductances — the currents themselves do so only when the initial currents are zero. In a loop of pure inductors the loop law becomes $\\sum L_i\\,di_i = 0$ bookkeeping on the changes.",
+     "marks": [
+      "changes in currents",
+      "inverse ratio of the inductances"
+     ],
+     "page": 5
+    }
+   ],
+   "callout": {
+    "title": "The Inductor's Two Faces",
+    "lines": [
+     "Just after switching: open circuit — current frozen at its old value",
+     "In DC steady state: short circuit — no EMF, no drop",
+     "In the loop law: a battery of L di/dt against the current"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Parallel inductors with given initial currents and a total i(t)",
+     "move": "Divide only the change Δi between branches in the inverse ratio of inductances, then add each branch's initial current to get its final current.",
+     "page": 7
+    }
+   ],
+   "remember": [
+    "In parallel, currents themselves do not divide in the inverse ratio of inductances — only the changes in currents do; forgetting the initial currents is the standard error."
+   ],
+   "subject": "Physics",
+   "topic": "Self Inductance and the Energy of an Inductor",
+   "title": "Flux linkage per unit current — and a circuit element that refuses sudden change",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "57 INDUCTANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Inductance (Self and Mutual)",
+   "pyqs": [
+    {
+     "qid": "mnrrb7o9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9v6guz",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qkyxgd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn3xq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc48f9n",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6wdsx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4ron",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25n4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb295dx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr34jcr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldso1b5o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwsbfqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30yif9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyv190",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58d0pwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hwz9j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5algfye",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dytqj5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntzhym",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktabt77x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth3zfh0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3LTmhImqV9RuPxxjym1kmlw2i3l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "KF0GnfKYFRM3Y3VAPq1klrngqo0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIPKfRYQ1294ZL58rE1klryvhcd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "NknRVqUByBLy28sx3f1klgw52nt",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZOxrrAmB8tJWYzEw3Z7k9k2k5intpa5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qdJckTjSX35vhgIGYf7k9k2k5hh31x9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BkNuOWmJDOUd60izfKnnE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "G6knEI7jVv54jc1vhHZlm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "GX3irRDIdEDhrTOQ00kKh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IcSQGRlXSXy4MRyzYODvD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cBSvlyrMPPjhU4YyaaDFY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yCabWsK3vTgWABXLGzecc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gxhMjY0G2z2Ydjhs",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz17lg67",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "3vZjqnMh8d7OkCEtKaCgm",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "CX6LIM0VU4LtyGCLbz1klf0ythz",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "S0fuvXEuwhccTDHDQF1klf1q3si",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "irnszdUGj0LIsKov",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l227lmji",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "integer"
+    },
+    {
+     "qid": "n9Ju0KjDnGigKZZU",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "yhQHBFLrc6kZBeGI",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKfHsKpQPKa8APcC",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "vfWyqHhFmRrnwIx4",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtUSKBr9A2PaZ8iQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "LR Growth and Decay Circuits": {
+   "chapter": "Inductance",
+   "covered": true,
+   "given": "Physics · Inductance",
+   "find": "One universal exponential — find i₀, i∞ and τ and the transient is done",
+   "sources": [
+    {
+     "n": 1,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 2,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 3,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 4,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 5,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/13.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}, \\quad \\tau = \\frac{L}{R}",
+     "label": "Universal LR growth/decay current",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "i_0",
+     "meaning": "initial current"
+    },
+    {
+     "symbol": "i_\\infty",
+     "meaning": "steady-state current"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "In a series LR growth circuit the loop law gives $i = \\frac{\\varepsilon}{R}(1 - e^{-t/\\tau})$ with $\\tau = L/R$. The time constant has a direct geometric meaning: if the current kept growing at its initial rate, it would reach its full steady value in exactly one time constant — the tangent at $t = 0$ meets $i_\\infty$ at $t = \\tau$.",
+     "source": 1
+    },
+    {
+     "text": "Every LR transient, growth or decay, obeys one formula: $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$ with $\\tau = L/R$. For a network, first Thevenin-reduce everything the inductor sees, then work backwards to the original circuit.",
+     "source": 2
+    },
+    {
+     "text": "With a non-zero initial current, work with the additional current $x$ flowing on top of $i_0$: a resistor carrying $i_0$ can be split, for the calculation, into a battery $i_0R$ plus a resistor with zero initial current, the additional current found, and the two superposed. But the rate of heat generation is $(i_0 + x)^2R$, not $x^2R$ — superposition applies to currents, not to powers.",
+     "source": 2
+    },
+    {
+     "text": "In an R–L decay circuit (inductor discharging through a resistor) the current falls exponentially, $i = i_0 e^{-t/\\tau}$; the tangent at the start would take it to zero in one time constant $\\tau = L/R$ had it decayed at the initial rate throughout.",
+     "source": 3
+    },
+    {
+     "text": "Steady-state (DC) rules for the basic elements: a capacitor behaves like an open circuit and an inductor like a short circuit. Immediately after a circuit is started, the picture reverses in spirit — a capacitor behaves like a short circuit (uncharged) and an inductor like an open circuit (current not yet built up).",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "In a series LR growth circuit the loop law gives $i = \\frac{\\varepsilon}{R}(1 - e^{-t/\\tau})$ with $\\tau = L/R$. The time constant has a direct geometric meaning: if the current kept growing at its initial rate, it would reach its full steady value in exactly one time constant — the tangent at $t = 0$ meets $i_\\infty$ at $t = \\tau$.",
+     "marks": [
+      "time constant",
+      "tangent at $t = 0$"
+     ],
+     "page": 8
+    },
+    {
+     "text": "Every LR transient, growth or decay, obeys one formula: $i = i_\\infty + (i_0 - i_\\infty)e^{-t/\\tau}$ with $\\tau = L/R$. For a network, first Thevenin-reduce everything the inductor sees, then work backwards to the original circuit.",
+     "marks": [
+      "one formula",
+      "Thevenin-reduce"
+     ],
+     "page": 9
+    },
+    {
+     "text": "With a non-zero initial current, work with the additional current $x$ flowing on top of $i_0$: a resistor carrying $i_0$ can be split, for the calculation, into a battery $i_0R$ plus a resistor with zero initial current, the additional current found, and the two superposed. But the rate of heat generation is $(i_0 + x)^2R$, not $x^2R$ — superposition applies to currents, not to powers.",
+     "marks": [
+      "additional current",
+      "not $x^2R$"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p9_1.png",
+       "alt": "Notes diagram — LR Growth and Decay Circuits",
+       "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    },
+    {
+     "text": "In an R–L decay circuit (inductor discharging through a resistor) the current falls exponentially, $i = i_0 e^{-t/\\tau}$; the tangent at the start would take it to zero in one time constant $\\tau = L/R$ had it decayed at the initial rate throughout.",
+     "marks": [
+      "falls exponentially"
+     ],
+     "page": 11
+    },
+    {
+     "text": "Steady-state (DC) rules for the basic elements: a capacitor behaves like an open circuit and an inductor like a short circuit. Immediately after a circuit is started, the picture reverses in spirit — a capacitor behaves like a short circuit (uncharged) and an inductor like an open circuit (current not yet built up).",
+     "marks": [
+      "Steady-state (DC) rules",
+      "open circuit",
+      "short circuit"
+     ],
+     "page": 12,
+     "figures": [
+      {
+       "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p12_1.png",
+       "alt": "Notes diagram — LR Growth and Decay Circuits",
+       "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.12",
+       "page": 12
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "The Universal LR Formula",
+    "lines": [
+     "i = i∞ + (i₀ − i∞) e^(−t/τ), τ = L/R",
+     "i₀: current the inductor refuses to change at switching",
+     "i∞: current with the inductor replaced by a short",
+     "Networks: Thevenin-reduce what the inductor sees first"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Switch closed/opened in a circuit with several resistors and batteries",
+     "move": "Thevenin-reduce the network facing the inductor to get ε_th, R_th and τ; write i = i∞ + (i₀ − i∞)e^(−t/τ), time-shifting the exponent if the clock did not start at the switching instant.",
+     "page": 11
+    },
+    {
+     "pattern": "Mixed R, C, L circuit under DC (steady) conditions",
+     "move": "Replace every capacitor by an open circuit and every inductor by a short circuit, solve the purely resistive circuit, then read off energies ½CV² and ½Li².",
+     "page": 13
+    }
+   ],
+   "remember": [
+    "With non-zero initial current, heat rate is (i₀ + x)²R for the additional current x, not x²R.",
+    "In steady state an inductor is a short circuit and a capacitor an open circuit; immediately after switching, the reverse picture holds for the inductor's current, which stays at its old value."
+   ],
+   "subject": "Physics",
+   "topic": "LR Growth and Decay Circuits",
+   "title": "One universal exponential — find i₀, i∞ and τ and the transient is done",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "57 INDUCTANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Inductance (Self and Mutual)",
+   "pyqs": [
+    {
+     "qid": "mnrrb7o9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9v6guz",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qkyxgd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn3xq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc48f9n",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6wdsx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4ron",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25n4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb295dx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr34jcr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldso1b5o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwsbfqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30yif9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyv190",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58d0pwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hwz9j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5algfye",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dytqj5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntzhym",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktabt77x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth3zfh0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3LTmhImqV9RuPxxjym1kmlw2i3l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "KF0GnfKYFRM3Y3VAPq1klrngqo0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIPKfRYQ1294ZL58rE1klryvhcd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "NknRVqUByBLy28sx3f1klgw52nt",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZOxrrAmB8tJWYzEw3Z7k9k2k5intpa5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qdJckTjSX35vhgIGYf7k9k2k5hh31x9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BkNuOWmJDOUd60izfKnnE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "G6knEI7jVv54jc1vhHZlm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "GX3irRDIdEDhrTOQ00kKh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IcSQGRlXSXy4MRyzYODvD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cBSvlyrMPPjhU4YyaaDFY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yCabWsK3vTgWABXLGzecc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gxhMjY0G2z2Ydjhs",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz17lg67",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "3vZjqnMh8d7OkCEtKaCgm",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "CX6LIM0VU4LtyGCLbz1klf0ythz",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "S0fuvXEuwhccTDHDQF1klf1q3si",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "irnszdUGj0LIsKov",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l227lmji",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "integer"
+    },
+    {
+     "qid": "n9Ju0KjDnGigKZZU",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "yhQHBFLrc6kZBeGI",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKfHsKpQPKa8APcC",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "vfWyqHhFmRrnwIx4",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtUSKBr9A2PaZ8iQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Abrupt Switching, Flux Conservation and the Inductor Slider": {
+   "chapter": "Inductance",
+   "covered": true,
+   "given": "Physics · Inductance",
+   "find": "When currents are forced to jump, flux linkage plays the role of momentum",
+   "sources": [
+    {
+     "n": 1,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 2,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 3,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 4,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/22.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\sum_i L_i \\Delta i_i = 0",
+     "label": "Forced switching: total flux linkage around the loop is conserved",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Suppose two inductors carrying different currents are suddenly connected in series. Neither wants to change its current, yet the series constraint forces a common current: both must develop infinite EMFs whose effects cancel around the loop. Integrating the loop law over the switching instant gives the conservation rule $\\sum L_i \\Delta i_i = 0$ — exactly like an inelastic collision, where the blocks develop infinite accelerations whose impulses cancel and $\\sum m_i \\Delta v_i = 0$.",
+     "source": 1
+    },
+    {
+     "text": "In an inductor-slider arrangement — a conducting slider on rails closed through an inductor, given an initial velocity — the loop law gives $i$ growing as the slider moves, and the magnetic force $ilB$ then decelerates it. Eliminating $i$ gives a simple-harmonic equation: in the absence of resistance the slider executes SHM, its velocity starting from an extreme position when released from rest.",
+     "source": 2
+    },
+    {
+     "text": "The net EMF in any perfectly conducting loop must be zero, since any finite EMF would lead to infinite current. Therefore the total flux through a perfectly conducting (superconducting) loop always remains constant: if the external field is switched off or the loop is rotated, a current is induced such that the self-inductance flux $Li$ exactly compensates the lost external flux.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Suppose two inductors carrying different currents are suddenly connected in series. Neither wants to change its current, yet the series constraint forces a common current: both must develop infinite EMFs whose effects cancel around the loop. Integrating the loop law over the switching instant gives the conservation rule $\\sum L_i \\Delta i_i = 0$ — exactly like an inelastic collision, where the blocks develop infinite accelerations whose impulses cancel and $\\sum m_i \\Delta v_i = 0$.",
+     "marks": [
+      "infinite EMFs",
+      "inelastic collision"
+     ],
+     "page": 13
+    },
+    {
+     "text": "In an inductor-slider arrangement — a conducting slider on rails closed through an inductor, given an initial velocity — the loop law gives $i$ growing as the slider moves, and the magnetic force $ilB$ then decelerates it. Eliminating $i$ gives a simple-harmonic equation: in the absence of resistance the slider executes SHM, its velocity starting from an extreme position when released from rest.",
+     "marks": [
+      "inductor-slider",
+      "simple-harmonic"
+     ],
+     "page": 14
+    },
+    {
+     "text": "The net EMF in any perfectly conducting loop must be zero, since any finite EMF would lead to infinite current. Therefore the total flux through a perfectly conducting (superconducting) loop always remains constant: if the external field is switched off or the loop is rotated, a current is induced such that the self-inductance flux $Li$ exactly compensates the lost external flux.",
+     "marks": [
+      "perfectly conducting loop",
+      "always remains constant"
+     ],
+     "page": 21
+    }
+   ],
+   "callout": {
+    "title": "Inelastic Collision Analogy",
+    "lines": [
+     "$L \\to m$, $i \\to v$, flux $Li \\to mv$",
+     "Forced switching: $\\sum L_i \\Delta i_i = 0$, just like $\\sum m_i \\Delta v_i = 0$"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Switching suddenly forces two inductors into series with different currents",
+     "move": "Neither current can stay; both jump to a common value fixed by flux conservation ΣLᵢΔiᵢ = 0 about the loop — the inelastic-collision rule.",
+     "page": 14
+    },
+    {
+     "pattern": "Perfectly conducting (superconducting) loop is rotated, or the external field is switched off",
+     "move": "Net EMF in a perfectly conducting loop is zero, so total flux through it never changes: set Li equal to the lost external flux and solve for the induced current.",
+     "page": 22
+    }
+   ],
+   "remember": [
+    "Do not use −m · B as potential energy when the magnetic moment itself changes during the process — it is valid only for constant m. Rotating a superconducting loop is exactly such a case: work must be computed from the torque with the changing current."
+   ],
+   "subject": "Physics",
+   "topic": "Abrupt Switching, Flux Conservation and the Inductor Slider",
+   "title": "When currents are forced to jump, flux linkage plays the role of momentum",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "57 INDUCTANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Inductance (Self and Mutual)",
+   "pyqs": [
+    {
+     "qid": "mnrrb7o9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9v6guz",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qkyxgd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn3xq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc48f9n",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6wdsx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4ron",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25n4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb295dx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr34jcr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldso1b5o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwsbfqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30yif9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyv190",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58d0pwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hwz9j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5algfye",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dytqj5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntzhym",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktabt77x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth3zfh0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3LTmhImqV9RuPxxjym1kmlw2i3l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "KF0GnfKYFRM3Y3VAPq1klrngqo0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIPKfRYQ1294ZL58rE1klryvhcd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "NknRVqUByBLy28sx3f1klgw52nt",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZOxrrAmB8tJWYzEw3Z7k9k2k5intpa5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qdJckTjSX35vhgIGYf7k9k2k5hh31x9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BkNuOWmJDOUd60izfKnnE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "G6knEI7jVv54jc1vhHZlm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "GX3irRDIdEDhrTOQ00kKh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IcSQGRlXSXy4MRyzYODvD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cBSvlyrMPPjhU4YyaaDFY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yCabWsK3vTgWABXLGzecc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gxhMjY0G2z2Ydjhs",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz17lg67",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "3vZjqnMh8d7OkCEtKaCgm",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "CX6LIM0VU4LtyGCLbz1klf0ythz",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "S0fuvXEuwhccTDHDQF1klf1q3si",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "irnszdUGj0LIsKov",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l227lmji",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "integer"
+    },
+    {
+     "qid": "n9Ju0KjDnGigKZZU",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "yhQHBFLrc6kZBeGI",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKfHsKpQPKa8APcC",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "vfWyqHhFmRrnwIx4",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtUSKBr9A2PaZ8iQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "LC Oscillations": {
+   "chapter": "Inductance",
+   "covered": true,
+   "given": "Physics · Inductance",
+   "find": "Charge and current trade energy like position and velocity in SHM",
+   "sources": [
+    {
+     "n": 1,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 2,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 3,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/19.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\omega = \\frac{1}{\\sqrt{LC}}",
+     "label": "LC oscillation angular frequency",
+     "source": 1
+    },
+    {
+     "tex": "\\frac{Q_{\\max}^2}{2C} = \\frac{1}{2}LI_{\\max}^2",
+     "label": "LC energy conservation: peak charge energy equals peak current energy",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "An LC circuit is SHM in charge: $\\ddot q = -q/LC$, $\\omega = 1/\\sqrt{LC}$. Energy swaps between $q^2/2C$ (electric, like potential energy) and $\\frac{1}{2}Li^2$ (magnetic, like kinetic energy); their sum stays constant, and $q$ and $i$ are $90^\\circ$ out of phase.",
+     "source": 1
+    },
+    {
+     "text": "The spring–mass analogy is exact: $L$ plays the role of mass, $1/C$ the role of spring constant, charge the role of displacement and current the role of velocity. Electric energy is the analogue of potential energy and magnetic energy of kinetic energy, which is why every SHM result transfers.",
+     "source": 2
+    },
+    {
+     "text": "The electric and magnetic energies are $180^\\circ$ out of phase with each other and each fluctuates with half the time period of the charge and current oscillations — twice per cycle each energy peaks — while their sum remains constant throughout.",
+     "source": 3
+    },
+    {
+     "text": "With a battery in series, the LC equation becomes oscillation about a shifted mean: the capacitor's charge oscillates about the mean charge $C\\varepsilon$, exactly as a spring–mass system oscillates about its gravity-shifted equilibrium. A pre-charged capacitor can be broken into a battery plus an empty capacitor, the oscillatory additional charge found, and the two superposed.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "An LC circuit is SHM in charge: $\\ddot q = -q/LC$, $\\omega = 1/\\sqrt{LC}$. Energy swaps between $q^2/2C$ (electric, like potential energy) and $\\frac{1}{2}Li^2$ (magnetic, like kinetic energy); their sum stays constant, and $q$ and $i$ are $90^\\circ$ out of phase.",
+     "marks": [
+      "SHM in charge",
+      "sum stays constant"
+     ],
+     "page": 16
+    },
+    {
+     "text": "The spring–mass analogy is exact: $L$ plays the role of mass, $1/C$ the role of spring constant, charge the role of displacement and current the role of velocity. Electric energy is the analogue of potential energy and magnetic energy of kinetic energy, which is why every SHM result transfers.",
+     "marks": [
+      "spring–mass analogy"
+     ],
+     "page": 17
+    },
+    {
+     "text": "The electric and magnetic energies are $180^\\circ$ out of phase with each other and each fluctuates with half the time period of the charge and current oscillations — twice per cycle each energy peaks — while their sum remains constant throughout.",
+     "marks": [
+      "half the time period"
+     ],
+     "page": 19
+    },
+    {
+     "text": "With a battery in series, the LC equation becomes oscillation about a shifted mean: the capacitor's charge oscillates about the mean charge $C\\varepsilon$, exactly as a spring–mass system oscillates about its gravity-shifted equilibrium. A pre-charged capacitor can be broken into a battery plus an empty capacitor, the oscillatory additional charge found, and the two superposed.",
+     "marks": [
+      "mean charge $C\\varepsilon$",
+      "additional charge"
+     ],
+     "page": 19,
+     "figures": [
+      {
+       "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p19_1.png",
+       "alt": "Notes diagram — LC Oscillations",
+       "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.19",
+       "page": 19
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "title": "LC ↔ Spring–Mass Dictionary",
+    "lines": [
+     "L ↔ mass m, 1/C ↔ spring constant k",
+     "q ↔ displacement, i ↔ velocity",
+     "q²/2C ↔ potential energy, ½Li² ↔ kinetic energy",
+     "ω = 1/√(LC) ↔ √(k/m)"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "LC circuit with given initial charge and initial current; extremes of q or i asked",
+     "move": "Skip the differential equation: use energy conservation — the total ½Li² + q²/2C is fixed, so maximum charge occurs at zero current and maximum current at zero charge.",
+     "page": 17
+    }
+   ],
+   "remember": [
+    "q and i are 90° out of phase; which one is said to 'lead' depends on the sign convention adopted for i (dq/dt versus −dq/dt) — fix the convention before answering."
+   ],
+   "subject": "Physics",
+   "topic": "LC Oscillations",
+   "title": "Charge and current trade energy like position and velocity in SHM",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "57 INDUCTANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Inductance (Self and Mutual)",
+   "pyqs": [
+    {
+     "qid": "mnrrb7o9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9v6guz",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qkyxgd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn3xq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc48f9n",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6wdsx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4ron",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25n4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb295dx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr34jcr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldso1b5o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwsbfqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30yif9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyv190",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58d0pwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hwz9j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5algfye",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dytqj5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntzhym",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktabt77x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth3zfh0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3LTmhImqV9RuPxxjym1kmlw2i3l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "KF0GnfKYFRM3Y3VAPq1klrngqo0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIPKfRYQ1294ZL58rE1klryvhcd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "NknRVqUByBLy28sx3f1klgw52nt",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZOxrrAmB8tJWYzEw3Z7k9k2k5intpa5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qdJckTjSX35vhgIGYf7k9k2k5hh31x9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BkNuOWmJDOUd60izfKnnE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "G6knEI7jVv54jc1vhHZlm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "GX3irRDIdEDhrTOQ00kKh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IcSQGRlXSXy4MRyzYODvD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cBSvlyrMPPjhU4YyaaDFY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yCabWsK3vTgWABXLGzecc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gxhMjY0G2z2Ydjhs",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz17lg67",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "3vZjqnMh8d7OkCEtKaCgm",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "CX6LIM0VU4LtyGCLbz1klf0ythz",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "S0fuvXEuwhccTDHDQF1klf1q3si",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "irnszdUGj0LIsKov",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l227lmji",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "integer"
+    },
+    {
+     "qid": "n9Ju0KjDnGigKZZU",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "yhQHBFLrc6kZBeGI",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKfHsKpQPKa8APcC",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "vfWyqHhFmRrnwIx4",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtUSKBr9A2PaZ8iQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Finding the Inductance of a Geometry": {
+   "chapter": "Inductance",
+   "covered": true,
+   "given": "Physics · Inductance",
+   "find": "Flux per unit current — or, when flux is ambiguous, energy per unit current squared",
+   "sources": [
+    {
+     "n": 1,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 2,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/24.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "L = \\frac{2U}{I^2}",
+     "label": "Inductance from the total stored magnetic energy",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "U",
+     "meaning": "total magnetic energy, $\\int B^2/2\\mu_0\\,dV$"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The standard route: find $B$ everywhere, take the flux through the cross-section perpendicular to the field lines, and divide by the current, $L = \\phi/I$. This works directly for thin-wire geometries such as the double tape line, where the field lives in the gap between the tapes.",
+     "source": 1
+    },
+    {
+     "text": "The flux route fails when magnetic field exists inside the material of the conductors themselves: there the 'loop' whose flux defines $L$ becomes ambiguous. The escape is energy — magnetic energy is unambiguous, $U = \\int \\frac{B^2}{2\\mu_0}\\,dV$ over all space, and $L = 2U/I^2$.",
+     "source": 2
+    },
+    {
+     "text": "For a coaxial cable the energy method is applied region by region: outside the cable $B = 0$; between the conductors $B = \\mu_0 I/2\\pi r$; inside the solid inner conductor $B$ grows with $r$ from the enclosed fraction of current. Each region's energy density is integrated over its annular volume and the pieces added before $L = 2U/I^2$ is taken per unit length.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "The standard route: find $B$ everywhere, take the flux through the cross-section perpendicular to the field lines, and divide by the current, $L = \\phi/I$. This works directly for thin-wire geometries such as the double tape line, where the field lives in the gap between the tapes.",
+     "marks": [
+      "perpendicular to the field lines"
+     ],
+     "page": 23
+    },
+    {
+     "text": "The flux route fails when magnetic field exists inside the material of the conductors themselves: there the 'loop' whose flux defines $L$ becomes ambiguous. The escape is energy — magnetic energy is unambiguous, $U = \\int \\frac{B^2}{2\\mu_0}\\,dV$ over all space, and $L = 2U/I^2$.",
+     "marks": [
+      "ambiguous",
+      "$L = 2U/I^2$"
+     ],
+     "page": 24,
+     "figures": [
+      {
+       "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p24_1.png",
+       "alt": "Notes diagram — Finding the Inductance of a Geometry",
+       "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.24",
+       "page": 24
+      }
+     ]
+    },
+    {
+     "text": "For a coaxial cable the energy method is applied region by region: outside the cable $B = 0$; between the conductors $B = \\mu_0 I/2\\pi r$; inside the solid inner conductor $B$ grows with $r$ from the enclosed fraction of current. Each region's energy density is integrated over its annular volume and the pieces added before $L = 2U/I^2$ is taken per unit length.",
+     "marks": [
+      "region by region",
+      "annular volume"
+     ],
+     "page": 24
+    }
+   ],
+   "callout": {
+    "title": "Two Routes to L",
+    "lines": [
+     "Field in empty space only: L = flux linkage / I",
+     "Field inside the conductor metal: L = 2U/I² with U = ∫ B²/2μ₀ dV",
+     "The energy route never has an ambiguous loop"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Inductance of a geometry (coaxial cable, double tapeline) is asked",
+     "move": "Find B, take flux through the cross-section perpendicular to the field lines, then L = φ/I; if field exists inside the conductor material, switch to energy: U = ∫ B²/2μ₀ dV and L = 2U/I².",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "Outside a coaxial cable B = 0, but the field inside the solid inner conductor still stores energy — and still counts towards L."
+   ],
+   "subject": "Physics",
+   "topic": "Finding the Inductance of a Geometry",
+   "title": "Flux per unit current — or, when flux is ambiguous, energy per unit current squared",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "57 INDUCTANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Inductance (Self and Mutual)",
+   "pyqs": [
+    {
+     "qid": "mnrrb7o9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9v6guz",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qkyxgd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn3xq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc48f9n",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6wdsx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4ron",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25n4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb295dx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr34jcr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldso1b5o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwsbfqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30yif9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyv190",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58d0pwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hwz9j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5algfye",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dytqj5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntzhym",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktabt77x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth3zfh0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3LTmhImqV9RuPxxjym1kmlw2i3l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "KF0GnfKYFRM3Y3VAPq1klrngqo0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIPKfRYQ1294ZL58rE1klryvhcd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "NknRVqUByBLy28sx3f1klgw52nt",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZOxrrAmB8tJWYzEw3Z7k9k2k5intpa5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qdJckTjSX35vhgIGYf7k9k2k5hh31x9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BkNuOWmJDOUd60izfKnnE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "G6knEI7jVv54jc1vhHZlm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "GX3irRDIdEDhrTOQ00kKh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IcSQGRlXSXy4MRyzYODvD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cBSvlyrMPPjhU4YyaaDFY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yCabWsK3vTgWABXLGzecc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gxhMjY0G2z2Ydjhs",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz17lg67",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "3vZjqnMh8d7OkCEtKaCgm",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "CX6LIM0VU4LtyGCLbz1klf0ythz",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "S0fuvXEuwhccTDHDQF1klf1q3si",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "irnszdUGj0LIsKov",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l227lmji",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "integer"
+    },
+    {
+     "qid": "n9Ju0KjDnGigKZZU",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "yhQHBFLrc6kZBeGI",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKfHsKpQPKa8APcC",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "vfWyqHhFmRrnwIx4",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtUSKBr9A2PaZ8iQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Mutual Inductance and Coupled Coils": {
+   "chapter": "Inductance",
+   "covered": true,
+   "given": "Physics · Inductance",
+   "find": "One M both ways — its sign is a convention, its size is capped by √(L₁L₂)",
+   "sources": [
+    {
+     "n": 1,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/26.png"
+    },
+    {
+     "n": 2,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/28.png"
+    },
+    {
+     "n": 3,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 4,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 5,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/31.png"
+    },
+    {
+     "n": 6,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/32.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "M_{21} = \\frac{\\phi_{21}}{i_1} = M_{12} = \\frac{\\phi_{12}}{i_2} = M",
+     "label": "Mutual inductance and reciprocity",
+     "source": 1
+    },
+    {
+     "tex": "L_{eq} = L_1 + L_2 \\pm 2M",
+     "label": "Coupled inductors in series: + aiding, − opposing",
+     "source": 3
+    },
+    {
+     "tex": "U = \\frac{1}{2}L_1 i_1^2 + \\frac{1}{2}L_2 i_2^2 + M i_1 i_2",
+     "label": "Energy stored in a pair of coupled inductors",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\phi_{21}",
+     "meaning": "flux linkage in coil 2 due to current in coil 1"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "When two coils are in close proximity, the flux caused by current in one links the other and induces a voltage in it — mutual induction. Mutual inductance is flux linkage in one coil per unit current in the other, and it is reciprocal: $M_{21} = M_{12} = M$. The EMF induced in a coil by the other's changing current is $\\varepsilon = -M\\,di/dt$.",
+     "source": 1
+    },
+    {
+     "text": "The sign of $M$ is set by convention: first assume positive senses for the two currents; if the flux due to the self current and the flux due to the other coil's current have the same sign (fields in the same direction) in a coil, $M$ is positive, and if the fields oppose, $M$ is negative. The very same pair of coils flips the sign of $M$ when the assumed direction of one current is flipped — the sign is not an absolute property of the coils.",
+     "source": 1
+    },
+    {
+     "text": "Because a 2D circuit symbol does not reveal the 3D winding sense, engineers use the dot convention: dots mark corresponding ends of the coupled coils, and when increasing current enters a dotted terminal, the other dotted terminal is the positive terminal of the induced EMF. In this convention $M$ is always taken positive and the ambiguity is removed.",
+     "source": 2
+    },
+    {
+     "text": "Coupled inductors in series give $L_{eq} = L_1 + L_2 \\pm 2M$ — plus for series aiding (mutual flux supporting the self flux), minus for series opposing. In parallel the equivalent inductance likewise shifts by the mutual term, with $M$ replaced by $-M$ when the mutual flux opposes.",
+     "source": 3
+    },
+    {
+     "text": "Effective inductance must always come out positive (Lenz's law), which forces $M \\le \\sqrt{L_1 L_2}$: the mutual inductance of two coils can never exceed the geometric mean of their self inductances. The ratio $k = M/\\sqrt{L_1 L_2}$ is the coupling coefficient; $k = 1$ when every field line of one coil also passes through the other.",
+     "source": 4
+    },
+    {
+     "text": "The energy of a coupled circuit is $U = \\frac{1}{2}L_1 i_1^2 + \\frac{1}{2}L_2 i_2^2 + M i_1 i_2$ — self energies plus an interaction energy. Building the same final state in the opposite order (coil 2 first, then coil 1) must store the same total energy, and comparing the two builds is exactly what proves reciprocity, $M_{21} = M_{12}$.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "When two coils are in close proximity, the flux caused by current in one links the other and induces a voltage in it — mutual induction. Mutual inductance is flux linkage in one coil per unit current in the other, and it is reciprocal: $M_{21} = M_{12} = M$. The EMF induced in a coil by the other's changing current is $\\varepsilon = -M\\,di/dt$.",
+     "marks": [
+      "reciprocal",
+      "flux linkage in one coil per unit current in the other"
+     ],
+     "page": 26
+    },
+    {
+     "text": "The sign of $M$ is set by convention: first assume positive senses for the two currents; if the flux due to the self current and the flux due to the other coil's current have the same sign (fields in the same direction) in a coil, $M$ is positive, and if the fields oppose, $M$ is negative. The very same pair of coils flips the sign of $M$ when the assumed direction of one current is flipped — the sign is not an absolute property of the coils.",
+     "marks": [
+      "sign of $M$",
+      "not an absolute property"
+     ],
+     "page": 26,
+     "figures": [
+      {
+       "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p26_1.png",
+       "alt": "Notes diagram — Mutual Inductance and Coupled Coils",
+       "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.26",
+       "page": 26
+      }
+     ]
+    },
+    {
+     "text": "Because a 2D circuit symbol does not reveal the 3D winding sense, engineers use the dot convention: dots mark corresponding ends of the coupled coils, and when increasing current enters a dotted terminal, the other dotted terminal is the positive terminal of the induced EMF. In this convention $M$ is always taken positive and the ambiguity is removed.",
+     "marks": [
+      "dot convention",
+      "always taken positive"
+     ],
+     "page": 28
+    },
+    {
+     "text": "Coupled inductors in series give $L_{eq} = L_1 + L_2 \\pm 2M$ — plus for series aiding (mutual flux supporting the self flux), minus for series opposing. In parallel the equivalent inductance likewise shifts by the mutual term, with $M$ replaced by $-M$ when the mutual flux opposes.",
+     "marks": [
+      "series aiding",
+      "series opposing"
+     ],
+     "page": 29
+    },
+    {
+     "text": "Effective inductance must always come out positive (Lenz's law), which forces $M \\le \\sqrt{L_1 L_2}$: the mutual inductance of two coils can never exceed the geometric mean of their self inductances. The ratio $k = M/\\sqrt{L_1 L_2}$ is the coupling coefficient; $k = 1$ when every field line of one coil also passes through the other.",
+     "marks": [
+      "$M \\le \\sqrt{L_1 L_2}$",
+      "coupling coefficient"
+     ],
+     "page": 30,
+     "figures": [
+      {
+       "src": "/diagrams/57_INDUCTANCE_NOTES_T24J1_min/p30_1.png",
+       "alt": "Notes diagram — Mutual Inductance and Coupled Coils",
+       "title": "57 INDUCTANCE NOTES T24J1-min.pdf · p.30",
+       "page": 30
+      }
+     ]
+    },
+    {
+     "text": "The energy of a coupled circuit is $U = \\frac{1}{2}L_1 i_1^2 + \\frac{1}{2}L_2 i_2^2 + M i_1 i_2$ — self energies plus an interaction energy. Building the same final state in the opposite order (coil 2 first, then coil 1) must store the same total energy, and comparing the two builds is exactly what proves reciprocity, $M_{21} = M_{12}$.",
+     "marks": [
+      "interaction energy",
+      "proves reciprocity"
+     ],
+     "page": 31
+    }
+   ],
+   "callout": {
+    "title": "Handling M",
+    "lines": [
+     "Compute M in whichever direction is easier — reciprocity makes them equal",
+     "Sign: fields aiding → M positive; sign flips if you flip an assumed current",
+     "Dots in a diagram: M is always positive, dots carry the sign information",
+     "Cap: M ≤ √(L₁L₂), equality only for perfect coupling"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Mutual inductance between an awkward pair (e.g. a rectangular loop and an infinite wire) asked",
+     "move": "Compute the flux linkage in whichever direction is easier — for the loop-and-wire pair, send current through the loop and find the flux through the semi-infinite plane bounded by the wire; reciprocity guarantees the same M.",
+     "page": 32
+    }
+   ],
+   "remember": [
+    "The sign of M is not absolute: flip the assumed direction of one current and the sign flips; in circuit diagrams use the dots, where M is always taken positive."
+   ],
+   "subject": "Physics",
+   "topic": "Mutual Inductance and Coupled Coils",
+   "title": "One M both ways — its sign is a convention, its size is capped by √(L₁L₂)",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "57 INDUCTANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Inductance (Self and Mutual)",
+   "pyqs": [
+    {
+     "qid": "mnrrb7o9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9v6guz",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qkyxgd",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn3xq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc48f9n",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lse6wdsx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4ron",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25n4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb295dx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr34jcr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldso1b5o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwsbfqk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh30yif9",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyv190",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58d0pwq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58hwz9j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5algfye",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dytqj5",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6ntzhym",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktabt77x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth3zfh0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3LTmhImqV9RuPxxjym1kmlw2i3l",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "KF0GnfKYFRM3Y3VAPq1klrngqo0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dIPKfRYQ1294ZL58rE1klryvhcd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "NknRVqUByBLy28sx3f1klgw52nt",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZOxrrAmB8tJWYzEw3Z7k9k2k5intpa5",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "qdJckTjSX35vhgIGYf7k9k2k5hh31x9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BkNuOWmJDOUd60izfKnnE",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "G6knEI7jVv54jc1vhHZlm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "GX3irRDIdEDhrTOQ00kKh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IcSQGRlXSXy4MRyzYODvD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cBSvlyrMPPjhU4YyaaDFY",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yCabWsK3vTgWABXLGzecc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gxhMjY0G2z2Ydjhs",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz17lg67",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "3vZjqnMh8d7OkCEtKaCgm",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "CX6LIM0VU4LtyGCLbz1klf0ythz",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "S0fuvXEuwhccTDHDQF1klf1q3si",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "integer"
+    },
+    {
+     "qid": "irnszdUGj0LIsKov",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l227lmji",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "integer"
+    },
+    {
+     "qid": "n9Ju0KjDnGigKZZU",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "yhQHBFLrc6kZBeGI",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "uKfHsKpQPKa8APcC",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "vfWyqHhFmRrnwIx4",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "BtUSKBr9A2PaZ8iQ",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

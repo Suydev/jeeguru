@@ -1,0 +1,1912 @@
+{
+ "chapter": {
+  "chapter": "Kinematics Motion In 1D",
+  "covered": true,
+  "given": "Physics · Kinematics Motion In 1D",
+  "find": "One Line, Four Equations: Differentiate, Integrate, Read the Graph",
+  "sources": [
+   {
+    "n": 1,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/7.png"
+   },
+   {
+    "n": 6,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/8.png"
+   },
+   {
+    "n": 7,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/9.png"
+   },
+   {
+    "n": 8,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/11.png"
+   },
+   {
+    "n": 9,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/13.png"
+   },
+   {
+    "n": 10,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/15.png"
+   },
+   {
+    "n": 11,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/20.png"
+   },
+   {
+    "n": 12,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/21.png"
+   },
+   {
+    "n": 13,
+    "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+    "page": 22,
+    "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/22.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\vec{v}_{avg} = \\frac{\\Delta \\vec{s}}{\\Delta t} = \\frac{\\Delta \\vec{r}}{\\Delta t}",
+    "label": "Average velocity",
+    "source": 2
+   },
+   {
+    "tex": "\\vec{v} = \\frac{d\\vec{s}}{dt} = \\frac{d\\vec{r}}{dt} = \\lim_{\\Delta t \\to 0} \\frac{\\Delta \\vec{r}}{\\Delta t}",
+    "label": "Instantaneous velocity",
+    "source": 3
+   },
+   {
+    "tex": "a = v\\frac{dv}{ds}",
+    "label": "Acceleration with time eliminated",
+    "source": 5
+   },
+   {
+    "tex": "v = u + at",
+    "label": "Velocity after time t, constant a",
+    "source": 6
+   },
+   {
+    "tex": "s = ut + \\frac{1}{2}at^2",
+    "label": "Displacement in time t, constant a",
+    "source": 6
+   },
+   {
+    "tex": "v^2 - u^2 = 2as",
+    "label": "Velocity–displacement relation, constant a",
+    "source": 6
+   },
+   {
+    "tex": "s = \\frac{u+v}{2} \\times t, \\qquad v_{avg} = \\frac{u+v}{2}",
+    "label": "Displacement via average velocity, constant a",
+    "source": 6
+   },
+   {
+    "tex": "s_{nth} = u + \\frac{1}{2}a(2n-1)",
+    "label": "Displacement in the nth second",
+    "source": 6
+   },
+   {
+    "tex": "H = \\frac{u^2}{2g}, \\qquad T = \\frac{2u}{g}",
+    "label": "Maximum height and time of flight, vertical throw",
+    "source": 8
+   },
+   {
+    "tex": "x_{21} + u_{21}t + \\frac{1}{2}a_{21}t^2 = 0",
+    "label": "Collision / overtaking condition in relative motion",
+    "source": 12
+   }
+  ],
+  "symbols": [],
+  "concepts": [
+   {
+    "text": "Rest and motion are frame dependent: a particle is in motion only if its position vector changes with time relative to the chosen frame of reference.",
+    "source": 1
+   },
+   {
+    "text": "Distance $l$ is the path length (scalar); displacement $\\vec{s}$ joins initial to final position (vector). Always $l \\ge s$, with equality only for straight-line motion without reversal — so average speed is never less than the magnitude of average velocity.",
+    "source": 2
+   },
+   {
+    "text": "Instantaneous quantities are averages over an infinitesimal interval: $v = dx/dt$, $a = dv/dt = v\\,dv/ds$. In 1D every vector becomes a signed scalar along $\\hat{i}$ — pick whichever of the four differential forms matches the variable given, then differentiate or integrate.",
+    "source": 5
+   },
+   {
+    "text": "Constant acceleration is just those equations integrated once: the familiar $v$, $s$ and $v^2$ relations follow. Motion under gravity is the same set with $a = -g$ when upward is taken positive.",
+    "source": 6
+   },
+   {
+    "text": "Graphs are the same calculus read geometrically: slope of $x$–$t$ is velocity and its concavity gives the sign of $a$; area under $v$–$t$ is displacement, under $a$–$t$ is change in velocity, under $a$–$x$ is change in kinetic energy per unit mass.",
+    "source": 9
+   }
+  ],
+  "core": [
+   {
+    "text": "Rest and motion are frame dependent: a particle is in motion only if its position vector changes with time relative to the chosen frame of reference.",
+    "marks": [
+     "frame dependent",
+     "position vector changes with time"
+    ],
+    "page": 1
+   },
+   {
+    "text": "Distance $l$ is the path length (scalar); displacement $\\vec{s}$ joins initial to final position (vector). Always $l \\ge s$, with equality only for straight-line motion without reversal — so average speed is never less than the magnitude of average velocity.",
+    "marks": [
+     "$l \\ge s$",
+     "without reversal"
+    ],
+    "page": 2,
+    "figures": [
+     {
+      "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p2_1.png",
+      "alt": "Notes diagram — Motion In One Dimension",
+      "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.2",
+      "page": 2
+     }
+    ]
+   },
+   {
+    "text": "Instantaneous quantities are averages over an infinitesimal interval: $v = dx/dt$, $a = dv/dt = v\\,dv/ds$. In 1D every vector becomes a signed scalar along $\\hat{i}$ — pick whichever of the four differential forms matches the variable given, then differentiate or integrate.",
+    "marks": [
+     "$v = dx/dt$",
+     "signed scalar"
+    ],
+    "page": 7
+   },
+   {
+    "text": "Constant acceleration is just those equations integrated once: the familiar $v$, $s$ and $v^2$ relations follow. Motion under gravity is the same set with $a = -g$ when upward is taken positive.",
+    "marks": [
+     "Constant acceleration",
+     "$a = -g$"
+    ],
+    "page": 8
+   },
+   {
+    "text": "Graphs are the same calculus read geometrically: slope of $x$–$t$ is velocity and its concavity gives the sign of $a$; area under $v$–$t$ is displacement, under $a$–$t$ is change in velocity, under $a$–$x$ is change in kinetic energy per unit mass.",
+    "marks": [
+     "slope of $x$–$t$ is velocity",
+     "area under $v$–$t$ is displacement"
+    ],
+    "page": 13
+   }
+  ],
+  "callout": {
+   "lines": [
+    "At the midpoint of a uniformly accelerated run, $v_0 = \\sqrt{\\frac{u^2+v^2}{2}}$",
+    "This exceeds the average speed $\\frac{u+v}{2}$, since $v_0^2 - \\left(\\frac{u+v}{2}\\right)^2 = \\frac{(u-v)^2}{4} > 0$."
+   ],
+   "title": "Speed at the Midpoint"
+  },
+  "patterns": [
+   {
+    "pattern": "Journey split by distance and by time at different speeds (half the distance at $v_0$, the rest at $v_1$, $v_2$ for equal times)",
+    "move": "Call the total distance $l$; write each leg's time separately and use average speed $= l/(t_1+T)$ — never average the speeds directly.",
+    "page": 5
+   },
+   {
+    "pattern": "Braking car passes marks at known speeds; find where a given speed $v_0$ occurred",
+    "move": "Apply $v^2-u^2=2as$ on each segment and divide the two equations — $a$ and $l$ cancel, leaving the fraction $\\eta$.",
+    "page": 9
+   },
+   {
+    "pattern": "Ball dropped from a tower: time to cross a window between two depths",
+    "move": "Time to a depth $\\eta h$ is $\\sqrt{2\\eta h/g}$; the window time is the difference of the fall times to its two edges.",
+    "page": 11
+   },
+   {
+    "pattern": "An $a$–$t$ graph is given; plot $v$–$t$, find velocity or average acceleration",
+    "move": "Read $v$–$t$ rise/fall and curvature off the $a$–$t$ shape, and take $\\Delta v$ as the signed area under the $a$–$t$ graph.",
+    "page": 15
+   },
+   {
+    "pattern": "Velocity given as a function of $t$ or of $x$, e.g. $v = v_0(1-t/\\tau)$ or $v = \\alpha\\sqrt{x}$",
+    "move": "Choose the matching differential equation ($v=dx/dt$ or $a=v\\,dv/dx$), separate the variables and integrate with the stated limits.",
+    "page": 20
+   },
+   {
+    "pattern": "Two uniformly accelerated bodies: when does one overtake or collide with the other?",
+    "move": "Shift to one body's frame, write relative position, velocity and acceleration, set $x_{21} + u_{21}t + \\frac{1}{2}a_{21}t^2 = 0$ and keep only the positive root.",
+    "page": 22
+   }
+  ],
+  "remember": [
+   "For distance after a reversal, split at the instant $v = 0$ and add the magnitudes of each leg — displacement alone undercounts it.",
+   "$\\langle|\\vec{v}|\\rangle \\ge |\\langle\\vec{v}\\rangle|$: average of the magnitude (average speed) is not the magnitude of the average (average velocity).",
+   "$s_{nth} = u + \\frac{1}{2}a(2n-1)$ only looks dimensionally wrong — the whole expression is multiplied by $1\\ \\mathrm{s}$.",
+   "Area under a $v$–$t$ graph below the $t$-axis counts negative; an $l$–$t$ graph, unlike $s$–$t$, is always monotonically rising.",
+   "A negative root of the collision equation is a crossing in the past — reject it; two positive roots mean two genuine crossings."
+  ],
+  "subject": "Physics",
+  "topic": "Motion In One Dimension",
+  "title": "One Line, Four Equations: Differentiate, Integrate, Read the Graph",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Distance, Displacement and Average Quantities",
+    "title": "Average speed is never less than the magnitude of average velocity",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 9
+   },
+   {
+    "name": "Constant Acceleration Motion",
+    "title": "Integrate once: the three familiar relations all come from $a = dv/dt$",
+    "counts": {
+     "core": 5,
+     "formulas": 5,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 21
+   },
+   {
+    "name": "Motion Under Gravity",
+    "title": "Free fall is constant-acceleration motion with $a = -g$",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 22
+   },
+   {
+    "name": "Graphs in Kinematics",
+    "title": "Slope is a derivative, area is an integral — read both ways",
+    "counts": {
+     "core": 7,
+     "formulas": 0,
+     "patterns": 3,
+     "remember": 2
+    },
+    "pyqCount": 24
+   },
+   {
+    "name": "Variable Acceleration Motion",
+    "title": "When $a$ is not constant, go back to the differential equations and integrate",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 16
+   },
+   {
+    "name": "Relative Motion in One Dimension",
+    "title": "Shift to one body's frame and the meeting becomes one equation",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 2
+    },
+    "pyqCount": 10
+   }
+  ]
+ },
+ "topics": {
+  "Distance, Displacement and Average Quantities": {
+   "chapter": "Kinematics Motion In 1D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 1D",
+   "find": "Average speed is never less than the magnitude of average velocity",
+   "sources": [
+    {
+     "n": 1,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/5.png"
+    },
+    {
+     "n": 6,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/6.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{v}_{avg} = \\frac{\\Delta \\vec{s}}{\\Delta t} = \\frac{\\Delta \\vec{r}}{\\Delta t}",
+     "label": "Average velocity",
+     "source": 2
+    },
+    {
+     "tex": "\\vec{v} = \\frac{d\\vec{s}}{dt} = \\frac{d\\vec{r}}{dt} = \\lim_{\\Delta t \\to 0} \\frac{\\Delta \\vec{r}}{\\Delta t}",
+     "label": "Instantaneous velocity",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Rest and motion are frame dependent: a particle is in motion only if its position vector changes with time relative to the chosen frame of reference, and at rest if it does not change with time.",
+     "source": 1
+    },
+    {
+     "text": "Distance $l$ is the path length (scalar); displacement $\\vec{s}$ joins initial to final position (vector). Always $l \\ge s$, with equality only for straight-line motion without reversal — so average speed is never less than the magnitude of average velocity.",
+     "source": 2
+    },
+    {
+     "text": "Average speed is the ratio of total distance to total time taken, and average velocity is the ratio of total displacement to the duration taken for that displacement; average velocity is a vector quantity.",
+     "source": 2
+    },
+    {
+     "text": "Instantaneous quantities are averages over an infinitesimal interval: as the time interval becomes smaller and smaller, the chord length becomes closer to the arc length, so in the limit the magnitude of instantaneous velocity is the same as instantaneous speed, and instantaneous velocity is directed along the tangent of the path.",
+     "source": 3
+    },
+    {
+     "text": "Angular brackets denote an average value, and the two averages must not be confused: $\\langle|\\vec{v}|\\rangle$ is the average of the magnitude of instantaneous velocity (average speed), while $|\\langle\\vec{v}\\rangle|$ is the magnitude of the average velocity vector.",
+     "source": 3
+    },
+    {
+     "text": "The time average of a quantity is the area under its graph against time divided by the interval, so it is also the height of a straight line segment parallel to the $t$-axis which has the same area under it as the given curve.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Rest and motion are frame dependent: a particle is in motion only if its position vector changes with time relative to the chosen frame of reference, and at rest if it does not change with time.",
+     "marks": [
+      "frame dependent",
+      "position vector changes with time"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Distance $l$ is the path length (scalar); displacement $\\vec{s}$ joins initial to final position (vector). Always $l \\ge s$, with equality only for straight-line motion without reversal — so average speed is never less than the magnitude of average velocity.",
+     "marks": [
+      "$l \\ge s$",
+      "without reversal"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p2_1.png",
+       "alt": "Notes diagram — Distance, Displacement and Average Quantities",
+       "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "Average speed is the ratio of total distance to total time taken, and average velocity is the ratio of total displacement to the duration taken for that displacement; average velocity is a vector quantity.",
+     "marks": [
+      "total distance to total time",
+      "total displacement to the duration"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Instantaneous quantities are averages over an infinitesimal interval: as the time interval becomes smaller and smaller, the chord length becomes closer to the arc length, so in the limit the magnitude of instantaneous velocity is the same as instantaneous speed, and instantaneous velocity is directed along the tangent of the path.",
+     "marks": [
+      "infinitesimal interval",
+      "directed along the tangent"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p3_1.png",
+       "alt": "Notes diagram — Distance, Displacement and Average Quantities",
+       "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "Angular brackets denote an average value, and the two averages must not be confused: $\\langle|\\vec{v}|\\rangle$ is the average of the magnitude of instantaneous velocity (average speed), while $|\\langle\\vec{v}\\rangle|$ is the magnitude of the average velocity vector.",
+     "marks": [
+      "average of the magnitude",
+      "magnitude of the average velocity"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The time average of a quantity is the area under its graph against time divided by the interval, so it is also the height of a straight line segment parallel to the $t$-axis which has the same area under it as the given curve.",
+     "marks": [
+      "area under its graph",
+      "same area under it"
+     ],
+     "page": 4
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Journey split by distance and by time at different speeds (half the distance at $v_0$, the rest at $v_1$, $v_2$ for equal times)",
+     "move": "Call the total distance $l$; write each leg's time separately and use average speed $= l/(t_1+T)$ — never average the speeds directly.",
+     "page": 5
+    },
+    {
+     "pattern": "A walker covers a fraction of the way, turns back, and the total walking time is given; find the fraction at which he turned",
+     "move": "Write the total distance actually covered in terms of the fraction, set the walking time equal to the given time, and solve for the fraction.",
+     "page": 6
+    }
+   ],
+   "remember": [
+    "For distance after a reversal, split at the instant $v = 0$ and add the magnitudes of each leg — displacement alone undercounts it.",
+    "$\\langle|\\vec{v}|\\rangle \\ge |\\langle\\vec{v}\\rangle|$: average of the magnitude (average speed) is not the magnitude of the average (average velocity)."
+   ],
+   "subject": "Physics",
+   "topic": "Distance, Displacement and Average Quantities",
+   "title": "Average speed is never less than the magnitude of average velocity",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+   "bankTopic": "Average Velocity and Instantaneous Velocity",
+   "pyqs": [
+    {
+     "qid": "m9dunru9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnut6f",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtxhh99",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvr2x57",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnxvqd2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mn65s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p41lxu",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwa2r8z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "dLNi3PAPf18R3gA5",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Constant Acceleration Motion": {
+   "chapter": "Kinematics Motion In 1D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 1D",
+   "find": "Integrate once: the three familiar relations all come from $a = dv/dt$",
+   "sources": [
+    {
+     "n": 1,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 2,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 3,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/9.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "v = u + at",
+     "label": "Velocity after time t, constant a",
+     "source": 2
+    },
+    {
+     "tex": "s = ut + \\frac{1}{2}at^2",
+     "label": "Displacement in time t, constant a",
+     "source": 2
+    },
+    {
+     "tex": "v^2 - u^2 = 2as",
+     "label": "Velocity–displacement relation, constant a",
+     "source": 2
+    },
+    {
+     "tex": "s = \\frac{u+v}{2} \\times t, \\qquad v_{avg} = \\frac{u+v}{2}",
+     "label": "Displacement via average velocity, constant a",
+     "source": 2
+    },
+    {
+     "tex": "s_{nth} = u + \\frac{1}{2}a(2n-1)",
+     "label": "Displacement in the nth second",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "In 1D every vector becomes a signed scalar along $\\hat{i}$: since all positions, velocities, displacements and accelerations lie along either $+\\hat{i}$ or $-\\hat{i}$, the $\\hat{i}$ can be dropped and every variable treated as a signed scalar.",
+     "source": 1
+    },
+    {
+     "text": "Constant acceleration is just those equations integrated once: from $a = dv/dt$ comes $v = u + at$, and integrating again gives the displacement; eliminating $t$ between them gives the $v^2$ relation.",
+     "source": 2
+    },
+    {
+     "text": "For constant acceleration the average velocity over an interval is simply $\\frac{u+v}{2}$, so displacement can also be written as average velocity multiplied by time — a shortcut that fails the moment acceleration is not constant.",
+     "source": 2
+    },
+    {
+     "text": "The displacement in the $n$th second is the difference of the displacements in $n$ seconds and in $n-1$ seconds, $s_{nth} = u + \\frac{1}{2}a(2n-1)$; the $n$th second runs from $t = n-1$ s to $t = n$ s.",
+     "source": 2
+    },
+    {
+     "text": "At the midpoint of a uniformly accelerated run the speed is $v_0 = \\sqrt{\\frac{u^2+v^2}{2}}$, which is more than the average speed $\\frac{u+v}{2}$ — the notes prove this by showing the difference of the squares is $\\frac{(u-v)^2}{4} > 0$.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "In 1D every vector becomes a signed scalar along $\\hat{i}$: since all positions, velocities, displacements and accelerations lie along either $+\\hat{i}$ or $-\\hat{i}$, the $\\hat{i}$ can be dropped and every variable treated as a signed scalar.",
+     "marks": [
+      "signed scalar",
+      "drop"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Constant acceleration is just those equations integrated once: from $a = dv/dt$ comes $v = u + at$, and integrating again gives the displacement; eliminating $t$ between them gives the $v^2$ relation.",
+     "marks": [
+      "Constant acceleration",
+      "integrated once"
+     ],
+     "page": 8
+    },
+    {
+     "text": "For constant acceleration the average velocity over an interval is simply $\\frac{u+v}{2}$, so displacement can also be written as average velocity multiplied by time — a shortcut that fails the moment acceleration is not constant.",
+     "marks": [
+      "average velocity",
+      "$\\frac{u+v}{2}$"
+     ],
+     "page": 8
+    },
+    {
+     "text": "The displacement in the $n$th second is the difference of the displacements in $n$ seconds and in $n-1$ seconds, $s_{nth} = u + \\frac{1}{2}a(2n-1)$; the $n$th second runs from $t = n-1$ s to $t = n$ s.",
+     "marks": [
+      "$n$th second",
+      "difference of the displacements"
+     ],
+     "page": 8
+    },
+    {
+     "text": "At the midpoint of a uniformly accelerated run the speed is $v_0 = \\sqrt{\\frac{u^2+v^2}{2}}$, which is more than the average speed $\\frac{u+v}{2}$ — the notes prove this by showing the difference of the squares is $\\frac{(u-v)^2}{4} > 0$.",
+     "marks": [
+      "midpoint",
+      "more than the average speed"
+     ],
+     "page": 9
+    }
+   ],
+   "callout": {
+    "title": "Speed at the Midpoint",
+    "lines": [
+     "At the midpoint of a uniformly accelerated run, $v_0 = \\sqrt{\\frac{u^2+v^2}{2}}$",
+     "This exceeds the average speed $\\frac{u+v}{2}$, since $v_0^2 - \\left(\\frac{u+v}{2}\\right)^2 = \\frac{(u-v)^2}{4} > 0$."
+    ]
+   },
+   "patterns": [
+    {
+     "pattern": "Braking car passes marks at known speeds; find where a given speed $v_0$ occurred",
+     "move": "Apply $v^2-u^2=2as$ on each segment and divide the two equations — $a$ and $l$ cancel, leaving the fraction.",
+     "page": 9
+    }
+   ],
+   "remember": [
+    "$s_{nth} = u + \\frac{1}{2}a(2n-1)$ only looks dimensionally wrong — the whole expression is multiplied by $1\\ \\mathrm{s}$.",
+    "Speed at the midpoint of the run is not the average speed: the midpoint speed is the root-mean-square of the end speeds, and it is larger."
+   ],
+   "subject": "Physics",
+   "topic": "Constant Acceleration Motion",
+   "title": "Integrate once: the three familiar relations all come from $a = dv/dt$",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+   "bankTopic": "Constant Acceleration Motion",
+   "pyqs": [
+    {
+     "qid": "1lsgxiwe5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsf1tqy7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwdjas",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxlz6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2er9lr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v3txf",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzu2i0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh2zn7yx",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uibr0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dzqwfz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6kmlo5h",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lBrfl6CGumvivDoYF1klukhpye",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "5JczKa1YBwDaPgOgOP1kmkrcrvd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "lyhEKI3Puvr1IK36cr1kmj1t82f",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ypLfTlJ7kSZWdRZxbp1klrxixol",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "U3xcTPNDrF9q7GuLFq5g4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "s5pd1xyXZdDWWlbt8dedb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "FJLr8Z4hwAqCn4QY",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "kEn7LbtD3nafqy6u",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "Vgq2zysrfFM5zUnT",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "vR5XKzMNCb4t4dNl",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Motion Under Gravity": {
+   "chapter": "Kinematics Motion In 1D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 1D",
+   "find": "Free fall is constant-acceleration motion with $a = -g$",
+   "sources": [
+    {
+     "n": 1,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 2,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/10.png"
+    },
+    {
+     "n": 3,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/11.png"
+    },
+    {
+     "n": 4,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/12.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "H = \\frac{u^2}{2g}, \\qquad T = \\frac{2u}{g}",
+     "label": "Maximum height and time of flight, vertical throw",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Earth pulls every object with an acceleration of $g$ downwards, so if vertically upward is taken positive, a particle thrown vertically upward has motion with constant acceleration $-g$, and every constant-acceleration equation applies with $a = -g$; if downward is taken positive, substitute $a = +g$ instead.",
+     "source": 1
+    },
+    {
+     "text": "For a ball dropped from rest from a tower of height $h$, taking downward as positive, $h = \\frac{1}{2}gt^2$ gives the time of flight and $v^2 = 2gh$ gives the speed at the bottom.",
+     "source": 2
+    },
+    {
+     "text": "The time to fall to a depth $\\eta h$ is $\\sqrt{2\\eta h/g}$ — the ball does not know the total depth of the tower, so the fall time to any depth is found by substituting that depth in place of $h$.",
+     "source": 2
+    },
+    {
+     "text": "The ascending and descending motions of a vertical throw are symmetric: at a particular height the potential energy is the same on ascent and descent, hence the kinetic energy and the magnitude of velocity are the same, with only the direction opposite.",
+     "source": 3
+    },
+    {
+     "text": "For a stone projected upwards with speed $u$, the time of flight is $T = \\frac{2u}{g}$ and the maximum height is $H = \\frac{u^2}{2g}$; the time to reach maximum height is half the total time of flight, $\\frac{u}{g}$, by the same symmetry.",
+     "source": 3
+    },
+    {
+     "text": "Until reversal, distance travelled has the same magnitude as displacement; if reversal happens, the magnitudes of the upward and downward displacements must be added separately, and the landing speed equals the launching speed with the direction just opposite.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Earth pulls every object with an acceleration of $g$ downwards, so if vertically upward is taken positive, a particle thrown vertically upward has motion with constant acceleration $-g$, and every constant-acceleration equation applies with $a = -g$; if downward is taken positive, substitute $a = +g$ instead.",
+     "marks": [
+      "constant acceleration $-g$",
+      "downward is taken positive"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p9_1.png",
+       "alt": "Notes diagram — Motion Under Gravity",
+       "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    },
+    {
+     "text": "For a ball dropped from rest from a tower of height $h$, taking downward as positive, $h = \\frac{1}{2}gt^2$ gives the time of flight and $v^2 = 2gh$ gives the speed at the bottom.",
+     "marks": [
+      "time of flight",
+      "speed at the bottom"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The time to fall to a depth $\\eta h$ is $\\sqrt{2\\eta h/g}$ — the ball does not know the total depth of the tower, so the fall time to any depth is found by substituting that depth in place of $h$.",
+     "marks": [
+      "does not know the total depth",
+      "substituting that depth"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The ascending and descending motions of a vertical throw are symmetric: at a particular height the potential energy is the same on ascent and descent, hence the kinetic energy and the magnitude of velocity are the same, with only the direction opposite.",
+     "marks": [
+      "ascending and descending",
+      "magnitude of velocity are the same"
+     ],
+     "page": 11
+    },
+    {
+     "text": "For a stone projected upwards with speed $u$, the time of flight is $T = \\frac{2u}{g}$ and the maximum height is $H = \\frac{u^2}{2g}$; the time to reach maximum height is half the total time of flight, $\\frac{u}{g}$, by the same symmetry.",
+     "marks": [
+      "time of flight is $T = \\frac{2u}{g}$",
+      "half the total time of flight"
+     ],
+     "page": 11,
+     "figures": [
+      {
+       "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p11_1.png",
+       "alt": "Notes diagram — Motion Under Gravity",
+       "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.11",
+       "page": 11
+      }
+     ]
+    },
+    {
+     "text": "Until reversal, distance travelled has the same magnitude as displacement; if reversal happens, the magnitudes of the upward and downward displacements must be added separately, and the landing speed equals the launching speed with the direction just opposite.",
+     "marks": [
+      "Until reversal",
+      "landing speed equals the launching speed"
+     ],
+     "page": 12
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Ball dropped from a tower: time to cross a window between two depths",
+     "move": "Time to a depth $\\eta h$ is $\\sqrt{2\\eta h/g}$; the window time is the difference of the fall times to its two edges.",
+     "page": 11
+    },
+    {
+     "pattern": "Duration for which a projected stone stays above a given fraction of its maximum height",
+     "move": "Use the symmetry of ascent and descent: find the time to reach that height on the way up and double the remaining time to the top-related fall time, as the notes do for the fraction case.",
+     "page": 11
+    }
+   ],
+   "remember": [
+    "Fix the sign convention before substituting: $a = -g$ only when upward is positive; with downward positive it is $a = +g$.",
+    "Distance travelled after the top of a throw is not the displacement — split at the reversal and add magnitudes."
+   ],
+   "subject": "Physics",
+   "topic": "Motion Under Gravity",
+   "title": "Free fall is constant-acceleration motion with $a = -g$",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+   "bankTopic": "Motion Under Gravity",
+   "pyqs": [
+    {
+     "qid": "jaoe38c1lscpxsk2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvb2956u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l546s71c",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58cfair",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58id0re",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5c4n19y",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6m9o0g8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nt5naz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p3zz09",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgv1ad",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rhc7vi",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krumd918",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw8z197",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krywvo88",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktagc9j6",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfjn3tk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "P4WZ7GFDfyZUjOf5HX1klt3asx3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "gqd82wyBUQe34jbXuu1kmkb1992",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "9Q4t9C2UiF8BVKwVtBjgy2xukff4b06s",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Zf24hR1sRpoTHEVm",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "5G6RV43sxKpCukvA",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "iftt7Ukg32iOqpz9",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Graphs in Kinematics": {
+   "chapter": "Kinematics Motion In 1D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 1D",
+   "find": "Slope is a derivative, area is an integral — read both ways",
+   "sources": [
+    {
+     "n": 1,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/13.png"
+    },
+    {
+     "n": 2,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/14.png"
+    },
+    {
+     "n": 3,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/15.png"
+    },
+    {
+     "n": 4,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 5,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/17.png"
+    },
+    {
+     "n": 6,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/26.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Graphs are the same calculus read geometrically: slope of $x$–$t$ is velocity and its concavity gives the sign of $a$; a straight line in the $x$–$t$ graph implies constant velocity, and a line parallel to the $t$-axis implies zero velocity.",
+     "source": 1
+    },
+    {
+     "text": "To draw the $x$–$t$ graph from a $v$–$t$ graph, mark each segment for rising or falling and for upward or downward curvature: a rising $v$–$t$ graph means upward curvature in $x$–$t$, and the area under the $v$–$t$ graph gives the displacement, with area below the curve counted negative.",
+     "source": 2
+    },
+    {
+     "text": "An $l$–$t$ graph, unlike $s$–$t$, is always monotonically rising, because distance never decreases; it is obtained from the $v$–$t$ graph by mirroring the negative-velocity regime about the $t$-axis, and the area under the $|v|$–$t$ graph gives the distance travelled.",
+     "source": 2
+    },
+    {
+     "text": "Drawing a $v$–$t$ graph from an $a$–$t$ graph is the same procedure one level up: the value of acceleration tells whether the velocity graph is rising or falling, its slope tells the curvature, and the area under the $a$–$t$ graph gives the change in velocity.",
+     "source": 2
+    },
+    {
+     "text": "Plotting $a$–$t$ from $v$–$t$ is done by looking at slopes: wherever $v$–$t$ is rising acceleration is positive, wherever it is falling acceleration is negative, and a constant slope of $v$–$t$ implies constant acceleration, drawn as a line parallel to the $t$-axis.",
+     "source": 3
+    },
+    {
+     "text": "Area under an $a$–$x$ graph represents change in kinetic energy per unit mass, since $a\\,dx = v\\,dv$ integrates to the change in $\\frac{1}{2}v^2$.",
+     "source": 4
+    },
+    {
+     "text": "Shuffling the segments of a $v$–$t$ graph does not affect the total displacement, and shuffling the segments of an $a$–$t$ graph does not affect the total change in velocity; to attain a certain displacement in the shortest possible time from rest, high acceleration segments should precede low acceleration segments.",
+     "source": 6
+    }
+   ],
+   "core": [
+    {
+     "text": "Graphs are the same calculus read geometrically: slope of $x$–$t$ is velocity and its concavity gives the sign of $a$; a straight line in the $x$–$t$ graph implies constant velocity, and a line parallel to the $t$-axis implies zero velocity.",
+     "marks": [
+      "slope of $x$–$t$ is velocity",
+      "concavity gives the sign of $a$"
+     ],
+     "page": 13,
+     "figures": [
+      {
+       "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p13_1.png",
+       "alt": "Notes diagram — Graphs in Kinematics",
+       "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.13",
+       "page": 13
+      }
+     ]
+    },
+    {
+     "text": "To draw the $x$–$t$ graph from a $v$–$t$ graph, mark each segment for rising or falling and for upward or downward curvature: a rising $v$–$t$ graph means upward curvature in $x$–$t$, and the area under the $v$–$t$ graph gives the displacement, with area below the curve counted negative.",
+     "marks": [
+      "upward curvature",
+      "area under the $v$–$t$ graph gives the displacement"
+     ],
+     "page": 14,
+     "figures": [
+      {
+       "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p14_1.png",
+       "alt": "Notes diagram — Graphs in Kinematics",
+       "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.14",
+       "page": 14
+      }
+     ]
+    },
+    {
+     "text": "An $l$–$t$ graph, unlike $s$–$t$, is always monotonically rising, because distance never decreases; it is obtained from the $v$–$t$ graph by mirroring the negative-velocity regime about the $t$-axis, and the area under the $|v|$–$t$ graph gives the distance travelled.",
+     "marks": [
+      "always monotonically rising",
+      "distance travelled"
+     ],
+     "page": 14
+    },
+    {
+     "text": "Drawing a $v$–$t$ graph from an $a$–$t$ graph is the same procedure one level up: the value of acceleration tells whether the velocity graph is rising or falling, its slope tells the curvature, and the area under the $a$–$t$ graph gives the change in velocity.",
+     "marks": [
+      "area under the $a$–$t$ graph gives the change in velocity",
+      "rising or falling"
+     ],
+     "page": 14
+    },
+    {
+     "text": "Plotting $a$–$t$ from $v$–$t$ is done by looking at slopes: wherever $v$–$t$ is rising acceleration is positive, wherever it is falling acceleration is negative, and a constant slope of $v$–$t$ implies constant acceleration, drawn as a line parallel to the $t$-axis.",
+     "marks": [
+      "constant slope",
+      "constant acceleration"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Area under an $a$–$x$ graph represents change in kinetic energy per unit mass, since $a\\,dx = v\\,dv$ integrates to the change in $\\frac{1}{2}v^2$.",
+     "marks": [
+      "change in kinetic energy per unit mass",
+      "$a\\,dx = v\\,dv$"
+     ],
+     "page": 16
+    },
+    {
+     "text": "Shuffling the segments of a $v$–$t$ graph does not affect the total displacement, and shuffling the segments of an $a$–$t$ graph does not affect the total change in velocity; to attain a certain displacement in the shortest possible time from rest, high acceleration segments should precede low acceleration segments.",
+     "marks": [
+      "Shuffling the segments",
+      "does not affect the total displacement"
+     ],
+     "page": 26
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "An $a$–$t$ graph is given; plot $v$–$t$, find velocity or average acceleration",
+     "move": "Read $v$–$t$ rise/fall and curvature off the $a$–$t$ shape, and take $\\Delta v$ as the signed area under the $a$–$t$ graph.",
+     "page": 15
+    },
+    {
+     "pattern": "An $a$–$x$ graph is given with an initial speed; find the speed at a later position",
+     "move": "The area under the $a$–$x$ graph is the change in $\\frac{1}{2}v^2$; add it to the initial $\\frac{1}{2}v^2$ and take the square root.",
+     "page": 17
+    },
+    {
+     "pattern": "A car accelerates, then retards uniformly, coming to rest in total time $T$; find maximum velocity and total displacement",
+     "move": "Sketch the $v$–$t$ graph first: maximum velocity comes from the two slope times adding to $T$, and displacement is the area under the graph.",
+     "page": 17
+    }
+   ],
+   "remember": [
+    "Area under a $v$–$t$ graph below the $t$-axis counts negative; an $l$–$t$ graph, unlike $s$–$t$, is always monotonically rising.",
+    "Do the graph qualitatively before the algebra — a graphical picture can reduce the number of variables in a multi-segment motion."
+   ],
+   "subject": "Physics",
+   "topic": "Graphs in Kinematics",
+   "title": "Slope is a derivative, area is an integral — read both ways",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+   "bankTopic": "Graph Based Problem",
+   "pyqs": [
+    {
+     "qid": "ml98p4vl",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rjs1jf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn9e8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurju",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr2duen",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwqjkl1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguy491s",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyezarn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jetom7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjqgcip",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "89pWYEPOYNDl13C3Ru1kmlvvc6z",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "DjhGBA1mxMMWPJs61N1kmhnczqj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "iwOfMk3zYso6QPykaT1klrhy7on",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "04Yjag2oAmcOdIfR8Ljgy2xukfaxvhsl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "LM7XqJdILqzykfSgXNjgy2xukfl4nvq9",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "fvuBRB3TQDoNhV5X1Rjgy2xukeu432t1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "VvKPSqXtnMymUVtfDSmv4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2joOC3LkuMcqiNnqHV8E",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lQ2mcgZS4Esf8yPLKEADs",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "yjzA2KJcnwMolnku",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ivw9b9de0zttW79dNoHtB",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "pIoNx5jZrKM2ulVn",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vhabexZH1WQvUdxX",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "APlPd3SjJvDrtvev",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Variable Acceleration Motion": {
+   "chapter": "Kinematics Motion In 1D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 1D",
+   "find": "When $a$ is not constant, go back to the differential equations and integrate",
+   "sources": [
+    {
+     "n": 1,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 2,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 3,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 4,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/24.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "a = v\\frac{dv}{ds}",
+     "label": "Acceleration with time eliminated",
+     "source": 1
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The differential equations governing 1D motion are $v = dx/dt$, $a = dv/dt$, $a = v\\,dv/dx$ and their rearrangements; depending on the requirement of the problem, integrate or differentiate whichever of these matches the variables given.",
+     "source": 1
+    },
+    {
+     "text": "Instantaneous quantities are averages over an infinitesimal interval: $v = dx/dt$, $a = dv/dt = v\\,dv/ds$. In 1D every vector becomes a signed scalar along $\\hat{i}$ — pick whichever of the four differential forms matches the variable given, then differentiate or integrate.",
+     "source": 1
+    },
+    {
+     "text": "If acceleration is not constant, the kinematic variables are still found by integrating these differential equations: separate the variables in the form the data gives — $a$ as a function of $t$, of $x$, or of $v$ — and integrate with the stated limits.",
+     "source": 2
+    },
+    {
+     "text": "For distance calculations with variable motion, first locate the possible reversal times from $v = 0$, then add the displacement magnitudes over the intervals in which no reversal occurs; the notes stress that for dealing with distance calculations one must always carefully consider possible reversal times.",
+     "source": 4
+    },
+    {
+     "text": "A reversal is genuine only if the velocity actually changes sign across that instant; in the worked example $v$ did change sign across $t = 3/2$, so the motion had to be split there even though the net displacement over the whole interval was zero.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "The differential equations governing 1D motion are $v = dx/dt$, $a = dv/dt$, $a = v\\,dv/dx$ and their rearrangements; depending on the requirement of the problem, integrate or differentiate whichever of these matches the variables given.",
+     "marks": [
+      "differential equations governing 1D motion",
+      "matches the variables given"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Instantaneous quantities are averages over an infinitesimal interval: $v = dx/dt$, $a = dv/dt = v\\,dv/ds$. In 1D every vector becomes a signed scalar along $\\hat{i}$ — pick whichever of the four differential forms matches the variable given, then differentiate or integrate.",
+     "marks": [
+      "$v = dx/dt$",
+      "signed scalar"
+     ],
+     "page": 7
+    },
+    {
+     "text": "If acceleration is not constant, the kinematic variables are still found by integrating these differential equations: separate the variables in the form the data gives — $a$ as a function of $t$, of $x$, or of $v$ — and integrate with the stated limits.",
+     "marks": [
+      "acceleration is not constant",
+      "separate the variables"
+     ],
+     "page": 18,
+     "figures": [
+      {
+       "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p18_1.png",
+       "alt": "Notes diagram — Variable Acceleration Motion",
+       "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.18",
+       "page": 18
+      }
+     ]
+    },
+    {
+     "text": "For distance calculations with variable motion, first locate the possible reversal times from $v = 0$, then add the displacement magnitudes over the intervals in which no reversal occurs; the notes stress that for dealing with distance calculations one must always carefully consider possible reversal times.",
+     "marks": [
+      "possible reversal times",
+      "no reversal occurs"
+     ],
+     "page": 23
+    },
+    {
+     "text": "A reversal is genuine only if the velocity actually changes sign across that instant; in the worked example $v$ did change sign across $t = 3/2$, so the motion had to be split there even though the net displacement over the whole interval was zero.",
+     "marks": [
+      "actually changes sign",
+      "net displacement"
+     ],
+     "page": 24
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Velocity given as a function of $t$ or of $x$, e.g. $v = v_0(1-t/\\tau)$ or $v = \\alpha\\sqrt{x}$",
+     "move": "Choose the matching differential equation ($v=dx/dt$ or $a=v\\,dv/dx$), separate the variables and integrate with the stated limits.",
+     "page": 20
+    },
+    {
+     "pattern": "Position given as a function of time; find the distance travelled in a stated interval",
+     "move": "Differentiate to find $v$, locate reversal times from $v=0$, and add displacement magnitudes interval by interval.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "Never use $v = u + at$ or $s = ut + \\frac{1}{2}at^2$ when acceleration varies — those came from integrating a constant $a$.",
+    "A zero of velocity is only a split point for distance if the velocity changes sign there."
+   ],
+   "subject": "Physics",
+   "topic": "Variable Acceleration Motion",
+   "title": "When $a$ is not constant, go back to the differential equations and integrate",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+   "bankTopic": "Variable Acceleration Motion",
+   "pyqs": [
+    {
+     "qid": "ml7yte7h",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9gxgcjz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse66y4y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflwghv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsanbcwk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsblif93",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6f5g0ka",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krw6css0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "xuIndchfXveJFsmLrS1kmkarpkg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "mmq3v8rGIK3qZlQNSb7k9k2k5inzg9b",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "VmhYRHaJiN9y2G0KU3fD6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xilgUXOlQLZMwr8DE13rsa0w2w9jx6le17d",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fuuwDAtRMqLM5A4w",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "NfUCxiBo2rJMDUKn",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "uY6K2wAVhD70ftdr",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "G62rUQ4WvQn4wwUv",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Relative Motion in One Dimension": {
+   "chapter": "Kinematics Motion In 1D",
+   "covered": true,
+   "given": "Physics · Kinematics Motion In 1D",
+   "find": "Shift to one body's frame and the meeting becomes one equation",
+   "sources": [
+    {
+     "n": 1,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 2,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/21.png"
+    },
+    {
+     "n": 3,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/22.png"
+    },
+    {
+     "n": 4,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/28.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "x_{21} + u_{21}t + \\frac{1}{2}a_{21}t^2 = 0",
+     "label": "Collision / overtaking condition in relative motion",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The relative position of two particles is $x_{21} = x_2 - x_1$, read as the position of particle 2 relative to 1, as seen from 1; physically it represents the signed separation between the two particles.",
+     "source": 1
+    },
+    {
+     "text": "Relative velocity is the rate of change of relative position, $v_{21} = v_2 - v_1$, and relative acceleration is likewise the rate of change of relative velocity, $a_{21} = a_2 - a_1$ — every relative quantity is the difference of the two ground-frame quantities.",
+     "source": 2
+    },
+    {
+     "text": "For collision or overtaking of two uniformly accelerated bodies, their coordinates must be the same at some time, which gives $x_{21} + u_{21}t + \\frac{1}{2}a_{21}t^2 = 0$; this equation should have a positive root, and if the discriminant is negative the particles never meet.",
+     "source": 2
+    },
+    {
+     "text": "A negative root implies a crossing time in the past — the motion pattern continued from the past and observation started later — while two positive roots mean there can be two genuine crossing times.",
+     "source": 2
+    },
+    {
+     "text": "Choosing a clever frame can dissolve the problem: in the frame of the river, the raft is at rest like a roadside shop and the boat is like a truck moving at constant speed, so a boat that goes ahead for 60 minutes takes another 60 minutes to return to the raft.",
+     "source": 3
+    },
+    {
+     "text": "While two stones are both in free fall their relative acceleration is zero, so their relative velocity stays constant; a separation–time graph for two dropped stones is therefore first a parabola (only one stone falling) and then a straight line, until the first stone lands.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "The relative position of two particles is $x_{21} = x_2 - x_1$, read as the position of particle 2 relative to 1, as seen from 1; physically it represents the signed separation between the two particles.",
+     "marks": [
+      "relative position",
+      "signed separation"
+     ],
+     "page": 20,
+     "figures": [
+      {
+       "src": "/diagrams/6_KINEMATICS_MOTION_IN_1D_NOTES_T25J1_min/p20_1.png",
+       "alt": "Notes diagram — Relative Motion in One Dimension",
+       "title": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf · p.20",
+       "page": 20
+      }
+     ]
+    },
+    {
+     "text": "Relative velocity is the rate of change of relative position, $v_{21} = v_2 - v_1$, and relative acceleration is likewise the rate of change of relative velocity, $a_{21} = a_2 - a_1$ — every relative quantity is the difference of the two ground-frame quantities.",
+     "marks": [
+      "rate of change of relative position",
+      "difference of the two ground-frame quantities"
+     ],
+     "page": 21
+    },
+    {
+     "text": "For collision or overtaking of two uniformly accelerated bodies, their coordinates must be the same at some time, which gives $x_{21} + u_{21}t + \\frac{1}{2}a_{21}t^2 = 0$; this equation should have a positive root, and if the discriminant is negative the particles never meet.",
+     "marks": [
+      "coordinates must be the same",
+      "positive root"
+     ],
+     "page": 21
+    },
+    {
+     "text": "A negative root implies a crossing time in the past — the motion pattern continued from the past and observation started later — while two positive roots mean there can be two genuine crossing times.",
+     "marks": [
+      "crossing time in the past",
+      "two genuine crossing times"
+     ],
+     "page": 21
+    },
+    {
+     "text": "Choosing a clever frame can dissolve the problem: in the frame of the river, the raft is at rest like a roadside shop and the boat is like a truck moving at constant speed, so a boat that goes ahead for 60 minutes takes another 60 minutes to return to the raft.",
+     "marks": [
+      "frame of the river",
+      "another 60 minutes"
+     ],
+     "page": 22
+    },
+    {
+     "text": "While two stones are both in free fall their relative acceleration is zero, so their relative velocity stays constant; a separation–time graph for two dropped stones is therefore first a parabola (only one stone falling) and then a straight line, until the first stone lands.",
+     "marks": [
+      "relative acceleration is zero",
+      "relative velocity stays constant"
+     ],
+     "page": 28
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Two uniformly accelerated bodies: when does one overtake or collide with the other?",
+     "move": "Shift to one body's frame, write relative position, velocity and acceleration, set $x_{21} + u_{21}t + \\frac{1}{2}a_{21}t^2 = 0$ and keep only the positive root.",
+     "page": 22
+    },
+    {
+     "pattern": "Separation–time graph of two stones dropped one after the other; find the tower height and the second stone's height when the first lands",
+     "move": "Relative acceleration is zero once both are falling, so the graph's straight segment fixes the landing time; tower height follows from free fall, and the second stone's fall is delayed by the drop interval.",
+     "page": 28
+    }
+   ],
+   "remember": [
+    "A negative root of the collision equation is a crossing in the past — reject it; two positive roots mean two genuine crossings.",
+    "Relative quantities are always second minus first, consistently for position, velocity and acceleration — mixing the order flips every sign."
+   ],
+   "subject": "Physics",
+   "topic": "Relative Motion in One Dimension",
+   "title": "Shift to one body's frame and the meeting becomes one equation",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+   "bankTopic": "Relative Motion in One Dimension",
+   "pyqs": [
+    {
+     "qid": "m6qjzkw5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "lsamvrk0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp0lhqz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2how7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59lv0ce",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqarmk6",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FCDZHjWtZcXdqQfoSijgy2xukev1krmx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UtGRbCl8eCFVeewELsQAz",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "zrxJySXVzbi7z7PxEaecR",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "m31XpxSsMEgpqHZR",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

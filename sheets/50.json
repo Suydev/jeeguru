@@ -1,0 +1,2716 @@
+{
+ "chapter": {
+  "chapter": "Current Electricity",
+  "covered": true,
+  "given": "Physics · Current Electricity",
+  "find": "Drift, Ohm's Law and Network Theorems",
+  "sources": [
+   {
+    "n": 1,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 4,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/5.png"
+   },
+   {
+    "n": 5,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 7,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/10.png"
+   },
+   {
+    "n": 8,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/12.png"
+   },
+   {
+    "n": 9,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 10,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/15.png"
+   },
+   {
+    "n": 11,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 12,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 18,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/18.png"
+   },
+   {
+    "n": 13,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 14,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 15,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 27,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/27.png"
+   },
+   {
+    "n": 16,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/30.png"
+   },
+   {
+    "n": 17,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 31,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/31.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "i = neAv_d",
+    "label": "current from drift velocity",
+    "source": 2
+   },
+   {
+    "tex": "\\vec{v}_d = \\frac{\\vec{E}e}{m}\\tau",
+    "label": "drift velocity in a field",
+    "source": 3
+   },
+   {
+    "tex": "\\rho = \\frac{m}{ne^2\\tau}, \\quad \\sigma = \\frac{1}{\\rho} = \\frac{ne^2\\tau}{m}",
+    "label": "resistivity and conductivity of a metal",
+    "source": 4
+   },
+   {
+    "tex": "R = \\frac{\\rho L}{A}",
+    "label": "resistance of a prismatic conductor",
+    "source": 4
+   },
+   {
+    "tex": "\\vec{J} = \\frac{\\vec{E}}{\\rho} = \\sigma \\vec{E}",
+    "label": "field, current density and resistivity",
+    "source": 5
+   },
+   {
+    "tex": "V_1 - V_2 + \\mathcal{E}_{12} = \\sum IR",
+    "label": "Ohm's law for any branch, 1 to 2",
+    "source": 6
+   },
+   {
+    "tex": "\\rho = \\rho_0(1 + \\alpha \\Delta T)",
+    "label": "resistivity versus temperature, near room temperature",
+    "source": 7
+   },
+   {
+    "tex": "\\frac{1}{R_{eff}} = \\frac{1}{R_1} + \\frac{1}{R_2}",
+    "label": "resistors in parallel; current divides in inverse ratio of resistances",
+    "source": 10
+   },
+   {
+    "tex": "\\frac{dH}{dt} = i^2R = Vi = \\frac{V^2}{R}",
+    "label": "heat dissipation (power) in a resistor",
+    "source": 16
+   },
+   {
+    "tex": "R_L = R_{Th}",
+    "label": "load for maximum power transfer",
+    "source": 17
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "A",
+    "meaning": "cross-section area"
+   },
+   {
+    "symbol": "e",
+    "meaning": "charge of each carrier"
+   },
+   {
+    "symbol": "n",
+    "meaning": "free charge carriers per unit volume"
+   },
+   {
+    "symbol": "v_d",
+    "meaning": "drift velocity"
+   },
+   {
+    "symbol": "E",
+    "meaning": "electric field"
+   },
+   {
+    "symbol": "\\tau",
+    "meaning": "mean relaxation time"
+   },
+   {
+    "symbol": "m",
+    "meaning": "electron mass"
+   },
+   {
+    "symbol": "\\rho",
+    "meaning": "resistivity"
+   },
+   {
+    "symbol": "\\sigma",
+    "meaning": "conductivity"
+   },
+   {
+    "symbol": "L",
+    "meaning": "length along the current"
+   },
+   {
+    "symbol": "J",
+    "meaning": "current density"
+   },
+   {
+    "symbol": "\\mathcal{E}_{12}",
+    "meaning": "EMF driving from 1 to 2"
+   },
+   {
+    "symbol": "\\Delta T",
+    "meaning": "rise in temperature"
+   },
+   {
+    "symbol": "\\alpha",
+    "meaning": "temperature coefficient of resistance"
+   },
+   {
+    "symbol": "H",
+    "meaning": "heat produced"
+   },
+   {
+    "symbol": "R_L",
+    "meaning": "load resistance"
+   },
+   {
+    "symbol": "R_{Th}",
+    "meaning": "Thevenin resistance of the driving network"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "Current is the rate of flow of charge, $I = dQ/dt$. In a metal the field makes electrons drift slowly (mm/s to cm/s) against it, on top of random thermal motion of order $10^6$ m/s; conventional current runs opposite to the electron flow.",
+    "source": 1
+   },
+   {
+    "text": "Between collisions an electron accelerates freely for the mean relaxation time $\\tau$, then its velocity is randomised. Averaging gives the drift velocity, and with it Ohm's law microscopically: resistivity is a material property, $\\rho = m/ne^2\\tau$, falling as $\\tau$ rises.",
+    "source": 3
+   },
+   {
+    "text": "Locally, current follows the total pushing field: $\\vec{J} = \\sigma(\\vec{E} + \\vec{E}^*)$, where $\\vec{E}^*$ is the non-electrostatic field inside a battery. Integrated along a branch this becomes Ohm's law for any branch, and round a closed loop it becomes Kirchhoff's loop law, $\\sum \\mathcal{E} = \\sum IR$.",
+    "source": 6
+   },
+   {
+    "text": "Kirchhoff's junction law is just charge conservation with no accumulation, and it applies to any closed boundary, not only to a point junction. Effective resistance of any network is $R_{eff} = V/i$ for a test battery connected across it.",
+    "source": 8
+   },
+   {
+    "text": "Every circuit of batteries, current sources and resistors is linear: each branch current is a linear combination of the sources. That one fact powers superposition, Thevenin, Norton, Millman and reciprocity — replace a messy network by one source and one resistance seen from the load's terminals.",
+    "source": 11
+   }
+  ],
+  "core": [
+   {
+    "text": "Current is the rate of flow of charge, $I = dQ/dt$. In a metal the field makes electrons drift slowly (mm/s to cm/s) against it, on top of random thermal motion of order $10^6$ m/s; conventional current runs opposite to the electron flow.",
+    "marks": [
+     "$I = dQ/dt$",
+     "conventional current runs opposite"
+    ],
+    "page": 1,
+    "figures": [
+     {
+      "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p1_1.png",
+      "alt": "Notes diagram — Drift and Network Theorems",
+      "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.1",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "text": "Between collisions an electron accelerates freely for the mean relaxation time $\\tau$, then its velocity is randomised. Averaging gives the drift velocity, and with it Ohm's law microscopically: resistivity is a material property, $\\rho = m/ne^2\\tau$, falling as $\\tau$ rises.",
+    "marks": [
+     "mean relaxation time $\\tau$",
+     "$\\rho = m/ne^2\\tau$"
+    ],
+    "page": 4
+   },
+   {
+    "text": "Locally, current follows the total pushing field: $\\vec{J} = \\sigma(\\vec{E} + \\vec{E}^*)$, where $\\vec{E}^*$ is the non-electrostatic field inside a battery. Integrated along a branch this becomes Ohm's law for any branch, and round a closed loop it becomes Kirchhoff's loop law, $\\sum \\mathcal{E} = \\sum IR$.",
+    "marks": [
+     "$\\vec{J} = \\sigma(\\vec{E} + \\vec{E}^*)$",
+     "$\\sum \\mathcal{E} = \\sum IR$"
+    ],
+    "page": 8
+   },
+   {
+    "text": "Kirchhoff's junction law is just charge conservation with no accumulation, and it applies to any closed boundary, not only to a point junction. Effective resistance of any network is $R_{eff} = V/i$ for a test battery connected across it.",
+    "marks": [
+     "charge conservation with no accumulation",
+     "$R_{eff} = V/i$"
+    ],
+    "page": 12
+   },
+   {
+    "text": "Every circuit of batteries, current sources and resistors is linear: each branch current is a linear combination of the sources. That one fact powers superposition, Thevenin, Norton, Millman and reciprocity — replace a messy network by one source and one resistance seen from the load's terminals.",
+    "marks": [
+     "linear combination of the sources",
+     "one source and one resistance"
+    ],
+    "page": 16
+   }
+  ],
+  "callout": {
+   "lines": [
+    "For electrodes of any shape in a homogeneous medium, resistance and capacitance of the same geometry multiply to a constant.",
+    "RC = ρε₀ (with a dielectric, RC = ρε) — geometry cancels out."
+   ],
+   "title": "RC = ρε₀"
+  },
+  "patterns": [
+   {
+    "pattern": "Effective resistance of a symmetric resistor network between two points",
+    "move": "Use the symmetry to cut the number of unknown branch currents, write one loop equation, then take $R_{eff} = V/i$ for the total current drawn.",
+    "page": 13
+   },
+   {
+    "pattern": "Current or voltage in a series-parallel circuit",
+    "move": "Collapse parallel pairs with $1/R_{eff} = 1/R_1 + 1/R_2$, add series resistances, get the total current, then split it between parallel branches in the inverse ratio of resistances.",
+    "page": 16
+   },
+   {
+    "pattern": "A ladder network where the wanted current looks hard to reach",
+    "move": "Use linearity: assume the wanted current is 1 A, work backwards to the source current that would produce it, then scale everything by the ratio of actual to assumed source.",
+    "page": 18
+   },
+   {
+    "pattern": "Resistance of an infinite grid between neighbouring points",
+    "move": "Superpose two symmetric operations — tap current $I$ in at A and out at infinity, then in at infinity and out at B; symmetry sends $I/4$ along the direct link each time, giving $R_{eff} = R_0/2$.",
+    "page": 20
+   },
+   {
+    "pattern": "Resistance between electrodes buried in a poorly conducting medium",
+    "move": "Slice the medium into thin shells in series, $dR = \\rho\\,dr/4\\pi r^2$, and integrate; or use $RC = \\rho\\varepsilon_0$ with the known capacitance of the same geometry.",
+    "page": 21
+   },
+   {
+    "pattern": "Same network, several different load resistances asked one after another",
+    "move": "Thevenin-reduce once: $V_{Th}$ is the open-circuit voltage, $R_{Th}$ the resistance with batteries shorted and current sources opened; then each load is a one-line $i = V_{Th}/(R_{Th} + R_L)$.",
+    "page": 27
+   }
+  ],
+  "remember": [
+   "Drift velocity is $\\vec{v}_d = \\vec{E}e\\tau/m$ — the factor of 2 in some books is Drude's historical error; it appears only if collisions are not independent.",
+   "In superposition, an idle battery is short-circuited but an idle current source is open-circuited — swapping these ruins the answer.",
+   "For $R_{Th}$, remove the load first: batteries become short circuits, current sources become open circuits.",
+   "Maximum power ($R_L = R_{Th}$) is not maximum efficiency — efficiency keeps rising as $R_L \\to \\infty$.",
+   "A balanced Wheatstone bridge makes the middle branch redundant only for anything except a battery connected between the equipotential points."
+  ],
+  "subject": "Physics",
+  "topic": "Drift and Network Theorems",
+  "title": "Drift, Ohm's Law and Network Theorems",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Electric Current, Drift Velocity and Current Density",
+    "title": "A slow drift riding on fast random motion",
+    "counts": {
+     "core": 7,
+     "formulas": 2,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 22
+   },
+   {
+    "name": "Ohm's Law, Resistivity and Temperature",
+    "title": "Ohm's law is the drift model averaged — resistivity is the material's fingerprint",
+    "counts": {
+     "core": 6,
+     "formulas": 4,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 35
+   },
+   {
+    "name": "Kirchhoff's Laws and the Generalised Ohm's Law",
+    "title": "One local law, J = σ(E + E*), integrates into every circuit rule",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 46
+   },
+   {
+    "name": "Combination of Resistances and the Wheatstone Bridge",
+    "title": "Same current means series, same voltage means parallel",
+    "counts": {
+     "core": 3,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 44
+   },
+   {
+    "name": "Circuit Theorems: Superposition, Thevenin and Norton",
+    "title": "Linearity is the master key — every theorem is one of its faces",
+    "counts": {
+     "core": 7,
+     "formulas": 0,
+     "patterns": 5,
+     "remember": 3
+    },
+    "pyqCount": 0
+   },
+   {
+    "name": "Heating Effect, Maximum Power and Grouping of Cells",
+    "title": "Power is the battery's output split by resistances — match the load to the driver",
+    "counts": {
+     "core": 6,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 60
+   }
+  ]
+ },
+ "topics": {
+  "Electric Current, Drift Velocity and Current Density": {
+   "chapter": "Current Electricity",
+   "covered": true,
+   "given": "Physics · Current Electricity",
+   "find": "A slow drift riding on fast random motion",
+   "sources": [
+    {
+     "n": 1,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/6.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "i = neAv_d",
+     "label": "current from drift velocity",
+     "source": 2
+    },
+    {
+     "tex": "\\vec{v}_d = \\frac{\\vec{E}e}{m}\\tau",
+     "label": "drift velocity in a field",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "A",
+     "meaning": "cross-section area"
+    },
+    {
+     "symbol": "e",
+     "meaning": "charge of each carrier"
+    },
+    {
+     "symbol": "n",
+     "meaning": "free charge carriers per unit volume"
+    },
+    {
+     "symbol": "v_d",
+     "meaning": "drift velocity"
+    },
+    {
+     "symbol": "E",
+     "meaning": "electric field"
+    },
+    {
+     "symbol": "\\tau",
+     "meaning": "mean relaxation time"
+    },
+    {
+     "symbol": "m",
+     "meaning": "electron mass"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Current is the rate of flow of charge, $I = dQ/dt$. In a metal the field makes electrons drift slowly (mm/s to cm/s) against it, on top of random thermal motion of order $10^6$ m/s; conventional current runs opposite to the electron flow.",
+     "source": 1
+    },
+    {
+     "text": "In the model of conduction in metals, in the absence of an applied electric field the electrons behave like gas particles in random thermal motion, so on an average total charge crossing any section of a conductor is zero. When a field is created in the conductor it accelerates the electrons, but after some time they collide with lattice points and amongst themselves and their velocities get randomised again; the overall effect is that the electrons advance on an average by a small velocity — the drift velocity.",
+     "source": 1
+    },
+    {
+     "text": "Let $n$ be the number of free charge carriers per unit volume. In time $\\Delta t$ the carriers advance by $v_d \\Delta t$, so the number crossing a cross-section $A$ is $nAv_d\\Delta t$; with charge $e$ on each carrier, the charge crossed is $neAv_d\\Delta t$, and hence $i = neAv_d$.",
+     "source": 2
+    },
+    {
+     "text": "The quantity $ne\\vec v_d$ is known as current density $\\vec J$: its magnitude is the amount of charge flowing per unit time per unit area held perpendicular to the drift velocity, and the direction of the current density vector is the same as that of the total drift velocity. Through an elemental patch, $di = \\vec J \\cdot d\\vec S$.",
+     "source": 2
+    },
+    {
+     "text": "Apart from the directed drift, the charge carriers undergo random collisions, after every one of which their velocity is randomised with average zero. The mean time elapsed since the last collision for the charge carriers is called the mean relaxation time $\\tau$ — it equals the average time between two successive collisions, and also the mean time remaining for the next collision, because collisions are memoryless events, like rolls of a die. Mean relaxation time is governed by the thermal velocity of the electrons; with increase in temperature, mean relaxation time decreases due to frequent collisions.",
+     "source": 3
+    },
+    {
+     "text": "Between collisions an electron accelerates freely for the mean relaxation time $\\tau$, then its velocity is randomised. Averaging gives the drift velocity, and with it Ohm's law microscopically: $\\vec v_d = \\frac{\\vec E e}{m}\\tau$. With increase in temperature the drift velocity decreases, due to the reduction in mean relaxation time.",
+     "source": 4
+    },
+    {
+     "text": "The continuity equation is charge conservation applied to a closed surface: the charge flowing out must equal the rate of depletion of charge inside the boundary. For steady state conduction there is no net accumulation or depletion anywhere, so $\\oint \\vec J \\cdot d\\vec S = 0$ — what flows into any closed boundary flows out.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Current is the rate of flow of charge, $I = dQ/dt$. In a metal the field makes electrons drift slowly (mm/s to cm/s) against it, on top of random thermal motion of order $10^6$ m/s; conventional current runs opposite to the electron flow.",
+     "marks": [
+      "$I = dQ/dt$",
+      "conventional current runs opposite"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p1_1.png",
+       "alt": "Notes diagram — Electric Current, Drift Velocity and Current Density",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "In the model of conduction in metals, in the absence of an applied electric field the electrons behave like gas particles in random thermal motion, so on an average total charge crossing any section of a conductor is zero. When a field is created in the conductor it accelerates the electrons, but after some time they collide with lattice points and amongst themselves and their velocities get randomised again; the overall effect is that the electrons advance on an average by a small velocity — the drift velocity.",
+     "marks": [
+      "random thermal motion",
+      "on an average total charge crossing any section"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Let $n$ be the number of free charge carriers per unit volume. In time $\\Delta t$ the carriers advance by $v_d \\Delta t$, so the number crossing a cross-section $A$ is $nAv_d\\Delta t$; with charge $e$ on each carrier, the charge crossed is $neAv_d\\Delta t$, and hence $i = neAv_d$.",
+     "marks": [
+      "$i = neAv_d$"
+     ],
+     "page": 2
+    },
+    {
+     "text": "The quantity $ne\\vec v_d$ is known as current density $\\vec J$: its magnitude is the amount of charge flowing per unit time per unit area held perpendicular to the drift velocity, and the direction of the current density vector is the same as that of the total drift velocity. Through an elemental patch, $di = \\vec J \\cdot d\\vec S$.",
+     "marks": [
+      "is known as current density",
+      "same as that of the total drift velocity"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Electric Current, Drift Velocity and Current Density",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "Apart from the directed drift, the charge carriers undergo random collisions, after every one of which their velocity is randomised with average zero. The mean time elapsed since the last collision for the charge carriers is called the mean relaxation time $\\tau$ — it equals the average time between two successive collisions, and also the mean time remaining for the next collision, because collisions are memoryless events, like rolls of a die. Mean relaxation time is governed by the thermal velocity of the electrons; with increase in temperature, mean relaxation time decreases due to frequent collisions.",
+     "marks": [
+      "mean relaxation time",
+      "decreases due to frequent collisions"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Between collisions an electron accelerates freely for the mean relaxation time $\\tau$, then its velocity is randomised. Averaging gives the drift velocity, and with it Ohm's law microscopically: $\\vec v_d = \\frac{\\vec E e}{m}\\tau$. With increase in temperature the drift velocity decreases, due to the reduction in mean relaxation time.",
+     "marks": [
+      "mean relaxation time $\\tau$",
+      "velocity is randomised"
+     ],
+     "page": 4
+    },
+    {
+     "text": "The continuity equation is charge conservation applied to a closed surface: the charge flowing out must equal the rate of depletion of charge inside the boundary. For steady state conduction there is no net accumulation or depletion anywhere, so $\\oint \\vec J \\cdot d\\vec S = 0$ — what flows into any closed boundary flows out.",
+     "marks": [
+      "no net accumulation or depletion",
+      "steady state conduction"
+     ],
+     "page": 6
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "Drift velocity is $\\vec{v}_d = \\vec{E}e\\tau/m$ — the factor of 2 in some books is Drude's historical error; it appears only if collisions are not independent."
+   ],
+   "subject": "Physics",
+   "topic": "Electric Current, Drift Velocity and Current Density",
+   "title": "A slow drift riding on fast random motion",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Current, Current Density and Drift Velocity",
+   "pyqs": [
+    {
+     "qid": "ml7xe4vj",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ltr",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "mp9w1y8u",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmbw",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1v1sw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsblnqwx",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldpk8tj4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr17hf1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyr3d00",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh02gui7",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56wjhws",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qso1o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dxt71y",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6kn6rwa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "80wYG2HdaixLuTwhLh1kmj3riu6",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "lP6alCHw21SjYHWeAl1klrh1w76",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "tGajPSqxeHTZMhCeKY1klrosthm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "xpWIIvBgrgxysqhEjq1krpli03n",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "KFdEQ3srMBl8wIzd3GdEJ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "0pfaa66idpGct060y36tc",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "lZRfiw1IFBLDNUDX",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "gOyCKb1pbFGV1tyk",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Ohm's Law, Resistivity and Temperature": {
+   "chapter": "Current Electricity",
+   "covered": true,
+   "given": "Physics · Current Electricity",
+   "find": "Ohm's law is the drift model averaged — resistivity is the material's fingerprint",
+   "sources": [
+    {
+     "n": 1,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 2,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 3,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 5,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/11.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\rho = \\frac{m}{ne^2\\tau}, \\quad \\sigma = \\frac{1}{\\rho} = \\frac{ne^2\\tau}{m}",
+     "label": "resistivity and conductivity of a metal",
+     "source": 2
+    },
+    {
+     "tex": "R = \\frac{\\rho L}{A}",
+     "label": "resistance of a prismatic conductor",
+     "source": 2
+    },
+    {
+     "tex": "\\vec{J} = \\frac{\\vec{E}}{\\rho} = \\sigma \\vec{E}",
+     "label": "field, current density and resistivity",
+     "source": 3
+    },
+    {
+     "tex": "\\rho = \\rho_0(1 + \\alpha \\Delta T)",
+     "label": "resistivity versus temperature, near room temperature",
+     "source": 4
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\rho",
+     "meaning": "resistivity"
+    },
+    {
+     "symbol": "\\sigma",
+     "meaning": "conductivity"
+    },
+    {
+     "symbol": "A",
+     "meaning": "area perpendicular to the current"
+    },
+    {
+     "symbol": "L",
+     "meaning": "length along the current"
+    },
+    {
+     "symbol": "J",
+     "meaning": "current density"
+    },
+    {
+     "symbol": "\\Delta T",
+     "meaning": "rise in temperature"
+    },
+    {
+     "symbol": "\\alpha",
+     "meaning": "temperature coefficient of resistance"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The ratio of potential difference and current through a conductor is called resistance, $R = V/I$. If the current is directly proportional to the voltage applied, we call such a conductor an ohmic conductor. Metals are ohmic conductors at room temperature; non-ohmic conductors can be created by doping semiconductors.",
+     "source": 1
+    },
+    {
+     "text": "Ohm's law comes out of the drift model: with $V = EL$ and $I = neAv_d = neA\\cdot Ee\\tau/m$, the ratio $V/I$ is a constant for a conductor of given dimensions and material at a given temperature — the factors $m$, $n$, $e$, $\\tau$ belong to the material, and $L$, $A$ to the geometry. This shows metals are ohmic.",
+     "source": 2
+    },
+    {
+     "text": "The factor $\\rho = m/ne^2\\tau$ obtained during the derivation of Ohm's law is a material property known as resistivity; its reciprocal is called conductivity, $\\sigma = 1/\\rho = ne^2\\tau/m$. Using it, the resistance of any prismatic conductor is $R = \\rho L/A$, where $L$ is along the current and $A$ is perpendicular to the current.",
+     "source": 2
+    },
+    {
+     "text": "Locally, at each point of a conductor, the same physics reads $\\vec{J} = \\frac{\\vec{E}}{\\rho} = \\sigma \\vec{E}$: current density is fixed by the local field and the local resistivity, not by the shape of the whole conductor. This is the form of Ohm's law to use when the field or the cross-section varies from point to point.",
+     "source": 3
+    },
+    {
+     "text": "In a metal, $n$ does not change with temperature but $\\tau$ reduces, so resistivity rises; near room temperature we can approximately write $\\rho = \\rho_0(1 + \\alpha\\Delta T)$, where $\\alpha$ is called the temperature coefficient of resistance. For most metals the coefficients of thermal expansion are about two orders of magnitude smaller, so the same form holds for resistance too. In the case of semiconductors, $n$ itself increases with increase in temperature, and this effect is predominant — thus the resistance of a semiconductor decreases with rise in temperature.",
+     "source": 4
+    },
+    {
+     "text": "Small carbon resistors for printed circuit boards carry their value as a ring pattern: typically there are four rings on such resistors, read as explained by the notes' colour graphic (the notes give a mnemonic for the colour order). Sometimes the fourth ring is missing, which corresponds to a tolerance of $\\pm 20\\%$; sometimes a fifth ring might be present, which represents the temperature coefficient.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "The ratio of potential difference and current through a conductor is called resistance, $R = V/I$. If the current is directly proportional to the voltage applied, we call such a conductor an ohmic conductor. Metals are ohmic conductors at room temperature; non-ohmic conductors can be created by doping semiconductors.",
+     "marks": [
+      "is called resistance",
+      "ohmic conductors"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Ohm's law comes out of the drift model: with $V = EL$ and $I = neAv_d = neA\\cdot Ee\\tau/m$, the ratio $V/I$ is a constant for a conductor of given dimensions and material at a given temperature — the factors $m$, $n$, $e$, $\\tau$ belong to the material, and $L$, $A$ to the geometry. This shows metals are ohmic.",
+     "marks": [
+      "constant for a conductor of given dimensions and material"
+     ],
+     "page": 5
+    },
+    {
+     "text": "The factor $\\rho = m/ne^2\\tau$ obtained during the derivation of Ohm's law is a material property known as resistivity; its reciprocal is called conductivity, $\\sigma = 1/\\rho = ne^2\\tau/m$. Using it, the resistance of any prismatic conductor is $R = \\rho L/A$, where $L$ is along the current and $A$ is perpendicular to the current.",
+     "marks": [
+      "material property",
+      "$R = \\rho L/A$"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — Ohm's Law, Resistivity and Temperature",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "text": "Locally, at each point of a conductor, the same physics reads $\\vec{J} = \\frac{\\vec{E}}{\\rho} = \\sigma \\vec{E}$: current density is fixed by the local field and the local resistivity, not by the shape of the whole conductor. This is the form of Ohm's law to use when the field or the cross-section varies from point to point.",
+     "marks": [
+      "$\\vec{J} = \\frac{\\vec{E}}{\\rho} = \\sigma \\vec{E}$"
+     ],
+     "page": 6
+    },
+    {
+     "text": "In a metal, $n$ does not change with temperature but $\\tau$ reduces, so resistivity rises; near room temperature we can approximately write $\\rho = \\rho_0(1 + \\alpha\\Delta T)$, where $\\alpha$ is called the temperature coefficient of resistance. For most metals the coefficients of thermal expansion are about two orders of magnitude smaller, so the same form holds for resistance too. In the case of semiconductors, $n$ itself increases with increase in temperature, and this effect is predominant — thus the resistance of a semiconductor decreases with rise in temperature.",
+     "marks": [
+      "temperature coefficient of resistance",
+      "resistance of a semiconductor decreases"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Small carbon resistors for printed circuit boards carry their value as a ring pattern: typically there are four rings on such resistors, read as explained by the notes' colour graphic (the notes give a mnemonic for the colour order). Sometimes the fourth ring is missing, which corresponds to a tolerance of $\\pm 20\\%$; sometimes a fifth ring might be present, which represents the temperature coefficient.",
+     "marks": [
+      "four rings",
+      "tolerance of $\\pm 20\\%$"
+     ],
+     "page": 11,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p11_1.png",
+       "alt": "Notes diagram — Ohm's Law, Resistivity and Temperature",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.11",
+       "page": 11
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "Resistivity depends only on the material and its temperature: stretching or bending a wire changes $R$ only through $L$ and $A$ in $R = \\rho L/A$, never through $\\rho$."
+   ],
+   "subject": "Physics",
+   "topic": "Ohm's Law, Resistivity and Temperature",
+   "title": "Ohm's law is the drift model averaged — resistivity is the material's fingerprint",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+   "bankTopic": "Resistance and Resistivity",
+   "pyqs": [
+    {
+     "qid": "m6qvbxgm",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o9zi",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnur64",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscpqh3c",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6jbrc",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luxwco6g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es18v",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv5gt1ps",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc58ec5",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldtyrs3j",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldws3r8d",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldyeqsgs",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgriitoy",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgvtgqlg",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bvl9r",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59q8oh3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6ma3lde",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p50ibg",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgmc4r",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgp9n8",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryt5g00",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "k7H73ooaxw5SRjDAoH1klulf7ut",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "A2kPmvArT3fBp9ggf3jgy2xukev21dnd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "98vIQwSQdX5DxVcjkS3rsa0w2w9jwzhx53v",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Lkglb7x9eP3YPu86NA18hoxe66ijvzsy5bj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MNHy91FwKSD3f1uwlCAO6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pZX3OApbxTGvUBepqcLb6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "ylwu9ATRfrMmV19byR18hoxe66ijvwwkzsm",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "sgUjbwzNCmrOI2y6lNHln",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "s2JnPrPA5eQb065iOs1klmf9v08",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31damsn",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "qkfzXkk4NtqmJUoP",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq4du",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "W0Yp4gh8gzh7pFgV",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "WB8X5uHFdgLImheC",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Kirchhoff's Laws and the Generalised Ohm's Law": {
+   "chapter": "Current Electricity",
+   "covered": true,
+   "given": "Physics · Current Electricity",
+   "find": "One local law, J = σ(E + E*), integrates into every circuit rule",
+   "sources": [
+    {
+     "n": 1,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 2,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/13.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "V_1 - V_2 + \\mathcal{E}_{12} = \\sum IR",
+     "label": "Ohm's law for any branch, 1 to 2",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\mathcal{E}_{12}",
+     "meaning": "EMF driving from 1 to 2"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Locally, current follows the total pushing field: $\\vec{J} = \\sigma(\\vec{E} + \\vec{E}^*)$, where $\\vec{E}^*$ is the non-electrostatic field inside a battery. Integrated along a branch this becomes Ohm's law for any branch, and round a closed loop it becomes Kirchhoff's loop law, $\\sum \\mathcal{E} = \\sum IR$.",
+     "source": 1
+    },
+    {
+     "text": "Integrating the generalised Ohm's law along a stream tube from point 1 to point 2 gives Ohm's law for any branch: $V_1 - V_2 + \\mathcal{E}_{12} = \\sum IR$, where the potential difference comes from $\\int \\vec E \\cdot d\\vec r$ and the EMF from the non-electrostatic field. Here $I$ is considered positive from 1 to 2, and $\\mathcal{E}$ is positive if its driving polarity is from 1 to 2.",
+     "source": 1
+    },
+    {
+     "text": "Kirchhoff's loop law: the algebraic sum of all potential drops in a closed loop is zero. For applying it, if we cross a resistor while moving along the current we write a drop of $iR$, and a rise if we travel against the current; for batteries the convention is the same as discussed in the lectures on capacitor circuits.",
+     "source": 2
+    },
+    {
+     "text": "Kirchhoff's junction law is just charge conservation with no accumulation, and it applies to any closed boundary, not only to a point junction: the net current entering any region with no charge accumulation equals the current leaving it.",
+     "source": 2
+    },
+    {
+     "text": "Just as in capacitance circuits, we can take voltage variables at the various nodes and satisfy the junction law at the various nodes to find the node potentials. Since currents depend on potential differences rather than absolute potentials, we can choose the potential at one node as zero and consider it the reference node, relative to which the potentials of all other nodes are defined.",
+     "source": 3
+    },
+    {
+     "text": "Effective resistance of any network is $R_{eff} = V/i$ for a test battery connected across it: if a network of resistors is connected across a battery of EMF $V$ and draws a current $i$ from it, the effective resistance is simply $V/i$. The network's resistance is absolute — it does not depend on the voltage or current; the currents in the network simply scale up in proportion to the voltage of the battery.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "Locally, current follows the total pushing field: $\\vec{J} = \\sigma(\\vec{E} + \\vec{E}^*)$, where $\\vec{E}^*$ is the non-electrostatic field inside a battery. Integrated along a branch this becomes Ohm's law for any branch, and round a closed loop it becomes Kirchhoff's loop law, $\\sum \\mathcal{E} = \\sum IR$.",
+     "marks": [
+      "$\\vec{J} = \\sigma(\\vec{E} + \\vec{E}^*)$",
+      "$\\sum \\mathcal{E} = \\sum IR$"
+     ],
+     "page": 8
+    },
+    {
+     "text": "Integrating the generalised Ohm's law along a stream tube from point 1 to point 2 gives Ohm's law for any branch: $V_1 - V_2 + \\mathcal{E}_{12} = \\sum IR$, where the potential difference comes from $\\int \\vec E \\cdot d\\vec r$ and the EMF from the non-electrostatic field. Here $I$ is considered positive from 1 to 2, and $\\mathcal{E}$ is positive if its driving polarity is from 1 to 2.",
+     "marks": [
+      "Ohm's law for any branch",
+      "positive if its driving polarity is from 1 to 2"
+     ],
+     "page": 8
+    },
+    {
+     "text": "Kirchhoff's loop law: the algebraic sum of all potential drops in a closed loop is zero. For applying it, if we cross a resistor while moving along the current we write a drop of $iR$, and a rise if we travel against the current; for batteries the convention is the same as discussed in the lectures on capacitor circuits.",
+     "marks": [
+      "algebraic sum of all potential drops",
+      "is zero"
+     ],
+     "page": 12
+    },
+    {
+     "text": "Kirchhoff's junction law is just charge conservation with no accumulation, and it applies to any closed boundary, not only to a point junction: the net current entering any region with no charge accumulation equals the current leaving it.",
+     "marks": [
+      "charge conservation with no accumulation",
+      "any closed boundary"
+     ],
+     "page": 12
+    },
+    {
+     "text": "Just as in capacitance circuits, we can take voltage variables at the various nodes and satisfy the junction law at the various nodes to find the node potentials. Since currents depend on potential differences rather than absolute potentials, we can choose the potential at one node as zero and consider it the reference node, relative to which the potentials of all other nodes are defined.",
+     "marks": [
+      "take voltage variables at the various nodes",
+      "reference node"
+     ],
+     "page": 13
+    },
+    {
+     "text": "Effective resistance of any network is $R_{eff} = V/i$ for a test battery connected across it: if a network of resistors is connected across a battery of EMF $V$ and draws a current $i$ from it, the effective resistance is simply $V/i$. The network's resistance is absolute — it does not depend on the voltage or current; the currents in the network simply scale up in proportion to the voltage of the battery.",
+     "marks": [
+      "$R_{eff} = V/i$",
+      "test battery"
+     ],
+     "page": 13,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p13_1.png",
+       "alt": "Notes diagram — Kirchhoff's Laws and the Generalised Ohm's Law",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.13",
+       "page": 13
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Effective resistance of a symmetric resistor network between two points",
+     "move": "Use the symmetry to cut the number of unknown branch currents, write one loop equation, then take $R_{eff} = V/i$ for the total current drawn.",
+     "page": 13
+    }
+   ],
+   "remember": [
+    "Kirchhoff's junction law is not only for point junctions: it holds for any closed boundary across which no charge accumulates — a whole sub-network can be treated as one junction."
+   ],
+   "subject": "Physics",
+   "topic": "Kirchhoff's Laws and the Generalised Ohm's Law",
+   "title": "One local law, J = σ(E + E*), integrates into every circuit rule",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+   "bankTopic": "Kirchhoff's Circuit Laws",
+   "pyqs": [
+    {
+     "qid": "m6rp6kyu",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgx8rwq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lscpfh6i",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfli46g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfm4cdp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsbktzxv",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2v3ok",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnzxarl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldr2sbbw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldye2us4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsweyym",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguyy172",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh2zzm8f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnz2zq1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l548aaar",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m2mrd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6e0745z",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6f4y8xg",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "l7ekr23e",
+     "exam": "jee-advanced",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsxt8cy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krwcbx8s",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks1ancr3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "aecEdv1Dr5FqKx6gdn1krpmmx6f",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "xagL93oSnBFOeei4jV1klt3taxm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "xr971ORaNsOaj5Pm4z1kmhpddrb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "8ypOZGsRiLM86zl85D7k9k2k5if4zch",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "htLaT80Pe6OnBR2js67k9k2k5dn4z3u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "i1uCwBkeYNgcyAFIk6jgy2xukfay6nd0",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "uu5d4cvMU6bChXP1DCjgy2xukg0hty7u",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "y6HsW4H9jYlQ4ErzREjgy2xukfl3bysw",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BCgVi1aNjcgze3ip7BOFl",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "M8TdbxuObbPsPtHBaZJhg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "VN4FR7NapTMf20BEkmKKp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "kgAMpEEtwe7r04rGmKKYn",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "zHfPErUeKcnUZPytaY1kjbe47jk",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "zRg9MTlDllqP6aOUQKNiO",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "5NHEvSOiSFvXpiKu",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ACmTZs0L84nU9o5Z",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "q6enrJemho3wyLDd",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "rpgwLXJELrUGEJXZwl1klff7dmn",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "fYVSRq9Yd8YfaqJO",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "rqIOIWOHa910tc2S531klmj1ku5",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "1l227e0e8",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lfw3fn",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "WTMNsN9U9rwTubZG",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "geSpm7i5JjpctjZq",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Combination of Resistances and the Wheatstone Bridge": {
+   "chapter": "Current Electricity",
+   "covered": true,
+   "given": "Physics · Current Electricity",
+   "find": "Same current means series, same voltage means parallel",
+   "sources": [
+    {
+     "n": 1,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 2,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 3,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/16.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{1}{R_{eff}} = \\frac{1}{R_1} + \\frac{1}{R_2}",
+     "label": "resistors in parallel; current divides in inverse ratio of resistances",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Two or more resistors are said to be connected in series if they carry the same current by virtue of configuration — they are on the same branch without any distributaries in between. In series $R_{eff} = R_1 + R_2$, and since the potential drop across any resistor is $iR$, in series the potential drop is in the direct ratio of the resistances.",
+     "source": 1
+    },
+    {
+     "text": "Two or more resistors are said to be connected in parallel if, by virtue of configuration, they have the same potential drops — they are directly connected between the same nodes. Then $\\frac{1}{R_{eff}} = \\frac{1}{R_1} + \\frac{1}{R_2}$, and in a parallel combination the total current supplied to the node is distributed in the inverse ratio of resistances.",
+     "source": 2
+    },
+    {
+     "text": "In the bridge configuration of the previous section, when the ratio condition holds, the two middle points become equipotential, and any resistor — anything else except a battery — connected between them draws no current; hence that middle branch becomes redundant under such circumstances. When this happens, we say that the circuit is a balanced Wheatstone bridge.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Two or more resistors are said to be connected in series if they carry the same current by virtue of configuration — they are on the same branch without any distributaries in between. In series $R_{eff} = R_1 + R_2$, and since the potential drop across any resistor is $iR$, in series the potential drop is in the direct ratio of the resistances.",
+     "marks": [
+      "carry the same current",
+      "direct ratio of the resistances"
+     ],
+     "page": 14,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p14_1.png",
+       "alt": "Notes diagram — Combination of Resistances and the Wheatstone Bridge",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.14",
+       "page": 14
+      }
+     ]
+    },
+    {
+     "text": "Two or more resistors are said to be connected in parallel if, by virtue of configuration, they have the same potential drops — they are directly connected between the same nodes. Then $\\frac{1}{R_{eff}} = \\frac{1}{R_1} + \\frac{1}{R_2}$, and in a parallel combination the total current supplied to the node is distributed in the inverse ratio of resistances.",
+     "marks": [
+      "same potential drops",
+      "inverse ratio of resistances"
+     ],
+     "page": 15
+    },
+    {
+     "text": "In the bridge configuration of the previous section, when the ratio condition holds, the two middle points become equipotential, and any resistor — anything else except a battery — connected between them draws no current; hence that middle branch becomes redundant under such circumstances. When this happens, we say that the circuit is a balanced Wheatstone bridge.",
+     "marks": [
+      "become equipotential",
+      "balanced Wheatstone bridge"
+     ],
+     "page": 15,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p15_1.png",
+       "alt": "Notes diagram — Combination of Resistances and the Wheatstone Bridge",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.15",
+       "page": 15
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Current or voltage in a series-parallel circuit",
+     "move": "Collapse parallel pairs with $1/R_{eff} = 1/R_1 + 1/R_2$, add series resistances, get the total current, then split it between parallel branches in the inverse ratio of resistances.",
+     "page": 16
+    }
+   ],
+   "remember": [
+    "A balanced Wheatstone bridge makes the middle branch redundant only for anything except a battery connected between the equipotential points."
+   ],
+   "subject": "Physics",
+   "topic": "Combination of Resistances and the Wheatstone Bridge",
+   "title": "Same current means series, same voltage means parallel",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+   "bankTopic": "Combination of Resistances",
+   "pyqs": [
+    {
+     "qid": "ml98p3m2",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrr2p7s",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvpun",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6w9oftl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutqs",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutrq",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgdlwra",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3x2ws",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6x19d",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luxwermh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luyitafd",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vyubq",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv7v4rh2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s25l3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldnw6r4n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldujr9xe",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgxxx9ci",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyfhpni",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgyqmx5w",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgnyljm0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56wkk9o",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58ht5hi",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5alfdcm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbp882",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w2z0ak",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6e08xkz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6p66e6u",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krqem0kb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krstwl6g",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktaey9sd",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbo0umg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte6mrk0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte75xdq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfoh3mo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth5w3sg",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kth62r3q",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktjp4x6w",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmoalrp",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "6IjIH2u0UVecFLCHeO1kmj47wr2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "OAKFczhSJhHOnGdgjt1kmlwk75h",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "y6hvErnHAm5XFyqG2N1kmkrqca9",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "TZXJHD7uRp6v3fzvrYjS1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "hYGjyeHl2OTqO98KEbvkk",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "FQ8Cd8K46xAOvsY92GHFC",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Circuit Theorems: Superposition, Thevenin and Norton": {
+   "chapter": "Current Electricity",
+   "covered": true,
+   "given": "Physics · Current Electricity",
+   "find": "Linearity is the master key — every theorem is one of its faces",
+   "sources": [
+    {
+     "n": 1,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 2,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 3,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 4,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 5,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 6,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 7,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/27.png"
+    },
+    {
+     "n": 8,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/28.png"
+    },
+    {
+     "n": 9,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/30.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Every circuit of batteries, current sources and resistors is linear: each branch current is a linear combination of the sources. That one fact powers superposition, Thevenin, Norton, Millman and reciprocity — replace a messy network by one source and one resistance seen from the load's terminals.",
+     "source": 1
+    },
+    {
+     "text": "An ideal current source is one which supplies a constant current irrespective of the network connected across its terminals. It can be imagined to be a battery of infinite EMF and infinite internal resistance, such that the ratio of EMF to internal resistance is a finite number equal to the current from the source. The potential drop across a current source can adjust according to the load network, but the current remains constant — while for an ideal battery the current can adjust but the potential drop is constant. Linearity holds with current sources too, and with a mix of current and voltage sources, so long as the other elements are only resistors.",
+     "source": 2
+    },
+    {
+     "text": "Superposition theorem (batteries): in any circuit containing only batteries and resistors, the current in a branch is the superposition of currents due to each battery acting alone, with all other batteries short-circuited. If batteries have internal resistances, they are treated just like external resistances for applying superposition.",
+     "source": 3
+    },
+    {
+     "text": "Superposition theorem (current sources): the net current in any branch is the superposition of currents due to each source individually, and scaling works linearly — scale a source by a factor and its contribution scales by the same factor. While considering the effect of any one current source, all other current sources are replaced by open circuits (and batteries by short circuits).",
+     "source": 4
+    },
+    {
+     "text": "Compensation theorem: any resistance in any network can be replaced by a voltage source that has zero internal resistance and a voltage equal to the potential drop across the resistor being replaced, due to the current flowing through it. One can verify that this makes no difference to the currents in the circuit, and hence also to the potential drops. The substitution theorem is the general form: replace any element by a voltage source equal to the voltage across it, or a current source equal to the current through it, and the rest of the network stays unaltered.",
+     "source": 6
+    },
+    {
+     "text": "Thevenin's theorem: an arbitrary network containing only batteries and resistors, connected to a load through only two terminals, can be replaced by a single ideal voltage source of EMF $V_{th}$ and a resistance $R_{th}$ in series. $V_{th}$ is the open-circuit voltage across the terminals, and $R_{th}$ is the resistance of the network across the terminals with all batteries replaced by short circuits and current sources replaced by open circuits.",
+     "source": 7
+    },
+    {
+     "text": "Norton's theorem: any linear driver circuit can be replaced by a single current source in parallel with a resistance. The Norton resistance $R_N$ is the same as the Thevenin resistance, and the Norton current $I_N$ is the short-circuit current between the two terminals; the two equivalents convert into each other through $\\mathcal{E}_{th} = I_N R_N$.",
+     "source": 8
+    }
+   ],
+   "core": [
+    {
+     "text": "Every circuit of batteries, current sources and resistors is linear: each branch current is a linear combination of the sources. That one fact powers superposition, Thevenin, Norton, Millman and reciprocity — replace a messy network by one source and one resistance seen from the load's terminals.",
+     "marks": [
+      "linear combination of the sources",
+      "one source and one resistance"
+     ],
+     "page": 16
+    },
+    {
+     "text": "An ideal current source is one which supplies a constant current irrespective of the network connected across its terminals. It can be imagined to be a battery of infinite EMF and infinite internal resistance, such that the ratio of EMF to internal resistance is a finite number equal to the current from the source. The potential drop across a current source can adjust according to the load network, but the current remains constant — while for an ideal battery the current can adjust but the potential drop is constant. Linearity holds with current sources too, and with a mix of current and voltage sources, so long as the other elements are only resistors.",
+     "marks": [
+      "constant current irrespective of the network connected across its terminals",
+      "infinite EMF and infinite internal resistance"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p17_1.png",
+       "alt": "Notes diagram — Circuit Theorems: Superposition, Thevenin and Norton",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    },
+    {
+     "text": "Superposition theorem (batteries): in any circuit containing only batteries and resistors, the current in a branch is the superposition of currents due to each battery acting alone, with all other batteries short-circuited. If batteries have internal resistances, they are treated just like external resistances for applying superposition.",
+     "marks": [
+      "acting alone",
+      "all other batteries short-circuited"
+     ],
+     "page": 18
+    },
+    {
+     "text": "Superposition theorem (current sources): the net current in any branch is the superposition of currents due to each source individually, and scaling works linearly — scale a source by a factor and its contribution scales by the same factor. While considering the effect of any one current source, all other current sources are replaced by open circuits (and batteries by short circuits).",
+     "marks": [
+      "replaced by open circuits",
+      "superposition of currents due to each source individually"
+     ],
+     "page": 20,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p20_1.png",
+       "alt": "Notes diagram — Circuit Theorems: Superposition, Thevenin and Norton",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.20",
+       "page": 20
+      }
+     ]
+    },
+    {
+     "text": "Compensation theorem: any resistance in any network can be replaced by a voltage source that has zero internal resistance and a voltage equal to the potential drop across the resistor being replaced, due to the current flowing through it. One can verify that this makes no difference to the currents in the circuit, and hence also to the potential drops. The substitution theorem is the general form: replace any element by a voltage source equal to the voltage across it, or a current source equal to the current through it, and the rest of the network stays unaltered.",
+     "marks": [
+      "can be replaced by a voltage source",
+      "makes no difference to the currents in the circuit"
+     ],
+     "page": 24
+    },
+    {
+     "text": "Thevenin's theorem: an arbitrary network containing only batteries and resistors, connected to a load through only two terminals, can be replaced by a single ideal voltage source of EMF $V_{th}$ and a resistance $R_{th}$ in series. $V_{th}$ is the open-circuit voltage across the terminals, and $R_{th}$ is the resistance of the network across the terminals with all batteries replaced by short circuits and current sources replaced by open circuits.",
+     "marks": [
+      "open-circuit voltage",
+      "batteries replaced by short circuits and current sources replaced by open circuits"
+     ],
+     "page": 27
+    },
+    {
+     "text": "Norton's theorem: any linear driver circuit can be replaced by a single current source in parallel with a resistance. The Norton resistance $R_N$ is the same as the Thevenin resistance, and the Norton current $I_N$ is the short-circuit current between the two terminals; the two equivalents convert into each other through $\\mathcal{E}_{th} = I_N R_N$.",
+     "marks": [
+      "short-circuit current",
+      "$R_N$ is the same as the Thevenin resistance"
+     ],
+     "page": 28
+    }
+   ],
+   "callout": {
+    "lines": [
+     "For electrodes of any shape in a homogeneous medium, resistance and capacitance of the same geometry multiply to a constant.",
+     "RC = ρε₀ (with a dielectric, RC = ρε) — geometry cancels out."
+    ],
+    "title": "RC = ρε₀"
+   },
+   "patterns": [
+    {
+     "pattern": "A ladder network where the wanted current looks hard to reach",
+     "move": "Use linearity: assume the wanted current is 1 A, work backwards to the source current that would produce it, then scale everything by the ratio of actual to assumed source.",
+     "page": 18
+    },
+    {
+     "pattern": "Resistance of an infinite grid between neighbouring points",
+     "move": "Superpose two symmetric operations — tap current $I$ in at A and out at infinity, then in at infinity and out at B; symmetry sends $I/4$ along the direct link each time, giving $R_{eff} = R_0/2$.",
+     "page": 20
+    },
+    {
+     "pattern": "Resistance between electrodes buried in a poorly conducting medium",
+     "move": "Slice the medium into thin shells in series, $dR = \\rho\\,dr/4\\pi r^2$, and integrate; or use $RC = \\rho\\varepsilon_0$ with the known capacitance of the same geometry.",
+     "page": 21
+    },
+    {
+     "pattern": "Same network, several different load resistances asked one after another",
+     "move": "Thevenin-reduce once: $V_{Th}$ is the open-circuit voltage, $R_{Th}$ the resistance with batteries shorted and current sources opened; then each load is a one-line $i = V_{Th}/(R_{Th} + R_L)$.",
+     "page": 27
+    },
+    {
+     "pattern": "A network stuck on a delta (or star) that blocks series–parallel reduction",
+     "move": "Convert the offending delta into a star (or the star at a node into a delta) so that ordinary series–parallel reduction can proceed; doing it the other way round must give the same effective resistance — a good check.",
+     "page": 30
+    }
+   ],
+   "remember": [
+    "In superposition, an idle battery is short-circuited but an idle current source is open-circuited — swapping these ruins the answer.",
+    "For $R_{Th}$, remove the load first: batteries become short circuits, current sources become open circuits.",
+    "Reciprocity: if in a circuit containing only one battery the battery is swapped with the position of an ideal ammeter, the reading of the ammeter remains unchanged — and likewise for a single current source swapped with an ideal voltmeter."
+   ],
+   "subject": "Physics",
+   "topic": "Circuit Theorems: Superposition, Thevenin and Norton",
+   "title": "Linearity is the master key — every theorem is one of its faces",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  },
+  "Heating Effect, Maximum Power and Grouping of Cells": {
+   "chapter": "Current Electricity",
+   "covered": true,
+   "given": "Physics · Current Electricity",
+   "find": "Power is the battery's output split by resistances — match the load to the driver",
+   "sources": [
+    {
+     "n": 1,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 2,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/31.png"
+    },
+    {
+     "n": 3,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 4,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 33,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/33.png"
+    },
+    {
+     "n": 5,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 34,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/34.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{dH}{dt} = i^2R = Vi = \\frac{V^2}{R}",
+     "label": "heat dissipation (power) in a resistor",
+     "source": 1
+    },
+    {
+     "tex": "R_L = R_{Th}",
+     "label": "load for maximum power transfer",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "H",
+     "meaning": "heat produced"
+    },
+    {
+     "symbol": "R_L",
+     "meaning": "load resistance"
+    },
+    {
+     "symbol": "R_{Th}",
+     "meaning": "Thevenin resistance of the driving network"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "Writing KVL for a battery driving current $i$ through a resistor, $\\mathcal{E} = iR$; multiplying both sides by $i$ gives $\\mathcal{E}i = i^2R$. Now $\\mathcal{E}i$ represents the power developed by the battery, therefore $i^2R$ must represent heat dissipation in the resistor. Hence for any resistor, $\\frac{dH}{dt} = i^2R = Vi = \\frac{V^2}{R}$.",
+     "source": 1
+    },
+    {
+     "text": "Maximum power transfer: let $R_{th}$ be the Thevenin resistance of a driver network driving a variable load $R_L$. The power dissipated in the load, $P = \\frac{V_{th}^2 R_L}{(R_{th} + R_L)^2}$, is maximum when the load resistance must be equal to the Thevenin resistance of the driver circuit, $R_L = R_{th}$. At this condition the power is nearly independent of small fluctuations in $R_L$.",
+     "source": 2
+    },
+    {
+     "text": "Maximum power is not the condition for maximum efficiency — in fact, for maximum efficiency $R_L \\to \\infty$. And the matching condition is one-sided: for a given fixed load $R$, if we had to choose the driver's $R_{th}$ for maximum dissipation in $R$, then $R_{th}$ must be chosen to be zero.",
+     "source": 2
+    },
+    {
+     "text": "Millman's theorem: if a network of several voltage sources connected in parallel drives current through a load resistor, the entire network can be reduced to a single battery and a single resistor in series with it, with $V = \\frac{V_1/R_1 + V_2/R_2 + V_3/R_3}{1/R_1 + 1/R_2 + 1/R_3}$ and $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$. Note that the $V_i$ are signed values: if upward polarity is taken as positive, a downward-polarity battery is counted negative. The theorem generalises to mixed parallel branches containing current and voltage sources simultaneously.",
+     "source": 3
+    },
+    {
+     "text": "In a series grouping of cells, the EMFs are simply added algebraically — keep in mind whether the batteries are supporting or opposing — and the effective (internal) resistance is simply added too. The same idea extends to any number of cells.",
+     "source": 4
+    },
+    {
+     "text": "A battery grid of $N$ cells arranged as $m$ rows with $n$ cells in a row (Millman's theorem plus series grouping gives its equivalent EMF and resistance) drives the maximum current through a load $R_L$ when the cells are arranged in such a manner that their effective resistance becomes equal to the external resistance, $mr/n = R_L$ with $mn = N$. Solve the two equations for $m$ and $n$ — provided integer values come out.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Writing KVL for a battery driving current $i$ through a resistor, $\\mathcal{E} = iR$; multiplying both sides by $i$ gives $\\mathcal{E}i = i^2R$. Now $\\mathcal{E}i$ represents the power developed by the battery, therefore $i^2R$ must represent heat dissipation in the resistor. Hence for any resistor, $\\frac{dH}{dt} = i^2R = Vi = \\frac{V^2}{R}$.",
+     "marks": [
+      "power developed by the battery",
+      "must represent heat dissipation"
+     ],
+     "page": 30
+    },
+    {
+     "text": "Maximum power transfer: let $R_{th}$ be the Thevenin resistance of a driver network driving a variable load $R_L$. The power dissipated in the load, $P = \\frac{V_{th}^2 R_L}{(R_{th} + R_L)^2}$, is maximum when the load resistance must be equal to the Thevenin resistance of the driver circuit, $R_L = R_{th}$. At this condition the power is nearly independent of small fluctuations in $R_L$.",
+     "marks": [
+      "load resistance must be equal to the Thevenin resistance",
+      "nearly independent of small fluctuations"
+     ],
+     "page": 31
+    },
+    {
+     "text": "Maximum power is not the condition for maximum efficiency — in fact, for maximum efficiency $R_L \\to \\infty$. And the matching condition is one-sided: for a given fixed load $R$, if we had to choose the driver's $R_{th}$ for maximum dissipation in $R$, then $R_{th}$ must be chosen to be zero.",
+     "marks": [
+      "not the condition for maximum efficiency"
+     ],
+     "page": 31
+    },
+    {
+     "text": "Millman's theorem: if a network of several voltage sources connected in parallel drives current through a load resistor, the entire network can be reduced to a single battery and a single resistor in series with it, with $V = \\frac{V_1/R_1 + V_2/R_2 + V_3/R_3}{1/R_1 + 1/R_2 + 1/R_3}$ and $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$. Note that the $V_i$ are signed values: if upward polarity is taken as positive, a downward-polarity battery is counted negative. The theorem generalises to mixed parallel branches containing current and voltage sources simultaneously.",
+     "marks": [
+      "signed values",
+      "single battery and a single resistor"
+     ],
+     "page": 32,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p32_1.png",
+       "alt": "Notes diagram — Heating Effect, Maximum Power and Grouping of Cells",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.32",
+       "page": 32
+      }
+     ]
+    },
+    {
+     "text": "In a series grouping of cells, the EMFs are simply added algebraically — keep in mind whether the batteries are supporting or opposing — and the effective (internal) resistance is simply added too. The same idea extends to any number of cells.",
+     "marks": [
+      "added algebraically",
+      "supporting or opposing"
+     ],
+     "page": 33,
+     "figures": [
+      {
+       "src": "/diagrams/50_CURRENT_ELECTRICITY_NOTES_T24J1_min/p33_1.png",
+       "alt": "Notes diagram — Heating Effect, Maximum Power and Grouping of Cells",
+       "title": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf · p.33",
+       "page": 33
+      }
+     ]
+    },
+    {
+     "text": "A battery grid of $N$ cells arranged as $m$ rows with $n$ cells in a row (Millman's theorem plus series grouping gives its equivalent EMF and resistance) drives the maximum current through a load $R_L$ when the cells are arranged in such a manner that their effective resistance becomes equal to the external resistance, $mr/n = R_L$ with $mn = N$. Solve the two equations for $m$ and $n$ — provided integer values come out.",
+     "marks": [
+      "effective resistance becomes equal to the external resistance",
+      "maximum current"
+     ],
+     "page": 34
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A fixed stock of N identical cells must drive a given load with maximum current — how should they be arranged?",
+     "move": "Impose the grid condition: $mn = N$ and effective internal resistance equal to the load, $mr/n = R_L$; solve for $m$ and $n$, then compute the current from the equivalent grid EMF $n\\mathcal{E}$ and total resistance.",
+     "page": 34
+    }
+   ],
+   "remember": [
+    "Maximum power ($R_L = R_{Th}$) is not maximum efficiency — efficiency keeps rising as $R_L \\to \\infty$."
+   ],
+   "subject": "Physics",
+   "topic": "Heating Effect, Maximum Power and Grouping of Cells",
+   "title": "Power is the battery's output split by resistances — match the load to the driver",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Power and Heating Effect of Current",
+   "pyqs": [
+    {
+     "qid": "ml7sqypu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg5t1zl",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgx2n14",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd5tt5u",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd8fgeo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv2es2na",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve9dw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vegqg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv9s2sy8",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb295ad",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsprd15",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq2otjb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgq3c0ja",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgrjqg3o",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguy6qmk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6lxz4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55k5jwd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5alepo2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6ntyjpv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krunnce6",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ks19va2d",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktacctwh",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbr1p8k",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjr8nv5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmnw0xt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmw4fvn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Oiu2ZRbw46fGrw79NP1kmiprbx8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "oDf2IL8d2d7FVXnwsv1kmipckqw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "40hnYKxW0rROM846gS7k9k2k5f7hmp6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Iq5eDmMxk6JKGrBLncjgy2xukfdqit5p",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "MHbXmErNaaT1l5yvVHjgy2xukeu2jla2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uIhcEzFu1YbjYBk0Kvjgy2xukf148qlr",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "4jjWHrnKr4IKDRK4E0lUh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "JlybRSy5VmrfmBLdret67",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "QGvTEfImdjpnMoMOsUGMj",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TDAQw6Br20fMX5WWviih2",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "YtHzseqCepostZcVqd6l3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fP2uVywjs5a44fwh6Z3rsa0w2w9jx3lqscb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "0FnGOyrhSQdUbYWKbkYry",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "HjtiIsdBTEsslnqP90qZF",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "kJUx3gjZbgYtasmb6h0bs",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "R4yweZrL7e7p0D9Y16OZk",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "bSrBLnM5jeXcZRl0QFD5X",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "p08V17yfRMlcysRp8J1klf1fw76",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "LklwnUiSpSO9Zkmh",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nxuzpw",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31cifq7",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l31gj59r",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "d64YIQxOUC6xmXcw",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfmfkt21",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfumqosu",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "VBqTK6O2O9Uz2MNA",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "LeIK1aAr1ED4jkSx",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "ZiHpAhp6kbYElwTC",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "tS1RMmmalhvW3BQI",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "n45THVOLm0IPeJTq",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "plnK8UfkILcELtWx",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "Cy7fSXIy2UPkikqw",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ae3bAf5clPJFkbtA",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "B6JootYK7CfkeBOL",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}

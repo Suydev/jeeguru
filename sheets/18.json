@@ -1,0 +1,2428 @@
+{
+ "chapter": {
+  "chapter": "Rotational Statics",
+  "covered": true,
+  "given": "Physics · Rotational Statics",
+  "find": "Torque Is dL/dt — Equilibrium Is Zero Torque About Every Point",
+  "sources": [
+   {
+    "n": 1,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/3.png"
+   },
+   {
+    "n": 3,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 5,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/5.png"
+   },
+   {
+    "n": 4,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/6.png"
+   },
+   {
+    "n": 5,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/7.png"
+   },
+   {
+    "n": 6,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/8.png"
+   },
+   {
+    "n": 7,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 9,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/9.png"
+   },
+   {
+    "n": 8,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 10,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/10.png"
+   },
+   {
+    "n": 9,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/11.png"
+   },
+   {
+    "n": 10,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/13.png"
+   },
+   {
+    "n": 11,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 15,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/15.png"
+   },
+   {
+    "n": 12,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/16.png"
+   },
+   {
+    "n": 13,
+    "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/23.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\vec{L}_O = \\vec{r} \\times \\vec{p} = \\vec{r} \\times m\\vec{v}",
+    "label": "Angular momentum of a particle about O",
+    "source": 1
+   },
+   {
+    "tex": "L_O = rmv\\sin\\phi = r_{\\perp}mv = mrv_{\\perp}",
+    "label": "Magnitude of angular momentum about O",
+    "source": 1
+   },
+   {
+    "tex": "\\vec{\\tau} = \\vec{r} \\times \\vec{F}",
+    "label": "Torque of a force about a point",
+    "source": 1
+   },
+   {
+    "tex": "\\vec{\\tau}_{ext} = \\frac{d\\vec{L}}{dt}",
+    "label": "Net external torque on a system of particles",
+    "source": 2
+   },
+   {
+    "tex": "\\vec{\\tau}_{\\lambda} = \\left[(\\vec{r} \\times \\vec{F}) \\cdot \\hat{n}\\right] \\hat{n} = \\left(\\vec{\\tau}_O \\cdot \\hat{n}\\right) \\hat{n}",
+    "label": "Torque about axis lambda through O",
+    "source": 2
+   },
+   {
+    "tex": "\\tau = rF_{\\perp} = Fr_{\\perp} = rF\\sin\\theta",
+    "label": "Magnitude of torque: force times perpendicular distance",
+    "source": 5
+   },
+   {
+    "tex": "\\sum \\vec{\\tau}_{ext} = 0, \\quad \\sum \\vec{F}_{ext} = 0",
+    "label": "Equilibrium of a still rigid body",
+    "source": 6
+   },
+   {
+    "tex": "\\vec{M} = \\vec{r}_1 \\times \\vec{F} + \\vec{r}_2 \\times (-\\vec{F}) = \\vec{r}_{12} \\times \\vec{F}",
+    "label": "Torque (moment) of a couple, independent of O",
+    "source": 7
+   }
+  ],
+  "symbols": [],
+  "concepts": [
+   {
+    "text": "Angular momentum about $O$ is $\\vec L_O = \\vec r \\times \\vec p$, and net torque about the same point is its rate of change: $\\vec\\tau_O = d\\vec L_O/dt$. Internal torques cancel in pairs, so only external torques matter for a system.",
+    "source": 2
+   },
+   {
+    "text": "A still rigid body is in equilibrium iff $\\sum \\vec F_{ext} = 0$ and $\\sum \\vec\\tau_{ext} = 0$ about every point. Choose the torque point to kill unknown reactions — through a hinge, a contact, or the intersection of two forces.",
+    "source": 6
+   },
+   {
+    "text": "Torque about an axis is only the component of $\\vec r \\times \\vec F$ along the axis. A force parallel to the axis, or intersecting it, gives zero torque about it; only the skew perpendicular component counts, with magnitude $r_\\perp F$.",
+    "source": 3
+   },
+   {
+    "text": "A couple — two equal, opposite forces — has the same torque about every point. More generally, equipollent systems have the same resultant force and the same torque about every point, so a force may be slid along its line of action, but a parallel shift needs an added couple $\\vec r \\times \\vec F$.",
+    "source": 7
+   },
+   {
+    "text": "As a load grows, the normal reaction shifts towards the edge it will topple about. Toppling starts when the whole normal sits at that edge; slipping starts at limiting friction — whichever threshold is reached first happens first.",
+    "source": 11
+   }
+  ],
+  "core": [
+   {
+    "text": "Angular momentum about $O$ is $\\vec L_O = \\vec r \\times \\vec p$, and net torque about the same point is its rate of change: $\\vec\\tau_O = d\\vec L_O/dt$. Internal torques cancel in pairs, so only external torques matter for a system.",
+    "marks": [
+     "only external torques matter"
+    ],
+    "page": 3,
+    "figures": [
+     {
+      "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p3_1.png",
+      "alt": "Notes diagram — Torque And Equilibrium",
+      "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.3",
+      "page": 3
+     }
+    ]
+   },
+   {
+    "text": "A still rigid body is in equilibrium iff $\\sum \\vec F_{ext} = 0$ and $\\sum \\vec\\tau_{ext} = 0$ about every point. Choose the torque point to kill unknown reactions — through a hinge, a contact, or the intersection of two forces.",
+    "marks": [
+     "$\\sum \\vec\\tau_{ext} = 0$ about every point",
+     "kill unknown reactions"
+    ],
+    "page": 8
+   },
+   {
+    "text": "Torque about an axis is only the component of $\\vec r \\times \\vec F$ along the axis. A force parallel to the axis, or intersecting it, gives zero torque about it; only the skew perpendicular component counts, with magnitude $r_\\perp F$.",
+    "marks": [
+     "only the skew perpendicular component counts"
+    ],
+    "page": 5
+   },
+   {
+    "text": "A couple — two equal, opposite forces — has the same torque about every point. More generally, equipollent systems have the same resultant force and the same torque about every point, so a force may be slid along its line of action, but a parallel shift needs an added couple $\\vec r \\times \\vec F$.",
+    "marks": [
+     "same torque about every point",
+     "a parallel shift needs an added couple"
+    ],
+    "page": 9,
+    "figures": [
+     {
+      "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p9_1.png",
+      "alt": "Notes diagram — Torque And Equilibrium",
+      "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.9",
+      "page": 9
+     }
+    ]
+   },
+   {
+    "text": "As a load grows, the normal reaction shifts towards the edge it will topple about. Toppling starts when the whole normal sits at that edge; slipping starts at limiting friction — whichever threshold is reached first happens first.",
+    "marks": [
+     "whole normal sits at that edge",
+     "whichever threshold is reached first happens first"
+    ],
+    "page": 15
+   }
+  ],
+  "callout": {
+   "lines": [
+    "A body in equilibrium under three forces: the three forces must be concurrent.",
+    "Or parallel — concurrency at infinity.",
+    "Proof: about the intersection of two forces, both give zero torque, so the third must also pass through it."
+   ],
+   "title": "Concurrency Theorem"
+  },
+  "patterns": [
+   {
+    "pattern": "Tension in a cable at point A, torque asked about the z-axis in 3D",
+    "move": "Resolve T into parallel, intersecting perpendicular and skew perpendicular parts; discard the first two and take torque of the skew part only, e.g. $d\\hat{i} \\times \\vec{T}_y$.",
+    "page": 6
+   },
+   {
+    "pattern": "Inclined pole or beam held by walls, a string or two ropes; find reactions or limiting load",
+    "move": "Use $\\sum F = 0$ plus torque balance about a point that removes unknowns; for limits test each rope going slack ($T=0$) and each rope reaching $T_{max}$ separately.",
+    "page": 10
+   },
+   {
+    "pattern": "Horizontal lamina hung by three vertical strings; compare the three tensions",
+    "move": "Balance torque about a median: the centroid lies on the median and the other two vertices are equidistant from it, so their tensions come out equal.",
+    "page": 11
+   },
+   {
+    "pattern": "Body in equilibrium under exactly three forces, angle or reaction direction asked",
+    "move": "Apply concurrency: force the third line of action through the intersection of the other two, then read the angle from geometry — no full force balance needed.",
+    "page": 13
+   },
+   {
+    "pattern": "Box pushed, truck accelerating, or block on a steepening incline: will it slip or topple first?",
+    "move": "Find the parameter for slipping assuming no toppling, then for toppling assuming no slipping (normal shifted to the edge); the smaller value occurs first.",
+    "page": 16
+   },
+   {
+    "pattern": "Several forces on a plate; find the single resultant and where it must act",
+    "move": "Match the resultant force vector, then match torque about a point lying on as many original forces as possible — their torques vanish and the point of application drops out.",
+    "page": 23
+   }
+  ],
+  "remember": [
+   "In a non-inertial frame, add the torque of pseudo forces — applied at the CM, so it gives zero torque about the CM.",
+   "Torque about an axis does not depend on which point on the axis you choose.",
+   "At the verge of toppling the normal has fully shifted to the front edge ($x = 0$ in the box example); do not keep it at the centre.",
+   "Transmissibility — sliding a force along its line of action — holds only for bulk motion of a rigid body, not for internal stresses.",
+   "Once slipping has started, toppling may become impossible at any acceleration or angle — recheck with the kinetic/slipping acceleration, do not reuse the static result."
+  ],
+  "subject": "Physics",
+  "topic": "Torque And Equilibrium",
+  "title": "Torque Is dL/dt — Equilibrium Is Zero Torque About Every Point",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Angular Momentum and Torque of a Particle",
+    "title": "Torque about a point is the rate of change of angular momentum about that same point",
+    "counts": {
+     "core": 5,
+     "formulas": 4,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 62
+   },
+   {
+    "name": "Torque About an Axis",
+    "title": "Only the skew perpendicular component of a force turns a body about an axis",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 54
+   },
+   {
+    "name": "Equilibrium of a Rigid Body and Couples",
+    "title": "Equilibrium is zero force and zero torque about every point — pick the point that kills the unknowns",
+    "counts": {
+     "core": 5,
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 2
+    },
+    "pyqCount": 54
+   },
+   {
+    "name": "Toppling versus Slipping",
+    "title": "As the load grows the normal shifts to the edge — whichever threshold comes first, happens first",
+    "counts": {
+     "core": 5,
+     "formulas": 0,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 54
+   },
+   {
+    "name": "Equivalent Force Systems",
+    "title": "Two force systems are equivalent when resultant force and torque about every point match",
+    "counts": {
+     "core": 5,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 2
+    },
+    "pyqCount": 0
+   }
+  ]
+ },
+ "topics": {
+  "Angular Momentum and Torque of a Particle": {
+   "chapter": "Rotational Statics",
+   "covered": true,
+   "given": "Physics · Rotational Statics",
+   "find": "Torque about a point is the rate of change of angular momentum about that same point",
+   "sources": [
+    {
+     "n": 1,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/23.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{L}_O = \\vec{r} \\times \\vec{p} = \\vec{r} \\times m\\vec{v}",
+     "label": "Angular momentum of a particle about O",
+     "source": 1
+    },
+    {
+     "tex": "L_O = rmv\\sin\\phi = r_{\\perp}mv = mrv_{\\perp}",
+     "label": "Magnitude of angular momentum about O",
+     "source": 1
+    },
+    {
+     "tex": "\\vec{\\tau} = \\vec{r} \\times \\vec{F}",
+     "label": "Torque of a force about a point",
+     "source": 1
+    },
+    {
+     "tex": "\\vec{\\tau}_{ext} = \\frac{d\\vec{L}}{dt}",
+     "label": "Net external torque on a system of particles",
+     "source": 3
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Angular momentum about $O$ is $\\vec L_O = \\vec r \\times \\vec p$, and net torque about the same point is its rate of change: $\\vec\\tau_O = d\\vec L_O/dt$. Internal torques cancel in pairs, so only external torques matter for a system.",
+     "source": 3
+    },
+    {
+     "text": "The magnitude of angular momentum about $O$ can be read three ways: $L_O = rmv\\sin\\phi = r_\\perp mv = mrv_\\perp$. Only the component of the position perpendicular to the momentum, or the component of velocity perpendicular to the position, does the work — the parallel parts contribute nothing.",
+     "source": 1
+    },
+    {
+     "text": "Differentiating $\\vec L = \\vec r \\times m\\vec v$ gives $\\vec v \\times m\\vec v + \\vec r \\times m\\vec a$; the first term vanishes because a vector crossed with itself is zero, leaving $\\vec\\tau = \\vec r \\times \\vec F$. This is why torque is defined as $\\vec r \\times \\vec F$ in the first place.",
+     "source": 1
+    },
+    {
+     "text": "Internal torques cancel because action–reaction pairs act along the line joining the two particles: for such a pair $\\vec r_{12} \\times \\vec F = 0$ since the two vectors are collinear. Summed over all pairs, the total internal torque of any system of particles is zero.",
+     "source": 2
+    },
+    {
+     "text": "If the point $O$ is fixed in a non-inertial frame, the relation $\\vec\\tau = d\\vec L/dt$ still holds only after you also include the torque of the pseudo forces. Forgetting them in an accelerating frame silently breaks the equation.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "Angular momentum about $O$ is $\\vec L_O = \\vec r \\times \\vec p$, and net torque about the same point is its rate of change: $\\vec\\tau_O = d\\vec L_O/dt$. Internal torques cancel in pairs, so only external torques matter for a system.",
+     "marks": [
+      "only external torques matter"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p3_1.png",
+       "alt": "Notes diagram — Angular Momentum and Torque of a Particle",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "text": "The magnitude of angular momentum about $O$ can be read three ways: $L_O = rmv\\sin\\phi = r_\\perp mv = mrv_\\perp$. Only the component of the position perpendicular to the momentum, or the component of velocity perpendicular to the position, does the work — the parallel parts contribute nothing.",
+     "marks": [
+      "$L_O = rmv\\sin\\phi = r_\\perp mv = mrv_\\perp$"
+     ],
+     "page": 1,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p1_1.png",
+       "alt": "Notes diagram — Angular Momentum and Torque of a Particle",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.1",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "text": "Differentiating $\\vec L = \\vec r \\times m\\vec v$ gives $\\vec v \\times m\\vec v + \\vec r \\times m\\vec a$; the first term vanishes because a vector crossed with itself is zero, leaving $\\vec\\tau = \\vec r \\times \\vec F$. This is why torque is defined as $\\vec r \\times \\vec F$ in the first place.",
+     "marks": [
+      "torque is defined as $\\vec r \\times \\vec F$"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Internal torques cancel because action–reaction pairs act along the line joining the two particles: for such a pair $\\vec r_{12} \\times \\vec F = 0$ since the two vectors are collinear. Summed over all pairs, the total internal torque of any system of particles is zero.",
+     "marks": [
+      "the total internal torque of any system of particles is zero"
+     ],
+     "page": 2
+    },
+    {
+     "text": "If the point $O$ is fixed in a non-inertial frame, the relation $\\vec\\tau = d\\vec L/dt$ still holds only after you also include the torque of the pseudo forces. Forgetting them in an accelerating frame silently breaks the equation.",
+     "marks": [
+      "also include the torque of the pseudo forces"
+     ],
+     "page": 2
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Torque and angular momentum must be taken about the same point O.",
+     "Net torque of all the forces about O equals the rate of change of angular momentum about O — no mixing of points."
+    ],
+    "title": "Same Point, Always"
+   },
+   "patterns": [
+    {
+     "pattern": "A fluid stream is created or deflected (e.g. water flowing through a bent pipe) and a torque or force is asked",
+     "move": "Compute the rate at which angular momentum is created, $d\\vec L/dt$, and equate it to the torque producing it — here the gravitational torque about the bend.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "In a non-inertial frame, add the torque of pseudo forces — applied at the CM, so it gives zero torque about the CM.",
+    "Internal torques cancel only because action–reaction forces are collinear with the line joining the particles."
+   ],
+   "subject": "Physics",
+   "topic": "Angular Momentum and Torque of a Particle",
+   "title": "Torque about a point is the rate of change of angular momentum about that same point",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "18 ROTATIONAL STATICS T25J1-min.pdf",
+   "bankTopic": "Angular Momentum",
+   "pyqs": [
+    {
+     "qid": "ml7xozjb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml8t8ncw",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mp9xpay5",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    },
+    {
+     "qid": "m6qvblt7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9ghxmvv",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg70wif",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lsgd0f2p",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsd8digo",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm7qam",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsanle50",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3vefxa",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpvd5g2",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwb8k6",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1ldsbawjd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgsxfqv2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguyo8ek",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvr89zh",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56a962e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bgm1n",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krunysm5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktfjwrjv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth5aj8v",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmwpjl2",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kuccuaes",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "IerYEirovFn3oJiZwY1kmkr269n",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "WuHXW7gUgdMYj1BN9V1kluncx9i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hUSqhRBf0fDVvJ6Kcr1kmj1x5wy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3we6V8BsX7efGEzb5rjgy2xukfrmar8l",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BE7hgZymN0E2d9uhFNjgy2xukf6jrqfg",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ORHXeUlrsLE7ptAwiHjgy2xukfosn6jf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "Z1v8NC8U95YrjXGxT6jgy2xukexxod6m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "bEtWbedAMiaQUiRiUYjgy2xukf258opx",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "oXr1x48VLDRKi13kts7k9k2k5lbu1m2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "uR7FEcBbUtA0FRhi44jgy2xukff3xry6",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xgguUJAR2MMkuQ4aev7k9k2k5gveqgd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "0jF0u1j47RGMUIQmtSBcR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BB37dhi23beZlYOKqrims",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "EZjw0xKukrq96OTweT4Ds",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OcTjHmAdk2nhPme9embPM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TXtHJA41WkRrlyAFFuWkc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "VK6Sm9R4lqQmcdH1T63rsa0w2w9jx3mfm29",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "n2loNcUjIP1k2lGyy23rsa0w2w9jwzk8ih4",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "z1qdq6HCwPf3AM1IfK3rsa0w2w9jwzjh440",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "HRkylduSggaJhiDbwMiV4",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "crjCDv302BO85Lym",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "75ehPmtUXS2jAEDnNm3jF",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "B4WVhMgVTWppG6pbXPQVF",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "YMVV3KozPCDPdANi",
+     "exam": "jee-advanced",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "stJ0TCk5KyuMwNNB",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "integer"
+    },
+    {
+     "qid": "1l2230gek",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l223q4dr",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "0P1oWpeepv5X83HE",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "4AwZzYzzQhitZZmL",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfmh97d6",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1wao7i",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "QQ11TAciudDuQhyM",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "5l4RYg5NGcZktK2L",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwucle",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "2yrP77y91dEoBdH3",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "KZnaV6RylgRhrevz",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "74sEsWoySBVGwUIk",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    },
+    {
+     "qid": "sjBaZtw9eMc4pxFP",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Torque About an Axis": {
+   "chapter": "Rotational Statics",
+   "covered": true,
+   "given": "Physics · Rotational Statics",
+   "find": "Only the skew perpendicular component of a force turns a body about an axis",
+   "sources": [
+    {
+     "n": 1,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 3,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/5.png"
+    },
+    {
+     "n": 4,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/6.png"
+    },
+    {
+     "n": 5,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/7.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec{\\tau}_{\\lambda} = \\left[(\\vec{r} \\times \\vec{F}) \\cdot \\hat{n}\\right] \\hat{n} = \\left(\\vec{\\tau}_O \\cdot \\hat{n}\\right) \\hat{n}",
+     "label": "Torque about axis lambda through O",
+     "source": 1
+    },
+    {
+     "tex": "\\tau = rF_{\\perp} = Fr_{\\perp} = rF\\sin\\theta",
+     "label": "Magnitude of torque: force times perpendicular distance",
+     "source": 5
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Torque about an axis is only the component of $\\vec r \\times \\vec F$ along the axis. A force parallel to the axis, or intersecting it, gives zero torque about it; only the skew perpendicular component counts, with magnitude $r_\\perp F$.",
+     "source": 3
+    },
+    {
+     "text": "The definition looks ambiguous — there are infinitely many points on an axis to take $\\vec r$ from — but the result is the same for every choice: shifting the point along the axis adds a term parallel to the axis whose cross product contribution vanishes. Torque about an axis does not depend on which point on the axis you choose.",
+     "source": 2
+    },
+    {
+     "text": "Varignon's theorem: if several forces act at a point, their net torque is simply the torque of their resultant; conversely, the torque of a force equals the sum of the torques of its components. This follows directly from the distributive property of the cross product, and it is the licence for resolving a force before taking its torque.",
+     "source": 2
+    },
+    {
+     "text": "Any force in 3D can be resolved relative to an axis into three parts: parallel to the axis, intersecting-perpendicular, and skew perpendicular. The first two never produce torque about the axis, so a 3D torque question always reduces to finding the one skew component and its perpendicular distance from the axis.",
+     "source": 3
+    },
+    {
+     "text": "In plane problems torque can be treated as a signed scalar — clockwise positive, anticlockwise negative (or the reverse, consistently). Its magnitude is $\\tau = rF_\\perp = Fr_\\perp = rF\\sin\\theta$: force times perpendicular distance, whichever of $\\vec r$ or $\\vec F$ you choose to resolve.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "Torque about an axis is only the component of $\\vec r \\times \\vec F$ along the axis. A force parallel to the axis, or intersecting it, gives zero torque about it; only the skew perpendicular component counts, with magnitude $r_\\perp F$.",
+     "marks": [
+      "only the skew perpendicular component counts"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p5_1.png",
+       "alt": "Notes diagram — Torque About an Axis",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "text": "The definition looks ambiguous — there are infinitely many points on an axis to take $\\vec r$ from — but the result is the same for every choice: shifting the point along the axis adds a term parallel to the axis whose cross product contribution vanishes. Torque about an axis does not depend on which point on the axis you choose.",
+     "marks": [
+      "does not depend on which point on the axis you choose"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Varignon's theorem: if several forces act at a point, their net torque is simply the torque of their resultant; conversely, the torque of a force equals the sum of the torques of its components. This follows directly from the distributive property of the cross product, and it is the licence for resolving a force before taking its torque.",
+     "marks": [
+      "their net torque is simply the torque of their resultant"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Any force in 3D can be resolved relative to an axis into three parts: parallel to the axis, intersecting-perpendicular, and skew perpendicular. The first two never produce torque about the axis, so a 3D torque question always reduces to finding the one skew component and its perpendicular distance from the axis.",
+     "marks": [
+      "skew perpendicular"
+     ],
+     "page": 5
+    },
+    {
+     "text": "In plane problems torque can be treated as a signed scalar — clockwise positive, anticlockwise negative (or the reverse, consistently). Its magnitude is $\\tau = rF_\\perp = Fr_\\perp = rF\\sin\\theta$: force times perpendicular distance, whichever of $\\vec r$ or $\\vec F$ you choose to resolve.",
+     "marks": [
+      "force times perpendicular distance"
+     ],
+     "page": 7,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p7_1.png",
+       "alt": "Notes diagram — Torque About an Axis",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.7",
+       "page": 7
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Split the force into parallel, intersecting and skew parts relative to the axis.",
+     "Discard the first two — only the skew perpendicular part, times its distance from the axis, is the torque."
+    ],
+    "title": "Resolve First, Torque Second"
+   },
+   "patterns": [
+    {
+     "pattern": "Tension in a cable at point A, torque asked about the z-axis in 3D",
+     "move": "Resolve T into parallel, intersecting perpendicular and skew perpendicular parts; discard the first two and take torque of the skew part only, e.g. $d\\hat{i} \\times \\vec{T}_y$.",
+     "page": 6
+    }
+   ],
+   "remember": [
+    "Torque about an axis does not depend on which point on the axis you choose.",
+    "A force parallel to the axis or passing through it contributes exactly zero torque about that axis — do not compute it."
+   ],
+   "subject": "Physics",
+   "topic": "Torque About an Axis",
+   "title": "Only the skew perpendicular component of a force turns a body about an axis",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "18 ROTATIONAL STATICS T25J1-min.pdf",
+   "bankTopic": "Torque",
+   "pyqs": [
+    {
+     "qid": "m6qn64qy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0g8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5u2s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvoz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do8yt4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dunrik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmfx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscp2nwn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2uzm2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduhy6i3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp0utju",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvs5aid",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiprg7j",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jt87j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mk131",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak88g7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4u6zp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6jk2emh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhk51x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwcrwzr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EBY84tAudUadnrGYPm1kmiq73xb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "HBw8KBk3vF4Bcjh6p11kmhpfulc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZpW3Yp2GclYzmoxzkc1kmhpt3jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "scvuKQkLiMXBnMLgPK1kmj1m9ad",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "wQEYxGZIs3cHnLxTc61kmlw4y83",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "60q1AvE0F7mWohQowPjgy2xukfhqolwj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "JrssBZ51hSXvZY2mV2jgy2xukev12neo",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "NMunNWfWOtf3IRdAgWjgy2xukf3u81sh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hdFSrrJ2kxtBiY45N57k9k2k5iodr83",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "lDFg2L8arkAJ0UK1bR7k9k2k5fdi1on",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "wXxeYhCfgk1xEq5wzGjgy2xukev0ufcj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "7IgcOr0hYSrQ4geKwMzue",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "99ytypmVzB3HdMTD16VFF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IV0U97rDEiJcSEdkhLKlq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J4UGaA7Sbv6AC8krkWEm0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J6qFLZxpmEoyDoSyWBzkh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KNqMILrsamP2z6oBIv3rsa0w2w9jwzhlt2a",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P2ZmuhDyMqDIgR4NS83rsa0w2w9jx3e9jgg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lIeeCoZEUWeWBWBfNL18hoxe66ijvzncp98",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vMaqrY8yal6coKj5AlsEU",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "hxxseQetp6B4gyc4ZPhis",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "neeivCZGZMIeBaGwBIyu8",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "xifytadWvZeQkeLsnjmvY",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz16y3j7",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "MJRqack07GUqVV3WcQzZQ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "shugQNB8jJKFVrgp4ot79",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vJvFfvFSPmK8XIM4",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "SEush98CufvOvXvQ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "OsJPOD1fEuLTK5CQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2kmhdub",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "xmtiN91wgRQTentL",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ennxj",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "tD2xnNx3ZNaZCq8b",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdydmhh",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Equilibrium of a Rigid Body and Couples": {
+   "chapter": "Rotational Statics",
+   "covered": true,
+   "given": "Physics · Rotational Statics",
+   "find": "Equilibrium is zero force and zero torque about every point — pick the point that kills the unknowns",
+   "sources": [
+    {
+     "n": 1,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 2,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 3,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/10.png"
+    },
+    {
+     "n": 4,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/11.png"
+    },
+    {
+     "n": 5,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/13.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\sum \\vec{\\tau}_{ext} = 0, \\quad \\sum \\vec{F}_{ext} = 0",
+     "label": "Equilibrium of a still rigid body",
+     "source": 1
+    },
+    {
+     "tex": "\\vec{M} = \\vec{r}_1 \\times \\vec{F} + \\vec{r}_2 \\times (-\\vec{F}) = \\vec{r}_{12} \\times \\vec{F}",
+     "label": "Torque (moment) of a couple, independent of O",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "A still rigid body is in equilibrium iff $\\sum \\vec F_{ext} = 0$ and $\\sum \\vec\\tau_{ext} = 0$ about every point. Choose the torque point to kill unknown reactions — through a hinge, a contact, or the intersection of two forces.",
+     "source": 1
+    },
+    {
+     "text": "The torque condition must hold about every point because a still body has constant (zero) angular momentum about every point of the frame in which it appears still. The same zero-torque conclusion also holds in a frame in which the body moves in pure translation at uniform velocity, since its angular momentum is then constant though non-zero.",
+     "source": 1
+    },
+    {
+     "text": "A couple — two equal, opposite forces — has the same torque about every point. More generally, equipollent systems have the same resultant force and the same torque about every point, so a force may be slid along its line of action, but a parallel shift needs an added couple $\\vec r \\times \\vec F$.",
+     "source": 2
+    },
+    {
+     "text": "A couple's moment is $\\vec M = \\vec r_{12} \\times \\vec F$, where $\\vec r_{12}$ is the separation of the two forces — a vector that never mentions the reference point $O$. That is the algebraic reason a couple is a free vector: it can be applied anywhere on the body with the same effect.",
+     "source": 2
+    },
+    {
+     "text": "If the frame in which the body appears still is non-inertial, the equilibrium conditions must include the torque of the pseudo forces as well. In a frame moving with the body, a pseudo force at the CM gives zero torque about the CM, which is often the cleanest point to balance torques about.",
+     "source": 1
+    }
+   ],
+   "core": [
+    {
+     "text": "A still rigid body is in equilibrium iff $\\sum \\vec F_{ext} = 0$ and $\\sum \\vec\\tau_{ext} = 0$ about every point. Choose the torque point to kill unknown reactions — through a hinge, a contact, or the intersection of two forces.",
+     "marks": [
+      "$\\sum \\vec\\tau_{ext} = 0$ about every point",
+      "kill unknown reactions"
+     ],
+     "page": 8
+    },
+    {
+     "text": "The torque condition must hold about every point because a still body has constant (zero) angular momentum about every point of the frame in which it appears still. The same zero-torque conclusion also holds in a frame in which the body moves in pure translation at uniform velocity, since its angular momentum is then constant though non-zero.",
+     "marks": [
+      "pure translation at uniform velocity"
+     ],
+     "page": 8,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p8_1.png",
+       "alt": "Notes diagram — Equilibrium of a Rigid Body and Couples",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.8",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "text": "A couple — two equal, opposite forces — has the same torque about every point. More generally, equipollent systems have the same resultant force and the same torque about every point, so a force may be slid along its line of action, but a parallel shift needs an added couple $\\vec r \\times \\vec F$.",
+     "marks": [
+      "same torque about every point",
+      "a parallel shift needs an added couple"
+     ],
+     "page": 9,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p9_1.png",
+       "alt": "Notes diagram — Equilibrium of a Rigid Body and Couples",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.9",
+       "page": 9
+      }
+     ]
+    },
+    {
+     "text": "A couple's moment is $\\vec M = \\vec r_{12} \\times \\vec F$, where $\\vec r_{12}$ is the separation of the two forces — a vector that never mentions the reference point $O$. That is the algebraic reason a couple is a free vector: it can be applied anywhere on the body with the same effect.",
+     "marks": [
+      "a couple is a free vector"
+     ],
+     "page": 9
+    },
+    {
+     "text": "If the frame in which the body appears still is non-inertial, the equilibrium conditions must include the torque of the pseudo forces as well. In a frame moving with the body, a pseudo force at the CM gives zero torque about the CM, which is often the cleanest point to balance torques about.",
+     "marks": [
+      "must include the torque of the pseudo forces"
+     ],
+     "page": 8
+    }
+   ],
+   "callout": {
+    "lines": [
+     "A body in equilibrium under three forces: the three forces must be concurrent.",
+     "Or parallel — concurrency at infinity.",
+     "Proof: about the intersection of two forces, both give zero torque, so the third must also pass through it."
+    ],
+    "title": "Concurrency Theorem"
+   },
+   "patterns": [
+    {
+     "pattern": "Inclined pole or beam held by walls, a string or two ropes; find reactions or limiting load",
+     "move": "Use $\\sum F = 0$ plus torque balance about a point that removes unknowns; for limits test each rope going slack ($T=0$) and each rope reaching $T_{max}$ separately.",
+     "page": 10
+    },
+    {
+     "pattern": "Horizontal lamina hung by three vertical strings; compare the three tensions",
+     "move": "Balance torque about a median: the centroid lies on the median and the other two vertices are equidistant from it, so their tensions come out equal.",
+     "page": 11
+    },
+    {
+     "pattern": "Body in equilibrium under exactly three forces, angle or reaction direction asked",
+     "move": "Apply concurrency: force the third line of action through the intersection of the other two, then read the angle from geometry — no full force balance needed.",
+     "page": 13
+    }
+   ],
+   "remember": [
+    "Torque balance about one point is not enough to claim equilibrium — but if $\\sum \\vec F = 0$ holds, zero torque about one point implies zero torque about every point.",
+    "In a non-inertial frame, add the torque of pseudo forces before writing equilibrium equations."
+   ],
+   "subject": "Physics",
+   "topic": "Equilibrium of a Rigid Body and Couples",
+   "title": "Equilibrium is zero force and zero torque about every point — pick the point that kills the unknowns",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "18 ROTATIONAL STATICS T25J1-min.pdf",
+   "bankTopic": "Torque",
+   "pyqs": [
+    {
+     "qid": "m6qn64qy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0g8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5u2s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvoz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do8yt4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dunrik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmfx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscp2nwn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2uzm2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduhy6i3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp0utju",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvs5aid",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiprg7j",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jt87j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mk131",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak88g7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4u6zp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6jk2emh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhk51x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwcrwzr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EBY84tAudUadnrGYPm1kmiq73xb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "HBw8KBk3vF4Bcjh6p11kmhpfulc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZpW3Yp2GclYzmoxzkc1kmhpt3jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "scvuKQkLiMXBnMLgPK1kmj1m9ad",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "wQEYxGZIs3cHnLxTc61kmlw4y83",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "60q1AvE0F7mWohQowPjgy2xukfhqolwj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "JrssBZ51hSXvZY2mV2jgy2xukev12neo",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "NMunNWfWOtf3IRdAgWjgy2xukf3u81sh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hdFSrrJ2kxtBiY45N57k9k2k5iodr83",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "lDFg2L8arkAJ0UK1bR7k9k2k5fdi1on",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "wXxeYhCfgk1xEq5wzGjgy2xukev0ufcj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "7IgcOr0hYSrQ4geKwMzue",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "99ytypmVzB3HdMTD16VFF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IV0U97rDEiJcSEdkhLKlq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J4UGaA7Sbv6AC8krkWEm0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J6qFLZxpmEoyDoSyWBzkh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KNqMILrsamP2z6oBIv3rsa0w2w9jwzhlt2a",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P2ZmuhDyMqDIgR4NS83rsa0w2w9jx3e9jgg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lIeeCoZEUWeWBWBfNL18hoxe66ijvzncp98",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vMaqrY8yal6coKj5AlsEU",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "hxxseQetp6B4gyc4ZPhis",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "neeivCZGZMIeBaGwBIyu8",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "xifytadWvZeQkeLsnjmvY",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz16y3j7",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "MJRqack07GUqVV3WcQzZQ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "shugQNB8jJKFVrgp4ot79",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vJvFfvFSPmK8XIM4",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "SEush98CufvOvXvQ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "OsJPOD1fEuLTK5CQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2kmhdub",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "xmtiN91wgRQTentL",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ennxj",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "tD2xnNx3ZNaZCq8b",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdydmhh",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Toppling versus Slipping": {
+   "chapter": "Rotational Statics",
+   "covered": true,
+   "given": "Physics · Rotational Statics",
+   "find": "As the load grows the normal shifts to the edge — whichever threshold comes first, happens first",
+   "sources": [
+    {
+     "n": 1,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/14.png"
+    },
+    {
+     "n": 2,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/15.png"
+    },
+    {
+     "n": 3,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 4,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/17.png"
+    }
+   ],
+   "formulas": [],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "As a load grows, the normal reaction shifts towards the edge it will topple about. Toppling starts when the whole normal sits at that edge; slipping starts at limiting friction — whichever threshold is reached first happens first.",
+     "source": 2
+    },
+    {
+     "text": "For a pushed box, work in the box's own frame: apply the pseudo force $Ma$ at the CM first, then balance torques about the front edge. This gives where the normal acts while the box is not toppling, and setting that position to the edge itself ($x = 0$) gives the maximum force before toppling.",
+     "source": 1
+    },
+    {
+     "text": "The notes' caution is explicit: remember to apply the pseudo force before writing torque balance equations. After that, in the rest frame of a translationally accelerating body you may balance torques about any point — and about the CM the pseudo force gives no torque at all.",
+     "source": 2
+    },
+    {
+     "text": "For stacked blocks, toppling is avoided only while the centre of mass of the overhanging portion at every level stays within the edge of the block below it; otherwise gravity's torque about that edge topples the stack. The limiting overhang is found by setting the combined CM coordinate, measured from the supporting edge, to zero.",
+     "source": 1
+    },
+    {
+     "text": "Once slipping has started the analysis must be redone with the slipping acceleration: in the notes' almirah-on-a-truck example, toppling while slipping turns out to be impossible at any acceleration of the truck, because the friction that drives the pseudo force is now capped at its kinetic value.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "As a load grows, the normal reaction shifts towards the edge it will topple about. Toppling starts when the whole normal sits at that edge; slipping starts at limiting friction — whichever threshold is reached first happens first.",
+     "marks": [
+      "whole normal sits at that edge",
+      "whichever threshold is reached first happens first"
+     ],
+     "page": 15
+    },
+    {
+     "text": "For a pushed box, work in the box's own frame: apply the pseudo force $Ma$ at the CM first, then balance torques about the front edge. This gives where the normal acts while the box is not toppling, and setting that position to the edge itself ($x = 0$) gives the maximum force before toppling.",
+     "marks": [
+      "apply the pseudo force $Ma$ at the CM first"
+     ],
+     "page": 14,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p14_1.png",
+       "alt": "Notes diagram — Toppling versus Slipping",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.14",
+       "page": 14
+      }
+     ]
+    },
+    {
+     "text": "The notes' caution is explicit: remember to apply the pseudo force before writing torque balance equations. After that, in the rest frame of a translationally accelerating body you may balance torques about any point — and about the CM the pseudo force gives no torque at all.",
+     "marks": [
+      "remember to apply the pseudo force before writing torque balance equations"
+     ],
+     "page": 15
+    },
+    {
+     "text": "For stacked blocks, toppling is avoided only while the centre of mass of the overhanging portion at every level stays within the edge of the block below it; otherwise gravity's torque about that edge topples the stack. The limiting overhang is found by setting the combined CM coordinate, measured from the supporting edge, to zero.",
+     "marks": [
+      "centre of mass of the overhanging portion"
+     ],
+     "page": 14
+    },
+    {
+     "text": "Once slipping has started the analysis must be redone with the slipping acceleration: in the notes' almirah-on-a-truck example, toppling while slipping turns out to be impossible at any acceleration of the truck, because the friction that drives the pseudo force is now capped at its kinetic value.",
+     "marks": [
+      "toppling while slipping turns out to be impossible at any acceleration"
+     ],
+     "page": 17,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p17_1.png",
+       "alt": "Notes diagram — Toppling versus Slipping",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.17",
+       "page": 17
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Find the parameter value for slipping assuming no toppling.",
+     "Find the parameter value for toppling assuming no slipping.",
+     "Whichever value is reached first is the phenomenon that actually occurs first."
+    ],
+    "title": "Two Thresholds, One Winner"
+   },
+   "patterns": [
+    {
+     "pattern": "Box pushed, truck accelerating, or block on a steepening incline: will it slip or topple first?",
+     "move": "Find the parameter for slipping assuming no toppling, then for toppling assuming no slipping (normal shifted to the edge); the smaller value occurs first.",
+     "page": 16
+    }
+   ],
+   "remember": [
+    "At the verge of toppling the normal has fully shifted to the front edge ($x = 0$ in the box example); do not keep it at the centre.",
+    "Once slipping has started, toppling may become impossible at any acceleration or angle — recheck with the kinetic/slipping acceleration, do not reuse the static result."
+   ],
+   "subject": "Physics",
+   "topic": "Toppling versus Slipping",
+   "title": "As the load grows the normal shifts to the edge — whichever threshold comes first, happens first",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "18 ROTATIONAL STATICS T25J1-min.pdf",
+   "bankTopic": "Torque",
+   "pyqs": [
+    {
+     "qid": "m6qn64qy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0g8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5u2s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvoz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do8yt4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dunrik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmfx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscp2nwn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2uzm2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduhy6i3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp0utju",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvs5aid",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiprg7j",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jt87j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mk131",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak88g7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4u6zp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6jk2emh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhk51x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwcrwzr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EBY84tAudUadnrGYPm1kmiq73xb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "HBw8KBk3vF4Bcjh6p11kmhpfulc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZpW3Yp2GclYzmoxzkc1kmhpt3jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "scvuKQkLiMXBnMLgPK1kmj1m9ad",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "wQEYxGZIs3cHnLxTc61kmlw4y83",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "60q1AvE0F7mWohQowPjgy2xukfhqolwj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "JrssBZ51hSXvZY2mV2jgy2xukev12neo",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "NMunNWfWOtf3IRdAgWjgy2xukf3u81sh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hdFSrrJ2kxtBiY45N57k9k2k5iodr83",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "lDFg2L8arkAJ0UK1bR7k9k2k5fdi1on",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "wXxeYhCfgk1xEq5wzGjgy2xukev0ufcj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "7IgcOr0hYSrQ4geKwMzue",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "99ytypmVzB3HdMTD16VFF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IV0U97rDEiJcSEdkhLKlq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J4UGaA7Sbv6AC8krkWEm0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J6qFLZxpmEoyDoSyWBzkh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KNqMILrsamP2z6oBIv3rsa0w2w9jwzhlt2a",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P2ZmuhDyMqDIgR4NS83rsa0w2w9jx3e9jgg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lIeeCoZEUWeWBWBfNL18hoxe66ijvzncp98",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vMaqrY8yal6coKj5AlsEU",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "hxxseQetp6B4gyc4ZPhis",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "neeivCZGZMIeBaGwBIyu8",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "xifytadWvZeQkeLsnjmvY",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz16y3j7",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "MJRqack07GUqVV3WcQzZQ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "shugQNB8jJKFVrgp4ot79",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vJvFfvFSPmK8XIM4",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "SEush98CufvOvXvQ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "OsJPOD1fEuLTK5CQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2kmhdub",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "xmtiN91wgRQTentL",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ennxj",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "tD2xnNx3ZNaZCq8b",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdydmhh",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Equivalent Force Systems": {
+   "chapter": "Rotational Statics",
+   "covered": true,
+   "given": "Physics · Rotational Statics",
+   "find": "Two force systems are equivalent when resultant force and torque about every point match",
+   "sources": [
+    {
+     "n": 1,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 2,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/19.png"
+    },
+    {
+     "n": 3,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 4,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/21.png"
+    },
+    {
+     "n": 5,
+     "file": "18 ROTATIONAL STATICS T25J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/18%20ROTATIONAL%20STATICS%20T25J1-min.pdf/23.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\vec M = \\vec r \\times \\vec F",
+     "label": "Couple that must be added when a force is shifted parallel to itself by r",
+     "source": 4
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "Two force–couple systems are equipollent (equivalent) if, for any rigid body, they produce the same net torque about every point and the same net resultant force — hence the same acceleration of the CM and the same rotational effect. Visualising a complicated system through an equivalent simpler one often simplifies a problem and reveals its dynamics.",
+     "source": 1
+    },
+    {
+     "text": "Principle of transmissibility: a force acting on a rigid body can always be translated along its line of action to a different point, and its torque about any arbitrary point remains the same, because the added displacement is parallel to the force and its cross product vanishes.",
+     "source": 2
+    },
+    {
+     "text": "Transmissibility is an equivalence only for the bulk motion of a rigid body. Pulling somebody up by the hair and lifting them on a platform can produce the same acceleration, but the internal stresses are completely different — the equivalence says nothing about deformation or stress.",
+     "source": 2
+    },
+    {
+     "text": "Couples are freely transferable: as long as the direction and magnitude of the couple are maintained, it can be generated by any pair of equal and opposite forces in a plane parallel to the original plane, with force and separation adjusted so their product stays the same, and the couple can then be translated anywhere in any parallel plane.",
+     "source": 3
+    },
+    {
+     "text": "If a force is translated parallel to its line of action to a different point, a couple of $\\vec r \\times \\vec F$ must be introduced to account for the shift in the line of action — only then does the new force-plus-couple system stay equipollent to the original force.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "Two force–couple systems are equipollent (equivalent) if, for any rigid body, they produce the same net torque about every point and the same net resultant force — hence the same acceleration of the CM and the same rotational effect. Visualising a complicated system through an equivalent simpler one often simplifies a problem and reveals its dynamics.",
+     "marks": [
+      "same net torque about every point and the same net resultant force"
+     ],
+     "page": 18
+    },
+    {
+     "text": "Principle of transmissibility: a force acting on a rigid body can always be translated along its line of action to a different point, and its torque about any arbitrary point remains the same, because the added displacement is parallel to the force and its cross product vanishes.",
+     "marks": [
+      "translated along its line of action"
+     ],
+     "page": 19
+    },
+    {
+     "text": "Transmissibility is an equivalence only for the bulk motion of a rigid body. Pulling somebody up by the hair and lifting them on a platform can produce the same acceleration, but the internal stresses are completely different — the equivalence says nothing about deformation or stress.",
+     "marks": [
+      "only for the bulk motion of a rigid body"
+     ],
+     "page": 19
+    },
+    {
+     "text": "Couples are freely transferable: as long as the direction and magnitude of the couple are maintained, it can be generated by any pair of equal and opposite forces in a plane parallel to the original plane, with force and separation adjusted so their product stays the same, and the couple can then be translated anywhere in any parallel plane.",
+     "marks": [
+      "force and separation adjusted so their product stays the same"
+     ],
+     "page": 20
+    },
+    {
+     "text": "If a force is translated parallel to its line of action to a different point, a couple of $\\vec r \\times \\vec F$ must be introduced to account for the shift in the line of action — only then does the new force-plus-couple system stay equipollent to the original force.",
+     "marks": [
+      "a couple of $\\vec r \\times \\vec F$ must be introduced"
+     ],
+     "page": 21,
+     "figures": [
+      {
+       "src": "/diagrams/18_ROTATIONAL_STATICS_T25J1_min/p21_1.png",
+       "alt": "Notes diagram — Equivalent Force Systems",
+       "title": "18 ROTATIONAL STATICS T25J1-min.pdf · p.21",
+       "page": 21
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "lines": [
+     "Along its own line of action, a force slides for free.",
+     "Shifted parallel to itself, it costs an added couple $\\vec r \\times \\vec F$."
+    ],
+    "title": "Slide Free, Shift at a Price"
+   },
+   "patterns": [
+    {
+     "pattern": "Several forces on a plate; find the single resultant and where it must act",
+     "move": "Match the resultant force vector, then match torque about a point lying on as many original forces as possible — their torques vanish and the point of application drops out.",
+     "page": 23
+    }
+   ],
+   "remember": [
+    "Transmissibility — sliding a force along its line of action — holds only for bulk motion of a rigid body, not for internal stresses.",
+    "Equivalent couples must keep both the magnitude (force × separation) and the plane's orientation — change either and the system is no longer equipollent."
+   ],
+   "subject": "Physics",
+   "topic": "Equivalent Force Systems",
+   "title": "Two force systems are equivalent when resultant force and torque about every point match",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "18 ROTATIONAL STATICS T25J1-min.pdf",
+   "bankTopic": null,
+   "pyqs": []
+  }
+ }
+}

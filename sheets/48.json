@@ -1,0 +1,2124 @@
+{
+ "chapter": {
+  "chapter": "Capacitance",
+  "covered": true,
+  "given": "Physics · Capacitance",
+  "find": "Charge, Voltage and Networks of Capacitors",
+  "sources": [
+   {
+    "n": 1,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 1,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/1.png"
+   },
+   {
+    "n": 2,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 2,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/2.png"
+   },
+   {
+    "n": 3,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 3,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/3.png"
+   },
+   {
+    "n": 4,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 4,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/4.png"
+   },
+   {
+    "n": 5,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 6,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 8,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/8.png"
+   },
+   {
+    "n": 7,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 8,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/12.png"
+   },
+   {
+    "n": 9,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 10,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 14,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/14.png"
+   },
+   {
+    "n": 11,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/19.png"
+   },
+   {
+    "n": 12,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 13,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/21.png"
+   },
+   {
+    "n": 14,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/30.png"
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "C = \\frac{Q}{V}",
+    "label": "capacitance of a system of two conductors",
+    "source": 1
+   },
+   {
+    "tex": "C = \\frac{\\epsilon_0 A}{d}",
+    "label": "parallel plate capacitor",
+    "source": 2
+   },
+   {
+    "tex": "F = \\frac{Q^2}{2A\\epsilon_0}",
+    "label": "force of attraction between parallel plates (field of one plate × charge of the other)",
+    "source": 2
+   },
+   {
+    "tex": "U = \\frac{Q^2}{2C} = \\frac{1}{2}QV = \\frac{1}{2}CV^2",
+    "label": "energy stored in any capacitor",
+    "source": 3
+   },
+   {
+    "tex": "u = \\frac{1}{2}\\epsilon_0 E^2",
+    "label": "electrostatic energy density — holds anywhere in free space, however the field is made",
+    "source": 3
+   },
+   {
+    "tex": "C = \\frac{2\\pi l \\epsilon_0}{\\ln(b/a)}",
+    "label": "concentric cylindrical shell capacitor",
+    "source": 4
+   },
+   {
+    "tex": "C = \\frac{4\\pi\\epsilon_0 ab}{b-a}",
+    "label": "concentric spherical shell capacitor; $b \\to \\infty$ gives the isolated sphere $C = 4\\pi\\epsilon_0 R$",
+    "source": 4
+   },
+   {
+    "tex": "C_{eff} = C_1 + C_2 + C_3",
+    "label": "capacitors in parallel; charge divides in the ratio of capacitances, $Q_1 = \\frac{C_1}{C_1+C_2+C_3}Q$",
+    "source": 8
+   },
+   {
+    "tex": "\\frac{1}{C_{eff}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\frac{1}{C_3}",
+    "label": "capacitors in series (note: the notes mislabel this line 'parallel combinations')",
+    "source": 8
+   },
+   {
+    "tex": "\\Delta H = \\frac{1}{2}C\\left(V_f - V_i\\right)^2",
+    "label": "heat generated when a capacitor precharged to $V_i$ is charged to $V_f$ by a battery",
+    "source": 12
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "Q",
+    "meaning": "magnitude of charge on one conductor"
+   },
+   {
+    "symbol": "V",
+    "meaning": "potential difference between the conductors"
+   },
+   {
+    "symbol": "A",
+    "meaning": "plate area"
+   },
+   {
+    "symbol": "d",
+    "meaning": "plate separation"
+   },
+   {
+    "symbol": "u",
+    "meaning": "energy per unit volume"
+   },
+   {
+    "symbol": "a",
+    "meaning": "inner radius"
+   },
+   {
+    "symbol": "b",
+    "meaning": "outer radius"
+   },
+   {
+    "symbol": "l",
+    "meaning": "length"
+   },
+   {
+    "symbol": "\\Delta H",
+    "meaning": "heat lost to the atmosphere"
+   }
+  ],
+  "concepts": [
+   {
+    "text": "A capacitor is two conductors carrying $+Q$ and $-Q$; its capacitance is $C = Q/V$. $C$ depends on neither $Q$ nor $V$ — it is purely a geometrical factor, since scaling the charges scales the field and $V$ by the same factor.",
+    "source": 1
+   },
+   {
+    "text": "To find any capacitance: give the conductors $+Q$ and $-Q$, find $\\vec{E}$ between them, then $V = \\int \\vec{E}\\cdot d\\vec{r}$ from the positive to the negative conductor, and $C = Q/V$. Parallel plate, cylindrical and spherical results all come from this one routine.",
+    "source": 2
+   },
+   {
+    "text": "Capacitor circuits are solved with Kirchhoff's laws written for charge: the junction rule (algebraic sum of charges flowing into a junction is zero — conservation of charge) and the loop rule (potential drops around a closed loop sum to zero). The node voltage method — assign potentials to nodes, set one node to zero, apply the junction rule at each node — is usually the fastest route.",
+    "source": 5
+   },
+   {
+    "text": "Capacitors are in parallel when they share the same potential difference, and in series when they carry the same charge (same branch). Any network has an effective capacitance $C_{eff} = q/\\mathcal{E}$, the charge drawn from a battery of EMF $\\mathcal{E}$ — connect a 1 V battery mentally and find the charge flown if stuck.",
+    "source": 7
+   },
+   {
+    "text": "When a switch is shifted, charges move almost instantaneously and part of the battery's work is lost as heat (radiation): $\\Delta W_{bat} = \\Delta U + \\Delta H$. If the change is made very slowly — plates moved or a slab inserted gradually — no heat is generated, but the external agent's work must enter the balance: $\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$.",
+    "source": 12
+   }
+  ],
+  "core": [
+   {
+    "text": "A capacitor is two conductors carrying $+Q$ and $-Q$; its capacitance is $C = Q/V$. $C$ depends on neither $Q$ nor $V$ — it is purely a geometrical factor, since scaling the charges scales the field and $V$ by the same factor.",
+    "marks": [
+     "purely a geometrical factor"
+    ],
+    "page": 1
+   },
+   {
+    "text": "To find any capacitance: give the conductors $+Q$ and $-Q$, find $\\vec{E}$ between them, then $V = \\int \\vec{E}\\cdot d\\vec{r}$ from the positive to the negative conductor, and $C = Q/V$. Parallel plate, cylindrical and spherical results all come from this one routine.",
+    "marks": [
+     "find $\\vec{E}$ between them"
+    ],
+    "page": 2,
+    "figures": [
+     {
+      "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p2_1.png",
+      "alt": "Notes diagram — Capacitor Networks and Symmetry",
+      "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.2",
+      "page": 2
+     }
+    ]
+   },
+   {
+    "text": "Capacitor circuits are solved with Kirchhoff's laws written for charge: the junction rule (algebraic sum of charges flowing into a junction is zero — conservation of charge) and the loop rule (potential drops around a closed loop sum to zero). The node voltage method — assign potentials to nodes, set one node to zero, apply the junction rule at each node — is usually the fastest route.",
+    "marks": [
+     "node voltage method"
+    ],
+    "page": 7,
+    "figures": [
+     {
+      "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p7_1.png",
+      "alt": "Notes diagram — Capacitor Networks and Symmetry",
+      "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.7",
+      "page": 7
+     }
+    ]
+   },
+   {
+    "text": "Capacitors are in parallel when they share the same potential difference, and in series when they carry the same charge (same branch). Any network has an effective capacitance $C_{eff} = q/\\mathcal{E}$, the charge drawn from a battery of EMF $\\mathcal{E}$ — connect a 1 V battery mentally and find the charge flown if stuck.",
+    "marks": [
+     "same potential difference",
+     "same charge"
+    ],
+    "page": 11
+   },
+   {
+    "text": "When a switch is shifted, charges move almost instantaneously and part of the battery's work is lost as heat (radiation): $\\Delta W_{bat} = \\Delta U + \\Delta H$. If the change is made very slowly — plates moved or a slab inserted gradually — no heat is generated, but the external agent's work must enter the balance: $\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$.",
+    "marks": [
+     "no heat is generated"
+    ],
+    "page": 20
+   }
+  ],
+  "callout": {
+   "lines": [
+    "If $C_1/C_2 = C_3/C_4$, the two middle nodes are equipotential",
+    "No charge flows into the bridge capacitor $C_5$, whatever its value — it is redundant"
+   ],
+   "title": "Balanced Wheatstone Bridge"
+  },
+  "patterns": [
+   {
+    "pattern": "A tangled network (bridge, mixed values) asks for the charge on one capacitor",
+    "move": "Assign charge variables $x, y, z$ to branches and write one loop equation per independent loop — or assign node potentials with one node at zero and apply the junction rule at each unknown node; both give the same charges.",
+    "page": 8
+   },
+   {
+    "pattern": "A complicated-looking circuit asks for effective capacitance between two points",
+    "move": "Redraw it so each equipotential point gets a single label — points joined by plain wire are one node — then read off which capacitors truly sit between the same two nodes and collapse series/parallel.",
+    "page": 13
+   },
+   {
+    "pattern": "A system of several neutral parallel plates connected across a battery",
+    "move": "Trifurcation: extreme faces carry zero charge, facing faces carry equal and opposite charges, so each air gap is a capacitor and the metal inside a plate acts as a connecting wire — redraw as a capacitor circuit.",
+    "page": 14
+   },
+   {
+    "pattern": "A switch is closed or shifted and charge flow or heat generated is asked",
+    "move": "Find initial and final charge on every plate (node potentials help), trace where the flow through each section must accumulate, get $\\Delta W_{bat} = \\mathcal{E} \\times$ charge through each battery, then $\\Delta H = \\Delta W_{bat} - \\Delta U$. Watch for charge islands whose net charge stays conserved.",
+    "page": 19
+   },
+   {
+    "pattern": "A metal plate is slowly inserted between the plates of a capacitor still connected to a battery",
+    "move": "Treat the remaining air gaps as capacitors in series to get the new $C$, then use the slow-change first law $\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$ with $\\Delta W_{bat} = \\mathcal{E}\\,\\Delta Q$; the external work comes out negative — the slab is pulled in on its own.",
+    "page": 21
+   },
+   {
+    "pattern": "A symmetric network — cube, complete graph of points, or a bridge with proportional arms",
+    "move": "Use symmetry before algebra: points on the equator (midway between the battery terminals) are equipotential, rotational images share a potential, so join or disconnect those points freely, delete capacitors between equipotential points, and reduce to series/parallel.",
+    "page": 30
+   }
+  ],
+  "remember": [
+   "Loop rule signs: crossing a capacitor from its $+q$ plate write $+q/C$, from its $-q$ plate write $-q/C$; hitting a battery's negative terminal write $-\\mathcal{E}$, positive terminal $+\\mathcal{E}$.",
+   "For a precharged capacitor, the final charge is the original charge plus the additional charge that flows after the switch closes — do not restart it from zero.",
+   "In $\\Delta H = \\frac{1}{2}C(V_f - V_i)^2$, $V_i$ is signed: negative if the initial charge has opposite polarity to the final one.",
+   "A charge island — a region cut off from direct conducting contact — keeps its net charge conserved after a switch opens; ignoring this wrecks charge-flow answers.",
+   "Anything connected between two equipotential points (except a battery) is redundant: no charge flows through it, whatever its capacitance."
+  ],
+  "subject": "Physics",
+  "topic": "Capacitor Networks and Symmetry",
+  "title": "Charge, Voltage and Networks of Capacitors",
+  "thin": false,
+  "gap": "",
+  "cached": false,
+  "topics": [
+   {
+    "name": "Capacitance and the Calculation Routine",
+    "title": "Capacitance is geometry alone — charge and voltage only reveal it",
+    "counts": {
+     "core": 6,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 12
+   },
+   {
+    "name": "Parallel Plate Capacitor",
+    "title": "Infinite-plate field, and the pull between the plates",
+    "counts": {
+     "core": 3,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 14
+   },
+   {
+    "name": "Energy Stored in a Capacitor",
+    "title": "Charging work becomes field energy, spread through space",
+    "counts": {
+     "core": 4,
+     "formulas": 2,
+     "patterns": 0,
+     "remember": 1
+    },
+    "pyqCount": 18
+   },
+   {
+    "name": "Kirchhoff's Laws and the Node Voltage Method",
+    "title": "Capacitor circuits are Kirchhoff's laws written for charge",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 1
+    },
+    "pyqCount": 27
+   },
+   {
+    "name": "Combination of Capacitors",
+    "title": "Same voltage means parallel, same charge means series — and symmetry beats algebra",
+    "counts": {
+     "core": 8,
+     "formulas": 2,
+     "patterns": 4,
+     "remember": 1
+    },
+    "pyqCount": 29
+   },
+   {
+    "name": "Switching, Heat Generation and Charge Islands",
+    "title": "Sudden switching always burns energy — the first law keeps the accounts",
+    "counts": {
+     "core": 6,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
+    },
+    "pyqCount": 27
+   }
+  ]
+ },
+ "topics": {
+  "Capacitance and the Calculation Routine": {
+   "chapter": "Capacitance",
+   "covered": true,
+   "given": "Physics · Capacitance",
+   "find": "Capacitance is geometry alone — charge and voltage only reveal it",
+   "sources": [
+    {
+     "n": 1,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 1,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 4,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "C = \\frac{Q}{V}",
+     "label": "capacitance of a system of two conductors",
+     "source": 1
+    },
+    {
+     "tex": "C = \\frac{2\\pi l \\epsilon_0}{\\ln(b/a)}",
+     "label": "concentric cylindrical shell capacitor",
+     "source": 3
+    },
+    {
+     "tex": "C = \\frac{4\\pi\\epsilon_0 ab}{b-a}",
+     "label": "concentric spherical shell capacitor; $b \\to \\infty$ gives the isolated sphere $C = 4\\pi\\epsilon_0 R$",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "Q",
+     "meaning": "magnitude of charge on one conductor"
+    },
+    {
+     "symbol": "V",
+     "meaning": "potential difference between the conductors"
+    },
+    {
+     "symbol": "a",
+     "meaning": "inner radius"
+    },
+    {
+     "symbol": "b",
+     "meaning": "outer radius"
+    },
+    {
+     "symbol": "l",
+     "meaning": "length"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A capacitor is two conductors carrying $+Q$ and $-Q$; its capacitance is $C = Q/V$. $C$ depends on neither $Q$ nor $V$ — it is purely a geometrical factor, since scaling the charges scales the field and $V$ by the same factor.",
+     "source": 1
+    },
+    {
+     "text": "By the charge of a capacitor we mean the magnitude of charge on one of the conductors; the net charge is zero in most situations. A capacitor can even be a single conductor — in that case the other conductor is assumed to be at infinity, imagined as a conducting shell of infinite radius.",
+     "source": 1
+    },
+    {
+     "text": "To find any capacitance: give the conductors $+Q$ and $-Q$, find $\\vec{E}$ between them, then $V = \\int \\vec{E}\\cdot d\\vec{r}$ from the positive to the negative conductor, and $C = Q/V$. Parallel plate, cylindrical and spherical results all come from this one routine.",
+     "source": 2
+    },
+    {
+     "text": "For a concentric cylindrical shell capacitor, long enough that the field between the shells may be taken as radial, the shell theorem gives $E$ falling as $1/r$, and integrating it produces the logarithm: $C = \\frac{2\\pi l \\epsilon_0}{\\ln(b/a)}$. Once again we can readily see that capacitance only depends on geometry of the conductor arrangement.",
+     "source": 3
+    },
+    {
+     "text": "For concentric spherical shells the field between them is that of a point charge at the centre, giving $C = \\frac{4\\pi\\epsilon_0 ab}{b-a}$. Note that the electrostatic energy stored between radii $a$ and $b$ is simply $Q^2/2C$ for this capacitor and zero in all other regions — energy stored between certain radii due to a point charge can always be found by modelling the region by a concentric spherical shell capacitor which generates the same electric field.",
+     "source": 3
+    },
+    {
+     "text": "For an isolated spherical shell, put $b \\to \\infty$ and $a = R$ in the concentric-shell result: the isolated sphere has $C = 4\\pi\\epsilon_0 R$. The same result also holds true for a solid conducting sphere.",
+     "source": 4
+    }
+   ],
+   "core": [
+    {
+     "text": "A capacitor is two conductors carrying $+Q$ and $-Q$; its capacitance is $C = Q/V$. $C$ depends on neither $Q$ nor $V$ — it is purely a geometrical factor, since scaling the charges scales the field and $V$ by the same factor.",
+     "marks": [
+      "purely a geometrical factor"
+     ],
+     "page": 1
+    },
+    {
+     "text": "By the charge of a capacitor we mean the magnitude of charge on one of the conductors; the net charge is zero in most situations. A capacitor can even be a single conductor — in that case the other conductor is assumed to be at infinity, imagined as a conducting shell of infinite radius.",
+     "marks": [
+      "other conductor is assumed to be at infinity"
+     ],
+     "page": 1
+    },
+    {
+     "text": "To find any capacitance: give the conductors $+Q$ and $-Q$, find $\\vec{E}$ between them, then $V = \\int \\vec{E}\\cdot d\\vec{r}$ from the positive to the negative conductor, and $C = Q/V$. Parallel plate, cylindrical and spherical results all come from this one routine.",
+     "marks": [
+      "find $\\vec{E}$ between them"
+     ],
+     "page": 2
+    },
+    {
+     "text": "For a concentric cylindrical shell capacitor, long enough that the field between the shells may be taken as radial, the shell theorem gives $E$ falling as $1/r$, and integrating it produces the logarithm: $C = \\frac{2\\pi l \\epsilon_0}{\\ln(b/a)}$. Once again we can readily see that capacitance only depends on geometry of the conductor arrangement.",
+     "marks": [
+      "only depends on geometry"
+     ],
+     "page": 4
+    },
+    {
+     "text": "For concentric spherical shells the field between them is that of a point charge at the centre, giving $C = \\frac{4\\pi\\epsilon_0 ab}{b-a}$. Note that the electrostatic energy stored between radii $a$ and $b$ is simply $Q^2/2C$ for this capacitor and zero in all other regions — energy stored between certain radii due to a point charge can always be found by modelling the region by a concentric spherical shell capacitor which generates the same electric field.",
+     "marks": [
+      "modelling the region by a concentric spherical shell capacitor"
+     ],
+     "page": 4,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p4_1.png",
+       "alt": "Notes diagram — Capacitance and the Calculation Routine",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.4",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "text": "For an isolated spherical shell, put $b \\to \\infty$ and $a = R$ in the concentric-shell result: the isolated sphere has $C = 4\\pi\\epsilon_0 R$. The same result also holds true for a solid conducting sphere.",
+     "marks": [
+      "$C = 4\\pi\\epsilon_0 R$"
+     ],
+     "page": 5
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "Energy stored between two radii around a charge, or the capacitance of an unusual conductor pair, is asked",
+     "move": "Run the routine: place $+Q$ and $-Q$, find $\\vec{E}$ in the region (shell theorem / Gauss's law), integrate $\\vec{E}\\cdot d\\vec{r}$ for $V$, and take $C = Q/V$; for an energy-between-radii question, model that region as the concentric shell capacitor producing the same field.",
+     "page": 4
+    }
+   ],
+   "remember": [
+    "Capacitance never depends on $Q$ or $V$: scale the charges by any factor and the field and the potential difference scale by the same factor, leaving $C$ unchanged."
+   ],
+   "subject": "Physics",
+   "topic": "Capacitance and the Calculation Routine",
+   "title": "Capacitance is geometry alone — charge and voltage only reveal it",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "48 CAPACITANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Capacitance",
+   "pyqs": [
+    {
+     "qid": "ml7y5ele",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5unr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsanatnf",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luyitai0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnwkn50",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f4kiud",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks0klvx5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3RjkvkyLxiJH3UeKaI7k9k2k5hh7cpw",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "gbs27J8Hl751F28nwfjgy2xukexwq8ar",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "aM87PBPBLWNitXwucm1kjbhn56t",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "zbKkZZBt4GGS5jMqp1Cir",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BO76lbuZXnP0sLUH",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Parallel Plate Capacitor": {
+   "chapter": "Capacitance",
+   "covered": true,
+   "given": "Physics · Capacitance",
+   "find": "Infinite-plate field, and the pull between the plates",
+   "sources": [
+    {
+     "n": 1,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 2,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 3,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/37.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "C = \\frac{\\epsilon_0 A}{d}",
+     "label": "parallel plate capacitor",
+     "source": 1
+    },
+    {
+     "tex": "F = \\frac{Q^2}{2A\\epsilon_0}",
+     "label": "force of attraction between parallel plates (field of one plate × charge of the other)",
+     "source": 1
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "A",
+     "meaning": "plate area"
+    },
+    {
+     "symbol": "d",
+     "meaning": "plate separation"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "For most purposes we model the field between parallel plates as the one generated by infinite parallel plates: the field between the plates is uniform, the work done in taking unit charge from the positive plate to the negative plate gives $V = Ed$, and with $Q = \\sigma A$ this yields $C = \\frac{\\epsilon_0 A}{d}$.",
+     "source": 1
+    },
+    {
+     "text": "The force of attraction between the plates is equal to the field due to one conductor multiplied by the charge of the other conductor — each plate sits in the field of its partner only, not in the total field. With the field of one plate $\\sigma/2\\epsilon_0$, this gives $F = \\frac{Q^2}{2A\\epsilon_0}$.",
+     "source": 1
+    },
+    {
+     "text": "The infinite-plate model is only an approximation: near the end of a plate there is a distortion of field lines called fringing, which becomes an important consideration in some analyses, such as suction forces on dielectrics. For a point at a very large distance from the capacitor, the capacitor will behave like a point dipole.",
+     "source": 2
+    }
+   ],
+   "core": [
+    {
+     "text": "For most purposes we model the field between parallel plates as the one generated by infinite parallel plates: the field between the plates is uniform, the work done in taking unit charge from the positive plate to the negative plate gives $V = Ed$, and with $Q = \\sigma A$ this yields $C = \\frac{\\epsilon_0 A}{d}$.",
+     "marks": [
+      "model the field between parallel plates",
+      "$V = Ed$"
+     ],
+     "page": 2,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p2_1.png",
+       "alt": "Notes diagram — Parallel Plate Capacitor",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.2",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "text": "The force of attraction between the plates is equal to the field due to one conductor multiplied by the charge of the other conductor — each plate sits in the field of its partner only, not in the total field. With the field of one plate $\\sigma/2\\epsilon_0$, this gives $F = \\frac{Q^2}{2A\\epsilon_0}$.",
+     "marks": [
+      "field due to one conductor multiplied by the charge of the other"
+     ],
+     "page": 2
+    },
+    {
+     "text": "The infinite-plate model is only an approximation: near the end of a plate there is a distortion of field lines called fringing, which becomes an important consideration in some analyses, such as suction forces on dielectrics. For a point at a very large distance from the capacitor, the capacitor will behave like a point dipole.",
+     "marks": [
+      "distortion of field lines",
+      "behave like a point dipole"
+     ],
+     "page": 3,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p3_1.png",
+       "alt": "Notes diagram — Parallel Plate Capacitor",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.3",
+       "page": 3
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A capacitor plate is held by a spring or hangs in equilibrium; the equilibrium separation, its stability, or the period of small oscillations is asked",
+     "move": "Write the resultant force as a function of the displacement $x$: capacitance at general $x$ is $C(x) = \\epsilon_0 A/(d-x)$, the attraction is $F = Q^2/(2A\\epsilon_0)$ with $Q = C(x)V$, and the spring contributes $-kx$. Equilibrium needs $F(x) = 0$; stability needs the downward force to decrease as $x$ increases, i.e. $dF/dx < 0$ — the limiting case of equality gives the maximum allowed voltage.",
+     "page": 37
+    }
+   ],
+   "remember": [
+    "The attraction between plates uses the field of ONE plate, $\\sigma/2\\epsilon_0$ — putting the total field $\\sigma/\\epsilon_0$ in its place doubles the force wrongly."
+   ],
+   "subject": "Physics",
+   "topic": "Parallel Plate Capacitor",
+   "title": "Infinite-plate field, and the pull between the plates",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "48 CAPACITANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Parallel Plate Capacitor",
+   "pyqs": [
+    {
+     "qid": "m6qjznvt",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6qvbt5l",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvj8c",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswsttc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7ofph",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57q90xt",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4a0nd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rgj5f7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "8mMYaSEC4GjYUZ5vUt1klt27t1f",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4a4aSrK9P4kgAF3cTie36",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "QR0yg1kEIJGexqv0gRpbT",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "q8jqIBO8zn1wh5ntAT3rsa0w2w9jwzlnauu",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gr7JyZIT9ApQgH5ZRtR2i",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "e6AD5TmcSOt28q1g",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Energy Stored in a Capacitor": {
+   "chapter": "Capacitance",
+   "covered": true,
+   "given": "Physics · Capacitance",
+   "find": "Charging work becomes field energy, spread through space",
+   "sources": [
+    {
+     "n": 1,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/2.png"
+    },
+    {
+     "n": 2,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 3,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/5.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "U = \\frac{Q^2}{2C} = \\frac{1}{2}QV = \\frac{1}{2}CV^2",
+     "label": "energy stored in any capacitor",
+     "source": 2
+    },
+    {
+     "tex": "u = \\frac{1}{2}\\epsilon_0 E^2",
+     "label": "electrostatic energy density — holds anywhere in free space, however the field is made",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "u",
+     "meaning": "energy per unit volume"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "The electrostatic energy of a system is the work done by an external agent in slowly arranging the system. Suppose the capacitor has instantaneous charge $q$; its instantaneous potential difference is $V = q/C$. Now move an additional $dq$ from the negative conductor to the positive conductor: the work needed is $dU = (q/C)\\,dq$, and this accumulates as the stored energy.",
+     "source": 1
+    },
+    {
+     "text": "Integrating from zero charge to the final charge $Q$ gives, for any capacitor, $U = \\frac{Q^2}{2C} = \\frac{1}{2}QV = \\frac{1}{2}CV^2$. The factor of $1/2$ is there because the potential difference grows from zero as the charge is built up — the average voltage during charging is only half the final voltage.",
+     "source": 2
+    },
+    {
+     "text": "For a parallel plate capacitor, dividing the stored energy by the volume $Ad$ between the plates gives the energy density $u = \\frac{1}{2}\\epsilon_0 E^2$. We have proved the result for a parallel plate capacitor; however the same result holds true for energy density anywhere in free space, irrespective of how that electric field is generated.",
+     "source": 2
+    },
+    {
+     "text": "The self energy of a conducting sphere follows from its capacitance: with $C = 4\\pi\\epsilon_0 R$, $U = Q^2/2C$ reproduces exactly the self-energy result obtained during the study of electrostatics — capacitance language and field language agree.",
+     "source": 3
+    }
+   ],
+   "core": [
+    {
+     "text": "The electrostatic energy of a system is the work done by an external agent in slowly arranging the system. Suppose the capacitor has instantaneous charge $q$; its instantaneous potential difference is $V = q/C$. Now move an additional $dq$ from the negative conductor to the positive conductor: the work needed is $dU = (q/C)\\,dq$, and this accumulates as the stored energy.",
+     "marks": [
+      "move an additional $dq$",
+      "$V = q/C$"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Integrating from zero charge to the final charge $Q$ gives, for any capacitor, $U = \\frac{Q^2}{2C} = \\frac{1}{2}QV = \\frac{1}{2}CV^2$. The factor of $1/2$ is there because the potential difference grows from zero as the charge is built up — the average voltage during charging is only half the final voltage.",
+     "marks": [
+      "for any capacitor"
+     ],
+     "page": 3
+    },
+    {
+     "text": "For a parallel plate capacitor, dividing the stored energy by the volume $Ad$ between the plates gives the energy density $u = \\frac{1}{2}\\epsilon_0 E^2$. We have proved the result for a parallel plate capacitor; however the same result holds true for energy density anywhere in free space, irrespective of how that electric field is generated.",
+     "marks": [
+      "anywhere in free space"
+     ],
+     "page": 3
+    },
+    {
+     "text": "The self energy of a conducting sphere follows from its capacitance: with $C = 4\\pi\\epsilon_0 R$, $U = Q^2/2C$ reproduces exactly the self-energy result obtained during the study of electrostatics — capacitance language and field language agree.",
+     "marks": [
+      "self energy of a conducting sphere"
+     ],
+     "page": 5,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p5_1.png",
+       "alt": "Notes diagram — Energy Stored in a Capacitor",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.5",
+       "page": 5
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [],
+   "remember": [
+    "Energy density $u = \\frac{1}{2}\\epsilon_0 E^2$ is not a capacitor-only formula: it gives the energy stored in any region of free space where the field is $E$, whatever produced that field."
+   ],
+   "subject": "Physics",
+   "topic": "Energy Stored in a Capacitor",
+   "title": "Charging work becomes field energy, spread through space",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "48 CAPACITANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Electric Energy Stored by Capacitor",
+   "pyqs": [
+    {
+     "qid": "m6rko5o0",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9ofxk",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf29y5g",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsbl4bgb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr39c2q",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lguxupxd",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyredx6",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l57qtmj2",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bc2c6a",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "3VKTSW8cNgRjUyAhhB1kmj40voe",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "WZn2bepXulzyRgAsdAjgy2xukfakors2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "diJPB66bx97pr0xEkxjgy2xukev4tlaz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "xlrd0cYDYzBRicvrTB1klgvy7vw",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "cj8kuYoLnyBRwJZPzYS3u",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "rReKXKyvog5AzcbX",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "4gKcYdKAcylRDCPo",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "ATq5YUf6zKjfi4zD",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "TLiB6Zt2Pky3CshH",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Kirchhoff's Laws and the Node Voltage Method": {
+   "chapter": "Capacitance",
+   "covered": true,
+   "given": "Physics · Capacitance",
+   "find": "Capacitor circuits are Kirchhoff's laws written for charge",
+   "sources": [
+    {
+     "n": 1,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 5,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 2,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 3,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 4,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 5,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/10.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\frac{C_1}{C_2} = \\frac{C_3}{C_4}",
+     "label": "condition for the two middle nodes of a bridge to be equipotential (balanced Wheatstone bridge)",
+     "source": 5
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "The purpose of a battery can be likened to that of a pump in a water circuit: a battery pumps charge from a low potential energy to a higher potential energy, making positive charges flow against the electric field inside it (or negative charges along it). This energy comes at the expense of other energies in the battery, for instance chemical energy. An ideal battery has zero internal resistance and maintains a constant potential difference, which can be used to make current flow through circuit elements, also charging capacitors.",
+     "source": 1
+    },
+    {
+     "text": "The EMF of a battery is the work done by the non-conservative forces (chemical forces etc.) in pushing charge against the electric field inside the battery, per unit charge. If a charge $q$ flows through the battery from its negative terminal to its positive terminal, the work done by the battery is $+q\\mathcal{E}$; if $q$ passes the other way, the work done by the battery is taken as $-q\\mathcal{E}$.",
+     "source": 2
+    },
+    {
+     "text": "Kirchhoff's first rule (junction law): in steady state, if there is no accumulation of charge at a junction, the net charge flowing into a junction is equal to the amount of charge flowing out of it — the algebraic sum of all charges flowing into a junction is zero. This law is based on conservation of charge; it is a continuity equation for charge flow.",
+     "source": 2
+    },
+    {
+     "text": "Kirchhoff's loop rule (voltage law): the summation of potential drops across all elements in a closed loop is zero, because the electrostatic field is conservative. While traversing a loop, if we hit the negative terminal of a battery of EMF $\\mathcal{E}$ we write $-\\mathcal{E}$ for the potential drop, and $+\\mathcal{E}$ if we hit the positive terminal; crossing a capacitor from its $+q$ plate we write $+q/C$, and from its $-q$ plate, $-q/C$.",
+     "source": 3
+    },
+    {
+     "text": "In the node voltage method we assign potential variables to the various nodes (junctions) in the circuit and solve for the node potentials by applying the junction rule at the various junctions. Since charge flows depend on potential differences rather than absolute potentials, at one of the nodes we can assign a zero potential — call it the reference node — and all other potentials are defined relative to this. It is usually convenient to take the negative terminal of a battery as zero potential, though it is not necessary.",
+     "source": 4
+    },
+    {
+     "text": "Applying the node voltage method to a bridge circuit shows exactly when its two middle nodes become equipotential: writing the junction rule at both middle nodes and demanding equal potentials gives the condition $C_1/C_2 = C_3/C_4$. When it holds, the top node and the bottom node are equipotential, and hence even if a capacitor is connected across them, no charge flows through it.",
+     "source": 5
+    }
+   ],
+   "core": [
+    {
+     "text": "The purpose of a battery can be likened to that of a pump in a water circuit: a battery pumps charge from a low potential energy to a higher potential energy, making positive charges flow against the electric field inside it (or negative charges along it). This energy comes at the expense of other energies in the battery, for instance chemical energy. An ideal battery has zero internal resistance and maintains a constant potential difference, which can be used to make current flow through circuit elements, also charging capacitors.",
+     "marks": [
+      "pumps charge from a low potential energy to a higher potential energy",
+      "zero internal resistance"
+     ],
+     "page": 5
+    },
+    {
+     "text": "The EMF of a battery is the work done by the non-conservative forces (chemical forces etc.) in pushing charge against the electric field inside the battery, per unit charge. If a charge $q$ flows through the battery from its negative terminal to its positive terminal, the work done by the battery is $+q\\mathcal{E}$; if $q$ passes the other way, the work done by the battery is taken as $-q\\mathcal{E}$.",
+     "marks": [
+      "per unit charge",
+      "work done by the battery is $+q\\mathcal{E}$"
+     ],
+     "page": 6
+    },
+    {
+     "text": "Kirchhoff's first rule (junction law): in steady state, if there is no accumulation of charge at a junction, the net charge flowing into a junction is equal to the amount of charge flowing out of it — the algebraic sum of all charges flowing into a junction is zero. This law is based on conservation of charge; it is a continuity equation for charge flow.",
+     "marks": [
+      "no accumulation of charge at a junction",
+      "conservation of charge"
+     ],
+     "page": 6
+    },
+    {
+     "text": "Kirchhoff's loop rule (voltage law): the summation of potential drops across all elements in a closed loop is zero, because the electrostatic field is conservative. While traversing a loop, if we hit the negative terminal of a battery of EMF $\\mathcal{E}$ we write $-\\mathcal{E}$ for the potential drop, and $+\\mathcal{E}$ if we hit the positive terminal; crossing a capacitor from its $+q$ plate we write $+q/C$, and from its $-q$ plate, $-q/C$.",
+     "marks": [
+      "summation of potential drops across all elements in a closed loop is zero"
+     ],
+     "page": 7,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p7_1.png",
+       "alt": "Notes diagram — Kirchhoff's Laws and the Node Voltage Method",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.7",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "text": "In the node voltage method we assign potential variables to the various nodes (junctions) in the circuit and solve for the node potentials by applying the junction rule at the various junctions. Since charge flows depend on potential differences rather than absolute potentials, at one of the nodes we can assign a zero potential — call it the reference node — and all other potentials are defined relative to this. It is usually convenient to take the negative terminal of a battery as zero potential, though it is not necessary.",
+     "marks": [
+      "node voltage method",
+      "assign a zero potential"
+     ],
+     "page": 8,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p8_1.png",
+       "alt": "Notes diagram — Kirchhoff's Laws and the Node Voltage Method",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.8",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "text": "Applying the node voltage method to a bridge circuit shows exactly when its two middle nodes become equipotential: writing the junction rule at both middle nodes and demanding equal potentials gives the condition $C_1/C_2 = C_3/C_4$. When it holds, the top node and the bottom node are equipotential, and hence even if a capacitor is connected across them, no charge flows through it.",
+     "marks": [
+      "become equipotential",
+      "$C_1/C_2 = C_3/C_4$"
+     ],
+     "page": 10
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A tangled network (bridge, mixed values) asks for the charge on one capacitor",
+     "move": "Assign charge variables $x, y, z$ to branches and write one loop equation per independent loop — or assign node potentials with one node at zero and apply the junction rule at each unknown node; both give the same charges.",
+     "page": 8
+    }
+   ],
+   "remember": [
+    "Loop rule signs: crossing a capacitor from its $+q$ plate write $+q/C$, from its $-q$ plate write $-q/C$; hitting a battery's negative terminal write $-\\mathcal{E}$, positive terminal $+\\mathcal{E}$."
+   ],
+   "subject": "Physics",
+   "topic": "Kirchhoff's Laws and the Node Voltage Method",
+   "title": "Capacitor circuits are Kirchhoff's laws written for charge",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "48 CAPACITANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Capacitor in Circuit",
+   "pyqs": [
+    {
+     "qid": "m6srn9a6",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9yjrz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc4l3bn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp14emp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgsxqsld",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo7k9mv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyz1y4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m5ltv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bpi8e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hp3w0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f5t9f9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gnpcwd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6i1c68b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krywprsj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfk4b19",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth6gim5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kucbb85i",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "NEI39yrQaGBnVKon8B1kmkc9ba4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "E4yjF5kLSlxDZBoWYWjgy2xukf16jr4m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HS8c9Kl8xOPLoLKfoRjgy2xukexz4olh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "wgISTlqIw87q0lLjECjgy2xukfos6y46",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KkpBru2IV6wWZyfaZ54cK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "W85pbBiIRQT1tpU08viHA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "bCYmbtUKIwG3UW47iZ3rsa0w2w9jx6l5qeb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "E0MkJhyzzabrdor4Riztx",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "2L4gBqTcmw5pPLaM",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "0sXFgproTG4e2Ycy",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Combination of Capacitors": {
+   "chapter": "Capacitance",
+   "covered": true,
+   "given": "Physics · Capacitance",
+   "find": "Same voltage means parallel, same charge means series — and symmetry beats algebra",
+   "sources": [
+    {
+     "n": 1,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 4,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 5,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 6,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/27.png"
+    },
+    {
+     "n": 7,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 8,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/30.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "C_{eff} = C_1 + C_2 + C_3",
+     "label": "capacitors in parallel; charge divides in the ratio of capacitances, $Q_1 = \\frac{C_1}{C_1+C_2+C_3}Q$",
+     "source": 2
+    },
+    {
+     "tex": "\\frac{1}{C_{eff}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\frac{1}{C_3}",
+     "label": "capacitors in series (note: the notes mislabel this line 'parallel combinations')",
+     "source": 2
+    }
+   ],
+   "symbols": [],
+   "concepts": [
+    {
+     "text": "If $q$ is the charge drawn by a network of capacitors from a battery of EMF $\\mathcal{E}$, the effective capacitance of the network is simply $C_{eff} = q/\\mathcal{E}$. Therefore, for finding the effective capacitance of any circuit, we can connect the network to a 1 V battery and find the charge flown through it.",
+     "source": 1
+    },
+    {
+     "text": "Capacitors are in parallel when they share the same potential difference, and in series when they carry the same charge (same branch). In parallel the total charge flown from the battery is the sum of the individual charges, so $C_{eff} = C_1 + C_2 + C_3$, and the charge on any capacitor is directly proportional to its capacitance: $Q_1 = \\frac{C_1}{C_1+C_2+C_3}Q$.",
+     "source": 1
+    },
+    {
+     "text": "In series, applying the loop law around the branch adds the individual potential drops $q/C_1 + q/C_2 + q/C_3$ for the same charge $q$, giving $\\frac{1}{C_{eff}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\frac{1}{C_3}$ — the reciprocal rule, opposite to the resistor series rule. Equivalently, in series the potential drops are in the inverse ratio of the capacitances.",
+     "source": 2
+    },
+    {
+     "text": "A complicated-looking circuit might be greatly simplified by redrawing it in such a way that the potential difference across each element remains the same as before, but a unique potential is indicated by a single point: points joined by plain wire are one node. Once each capacitor is seen to sit between one definite pair of nodes, the series and parallel groupings read off directly.",
+     "source": 3
+    },
+    {
+     "text": "For a system of neutral parallel plates connected across a battery, use trifurcation: since the net charge of the system is zero, the extreme faces get zero charges, and facing faces get equal and opposite charges. Then each air gap between plates serves as a capacitor, and the metal inside a plate serves as a connecting wire — redraw the plate system as an ordinary capacitor circuit and combine.",
+     "source": 4
+    },
+    {
+     "text": "Three network theorems cut down big circuits. Superposition: in a system containing only ideal batteries and capacitors, the charge on each capacitor is the superposition of charges due to each battery considered one at a time, all other batteries being short-circuited. Millman's theorem replaces several parallel branches of batteries and capacitors by a single battery and a single capacitor. Thevenin's theorem replaces the part driving a chosen capacitor by one battery $\\mathcal{E}_{th}$ — the open-circuit voltage across its terminals — in series with one capacitor $C_{th}$, the effective capacitance between the opened terminals with batteries shorted.",
+     "source": 5
+    },
+    {
+     "text": "In any circuit, if two points are equipotential then anything connected between those points (except a battery) is redundant, since it sits between equipotential points and no charge flows through it. Joining equipotential points together, or disconnecting them, makes no difference to potentials and charges — redrawing, even flattening a 3D circuit into 2D, is always allowed as long as the connections between nodes are kept.",
+     "source": 7
+    },
+    {
+     "text": "Symmetry about an equator: visualise the positive terminal's connection point as the North pole and the negative terminal's as the South pole. If there is a North–South symmetry about an equator, the potential of all points at the equator is the average of the potentials of the North and South poles, so all equatorial points are equipotential: their mutual connections can be ignored, all points on the equator can be fused together, and the circuit becomes a series combination of the North half and the South half. Rotational symmetry works the same way — points on the same latitude circle share a potential.",
+     "source": 8
+    }
+   ],
+   "core": [
+    {
+     "text": "If $q$ is the charge drawn by a network of capacitors from a battery of EMF $\\mathcal{E}$, the effective capacitance of the network is simply $C_{eff} = q/\\mathcal{E}$. Therefore, for finding the effective capacitance of any circuit, we can connect the network to a 1 V battery and find the charge flown through it.",
+     "marks": [
+      "effective capacitance of the network",
+      "connect the network to a 1 V battery"
+     ],
+     "page": 11
+    },
+    {
+     "text": "Capacitors are in parallel when they share the same potential difference, and in series when they carry the same charge (same branch). In parallel the total charge flown from the battery is the sum of the individual charges, so $C_{eff} = C_1 + C_2 + C_3$, and the charge on any capacitor is directly proportional to its capacitance: $Q_1 = \\frac{C_1}{C_1+C_2+C_3}Q$.",
+     "marks": [
+      "same potential difference",
+      "same charge"
+     ],
+     "page": 11
+    },
+    {
+     "text": "In series, applying the loop law around the branch adds the individual potential drops $q/C_1 + q/C_2 + q/C_3$ for the same charge $q$, giving $\\frac{1}{C_{eff}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\frac{1}{C_3}$ — the reciprocal rule, opposite to the resistor series rule. Equivalently, in series the potential drops are in the inverse ratio of the capacitances.",
+     "marks": [
+      "potential drops are in the inverse ratio of the capacitances"
+     ],
+     "page": 12
+    },
+    {
+     "text": "A complicated-looking circuit might be greatly simplified by redrawing it in such a way that the potential difference across each element remains the same as before, but a unique potential is indicated by a single point: points joined by plain wire are one node. Once each capacitor is seen to sit between one definite pair of nodes, the series and parallel groupings read off directly.",
+     "marks": [
+      "a unique potential is indicated by a single point"
+     ],
+     "page": 13,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p13_1.png",
+       "alt": "Notes diagram — Combination of Capacitors",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.13",
+       "page": 13
+      }
+     ]
+    },
+    {
+     "text": "For a system of neutral parallel plates connected across a battery, use trifurcation: since the net charge of the system is zero, the extreme faces get zero charges, and facing faces get equal and opposite charges. Then each air gap between plates serves as a capacitor, and the metal inside a plate serves as a connecting wire — redraw the plate system as an ordinary capacitor circuit and combine.",
+     "marks": [
+      "extreme faces get zero charges",
+      "facing faces get equal and opposite charges"
+     ],
+     "page": 14
+    },
+    {
+     "text": "Three network theorems cut down big circuits. Superposition: in a system containing only ideal batteries and capacitors, the charge on each capacitor is the superposition of charges due to each battery considered one at a time, all other batteries being short-circuited. Millman's theorem replaces several parallel branches of batteries and capacitors by a single battery and a single capacitor. Thevenin's theorem replaces the part driving a chosen capacitor by one battery $\\mathcal{E}_{th}$ — the open-circuit voltage across its terminals — in series with one capacitor $C_{th}$, the effective capacitance between the opened terminals with batteries shorted.",
+     "marks": [
+      "superposition of charges due to each battery",
+      "open-circuit voltage"
+     ],
+     "page": 24,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p24_1.png",
+       "alt": "Notes diagram — Combination of Capacitors",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.24",
+       "page": 24
+      }
+     ]
+    },
+    {
+     "text": "In any circuit, if two points are equipotential then anything connected between those points (except a battery) is redundant, since it sits between equipotential points and no charge flows through it. Joining equipotential points together, or disconnecting them, makes no difference to potentials and charges — redrawing, even flattening a 3D circuit into 2D, is always allowed as long as the connections between nodes are kept.",
+     "marks": [
+      "anything connected between those points (except a battery) is redundant"
+     ],
+     "page": 29
+    },
+    {
+     "text": "Symmetry about an equator: visualise the positive terminal's connection point as the North pole and the negative terminal's as the South pole. If there is a North–South symmetry about an equator, the potential of all points at the equator is the average of the potentials of the North and South poles, so all equatorial points are equipotential: their mutual connections can be ignored, all points on the equator can be fused together, and the circuit becomes a series combination of the North half and the South half. Rotational symmetry works the same way — points on the same latitude circle share a potential.",
+     "marks": [
+      "potential of all points at the equator is the average",
+      "can be fused together"
+     ],
+     "page": 30
+    }
+   ],
+   "callout": {
+    "lines": [
+     "If $C_1/C_2 = C_3/C_4$, the two middle nodes are equipotential",
+     "No charge flows into the bridge capacitor $C_5$, whatever its value — it is redundant"
+    ],
+    "title": "Balanced Wheatstone Bridge"
+   },
+   "patterns": [
+    {
+     "pattern": "A complicated-looking circuit asks for effective capacitance between two points",
+     "move": "Redraw it so each equipotential point gets a single label — points joined by plain wire are one node — then read off which capacitors truly sit between the same two nodes and collapse series/parallel.",
+     "page": 13
+    },
+    {
+     "pattern": "A system of several neutral parallel plates connected across a battery",
+     "move": "Trifurcation: extreme faces carry zero charge, facing faces carry equal and opposite charges, so each air gap is a capacitor and the metal inside a plate acts as a connecting wire — redraw as a capacitor circuit.",
+     "page": 14
+    },
+    {
+     "pattern": "A symmetric network — cube, complete graph of points, or a bridge with proportional arms",
+     "move": "Use symmetry before algebra: points on the equator (midway between the battery terminals) are equipotential, rotational images share a potential, so join or disconnect those points freely, delete capacitors between equipotential points, and reduce to series/parallel.",
+     "page": 30
+    },
+    {
+     "pattern": "An infinite ladder built by repeating one identical link of capacitors",
+     "move": "Removing a finite number of units cannot change an infinite ladder's capacitance: call the whole ladder $x$, peel off one link, and demand the remainder still be $x$; solve the resulting self-consistency equation (keeping the positive root). Charges and potential drops then fall off in a geometric progression along the ladder.",
+     "page": 27
+    }
+   ],
+   "remember": [
+    "Anything connected between two equipotential points (except a battery) is redundant: no charge flows through it, whatever its capacitance."
+   ],
+   "subject": "Physics",
+   "topic": "Combination of Capacitors",
+   "title": "Same voltage means parallel, same charge means series — and symmetry beats algebra",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "48 CAPACITANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Combination of Capacitors",
+   "pyqs": [
+    {
+     "qid": "m6qjninx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutma",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxn2p",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9gxgby4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsgxeosz",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsfm5bi3",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lsamif14",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v3twm",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpxhkdj",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxww9p2",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh30zi2t",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l56w796n",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5aldpxa",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gmpfsx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "9gwONG3q1emhe2FEeg1kmj44n72",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "usia2yeY7zUov0GDFR1klribci5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "zJfSF6XvoLbexyqqhM1klth5e6m",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "TOEYT0qdXMT1XVm1IV7k9k2k5feant1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "kTuGSfbhwGMLqOtALhjgy2xukff4pjif",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "sOnP4Jn4DRemgv4oqt7k9k2k5gy26s4",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "prZW20msdoQSmbUQwkklH",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "r3tKHDyhX7LYulegGIiDD",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "zSymJsTJaagWLA6lrL18hoxe66ijvwwi4p7",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "TvcOamfSYKztPqXGalZY4",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "Vm5EhImoQMZ6HIwzVqL6Q",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "m46LAUbOqynP20ys935wA",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "OXO7tkQtc0nDG0TN",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "AbtgcF7VNunrO7sO",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "iKPC6fPZN6En8nK4",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
+  },
+  "Switching, Heat Generation and Charge Islands": {
+   "chapter": "Capacitance",
+   "covered": true,
+   "given": "Physics · Capacitance",
+   "find": "Sudden switching always burns energy — the first law keeps the accounts",
+   "sources": [
+    {
+     "n": 1,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 2,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 3,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 4,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 5,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 6,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 7,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/22.png"
+    }
+   ],
+   "formulas": [
+    {
+     "tex": "\\Delta H = \\frac{1}{2}C\\left(V_f - V_i\\right)^2",
+     "label": "heat generated when a capacitor precharged to $V_i$ is charged to $V_f$ by a battery",
+     "source": 5
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\Delta H",
+     "meaning": "heat lost to the atmosphere"
+    }
+   ],
+   "concepts": [
+    {
+     "text": "A capacitor need not carry $+q$ and $-q$: its plates may carry unequal magnitude charges $q_1$ and $q_2$, and such a capacitor still works as a circuit element — but the potential drop across it must be computed from both plate charges, not from a single $q/C$. In the notes' worked example, one plate of a capacitor in a loop is pre-given a charge $q_0$, the battery supplies an unknown charge $x$, and the loop law written with the two-charge drop fixes $x$ and hence every plate charge.",
+     "source": 1
+    },
+    {
+     "text": "A precharged capacitor can be broken, for the purpose of calculating additional charge flows, into a battery and an uncharged capacitor: the loop equation for the real circuit and for this replacement circuit come out identical. But for finding the net final charge on the precharged capacitor, remember to add the original charge to the additional charge flown after the switch closes.",
+     "source": 2
+    },
+    {
+     "text": "Whenever a switch is shifted in a battery–capacitor network, a sudden flow of charge happens and the charges on capacitors change almost instantaneously; accelerating charges emit electromagnetic radiation, and some heat is lost to the atmosphere. The loss is estimated by applying the first law of thermodynamics to capacitor circuits: $\\Delta W_{bat} = \\Delta U + \\Delta H$. To find $\\Delta W_{bat}$, trace the charge flown through each battery: follow the distributaries of the battery branch until they end at some capacitor plate, and add up the changes of charge at the terminal plates.",
+     "source": 3
+    },
+    {
+     "text": "For a single capacitor precharged to $V_i$ and then charged to $V_f$ by a battery, the first law gives $\\Delta H = \\frac{1}{2}C(V_f - V_i)^2$. Note that here $V_i$ must be considered as a signed value: positive if it has the same polarity as $V_f$, negative if opposite. If the capacitor is initially uncharged, exactly half of the work done by the battery is stored as electrostatic energy and the rest, 50%, is lost as heat.",
+     "source": 5
+    },
+    {
+     "text": "Heat is generated in a capacitor circuit only when charge flows suddenly. If changes are made very slowly — slowly increasing or decreasing the separation of plates, or slowly inserting or removing a conductor or dielectric plate — no heat is generated; but then the work done by the external agent bringing about the slow change must enter the balance: $\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$.",
+     "source": 5
+    },
+    {
+     "text": "A charge island is a portion of a circuit not in contact with the rest of the circuit through direct conducting contact; if the net charge on this portion is non-zero, that net charge remains conserved after a switch opens. Whenever such charge islands come into existence after shifting of switches, one must be very careful in charge-flow calculations — the charge conservation constraint must be kept in mind, and one can't start the circuit from zero charge for the purpose of calculating charge flows.",
+     "source": 7
+    }
+   ],
+   "core": [
+    {
+     "text": "A capacitor need not carry $+q$ and $-q$: its plates may carry unequal magnitude charges $q_1$ and $q_2$, and such a capacitor still works as a circuit element — but the potential drop across it must be computed from both plate charges, not from a single $q/C$. In the notes' worked example, one plate of a capacitor in a loop is pre-given a charge $q_0$, the battery supplies an unknown charge $x$, and the loop law written with the two-charge drop fixes $x$ and hence every plate charge.",
+     "marks": [
+      "unequal magnitude charges"
+     ],
+     "page": 16
+    },
+    {
+     "text": "A precharged capacitor can be broken, for the purpose of calculating additional charge flows, into a battery and an uncharged capacitor: the loop equation for the real circuit and for this replacement circuit come out identical. But for finding the net final charge on the precharged capacitor, remember to add the original charge to the additional charge flown after the switch closes.",
+     "marks": [
+      "a battery and an uncharged capacitor",
+      "add the original charge to the additional charge"
+     ],
+     "page": 17
+    },
+    {
+     "text": "Whenever a switch is shifted in a battery–capacitor network, a sudden flow of charge happens and the charges on capacitors change almost instantaneously; accelerating charges emit electromagnetic radiation, and some heat is lost to the atmosphere. The loss is estimated by applying the first law of thermodynamics to capacitor circuits: $\\Delta W_{bat} = \\Delta U + \\Delta H$. To find $\\Delta W_{bat}$, trace the charge flown through each battery: follow the distributaries of the battery branch until they end at some capacitor plate, and add up the changes of charge at the terminal plates.",
+     "marks": [
+      "first law of thermodynamics",
+      "$\\Delta W_{bat} = \\Delta U + \\Delta H$"
+     ],
+     "page": 18,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p18_1.png",
+       "alt": "Notes diagram — Switching, Heat Generation and Charge Islands",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.18",
+       "page": 18
+      }
+     ]
+    },
+    {
+     "text": "For a single capacitor precharged to $V_i$ and then charged to $V_f$ by a battery, the first law gives $\\Delta H = \\frac{1}{2}C(V_f - V_i)^2$. Note that here $V_i$ must be considered as a signed value: positive if it has the same polarity as $V_f$, negative if opposite. If the capacitor is initially uncharged, exactly half of the work done by the battery is stored as electrostatic energy and the rest, 50%, is lost as heat.",
+     "marks": [
+      "$V_i$ must be considered as a signed value",
+      "exactly half"
+     ],
+     "page": 20
+    },
+    {
+     "text": "Heat is generated in a capacitor circuit only when charge flows suddenly. If changes are made very slowly — slowly increasing or decreasing the separation of plates, or slowly inserting or removing a conductor or dielectric plate — no heat is generated; but then the work done by the external agent bringing about the slow change must enter the balance: $\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$.",
+     "marks": [
+      "no heat is generated",
+      "$\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$"
+     ],
+     "page": 20
+    },
+    {
+     "text": "A charge island is a portion of a circuit not in contact with the rest of the circuit through direct conducting contact; if the net charge on this portion is non-zero, that net charge remains conserved after a switch opens. Whenever such charge islands come into existence after shifting of switches, one must be very careful in charge-flow calculations — the charge conservation constraint must be kept in mind, and one can't start the circuit from zero charge for the purpose of calculating charge flows.",
+     "marks": [
+      "charge island",
+      "remains conserved"
+     ],
+     "page": 22,
+     "figures": [
+      {
+       "src": "/diagrams/48_CAPACITANCE_NOTES_T24J1_min/p22_1.png",
+       "alt": "Notes diagram — Switching, Heat Generation and Charge Islands",
+       "title": "48 CAPACITANCE NOTES T24J1-min.pdf · p.22",
+       "page": 22
+      }
+     ]
+    }
+   ],
+   "callout": null,
+   "patterns": [
+    {
+     "pattern": "A switch is closed or shifted and charge flow or heat generated is asked",
+     "move": "Find initial and final charge on every plate (node potentials help), trace where the flow through each section must accumulate, get $\\Delta W_{bat} = \\mathcal{E} \\times$ charge through each battery, then $\\Delta H = \\Delta W_{bat} - \\Delta U$. Watch for charge islands whose net charge stays conserved.",
+     "page": 19
+    },
+    {
+     "pattern": "A metal plate is slowly inserted between the plates of a capacitor still connected to a battery",
+     "move": "Treat the remaining air gaps as capacitors in series to get the new $C$, then use the slow-change first law $\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$ with $\\Delta W_{bat} = \\mathcal{E}\\,\\Delta Q$; the external work comes out negative — the slab is pulled in on its own.",
+     "page": 21
+    }
+   ],
+   "remember": [
+    "For a precharged capacitor, the final charge is the original charge plus the additional charge that flows after the switch closes — do not restart it from zero.",
+    "In $\\Delta H = \\frac{1}{2}C(V_f - V_i)^2$, $V_i$ is signed: negative if the initial charge has opposite polarity to the final one.",
+    "A charge island — a region cut off from direct conducting contact — keeps its net charge conserved after a switch opens; ignoring this wrecks charge-flow answers."
+   ],
+   "subject": "Physics",
+   "topic": "Switching, Heat Generation and Charge Islands",
+   "title": "Sudden switching always burns energy — the first law keeps the accounts",
+   "thin": false,
+   "gap": "",
+   "cached": false,
+   "isTopicSheet": true,
+   "chapterFile": "48 CAPACITANCE NOTES T24J1-min.pdf",
+   "bankTopic": "Capacitor in Circuit",
+   "pyqs": [
+    {
+     "qid": "m6srn9a6",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9yjrz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "jaoe38c1lsc4l3bn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp14emp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgsxqsld",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo7k9mv",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "lgnyz1y4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55m5ltv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58bpi8e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58hp3w0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f5t9f9",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6gnpcwd",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6i1c68b",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krywprsj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfk4b19",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth6gim5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1kucbb85i",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "NEI39yrQaGBnVKon8B1kmkc9ba4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "E4yjF5kLSlxDZBoWYWjgy2xukf16jr4m",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "HS8c9Kl8xOPLoLKfoRjgy2xukexz4olh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "wgISTlqIw87q0lLjECjgy2xukfos6y46",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KkpBru2IV6wWZyfaZ54cK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "W85pbBiIRQT1tpU08viHA",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "bCYmbtUKIwG3UW47iZ3rsa0w2w9jx6l5qeb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "E0MkJhyzzabrdor4Riztx",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "2L4gBqTcmw5pPLaM",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "0sXFgproTG4e2Ycy",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    }
+   ]
+  }
+ }
+}
