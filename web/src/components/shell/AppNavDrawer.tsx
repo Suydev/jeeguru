@@ -27,6 +27,10 @@ import { AppNavItems, type AppNavKey, type AppNavProps } from './AppNavItems'
  * are unchanged. The safe-area padding moves to the inner div so the
  * glass covers the full SheetContent area and the content is
  * correctly inset below the notch.
+ *
+ * Shape (the curve pass, 2026-12-10): the drawer's open edge carries
+ * the same continuous 28px curve as the desktop panel, and the brand
+ * row's hairline is gone — separation by space, like the sidebar.
  */
 export default function AppNavDrawer({
   open,
@@ -41,7 +45,7 @@ export default function AppNavDrawer({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="sidebar-scene w-[84vw] max-w-[320px] overflow-hidden p-0 data-starting-style:opacity-100 data-ending-style:opacity-100 data-[side=left]:data-starting-style:translate-x-[-100%] data-[side=left]:data-ending-style:translate-x-[-100%] lg:hidden"
+        className="sidebar-scene w-[84vw] max-w-[320px] overflow-hidden rounded-r-[28px] p-0 data-starting-style:opacity-100 data-ending-style:opacity-100 data-[side=left]:data-starting-style:translate-x-[-100%] data-[side=left]:data-ending-style:translate-x-[-100%] lg:hidden"
         data-testid="app-nav-drawer"
       >
         {/* The glass host is an inner child of sidebar-scene so the
@@ -52,7 +56,7 @@ export default function AppNavDrawer({
           className="sidebar-glass flex h-full flex-col pt-[env(safe-area-inset-top)]"
         >
           <GlassLayer material="tinted" tint={0.78} blur={JG_BLUR} optics={JG_OPTICS_BAR} />
-          <SheetHeader className="flex h-[52px] flex-none flex-row items-center gap-2.5 border-b border-border px-4 py-0">
+          <SheetHeader className="flex h-[52px] flex-none flex-row items-center gap-2.5 px-4 py-0">
             <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
             <SheetTitle className="select-none text-ui font-semibold tracking-tight">
               jeerag

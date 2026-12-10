@@ -122,12 +122,14 @@ function CountBadge({ count, label }: { count: number; label: string }) {
  * The one navigation list, shared verbatim by the desktop sidebar and the
  * phone drawer. Three zones, stacked:
  *
- *   1. DESTINATIONS — fixed, never scrolls: create/search pair, one
- *      hairline, then the study destinations.
- *   2. CHATS REGION — the only scroller, flex-1 min-h-0, between a pair
- *      of hard hairlines. "Pinned" (hidden when empty) above "Chats",
- *      both rendered as plain title rows on the Liquid Glass panel —
- *      no icons, no cards, no badges. Stable scroll gutter.
+ *   1. DESTINATIONS — fixed, never scrolls: create/search pair, a
+ *      breath of space, then the study destinations.
+ *   2. CHATS REGION — the only scroller, flex-1 min-h-0, separated
+ *      from its neighbours by space alone (the curve pass removed the
+ *      hairlines that used to frame it). "Pinned" (hidden when empty)
+ *      above "Chats", both rendered as plain title rows on the Liquid
+ *      Glass panel — no icons, no cards, no badges. Stable scroll
+ *      gutter.
  *   3. FOOTER — fixed: Settings row + three-mode theme segmented control,
  *      byte-identical in behaviour to the previous send.
  *
@@ -221,7 +223,7 @@ export function AppNavItems({
 
   const rowClass = (opts: { isActive: boolean; accent?: boolean }) =>
     cn(
-      'group relative flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
+      'group relative flex min-h-11 w-full items-center gap-2.5 rounded-[16px] px-3 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
       opts.isActive
         ? 'bg-highlight/10 font-medium text-foreground'
         : opts.accent
@@ -289,7 +291,7 @@ export function AppNavItems({
             onNavigate?.()
           }}
           className={cn(
-            'relative flex min-h-11 w-full items-center rounded-lg pl-3 pr-10 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
+            'relative flex min-h-11 w-full items-center rounded-[16px] pl-3 pr-10 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
             isOpen
               ? 'bg-highlight/10 font-medium text-foreground'
               : 'text-ink-2 hover:bg-raised hover:text-foreground',
@@ -331,7 +333,7 @@ export function AppNavItems({
   const renderChatsRegion = () => {
     if (!hasAnyChats) {
       return (
-        <p className="px-3 py-2 text-meta text-ink-3">No chats yet</p>
+        <p className="py-2 text-meta text-ink-3">No chats yet</p>
       )
     }
 
@@ -341,7 +343,7 @@ export function AppNavItems({
           <div className="flex flex-col gap-0.5">
             <h3
               id="sidebar-chats-pinned"
-              className="px-3 pb-1 pt-1 text-meta font-semibold text-ink-3"
+              className="pb-1 pt-1 text-meta font-semibold text-ink-3"
             >
               Pinned
             </h3>
@@ -360,7 +362,7 @@ export function AppNavItems({
             <h3
               id="sidebar-chats-recent"
               className={cn(
-                'px-3 pb-1 text-meta font-semibold text-ink-3',
+                'pb-1 text-meta font-semibold text-ink-3',
                 pinnedChats.length > 0 ? 'pt-3' : 'pt-1',
               )}
             >
@@ -385,40 +387,33 @@ export function AppNavItems({
         aria-label="App"
         className="flex min-h-0 flex-1 flex-col"
       >
-        {/* Zone 1 — DESTINATIONS. Fixed; never scrolls. */}
-        <div className="flex flex-none flex-col p-2">
+        {/* Zone 1 — DESTINATIONS. Fixed; never scrolls. The two groups
+            separate by space alone (the curve pass removed every
+            hairline from the sidebar). Zone padding is 12px so the
+            rows' 16px radius is concentric with the panel's 28px. */}
+        <div className="flex flex-none flex-col p-3">
           <div className="flex flex-col gap-0.5">
             {primaryRows.map(renderRow)}
           </div>
-          <div aria-hidden="true" className="mx-3 my-1.5 h-px bg-border" />
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-0.5 pt-3">
             {studyRows.map(renderRow)}
           </div>
         </div>
-
-        {/* Hard scroll-edge hairline below the destinations. Full-strength
-            at rest and during scroll — the shipped-iOS calibration requires
-            hard separation for a control-dense scrolling region. */}
-        <div aria-hidden="true" className="h-px flex-none bg-border" />
 
         {/* Zone 2 — CHATS REGION. The only scroller. Stable gutter so
             the scrollbar never displaces row content. */}
         <div
           data-testid="sidebar-chats"
-          className="sidebar-chats-scroll flex min-h-0 flex-1 flex-col overflow-y-auto py-2"
+          className="sidebar-chats-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-2"
         >
           {renderChatsRegion()}
         </div>
       </nav>
 
-      {/* Hard scroll-edge hairline above the footer. Together with the
-          one above, it frames the only scrolling surface in the sidebar. */}
-      <div aria-hidden="true" className="h-px flex-none bg-border" />
-
       {/* Zone 3 — FOOTER. Fixed. Settings row + three-mode theme control.
           Values (dark/light/scenery), labels (Dark/Light/Premium), one-tap
           wiring and next-themes integration are byte-identical to send 2. */}
-      <div className="flex flex-none flex-col gap-2 p-2">
+      <div className="flex flex-none flex-col gap-2 p-3">
         {renderRow({
           key: 'settings',
           label: 'Settings',
