@@ -1993,6 +1993,26 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(payload,
                            cache_control="public, max-age=300, s-maxage=300")
         # --- end TRACK PYQ-DRILL R3 delegation ---
+        elif u.path == "/api/studio/job":
+            # Guru Studio job snapshot for leave-and-return polling.
+            # 404 "unknown" means this instance never saw (or recycled
+            # away) the job; the client then offers Resume.
+            from . import studio_agent
+            # Owner-only: another student's jobId answers the same
+            # 404 "unknown" as a recycled one — never confirm it
+            # exists, never leak its goal or creations.
+            job = studio_agent.get_job(
+                parse_qs(u.query).get("id", [""])[0],
+                self._studio_account_id())
+            if job is None:
+                self._json({"error": "unknown"}, 404)
+            else:
+                self._json(job)
+        elif u.path == "/api/studio/memory":
+            self.studio_memory_route("GET")
+        elif u.path == "/api/studio/memory/file":
+            self.studio_memory_route(
+                "GET_FILE", name=parse_qs(u.query).get("name", [""])[0])
         elif u.path == "/api/pyq":
             # Structured question-bank search. Notes/PDF chunks are never
             # returned as question cards from this route.
@@ -2474,6 +2494,8 @@ class Handler(BaseHTTPRequestHandler):
             self.tts_route(body)
         elif u.path == "/api/solution-walk":
             self.solution_walk_route(body)
+        elif u.path == "/api/studio/run":
+            self.studio_run_route(body)
         elif u.path == "/api/pyq/concept-card":
             self.concept_card_route(body)
         elif u.path == "/api/pyq/concept-card/promote":
@@ -2491,9 +2513,25 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_PUT(self):
-        """PUT /api/sync/{collection} — TRACK-8 cloud push (the only PUT
-        route; everything else is a plain 404)."""
+        """PUT /api/sync/{collection} — TRACK-8 cloud push; also
+        PUT /api/studio/memory/file?name= (one notebook page)."""
         u = urlparse(self.path)
+        if u.path == "/api/studio/memory/file":
+            n = self._body_length()
+            if n is None:
+                self._json({"error": "Content-Length must be an integer"}, 400)
+                return
+            try:
+                body = json.loads(self.rfile.read(n) or b"{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                self._json({"error": "JSON object required"}, 400)
+                return
+            self.studio_memory_route(
+                "PUT_FILE", body,
+                name=parse_qs(u.query).get("name", [""])[0])
+            return
         if not u.path.startswith("/api/sync/"):
             self.send_error(404)
             return
@@ -2540,6 +2578,12 @@ class Handler(BaseHTTPRequestHandler):
             cid = body.get("id") or parse_qs(u.query).get("id", [None])[0]
             ok = review.delete(cid) if cid is not None else False
             self._json({"ok": ok, "deleted": bool(ok)}, 200 if ok else 404)
+        elif u.path == "/api/studio/memory":
+            self.studio_memory_route("DELETE")
+        elif u.path == "/api/studio/memory/file":
+            self.studio_memory_route(
+                "DELETE_FILE",
+                name=parse_qs(u.query).get("name", [""])[0])
         else:
             self.send_error(404)
 
@@ -2641,6 +2685,171 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             _hb_stop.set()
         send("done", {})
+
+    def _studio_account_id(self):
+        """Account a Studio job binds to, resolved the memory/recall
+        way: session -> account via _silent_account_id; a local
+        install (no cloud) is the single owner "local". Signed out
+        on a cloud server returns None — there is no anonymous
+        session identity to bind to, so the job stays joinable only
+        by a signed-out request carrying its (full-UUID) jobId."""
+        account_id = _silent_account_id(self)
+        if not account_id and not self._cloud_configured():
+            account_id = "local"
+        return account_id
+
+    def studio_run_route(self, body):
+        """POST /api/studio/run — Guru Studio agent workspace job.
+
+        Body: {jobId, goal, provider?, effort?}. SSE stream of plan /
+        step / subtask / artefact / error / done events (see
+        jeeguru.studio_agent). The job runs in its own thread in the
+        in-memory registry: a dropped connection never kills it, and
+        re-POSTing the same jobId rejoins with a replay of the plan,
+        step states and artefacts so far, then live events. Provider
+        (BYO) merge and effort follow solution_walk_route exactly, so
+        both lanes behave the same. Unlike the walk there is no 501:
+        with no teacher configured the job still plans
+        deterministically and builds from the bank.
+        """
+        _metrics_inc("requests_total")
+        from . import studio_agent
+        cfg = config.load()
+        byo_cfg = None
+        try:
+            from jeeguru.llm import byo
+            byo_cfg = byo.parse(body.get("provider") or body.get("providerConfig"))
+        except Exception as e:
+            self._json({"error": f"Provider config error: {e}"}, 400)
+            return
+        if byo_cfg:
+            cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
+                   "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        cfg = _apply_effort(cfg, body)
+        job_id = str(body.get("jobId") or "").strip()
+        goal = str(body.get("goal") or "").strip()
+        if not job_id or not goal:
+            _metrics_inc("requests_errors")
+            self._json({"error": "jobId and goal are required"}, 400)
+            return
+        chat = None
+        if byo_cfg:
+            chat = _agent_chat(cfg)
+        else:
+            from . import llm as _llm
+            if _llm.configured(cfg):
+                chat = _agent_chat(cfg)
+        deps = studio_agent.default_deps(chat)
+        # Per-student memory, account resolved the walk-records way:
+        # session -> account, never blocking the job. Signed-out on a
+        # cloud server means no memory; a local install is one owner.
+        account_id = self._studio_account_id()
+        deps.account_id = account_id
+        if account_id:
+            deps.memory_store = studio_agent.memory_store(account_id)
+            if account_id != "local":
+                # Past-chat recall reads this account's own stored
+                # chats only (account bound in every query). The
+                # local single-owner install has no cloud chats, so
+                # recall stays unset and the job skips it honestly.
+                deps.recall = lambda terms: \
+                    studio_agent.search_past_chats(account_id, terms)
+        job = studio_agent.start_job(job_id, goal, deps)
+        if job is None:
+            # This jobId belongs to another account: replay nothing,
+            # confirm nothing — same answer as an unknown job.
+            self._json({"error": "unknown"}, 404)
+            return
+        replay, live = job.attach()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+
+        _send_lock = threading.Lock()
+        _hb_stop = threading.Event()
+        _gone = threading.Event()
+
+        def send(ev, data):
+            # A dropped student connection must never kill the job:
+            # it keeps running in the registry and a re-POST of the
+            # same jobId rejoins it. Writes after the drop are skipped
+            # and this handler simply stops listening.
+            if _gone.is_set():
+                return
+            try:
+                with _send_lock:
+                    self.wfile.write(sse(ev, data))
+                    self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError, OSError):
+                _gone.set()
+
+        threading.Thread(
+            target=_sse_heartbeat,
+            args=(self.wfile, _send_lock, _hb_stop), daemon=True).start()
+        try:
+            for ev, data in replay:
+                send(ev, data)
+                if ev == "done" or _gone.is_set():
+                    return
+            while live is not None and not _gone.is_set():
+                try:
+                    ev, data = live.get(timeout=1.0)
+                except Exception:
+                    continue
+                send(ev, data)
+                if ev == "done":
+                    break
+        finally:
+            _hb_stop.set()
+            if live is not None:
+                job.detach(live)
+
+    def studio_memory_route(self, method, body=None, name=""):
+        """The student's own Guru notebook — a folder of .md files,
+        visible, editable, deletable, account-scoped (401 signed out
+        on a cloud server; the single local owner on a local
+        install). Storage rides the private settings sync record;
+        see jeeguru.studio_agent.
+
+        GET    /api/studio/memory            -> {files, storage}
+        GET    /api/studio/memory/file?name= -> {name, markdown, updatedAt}
+        PUT    /api/studio/memory/file?name= -> same (create/update)
+        DELETE /api/studio/memory/file?name= -> {name, deleted}
+        DELETE /api/studio/memory            -> {files: [], storage}
+        """
+        from . import studio_agent
+        if self._cloud_configured():
+            mods = self._cloud_guard()
+            if not mods:
+                return
+            account_id = self._cloud_account_id(mods)
+            if not account_id:
+                return
+        else:
+            account_id = "local"
+        store = studio_agent.memory_store(account_id)
+        try:
+            if method == "GET":
+                self._json({"files": store.list_files(),
+                            "storage": store.storage})
+            elif method == "GET_FILE":
+                self._json(store.read_file(name))
+            elif method == "PUT_FILE":
+                markdown = (body or {}).get("markdown")
+                if not isinstance(markdown, str):
+                    self._json({"error": "markdown is required"}, 400)
+                    return
+                self._json(store.write_file(
+                    name or (body or {}).get("name") or "", markdown))
+            elif method == "DELETE_FILE":
+                self._json(store.delete_file(name))
+            else:
+                self._json(store.delete_all())
+        except studio_agent.MemoryFileNotFound as e:
+            self._json({"error": str(e)}, 404)
+        except studio_agent.MemoryError as e:
+            self._json({"error": str(e)}, 400)
 
     def concept_card_route(self, body):
         """POST /api/pyq/concept-card — AI Revise Concept card for one PYQ.

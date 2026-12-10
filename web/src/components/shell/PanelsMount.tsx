@@ -11,6 +11,7 @@ import {
 } from '@/components/shell/Panels'
 import { PastChatsSheet } from '@/components/shell/PastChatsSheet'
 import StudioPanel from '@/components/studio/StudioPanel'
+import { ActivityDot } from '@/components/studio/ActivityDot'
 import { SourcesPanel } from '@/components/shell/SourcesPanel'
 import type { ChatContext } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
@@ -164,6 +165,13 @@ export default function PanelsMount(props: PanelsMountProps) {
       />
 
       <StatsDialog open={props.statsOpen} onOpenChange={props.onStatsChange} />
+
+      {/* Background activity dot: shows a Studio job working even
+          while the panel is closed; tap for the live feed. */}
+      <ActivityDot
+        accountId={props.accountId}
+        onOpenStudio={() => props.onStudioChange(true)}
+      />
 
       <StudioPanel
         open={props.studioOpen}

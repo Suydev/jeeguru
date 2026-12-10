@@ -7,6 +7,12 @@
  * and Phase 5's vercel.json routes the same paths in production.
  */
 
+import type {
+  StudioActivity,
+  StudioArtefact,
+  StudioStepState,
+} from './studioStore'
+
 import {
   browserDataEnabled,
   browserDrillQueue,
@@ -969,4 +975,401 @@ export async function fetchDrillQuestion(qid: string, signal?: AbortSignal): Pro
   })
   if (!res.ok) throw new Error(`PYQ question failed (${res.status})`)
   return (await res.json()) as PyqDrillQuestion
+}
+
+/* ------------------------------------------------------------------ */
+/* Guru Studio agent jobs (2026-12-10)                                 */
+/*                                                                     */
+/* POST /api/studio/run streams one job: plan → step/subtask ticks →   */
+/* artefact(s) → done. The job lives on the server, not in this        */
+/* stream: closing Studio drops the stream, never the job, and         */
+/* re-POSTing the same jobId joins it again (the server replays the    */
+/* plan, the step states and the artefacts so far, then live events).  */
+/* GET /api/studio/job is the cheap state check between reconnects;    */
+/* a 404 means the server instance recycled and forgot the job, so     */
+/* the client honestly offers Resume (re-POST same jobId + goal).      */
+/* ------------------------------------------------------------------ */
+
+export type StudioEvent =
+  | {
+      type: 'plan'
+      jobId: string
+      title: string
+      steps: { id: string; title: string }[]
+    }
+  | {
+      type: 'step'
+      id: string
+      status: 'running' | 'done' | 'failed'
+      message?: string
+      activity?: StudioActivity
+    }
+  | {
+      type: 'subtask'
+      stepId: string
+      id: string
+      title: string
+      status: 'running' | 'done' | 'failed'
+      message?: string
+      activity?: StudioActivity
+    }
+  | { type: 'artefact'; artefact: StudioArtefact }
+  | { type: 'error'; message: string; detail?: string }
+  | { type: 'done' }
+
+export interface StudioJobState {
+  jobId: string
+  status: 'queued' | 'running' | 'done' | 'failed'
+  goal: string
+  title?: string
+  steps: StudioStepState[]
+  artefacts: StudioArtefact[]
+  error?: string
+}
+
+/**
+ * The composer's thinking-effort pick, read from where the shell
+ * persists it (AuthenticatedApp's EFFORT_KEY) so a Studio job thinks
+ * as hard as the student's chat asks do. 'auto' sends nothing.
+ */
+function studioEffort(): ChatRequest['effort'] {
+  try {
+    const raw = localStorage.getItem('jeeguru:composer:effort:v1')
+    const v = raw ? (JSON.parse(raw) as unknown) : null
+    if (
+      v === 'minimal' ||
+      v === 'low' ||
+      v === 'medium' ||
+      v === 'high' ||
+      v === 'xhigh' ||
+      v === 'max'
+    ) {
+      return v
+    }
+  } catch {
+    /* storage unavailable: auto effort */
+  }
+  return undefined
+}
+
+/**
+ * Run (or re-join) one Studio job, calling onEvent for each streamed
+ * event as it arrives. Throws only on transport failure (network
+ * down, non-200, stream dropped) — a job failure is an `error` EVENT
+ * with a student-facing message, by backend design. The caller owns
+ * reconnect: poll fetchStudioJob, then re-POST the same jobId.
+ */
+export async function streamStudioRun(
+  goal: string,
+  jobId: string,
+  onEvent: (event: StudioEvent) => void,
+  opts?: { signal?: AbortSignal },
+): Promise<void> {
+  const res = await fetch('/api/studio/run', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jobId,
+      goal,
+      // Same provider resolution as streamChat / fetchWalk: the
+      // student's own model config rides along, so Studio builds on
+      // the provider they chose — not only the server lane.
+      provider: loadProviderConfig() ?? undefined,
+      effort: studioEffort(),
+    }),
+    signal: opts?.signal,
+  })
+  if (!res.ok) {
+    const text = await res.text().catch(() => '')
+    let message = ''
+    try {
+      const body = JSON.parse(text) as { error?: unknown }
+      if (typeof body.error === 'string') message = body.error.trim()
+    } catch {
+      message = text.trim()
+    }
+    throw new Error(
+      message ? `${message} (${res.status})` : `Studio request failed (${res.status})`,
+    )
+  }
+  if (!res.body) throw new Error(`Studio request failed (${res.status})`)
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buf = ''
+  const emit = (frame: string) => {
+    const ev = parseStudioFrame(frame)
+    if (ev) onEvent(ev)
+  }
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n')
+    let idx
+    while ((idx = buf.indexOf('\n\n')) >= 0) {
+      emit(buf.slice(0, idx))
+      buf = buf.slice(idx + 2)
+    }
+  }
+  if (buf.trim()) emit(buf)
+}
+
+function parseStudioFrame(frame: string): StudioEvent | null {
+  let event = 'message'
+  let data = ''
+  for (const line of frame.split('\n')) {
+    if (line.startsWith(':')) continue // heartbeat comment
+    if (line.startsWith('event:')) event = line.slice(6).trim()
+    else if (line.startsWith('data:')) data += line.slice(5).trim()
+  }
+  if (!data) return null
+  let payload: Record<string, unknown>
+  try {
+    payload = JSON.parse(data) as Record<string, unknown>
+  } catch {
+    return null
+  }
+  const str = (v: unknown): string | undefined =>
+    typeof v === 'string' && v.trim() ? v : undefined
+  const status = (v: unknown): 'running' | 'done' | 'failed' =>
+    v === 'done' || v === 'failed' ? v : 'running'
+  const activity = (v: unknown): StudioActivity | undefined =>
+    v === 'thinking' ||
+    v === 'searching' ||
+    v === 'writing' ||
+    v === 'drawing' ||
+    v === 'building' ||
+    v === 'checking'
+      ? v
+      : undefined
+  switch (event) {
+    case 'plan':
+      return {
+        type: 'plan',
+        jobId: String(payload.jobId ?? ''),
+        title: String(payload.title ?? ''),
+        steps: Array.isArray(payload.steps)
+          ? payload.steps
+              .filter(
+                (s): s is { id: string; title: string } =>
+                  !!s &&
+                  typeof s === 'object' &&
+                  typeof (s as { id?: unknown }).id === 'string' &&
+                  typeof (s as { title?: unknown }).title === 'string',
+              )
+              .map((s) => ({ id: s.id, title: s.title }))
+          : [],
+      }
+    case 'step':
+      return {
+        type: 'step',
+        id: String(payload.id ?? ''),
+        status: status(payload.status),
+        message: str(payload.message),
+        activity: activity(payload.activity),
+      }
+    case 'subtask':
+      return {
+        type: 'subtask',
+        stepId: String(payload.stepId ?? ''),
+        id: String(payload.id ?? ''),
+        title: String(payload.title ?? ''),
+        status: status(payload.status),
+        message: str(payload.message),
+        activity: activity(payload.activity),
+      }
+    case 'artefact': {
+      const artefact = payload.artefact as StudioArtefact | undefined
+      if (!artefact || typeof artefact.id !== 'string') return null
+      return { type: 'artefact', artefact }
+    }
+    case 'error':
+      return {
+        type: 'error',
+        message: String(payload.message ?? ''),
+        detail: str(payload.detail),
+      }
+    case 'done':
+      return { type: 'done' }
+    default:
+      return null
+  }
+}
+
+/**
+ * The server's current word on a job, or null when it has forgotten
+ * it (404 — the instance recycled). Throws on network failure so the
+ * caller can tell "gone" apart from "unreachable".
+ */
+export async function fetchStudioJob(
+  id: string,
+  signal?: AbortSignal,
+): Promise<StudioJobState | null> {
+  const res = await fetch(`/api/studio/job?id=${encodeURIComponent(id)}`, {
+    signal,
+    headers: { accept: 'application/json' },
+  })
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`Studio job check failed (${res.status})`)
+  const body = (await res.json()) as Partial<StudioJobState>
+  return {
+    jobId: String(body.jobId ?? id),
+    status:
+      body.status === 'queued' ||
+      body.status === 'done' ||
+      body.status === 'failed'
+        ? body.status
+        : 'running',
+    goal: String(body.goal ?? ''),
+    title: typeof body.title === 'string' ? body.title : undefined,
+    steps: Array.isArray(body.steps) ? body.steps : [],
+    artefacts: Array.isArray(body.artefacts) ? body.artefacts : [],
+    error: typeof body.error === 'string' ? body.error : undefined,
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Guru's notebook about the student (Studio memory, 2026-12-10)       */
+/*                                                                     */
+/* A private folder of small markdown pages per account — soul.md      */
+/* (how Guru teaches you), user.md (who you are), study.md (weak       */
+/* spots and patterns), memory.md (recent notes), agents.md (standing  */
+/* instructions), plus pages Guru or the student adds. The student     */
+/* can read, edit, create or delete any page, or the whole notebook,   */
+/* from Studio. 404/501 on the list means the notebook service is not  */
+/* available on this server yet — the client says so plainly instead   */
+/* of pretending. A 404 on one page just means that page is gone.      */
+/* ------------------------------------------------------------------ */
+
+export class StudioMemoryUnavailableError extends Error {
+  constructor() {
+    super('Memory is not available on this server yet.')
+    this.name = 'StudioMemoryUnavailableError'
+  }
+}
+
+export interface StudioMemoryFile {
+  name: string
+  /** When this page last changed (ms epoch), when the server says. */
+  updatedAt?: number
+  /** Page size in characters. */
+  size: number
+}
+
+export interface StudioMemoryList {
+  files: StudioMemoryFile[]
+  storage?: string
+}
+
+export interface StudioMemoryFileContent {
+  name: string
+  markdown: string
+  updatedAt?: number
+}
+
+function memoryUpdatedAt(body: Record<string, unknown>): number | undefined {
+  const raw = body.updatedAt
+  return typeof raw === 'number'
+    ? raw
+    : typeof raw === 'string' && !Number.isNaN(Date.parse(raw))
+      ? Date.parse(raw)
+      : undefined
+}
+
+async function memoryError(res: Response, action: string): Promise<Error> {
+  if (res.status === 501) return new StudioMemoryUnavailableError()
+  try {
+    const body = (await res.json()) as Record<string, unknown>
+    if (typeof body.error === 'string' && body.error) {
+      return new Error(body.error)
+    }
+  } catch {
+    /* fall through to the plain message */
+  }
+  return new Error(`Memory could not be ${action} (${res.status})`)
+}
+
+export async function fetchStudioMemoryFiles(
+  signal?: AbortSignal,
+): Promise<StudioMemoryList> {
+  const res = await fetch('/api/studio/memory', {
+    signal,
+    headers: { accept: 'application/json' },
+  })
+  if (res.status === 404 || res.status === 501) {
+    throw new StudioMemoryUnavailableError()
+  }
+  if (!res.ok) throw await memoryError(res, 'loaded')
+  const body = (await res.json()) as Record<string, unknown>
+  const files = Array.isArray(body.files)
+    ? body.files
+        .filter(
+          (f): f is Record<string, unknown> =>
+            !!f && typeof f === 'object' && typeof f.name === 'string',
+        )
+        .map((f) => ({
+          name: f.name as string,
+          updatedAt: memoryUpdatedAt(f),
+          size: typeof f.size === 'number' ? f.size : 0,
+        }))
+    : []
+  return {
+    files,
+    storage: typeof body.storage === 'string' ? body.storage : undefined,
+  }
+}
+
+export async function fetchStudioMemoryFile(
+  name: string,
+  signal?: AbortSignal,
+): Promise<StudioMemoryFileContent> {
+  const res = await fetch(
+    `/api/studio/memory/file?name=${encodeURIComponent(name)}`,
+    { signal, headers: { accept: 'application/json' } },
+  )
+  if (!res.ok) throw await memoryError(res, 'loaded')
+  const body = (await res.json()) as Record<string, unknown>
+  return {
+    name: typeof body.name === 'string' ? body.name : name,
+    markdown: typeof body.markdown === 'string' ? body.markdown : '',
+    updatedAt: memoryUpdatedAt(body),
+  }
+}
+
+/** Create or update one notebook page. */
+export async function saveStudioMemoryFile(
+  name: string,
+  markdown: string,
+): Promise<StudioMemoryFileContent> {
+  const res = await fetch(
+    `/api/studio/memory/file?name=${encodeURIComponent(name)}`,
+    {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ markdown }),
+    },
+  )
+  if (!res.ok) throw await memoryError(res, 'saved')
+  const body = (await res.json()) as Record<string, unknown>
+  return {
+    name: typeof body.name === 'string' ? body.name : name,
+    markdown: typeof body.markdown === 'string' ? body.markdown : markdown,
+    updatedAt: memoryUpdatedAt(body),
+  }
+}
+
+export async function deleteStudioMemoryFile(name: string): Promise<void> {
+  const res = await fetch(
+    `/api/studio/memory/file?name=${encodeURIComponent(name)}`,
+    { method: 'DELETE' },
+  )
+  if (!res.ok) throw await memoryError(res, 'deleted')
+}
+
+/** Delete the whole notebook. */
+export async function deleteStudioMemory(): Promise<void> {
+  const res = await fetch('/api/studio/memory', { method: 'DELETE' })
+  if (res.status === 404 || res.status === 501) {
+    throw new StudioMemoryUnavailableError()
+  }
+  if (!res.ok) throw await memoryError(res, 'deleted')
 }

@@ -1,122 +1,63 @@
 // web/src/components/studio/StudioPanel.tsx
-import {
-  ArrowLeft,
-  BookMarked,
-  Play,
-  Sparkles,
-  Trash2,
-} from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { ArrowLeft, Brain, ChevronRight, Sparkles, Trash2, X } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import {
-  fetchDrillQueue,
-  fetchPyqMeta,
-  searchPyqBank,
-  type PyqChapterMeta,
-  type PyqDrillRow,
+  fetchStudioJob,
+  streamStudioRun,
+  type StudioEvent,
+  type StudioJobState,
 } from '@/lib/api'
 import {
   loadStudio,
-  newStudioId,
+  loadStudioJob,
+  newStudioJobId,
   saveStudio,
+  saveStudioJob,
   type StudioArtefact,
+  type StudioStepState,
 } from '@/lib/studioStore'
 import { cn } from '@/lib/utils'
+import { publishStudioJob } from './activityStore'
+import { JobCard, type JobUi } from './JobCard'
+import { STUDIO_KIND_ORDER, kindDef } from './kinds'
+import { MemoryView } from './MemoryView'
 
 /**
- * Guru Studio (Suyash, 2026-12-10): the student's own space. Tell the
- * agent what to make — "best questions from the bank on rotation",
- * "a 15-question thermodynamics set", "revision sheet for amines" —
- * and it builds it from the REAL bank / Concept Sheets with honest
- * counts, then keeps it here: reopen, rename, delete, start the drill.
- * Nothing is invented: every question id comes from the bank API.
+ * Guru Studio (Suyash, 2026-12-10): the student's own space, now a
+ * real agent workspace. Tell Guru what to make — a timed test, a PDF
+ * to print, a lecture series, a written explanation, a PYQ set with
+ * reasons — and Guru plans it in the open: steps tick off live,
+ * smaller pieces of work run underneath, and the finished creations
+ * are kept here. The job runs on the server, so closing Studio (or
+ * the tab) never loses it: a saved snapshot reattaches on return,
+ * and if the server has forgotten the job the student gets an honest
+ * "interrupted" card with Resume. Nothing is invented: every
+ * question id comes from the real bank.
  */
 
 const EXAMPLES = [
-  'Best questions from the bank on rotation',
-  'Make me a 15-question set on thermodynamics',
-  'Hardest unique questions in electrostatics',
-  'Revision sheet for amines',
+  'Why do I keep losing marks in rotation? Autopsy it',
+  'Make my trap passport',
+  'Make me a 15-question test on thermodynamics',
+  'A PDF of the best rotation questions with answers',
+  'Teach me electrostatics as a lecture series',
+  'Explain amines properly, from the notes',
+  'Best questions from the bank on optics, and why each one',
 ]
 
-const ALIASES: Record<string, string[]> = {
-  rotation: ['rotational'],
-  thermo: ['thermodynamics'],
-  electrostatics: ['electrostatic'],
-  optics: ['ray optics', 'wave optics'],
-  calculus: ['definite integration', 'indefinite integration', 'differential equations'],
-  algebra: ['matrices', 'determinants', 'complex numbers'],
-  organic: ['amines', 'alcohols', 'aldehydes'],
-}
-
-function matchChapter(
-  prompt: string,
-  chapters: PyqChapterMeta[],
-): PyqChapterMeta | null {
-  const p = prompt.toLowerCase()
-  let best: { ch: PyqChapterMeta; score: number } | null = null
-  for (const ch of chapters) {
-    const name = ch.name.toLowerCase()
-    let score = 0
-    if (p.includes(name)) score += 10
-    for (const word of name.split(/[^a-z]+/).filter((w) => w.length > 3)) {
-      if (p.includes(word)) score += 2
-      if (p.includes(word.replace(/s$/, ''))) score += 1
-    }
-    for (const [alias, targets] of Object.entries(ALIASES)) {
-      if (p.includes(alias) && targets.some((t) => name.includes(t))) score += 4
-    }
-    if (score > 0 && (!best || score > best.score)) best = { ch, score }
-  }
-  return best?.ch ?? null
-}
-
-function parseCount(prompt: string): number {
-  const m = /(\d{1,3})\s*(questions|pyqs|problems)/i.exec(prompt)
-  const n = m ? Number(m[1]) : 12
-  return Math.min(50, Math.max(3, n))
-}
-
-/** Pick a spread: unique first, difficulty mix, recent years first. */
-function pickBest(rows: PyqDrillRow[], count: number): string[] {
-  const scored = rows.filter((r) => !r.unscored)
-  const pool = scored.length >= count ? scored : rows
-  const byDiff = new Map<string, PyqDrillRow[]>()
-  for (const r of pool) {
-    const d = (r.difficulty ?? 'unknown').toLowerCase()
-    byDiff.set(d, [...(byDiff.get(d) ?? []), r])
-  }
-  for (const list of byDiff.values()) {
-    list.sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
-  }
-  const order = ['hard', 'medium', 'easy', 'unknown']
-  const picked: string[] = []
-  let round = 0
-  while (picked.length < count) {
-    let added = false
-    for (const d of order) {
-      const list = byDiff.get(d) ?? []
-      const row = list[round]
-      if (row && !picked.includes(row.qid)) {
-        picked.push(row.qid)
-        added = true
-        if (picked.length >= count) break
-      }
-    }
-    if (!added) break
-    round += 1
-  }
-  return picked
-}
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export interface StudioPanelProps {
   open: boolean
@@ -135,118 +76,444 @@ export default function StudioPanel({
 }: StudioPanelProps) {
   const [items, setItems] = useState<StudioArtefact[]>([])
   const [prompt, setPrompt] = useState('')
-  const [building, setBuilding] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [renaming, setRenaming] = useState(false)
   const [renameText, setRenameText] = useState('')
+  const [job, setJob] = useState<JobUi | null>(null)
+  const [showMemory, setShowMemory] = useState(false)
+
+  const itemsRef = useRef<StudioArtefact[]>([])
+  const jobRef = useRef<JobUi | null>(null)
+  const accountRef = useRef(accountId)
+  accountRef.current = accountId
+  const openRef = useRef(open)
+  openRef.current = open
+  /** Bumped whenever a run loop is superseded, so stale loops stop. */
+  const runTokenRef = useRef(0)
+  const abortRef = useRef<AbortController | null>(null)
+
+  const persist = useCallback((next: StudioArtefact[]) => {
+    itemsRef.current = next
+    setItems(next)
+    saveStudio(accountRef.current, next)
+  }, [])
+
+  const mergeArtefacts = useCallback(
+    (incoming: StudioArtefact[]) => {
+      if (incoming.length === 0) return
+      let next = itemsRef.current
+      for (const art of incoming) {
+        next = [art, ...next.filter((i) => i.id !== art.id)]
+      }
+      // Newest first, like the list has always read.
+      next = [...next].sort((a, b) => b.createdAt - a.createdAt)
+      persist(next)
+    },
+    [persist],
+  )
+
+  const setJobBoth = useCallback((next: JobUi | null) => {
+    jobRef.current = next
+    setJob(next)
+    // The job lives above the panel too, so the background activity
+    // dot keeps showing Guru working while Studio is closed.
+    publishStudioJob(next)
+  }, [])
+
+  const saveSnapshot = useCallback((j: JobUi) => {
+    saveStudioJob(accountRef.current, {
+      jobId: j.jobId,
+      goal: j.goal,
+      title: j.title,
+      steps: j.steps,
+      startedAt: j.startedAt,
+    })
+  }, [])
+
+  /** Fold one streamed event into the job card + creations. */
+  const applyEvent = useCallback(
+    (ev: StudioEvent, arrived: string[]) => {
+      const current = jobRef.current
+      if (!current) return
+      if (ev.type === 'artefact') {
+        arrived.push(ev.artefact.id)
+        mergeArtefacts([ev.artefact])
+        return
+      }
+      let next: JobUi = current
+      if (ev.type === 'plan') {
+        next = {
+          ...current,
+          title: ev.title || current.title,
+          steps: ev.steps.map((s) => {
+            const prior = current.steps.find((p) => p.id === s.id)
+            return prior
+              ? { ...prior, title: s.title }
+              : { id: s.id, title: s.title, status: 'pending' as const }
+          }),
+        }
+      } else if (ev.type === 'step') {
+        const known = current.steps.some((s) => s.id === ev.id)
+        next = {
+          ...current,
+          steps: known
+            ? current.steps.map((s) =>
+                s.id === ev.id
+                  ? { ...s, status: ev.status, message: ev.message ?? s.message, activity: ev.activity ?? s.activity }
+                  : s,
+              )
+            : [
+                ...current.steps,
+                {
+                  id: ev.id,
+                  title: ev.message ?? 'Working on it',
+                  status: ev.status,
+                  message: ev.message,
+                  activity: ev.activity,
+                },
+              ],
+        }
+      } else if (ev.type === 'subtask') {
+        const known = current.steps.some((s) => s.id === ev.stepId)
+        const steps = known
+          ? current.steps
+          : [
+              ...current.steps,
+              {
+                id: ev.stepId,
+                title: 'Working on it',
+                status: 'running' as const,
+              },
+            ]
+        next = {
+          ...current,
+          steps: steps.map((s) => {
+            if (s.id !== ev.stepId) return s
+            const subtasks = s.subtasks ?? []
+            const exists = subtasks.some((t) => t.id === ev.id)
+            return {
+              ...s,
+              subtasks: exists
+                ? subtasks.map((t) =>
+                    t.id === ev.id
+                      ? { ...t, title: ev.title || t.title, status: ev.status, message: ev.message ?? t.message, activity: ev.activity ?? t.activity }
+                      : t,
+                  )
+                : [
+                    ...subtasks,
+                    { id: ev.id, title: ev.title, status: ev.status, message: ev.message, activity: ev.activity },
+                  ],
+            }
+          }),
+        }
+      } else if (ev.type === 'error') {
+        next = { ...current, error: ev.message }
+      }
+      if (next !== current) {
+        setJobBoth(next)
+        if (next.phase === 'running') saveSnapshot(next)
+      }
+    },
+    [mergeArtefacts, saveSnapshot, setJobBoth],
+  )
+
+  /** Fold a polled job state in (reconnect / return). */
+  const applyJobState = useCallback(
+    (state: StudioJobState, arrived: string[]) => {
+      const current = jobRef.current
+      if (!current || current.jobId !== state.jobId) return
+      mergeArtefacts(state.artefacts)
+      for (const art of state.artefacts) {
+        if (!arrived.includes(art.id)) arrived.push(art.id)
+      }
+      const steps: StudioStepState[] = state.steps.map((s) => {
+        const prior = current.steps.find((p) => p.id === s.id)
+        return { ...s, subtasks: s.subtasks ?? prior?.subtasks }
+      })
+      const next: JobUi = {
+        ...current,
+        title: state.title ?? current.title,
+        steps: steps.length > 0 ? steps : current.steps,
+        error: state.error ?? current.error,
+      }
+      setJobBoth(next)
+      if (next.phase === 'running') saveSnapshot(next)
+    },
+    [mergeArtefacts, saveSnapshot, setJobBoth],
+  )
+
+  const finishJob = useCallback(
+    (phase: 'done' | 'failed' | 'interrupted', arrived: string[]) => {
+      const current = jobRef.current
+      if (!current) return
+      const next: JobUi = { ...current, phase, reconnecting: false }
+      setJobBoth(next)
+      if (phase === 'interrupted') {
+        // Keep the snapshot: Resume needs the same jobId + goal.
+        saveSnapshot(next)
+      } else {
+        saveStudioJob(accountRef.current, null)
+        if (phase === 'done' && arrived.length > 0 && openRef.current) {
+          setSelectedId(arrived[0])
+        }
+      }
+    },
+    [saveSnapshot, setJobBoth],
+  )
+
+  /**
+   * Stream one job to its end, rejoining after drops: poll the job,
+   * and while it is still running re-POST the same jobId (the server
+   * replays what we missed). A 404 from the poll means the server
+   * forgot the job — that lands on the interrupted card, never a
+   * silent restart.
+   */
+  const runLoop = useCallback(
+    async (jobId: string, goal: string, token: number) => {
+      const arrived: string[] = []
+      let reconnects = 0
+      const stale = () => runTokenRef.current !== token
+      for (;;) {
+        let sawDone = false
+        let sawError = false
+        const ctrl = new AbortController()
+        abortRef.current = ctrl
+        try {
+          await streamStudioRun(
+            goal,
+            jobId,
+            (ev) => {
+              if (stale()) return
+              if (ev.type === 'done') sawDone = true
+              if (ev.type === 'error') sawError = true
+              applyEvent(ev, arrived)
+            },
+            { signal: ctrl.signal },
+          )
+        } catch {
+          if (stale() || ctrl.signal.aborted) return
+          // Transport drop: fall through to the reconnect poll.
+        }
+        if (stale()) return
+        if (sawDone) {
+          finishJob(sawError ? 'failed' : 'done', arrived)
+          return
+        }
+        // The stream ended without done: the job may still be
+        // running server-side. Poll before deciding anything.
+        reconnects += 1
+        if (reconnects > 10) {
+          finishJob('interrupted', arrived)
+          return
+        }
+        // Only say "Reconnecting…" if the gap actually lasts.
+        const noteTimer = window.setTimeout(() => {
+          const current = jobRef.current
+          if (!stale() && current?.phase === 'running') {
+            setJobBoth({ ...current, reconnecting: true })
+          }
+        }, 4000)
+        await sleep(Math.min(1500 * reconnects, 6000))
+        if (stale()) {
+          window.clearTimeout(noteTimer)
+          return
+        }
+        let state: StudioJobState | null | undefined
+        try {
+          state = await fetchStudioJob(jobId)
+        } catch {
+          state = undefined // unreachable, not forgotten: keep trying
+        }
+        window.clearTimeout(noteTimer)
+        if (stale()) return
+        if (state === null) {
+          finishJob('interrupted', arrived)
+          return
+        }
+        if (state) {
+          applyJobState(state, arrived)
+          if (state.status === 'done') {
+            finishJob('done', arrived)
+            return
+          }
+          if (state.status === 'failed') {
+            finishJob('failed', arrived)
+            return
+          }
+        }
+        const current = jobRef.current
+        if (current?.reconnecting) {
+          setJobBoth({ ...current, reconnecting: false })
+        }
+        // Still running (or unreachable): loop re-POSTs and rejoins.
+      }
+    },
+    [applyEvent, applyJobState, finishJob, setJobBoth],
+  )
+
+  const startJob = useCallback(
+    (goal: string, existingJobId?: string, prior?: JobUi) => {
+      const jobId = existingJobId ?? newStudioJobId()
+      const next: JobUi = {
+        jobId,
+        goal,
+        title: prior?.title,
+        steps: prior?.steps ?? [],
+        phase: 'running',
+        startedAt: prior?.startedAt ?? Date.now(),
+      }
+      const token = runTokenRef.current + 1
+      runTokenRef.current = token
+      abortRef.current?.abort()
+      setJobBoth(next)
+      saveSnapshot(next)
+      setError(null)
+      void runLoop(jobId, goal, token)
+    },
+    [runLoop, saveSnapshot, setJobBoth],
+  )
+
+  /**
+   * Leave-and-return: on open, if a snapshot says a job was running
+   * and this mount is not already streaming it, poll first — a 404
+   * is the honest interrupted state; a live job is rejoined.
+   */
+  const reattach = useCallback(async () => {
+    const snapshot = loadStudioJob(accountRef.current)
+    if (!snapshot) return
+    const current = jobRef.current
+    if (current?.jobId === snapshot.jobId && current.phase === 'running') {
+      return // already streaming it in this mount
+    }
+    const restored: JobUi = {
+      jobId: snapshot.jobId,
+      goal: snapshot.goal,
+      title: snapshot.title,
+      steps: snapshot.steps,
+      phase: 'running',
+      startedAt: snapshot.startedAt,
+    }
+    const token = runTokenRef.current + 1
+    runTokenRef.current = token
+    setJobBoth(restored)
+    let state: StudioJobState | null | undefined
+    try {
+      state = await fetchStudioJob(snapshot.jobId)
+    } catch {
+      state = undefined
+    }
+    if (runTokenRef.current !== token) return
+    if (state === null) {
+      finishJob('interrupted', [])
+      return
+    }
+    if (state) {
+      const arrived: string[] = []
+      applyJobState(state, arrived)
+      if (state.status === 'done') {
+        finishJob('done', arrived)
+        return
+      }
+      if (state.status === 'failed') {
+        finishJob('failed', arrived)
+        return
+      }
+    }
+    void runLoop(snapshot.jobId, snapshot.goal, token)
+  }, [applyJobState, finishJob, runLoop, setJobBoth])
 
   useEffect(() => {
-    if (open) {
-      setItems(loadStudio(accountId))
-      setSelectedId(null)
-      setError(null)
-    }
-  }, [open, accountId])
+    if (!open) return
+    const loaded = loadStudio(accountId)
+    itemsRef.current = loaded
+    setItems(loaded)
+    setError(null)
+    void reattach()
+  }, [open, accountId, reattach])
 
-  const persist = (next: StudioArtefact[]) => {
-    setItems(next)
-    saveStudio(accountId, next)
-  }
+  // Unmount only: drop the stream. The job itself keeps running
+  // server-side and the snapshot reattaches next time.
+  useEffect(
+    () => () => {
+      runTokenRef.current += 1
+      abortRef.current?.abort()
+    },
+    [],
+  )
 
   const selected = items.find((i) => i.id === selectedId) ?? null
+  const jobRunning = job?.phase === 'running'
 
-  const build = async (raw: string) => {
-    const ask = raw.trim()
-    if (!ask || building) return
-    setBuilding(true)
-    setError(null)
-    try {
-      const meta = await fetchPyqMeta()
-      const chapter = matchChapter(ask, meta.chapterDetails)
-      const wantsSheet = /revision|sheet|notes|summary/i.test(ask)
-      if (wantsSheet && chapter) {
-        const art: StudioArtefact = {
-          id: newStudioId(),
-          kind: 'revision-sheet',
-          title: `${chapter.name} — revision sheet`,
-          prompt: ask,
-          qids: [],
-          poolCount: chapter.count,
-          chapterName: chapter.name,
-          subject: chapter.subject,
-          createdAt: Date.now(),
-        }
-        persist([art, ...items])
-        setSelectedId(art.id)
-        setPrompt('')
-        return
-      }
-      const count = parseCount(ask)
-      let qids: string[] = []
-      let poolCount = 0
-      let title = ''
-      if (chapter) {
-        const queue = await fetchDrillQueue(
-          { chapterId: chapter.id, subject: [chapter.subject], uniqueOnly: true },
-          { limit: 400 },
-        )
-        poolCount = queue.available || queue.total
-        qids = pickBest(queue.questions, count)
-        title = `${chapter.name} — best ${qids.length} PYQs`
-      } else {
-        const found = await searchPyqBank(ask)
-        poolCount = found.length
-        qids = found.slice(0, count).map((q) => q.qid)
-        title = `PYQ set — ${ask.slice(0, 48)}`
-      }
-      if (qids.length === 0) {
-        setError(
-          'I could not find matching questions in the bank for that. Try naming a chapter, like "rotation" or "thermodynamics".',
-        )
-        return
-      }
-      const art: StudioArtefact = {
-        id: newStudioId(),
-        kind: 'pyq-set',
-        title,
-        prompt: ask,
-        qids,
-        poolCount,
-        chapterName: chapter?.name,
-        subject: chapter?.subject,
-        createdAt: Date.now(),
-      }
-      persist([art, ...items])
-      setSelectedId(art.id)
-      setPrompt('')
-    } catch {
-      setError('Building failed — check your connection and try again.')
-    } finally {
-      setBuilding(false)
-    }
+  const submitGoal = (raw: string) => {
+    const goal = raw.trim()
+    if (!goal || jobRunning) return
+    setPrompt('')
+    setSelectedId(null)
+    setShowMemory(false)
+    startJob(goal)
+  }
+
+  const dismissJob = () => {
+    runTokenRef.current += 1
+    abortRef.current?.abort()
+    setJobBoth(null)
+    saveStudioJob(accountRef.current, null)
   }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent
+        className="max-h-[92dvh] overflow-x-hidden overflow-y-auto sm:max-w-2xl"
+        showCloseButton={false}
+      >
+        {/* Own Close, scoped to Studio: the shared dialog close is
+            28/32px, under the 44px tap-target floor. */}
+        <DialogClose
+          render={
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="absolute top-2 right-2 size-11 min-h-11 min-w-11"
+              aria-label="Close"
+            />
+          }
+        >
+          <X aria-hidden />
+        </DialogClose>
+        <DialogHeader className="pr-12">
           <DialogTitle className="flex items-center gap-2">
             <Sparkles className="size-5 text-highlight" aria-hidden />
             Guru Studio
           </DialogTitle>
           <DialogDescription>
-            Your space. Tell Guru what to make — a PYQ set from the real
-            bank, a revision sheet — and it is kept here for you.
+            Your space. Tell Guru what to make — a test, a PDF, a lecture
+            series, an explanation — watch it being made, and keep it
+            here.
           </DialogDescription>
         </DialogHeader>
 
-        {selected ? (
-          <div className="flex flex-col gap-3">
+        {showMemory ? (
+          <div className="flex min-w-0 flex-col gap-3">
+            <button
+              type="button"
+              onClick={() => setShowMemory(false)}
+              className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full px-2 text-ui font-medium whitespace-nowrap text-ink-2 hover:text-foreground"
+            >
+              <ArrowLeft className="size-4" aria-hidden /> Back to Studio
+            </button>
+            <h3 className="text-title font-semibold">
+              What Guru remembers about you
+            </h3>
+            <MemoryView />
+          </div>
+        ) : selected ? (
+          <div className="flex min-w-0 flex-col gap-3">
             <button
               type="button"
               onClick={() => setSelectedId(null)}
-              className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full px-2 text-ui whitespace-nowrap font-medium text-ink-2 hover:text-foreground"
+              className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full px-2 text-ui font-medium whitespace-nowrap text-ink-2 hover:text-foreground"
             >
               <ArrowLeft className="size-4" aria-hidden /> All my creations
             </button>
@@ -271,46 +538,36 @@ export default function StudioPanel({
                   onChange={(e) => setRenameText(e.target.value)}
                   aria-label="New name"
                   autoFocus
+                  className="min-h-11"
                 />
-                <Button type="submit" className="min-h-11">Save</Button>
+                <Button type="submit" className="min-h-11">
+                  Save
+                </Button>
               </form>
             ) : (
-              <h3 className="text-title font-semibold">{selected.title}</h3>
+              <h3 className="text-title font-semibold break-words">
+                {selected.title}
+              </h3>
             )}
-            <p className="text-ui text-ink-2">
+            <p className="text-ui text-ink-2 break-words">
               You asked: “{selected.prompt}”
             </p>
-            {selected.kind === 'pyq-set' ? (
-              <>
-                <p className="text-ui text-ink-2">
-                  {selected.qids.length} questions picked from{' '}
-                  {selected.poolCount.toLocaleString('en-IN')} in the bank
-                  {selected.chapterName ? ` for ${selected.chapterName}` : ''}.
-                  Every question is a real past-year question.
-                </p>
-                <Button
-                  className="min-h-11 self-start"
-                  onClick={() => {
-                    onOpenChange(false)
-                    onAttemptPyq?.(selected.qids, 0, selected.title)
-                  }}
-                >
-                  <Play aria-hidden /> Start this set
-                </Button>
-              </>
-            ) : (
-              <Button
-                className="min-h-11 self-start"
-                onClick={() => {
-                  onOpenChange(false)
-                  if (selected.chapterName) {
-                    onOpenConceptSheetAt?.(selected.chapterName)
-                  }
-                }}
-              >
-                <BookMarked aria-hidden /> Open the sheet
-              </Button>
-            )}
+
+            {kindDef(selected.kind).detail(selected, {
+              startSet: (item) => {
+                onOpenChange(false)
+                onAttemptPyq?.(item.qids, 0, item.title)
+              },
+              openSheet: (item) => {
+                onOpenChange(false)
+                if (item.chapterName) onOpenConceptSheetAt?.(item.chapterName)
+              },
+              startQids: (qids, title) => {
+                onOpenChange(false)
+                onAttemptPyq?.(qids, 0, title)
+              },
+            })}
+
             <div className="flex flex-wrap gap-2 pt-1">
               <Button
                 variant="ghost"
@@ -335,73 +592,157 @@ export default function StudioPanel({
             </div>
           </div>
         ) : (
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
             <form
-              className="flex gap-2"
+              className="flex flex-col gap-2"
               onSubmit={(e) => {
                 e.preventDefault()
-                void build(prompt)
+                submitGoal(prompt)
               }}
             >
-              <Input
+              <Textarea
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder="Make me… e.g. best questions on rotation"
+                placeholder="Make me… e.g. a 15-question test on thermodynamics"
                 aria-label="What should Guru make?"
-                className="min-h-11"
+                rows={2}
+                className="min-h-11 resize-none"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault()
+                    submitGoal(prompt)
+                  }
+                }}
               />
-              <Button type="submit" disabled={building || !prompt.trim()} className="min-h-11">
-                {building ? 'Building…' : 'Make it'}
-              </Button>
-            </form>
-            <div className="flex flex-wrap gap-2">
-              {EXAMPLES.map((ex) => (
-                <button
-                  key={ex}
-                  type="button"
-                  disabled={building}
-                  onClick={() => void build(ex)}
-                  className="min-h-11 rounded-full border border-border bg-panel px-3.5 text-ui text-ink-2 transition-colors hover:border-border-strong hover:text-foreground disabled:opacity-50"
+              <div className="flex items-center gap-3">
+                <Button
+                  type="submit"
+                  disabled={jobRunning || !prompt.trim()}
+                  className="min-h-11"
                 >
-                  {ex}
-                </button>
-              ))}
-            </div>
-            {error ? (
-              <p role="alert" className="text-ui text-error">{error}</p>
+                  {jobRunning ? 'Guru is working…' : 'Make it'}
+                </Button>
+                {jobRunning ? (
+                  <p className="text-meta text-ink-3">
+                    One thing at a time — this one is still being made.
+                  </p>
+                ) : null}
+              </div>
+            </form>
+            {!jobRunning ? (
+              <div className="flex flex-wrap gap-2">
+                {EXAMPLES.map((ex) => (
+                  <button
+                    key={ex}
+                    type="button"
+                    onClick={() => submitGoal(ex)}
+                    className="min-h-11 rounded-full border border-border bg-panel px-3.5 text-left text-ui text-ink-2 transition-colors hover:border-border-strong hover:text-foreground"
+                  >
+                    {ex}
+                  </button>
+                ))}
+              </div>
             ) : null}
-            {items.length === 0 ? (
+            {error ? (
+              <p role="alert" className="text-ui text-error">
+                {error}
+              </p>
+            ) : null}
+
+            {job ? (
+              <JobCard
+                job={job}
+                onResume={() => {
+                  // Interrupted: the server forgot it, so Resume
+                  // re-POSTs the same jobId + goal. Failed: the
+                  // server remembers that job as finished, so trying
+                  // again needs a fresh jobId for the same ask.
+                  if (job.phase === 'interrupted') {
+                    startJob(job.goal, job.jobId, job)
+                  } else {
+                    startJob(job.goal)
+                  }
+                }}
+                onDismiss={dismissJob}
+              />
+            ) : null}
+
+            {items.length === 0 && !job ? (
               <p className="py-4 text-center text-ui text-ink-3">
-                Nothing here yet. Ask Guru to make your first set.
+                Nothing here yet. Ask Guru to make your first test, PDF
+                or lecture series.
               </p>
             ) : (
-              <ul className="flex flex-col gap-2">
-                {items.map((item) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedId(item.id)}
-                      className={cn(
-                        'flex min-h-11 w-full items-center gap-3 rounded-2xl border border-border bg-panel px-4 py-3 text-left transition-colors hover:border-border-strong hover:bg-raised',
-                      )}
-                    >
-                      <Sparkles className="size-5 flex-none text-highlight" aria-hidden />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-body font-medium">
-                          {item.title}
-                        </span>
-                        <span className="block text-meta text-ink-3">
-                          {item.kind === 'pyq-set'
-                            ? `${item.qids.length} questions · from ${item.poolCount.toLocaleString('en-IN')} in the bank`
-                            : 'Revision sheet'}{' '}
-                          · {new Date(item.createdAt).toLocaleDateString('en-IN')}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              [...STUDIO_KIND_ORDER, 'more'].map((kind) => {
+                const group =
+                  kind === 'more'
+                    ? items.filter(
+                        (i) =>
+                          !STUDIO_KIND_ORDER.includes(
+                            i.kind as (typeof STUDIO_KIND_ORDER)[number],
+                          ),
+                      )
+                    : items.filter((i) => i.kind === kind)
+                if (group.length === 0) return null
+                const def = kindDef(kind)
+                const Icon = def.icon
+                return (
+                  <section key={kind} aria-label={def.label}>
+                    <h3 className="mb-2 text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+                      {def.label}
+                    </h3>
+                    <ul className="flex flex-col gap-2">
+                      {group.map((item) => (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedId(item.id)}
+                            className={cn(
+                              'flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border bg-panel px-4 py-3 text-left transition-colors hover:border-border-strong hover:bg-raised',
+                            )}
+                          >
+                            <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-highlight/12 text-highlight">
+                              <Icon className="size-5" aria-hidden />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-body font-medium">
+                                {item.title}
+                              </span>
+                              <span className="block text-meta text-ink-3">
+                                {kindDef(item.kind).meta(item)}
+                              </span>
+                            </span>
+                            <ChevronRight
+                              className="size-4 flex-none text-ink-3"
+                              aria-hidden
+                            />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )
+              })
             )}
+
+            <button
+              type="button"
+              onClick={() => setShowMemory(true)}
+              className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border bg-panel px-4 py-3 text-left transition-colors hover:border-border-strong hover:bg-raised"
+            >
+              <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-citation/10 text-citation">
+                <Brain className="size-5" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-body font-medium">
+                  What Guru remembers about you
+                </span>
+                <span className="block text-meta text-ink-3">
+                  Private to your account — read it, edit it, delete it
+                </span>
+              </span>
+              <ChevronRight className="size-4 flex-none text-ink-3" aria-hidden />
+            </button>
           </div>
         )}
       </DialogContent>
