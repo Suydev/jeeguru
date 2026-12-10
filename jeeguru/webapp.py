@@ -419,6 +419,31 @@ def sse(event, data):
     return f"event: {event}\ndata: {json.dumps(data, default=str)}\n\n".encode()
 
 
+def _sse_heartbeat(wfile, lock, stop, interval=10.0, max_seconds=290.0):
+    """Keep a long SSE stream alive while the model thinks.
+
+    Walk generation takes ~2 minutes with long silences between stage
+    events; browsers and proxies drop idle streams ("error decoding
+    response body" in the client error log, 2026-12-10), killing a walk
+    that was generating fine server-side. An SSE comment line every
+    ``interval`` seconds carries no event — both client parsers ignore
+    blocks without data lines — but keeps bytes flowing. Writes share
+    ``lock`` with the route's own send() so frames never interleave.
+    The thread ends on ``stop``, on a failed write (client gone), or
+    after ``max_seconds`` (past the function limit either way).
+    """
+    deadline = time.time() + max_seconds
+    while not stop.wait(interval):
+        if time.time() > deadline:
+            return
+        try:
+            with lock:
+                wfile.write(b": ping\n\n")
+                wfile.flush()
+        except Exception:
+            return
+
+
 # --- text-to-speech (Edge neural voices via edge-tts) ------------------------
 # Answers are linearised by jeeguru.speech before synthesis, so formulas are
 # spoken as English, never as raw TeX. Audio is cached by (voice, text) hash
@@ -2562,16 +2587,23 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self.end_headers()
 
+        _send_lock = threading.Lock()
+        _hb_stop = threading.Event()
+
         def send(ev, data):
             try:
-                self.wfile.write(sse(ev, data))
-                self.wfile.flush()
+                with _send_lock:
+                    self.wfile.write(sse(ev, data))
+                    self.wfile.flush()
             except (BrokenPipeError, ConnectionResetError):
                 raise SystemExit
 
         def progress(stage, message):
             send("status", {"stage": stage, "message": message})
 
+        threading.Thread(
+            target=_sse_heartbeat,
+            args=(self.wfile, _send_lock, _hb_stop), daemon=True).start()
         try:
             result = walk_mod.walk_for_request(body, cfg, on_stage=progress)
             send("walk", result)
@@ -2588,6 +2620,8 @@ class Handler(BaseHTTPRequestHandler):
             if detail and detail != str(e):
                 out["detail"] = detail
             send("error", out)
+        finally:
+            _hb_stop.set()
         send("done", {})
 
     def concept_card_route(self, body):
@@ -2952,15 +2986,26 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("X-Jeeguru-Cache", "hit")
         self.end_headers()
 
+        _send_lock = threading.Lock()
+
         def send(ev, data):
             try:
-                self.wfile.write(sse(ev, data))
-                self.wfile.flush()
+                with _send_lock:
+                    self.wfile.write(sse(ev, data))
+                    self.wfile.flush()
             except (BrokenPipeError, ConnectionResetError):
                 raise SystemExit
 
         def progress(stage, message):
             send("status", {"stage": stage, "message": message})
+
+        # Same idle-stream guard as the walk route: first-token silence
+        # on a slow lane must not read as a dropped connection. The
+        # thread ends when a write fails (stream over / client gone).
+        threading.Thread(
+            target=_sse_heartbeat,
+            args=(self.wfile, _send_lock, threading.Event()),
+            daemon=True).start()
 
         progress("planning", "Preparing your evidence search")
         if cache_hit is not None:

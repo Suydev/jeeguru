@@ -182,8 +182,16 @@ def _ensure_full_app() -> None:
 
         _Handler = _H
         _SECURITY_HEADERS = SECURITY_HEADERS
-        _warm_up()
         _full_ready = True
+        # Warm-up was meant to move search setup OFF the first request,
+        # but running it here, inside the lock, did the opposite: the
+        # first request on a cold instance — and every request queued
+        # behind it, sign-ups included — waited for a full search
+        # before answering (2026-12-10: POSTs to the new domain hung
+        # for minutes while GETs on warm instances answered). Run it
+        # beside the traffic instead; a search that arrives first
+        # simply pays the setup itself, as before.
+        threading.Thread(target=_warm_up, daemon=True).start()
 
 
 # --- the TTS fast path ---------------------------------------------------------

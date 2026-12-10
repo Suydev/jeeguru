@@ -58,6 +58,29 @@ async function readJson<T>(res: Response): Promise<T | null> {
   }
 }
 
+// Account POSTs must never hang forever: on 2026-12-10 a sign-up on
+// the new domain sat unanswered for ten minutes because this fetch
+// had no bound (the session GET already had one). Thirty seconds is
+// far past a healthy answer (~5 s worst case) and lands the student
+// on a plain try-again message instead of a frozen form.
+const AUTH_POST_TIMEOUT_MS = 30_000
+
+async function postBounded(path: string, payload: Record<string, string>): Promise<Response> {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), AUTH_POST_TIMEOUT_MS)
+  try {
+    return await fetch(path, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal,
+    })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 function validSession(body: SessionResponse | null): AccountSession | null {
   if (!body?.authenticated || !body.account || !body.expiresAt) return null
   return {
@@ -86,14 +109,18 @@ async function postCredentials(
   // email or password, only the operation and what failed.
   let res: Response
   try {
-    res = await fetch(path, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
+    res = await postBounded(path, payload)
   } catch (error) {
     recordAppError('Sign in', 'api', `${AUTH_OP_LABEL[path]} could not reach the server`)
+    // A bounded wait that expires is a plain student state, not a
+    // thrown transport error the form cannot explain.
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      return {
+        ok: false,
+        session: null,
+        message: 'That took too long. Check your connection and try again.',
+      }
+    }
     throw error
   }
   if (res.status >= 500) {
@@ -123,12 +150,7 @@ async function postSimple(
   payload: Record<string, string>,
 ): Promise<SimpleResult> {
   try {
-    const res = await fetch(path, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
+    const res = await postBounded(path, payload)
     if (res.status >= 500) {
       recordAppError('Sign in', 'api', `${AUTH_OP_LABEL[path] ?? 'Account request'} failed on the server (${res.status})`)
     }
