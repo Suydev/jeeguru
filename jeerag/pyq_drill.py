@@ -227,7 +227,6 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
                 str(row.get("subject") or "").strip(), dir_name)
     # A display-ready chapter catalogue keeps the UI on real bank tags.  The
     # legacy `chapters` mapping remains unchanged for existing clients.
-    chapter_details: list[dict[str, Any]] = []
     chapter_counts: Counter[tuple[str, str, str]] = Counter()
     for row in scored:
         chapter = str(row.get("chapter") or "").strip()
@@ -254,15 +253,33 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
                 breakdowns["chapter"].get(extra_name, 0) + 1)
     breakdowns["chapter"] = dict(sorted(
         breakdowns["chapter"].items(), key=lambda item: item[0].casefold()))
-    for (subject, chapter, chapter_id), count in sorted(
-        chapter_counts.items(), key=lambda item: (item[0][0].casefold(), item[0][1].casefold())
-    ):
-        chapter_details.append({
-            "id": chapter_id or chapter.casefold().replace(" ", "-"),
-            "name": chapter,
+    # One tile per (subject, chapter_id): two spellings of one chapter slug
+    # to the same id ("Units & Measurements" vs "Units and Measurements"),
+    # so per-name tiles carried per-name counts while the drill serves the
+    # merged id — and the drill screen throws "Count mismatch" for both
+    # tiles. Merge the spellings under the majority name (most scored
+    # questions; alphabetical on a tie) with the summed count, so the tile
+    # count is exactly what the drill serves. Cross-subject ids stay
+    # separate: the drill request carries the subject too.
+    by_key: dict[tuple[str, str], Counter[str]] = {}
+    for (subject, chapter, chapter_id), count in chapter_counts.items():
+        key = (subject, chapter_id or chapter.casefold().replace(" ", "-"))
+        by_key.setdefault(key, Counter())[chapter] += count
+    merged_details: list[dict[str, Any]] = []
+    for (subject, chapter_id), names in by_key.items():
+        display = min(names.items(),
+                      key=lambda kv: (-kv[1], kv[0].casefold()))[0]
+        merged_details.append({
+            "id": chapter_id,
+            "name": display,
             "subject": subject,
-            "count": count,
+            "count": sum(names.values()),
         })
+    chapter_details = sorted(
+        merged_details,
+        key=lambda entry: (entry["subject"].casefold(),
+                           entry["name"].casefold()),
+    )
     # Paper catalogue: one entry per distinct paper_key, scored counts only,
     # so a year -> papers browse serves exactly what a paper drill serves.
     paper_groups: dict[str, dict[str, Any]] = {}
