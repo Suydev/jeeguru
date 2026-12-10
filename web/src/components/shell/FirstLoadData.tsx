@@ -36,6 +36,16 @@ export function FirstLoadData() {
     }
   }, [attempt])
 
+  // Connection came back: resume by itself — the student should not
+  // have to notice and tap Try again. Saved bytes continue, never
+  // restart (lib/browserData resumable pieces).
+  useEffect(() => {
+    if (phase !== 'error') return
+    const onOnline = () => setAttempt((a) => a + 1)
+    window.addEventListener('online', onOnline)
+    return () => window.removeEventListener('online', onOnline)
+  }, [phase])
+
   if (phase === 'checking' || phase === 'gone') return null
   return (
     <>

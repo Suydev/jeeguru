@@ -19,6 +19,7 @@ import {
   type StudioEvent,
   type StudioJobState,
 } from '@/lib/api'
+import { loadSessionRestore, patchSessionRestore } from '@/lib/sessionRestore'
 import {
   loadStudio,
   loadStudioJob,
@@ -77,13 +78,37 @@ export default function StudioPanel({
   onOpenConceptSheetAt,
 }: StudioPanelProps) {
   const [items, setItems] = useState<StudioArtefact[]>([])
-  const [prompt, setPrompt] = useState('')
+  const [prompt, setPrompt] = useState(() => { try { return localStorage.getItem(`jeeguru:studio:prompt:v1:${accountId ?? 'signed-out'}`) ?? '' } catch { return '' } })
   const [error, setError] = useState<string | null>(null)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(() => loadSessionRestore().studioSelectedId)
   const [renaming, setRenaming] = useState(false)
   const [renameText, setRenameText] = useState('')
   const [job, setJob] = useState<JobUi | null>(null)
-  const [showMemory, setShowMemory] = useState(false)
+  const [showMemory, setShowMemory] = useState(() => loadSessionRestore().studioShowMemory)
+  useEffect(() => {
+    patchSessionRestore({ studioSelectedId: selectedId, studioShowMemory: showMemory })
+  }, [selectedId, showMemory])
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      try {
+        if (prompt) localStorage.setItem('jeeguru:studio:prompt:v1', prompt)
+        else localStorage.removeItem('jeeguru:studio:prompt:v1')
+      } catch { /* session only */ }
+    }, 250)
+    return () => window.clearTimeout(t)
+  }, [prompt])
+  useEffect(() => {
+    patchSessionRestore({ studioSelectedId: selectedId, studioShowMemory: showMemory })
+  }, [selectedId, showMemory])
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      try {
+        if (prompt) localStorage.setItem(`jeeguru:studio:prompt:v1:${accountId ?? 'signed-out'}`, prompt)
+        else localStorage.removeItem(`jeeguru:studio:prompt:v1:${accountId ?? 'signed-out'}`)
+      } catch { /* session only */ }
+    }, 250)
+    return () => window.clearTimeout(t)
+  }, [prompt, accountId])
 
   const itemsRef = useRef<StudioArtefact[]>([])
   const jobRef = useRef<JobUi | null>(null)

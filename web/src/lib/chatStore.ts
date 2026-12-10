@@ -212,16 +212,17 @@ export function titleFor(exchanges: ExchangeData[]): string {
 }
 
 /**
- * Strip transient state before writing. An exchange still generating is
- * kept only if it already produced text, and is marked `stopped` — which
- * is what actually happened when the tab closed.
+ * Strip transient state before writing. An exchange still generating
+ * is marked `stopped` — which is what actually happened when the tab
+ * closed. The question itself is ALWAYS kept, even with no answer
+ * text yet: losing the student's half-asked question on a reload is
+ * exactly the frustration this prevents; the stopped card offers
+ * Try once more.
  */
 export function persistableExchanges(exchanges: ExchangeData[]): ExchangeData[] {
   const out: ExchangeData[] = []
   for (const e of exchanges) {
-    const hasVariant = e.variants.length > 0
     if (e.phase === 'running' || e.regenerating) {
-      if (!hasVariant) continue
       out.push({
         ...e,
         phase: 'stopped',

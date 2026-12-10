@@ -458,12 +458,208 @@ export async function browserDrillQuestion(
   }
 }
 
+// --- resumable piece download -------------------------------------------
+// Closing the tab mid-download must never restart from zero (Suyash,
+// 2026-12-10). Finished pieces stay in the cache and are checksum-
+// verified; a half-downloaded piece keeps its bytes in IndexedDB and
+// resumes with a Range request; a corrupt or changed piece (new
+// manifest checksum) is dropped and fetched cleanly. Only changed
+// pieces ever refetch across app updates.
+
+const PARTIAL_DB = 'jeeguru-browser-data-partials'
+const STALL_MS = 20_000
+
+function partialDb(): Promise<IDBDatabase | null> {
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(PARTIAL_DB, 1)
+      req.onupgradeneeded = () => req.result.createObjectStore('pieces')
+      req.onsuccess = () => resolve(req.result)
+      req.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
+}
+
+async function partialGet(key: string): Promise<Blob | null> {
+  const db = await partialDb()
+  if (!db) return null
+  return new Promise((resolve) => {
+    try {
+      const req = db.transaction('pieces').objectStore('pieces').get(key)
+      req.onsuccess = () =>
+        resolve(req.result instanceof Blob ? req.result : null)
+      req.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
+}
+
+async function partialPut(key: string, blob: Blob): Promise<void> {
+  const db = await partialDb()
+  if (!db) return
+  await new Promise<void>((resolve) => {
+    try {
+      const req = db
+        .transaction('pieces', 'readwrite')
+        .objectStore('pieces')
+        .put(blob, key)
+      req.onsuccess = () => resolve()
+      req.onerror = () => resolve()
+    } catch {
+      resolve()
+    }
+  })
+}
+
+async function partialDelete(key: string): Promise<void> {
+  const db = await partialDb()
+  if (!db) return
+  await new Promise<void>((resolve) => {
+    try {
+      const req = db
+        .transaction('pieces', 'readwrite')
+        .objectStore('pieces')
+        .delete(key)
+      req.onsuccess = () => resolve()
+      req.onerror = () => resolve()
+    } catch {
+      resolve()
+    }
+  })
+}
+
+async function sha256Hex(buf: ArrayBuffer): Promise<string | null> {
+  try {
+    const digest = await crypto.subtle.digest('SHA-256', buf)
+    return [...new Uint8Array(digest)]
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('')
+  } catch {
+    return null
+  }
+}
+
+/** A cached piece counts only if size + checksum match the manifest. */
+async function verifiedCached(piece: Piece): Promise<boolean> {
+  const hit = await cacheGet(DATA_BASE + piece.url)
+  if (!hit) return false
+  try {
+    const buf = await hit.arrayBuffer()
+    if (piece.bytes > 0 && buf.byteLength !== piece.bytes) throw new Error()
+    if (piece.sha256) {
+      const hex = await sha256Hex(buf)
+      if (hex && hex !== piece.sha256.toLowerCase()) throw new Error()
+    }
+    return true
+  } catch {
+    // Corrupt or stale piece: drop it so it is fetched cleanly.
+    try {
+      const cache = await caches.open(CACHE_NAME)
+      await cache.delete(DATA_BASE + piece.url)
+    } catch {
+      // best effort
+    }
+    return false
+  }
+}
+
+async function downloadPieceResumable(
+  piece: Piece,
+  onBytes: (pieceDone: number) => void,
+): Promise<void> {
+  const key = `${piece.id}:${piece.sha256}`
+  let existing = await partialGet(key)
+  if (existing && piece.bytes > 0 && existing.size >= piece.bytes) {
+    // A partial at/over full size cannot be trusted to append to.
+    await partialDelete(key)
+    existing = null
+  }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const have = existing?.size ?? 0
+    const res = await fetch(DATA_BASE + piece.url, {
+      headers: have > 0 ? { Range: `bytes=${have}-` } : undefined,
+    })
+    if (res.status === 416 && have > 0) {
+      await partialDelete(key)
+      existing = null
+      continue
+    }
+    if (!res.ok || !res.body) throw new Error(`browser data ${res.status}`)
+    // 206 = server honoured the resume; 200 = full body, start piece over.
+    const chunks: BlobPart[] =
+      res.status === 206 && existing ? [existing] : []
+    let pieceDone = res.status === 206 ? have : 0
+    onBytes(pieceDone)
+    const reader = res.body.getReader()
+    let sinceSave = 0
+    try {
+      for (;;) {
+        const read = await Promise.race([
+          reader.read(),
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error('download stalled')), STALL_MS),
+          ),
+        ])
+        if (read.done) break
+        if (read.value) {
+          chunks.push(read.value as BlobPart)
+          pieceDone += read.value.byteLength
+          sinceSave += read.value.byteLength
+          onBytes(Math.min(pieceDone, piece.bytes || pieceDone))
+          // Persist progress as we go: a tab close here resumes from
+          // these bytes, not from zero.
+          if (sinceSave >= 256 * 1024) {
+            sinceSave = 0
+            await partialPut(key, new Blob(chunks))
+          }
+        }
+      }
+    } catch (err) {
+      // Keep every byte received so far for the next attempt/reopen.
+      if (chunks.length > 0) await partialPut(key, new Blob(chunks))
+      try {
+        await reader.cancel()
+      } catch {
+        // already gone
+      }
+      throw err
+    }
+    const blob = new Blob(chunks)
+    if (piece.sha256) {
+      const hex = await sha256Hex(await blob.arrayBuffer())
+      if (hex && hex !== piece.sha256.toLowerCase()) {
+        // Corrupt piece: drop it and fetch once more, cleanly.
+        await partialDelete(key)
+        existing = null
+        if (attempt === 0) continue
+        throw new Error('browser data checksum mismatch')
+      }
+    }
+    await cachePut(
+      DATA_BASE + piece.url,
+      new Response(blob, {
+        headers: { 'content-type': 'application/octet-stream' },
+      }),
+    )
+    await partialDelete(key)
+    onBytes(piece.bytes || blob.size)
+    return
+  }
+}
+
 /**
  * First-load preload of the map (catalogue + bank-meta) with REAL byte
- * progress for the LoadingData screen. Returns 'cached' when the map is
- * already on device (no screen shown), 'loaded' after a fresh download.
- * Throws on failure — the caller shows plain error + Try again; the app
- * itself still works through the server fallback.
+ * progress for the LoadingData screen. Resumable: finished pieces are
+ * kept and checksum-verified, a half piece continues from its saved
+ * bytes, progress counts everything already on the device so it never
+ * goes backwards across a reopen. Returns 'cached' when the map is
+ * already on device (no screen shown), 'loaded' after a download.
+ * Throws on failure — the caller shows plain error + Try again (the
+ * retry resumes, never restarts); the app itself still works through
+ * the server fallback.
  */
 export async function preloadBrowserData(
   onProgress: (doneBytes: number, totalBytes: number) => void,
@@ -474,108 +670,37 @@ export async function preloadBrowserData(
   const metaPiece = manifest.pieces.find((p) => p.id === 'bank-meta')
   if (!catalogPiece || !metaPiece) return 'cached' // pre-Slice-2 payload
   const targets = [catalogPiece, metaPiece]
+  const total = targets.reduce((sum, p) => sum + p.bytes, 0)
   const missing: Piece[] = []
+  let alreadyDone = 0
   for (const piece of targets) {
-    if (!(await cacheGet(DATA_BASE + piece.url))) missing.push(piece)
+    if (await verifiedCached(piece)) {
+      alreadyDone += piece.bytes
+    } else {
+      missing.push(piece)
+      const partial = await partialGet(`${piece.id}:${piece.sha256}`)
+      if (partial) alreadyDone += Math.min(partial.size, piece.bytes)
+    }
   }
   if (missing.length === 0) {
     // Warm the in-memory copies so first surfaces are instant.
     await Promise.all([loadCatalog(), loadBankMeta()])
     return 'cached'
   }
-  const total = missing.reduce((sum, p) => sum + p.bytes, 0)
-  let done = 0
-  onProgress(0, total)
+  onProgress(Math.min(alreadyDone, total), total)
+  let finishedBytes = alreadyDone
   for (const piece of missing) {
-    const res = await fetch(DATA_BASE + piece.url)
-    if (!res.ok || !res.body) throw new Error(`browser data ${res.status}`)
-    const reader = res.body.getReader()
-    const chunks: Uint8Array[] = []
-    for (;;) {
-      const { done: finished, value } = await reader.read()
-      if (finished) break
-      if (value) {
-        chunks.push(value)
-        done += value.byteLength
-        onProgress(Math.min(done, total), total)
-      }
-    }
-    const blob = new Blob(chunks as BlobPart[])
-    await cachePut(
-      DATA_BASE + piece.url,
-      new Response(blob, {
-        headers: { 'content-type': 'application/octet-stream' },
-      }),
-    )
+    const partial = await partialGet(`${piece.id}:${piece.sha256}`)
+    const partialBytes = partial ? Math.min(partial.size, piece.bytes) : 0
+    const base = finishedBytes - partialBytes
+    await downloadPieceResumable(piece, (pieceDone) => {
+      onProgress(Math.min(base + pieceDone, total), total)
+    })
+    finishedBytes = base + piece.bytes
   }
   catalogPromise = null
   bankMetaPromise = null
   await Promise.all([loadCatalog(), loadBankMeta()])
   onProgress(total, total)
   return 'loaded'
-}
-
-// --- topics, stats, page text (maximum GitHub, minimum Vercel) ---------
-export interface TopicPieceRow {
-  file: string
-  chapter: string
-  topic: string
-  subject: string
-  kind: string
-  pages: number
-  text_pages: number
-  ocr_pages: number
-}
-
-/** /api/topics from the catalogue piece; throws until a publish carries
- *  topics (caller falls back to the server route). */
-export async function browserTopics(
-  kind?: string,
-  signal?: AbortSignal,
-): Promise<TopicPieceRow[]> {
-  const catalog = await loadCatalog(signal)
-  if (!Array.isArray(catalog.topics) || catalog.topics.length === 0) {
-    throw new Error('catalogue has no topics yet')
-  }
-  return kind
-    ? catalog.topics.filter((t) => t.kind === kind)
-    : catalog.topics
-}
-
-export async function browserStats(signal?: AbortSignal) {
-  const catalog = await loadCatalog(signal)
-  if (!catalog.stats) throw new Error('catalogue has no stats yet')
-  return catalog.stats
-}
-
-/**
- * One notes page's text from its text/ piece on GitHub — the PDF was
- * pre-compiled to text in the pipeline, so no server compute is needed.
- * Page is 1-based like /api/page. Author name + video links are stripped
- * (student-visible rule); the server route returns them raw, so this is
- * the one intentional difference.
- */
-export async function browserPageText(
-  file: string,
-  page: number,
-  signal?: AbortSignal,
-): Promise<{ file: string; page: number; text: string }> {
-  const manifest = await loadManifest(signal)
-  const fid = manifest.fileIds?.[file]
-  if (!fid) throw new Error(`no text piece for ${file}`)
-  const url = await pieceUrl(`text:${fid}`, signal)
-  const payload = await fetchGzJson<{
-    file: string
-    pages: { page: number; text: string }[]
-  }>(url, signal)
-  const row = payload.pages.find((p) => p.page === page - 1)
-  if (!row) throw new Error(`page ${page} missing in text piece`)
-  const text = row.text
-    .split('\n')
-    .filter(
-      (line) =>
-        !/ambarish/i.test(line) && !/youtube\.com/i.test(line),
-    )
-    .join('\n')
-  return { file, page, text }
 }

@@ -46,6 +46,7 @@ import {
   setWallpaperChoice,
   useWallpaper,
 } from '@/lib/wallpaper'
+import { loadSessionRestore, patchSessionRestore } from '@/lib/sessionRestore'
 import {
   ANIM_TIER_LABELS,
   setAnimCalm,
@@ -1697,6 +1698,9 @@ export function SettingsDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const [voiceOn, setVoiceOn] = useState(voiceEnabled)
+  const [settingsTab, setSettingsTab] = useState(
+    () => loadSessionRestore().settingsTab ?? 'general',
+  )
   const listenSpeedValue = useListenSpeed()
   const { hex: accentHex, glassTheme } = useAppAccent()
   const themeGroupRef = useRef<HTMLDivElement | null>(null)
@@ -1726,7 +1730,13 @@ export function SettingsDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <Tabs defaultValue="general">
+        <Tabs
+          value={settingsTab}
+          onValueChange={(v) => {
+            setSettingsTab(v)
+            patchSessionRestore({ settingsTab: v })
+          }}
+        >
           <TabsList>
             <TabsTrigger value="general">General</TabsTrigger>
             <TabsTrigger value="voice">Voice</TabsTrigger>

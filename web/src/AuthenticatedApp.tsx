@@ -62,6 +62,12 @@ import {
   titleFor,
 } from '@/lib/chatStore'
 import { useChatStore } from '@/lib/useChatStore'
+import {
+  configureSessionRestoreAccount,
+  loadSessionRestore,
+  patchSessionRestore,
+  type RestorablePanel,
+} from '@/lib/sessionRestore'
 import type { OrbState } from 'thinking-orbs'
 
 const PageViewer = lazyWithReload(async () => {
@@ -373,7 +379,14 @@ function Shell() {
   // #31 / #32 — persist as the student types or toggles. Draft writes are
   // debounced so a fast typist does not hit storage on every keystroke.
   useEffect(() => {
-    const t = window.setTimeout(() => writeStored(DRAFT_KEY, draft), 250)
+    const t = window.setTimeout(() => {
+      // Per-account draft once the account is known (see session
+      // restore); the bare key is only the signed-out scratch value.
+      const who = attachmentsRestoredFor.current
+      const key =
+        who && who !== 'signed-out' ? `${DRAFT_KEY}:${who}` : DRAFT_KEY
+      writeStored(key, draft)
+    }, 250)
     return () => window.clearTimeout(t)
   }, [draft])
   useEffect(() => writeStored(MODE_KEY, mode), [mode])
@@ -383,6 +396,26 @@ function Shell() {
   // downscaled on this device by lib/imageAttach). Session-only: a
   // staged-but-unsent image is not part of any chat yet.
   const [attachments, setAttachments] = useState<string[]>([])
+  const attachmentsRestoredFor = useRef<string | null>(null)
+  // Staged images survive reload/update too (downscaled data URLs;
+  // storage failure just means this session only).
+  useEffect(() => {
+    const who = attachmentsRestoredFor.current
+    if (!who) return
+    try {
+      const key =
+        who !== 'signed-out'
+          ? `${DRAFT_KEY}:images:${who}`
+          : `${DRAFT_KEY}:images`
+      if (attachments.length > 0) {
+        localStorage.setItem(key, JSON.stringify(attachments))
+      } else {
+        localStorage.removeItem(key)
+      }
+    } catch {
+      // Too large for storage: images stay for this session.
+    }
+  }, [attachments])
   const addImages = useCallback(
     async (files: File[]) => {
       const picked = files.filter((f) => f.type.startsWith('image/'))
@@ -454,6 +487,161 @@ function Shell() {
   useEffect(() => {
     setPinnedIds(loadPinnedChats(pinAccountId))
   }, [pinAccountId])
+  // Full session restore (Suyash, 2026-12-10): whatever panel/tab
+  // was open when the tab closed reopens exactly there, per account,
+  // across reloads and app-update refreshes.
+  const sessionRestoredFor = useRef<string | null>(null)
+  const [sessionRestoreArmed, setSessionRestoreArmed] = useState(false)
+  useEffect(() => {
+    configureSessionRestoreAccount(pinAccountId)
+    const who = pinAccountId ?? 'signed-out'
+    if (sessionRestoredFor.current === who) return
+    sessionRestoredFor.current = who
+    const rec = loadSessionRestore()
+    if (rec.drillChapter) {
+      setActiveDrillChapter(rec.drillChapter as unknown as PyqChapterMeta)
+    }
+    if (rec.attemptSession) setAttemptSession(rec.attemptSession)
+    if (rec.panel) {
+      setPanelsMounted(true)
+      const openers: Record<RestorablePanel, () => void> = {
+        pastChats: () => setPastChatsOpen(true),
+        pyqPractice: () => setPyqPracticeOpen(true),
+        dailyChallenge: () => setDailyChallengeOpen(true),
+        conceptSheet: () => {
+          setConceptSheetTarget(rec.conceptSheetTarget)
+          setConceptSheetChapter(rec.conceptSheetChapter)
+          setConceptSheetOpen(true)
+        },
+        stats: () => setStatsOpen(true),
+        studio: () => setStudioOpen(true),
+        deck: () => setDeckOpen(true),
+        notebook: () => setNotebookOpen(true),
+        missed: () => setMissedOpen(true),
+        settings: () => setSettingsOpen(true),
+      }
+      openers[rec.panel]()
+    }
+    // Draft + staged images are per account: another account on this
+    // device never inherits half-typed words or photos.
+    try {
+      const draftKey = pinAccountId ? `${DRAFT_KEY}:${pinAccountId}` : DRAFT_KEY
+      const savedDraft = localStorage.getItem(draftKey)
+      if (savedDraft !== null) setDraft(savedDraft)
+      const rawAtt = localStorage.getItem(
+        pinAccountId ? `${DRAFT_KEY}:images:${pinAccountId}` : `${DRAFT_KEY}:images`,
+      )
+      if (rawAtt) {
+        const parsed = JSON.parse(rawAtt) as unknown
+        if (Array.isArray(parsed)) {
+          setAttachments(
+            parsed.filter((x): x is string => typeof x === 'string'),
+          )
+        }
+      }
+      attachmentsRestoredFor.current = who
+    } catch {
+      attachmentsRestoredFor.current = who
+    }
+    setSessionRestoreArmed(true)
+  }, [pinAccountId])
+
+  const openPanelName: RestorablePanel | null = settingsOpen
+    ? 'settings'
+    : studioOpen
+      ? 'studio'
+      : conceptSheetOpen
+        ? 'conceptSheet'
+        : pyqPracticeOpen
+          ? 'pyqPractice'
+          : dailyChallengeOpen
+            ? 'dailyChallenge'
+            : deckOpen
+              ? 'deck'
+              : notebookOpen
+                ? 'notebook'
+                : missedOpen
+                  ? 'missed'
+                  : statsOpen
+                    ? 'stats'
+                    : pastChatsOpen
+                      ? 'pastChats'
+                      : null
+  useEffect(() => {
+    if (!sessionRestoreArmed) return
+    patchSessionRestore({
+      panel: openPanelName,
+      conceptSheetTarget: conceptSheetOpen ? conceptSheetTarget : null,
+      conceptSheetChapter: conceptSheetOpen ? conceptSheetChapter : null,
+      drillChapter: activeDrillChapter
+        ? (activeDrillChapter as unknown as Record<string, unknown>)
+        : null,
+      attemptSession,
+    })
+  }, [
+    sessionRestoreArmed,
+    openPanelName,
+    conceptSheetOpen,
+    conceptSheetTarget,
+    conceptSheetChapter,
+    activeDrillChapter,
+    attemptSession,
+  ])
+
+  // Back button closes the open panel/drill instead of leaving the
+  // app — the classic phone frustration. One history entry while any
+  // overlay is open; UI closes consume it silently.
+  const overlayOpen = Boolean(
+    openPanelName || activeDrillChapter || attemptSession || walkExchangeId,
+  )
+  const historyPushed = useRef(false)
+  const ignorePop = useRef(false)
+  useEffect(() => {
+    if (!sessionRestoreArmed) return
+    if (overlayOpen && !historyPushed.current) {
+      historyPushed.current = true
+      try {
+        window.history.pushState({ jeeguruOverlay: true }, '')
+      } catch {
+        historyPushed.current = false
+      }
+    } else if (!overlayOpen && historyPushed.current) {
+      historyPushed.current = false
+      ignorePop.current = true
+      try {
+        window.history.back()
+      } catch {
+        ignorePop.current = false
+      }
+    }
+  }, [overlayOpen, sessionRestoreArmed])
+  useEffect(() => {
+    const onPop = () => {
+      if (ignorePop.current) {
+        ignorePop.current = false
+        return
+      }
+      if (!historyPushed.current) return
+      historyPushed.current = false
+      setWalkExchangeId(null)
+      setAttemptSession(null)
+      setActiveDrillChapter(null)
+      setPastChatsOpen(false)
+      setPyqPracticeOpen(false)
+      setDailyChallengeOpen(false)
+      setConceptSheetOpen(false)
+      setStatsOpen(false)
+      setStudioOpen(false)
+      setDeckOpen(false)
+      setNotebookOpen(false)
+      setMissedOpen(false)
+      setSettingsOpen(false)
+      setSourcesOpen(false)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
   const togglePin = (id: string) => {
     setPinnedIds((prev) => {
       const next = togglePinnedChat(prev, id)
@@ -490,9 +678,15 @@ function Shell() {
   // bottom; scrolling up releases it and shows a jump-to-latest pill.
   const stuckRef = useRef(true)
   const [showLatestPill, setShowLatestPill] = useState(false)
+  const scrollSaveAt = useRef(0)
   const onThreadScroll = useCallback(() => {
     const el = scrollRef.current
     if (!el) return
+    const now = Date.now()
+    if (now - scrollSaveAt.current > 400) {
+      scrollSaveAt.current = now
+      patchSessionRestore({ scrollTop: el.scrollTop })
+    }
     const dist = el.scrollHeight - el.scrollTop - el.clientHeight
     stuckRef.current = dist < 48
     setShowLatestPill(!stuckRef.current)
@@ -602,6 +796,38 @@ function Shell() {
       // Storage pressure or private mode: the live chat still works.
     }
   }, [activeChatId, pinAccountId])
+
+  const scrollRestored = useRef(false)
+  useEffect(() => {
+    if (!activeChatId) return
+    patchSessionRestore({ scrollChatId: activeChatId })
+  }, [activeChatId])
+  useEffect(() => {
+    if (scrollRestored.current || exchanges.length === 0) return
+    scrollRestored.current = true
+    const rec = loadSessionRestore()
+    if (
+      rec.scrollTop === null ||
+      rec.scrollChatId !== activeChatId ||
+      rec.scrollTop <= 0
+    ) {
+      return
+    }
+    const top = rec.scrollTop
+    // Two frames: exchanges render, then land where the student left.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const el = scrollRef.current
+        if (!el) return
+        const max = el.scrollHeight - el.clientHeight
+        if (top < max - 48) {
+          stuckRef.current = false
+          el.scrollTop = top
+          setShowLatestPill(true)
+        }
+      }),
+    )
+  }, [exchanges, activeChatId])
 
   const patch = useCallback(
     (id: number, fn: (e: ExchangeData) => ExchangeData) => {
