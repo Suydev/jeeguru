@@ -602,13 +602,33 @@
   "topic": "Concentration Terms",
   "topicId": "concentration-terms",
   "concept": "Concentration Terms",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "<b>(a)</b> One litre of a sample of hard water contains 1 mg of $CaCl_{2}$ and 1 mg of $MgCl_{2}$. Find the total hardness in terms of parts of $CaCO_{3}$ per $10^{6}$ parts of water by weight.<br><br>\n<b>(b)</b> A sample of hard water contains 20 mg of $Ca^{++}$ ions per litre. How many milli-equivalent of $Na_{2}CO_{3}$ would be required to soften 1 litre of the sample?<br><br>\n<b>(c)</b> 1 gm of Mg is burnt in a closed vessel which contains 0.5gm of $O_{2}$.<br>       (i) Which reactant is left in excess?<br>       (ii) Find the weight of the excess reactants.<br>       (iii) How many milliliters of 0.5N $H_{2}SO_{4}$ will dissolve the residue in the vessel?<br>",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "Total hardness is $2$ parts of $CaCO_{3}$ per $10^{6}$ parts of water"
+   },
+   {
+    "id": "B",
+    "text": "$1$ milliequivalent of $Na_{2}CO_{3}$ softens 1 litre of the sample in part (b)"
+   },
+   {
+    "id": "C",
+    "text": "Total hardness is $20$ parts per $10^{6}$"
+   },
+   {
+    "id": "D",
+    "text": "Part (b) needs $2$ milliequivalents of $Na_{2}CO_{3}$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -617,7 +637,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "lfkqndfg": {
   "id": "lfkqndfg",
@@ -687,7 +710,7 @@
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "<p>Let's analyze the given information step-by-step to identify the compounds.</p>\n<p><strong>(i) Dissolution in dilute sulfuric acid without gas evolution:</strong> This suggests that compound A is likely a metal compound that forms a soluble sulfate.  The lack of gas rules out carbonates and many other reactive compounds.</p>\n<p><strong>(ii) Decolorization of KMnO₄:</strong>  Potassium permanganate ($KMnO_4$) is a strong oxidizing agent. Its decolorization indicates that compound A, or a species derived from it in the acidic solution, is readily oxidized. This points towards a compound containing a metal in a lower oxidation state, capable of being oxidized to a higher oxidation state.</p>\n<p><strong>(iii) Strong heating producing pungent gases (B and C) and brown residue (D):</strong> The pungent gases suggest the presence of sulfur and/or nitrogen.  The brown residue is indicative of a metal oxide. The fact that gases are produced implies that compound A might be a metal salt containing an anion which decomposes upon heating.</p>\n<p><strong>(iv) Gases B and C turn a dichromate solution green:</strong>  Dichromate ($Cr_2O_7^{2-}$) solutions are orange.  Their reduction to a green solution indicates that gases B and C are reducing agents.  The green color is characteristic of chromium(III) ions ($Cr^{3+}$).  This strongly suggests that one of the gases (B or C) is $SO_2$, which is capable of reducing dichromate.</p>\n<p><strong>(v) The green solution gives a white precipitate (E) with barium nitrate:</strong> The formation of a white precipitate with barium nitrate is a classic test for sulfate ions ($SO_4^{2-}$).  The reaction is:</p>\n<p>$ Ba^{2+}(aq) \\ + \\ SO_4^{2-}(aq) \\ \\rightarrow \\ BaSO_4(s)$</p>\n<p>Therefore, gas B or C must be sulfur dioxide ($SO_2$), which is oxidized to sulfate ions ($SO_4^{2-}$) upon reaction with the dichromate solution.</p>\n<p><strong>(vi) Residue D gives a magnetic substance (E) upon reduction:</strong> This strongly suggests that residue D is a metal oxide of a transition metal, and the magnetic substance E is the corresponding metal.  The reduction reaction can be generally represented as:</p>\n<p>$ Metal Oxide \\ + \\ Reducing \\ Agent \\ \\rightarrow \\ Metal$</p>\n<p>Considering all the observations, a plausible scenario is that compound A is <strong>ferrous sulfate heptahydrate</strong> ($FeSO_4 \\cdot 7H_2O$).  This is a light green crystalline solid.  Let's check if it fits the observations:</p>\n\n<p><p><strong>(i) & (ii):</strong> Ferrous sulfate dissolves in dilute sulfuric acid and gets oxidized by $KMnO_4$.</p></p>\n<p><p><strong>(iii):</strong> Upon strong heating, ferrous sulfate decomposes.  The gases produced include sulfur dioxide ($SO_2$ - gas B) and sulfur trioxide ($SO_3$ - gas C).  Both have pungent smells. The brown residue (D) is ferric oxide ($Fe_2O_3$).</p></p>\n<p><p><strong>(iv):</strong> $SO_2$ reduces dichromate to $Cr^{3+}$.</p></p>\n<p><p><strong>(v):</strong> $SO_2$ is oxidized to $SO_4^{2-}$, which forms a white precipitate of barium sulfate ($BaSO_4$) with barium nitrate.</p></p>\n<p><p><strong>(vi):</strong> Reduction of $Fe_2O_3$ on charcoal produces elemental iron (Fe - E), which is magnetic.</p></p>\n\n<p>Therefore, the compounds are:</p>\n\n<p><p><strong>A:</strong> Ferrous sulfate heptahydrate ($FeSO_4 \\cdot 7H_2O$)</p></p>\n<p><p><strong>B:</strong> Sulfur dioxide ($SO_2$)</p></p>\n<p><p><strong>C:</strong> Sulfur trioxide ($SO_3$)</p></p>\n<p><p><strong>D:</strong> Ferric oxide ($Fe_2O_3$)</p></p>\n<p><p><strong>E:</strong> Iron (Fe) (or Barium Sulfate ($BaSO_4$), depending on which step (v) or (vi) is considered)</p></p> ",
+  "solution": "<p>Let's analyze the given information step-by-step to identify the compounds.</p>\n<p><strong>(i) Dissolution in dilute sulfuric acid without gas evolution:</strong> This suggests that compound A is likely a metal compound that forms a soluble sulfate.  The lack of gas rules out carbonates and many other reactive compounds.</p>\n<p><strong>(ii) Decolorization of KMnO\u2084:</strong>  Potassium permanganate ($KMnO_4$) is a strong oxidizing agent. Its decolorization indicates that compound A, or a species derived from it in the acidic solution, is readily oxidized. This points towards a compound containing a metal in a lower oxidation state, capable of being oxidized to a higher oxidation state.</p>\n<p><strong>(iii) Strong heating producing pungent gases (B and C) and brown residue (D):</strong> The pungent gases suggest the presence of sulfur and/or nitrogen.  The brown residue is indicative of a metal oxide. The fact that gases are produced implies that compound A might be a metal salt containing an anion which decomposes upon heating.</p>\n<p><strong>(iv) Gases B and C turn a dichromate solution green:</strong>  Dichromate ($Cr_2O_7^{2-}$) solutions are orange.  Their reduction to a green solution indicates that gases B and C are reducing agents.  The green color is characteristic of chromium(III) ions ($Cr^{3+}$).  This strongly suggests that one of the gases (B or C) is $SO_2$, which is capable of reducing dichromate.</p>\n<p><strong>(v) The green solution gives a white precipitate (E) with barium nitrate:</strong> The formation of a white precipitate with barium nitrate is a classic test for sulfate ions ($SO_4^{2-}$).  The reaction is:</p>\n<p>$ Ba^{2+}(aq) \\ + \\ SO_4^{2-}(aq) \\ \\rightarrow \\ BaSO_4(s)$</p>\n<p>Therefore, gas B or C must be sulfur dioxide ($SO_2$), which is oxidized to sulfate ions ($SO_4^{2-}$) upon reaction with the dichromate solution.</p>\n<p><strong>(vi) Residue D gives a magnetic substance (E) upon reduction:</strong> This strongly suggests that residue D is a metal oxide of a transition metal, and the magnetic substance E is the corresponding metal.  The reduction reaction can be generally represented as:</p>\n<p>$ Metal Oxide \\ + \\ Reducing \\ Agent \\ \\rightarrow \\ Metal$</p>\n<p>Considering all the observations, a plausible scenario is that compound A is <strong>ferrous sulfate heptahydrate</strong> ($FeSO_4 \\cdot 7H_2O$).  This is a light green crystalline solid.  Let's check if it fits the observations:</p>\n\n<p><p><strong>(i) & (ii):</strong> Ferrous sulfate dissolves in dilute sulfuric acid and gets oxidized by $KMnO_4$.</p></p>\n<p><p><strong>(iii):</strong> Upon strong heating, ferrous sulfate decomposes.  The gases produced include sulfur dioxide ($SO_2$ - gas B) and sulfur trioxide ($SO_3$ - gas C).  Both have pungent smells. The brown residue (D) is ferric oxide ($Fe_2O_3$).</p></p>\n<p><p><strong>(iv):</strong> $SO_2$ reduces dichromate to $Cr^{3+}$.</p></p>\n<p><p><strong>(v):</strong> $SO_2$ is oxidized to $SO_4^{2-}$, which forms a white precipitate of barium sulfate ($BaSO_4$) with barium nitrate.</p></p>\n<p><p><strong>(vi):</strong> Reduction of $Fe_2O_3$ on charcoal produces elemental iron (Fe - E), which is magnetic.</p></p>\n\n<p>Therefore, the compounds are:</p>\n\n<p><p><strong>A:</strong> Ferrous sulfate heptahydrate ($FeSO_4 \\cdot 7H_2O$)</p></p>\n<p><p><strong>B:</strong> Sulfur dioxide ($SO_2$)</p></p>\n<p><p><strong>C:</strong> Sulfur trioxide ($SO_3$)</p></p>\n<p><p><strong>D:</strong> Ferric oxide ($Fe_2O_3$)</p></p>\n<p><p><strong>E:</strong> Iron (Fe) (or Barium Sulfate ($BaSO_4$), depending on which step (v) or (vi) is considered)</p></p> ",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",

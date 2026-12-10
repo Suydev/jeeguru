@@ -21,20 +21,42 @@
   "concept": "Newton's Laws of Motion",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "A horizontal uniform rope of length $L$, resting on a frictionless horizontal surface, is pulled at one end by force $F$. What is the tension in the rope at a distance $l$ from the end where the force is applied? ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$F\\left(1-\\frac{l}{L}\\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$F\\frac{l}{L}$"
+   },
+   {
+    "id": "C",
+    "text": "$F\\left(1+\\frac{l}{L}\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$F$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>Let the mass of the rope be $M$, so its mass per unit length is $M/L$. The surface is frictionless, so the whole rope moves with acceleration</p>\n<p>$a=\\frac{F}{M}$</p>\n<p>Consider the part of the rope beyond the point at distance $l$ from the pulled end. Its length is $(L-l)$ and its mass is $\\frac{M}{L}(L-l)$. The only horizontal force on this part is the tension $T$ at that point, and it gives this part the acceleration $a$:</p>\n<p>$T=\\frac{M}{L}(L-l)\\cdot\\frac{F}{M}=F(1-\\frac{l}{L})$</p>\n<p>Hence, the tension at a distance $l$ from the end where the force is applied is $T=F(1-\\frac{l}{L})$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "KX1kRz7mYqhrmmpa": {
   "id": "KX1kRz7mYqhrmmpa",
@@ -56,21 +78,44 @@
   "topic": "Variable Acceleration",
   "topicId": "variable-acceleration",
   "concept": "Variable Acceleration",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "A car accelerates from rest at a constant rate $\\alpha$ for some time after which it decelerates at a constant rate $\\beta$ to come to rest. If the total time lapse is t seconds, evaluate.\n<p>(i) maximum velocity reached, and</p>\n<p>(ii) the total distance travelled.</p>",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$v_{max}=\\frac{\\alpha\\beta}{\\alpha+\\beta}t$"
+   },
+   {
+    "id": "B",
+    "text": "$s=\\frac{1}{2}\\frac{\\alpha\\beta}{\\alpha+\\beta}t^{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$v_{max}=\\frac{\\alpha+\\beta}{\\alpha\\beta}t$"
+   },
+   {
+    "id": "D",
+    "text": "$s=\\frac{\\alpha\\beta}{\\alpha+\\beta}t^{2}$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>Let the car accelerate for a time $t_{1}$ and decelerate for a time $t_{2}$, so that $t_{1}+t_{2}=t$. The maximum velocity $v\\max$ is reached at the end of the accelerating phase.</p>\n<p>(i) Starting from rest with acceleration $\\alpha$, $v_{\\max}=\\alpha t_{1}$. Coming to rest from $v\\max$ with retardation $\\beta$, $0=v_{\\max}-\\beta t_{2}$, so $v_{\\max}=\\beta t_{2}$. Therefore</p>\n<p>$t1=\\frac{v\\max}{\\alpha},t2=\\frac{v\\max}{\\beta}$</p>\n<p>Adding,</p>\n<p>$t=vmax(\\frac{1}{\\alpha}+\\frac{1}{\\beta})=vmax\\frac{\\alpha+\\beta}{\\alpha\\beta}$</p>\n<p>$v\\max=\\frac{\\alpha\\beta}{\\alpha+\\beta}t$</p>\n<p>(ii) The velocity-time graph is a triangle of base $t$ and height $v\\max$. The distance travelled is the area under this graph:</p>\n<p>$s=\\frac{1}{2}vmaxt=\\frac{1}{2}\\frac{\\alpha\\beta}{\\alpha+\\beta}t2$</p>\n<p>Hence, the maximum velocity reached is $\\frac{\\alpha\\beta}{\\alpha+\\beta}t$ and the total distance travelled is $\\frac{1}{2}\\frac{\\alpha\\beta}{\\alpha+\\beta}t2$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

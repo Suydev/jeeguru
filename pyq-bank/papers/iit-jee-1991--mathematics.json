@@ -939,13 +939,32 @@
   "unit": "Coordinate Geometry",
   "topic": "Various Forms of Straight Line",
   "topicId": "various-forms-of-straight-line",
-  "type": "numerical",
+  "type": "mcq",
   "marks": 4.0,
-  "negMarks": 0.0,
+  "negMarks": 1.0,
   "difficulty": "medium",
   "content": "Find the equation of the line passing through the point $(2,3)$ and making intercept of length 2 units between the lines $\\mathit{y}+2\\mathit{x}=3$ and $\\mathit{y}+2\\mathit{x}=5$. \n<img class=\"question-image\" src=\"img/3d44e442d66cda18.svg\" loading=\"lazy\" alt=\"IIT-JEE 1991 Mathematics - Straight Lines and Pair of Straight Lines Question 11 English\">  ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$3x+4y-18=0$ or $x=2$"
+   },
+   {
+    "id": "B",
+    "text": "$3x+4y-18=0$ only"
+   },
+   {
+    "id": "C",
+    "text": "$x=2$ only"
+   },
+   {
+    "id": "D",
+    "text": "$3x-4y-18=0$ or $x=2$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": "$3\\mathit{x}+4\\mathit{y}- 18=0$ or $\\mathit{x}- 2=0$ ",
   "answerSpec": {
    "kind": "text",
@@ -959,7 +978,10 @@
   "concept": null,
   "images": [],
   "fillSource": "old-bank-jee-pyq-studio",
-  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)",
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "okPKwgy6LcjlfEcp": {
   "id": "okPKwgy6LcjlfEcp",
@@ -979,18 +1001,37 @@
   "unit": "Applications of Integrals",
   "topic": "Area Bounded Between the Curves",
   "topicId": "area-bounded-between-the-curves",
-  "type": "numerical",
+  "type": "mcq",
   "marks": 4.0,
-  "negMarks": 0.0,
+  "negMarks": 1.0,
   "difficulty": "medium",
-  "content": "If ${}^{′}\\mathit{f}$ is a continuous function with $∫{}_{0^{\\mathit{x}}}\\mathit{f}(\\mathit{t})\\mathit{d}\\mathit{t}\\to \\infty$ as $|\\mathit{x}|\\to \\infty ,$ then show that every line $\\mathit{y}=\\mathit{m}\\mathit{x}$\n<img class=\"question-image\" src=\"img/993b8c7615498a22.svg\" loading=\"lazy\" alt=\"IIT-JEE 1991 Mathematics - Application of Integration Question 24 English\"> \n<br> intersects the curve $\\mathit{y}^{2}+∫{}_{0^{\\mathit{x}}}\\mathit{f}(\\mathit{t})\\mathit{d}\\mathit{t}=2!$",
-  "options": [],
-  "correct": [],
+  "content": "If ${}^{\u2032}\\mathit{f}$ is a continuous function with $\u222b{}_{0^{\\mathit{x}}}\\mathit{f}(\\mathit{t})\\mathit{d}\\mathit{t}\\to \\infty$ as $|\\mathit{x}|\\to \\infty ,$ then show that every line $\\mathit{y}=\\mathit{m}\\mathit{x}$\n<img class=\"question-image\" src=\"img/993b8c7615498a22.svg\" loading=\"lazy\" alt=\"IIT-JEE 1991 Mathematics - Application of Integration Question 24 English\"> \n<br> intersects the curve $\\mathit{y}^{2}+\u222b{}_{0^{\\mathit{x}}}\\mathit{f}(\\mathit{t})\\mathit{d}\\mathit{t}=2!$",
+  "options": [
+   {
+    "id": "A",
+    "text": "Every line $y=mx$ through the origin intersects the curve"
+   },
+   {
+    "id": "B",
+    "text": "The line $y=mx$ intersects the curve only when $m=0$"
+   },
+   {
+    "id": "C",
+    "text": "No line through the origin intersects the curve"
+   },
+   {
+    "id": "D",
+    "text": "The line $y=mx$ intersects the curve only when $|m|\\geq 1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": "Solve it.",
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "<p>Let $\\mathit{F}(\\mathit{x})=∫{}^{\\mathit{x}0}\\mathit{f}(\\mathit{t})\\mathit{d}\\mathit{t}$. Since $\\mathit{f}$ is continuous, $\\mathit{F}$ is continuous (in fact differentiable) on $\\mathbb{R}$, $\\mathit{F}(0)=0$, and by hypothesis $\\mathit{F}(\\mathit{x})\\to \\infty$ both as $\\mathit{x}\\to \\infty$ and as $\\mathit{x}\\to - \\infty$.</p>\n<p>The curve is $\\mathit{y}^{2}+\\mathit{F}(\\mathit{x})=2$. Putting $\\mathit{x}=0$ gives $\\mathit{y}^{2}=2$, so the curve passes through $\\mathit{A}(0,\\frac{\\sqrt{\\,}}{2})$ and $\\mathit{B}(0,- \\frac{\\sqrt{\\,}}{2})$, as shown in the figure. Since $\\mathit{y}$ occurs only as $\\mathit{y}^{2}$, the curve is symmetric about the $\\mathit{x}$-axis.</p>\n<p>The point $(\\mathit{x},\\mathit{m}\\mathit{x})$ of the line $\\mathit{y}=\\mathit{m}\\mathit{x}$ lies on the curve if and only if</p>\n<p>$\\mathit{m}^{2}\\mathit{x}\\,^{2}+\\mathit{F}(\\mathit{x})- 2=0.$</p>\n<p>Let $\\mathit{g}(\\mathit{x})=\\mathit{m}^{2}\\mathit{x}\\,^{2}+\\mathit{F}(\\mathit{x})- 2$. Then $\\mathit{g}$ is continuous on $\\mathbb{R}$ and $\\mathit{g}(0)=- 2<0$.</p>\n<p>Since $\\mathit{F}(\\mathit{x})\\to \\infty$ as $\\mathit{x}\\to \\infty$, there is a number $\\mathit{b}>0$ with $\\mathit{F}(\\mathit{b})>2$. Then</p>\n<p>$\\mathit{g}(\\mathit{b})=\\mathit{m}^{2}\\mathit{b}\\,^{2}+\\mathit{F}(\\mathit{b})- 2\\geq \\mathit{F}(\\mathit{b})- 2>0.$</p>\n<p>By the intermediate value theorem there is $\\mathit{c}\\in (0,\\mathit{b})$ with $\\mathit{g}(\\mathit{c})=0$, so the point $(\\mathit{c},\\mathit{m}\\mathit{c})$ lies on both the line and the curve. In the same way, since $\\mathit{F}(\\mathit{x})\\to \\infty$ as $\\mathit{x}\\to - \\infty$, there is $\\mathit{a}<0$ with $\\mathit{g}(\\mathit{a})>0$, and $\\mathit{g}$ has a second zero in $(\\mathit{a},0)$. Thus the line $\\mathit{y}=\\mathit{m}\\mathit{x}$ meets the curve at least once on each side of the $\\mathit{y}$-axis, whatever the value of $\\mathit{m}$.</p>\n<p>Hence, every line $\\mathit{y}=\\mathit{m}\\mathit{x}$ intersects the curve $\\mathit{y}^{2}+∫{}\\,^{\\mathit{x}0}\\mathit{f}(\\mathit{t})\\mathit{d}\\mathit{t}=2$.</p>",
+  "solution": "<p>Let $\\mathit{F}(\\mathit{x})=\u222b{}^{\\mathit{x}0}\\mathit{f}(\\mathit{t})\\mathit{d}\\mathit{t}$. Since $\\mathit{f}$ is continuous, $\\mathit{F}$ is continuous (in fact differentiable) on $\\mathbb{R}$, $\\mathit{F}(0)=0$, and by hypothesis $\\mathit{F}(\\mathit{x})\\to \\infty$ both as $\\mathit{x}\\to \\infty$ and as $\\mathit{x}\\to - \\infty$.</p>\n<p>The curve is $\\mathit{y}^{2}+\\mathit{F}(\\mathit{x})=2$. Putting $\\mathit{x}=0$ gives $\\mathit{y}^{2}=2$, so the curve passes through $\\mathit{A}(0,\\frac{\\sqrt{\\,}}{2})$ and $\\mathit{B}(0,- \\frac{\\sqrt{\\,}}{2})$, as shown in the figure. Since $\\mathit{y}$ occurs only as $\\mathit{y}^{2}$, the curve is symmetric about the $\\mathit{x}$-axis.</p>\n<p>The point $(\\mathit{x},\\mathit{m}\\mathit{x})$ of the line $\\mathit{y}=\\mathit{m}\\mathit{x}$ lies on the curve if and only if</p>\n<p>$\\mathit{m}^{2}\\mathit{x}\\,^{2}+\\mathit{F}(\\mathit{x})- 2=0.$</p>\n<p>Let $\\mathit{g}(\\mathit{x})=\\mathit{m}^{2}\\mathit{x}\\,^{2}+\\mathit{F}(\\mathit{x})- 2$. Then $\\mathit{g}$ is continuous on $\\mathbb{R}$ and $\\mathit{g}(0)=- 2<0$.</p>\n<p>Since $\\mathit{F}(\\mathit{x})\\to \\infty$ as $\\mathit{x}\\to \\infty$, there is a number $\\mathit{b}>0$ with $\\mathit{F}(\\mathit{b})>2$. Then</p>\n<p>$\\mathit{g}(\\mathit{b})=\\mathit{m}^{2}\\mathit{b}\\,^{2}+\\mathit{F}(\\mathit{b})- 2\\geq \\mathit{F}(\\mathit{b})- 2>0.$</p>\n<p>By the intermediate value theorem there is $\\mathit{c}\\in (0,\\mathit{b})$ with $\\mathit{g}(\\mathit{c})=0$, so the point $(\\mathit{c},\\mathit{m}\\mathit{c})$ lies on both the line and the curve. In the same way, since $\\mathit{F}(\\mathit{x})\\to \\infty$ as $\\mathit{x}\\to - \\infty$, there is $\\mathit{a}<0$ with $\\mathit{g}(\\mathit{a})>0$, and $\\mathit{g}$ has a second zero in $(\\mathit{a},0)$. Thus the line $\\mathit{y}=\\mathit{m}\\mathit{x}$ meets the curve at least once on each side of the $\\mathit{y}$-axis, whatever the value of $\\mathit{m}$.</p>\n<p>Hence, every line $\\mathit{y}=\\mathit{m}\\mathit{x}$ intersects the curve $\\mathit{y}^{2}+\u222b{}\\,^{\\mathit{x}0}\\mathit{f}(\\mathit{t})\\mathit{d}\\mathit{t}=2$.</p>",
   "source": "examside",
   "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/iit-jee-1991/okPKwgy6LcjlfEcp",
   "tags": [],
@@ -998,6 +1039,9 @@
   "concept": null,
   "images": [],
   "fillSource": "old-bank-jee-pyq-studio",
-  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)",
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

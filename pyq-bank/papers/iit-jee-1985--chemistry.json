@@ -541,7 +541,7 @@
    "kind": "exact",
    "value": 10
   },
-  "solution": "<p>For n = 3 and l = 2 (i.e., 3d orbital), the values of m varies from –2 to +2, that is, −2, −1, 0, +1, +2 and for each m there are 2 values of s, that is, +1/2 and −1/2. </p>\n<p>So the maximum number of electrons in five 3d orbitals is 5 × 2 = 10.</p>",
+  "solution": "<p>For n = 3 and l = 2 (i.e., 3d orbital), the values of m varies from \u20132 to +2, that is, \u22122, \u22121, 0, +1, +2 and for each m there are 2 values of s, that is, +1/2 and \u22121/2. </p>\n<p>So the maximum number of electrons in five 3d orbitals is 5 \u00d7 2 = 10.</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -743,7 +743,7 @@
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "<p>To determine the decreasing order of ionic size for the ions $Mg^{2+}$, $O^{2-}$, $Na^{+}$, and $F^{-}$, we need to consider several factors such as nuclear charge, electrons’ configurations, and their positions in the periodic table.</p>\n\n<p>Firstly, when ions have the same electronic configuration (which we can think of as isoelectronic), the nuclear charge and its effective pull on the electrons will determine their sizes. A higher positive charge (more protons in the nucleus) results in a smaller ionic radius because the protons pull the electron cloud more tightly towards the nucleus.</p>\n\n<p>The ions $Mg^{2+}$, $O^{2-}$, $Na^{+}$, and $F^{-}$ are all approximately isoelectronic, having the same number of electrons as the noble gas Ne (10 electrons). Thus, the order of their ionic sizes will mainly depend on their nuclear charge:</p>\n\n<ul>\n\n<li>$O^{2-}$ (8 protons)</li>\n\n<li>$F^{-}$ (9 protons)</li>\n\n<li>$Na^{+}$ (11 protons)</li>\n\n<li>$Mg^{2+}$ (12 protons)</li>\n\n</ul>\n\n<p>Higher proton count correlates with greater effective nuclear charge, leading to a more strongly pulled-in electron cloud, and thus a smaller ionic radius.</p>\n\n<p>Therefore, the decreasing order of ionic size from largest to smallest is:</p>\n\n<p>$\\text{O}^{2-} > \\text{F}^{-} > \\text{Na}^{+} > \\text{Mg}^{2+}$</p>\n\n<p>$O^{2-}$, having the fewest protons among these ions, exhibits the largest ionic size due to a lesser effective nuclear pull on its electron cloud, compared to the other ions with more protons. Conversely, $Mg^{2+}$ is the smallest as it has the highest number of protons exerting the strongest pull on the same number of electrons.</p>",
+  "solution": "<p>To determine the decreasing order of ionic size for the ions $Mg^{2+}$, $O^{2-}$, $Na^{+}$, and $F^{-}$, we need to consider several factors such as nuclear charge, electrons\u2019 configurations, and their positions in the periodic table.</p>\n\n<p>Firstly, when ions have the same electronic configuration (which we can think of as isoelectronic), the nuclear charge and its effective pull on the electrons will determine their sizes. A higher positive charge (more protons in the nucleus) results in a smaller ionic radius because the protons pull the electron cloud more tightly towards the nucleus.</p>\n\n<p>The ions $Mg^{2+}$, $O^{2-}$, $Na^{+}$, and $F^{-}$ are all approximately isoelectronic, having the same number of electrons as the noble gas Ne (10 electrons). Thus, the order of their ionic sizes will mainly depend on their nuclear charge:</p>\n\n<ul>\n\n<li>$O^{2-}$ (8 protons)</li>\n\n<li>$F^{-}$ (9 protons)</li>\n\n<li>$Na^{+}$ (11 protons)</li>\n\n<li>$Mg^{2+}$ (12 protons)</li>\n\n</ul>\n\n<p>Higher proton count correlates with greater effective nuclear charge, leading to a more strongly pulled-in electron cloud, and thus a smaller ionic radius.</p>\n\n<p>Therefore, the decreasing order of ionic size from largest to smallest is:</p>\n\n<p>$\\text{O}^{2-} > \\text{F}^{-} > \\text{Na}^{+} > \\text{Mg}^{2+}$</p>\n\n<p>$O^{2-}$, having the fewest protons among these ions, exhibits the largest ionic size due to a lesser effective nuclear pull on its electron cloud, compared to the other ions with more protons. Conversely, $Mg^{2+}$ is the smallest as it has the highest number of protons exerting the strongest pull on the same number of electrons.</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1004,13 +1004,32 @@
   "unit": "Structure of Atom",
   "topic": "Electronic Configuration and Nodes",
   "topicId": "electronic-configuration-and-nodes",
-  "type": "numerical",
-  "marks": 2.0,
-  "negMarks": 0.0,
+  "type": "mcq",
+  "marks": 4.0,
+  "negMarks": 1.0,
   "difficulty": "easy",
   "content": "Give reasons why the ground state outermost electronic configuration of silicon is:\n<img class=\"question-image\" src=\"img/a3c21c3e59101415.svg\" loading=\"lazy\" alt=\"IIT-JEE 1985 Chemistry - Structure of Atom Question 49 English\">",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "Hund's rule of maximum multiplicity"
+   },
+   {
+    "id": "B",
+    "text": "Pauli's exclusion principle"
+   },
+   {
+    "id": "C",
+    "text": "Aufbau principle"
+   },
+   {
+    "id": "D",
+    "text": "Heisenberg's uncertainty principle"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": "By Hund's rule of maximum multiplicity: the two 3p electrons occupy separate degenerate 3p orbitals with parallel spins (S = 1), which has the lowest energy, not opposite spins (S = 0).",
   "answerSpec": {
    "kind": "text",
@@ -1024,6 +1043,9 @@
   "concept": null,
   "images": [],
   "fillSource": "old-bank-jee-pyq-studio",
-  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)",
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

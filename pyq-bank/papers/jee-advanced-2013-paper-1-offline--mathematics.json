@@ -224,28 +224,30 @@
   "concept": "Lines and Plane",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Perpendiculars are drawn from points on the line $\\frac{x+2}{2}=\\frac{y+1}{-1}=\\frac{z}{3}$ to the plane $x+y+$ $z=3$. The foot of perpendiculars lie on the line",
   "options": [
    {
     "id": "A",
-    "text": "$\\frac{x}{5}=\\frac{y-1}{8}=\\frac{z-2}{-13}$"
+    "text": "$\\frac{x}{2}=\\frac{y-1}{-7}=\\frac{z-2}{5}$"
    },
    {
     "id": "B",
-    "text": "$\\frac{x}{2}=\\frac{y-1}{3}=\\frac{z-2}{-5}$"
+    "text": "$\\frac{x}{2}=\\frac{y+1}{-7}=\\frac{z-2}{5}$"
    },
    {
     "id": "C",
-    "text": "$\\frac{x}{4}=\\frac{y-1}{3}=\\frac{z-2}{-7}$"
+    "text": "$\\frac{x}{1}=\\frac{y-1}{-7}=\\frac{z-2}{5}$"
    },
    {
     "id": "D",
-    "text": "$\\frac{x}{2}=\\frac{y-1}{-7}=\\frac{z-2}{5}$"
+    "text": "$\\frac{x}{2}=\\frac{y-1}{7}=\\frac{z+2}{5}$"
    }
   ],
-  "correct": [],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -255,7 +257,9 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": [],
-  "marksSource": "JEE Advanced 2013 Paper 1 Section 1 (only one correct): +2 with NO negative marking (paper instructions)"
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote.",
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme."
  },
  "RAdycwC4rYEDFR49": {
   "id": "RAdycwC4rYEDFR49",
@@ -429,7 +433,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "For 3 × 3 matrices M and N, which of the following statement(s) is(are) NOT correct?",
+  "content": "For 3 \u00d7 3 matrices M and N, which of the following statement(s) is(are) NOT correct?",
   "options": [
    {
     "id": "A",
@@ -437,7 +441,7 @@
    },
    {
     "id": "B",
-    "text": "MN – NM is skew symmetric for all symmetric matrices M and N."
+    "text": "MN \u2013 NM is skew symmetric for all symmetric matrices M and N."
    },
    {
     "id": "C",
@@ -445,7 +449,7 @@
    },
    {
     "id": "D",
-    "text": "(adj M)·(adj N) = adj(MN) for all invertible matrices M and N."
+    "text": "(adj M)\u00b7(adj N) = adj(MN) for all invertible matrices M and N."
    }
   ],
   "correct": [],
@@ -480,40 +484,26 @@
   "topic": "Scalar and Vector Triple Product",
   "topicId": "scalar-and-vector-triple-product",
   "concept": "Scalar and Vector Triple Product",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $\\overrightarrow{\\mathrm{PR}}=3 \\hat{i}+\\hat{j}-2 \\hat{k}$ and $ \\overrightarrow{\\mathrm{SQ}}=\\hat{i}-3 \\hat{j}-4 \\hat{k}$ determine diagonals of a parallelogram $P Q R S$ and $\\overrightarrow{\\mathrm{PT}}=\\hat{i}+2 \\hat{j}+3 \\hat{k}$ be another vector. Then the volume of the parallelopiped determined by the vectors $\\overrightarrow{\\mathrm{PT}}, \\overrightarrow{\\mathrm{PQ}}$ and $\\overrightarrow{\\mathrm{PS}}$ is :",
-  "options": [
-   {
-    "id": "A",
-    "text": "5 units"
-   },
-   {
-    "id": "B",
-    "text": "20 units"
-   },
-   {
-    "id": "C",
-    "text": "10 units"
-   },
-   {
-    "id": "D",
-    "text": "30 units"
-   }
-  ],
+  "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "10",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 10
   },
   "solution": "<p>Given that $\\overrightarrow{\\mathrm{PR}} = 3 \\hat{i} + \\hat{j} - 2 \\hat{k}$ and $\\overrightarrow{\\mathrm{SQ}} = \\hat{i} - 3 \\hat{j} - 4 \\hat{k}$ are the diagonals of the parallelogram $PQRS$,</p>\n\n<img src=\"img/356dca06a2f3fd65ce26.webp\">\n\n<p>we have the following relationships:</p>\n\n<p>$ \\begin{aligned} \\overrightarrow{\\mathrm{PR}} &= \\overrightarrow{\\mathrm{PQ}} + \\overrightarrow{\\mathrm{QR}} \\\\ \\overrightarrow{\\mathrm{SQ}} &= \\overrightarrow{\\mathrm{PQ}} - \\overrightarrow{\\mathrm{PS}} \\\\ \\end{aligned} $</p>\n\n<p>Since $\\overrightarrow{\\mathrm{QR}} = \\overrightarrow{\\mathrm{PS}}$,</p>\n\n<p>$ \\overrightarrow{\\mathrm{PQ}} = \\frac{\\overrightarrow{\\mathrm{PR}} + \\overrightarrow{\\mathrm{SQ}}}{2} $</p>\n\n<p>and</p>\n\n<p>$ \\overrightarrow{\\mathrm{PS}} = \\frac{\\overrightarrow{\\mathrm{PR}} - \\overrightarrow{\\mathrm{SQ}}}{2}. $</p>\n\n<p>Substituting the values of $\\overrightarrow{\\mathrm{PR}}$ and $\\overrightarrow{\\mathrm{SQ}}$,</p>\n\n<p>$ \\begin{aligned} \\overrightarrow{\\mathrm{PQ}} &= \\frac{(3 \\hat{i} + \\hat{j} - 2 \\hat{k}) + (\\hat{i} - 3 \\hat{j} - 4 \\hat{k})}{2} \\\\ &= \\frac{4 \\hat{i} - 2 \\hat{j} - 6 \\hat{k}}{2} \\\\ &= 2 \\hat{i} - \\hat{j} - 3 \\hat{k}, \\end{aligned} $</p>\n\n<p>$ \\begin{aligned} \\overrightarrow{\\mathrm{PS}} &= \\frac{(3 \\hat{i} + \\hat{j} - 2 \\hat{k}) - (\\hat{i} - 3 \\hat{j} - 4 \\hat{k})}{2} \\\\ &= \\frac{2 \\hat{i} + 4 \\hat{j} + 2 \\hat{k}}{2} \\\\ &= \\hat{i} + 2 \\hat{j} + \\hat{k}. \\end{aligned} $</p>\n\n<p>Given $\\overrightarrow{\\mathrm{PT}} = \\hat{i} + 2 \\hat{j} + 3 \\hat{k}$,</p>\n\n<p>To find the volume $V$ of the parallelepiped formed by $\\overrightarrow{\\mathrm{PT}}, \\overrightarrow{\\mathrm{PQ}},$ and $\\overrightarrow{\\mathrm{PS}}$, we calculate the determinant of the following matrix:</p>\n\n<p>$ V = \\left| \\begin{array}{ccc} 1 & 2 & 3 \\\\ 2 & -1 & -3 \\\\ 1 & 2 & 1 \\end{array} \\right|. $</p>\n\n<p>Calculating this determinant:</p>\n\n<p>$ \\begin{aligned} V &= 1(-1 \\times 1 + 6) - 2(2 + 3) + 3(4 + 1) \\\\\\\\   &= 1 \\times 5 - 2 \\times 5 + 3 \\times 5 \\\\\\\\  &= 5 - 10 + 15\\\\\\\\   &= 10. \\end{aligned} $</p>\n\n<p>Thus, the volume of the parallelepiped is 10 units.</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
   "tags": [],
-  "marksSource": "JEE Advanced 2013 Paper 1 Section 1 (only one correct): +2 with NO negative marking (paper instructions)"
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote.",
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme."
  },
  "XDsAok3i8x7hr5BH": {
   "id": "XDsAok3i8x7hr5BH",

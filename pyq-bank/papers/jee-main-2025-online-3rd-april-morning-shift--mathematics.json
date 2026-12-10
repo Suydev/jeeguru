@@ -555,7 +555,7 @@
    "kind": "exact",
    "value": 183
   },
-  "solution": "<p>Firstly, by this rule, we note:</p>\n\n<p><p>$ P(W_1) = p $</p></p>\n<p><p>$ P(W_2) = 2p $</p></p>\n<p><p>$ P(W_3) = 4p $</p></p>\n<p><p>…</p></p>\n<p><p>$ P(W_n) = 2^{n-1}p $</p></p>\n\n<p>To find the initial probability $ p $, consider the total probability must sum to 1 across all 120 possible words (since $ 5! = 120 $):</p>\n<p>$ \\sum_{n=1}^{120} P(W_n) = 1 $</p>\n<p>This is a geometric series sum where:</p>\n<p>$ p(1 + 2 + 2^2 + \\ldots + 2^{119}) = 1 $</p>\n<p>Since the series sum $ 1 + 2 + 2^2 + \\ldots + 2^{119} $ is equal to $ 2^{120} - 1 $, we have:</p>\n<p>$ p(2^{120} - 1) = 1 \\Rightarrow p = \\frac{1}{2^{120} - 1} $</p>\n<p>Thus, the probability for the $ n $-th word is:</p>\n<p>$ P(W_n) = \\frac{2^{n-1}}{2^{120} - 1} \\quad \\text{(i)} $</p>\n<p>Next, determine the position of \"CDBEA\". Starting from the first letter:</p>\n\n<p><p><strong>Words beginning with 'A':</strong> $ 4! = 24 $</p></p>\n<p><p><strong>Words beginning with 'B':</strong> $ 4! = 24 $</p></p>\n<p><p><strong>Words beginning with 'C':</strong></p></p>\n\n\n<p><p><strong>CA</strong>*: $ 3! = 6 $</p></p>\n<p><p><strong>CB</strong>*: $ 3! = 6 $</p></p>\n<p><p><strong>CDA</strong>$ **: 2! = 2 $</p></p>\n<p><p><strong>CDBA</strong>*: $ 1! = 1 $</p></p>\n\n<p>Summing these, the position of \"CDBEA\" is the 64th word.</p>\n<p>Substitute into equation (i):</p>\n<p>$ P(\\text{CDBEA}) = P(W_{64}) = \\frac{2^{63}}{2^{120} - 1} $</p>\n<p>Given $ P(\\text{CDBEA}) = \\frac{2^\\alpha}{2^\\beta - 1} $, we find:</p>\n\n<p><p>$ \\alpha = 63 $</p></p>\n<p><p>$ \\beta = 120 $</p></p>\n\n<p>Thus, the sum $ \\alpha + \\beta = 63 + 120 = 183 $.</p>",
+  "solution": "<p>Firstly, by this rule, we note:</p>\n\n<p><p>$ P(W_1) = p $</p></p>\n<p><p>$ P(W_2) = 2p $</p></p>\n<p><p>$ P(W_3) = 4p $</p></p>\n<p><p>\u2026</p></p>\n<p><p>$ P(W_n) = 2^{n-1}p $</p></p>\n\n<p>To find the initial probability $ p $, consider the total probability must sum to 1 across all 120 possible words (since $ 5! = 120 $):</p>\n<p>$ \\sum_{n=1}^{120} P(W_n) = 1 $</p>\n<p>This is a geometric series sum where:</p>\n<p>$ p(1 + 2 + 2^2 + \\ldots + 2^{119}) = 1 $</p>\n<p>Since the series sum $ 1 + 2 + 2^2 + \\ldots + 2^{119} $ is equal to $ 2^{120} - 1 $, we have:</p>\n<p>$ p(2^{120} - 1) = 1 \\Rightarrow p = \\frac{1}{2^{120} - 1} $</p>\n<p>Thus, the probability for the $ n $-th word is:</p>\n<p>$ P(W_n) = \\frac{2^{n-1}}{2^{120} - 1} \\quad \\text{(i)} $</p>\n<p>Next, determine the position of \"CDBEA\". Starting from the first letter:</p>\n\n<p><p><strong>Words beginning with 'A':</strong> $ 4! = 24 $</p></p>\n<p><p><strong>Words beginning with 'B':</strong> $ 4! = 24 $</p></p>\n<p><p><strong>Words beginning with 'C':</strong></p></p>\n\n\n<p><p><strong>CA</strong>*: $ 3! = 6 $</p></p>\n<p><p><strong>CB</strong>*: $ 3! = 6 $</p></p>\n<p><p><strong>CDA</strong>$ **: 2! = 2 $</p></p>\n<p><p><strong>CDBA</strong>*: $ 1! = 1 $</p></p>\n\n<p>Summing these, the position of \"CDBEA\" is the 64th word.</p>\n<p>Substitute into equation (i):</p>\n<p>$ P(\\text{CDBEA}) = P(W_{64}) = \\frac{2^{63}}{2^{120} - 1} $</p>\n<p>Given $ P(\\text{CDBEA}) = \\frac{2^\\alpha}{2^\\beta - 1} $, we find:</p>\n\n<p><p>$ \\alpha = 63 $</p></p>\n<p><p>$ \\beta = 120 $</p></p>\n\n<p>Thus, the sum $ \\alpha + \\beta = 63 + 120 = 183 $.</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1073,39 +1073,26 @@
   "topic": "Domain",
   "topicId": "domain",
   "concept": "Domain",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
   "content": "$\\text { If the domain of the function } f(x)=\\log _e\\left(\\frac{2 x-3}{5+4 x}\\right)+\\sin ^{-1}\\left(\\frac{4+3 x}{2-x}\\right) \\text { is }[\\alpha, \\beta) \\text {, then } \\alpha^2+4 \\beta \\text { is equal to }$",
-  "options": [
-   {
-    "id": "A",
-    "text": "4"
-   },
-   {
-    "id": "B",
-    "text": "3"
-   },
-   {
-    "id": "C",
-    "text": "7"
-   },
-   {
-    "id": "D",
-    "text": "5"
-   }
-  ],
+  "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "4",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 4
   },
   "solution": "<p>$\\frac{2 x-3}{4 x+5}>0$</p>\n<p><img src=\"img/ba41e031fd500b1e0652.webp\"></p>\n<p>$\\begin{aligned} & \\therefore \\quad x \\in\\left(-\\infty,-\\frac{5}{4}\\right) \\cup\\left(\\frac{3}{2}, \\infty\\right) ........(i) \\\\ & -1 \\leq \\frac{3 x+4}{2-x} \\leq 1 \\\\ & \\frac{3 x+4}{2-x} \\leq 1 \\\\ & \\Rightarrow \\quad \\frac{3 x+4}{2-x}-1 \\leq 0\\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\frac{3 x+4-2+x}{x-2} \\geq 0 \\\\ & \\Rightarrow \\quad \\frac{4 x+2}{x-2} \\geq 0 \\\\ & \\Rightarrow \\quad x \\in\\left(-\\infty,-\\frac{1}{2}\\right] \\cup(2, \\infty)........(ii)\\end{aligned}$</p>\n<p>$\\begin{aligned} & \\frac{3 x+4}{2-x} \\geq-1 \\\\ \\Rightarrow & \\frac{3 x+4}{2-x}+1 \\geq 0 \\\\ \\Rightarrow & \\frac{3 x+4+2-x}{2-x} \\geq 0 \\\\ \\Rightarrow & \\frac{2 x+6}{x-2} \\leq 0 \\\\ \\therefore & x \\in[-3,2)........(iii) \\end{aligned}$</p>\n<p>Taking intersection of (i), (ii) and (iii)</p>\n<p>$\\begin{aligned} & x \\in\\left[-3,-\\frac{5}{4}\\right) \\\\ & \\alpha=-3, \\beta=-\\frac{5}{4} \\\\ & \\alpha^2+4 \\beta=4 \\end{aligned}$</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "m9fnuqp8": {
   "id": "m9fnuqp8",

@@ -19,30 +19,34 @@
   "topic": "Applications of Complex Numbers in Coordinate Geometry",
   "topicId": "applications-of-complex-numbers-in-coordinate-geometry",
   "concept": "Applications of Complex Numbers in Coordinate Geometry",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>If one of the vertices of the square circumscribing the circle $|z-1|=\\sqrt{2}$ is $(2+\\sqrt{3 i})$. Find the other vertices of square.</p>",
   "options": [
    {
     "id": "A",
-    "text": "$\\left( {1 - 2\\sqrt 3 } \\right) + i,\\left( {1 + \\sqrt 3 } \\right) - i, - \\sqrt 3 i$"
+    "text": "$1-\\sqrt{3}+i$"
    },
    {
     "id": "B",
-    "text": "$\\left( {1 - \\sqrt 3 } \\right) + i,\\left( {2 + \\sqrt 3 } \\right) - i, -  i$"
+    "text": "$-\\sqrt{3}\\,i$"
    },
    {
     "id": "C",
-    "text": "$\\left( {1 - \\sqrt 3 } \\right) + i,\\left( {1 + 2\\sqrt 3 } \\right) - i, - \\sqrt 5 i$"
+    "text": "$1+\\sqrt{3}-i$"
    },
    {
     "id": "D",
-    "text": "$\\left( {1 - \\sqrt 3 } \\right) + i,\\left( {1 + \\sqrt 3 } \\right) - i, - \\sqrt 3 i$"
+    "text": "$1+\\sqrt{3}+i$"
    }
   ],
-  "correct": [],
+  "correct": [
+   "A",
+   "B",
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -51,7 +55,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgf7hq67": {
   "id": "1lgf7hq67",
@@ -75,28 +82,30 @@
   "concept": "Tangent and Normal",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>Circles with radii 3, 4 and 5 touch each other  externally if P is the point of intersection  of tangents to these circles at their points  of contact. Find the distance of P from the  point of contact.</p>",
   "options": [
    {
     "id": "A",
-    "text": "5"
+    "text": "$\\sqrt{5}$ units"
    },
    {
     "id": "B",
-    "text": "$\\sqrt3$"
+    "text": "$5$ units"
    },
    {
     "id": "C",
-    "text": "$\\sqrt5$"
+    "text": "$\\sqrt{3}$ units"
    },
    {
     "id": "D",
-    "text": "3"
+    "text": "$2$ units"
    }
   ],
-  "correct": [],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -105,7 +114,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgfaiwas": {
   "id": "1lgfaiwas",
@@ -127,39 +139,26 @@
   "topic": "Differentiability",
   "topicId": "differentiability",
   "concept": "Differentiability",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>If $f(x-y)=f(x) \\circ g(y)-f(y) \\circ g(x)$ And $g(x-y) =g(x) \\circ g(y)+f(x) \\circ f(y)$ for all $x, y \\in \\mathrm{R}$. If right-hand derivative at $x=0$ exists for $f(x)$, find the derivative of $g(x)$ at $x=0$</p>",
-  "options": [
-   {
-    "id": "A",
-    "text": "0"
-   },
-   {
-    "id": "B",
-    "text": "1"
-   },
-   {
-    "id": "C",
-    "text": "2"
-   },
-   {
-    "id": "D",
-    "text": "3"
-   }
-  ],
+  "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "0",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 0
   },
   "solution": "<p>Here, $\\quad f(x-y)=f(x) \\cdot g(y)-f(y) \\cdot g(x)$</p>\n<p>Put, $\\quad x=y$ then</p>\n<p>$f(0)=f(x) \\cdot g(x)-f(x) \\cdot g(x)=0$ ..... (i)</p>\n<p>Also, $\\quad g(x-y)=g(x) \\cdot g(y)+f(x) \\cdot f(y)$</p>\n<p>Now put $\\quad y=0$ in above, we have</p>\n<p>$g(x)=g(x) \\cdot g(0)+f(x) \\cdot f(0)$</p>\n<p>$=g(x) \\cdot g(0)+0 \\text { using }(\\mathrm{i})$</p>\n<p>$g(x)=g(x) g(0) \\quad \\therefore g(0)=1$</p>\n<p>Again put $\\quad x=y$ in $g(x-y)$, we have</p>\n<p>$g(0)=g^{2}(y)+f^{2}(x)$</p>\n<p>$\\Rightarrow \\quad g^{2}(y)+f^{2}(x)=1$ ...... (ii)</p>\n<p>Since, RHD is exists then </p>\n<p>$\\begin{aligned} \\text { RHD }=f^{\\prime}(0 \\text { th }) & =\\lim _{h \\rightarrow 0} \\frac{f(0+h)-f(0)}{h} \\\\ & =\\lim _{h \\rightarrow 0} \\frac{f(0) \\cdot g(h)-f(-h) \\cdot g(0)}{h} \\\\ & =\\lim _{h \\rightarrow 0} \\frac{-f(-h)}{h} \\\\ & =\\frac{f(0)-f(-h)}{-h}=\\text { L.H.D } \\end{aligned}$</p>\n<p>Hence, $f$ is differentiable at $x=0$</p>\n<p>$f^{2}(x)+g^{2}(x)=1$</p>\n<p>$\\Rightarrow 2 f^{\\prime}(x) \\cdot f(x)+2 g^{\\prime}(x) \\cdot g(x)=0$</p>\n<p>$\\Rightarrow \\quad 2 f(0) \\cdot f^{\\prime}(0)+2 g^{\\prime}(0) \\cdot g(0)=0$</p>\n<p>$\\Rightarrow \\quad 0+2 g^{\\prime}(0) \\cdot 1=0 \\quad \\because f(0)=0$ and $g(0)=1$</p>\n<p>$\\Rightarrow \\quad g^{\\prime}(0)=0$</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgf7dfr4": {
   "id": "1lgf7dfr4",
@@ -235,39 +234,26 @@
   "topic": "Geometric Progression (G.P)",
   "topicId": "geometric-progression-g-p",
   "concept": "Geometric Progression (G.P)",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>If total number of runs scored in $n$ matches is $\\left(\\frac{n+1}{4}\\right)\\left(2^{n+1}-n-2\\right)$ where $n > 1$, and the runs scored in the $k^{\\text {th }}$ match are given by $k .2^{n+1-k}$, where $1 \\leq k \\leq n$. Find, $n$.</p>",
-  "options": [
-   {
-    "id": "A",
-    "text": "5"
-   },
-   {
-    "id": "B",
-    "text": "7"
-   },
-   {
-    "id": "C",
-    "text": "15"
-   },
-   {
-    "id": "D",
-    "text": "1"
-   }
-  ],
+  "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "7",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 7
   },
   "solution": "<p>let $S_{n}$ be the sum of all.</p>\n<p>run scored in $\\mathrm{K}$ - matches.</p>\n<p>i.e., $\\mathrm{S}_{\\mathrm{n}}=\\sum_\\limits{k=1}^{n} k .2^{n+1-k}$</p>\n<p>$\\begin{aligned}& =2^{n+1} \\sum_{k=1}^{n} k \\cdot 2^{-k} \\\\ S_{n} & =2^{n+1}\\left[\\frac{1}{2}+\\frac{2}{2^{2}}+\\frac{3}{2^{3}}+\\ldots . \\cdot \\frac{n}{2^{n}}\\right]\\quad .... \\mathrm{(i)} \\end{aligned}$</p>\n<p>Multiply $S_{n}$ by $\\frac{1}{2}$, we have.</p>\n<p>$\\frac{S_{n}}{2}=2^{n+1}\\left[\\frac{1}{2^{2}}+\\frac{2}{2^{3}}+\\frac{3}{2^{4}}+\\ldots \\ldots+\\frac{n}{2^{n+1}}\\right]$ ..... (ii)</p>\n<p>Subtract (ii) from (i), we have.</p>\n<p>$\\begin{aligned} & \\frac{S_{n}}{2}=2^{n+1}\\left[\\frac{1}{2}+\\frac{1}{2^{2}}+\\frac{1}{2^{3}}+\\ldots .+\\frac{1}{2^{n}}-\\frac{n}{2^{n+1}}\\right] \\\\ &=2^{n+1}\\left[\\frac{\\frac{1}{2}\\left(1-\\frac{1}{2^{n}}\\right)}{\\frac{1}{2}}-\\frac{n}{2^{n+1}}\\right] \\\\ &= 2^{n+1}\\left[\\frac{2^{n}-1}{2^{n}}-\\frac{n}{2^{n+1}}\\right] \\\\ &= {\\left[2^{n+1}-2-n\\right] } \\\\ & \\Rightarrow \\quad S_{n}= 2\\left[2^{n+1}-2-n\\right] \\\\ & \\text { Now, } S_{n}= \\frac{n+1}{4}\\left(2^{n+1}-n-2\\right) \\text { given, } \\\\ & 2({2^{n + 1}} - 2 - n) = {{n + 1} \\over 4}({2^{n + 1}} - n - 2) \\\\ & \\Rightarrow \\quad \\frac{n+1}{4}=2\\end{aligned}$</p>\n<p>$\\Rightarrow \\quad n+1=8\\quad \\Rightarrow n=7$</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgf8qadr": {
   "id": "1lgf8qadr",
@@ -399,28 +385,30 @@
   "concept": "Maxima and Minima",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>If $p(x)$ be a polynomial of degree 3 satisfying $p(-1)=10, p(1)=-6$ and $p(x)$ has maximum at $x=-1$ and $p'(x)$ has minima at $x=1$. Find the distance between the local maximum and local minimum of the curve.</p>",
   "options": [
    {
     "id": "A",
-    "text": "$2\\sqrt{65}$"
-   },
-   {
-    "id": "B",
-    "text": "$\\sqrt{65}$"
-   },
-   {
-    "id": "C",
     "text": "$4\\sqrt{65}$"
    },
    {
+    "id": "B",
+    "text": "$32$"
+   },
+   {
+    "id": "C",
+    "text": "$2\\sqrt{65}$"
+   },
+   {
     "id": "D",
-    "text": "$4\\sqrt{75}$"
+    "text": "$40$"
    }
   ],
-  "correct": [],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -429,7 +417,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgf9v4vx": {
   "id": "1lgf9v4vx",
@@ -507,28 +498,30 @@
   "concept": "Area Bounded Between The Curves",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>If $\\left[\\begin{array}{lll}4 a^{2} & 4 a & 1 \\\\ 4 b^{2} & 4 b & 1 \\\\ 4 c^{2} & 4 c & 1\\end{array}\\right]\\left[\\begin{array}{c}f(-1) \\\\ f(1) \\\\ f(2)\\end{array}\\right]=\\left[\\begin{array}{c}3 a^{2}+3 a \\\\ 3 b^{2}+3 b \\\\ 3 c^{2}+3 c\\end{array}\\right], \\quad f(x)$</p>\n<p>is a quadratic function and its maximum value occurs at a point $\\mathrm{V}$. If A is a point of intersection of $y=f(x)$ with $x$-axis and point B is such that chord AB subtends a right angle at point $\\mathrm{V}$. Find the area enclosed by $f(x)$ and chord AB. </p>",
   "options": [
    {
     "id": "A",
-    "text": "${{125} \\over 3}$"
+    "text": "$\\frac{125}{3}$ sq units"
    },
    {
     "id": "B",
-    "text": "${{125} \\over 7}$"
+    "text": "$\\frac{125}{6}$ sq units"
    },
    {
     "id": "C",
-    "text": "${{25} \\over 3}$"
+    "text": "$\\frac{100}{3}$ sq units"
    },
    {
     "id": "D",
-    "text": "${{23} \\over 6}$"
+    "text": "$\\frac{130}{3}$ sq units"
    }
   ],
-  "correct": [],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -537,7 +530,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgf8cnzt": {
   "id": "1lgf8cnzt",
@@ -561,28 +557,30 @@
   "concept": "Locus",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>The area of the triangle formed by the intersection of a line parallel to X-axis and passing through $(h, k)$ with the lines $y=x$ and $x+y=2$ is $4 h^{2}$. Find the locus of point $P$.</p>",
   "options": [
    {
     "id": "A",
-    "text": "$3x=\\pm~(y-1)$"
+    "text": "$2x=(y-1)$ only"
    },
    {
     "id": "B",
-    "text": "$x=\\pm~3(y-1)$"
+    "text": "$2x=-(y-1)$ only"
    },
    {
     "id": "C",
-    "text": "$2x=\\pm~(y-1)$"
+    "text": "$2x=\\pm(y-1)$"
    },
    {
     "id": "D",
-    "text": "$x=\\pm~5(y-1)$"
+    "text": "$2x=(y-1)^{2}$"
    }
   ],
-  "correct": [],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -591,7 +589,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgfb6wr4": {
   "id": "1lgfb6wr4",
@@ -652,7 +653,7 @@
   "concept": "Mean Value Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>If $\\left|f\\left(x_{1}\\right)-f\\left(x_{2}\\right)\\right| \\leq\\left(x_{1}-x_{2}\\right)^{2}$, for all $x_{1}, x_{2} \\in$ $\\mathbb{R}$. Find the equation of tangent to the curve $y=f(x)$ at the point $(1,2)$.</p>",
   "options": [
@@ -662,18 +663,20 @@
    },
    {
     "id": "B",
-    "text": "$3y-2=0$"
+    "text": "$x-1=0$"
    },
    {
     "id": "C",
-    "text": "$3y-5=0$"
+    "text": "$y=x+1$"
    },
    {
     "id": "D",
-    "text": "$5y-3=0$"
+    "text": "$x+y=3$"
    }
   ],
-  "correct": [],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -682,7 +685,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgf9ojhb": {
   "id": "1lgf9ojhb",

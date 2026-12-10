@@ -21,20 +21,42 @@
   "concept": "Permutation and Combination Based Problem",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "Balls are drawn one-by-one without replacement from a box containing $2$ black, $4$ white and $3$ red balls till all the balls are drawn. Find the probability that the balls drawn are in the order $2$ black, $4$ white and $3$ red.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{1260}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{362880}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{126}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{630}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>The total number of balls in the box is $2+4+3=9$.</p>\n<p>Since all $9$ balls are drawn without replacement, the total number of distinct arrangements of the drawn balls by colour is</p>\n<p>$\\frac{9!}{2!\\times4!\\times3!}=\\frac{362880}{2\\times24\\times6}=1260$</p>\n<p>There is only $1$ arrangement in which the balls appear in the order of $2$ black, followed by $4$ white, and then $3$ red balls.</p>\n<p>Therefore, the probability of obtaining this specific order is</p>\n<p>$P=\\frac{1}{1260}$</p>\n<p>Hence, the required probability is $\\frac{1}{1260}$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "rFlALQ1wVlQf9Ruo": {
   "id": "rFlALQ1wVlQf9Ruo",
@@ -317,20 +339,42 @@
   "concept": "Algebra of Complex Numbers",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "Express ${1 \\over {1 - \\cos \\,\\theta  + 2i\\sin \\theta }}$ in the form x + iy.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{5+3\\cos\\theta}-\\frac{2\\cot(\\theta/2)}{5+3\\cos\\theta}i$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{5+3\\cos\\theta}+\\frac{2\\cot(\\theta/2)}{5+3\\cos\\theta}i$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{5-3\\cos\\theta}-\\frac{2\\cot(\\theta/2)}{5-3\\cos\\theta}i$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{-2\\cot(\\theta/2)}{5+3\\cos\\theta}+\\frac{1}{5+3\\cos\\theta}i$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>The expression is defined for $\\theta\\ne2n\\pi$. Multiplying the numerator and the denominator by the conjugate of the denominator,</p>\n<p>$\\frac{1}{1-\\cos\\theta+2i\\sin\\theta}=\\frac{1-\\cos\\theta-2i\\sin\\theta}{(1-\\cos\\theta)^{2}+4\\sin2\\theta}$</p>\n<p>The denominator is</p>\n<p>$1-2\\cos\\theta+\\cos2\\theta+4(1-\\cos2\\theta)=5-2\\cos\\theta-3\\cos2\\theta=(1-\\cos\\theta)(5+3\\cos\\theta)$</p>\n<p>Therefore</p>\n<p>$x=\\frac{1-\\cos\\theta}{(1-\\cos\\theta)(5+3\\cos\\theta)}=\\frac{1}{5+3\\cos\\theta}$</p>\n<p>$y=\\frac{-2\\sin\\theta}{(1-\\cos\\theta)(5+3\\cos\\theta)}=\\frac{-2}{5+3\\cos\\theta}\\cdot\\frac{2\\sin\\frac{\\theta}{2}\\cos\\frac{\\theta}{2}}{2\\sin2_{2}^{\\theta}}=\\frac{-2\\cot\\frac{\\theta}{2}}{5+3\\cos\\theta}$</p>\n<p>Hence, $\\frac{1}{1-\\cos\\theta+2i\\sin\\theta}=\\frac{1}{5+3\\cos\\theta}+i(\\frac{-2\\cot(\\theta/2)}{5+3\\cos\\theta})$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "k2VGKVwHvajFMJLp": {
   "id": "k2VGKVwHvajFMJLp",
@@ -354,20 +398,42 @@
   "concept": "Cube Roots of Unity",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "If x = a + b, y = a$\\gamma$  + b$\\beta$ and z = a$\\beta$ +b$\\gamma$ where $\\gamma$ and $\\beta$  are the complex cube roots of unity, show that xyz = ${a^3} + {b^3}$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$a^{3}+b^{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$(a+b)^{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$a^{3}-b^{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$(a-b)^{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>The complex cube roots of unity are $\\omega$ and $\\omega^{2}$, where $\\omega^{3}=1$ and $1+\\omega+\\omega^{2}=0$. Take $\\gamma=\\omega$ and $\\beta=\\omega^{2}$ (the other choice only interchanges $y$ and $z$). Then</p>\n<p>$y=a\\omega+b\\omega^{2},z=a\\omega^{2}+b\\omega$</p>\n<p>$yz=a^{2}\\omega^{3}+ab\\omega^{2}+ab\\omega^{4}+b^{2}\\omega^{3}=a^{2}+b^{2}+ab(\\omega^{2}+\\omega)=a^{2}-ab+b^{2}$</p>\n<p>using $\\omega^{3}=1$, $\\omega^{4}=\\omega$ and $\\omega+\\omega^{2}=-1$. Therefore</p>\n<p>$xyz=(a+b)(a^{2}-ab+b^{2})=a^{3}+b^{3}$</p>\n<p>Hence, $xyz=a^{3}+b^{3}$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "gTvOORgS5YyHJ4Lk": {
   "id": "gTvOORgS5YyHJ4Lk",
@@ -428,20 +494,42 @@
   "concept": "Number of Common Tangents and Position of Two Circle",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "Find the equation of the circle whose radius is 5 and which touches the circle ${x^2}\\, + \\,{y^2}\\, - \\,2x\\,\\, - 4y\\, - 20 = 0\\,$ at the point (5, 5).",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2}+y^{2}-18x-16y+120=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2}+y^{2}+18x+16y+120=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}+y^{2}-18x-16y+25=0$"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}+y^{2}-9x-8y+120=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>The given circle has centre $C_{1}(1,2)$ and radius $\\sqrt{1+4+20}=5$. The point $P(5,5)$ lies on it, since $25+25-10-20-20=0$.</p>\n<p>The required circle also has radius $5$ and touches the given circle at $P$, so its centre $C_{2}$ lies on the line $C_{1}P$ at distance $5$ from $P$. As it is not the given circle itself, $C_{2}$ is on the other side of $P$, and $P$ is the mid-point of $C_{1}C_{2}$:</p>\n<p>$C_{2}=(2\\cdot5-1,2\\cdot5-2)=(9,8).$</p>\n<p>The required circle is $(x-9)^{2}+(y-8)^{2}=25$, i.e.</p>\n<p>$x^{2}+y^{2}-18x-16y+81+64-25=0.$</p>\n<p>Hence, the required circle is $x^{2}+y^{2}-18x-16y+120=0$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "Uz7bl8JnqWsFJUNK": {
   "id": "Uz7bl8JnqWsFJUNK",
@@ -465,20 +553,42 @@
   "concept": "Lines and Plane",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "From a point $O$ inside a triangle $ABC,$ perpendiculars $OD$, $OE, OF$ are drawn to the sides $BC, CA, AB$ respectively.  Prove that the perpendiculars from $A, B, C$ to the sides $EF, FD, DE$ are concurrent. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "They are concurrent"
+   },
+   {
+    "id": "B",
+    "text": "They are parallel to each other"
+   },
+   {
+    "id": "C",
+    "text": "They are the sides of a triangle"
+   },
+   {
+    "id": "D",
+    "text": "They are perpendicular to each other"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>Take $O$ as the origin and let $a\u20d7,\\vec{b},c\u20d7,\\vec{d},e\u20d7,\\vec{f}$ be the position vectors of $A,B,C,D,E,F$ respectively.</p>\n<p>Since $D$ lies on $BC$ and $OD\u27c2BC$, the vectors $\\vec{b}-\\vec{d}$ and $c\u20d7-\\vec{d}$, both along $BC$, are perpendicular to $\\vec{d}$. Therefore</p>\n<p>$\\vec{d}\\cdot\\vec{b}=\\vec{d}\\cdot c\u20d7=|\\vec{d}|^{2}.$</p>\n<p>In the same way, from $OE\u27c2CA$ and $OF\u27c2AB$,</p>\n<p>$e\u20d7\\cdot c\u20d7=e\u20d7\\cdot a\u20d7=|e\u20d7|^{2},\\vec{f}\\cdot a\u20d7=\\vec{f}\\cdot\\vec{b}=|\\vec{f}|^{2}.$</p>\n<p>A point with position vector $\u20d7r$ lies on the perpendicular from $A$ to $EF$, from $B$ to $FD$, or from $C$ to $DE$ according as</p>\n<p>$(\u20d7r-a\u20d7)\\cdot(e\u20d7-\\vec{f})=0,(\u20d7r-\\vec{b})\\cdot(\\vec{f}-\\vec{d})=0,(\u20d7r-c\u20d7)\\cdot(\\vec{d}-e\u20d7)=0.$</p>\n<p>For every $\u20d7r$, the sum of the three left-hand sides is</p>\n<p>$\u20d7r\\cdot\\{(e\u20d7-\\vec{f})+(\\vec{f}-\\vec{d})+(\\vec{d}-e\u20d7)\\}-(a\u20d7\\cdot e\u20d7-a\u20d7\\cdot\\vec{f}+\\vec{b}\\cdot\\vec{f}-\\vec{b}\\cdot\\vec{d}+c\u20d7\\cdot\\vec{d}-c\u20d7\\cdot e\u20d7)$</p>\n<p>$=0-(|e\u20d7|^{2}-|\\vec{f}|^{2}+|\\vec{f}|^{2}-|\\vec{d}|^{2}+|\\vec{d}|^{2}-|e\u20d7|^{2})=0.$</p>\n<p>Since $O$ is inside the triangle, it is not on the circumcircle, so the feet $D,E,F$ are not collinear (Simson's theorem) and $EF$ is not parallel to $FD$. Hence the perpendiculars from $A$ to $EF$ and from $B$ to $FD$ meet at a point $P$, with position vector $p\u20d7$. For $\u20d7r=p\u20d7$ the first two expressions vanish, so by the identity above the third also vanishes, i.e. $P$ lies on the perpendicular from $C$ to $DE$.</p>\n<p>Hence, the perpendiculars from $A,B,C$ to $EF,FD,DE$ respectively are concurrent.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "14ja0Dz6vJ2IA560": {
   "id": "14ja0Dz6vJ2IA560",
@@ -502,20 +612,42 @@
   "concept": "Area of Triangle",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "A triangle $ABC$ has sides $AB=AC=5$ cm and $BC=6$ cm Triangle $A'B'C'$ is the reflection of the triangle $ABC$ in a line parallel to $AB$ placed at a distance $2$ cm from $AB$, outside the triangle $ABC$. Triangle $A''B''C''$ is the reflection of the triangle $A'B'C'$ in a line parallel to $BC$ placed at a distance of $2$ cm from $B'C'$ outside the triangle $A'B'C'$. Find the distance between $A$ and $A''$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$8\\sqrt{\\frac{17}{5}}$ cm"
+   },
+   {
+    "id": "B",
+    "text": "$4\\sqrt{\\frac{17}{5}}$ cm"
+   },
+   {
+    "id": "C",
+    "text": "$8\\sqrt{\\frac{17}{3}}$ cm"
+   },
+   {
+    "id": "D",
+    "text": "$16\\sqrt{\\frac{17}{5}}$ cm"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>Let $M$ be the mid-point of $BC$. Since $AB=AC$, $AM\u27c2BC$ and $AM=\\sqrt{5^{2}-3^{2}}=4$ cm. Take $M$ as origin and $BC$ along the $x$-axis, so that $B(-3,0)$, $C(3,0)$ and $A(0,4)$.</p>\n<p>The line $AB$ is $4x-3y+12=0$. At $C$ the expression $4x-3y+12$ equals $24>0$, so the triangle lies on the side where it is positive. The first mirror is parallel to $AB$ at distance $2$ on the other side:</p>\n<p>$4x-3y+12=-10\\Rightarrow4x-3y+22=0$</p>\n<p>The image of $(x_{1},y_{1})$ in the line $ax+by+c=0$ is given by $\\frac{x-x_{1}}{a}=\\frac{y-y_{1}}{b}=-\\frac{2(ax_{1}+by_{1}+c)}{a^{2}+b^{2}}$.</p>\n<p>For $A(0,4)$: $\\frac{x}{4}=\\frac{y-4}{-3}=-\\frac{2\\cdot10}{25}=-\\frac{4}{5}$, so $A'=(-\\frac{16}{5},\\frac{32}{5})$.</p>\n<p>For $M(0,0)$: $\\frac{x}{4}=\\frac{y}{-3}=-\\frac{2\\cdot22}{25}=-\\frac{44}{25}$, so $M'=(-\\frac{176}{25},\\frac{132}{25})$.</p>\n<p>Reflection preserves lengths and angles, so $M^{'}$ is the mid-point of $B^{'}C^{'}$, $A^{'}M^{'}\u27c2B^{'}C^{'}$ and $A^{'}M^{'}=4$.</p>\n<p>The second mirror is parallel to $B^{'}C^{'}$ at distance $2$ from it, on the side away from $A^{'}$. It is therefore perpendicular to $A^{'}M^{'}$ at distance $4+2=6$ from $A^{'}$, and the image $A''$ of $A^{'}$ lies on $A^{'}M^{'}$ produced with $A^{'}A^{''}=12=3A^{'}M^{'}$. Hence</p>\n<p>$A''=A'+3(M'-A')=(-\\frac{80}{25},\\frac{160}{25})+3(-\\frac{96}{25},-\\frac{28}{25})=(-\\frac{368}{25},\\frac{76}{25})$</p>\n<p>With $A=(0,\\frac{100}{25})$,</p>\n<p>$(AA'')2=(\\frac{368}{25})2+(\\frac{24}{25})2=\\frac{135424+576}{625}=\\frac{136000}{625}=\\frac{1088}{5}=\\frac{64\\times17}{5}$</p>\n<p>so $AA^{''}=8\\sqrt{}\\frac{17}{5}$ cm.</p>\n<p>Hence, the required distance is $8\\sqrt{}\\frac{17}{5}$ cm.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "z4bbHjVDe7scQUy7": {
   "id": "z4bbHjVDe7scQUy7",
@@ -576,20 +708,42 @@
   "concept": "Area of Triangle and Condition of Collinearity",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "The area of a triangle is $5$. Two of its vertices are $A\\left( {2,1} \\right)$ and $B\\left( {3, - 2} \\right)$. The third vertex $C$ lies on $y = x + 3$. Find $C$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left(-\\frac{3}{2},\\frac{3}{2}\\right)$ or $\\left(\\frac{7}{2},\\frac{13}{2}\\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left(-\\frac{3}{2},\\frac{3}{2}\\right)$ only"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(\\frac{7}{2},\\frac{13}{2}\\right)$ only"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(\\frac{3}{2},-\\frac{3}{2}\\right)$ or $\\left(\\frac{7}{2},\\frac{13}{2}\\right)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>Since $C$ lies on $y=x+3$, let $C=(t,t+3)$. The area of the triangle with vertices $A(2,1)$, $B(3,-2)$, $C(t,t+3)$ is</p>\n<p>$\\Delta=\\frac{1}{2}|2(-2-t-3)+3(t+3-1)+t(1+2)|=\\frac{1}{2}|-10-2t+3t+6+3t|=\\frac{1}{2}|4t-4|=2|t-1|.$</p>\n<p>Given $\\Delta=5$: $2|t-1|=5$, so $t-1=\\pm\\frac{5}{2}$, i.e. $t=\\frac{7}{2}$ or $t=-\\frac{3}{2}$.</p>\n<p>For $t=\\frac{7}{2}$, $C=(\\frac{7}{2},\\frac{13}{2})$; for $t=-\\frac{3}{2}$, $C=(-\\frac{3}{2},\\frac{3}{2})$.</p>\n<p>Hence, $C=(-\\frac{3}{2},\\frac{3}{2})$ or $C=(\\frac{7}{2},\\frac{13}{2})$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "dkTX8hX1MgBklTIt": {
   "id": "dkTX8hX1MgBklTIt",
@@ -613,20 +767,42 @@
   "concept": "Methods of Differentiation",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "Find the derivative of $\\sin \\left( {{x^2} + 1} \\right)$ with respect to $x$ first principle.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$2x\\cos(x^{2}+1)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\cos(x^{2}+1)$"
+   },
+   {
+    "id": "C",
+    "text": "$2x\\sin(x^{2}+1)$"
+   },
+   {
+    "id": "D",
+    "text": "$-2x\\cos(x^{2}+1)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>Let $f(x)=\\sin(x^{2}+1)$. By the first principle,</p>\n<p>$f'(x)=limh\\rightarrow0\\frac{\\sin((x+h)^{2}+1)-\\sin(x^{2}+1)}{h}.$</p>\n<p>Using $\\sin C-\\sin D=2\\cos\\frac{C+D}{2}\\sin\\frac{C-D}{2}$ and $(x+h)^{2}-x^{2}=h(2x+h)$,</p>\n<p>$f'(x)=limh\\rightarrow0\\frac{2\\cos(x^{2}+1+xh+\\frac{h2}{2})\\sin\\frac{h(2x+h)}{2}}{h}$</p>\n<p>$=\\lim h_{\\rightarrow0}2\\cos(x^{2}+1+xh+\\frac{h^{2}}{2})\\cdot\\frac{sin\\frac{h(2x+h)}{2}}{h(2x2+h)}\\cdot\\frac{2x+h}{2}=2\\cos(x^{2}+1)\\cdot1\\cdot x.$</p>\n<p>Hence, the derivative of $\\sin(x^{2}+1)$ is $2x\\cos(x^{2}+1)$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "n0BZ7cO1vXV7IsB0": {
   "id": "n0BZ7cO1vXV7IsB0",
@@ -687,20 +863,42 @@
   "concept": "Various Forms of Straight Line",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "One side of rectangle lies along the line $4x + 7y + 5 = 0.$ Two of its vertices are $(-3, 1)$ and $(1, 1).$ Find the equations of the other three sides.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$4x+7y-11=0$, $7x-4y-3=0$, $7x-4y+25=0$"
+   },
+   {
+    "id": "B",
+    "text": "$4x+7y+11=0$, $7x-4y-3=0$, $7x-4y+25=0$"
+   },
+   {
+    "id": "C",
+    "text": "$4x+7y-11=0$, $7x-4y+3=0$, $7x-4y+25=0$"
+   },
+   {
+    "id": "D",
+    "text": "$4x+7y-11=0$, $7x-4y-3=0$, $7x-4y-25=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "<p>Let $P(-3,1)$ and $Q(1,1)$. Since $4(-3)+7(1)+5=0$, the vertex $P$ lies on the given side $4x+7y+5=0$, while $Q$ does not, as $4+7+5=16\\ne0$.</p>\n<p>The other side through $P$ is perpendicular to $4x+7y+5=0$, so it has the form $7x-4y+k=0$. Since it passes through $P$, $-21-4+k=0$, so $k=25$. This side is</p>\n<p>$7x-4y+25=0.$</p>\n<p>$Q$ does not lie on this side either, as $7-4+25=28\\ne0$. So $Q$ is not adjacent to $P$. It is the vertex opposite to $P$, and the remaining two sides pass through $Q$.</p>\n<p>The side through $Q$ parallel to $4x+7y+5=0$ is $4x+7y+k=0$ with $4+7+k=0$, i.e. $k=-11$:</p>\n<p>$4x+7y-11=0.$</p>\n<p>The side through $Q$ perpendicular to it is $7x-4y+k=0$ with $7-4+k=0$, i.e. $k=-3$:</p>\n<p>$7x-4y-3=0.$</p>\n<p>Hence, the other three sides are $4x+7y-11=0$, $7x-4y-3=0$ and $7x-4y+25=0$.</p></div>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "5MTGdumTlOtHNO7s": {
   "id": "5MTGdumTlOtHNO7s",
