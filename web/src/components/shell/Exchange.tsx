@@ -16,7 +16,10 @@ import { ThinkingOrb } from 'thinking-orbs'
 import { Button } from '@/components/ui/button'
 import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
 import { CitationCapsules } from '@/components/shell/CitationCapsules'
-import { QuestionHeader } from '@/components/shell/QuestionHeader'
+import {
+  QuestionHeader,
+  matchListPreview,
+} from '@/components/shell/QuestionHeader'
 import { QuestionText } from '@/components/question/QuestionText'
 import { AnswerBody } from '@/lib/AnswerMarkdown'
 import {
@@ -415,9 +418,11 @@ export function ExchangeView({
           <div className="mx-auto flex h-10 w-full max-w-[860px] items-center gap-3 px-4 sm:px-6">
             <div className="min-w-0 flex-1 text-ui font-medium text-ink-2">
               {/* Same renderer as the full question header — printing the
-                  raw text here showed the student unrendered LaTeX. */}
+                  raw text here showed the student unrendered LaTeX. A
+                  match-list question shows its lead-in, exactly as the
+                  collapsed header does, never the interleaved lists. */}
               <QuestionText
-                text={data.question}
+                text={matchListPreview(data.question) ?? data.question}
                 className="line-clamp-1 [&_p]:inline"
               />
             </div>
