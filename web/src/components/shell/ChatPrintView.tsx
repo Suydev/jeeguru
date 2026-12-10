@@ -386,7 +386,7 @@ export function ChatPrintView({
 
   return createPortal(
     <div ref={rootRef} className="chat-print-root" aria-hidden="true">
-      <div className="mx-auto w-full max-w-[860px]">
+      <div className="w-full">
         <h1 className="font-serif text-question font-semibold">{job.title}</h1>
         <p className="mt-1 text-meta text-ink-2">
           {job.exchanges.length}{' '}

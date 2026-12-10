@@ -1056,31 +1056,161 @@ html.lg-refract .glass-shape-bar {
 /* ————— chat PDF export (Past Chats → Download as PDF) —————
    ChatPrintView re-renders the chat with the app's own components into a
    print-only root at body level; the browser's Save as PDF is the file.
-   These rules run only while an export is in flight (body.chat-printing):
-   everything else on the page is hidden, the theme canvas paints every
-   printed page, colours print exactly as on screen, and page breaks never
-   fall inside a display equation, table, figure, code block or card. */
+   These rules run only while an export is in flight (body.chat-printing).
+
+   Print treatment (fixed 2026-12-10, Suyash's broken export): the sheet
+   is ALWAYS dark ink on white paper, whatever theme the app is in. The
+   previous rules printed the theme canvas (dark) with the theme text
+   (white) and relied on the browser painting that background — but
+   Chrome's print dialog drops backgrounds unless "Background graphics"
+   is on, and the exact-colour rule covered only the root's children, so
+   the answer printed white-on-white while the cards (children, exact)
+   painted dark. A student's printout is the use case: re-declare the
+   whole token ladder light on the print root, so every component class
+   resolves to paper colours and nothing depends on a painted backdrop.
+   The shell is also reset (height/overflow/width): the app viewport
+   must not push a blank first page into the file or clip the sheet to
+   a screen width — the same export lost its first page and its footer
+   counted a page the file did not contain. */
 .chat-print-root {
   display: none;
 }
 
 @media print {
+  html,
   body.chat-printing {
-    background: var(--bg-0);
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  /* Premium wallpaper layers never print. */
+  body.chat-printing::before,
+  body.chat-printing::after {
+    display: none !important;
   }
   body.chat-printing > *:not(.chat-print-root) {
     display: none !important;
   }
   body.chat-printing .chat-print-root {
     display: block;
-    background: var(--bg-0);
-    color: var(--text-1);
+    width: 100%;
+    background: #ffffff;
+    color: #1c1a17;
+    color-scheme: light;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    /* the light ladder, re-declared for paper (mirrors .light) */
+    --bg-0: #ffffff;
+    --bg-1: #f7f3ea;
+    --bg-2: #efe8da;
+    --bg-3: #e7ddcb;
+    --text-1: #1c1a17;
+    --text-2: #4a4438;
+    --text-3: #5c5546;
+    --text-disabled: #8a8271;
+    --border: rgba(34, 29, 20, 0.22);
+    --border-strong: rgba(34, 29, 20, 0.38);
+    --border-interactive: #8a8172;
+    --highlight: #7a5c0e;
+    --highlight-hover: #86691a;
+    --on-highlight: #ffffff;
+    --citation: #1d5fb8;
+    --success-text: #17663a;
+    --success-solid: #277145;
+    --error-text: #a82c2c;
+    --error-solid: #b33838;
+    /* shadcn + @theme colour vars are declared on :root against the app
+       theme; restate them here so utilities resolve to paper colours. */
+    --background: #ffffff;
+    --foreground: #1c1a17;
+    --card: #f7f3ea;
+    --card-foreground: #1c1a17;
+    --popover: #ffffff;
+    --popover-foreground: #1c1a17;
+    --primary: #7a5c0e;
+    --primary-foreground: #ffffff;
+    --secondary: #efe8da;
+    --secondary-foreground: #1c1a17;
+    --muted: #efe8da;
+    --muted-foreground: #4a4438;
+    --accent: #efe8da;
+    --accent-foreground: #1c1a17;
+    --destructive: #b33838;
+    --input: #8a8172;
+    --ring: #7a5c0e;
+    --color-background: #ffffff;
+    --color-foreground: #1c1a17;
+    --color-card: #f7f3ea;
+    --color-card-foreground: #1c1a17;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #1c1a17;
+    --color-primary: #7a5c0e;
+    --color-primary-foreground: #ffffff;
+    --color-secondary: #efe8da;
+    --color-secondary-foreground: #1c1a17;
+    --color-muted: #efe8da;
+    --color-muted-foreground: #4a4438;
+    --color-accent: #efe8da;
+    --color-accent-foreground: #1c1a17;
+    --color-destructive: #b33838;
+    --color-border: rgba(34, 29, 20, 0.22);
+    --color-input: #8a8172;
+    --color-ring: #7a5c0e;
+    --color-panel: #f7f3ea;
+    --color-raised: #ffffff;
+    --color-overlay: #ffffff;
+    --color-ink-2: #4a4438;
+    --color-ink-3: #5c5546;
+    --color-ink-disabled: #8a8271;
+    --color-border-strong: rgba(34, 29, 20, 0.38);
+    --color-border-interactive: #8a8172;
+    --color-highlight: #7a5c0e;
+    --color-highlight-hover: #86691a;
+    --color-on-highlight: #ffffff;
+    --color-citation: #1d5fb8;
+    --color-success: #17663a;
+    --color-success-solid: #277145;
+    --color-error: #a82c2c;
+    --color-error-solid: #b33838;
+  }
+  /* The sheet is the page: no screen-width column inside the margins. */
+  .chat-print-root > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
   }
   .chat-print-root *,
   .chat-print-root *::before,
   .chat-print-root *::after {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  /* Inline maths sits ON the line in print. On screen .tex-inline is an
+     inline-block scroll box (overflow-x: auto), whose baseline is its
+     bottom edge — every formula rides above the text line. Paper has no
+     scrolling: render inline, fully visible, baseline-aligned. */
+  .chat-print-root .tex-inline,
+  .chat-print-root .tex-inline-wide {
+    display: inline;
+    overflow: visible;
+    max-width: none;
+    vertical-align: baseline;
+  }
+  .chat-print-root .md .katex,
+  .chat-print-root [data-question-text] .katex {
+    font-size: 1.05em;
+  }
+  .chat-print-root .katex-display {
+    overflow: visible;
+  }
+  .chat-print-root a {
+    color: inherit;
+    text-decoration: none;
   }
   .chat-print-root .katex-display,
   .chat-print-root figure,
@@ -1120,7 +1250,7 @@ html.lg-refract .glass-shape-bar {
     content: 'jeerag · page ' counter(page) ' of ' counter(pages);
     font-family: 'Inter Variable', 'Inter', sans-serif;
     font-size: 8.5pt;
-    color: #7d8590;
+    color: #6e675a;
   }
 }
 
