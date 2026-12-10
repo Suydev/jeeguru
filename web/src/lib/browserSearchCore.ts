@@ -19,6 +19,8 @@ export interface PassageHit {
   lexical_strategy?: string
   rrf_score?: number
   semantic_score?: number
+  /** GuruRank model score, set only when the on-device rerank ran. */
+  gururank_score?: number
 }
 
 const TOKEN_RE = /[A-Za-z0-9_\-\u0080-\u024F]+(?:\.\d+)?/g

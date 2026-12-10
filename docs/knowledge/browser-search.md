@@ -34,6 +34,45 @@ server search unchanged. Kill switch:
 still fetch one chapter piece at a time — no bulk fill; only the
 search index (the map) lives on device.
 
+## GuruRank (on-device rerank, landed dark)
+After hybrid search picks its top 20 notes passages, a small model
+(Tiny, int8 ~4.5 MB) running in the student's browser re-reads those
+20 against the question and nudges their order — student search and
+teacher `search_notes` both. Measured 2026-12-11 (118 questions,
+pool 20): Hit@5 57/118, MRR@10 0.341 vs hybrid-alone 49/118, 0.246.
+Fusion is exactly the measured one: z-normalised model score +
+0.5 * 60/(60 + hybrid rank); passage = topic + text[:1000]; pair cap
+192 tokens. Bank search is untouched.
+- Lazy: pieces (`gururank-model`, `gururank-tokenizer`,
+  `gururank-ort-wasm` ~14.8 MB raw engine) download in idle time
+  after the first successful notes search, through the resumable
+  sha256-checked downloader, Cache Storage pinned, content-addressed
+  `idx/gururank/<sha16>/` outside the generation folder. Separate
+  worker, onnxruntime-web pinned exact, WASM single-thread, lazy
+  chunk excluded from the PWA precache — first view pays zero.
+- Fallback is silent and total: not downloaded, data-saver/2G/weak
+  device, slow warm-up, 800 ms budget missed, worker error — all
+  return today's hybrid order. Two slow strikes (or one hard error)
+  disable it for the session. The wider pool is fetched only when
+  the model is ready, so off-state search is byte-identical to today.
+- Kill switches: `localStorage 'jeeguru:gururank' = 'off'`, the
+  existing `'jeeguru:browser-data' = 'off'`, or publishing a manifest
+  without the pieces (no app deploy needed).
+- Publish step (not yet done — feature is dark until then): export
+  with `python -m jeeguru.browser_export --gururank-dir <dir with
+  model_quantized.onnx + tokenizer.json>` (engine .wasm is copied
+  from the pinned `web/node_modules/onnxruntime-web`), publish the
+  payload to the data-site as usual, then verify on a real device:
+  student + teacher search, each kill switch, airplane-mode cached
+  run, slow-device fallback. Rollback = republish manifest without
+  the pieces.
+Files: `web/src/lib/gururankCore.ts` (pure fusion/tokenizer/gate),
+`gururank.ts` (download/switches/budget), `gururankWorker.ts`
+(model), `web/tests/gururank_test.ts`, `web/tests/gururank_smoke.mjs`
+(real-model smoke). `method` becomes `browser_hybrid+gururank` when
+the rerank ran (diagnostics only); `gururank_score` rides the
+evidence sanitiser in `jeeguru/webapp.py`.
+
 ## Files
 `web/src/lib/browserSearchCore.ts` (pure ranking rules),
 `web/src/lib/searchWorker.ts` (WASM SQL + LSA),

@@ -31,6 +31,11 @@ runs inside index.yml after the notes/bank builds and writes, under
                                         (the map drills filter/count over;
                                         bodies stay in bank/ pieces)
   sheets/<subject>/<chapter>.<hash8>.json.gz concept_sheet.build() outputs
+  idx/gururank/<sha16>/<file>           OPTIONAL GuruRank pieces
+                                        (model/tokenizer/ORT engine),
+                                        content-addressed OUTSIDE the
+                                        generation folder; only with
+                                        --gururank-dir (see below)
   dia/<slug>/<name>.<hash8>.<ext>       notes diagrams, WebP-converted
                                         (PNG kept where WebP is not
                                         smaller; the choice is recorded
@@ -123,6 +128,25 @@ def main() -> None:
                          "(default: the package's repo root)")
     ap.add_argument("--out", default="browser-payload",
                     help="output directory (default: browser-payload)")
+    ap.add_argument("--gururank-dir", default=os.environ.get("JEEGURU_GURURANK_DIR"),
+                    help="directory holding the GuruRank Tiny model "
+                         "(model_quantized.onnx + tokenizer.json). When "
+                         "given, the model, tokenizer and the pinned "
+                         "onnxruntime-web engine .wasm are registered as "
+                         "manifest pieces (gururank-model / "
+                         "gururank-tokenizer / gururank-ort-wasm) under "
+                         "content-addressed idx/gururank/<sha16>/ paths. "
+                         "When absent, no pieces are published and the "
+                         "app's GuruRank stays off (the publish-side "
+                         "kill switch).")
+    ap.add_argument("--gururank-ort-wasm", default=None,
+                    help="path to ort-wasm-simd-threaded.wasm from the "
+                         "pinned onnxruntime-web in web/node_modules "
+                         "(default: <repo>/web/node_modules/onnxruntime-web/"
+                         "dist/ort-wasm-simd-threaded.wasm). Must match "
+                         "the exact version pinned in web/package.json — "
+                         "the manifest sha256 catches drift, and a "
+                         "mismatch fails sessions on students' devices.")
     ap.add_argument("--allow-missing-dia", action="store_true",
                     help="warn instead of failing when a diagrams-table "
                          "row has no file under data/ (partial local "
@@ -487,6 +511,37 @@ def main() -> None:
                                       separators=(",", ":"), sort_keys=True).encode())
     register("dia-index", dia_path,
              "diagram image index: notes-diagram path -> published dia/ URL")
+
+    # ------------------------------------------------------------------
+    # GuruRank pieces (optional): the on-device rerank model. Paths are
+    # CONTENT-ADDRESSED and live OUTSIDE idx/g-<gen>/: under the
+    # generation folder every data publish would change their URLs and
+    # every student would re-download ~20 MB for an unchanged model.
+    # Same sha = same URL = cache hit across generations. Absent
+    # --gururank-dir = no pieces = feature off in the app.
+    # ------------------------------------------------------------------
+    if args.gururank_dir:
+        gdir = Path(args.gururank_dir)
+        ort_wasm = (Path(args.gururank_ort_wasm) if args.gururank_ort_wasm
+                    else repo / "web" / "node_modules" / "onnxruntime-web"
+                    / "dist" / "ort-wasm-simd-threaded.wasm")
+        gururank_files = (
+            ("gururank-model", gdir / "model_quantized.onnx",
+             "model_quantized.onnx", "GuruRank Tiny int8 rerank model"),
+            ("gururank-tokenizer", gdir / "tokenizer.json",
+             "tokenizer.json", "GuruRank WordPiece tokenizer"),
+            ("gururank-ort-wasm", ort_wasm,
+             "ort-wasm-simd-threaded.wasm",
+             "onnxruntime-web engine (pinned version, web/package.json)"),
+        )
+        for piece_id, src_file, filename, covers in gururank_files:
+            if not src_file.is_file():
+                print(f"EXPORT FAILED: GuruRank piece {piece_id} missing: "
+                      f"{src_file}")
+                sys.exit(1)
+            data = src_file.read_bytes()
+            rel = f"idx/gururank/{sha256(data)[:16]}/{filename}"
+            register(piece_id, write_piece(rel, data), covers)
 
     # ------------------------------------------------------------------
     # manifest

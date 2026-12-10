@@ -64,6 +64,12 @@ Added 2026-12-10.
 - **Student moment:** Asks a doubt; the right notes page is found
   instantly on their own phone, even on weak internet, because the
   judging happened on device. Invisible — it just feels fast and right.
+- **Status 2026-12-11:** GuruRank Tiny V1 measured (pool-20 rerank:
+  Hit@5 57/118 vs hybrid 49/118) and integrated behind kill
+  switches, landed dark — pieces not yet published to the data-site,
+  so students still get hybrid order. Publish + real-device proof
+  remain; see docs/knowledge/browser-search.md. Own-trained model
+  and embedding/meaning-search remain future work.
 - **Rough shape:** Lazy download after first paint, cached on device,
   versioned like index pieces; WASM/WebGPU inference; fallback to
   keyword search on weak devices; measured against current retrieval

@@ -101,8 +101,12 @@ async function cachePut(url: string, res: Response): Promise<void> {
     await cache.put(url, res)
     const keys = await cache.keys()
     // Simple bound (design cap 500 MB): drop oldest pieces past the cap.
-    for (let i = 0; i < keys.length - MAX_CACHED_PIECES; i++) {
-      await cache.delete(keys[i])
+    // GuruRank pieces (model + engine, ~20 MB, downloaded once in idle
+    // time) are pinned: evicting them for chapter pieces would silently
+    // re-download them later. Only 3 pieces, bounded.
+    const evictable = keys.filter((k) => !k.url.includes('/gururank/'))
+    for (let i = 0; i < evictable.length - MAX_CACHED_PIECES; i++) {
+      await cache.delete(evictable[i])
     }
   } catch {
     // cache is an optimisation; failure is silent
@@ -695,6 +699,30 @@ async function downloadPieceResumable(
     onBytes(piece.bytes || blob.size)
     return
   }
+}
+
+/**
+ * Bytes of one manifest piece through the resumable, checksum-
+ * verified path: a cached copy counts only if size + sha256 match
+ * the manifest, a half download resumes with a Range request, a
+ * corrupt piece is dropped and refetched once. Throws if the piece
+ * is not in the manifest (GuruRank treats that as "feature off" —
+ * publishing a manifest without its pieces is its kill switch).
+ * Big one-time pieces (the GuruRank model + engine) must ride this
+ * path, not the plain fetchPieceBytes above.
+ */
+export async function fetchPieceBytesResumable(
+  id: string,
+): Promise<Uint8Array> {
+  if (!browserDataEnabled()) throw new Error('browser data off')
+  const manifest = await loadManifest()
+  const piece = manifest.pieces.find((p) => p.id === id)
+  if (!piece) throw new Error(`browser data piece missing: ${id}`)
+  if (!(await verifiedCached(piece))) {
+    await downloadPieceResumable(piece, () => undefined)
+  }
+  const res = await fetchData(piece.url)
+  return new Uint8Array(await res.arrayBuffer())
 }
 
 /**

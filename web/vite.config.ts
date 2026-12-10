@@ -65,7 +65,19 @@ export default defineConfig({
         // Runtime-fetched only: MathJax components (/vendor) and the QIS
         // player's guides/fonts (/qis) load on demand when a walk opens;
         // precaching them would tax every first view for a rare surface.
-        globIgnores: ['vendor/**', 'qis/**'],
+        // GuruRank (on-device rerank model): its worker chunk, the
+        // onnxruntime-web JS and the engine glue are lazy-only —
+        // precaching them would tax every first view for a feature
+        // that downloads its model+engine separately, in idle time,
+        // only for students who search. The .wasm engine itself is
+        // a data-site piece, never in dist (extern-wasm build).
+        globIgnores: [
+          'vendor/**',
+          'qis/**',
+          '**/*gururank*',
+          '**/ort.*',
+          '**/ort-*',
+        ],
         navigateFallback: '/index.html',
         // The privacy page is a real static file (Google's consent
         // screen links to it); never let the app shell swallow it.
@@ -74,6 +86,11 @@ export default defineConfig({
     }),
   ],
   resolve: {
+    // onnxruntime-web extern-wasm build: JS only, the .wasm engine
+    // arrives as a data-site piece (lib/gururank.ts), so no engine
+    // bytes ride the Vercel bundle. The condition name is unique to
+    // that package; nothing else resolves differently because of it.
+    conditions: ['onnxruntime-web-use-extern-wasm'],
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },

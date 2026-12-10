@@ -22,6 +22,8 @@ import {
   type PassageHit,
 } from './browserSearchCore'
 import type { BankHit } from './searchWorker'
+import { guruRankReady, maybeRerank, scheduleGuruRank } from './gururank'
+import { GURURANK_POOL } from './gururankCore'
 
 export type { PassageHit }
 
@@ -137,12 +139,25 @@ export async function browserNotesSearch(
   signal?: AbortSignal,
 ): Promise<{ passages: PassageHit[]; diagrams: BrowserDiagram[]; method: string }> {
   await ensureIndex('notes', signal)
-  const passages = await rpc<PassageHit[]>('notes', [question, k, kind])
+  // GuruRank: only when the model is already downloaded, warmed and
+  // fast on this device do we fetch the wider pool of 20 it was
+  // measured on, let it re-order, and slice to k. Otherwise this is
+  // exactly today's search (same k, same order) — and the first
+  // successful search starts GuruRank's idle-time download.
+  const poolK = guruRankReady() ? Math.max(GURURANK_POOL, k) : k
+  const pool = await rpc<PassageHit[]>('notes', [question, poolK, kind])
+  scheduleGuruRank()
+  const { hits, reranked } = await maybeRerank(question, pool)
+  const passages = hits.slice(0, k)
   const diagrams = await resolveDiagramUrls(
     await rpc<BrowserDiagram[]>('diagrams', [passages, k]),
     signal,
   )
-  return { passages, diagrams, method: 'browser_hybrid' }
+  return {
+    passages,
+    diagrams,
+    method: reranked ? 'browser_hybrid+gururank' : 'browser_hybrid',
+  }
 }
 
 /** Teacher search_notes: advanced "direct" in the browser. */
@@ -303,7 +318,21 @@ export async function runSearchTools(
     const query = String(args.query ?? args.question ?? '')
     const k = Math.max(1, Math.min(12, Number(args.k) || 5))
     if (req.tool === 'search_notes' && query) {
-      const out = await browserNotesDirect(query, Math.min(48, Math.max(k, 5)), signal)
+      // Same GuruRank shape as student search: pool of 20 only when
+      // the model is ready, rerank inside the 800 ms budget, slice
+      // to what was asked; otherwise exactly today's direct search.
+      // (notesDirect puts phrase-anchor hits first; the fusion's
+      // hybrid-rank term tempers demotion, and any failure keeps
+      // today's order untouched.)
+      const want = Math.min(48, Math.max(k, 5))
+      const out = await browserNotesDirect(
+        query,
+        guruRankReady() ? Math.max(GURURANK_POOL, want) : want,
+        signal,
+      )
+      scheduleGuruRank()
+      const { hits } = await maybeRerank(query, out.passages)
+      out.passages = hits.slice(0, want)
       addPassages(out.passages)
       diagrams.push(...out.diagrams)
     } else if (req.tool === 'search_pyq_bank') {

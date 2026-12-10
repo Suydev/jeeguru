@@ -862,7 +862,8 @@ def _sanitise_search_evidence(raw) -> dict:
         hit = {"file": file[:300], "page": page, "text": text[:4000],
                "topic": str(item.get("topic") or "")[:300],
                "subject": str(item.get("subject") or "")[:60]}
-        for field in ("score", "bm25_score", "semantic_score", "rrf_score"):
+        for field in ("score", "bm25_score", "semantic_score", "rrf_score",
+                      "gururank_score"):
             value = item.get(field)
             hit[field] = value if isinstance(value, (int, float)) else None
         for field in ("retrieval_source", "retrieval_strategy",
@@ -1809,7 +1810,11 @@ SECURITY_HEADERS = (
      # it needs those moved to files or hash-pinned — audit part C
      # decision, not a silent break. accounts.google.com is the
      # Google sign-in (GIS) script Drive sync loads (lib/driveSync).
-     "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net "
+     # 'wasm-unsafe-eval' allows WebAssembly compile only (SQLite
+     # search index + GuruRank model run on device); it does not
+     # allow JS eval.
+     "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' "
+     "https://cdn.jsdelivr.net "
      "https://cdnjs.cloudflare.com https://ajax.googleapis.com "
      "https://accounts.google.com; "
      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com "
