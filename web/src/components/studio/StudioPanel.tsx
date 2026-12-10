@@ -1,5 +1,5 @@
 // web/src/components/studio/StudioPanel.tsx
-import { ArrowLeft, Brain, ChevronRight, Sparkles, Trash2, X } from 'lucide-react'
+import { ArrowLeft, Brain, ChevronRight, Sparkles, Trash2, Trophy, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -32,6 +32,7 @@ import { cn } from '@/lib/utils'
 import { publishStudioJob } from './activityStore'
 import { JobCard, type JobUi } from './JobCard'
 import { STUDIO_KIND_ORDER, kindDef } from './kinds'
+import { challengeStats, todayIso } from './ChallengeView'
 import { MemoryView } from './MemoryView'
 
 /**
@@ -48,6 +49,7 @@ import { MemoryView } from './MemoryView'
  */
 
 const EXAMPLES = [
+  'I am weak at thermodynamics — build my 99 percentile challenge',
   'Why do I keep losing marks in rotation? Autopsy it',
   'Make my trap passport',
   'Make me a 15-question test on thermodynamics',
@@ -104,7 +106,12 @@ export default function StudioPanel({
       if (incoming.length === 0) return
       let next = itemsRef.current
       for (const art of incoming) {
-        next = [art, ...next.filter((i) => i.id !== art.id)]
+        next = [
+          art,
+          ...next.filter(
+            (i) => i.id !== art.id && i.id !== art.refreshOf,
+          ),
+        ]
       }
       // Newest first, like the list has always read.
       next = [...next].sort((a, b) => b.createdAt - a.createdAt)
@@ -125,6 +132,7 @@ export default function StudioPanel({
     saveStudioJob(accountRef.current, {
       jobId: j.jobId,
       goal: j.goal,
+      fields: j.fields,
       title: j.title,
       steps: j.steps,
       startedAt: j.startedAt,
@@ -270,7 +278,12 @@ export default function StudioPanel({
    * silent restart.
    */
   const runLoop = useCallback(
-    async (jobId: string, goal: string, token: number) => {
+    async (
+      jobId: string,
+      goal: string,
+      token: number,
+      fields?: Record<string, unknown>,
+    ) => {
       const arrived: string[] = []
       let reconnects = 0
       const stale = () => runTokenRef.current !== token
@@ -289,7 +302,7 @@ export default function StudioPanel({
               if (ev.type === 'error') sawError = true
               applyEvent(ev, arrived)
             },
-            { signal: ctrl.signal },
+            { signal: ctrl.signal, fields },
           )
         } catch {
           if (stale() || ctrl.signal.aborted) return
@@ -353,11 +366,17 @@ export default function StudioPanel({
   )
 
   const startJob = useCallback(
-    (goal: string, existingJobId?: string, prior?: JobUi) => {
+    (
+      goal: string,
+      existingJobId?: string,
+      prior?: JobUi,
+      fields?: Record<string, unknown>,
+    ) => {
       const jobId = existingJobId ?? newStudioJobId()
       const next: JobUi = {
         jobId,
         goal,
+        fields: fields ?? prior?.fields,
         title: prior?.title,
         steps: prior?.steps ?? [],
         phase: 'running',
@@ -369,7 +388,7 @@ export default function StudioPanel({
       setJobBoth(next)
       saveSnapshot(next)
       setError(null)
-      void runLoop(jobId, goal, token)
+      void runLoop(jobId, goal, token, next.fields)
     },
     [runLoop, saveSnapshot, setJobBoth],
   )
@@ -389,6 +408,7 @@ export default function StudioPanel({
     const restored: JobUi = {
       jobId: snapshot.jobId,
       goal: snapshot.goal,
+      fields: snapshot.fields,
       title: snapshot.title,
       steps: snapshot.steps,
       phase: 'running',
@@ -420,7 +440,7 @@ export default function StudioPanel({
         return
       }
     }
-    void runLoop(snapshot.jobId, snapshot.goal, token)
+    void runLoop(snapshot.jobId, snapshot.goal, token, snapshot.fields)
   }, [applyJobState, finishJob, runLoop, setJobBoth])
 
   useEffect(() => {
@@ -452,6 +472,46 @@ export default function StudioPanel({
     setSelectedId(null)
     setShowMemory(false)
     startJob(goal)
+  }
+
+  const startChallenge = (track: 'main' | 'advanced') => {
+    if (jobRunning) return
+    setSelectedId(null)
+    setShowMemory(false)
+    startJob(
+      track === 'advanced'
+        ? 'Build my 99 percentile challenge for JEE Advanced'
+        : 'Build my 99 percentile challenge for JEE Main 2027',
+      undefined,
+      undefined,
+      { challenge: { track } },
+    )
+  }
+
+  const refreshChallenge = (item: StudioArtefact) => {
+    if (jobRunning) return
+    const today = todayIso()
+    const pastWeeks = (item.weeks ?? [])
+      .map((week) => ({
+        ...week,
+        days: week.days.filter((d) => d.date < today),
+      }))
+      .filter((week) => week.days.length > 0)
+    setSelectedId(null)
+    startJob(
+      'Refresh my 99 percentile challenge plan',
+      undefined,
+      undefined,
+      {
+        challenge: {
+          track: item.track ?? 'main',
+          refreshOf: item.id,
+          startDate: item.startDate,
+          doneTaskIds: item.progress?.doneTaskIds ?? [],
+          pastWeeks,
+        },
+      },
+    )
   }
 
   const dismissJob = () => {
@@ -566,6 +626,18 @@ export default function StudioPanel({
                 onOpenChange(false)
                 onAttemptPyq?.(qids, 0, title)
               },
+              openSheetChapter: (chapter) => {
+                onOpenChange(false)
+                onOpenConceptSheetAt?.(chapter)
+              },
+              updateItem: (next) => {
+                persist(
+                  itemsRef.current.map((i) =>
+                    i.id === next.id ? next : i,
+                  ),
+                )
+              },
+              refreshChallenge,
             })}
 
             <div className="flex flex-wrap gap-2 pt-1">
@@ -593,6 +665,108 @@ export default function StudioPanel({
           </div>
         ) : (
           <div className="flex min-w-0 flex-col gap-4">
+            {(() => {
+              const challenge = items.find((i) => i.kind === 'challenge')
+              if (challenge) {
+                const stats = challengeStats(challenge)
+                const pct = stats.total
+                  ? Math.round((stats.done / stats.total) * 100)
+                  : 0
+                const todays = (challenge.weeks ?? [])
+                  .flatMap((w) => w.days)
+                  .find((d) => d.date === todayIso())
+                return (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(challenge.id)}
+                    className="w-full rounded-2xl border border-highlight/50 bg-raised p-4 text-left transition-colors hover:border-highlight"
+                  >
+                    <span className="flex items-center gap-2 text-body font-semibold break-words">
+                      <Trophy
+                        className="size-5 flex-none text-highlight"
+                        aria-hidden
+                      />
+                      99 Percentile Challenge ·{' '}
+                      {challenge.examLabel ?? 'your exam'}
+                    </span>
+                    <span
+                      className="mt-3 block h-2.5 overflow-hidden rounded-full bg-panel"
+                      role="progressbar"
+                      aria-valuenow={pct}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label="Challenge tasks finished"
+                    >
+                      <span
+                        className="block h-full rounded-full bg-highlight"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </span>
+                    <span className="mt-1.5 block text-meta font-semibold text-ink-2">
+                      {stats.done} of {stats.total} tasks done
+                    </span>
+                    {todays ? (
+                      <span className="mt-2 block text-ui text-ink-2 break-words">
+                        Today:{' '}
+                        {todays.tasks.map((t) => t.title).join(' · ')}
+                      </span>
+                    ) : (
+                      <span className="mt-2 block text-ui text-ink-2">
+                        Tap to see your dated plan.
+                      </span>
+                    )}
+                  </button>
+                )
+              }
+              return (
+                <section
+                  aria-label="99 Percentile Challenge"
+                  className="rounded-2xl border border-highlight/50 bg-raised p-4"
+                >
+                  <p className="flex items-center gap-2 text-body font-semibold break-words">
+                    <Trophy
+                      className="size-5 flex-none text-highlight"
+                      aria-hidden
+                    />
+                    The 99 Percentile Challenge
+                  </p>
+                  <p className="mt-1 text-ui text-ink-2 break-words">
+                    A dated plan to your exam, weighted to the chapters
+                    that need you most — from your real attempts and
+                    study notes. Pick your track:
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Button
+                      className="min-h-11"
+                      disabled={jobRunning}
+                      onClick={() => startChallenge('main')}
+                    >
+                      JEE Main 2027 · Jan + April
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="min-h-11"
+                      disabled={jobRunning}
+                      onClick={() => startChallenge('advanced')}
+                    >
+                      JEE Advanced · May
+                    </Button>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={jobRunning}
+                    onClick={() =>
+                      submitGoal(
+                        'I am weak at thermodynamics — build my 99 percentile challenge',
+                      )
+                    }
+                    className="mt-2 inline-flex min-h-11 items-center text-left text-ui font-medium text-highlight break-words"
+                  >
+                    Or say it your way: “I am weak at thermodynamics”
+                  </button>
+                </section>
+              )
+            })()}
             <form
               className="flex flex-col gap-2"
               onSubmit={(e) => {

@@ -1063,7 +1063,7 @@ export async function streamStudioRun(
   goal: string,
   jobId: string,
   onEvent: (event: StudioEvent) => void,
-  opts?: { signal?: AbortSignal },
+  opts?: { signal?: AbortSignal; fields?: Record<string, unknown> },
 ): Promise<void> {
   const res = await fetch('/api/studio/run', {
     method: 'POST',
@@ -1071,6 +1071,7 @@ export async function streamStudioRun(
     body: JSON.stringify({
       jobId,
       goal,
+      fields: opts?.fields,
       // Same provider resolution as streamChat / fetchWalk: the
       // student's own model config rides along, so Studio builds on
       // the provider they chose — not only the server lane.

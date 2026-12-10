@@ -27,6 +27,7 @@ export type StudioKind =
   | 'passport'
   | 'ladder'
   | 'echo'
+  | 'challenge'
 
 export interface StudioDocSection {
   heading: string
@@ -104,6 +105,24 @@ export interface StudioEcho extends StudioQidCard {
   attemptState?: 'right' | 'wrong'
 }
 
+/** 99 Percentile Challenge: one dated task in the plan. */
+export interface StudioChallengeTask {
+  id: string
+  type: 'drill' | 'walk' | 'sheet' | 'test'
+  title: string
+  chapterName?: string
+  /** Real bank ids (drill / test). */
+  qids?: string[]
+  /** Episode id in the artefact's episodes (walk, made on play). */
+  episodeRef?: string
+}
+
+export interface StudioChallengeWeek {
+  weekOf: string
+  focusChapters: string[]
+  days: { date: string; tasks: StudioChallengeTask[] }[]
+}
+
 export interface StudioArtefact {
   id: string
   kind: StudioKind
@@ -154,6 +173,22 @@ export interface StudioArtefact {
   patternSummary?: string
   weighting?: { years: { year: number; count: number }[]; note: string }
   rejectedCount?: number
+  // -- 99 Percentile Challenge (all optional) --
+  track?: 'main' | 'advanced'
+  examLabel?: string
+  /** Expected exam date (ISO). Labelled expected, never official. */
+  examDateExpected?: string
+  examDateNote?: string
+  sessions?: { label: string; dateExpected: string }[]
+  startDate?: string
+  weeks?: StudioChallengeWeek[]
+  weaknesses?: { chapter: string; evidence: string }[]
+  strengthened?: { chapter: string; evidence: string }[]
+  /** Tick-off state, kept on this device per account. */
+  progress?: { doneTaskIds: string[]; updatedAt: number }
+  intro?: string
+  /** Set on a refreshed plan: the artefact it replaces. */
+  refreshOf?: string | null
 }
 
 export type StudioStepStatus = 'pending' | 'running' | 'done' | 'failed'
@@ -194,6 +229,9 @@ export interface StudioStepState {
 export interface StudioJobSnapshot {
   jobId: string
   goal: string
+  /** Structured fields (challenge track / refresh history), kept so
+   *  Resume after a server recycle replays the same ask. */
+  fields?: Record<string, unknown>
   title?: string
   steps: StudioStepState[]
   startedAt: number
@@ -292,6 +330,10 @@ export function loadStudioJob(
       jobId: parsed.jobId,
       goal: parsed.goal,
       title: typeof parsed.title === 'string' ? parsed.title : undefined,
+      fields:
+        parsed.fields && typeof parsed.fields === 'object'
+          ? (parsed.fields as Record<string, unknown>)
+          : undefined,
       steps: Array.isArray(parsed.steps) ? parsed.steps : [],
       startedAt:
         typeof parsed.startedAt === 'number' ? parsed.startedAt : Date.now(),

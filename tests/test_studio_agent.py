@@ -111,6 +111,10 @@ class StubChat:
             return json.dumps({
                 "echoes": {qid: f"Same skeleton, new costume ({qid})."
                            for qid in qids}, "reject": []})
+        if "99 percentile challenge plan" in prompt:
+            return json.dumps({"line": "One dated step at a time — "
+                                       "your focus chapters lead "
+                                       "the way."})
         if prompt.startswith("Summarise the pattern"):
             return json.dumps({"summary": "The idea returns every "
                                "few years in a new costume; it has "
@@ -1532,3 +1536,199 @@ class LaunchKindTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- the 99 Percentile Challenge ----------------------------------------------
+
+class ChallengeTests(unittest.TestCase):
+    def setUp(self):
+        studio_agent._reset_for_tests()
+
+    def deps(self, chat=None, attempts=None, memory=None):
+        from datetime import date
+        chat = chat if chat is not None else StubChat()
+        deps = make_deps(chat, attempts=attempts if attempts is not None
+                         else [], traps=TRAPS)
+        deps.today = lambda: date(2026, 12, 10)
+        if memory is not None:
+            backend = studio_agent.InProcessMemoryBackend({})
+            deps.memory_store = studio_agent.memory_store(
+                "me", backend=backend)
+            deps.memory_store.write_files({"study.md": memory})
+            deps.account_id = "me"
+        return deps, chat
+
+    def all_tasks(self, art):
+        return [t for w in art["weeks"] for d in w["days"]
+                for t in d["tasks"]]
+
+    def test_weak_at_named_chapter_main_track(self):
+        deps, chat = self.deps(attempts=[])
+        job = studio_agent.start_job(
+            "job-ch-1", "I am weak at thermodynamics", deps)
+        art = artefacts_of(collect(job))[0]
+        self.assertEqual(art["kind"], "challenge")
+        self.assertEqual(art["track"], "main")
+        self.assertEqual(art["examLabel"], "JEE Main 2027")
+        self.assertEqual(
+            [s["label"] for s in art["sessions"]],
+            ["January session", "April session"])
+        self.assertEqual(art["examDateExpected"], "2027-04-02")
+        self.assertEqual(art["startDate"], "2026-12-10")
+        self.assertEqual(art["weeks"][0]["weekOf"], "2026-12-10")
+        self.assertEqual(art["weeks"][-1]["days"][-1]["date"],
+                         "2027-04-02")
+        self.assertEqual([w["chapter"] for w in art["weaknesses"]],
+                         ["Thermodynamics"])
+        self.assertIn("you told me", art["weaknesses"][0]["evidence"])
+        self.assertIn("named only", art["honestNote"])
+        tasks = self.all_tasks(art)
+        self.assertTrue({t["type"] for t in tasks} <=
+                        {"drill", "walk", "sheet", "test"})
+        drills = [t for t in tasks if t["type"] == "drill"]
+        self.assertTrue(all(t["qids"] for t in drills))
+        self.assertTrue(all(q.startswith("thermo-")
+                            for t in drills for q in t["qids"]))
+        self.assertTrue(any("January session checkpoint" in t["title"]
+                            for t in tasks if t["type"] == "test"))
+        self.assertTrue(art["episodes"])
+        refs = {e["id"] for e in art["episodes"]}
+        self.assertTrue(all(t["episodeRef"] in refs
+                            for t in tasks if t["type"] == "walk"))
+        self.assertEqual(art["progress"]["doneTaskIds"], [])
+        self.assertLessEqual(chat.calls, studio_agent.MODEL_BUDGET)
+        blob = json.dumps(art).lower()
+        self.assertNotIn("ambarish", blob)
+        self.assertNotIn("youtube", blob)
+        # No invented percentile estimate anywhere.
+        self.assertIsNone(re.search(
+            r"\b(?!99\b)\d{1,3}\s*(?:percentile|%ile)", blob))
+
+    def test_attempts_and_memory_weight_the_plan_advanced(self):
+        attempts = (
+            [attempt(f"rot-{i:02d}", False) for i in range(1, 8)]
+            + [attempt(f"rot-{i:02d}", True) for i in range(8, 11)]
+            + [dict(attempt(f"thermo-{i:02d}", False),
+                    chapterId="thermodynamics")
+               for i in range(1, 4)]
+            + [dict(attempt(f"thermo-{i:02d}", True),
+                    chapterId="thermodynamics")
+               for i in range(4, 7)])
+        memory = ("# Study\n\n## Weaknesses\n\n"
+                  "- Amines reactions keep slipping\n\n"
+                  "## Patterns\n\n## What worked\n")
+        deps, chat = self.deps(attempts=attempts, memory=memory)
+        job = studio_agent.start_job(
+            "job-ch-2",
+            "Build my 99 percentile challenge for JEE Advanced",
+            deps)
+        art = artefacts_of(collect(job))[0]
+        self.assertEqual(art["track"], "advanced")
+        self.assertEqual(art["examLabel"], "JEE Advanced 2027")
+        self.assertEqual(art["examDateExpected"], "2027-05-23")
+        by_chapter = {w["chapter"]: w["evidence"]
+                      for w in art["weaknesses"]}
+        self.assertIn("7 wrong of 10 saved attempts",
+                      by_chapter["Rotational Motion"])
+        self.assertIn("study notes flag", by_chapter["Amines"])
+        # Heaviest weakness gets the most drill days.
+        drills = [t for t in self.all_tasks(art)
+                  if t["type"] == "drill"]
+        counts = {}
+        for t in drills:
+            counts[t["chapterName"]] = \
+                counts.get(t["chapterName"], 0) + 1
+        self.assertEqual(max(counts, key=counts.get),
+                         "Rotational Motion")
+        self.assertGreater(counts["Rotational Motion"],
+                           counts.get("Amines", 0))
+        # Memory updated: track + focus, pruned lines, no counts.
+        study = deps.memory_store.read_file("study.md")["markdown"]
+        self.assertIn("99 percentile challenge: JEE Advanced 2027",
+                      study)
+        self.assertIn("Challenge focus (Rotational Motion", study)
+        self.assertNotIn("7 wrong", study)
+
+    def test_honest_starter_when_no_evidence(self):
+        deps, chat = self.deps(attempts="unavailable")
+        job = studio_agent.start_job(
+            "job-ch-3", "Start my 99 percentile challenge", deps,
+            fields={"challenge": {"track": "main"}})
+        art = artefacts_of(collect(job))[0]
+        self.assertEqual(art["weaknesses"], [])
+        self.assertIn("starter rotation", art["honestNote"])
+        self.assertIn("not a list of your weaknesses",
+                      art["honestNote"])
+        self.assertTrue(art["weeks"])
+        self.assertTrue(self.all_tasks(art))
+        # Fields entry spends no planning call: intro line only.
+        self.assertEqual(chat.calls, 1)
+
+    def test_refresh_keeps_done_and_past_reweights_future(self):
+        from datetime import date
+        deps, _ = self.deps(attempts=[])
+        job = studio_agent.start_job(
+            "job-ch-4", "I am weak at thermodynamics", deps)
+        art = artefacts_of(collect(job))[0]
+        first_week = art["weeks"][0]
+        done = [first_week["days"][0]["tasks"][0]["id"]]
+        studio_agent._reset_for_tests()
+        # Two weeks later, rotation attempts now dominate.
+        attempts = [attempt(f"rot-{i:02d}", False)
+                    for i in range(1, 9)]
+        deps2, _ = self.deps(attempts=attempts)
+        deps2.today = lambda: date(2026, 12, 24)
+        past = [{"weekOf": first_week["weekOf"],
+                 "focusChapters": first_week["focusChapters"],
+                 "days": first_week["days"]}]
+        job2 = studio_agent.start_job(
+            "job-ch-5", "Refresh my 99 percentile challenge plan",
+            deps2,
+            fields={"challenge": {
+                "track": "main", "refreshOf": art["id"],
+                "startDate": art["startDate"],
+                "doneTaskIds": done, "pastWeeks": past}})
+        art2 = artefacts_of(collect(job2))[0]
+        self.assertEqual(art2["refreshOf"], art["id"])
+        self.assertEqual(art2["startDate"], "2026-12-10")
+        self.assertEqual(art2["progress"]["doneTaskIds"], done)
+        self.assertEqual(art2["weeks"][0]["weekOf"], "2026-12-10")
+        future_days = [d for w in art2["weeks"] for d in w["days"]
+                       if d["date"] >= "2026-12-24"]
+        self.assertTrue(future_days)
+        self.assertEqual(future_days[0]["date"], "2026-12-24")
+        self.assertIn("Rotational Motion",
+                      [w["chapter"] for w in art2["weaknesses"]])
+        future_drills = [t for d in future_days for t in d["tasks"]
+                         if t["type"] == "drill"]
+        self.assertTrue(any(t["chapterName"] == "Rotational Motion"
+                            for t in future_drills))
+
+    def test_fallback_keywords_and_registry(self):
+        for goal, track in (
+                ("99 percentile challenge please", "main"),
+                ("I am weak at rotation, make a plan", "main"),
+                ("challenge for JEE Advanced", "advanced")):
+            plan = studio_agent.fallback_plan(goal)
+            self.assertEqual(plan["artefacts"][0]["kind"],
+                             "challenge", goal)
+            self.assertEqual(plan["artefacts"][0]["track"], track)
+        self.assertIn("challenge", studio_agent.KIND_REGISTRY)
+        self.assertTrue(
+            studio_agent.KIND_REGISTRY["challenge"].description)
+
+    def test_model_intro_percentile_estimate_is_dropped(self):
+        class ShamingChat(StubChat):
+            def __call__(self, messages, temperature=0.0):
+                if "99 percentile challenge plan" in \
+                        messages[0]["content"]:
+                    self.calls += 1
+                    return json.dumps(
+                        {"line": "You are at 62 percentile now."})
+                return super().__call__(messages, temperature)
+        deps, _ = self.deps(chat=ShamingChat(), attempts=[])
+        job = studio_agent.start_job(
+            "job-ch-6", "I am weak at thermodynamics", deps)
+        art = artefacts_of(collect(job))[0]
+        self.assertNotIn("62", art["intro"])
+        self.assertIn("99 percentile challenge", art["intro"])

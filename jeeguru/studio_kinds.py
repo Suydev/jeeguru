@@ -1102,3 +1102,587 @@ def build_echo(ctx) -> dict:
         "reasons": {e["qid"]: e["disguise"] for e in echoes},
         "poolCount": pool,
     }
+
+
+# --- 5. The 99 Percentile Challenge ----------------------------------------------
+# A dated plan to the exam, weighted to the student's real weaknesses
+# (saved attempts + study memory + a chapter they name themselves).
+# 99 percentile is the aspiration the student set — never an estimate
+# of where they stand, and no percentile is ever invented for them.
+# Progress is tasks finished + topics strengthened in real attempts.
+
+# Yearly exam dates live HERE and nowhere else (yearly-update rule):
+# update this one table when official dates are announced. Until then
+# every date is labelled "expected" to the student, honestly.
+EXAM_TRACKS = {
+    "main": {
+        "examLabel": "JEE Main 2027",
+        # Plan runs to the April session; January is a checkpoint
+        # on the way (both sessions shown to the student).
+        "examDateExpected": "2027-04-02",
+        "sessions": [
+            {"label": "January session", "dateExpected": "2027-01-22"},
+            {"label": "April session", "dateExpected": "2027-04-02"},
+        ],
+    },
+    "advanced": {
+        "examLabel": "JEE Advanced 2027",
+        "examDateExpected": "2027-05-23",
+        "sessions": [
+            {"label": "Advanced paper", "dateExpected": "2027-05-23"},
+        ],
+    },
+}
+CHALLENGE_MAX_FOCUS = 6
+CHALLENGE_DRILL_QIDS = 6
+CHALLENGE_TEST_QIDS = 12
+_TASK_TYPES = ("drill", "walk", "sheet", "test")
+
+
+def _today(ctx):
+    from datetime import date
+    getter = getattr(ctx.job.deps, "today", None)
+    value = None
+    if getter is not None:
+        try:
+            value = getter()
+        except Exception:
+            value = None
+    if isinstance(value, str):
+        try:
+            return date.fromisoformat(value[:10])
+        except ValueError:
+            pass
+    return value if hasattr(value, "isoformat") and \
+        not isinstance(value, str) else date.today()
+
+
+def _chapter_by_attempt(ctx, attempt: dict) -> dict | None:
+    chapters = getattr(ctx, "chapters", None) or []
+    cid = (attempt.get("chapterId") or "").lower()
+    name = (attempt.get("chapter") or "").lower()
+    for ch in chapters:
+        if cid and str(ch.get("id") or "").lower() == cid:
+            return ch
+        if name and str(ch.get("name") or "").lower() == name:
+            return ch
+    words = _slug_words(attempt.get("chapterId")) | \
+        _words(attempt.get("chapter"))
+    if words:
+        for ch in chapters:
+            if words & _words(ch.get("name")):
+                return ch
+    if attempt.get("chapter"):
+        return {"id": attempt.get("chapterId") or "",
+                "name": attempt["chapter"],
+                "subject": attempt.get("subject") or ""}
+    if cid:
+        return {"id": attempt["chapterId"],
+                "name": attempt["chapterId"].replace("-", " ").title(),
+                "subject": attempt.get("subject") or ""}
+    return None
+
+
+def _memory_weak_chapters(ctx) -> list[dict]:
+    """Chapters study.md's Weaknesses section names. Only real
+    chapter names matched against the bank list — a memory line
+    that names no bank chapter claims nothing."""
+    files = getattr(ctx, "memory_files", None) or {}
+    doc = str(files.get("study.md") or "")
+    section, in_weak = [], False
+    for line in doc.splitlines():
+        if line.startswith("## "):
+            in_weak = "weakness" in line.lower()
+            continue
+        if in_weak and line.strip().startswith("-"):
+            section.append(line.strip())
+    chapters = getattr(ctx, "chapters", None) or []
+    out = []
+    for ch in chapters:
+        name = str(ch.get("name") or "")
+        if not name:
+            continue
+        for line in section:
+            if name.lower() in line.lower() or \
+                    (_words(name) and _words(name) <= _words(line)):
+                out.append(ch)
+                break
+    return out
+
+
+def _challenge_weaknesses(ctx, attempts):
+    """(weaknesses, strengthened, focus) from real evidence only.
+
+    weaknesses: [{chapter, evidence, _weight, _chapter}] ranked.
+    A chapter is claimed weak only from saved attempts (enough of
+    them, enough wrong), from study memory naming it, or from the
+    student naming it themselves. Nothing is inferred from one ask
+    beyond what they said."""
+    clean = ctx.clean
+    by_chapter: dict[str, dict] = {}
+
+    def entry(ch):
+        key = str(ch.get("name") or "").lower()
+        if key not in by_chapter:
+            by_chapter[key] = {"chapter": clean(ch.get("name"), 80),
+                               "evidence_bits": [], "weight": 0.0,
+                               "_chapter": ch, "attempts": 0,
+                               "wrong": 0, "recent_right": 0}
+        return by_chapter[key]
+
+    # Saved attempts, newest first as loaded.
+    for attempt in attempts or []:
+        ch = _chapter_by_attempt(ctx, attempt)
+        if not ch or not ch.get("name"):
+            continue
+        e = entry(ch)
+        e["attempts"] += 1
+        if attempt["correct"]:
+            if e["attempts"] <= 6:
+                e["recent_right"] += 1
+        else:
+            e["wrong"] += 1
+    for e in by_chapter.values():
+        if e["attempts"] >= 3 and e["wrong"] >= 2:
+            e["weight"] += 2 + e["wrong"]
+            e["evidence_bits"].append(
+                f"{e['wrong']} wrong of {e['attempts']} saved attempts")
+    # Study memory.
+    for ch in _memory_weak_chapters(ctx):
+        e = entry(ch)
+        e["weight"] += 4
+        e["evidence_bits"].append("your study notes flag it")
+    # The chapter the student named ("I am weak at thermodynamics",
+    # or the planner's explicit chapter field).
+    named = ctx.spec.get("_chapter") or {}
+    goal = ctx.job.goal.lower()
+    student_named = bool(named.get("name")) and (
+        ctx.spec.get("_explicitChapter")
+        or re.search(r"weak|struggl|bad at|poor at", goal))
+    if student_named:
+        e = entry(named)
+        e["weight"] += 6
+        e["evidence_bits"].insert(0, "you told me this one feels weak")
+
+    weak = [e for e in by_chapter.values() if e["weight"] > 0]
+    weak.sort(key=lambda e: (-e["weight"], e["chapter"]))
+    weak = weak[:CHALLENGE_MAX_FOCUS]
+    weaknesses = [{
+        "chapter": e["chapter"],
+        "evidence": "; ".join(e["evidence_bits"]) + ".",
+    } for e in weak]
+
+    strengthened = []
+    for e in sorted(by_chapter.values(),
+                    key=lambda x: -x["recent_right"]):
+        if e["attempts"] >= 4 and e["recent_right"] >= 3 and \
+                e["wrong"] >= 1:
+            strengthened.append({
+                "chapter": e["chapter"],
+                "evidence": (
+                    f"right in {e['recent_right']} of your latest "
+                    f"saved attempts here, after earlier misses."),
+            })
+        if len(strengthened) >= 3:
+            break
+    return weaknesses, strengthened, weak
+
+
+def _chapter_rows(ctx, chapter: dict, attempted: set[str]):
+    """Real bank rows for one focus chapter + honest pool size."""
+    deps = ctx.job.deps
+    rows, pool = [], 0
+    if chapter.get("id") and deps.get_drill:
+        base = {"mode": "chapter", "chapterId": chapter.get("id"),
+                "subject": [chapter.get("subject")],
+                "order": "recent", "limit": 200}
+        try:
+            unique = deps.get_drill({**base, "uniqueOnly": True}) or {}
+            rows = [dict(r, _unique=True)
+                    for r in unique.get("questions") or []]
+            pool = int(unique.get("available") or len(rows))
+            if len(rows) < 30:
+                everything = deps.get_drill(base) or {}
+                seen = {str(r["qid"]) for r in rows}
+                rows += [dict(r) for r in
+                         everything.get("questions") or []
+                         if str(r["qid"]) not in seen]
+                pool = int(everything.get("available") or pool)
+        except Exception:
+            rows, pool = [], 0
+    if not rows and deps.search_questions:
+        try:
+            rows = [dict(r) for r in deps.search_questions(
+                chapter.get("name") or "", 100) or []]
+            pool = len(rows)
+        except Exception:
+            rows, pool = [], 0
+    rows = [r for r in rows if r.get("qid") and _row_ok(r)]
+    # Fresh questions first: ones never attempted lead the queue.
+    rows.sort(key=lambda r: (str(r["qid"]) in attempted,
+                             not r.get("_unique"),
+                             -(r.get("year") or 0), str(r["qid"])))
+    return rows, pool
+
+
+def _sanitise_past_weeks(raw, today) -> list[dict]:
+    """Past weeks the client sends back on Refresh: the student's
+    own finished plan history, kept as-is after a strict shape
+    check (real task types, past dates only, capped)."""
+    from datetime import date
+    weeks = []
+    if not isinstance(raw, list):
+        return weeks
+    for week in raw[:60]:
+        if not isinstance(week, dict):
+            continue
+        days = []
+        for day in (week.get("days") or [])[:7]:
+            if not isinstance(day, dict):
+                continue
+            try:
+                when = date.fromisoformat(str(day.get("date"))[:10])
+            except ValueError:
+                continue
+            if when >= today:
+                continue
+            tasks = []
+            for task in (day.get("tasks") or [])[:4]:
+                if not isinstance(task, dict) or \
+                        task.get("type") not in _TASK_TYPES:
+                    continue
+                clean_task = {
+                    "id": str(task.get("id") or "")[:120],
+                    "type": task["type"],
+                    "title": str(task.get("title") or "")[:160],
+                }
+                if not clean_task["id"] or not clean_task["title"]:
+                    continue
+                if task.get("chapterName"):
+                    clean_task["chapterName"] = \
+                        str(task["chapterName"])[:80]
+                qids = [str(q)[:80] for q in task.get("qids") or []
+                        if isinstance(q, (str, int))][:20]
+                if qids:
+                    clean_task["qids"] = qids
+                if task.get("episodeRef"):
+                    clean_task["episodeRef"] = \
+                        str(task["episodeRef"])[:120]
+                tasks.append(clean_task)
+            if tasks:
+                days.append({"date": when.isoformat(), "tasks": tasks})
+        if days:
+            weeks.append({
+                "weekOf": str(week.get("weekOf") or days[0]["date"])[:10],
+                "focusChapters": [str(c)[:80] for c in
+                                  week.get("focusChapters") or []
+                                  if isinstance(c, str)][:6],
+                "days": days})
+    return weeks
+
+
+def build_challenge(ctx) -> dict:
+    from datetime import date, timedelta
+    job, clean = ctx.job, ctx.clean
+    fields = {}
+    raw_fields = getattr(job, "fields", None) or {}
+    if isinstance(raw_fields.get("challenge"), dict):
+        fields = raw_fields["challenge"]
+    track = str(fields.get("track") or ctx.spec.get("track")
+                or "").lower()
+    if track not in EXAM_TRACKS:
+        track = "advanced" if "advanced" in job.goal.lower() else "main"
+    exam = EXAM_TRACKS[track]
+    today = _today(ctx)
+    exam_date = date.fromisoformat(exam["examDateExpected"])
+    refreshing = bool(fields.get("refreshOf"))
+    start = today
+    if refreshing and fields.get("startDate"):
+        try:
+            start = min(date.fromisoformat(
+                str(fields["startDate"])[:10]), today)
+        except ValueError:
+            start = today
+    plan_from = today if refreshing else start
+    end = exam_date
+    stale_note = ""
+    if end < plan_from + timedelta(days=6):
+        # Config date already passed: plan a short honest block and
+        # say the expected date needs the official announcement.
+        end = plan_from + timedelta(days=27)
+        stale_note = ("The expected exam date in my table has "
+                      "passed, so this plan runs four weeks from "
+                      "today until official dates are announced.")
+
+    job._step("challenge-read", "running",
+              "Reading your attempts and study notes…",
+              activity="searching")
+    attempts = attempts_for(ctx)
+    weaknesses, strengthened, focus = _challenge_weaknesses(
+        ctx, attempts)
+    attempted = {a["qid"] for a in attempts or []}
+    named_only = bool(weaknesses) and attempts in (None, []) and \
+        not _memory_weak_chapters(ctx)
+    starter = False
+    if not focus:
+        # No evidence and nothing named: a starter rotation across
+        # subjects, labelled as exactly that — never as weaknesses.
+        starter = True
+        seen_subjects = []
+        for ch in getattr(ctx, "chapters", None) or []:
+            subject = str(ch.get("subject") or "").lower()
+            if subject and subject not in seen_subjects:
+                seen_subjects.append(subject)
+                focus.append({"chapter": clean(ch.get("name"), 80),
+                              "weight": 1.0, "_chapter": ch,
+                              "evidence_bits": []})
+            if len(focus) >= 3:
+                break
+        if not focus and (ctx.spec.get("_chapter") or {}).get("name"):
+            ch = ctx.spec["_chapter"]
+            focus = [{"chapter": clean(ch.get("name"), 80),
+                      "weight": 1.0, "_chapter": ch,
+                      "evidence_bits": []}]
+    if attempts is None:
+        read_msg = ("I cannot read saved attempts here — that needs "
+                    "you signed in — so this plan uses what you "
+                    "named and your study notes.")
+    elif attempts:
+        read_msg = (f"Read {len(attempts)} saved attempts; "
+                    f"{len(weaknesses)} focus "
+                    f"{'chapter' if len(weaknesses) == 1 else 'chapters'} "
+                    "carry the most weight.")
+    else:
+        read_msg = ("No saved attempts yet, so nothing here is "
+                    "guessed from practice that has not happened.")
+    job._step("challenge-read", "done", read_msg, activity="searching")
+
+    job._step("challenge-plan", "running",
+              f"Building your dated plan to {exam['examLabel']}…",
+              activity="building")
+    # Weighted rotation: heavier weakness, more days.
+    max_weight = max((e["weight"] for e in focus), default=1) or 1
+    sequence = []
+    slots = {e["chapter"]: max(1, round(4 * e["weight"] / max_weight))
+             for e in focus}
+    remaining = dict(slots)
+    while any(remaining.values()):
+        for e in focus:
+            if remaining[e["chapter"]] > 0:
+                sequence.append(e)
+                remaining[e["chapter"]] -= 1
+    if not sequence:
+        sequence = focus
+
+    rows_by_chapter, pool_total = {}, 0
+    for e in focus:
+        rows, pool = _chapter_rows(ctx, e["_chapter"], attempted)
+        rows_by_chapter[e["chapter"]] = rows
+        pool_total += pool
+    cursors = {name: 0 for name in rows_by_chapter}
+
+    def take_qids(chapter_name, count):
+        rows = rows_by_chapter.get(chapter_name) or []
+        if not rows:
+            return []
+        out, seen = [], set()
+        cursor = cursors[chapter_name]
+        for step in range(len(rows) * 2):
+            row = rows[(cursor + step) % len(rows)]
+            qid = str(row["qid"])
+            if qid in seen:
+                continue
+            seen.add(qid)
+            out.append(qid)
+            if len(out) >= count:
+                cursors[chapter_name] = cursor + step + 1
+                break
+        return out
+
+    # Walk episodes: a few real questions per focus chapter, made
+    # lazily on play like a lecture series — never all upfront.
+    episodes, episode_refs = [], {}
+    for e in focus:
+        refs = []
+        for row in (rows_by_chapter.get(e["chapter"]) or [])[:3]:
+            ep = _episode_for(ctx, str(row["qid"]),
+                              f"Walk: {e['chapter']}")
+            if ep:
+                ep["id"] = f"ep-{e['chapter'].lower().replace(' ', '-')}" \
+                           f"-{len(refs) + 1}"
+                episodes.append(ep)
+                refs.append(ep["id"])
+        episode_refs[e["chapter"]] = refs
+    walk_cursor = {name: 0 for name in episode_refs}
+
+    def slug(name):
+        return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+    jan_checkpoint = None
+    if track == "main":
+        jan_checkpoint = date.fromisoformat(
+            exam["sessions"][0]["dateExpected"])
+
+    weeks, all_qids = [], []
+    day = plan_from
+    day_index = (plan_from - start).days
+    while day <= end:
+        week_days, week_focus = [], []
+        for _ in range(7):
+            if day > end:
+                break
+            focus_e = sequence[day_index % len(sequence)] \
+                if sequence else None
+            chapter_name = focus_e["chapter"] if focus_e else ""
+            if chapter_name and chapter_name not in week_focus:
+                week_focus.append(chapter_name)
+            weekday = day.weekday()  # Mon=0 .. Sun=6
+            tasks = []
+            final_stretch = (end - day).days <= 14
+            if weekday == 6:
+                tasks.append({
+                    "id": f"{day.isoformat()}-sheet-{slug(chapter_name)}",
+                    "type": "sheet",
+                    "title": f"Light day: {chapter_name} Concept Sheet",
+                    "chapterName": chapter_name})
+            elif weekday == 5 or (final_stretch and weekday == 2):
+                qids = []
+                per = max(2, CHALLENGE_TEST_QIDS //
+                          max(1, len(focus)))
+                for e in focus:
+                    qids += take_qids(e["chapter"], per)
+                qids = list(dict.fromkeys(qids))[:CHALLENGE_TEST_QIDS]
+                checkpoint = bool(jan_checkpoint and
+                                  abs((day - jan_checkpoint).days) <= 3)
+                tasks.append({
+                    "id": f"{day.isoformat()}-test",
+                    "type": "test",
+                    "title": ("January session checkpoint test — "
+                              f"{len(qids)} real questions"
+                              if checkpoint else
+                              f"Weekly test — {len(qids)} real "
+                              "questions, mixed focus chapters"),
+                    "qids": qids})
+                all_qids += qids
+            else:
+                qids = take_qids(chapter_name, CHALLENGE_DRILL_QIDS)
+                tasks.append({
+                    "id": f"{day.isoformat()}-drill-{slug(chapter_name)}",
+                    "type": "drill",
+                    "title": f"{chapter_name} drill — {len(qids)} "
+                             "real questions",
+                    "chapterName": chapter_name, "qids": qids})
+                all_qids += qids
+                if weekday % 2 == 0:
+                    tasks.append({
+                        "id": f"{day.isoformat()}-sheet-"
+                              f"{slug(chapter_name)}",
+                        "type": "sheet",
+                        "title": f"{chapter_name} Concept Sheet — "
+                                 "traps and formulas",
+                        "chapterName": chapter_name})
+                else:
+                    refs = episode_refs.get(chapter_name) or []
+                    if refs:
+                        ref = refs[walk_cursor[chapter_name] % len(refs)]
+                        walk_cursor[chapter_name] += 1
+                        tasks.append({
+                            "id": f"{day.isoformat()}-walk-"
+                                  f"{slug(chapter_name)}",
+                            "type": "walk",
+                            "title": f"Walk through a {chapter_name} "
+                                     "question on the board",
+                            "chapterName": chapter_name,
+                            "episodeRef": ref})
+            week_days.append({"date": day.isoformat(), "tasks": tasks})
+            day += timedelta(days=1)
+            day_index += 1
+        if week_days:
+            weeks.append({"weekOf": week_days[0]["date"],
+                          "focusChapters": week_focus[:3],
+                          "days": week_days})
+
+    past_weeks = _sanitise_past_weeks(fields.get("pastWeeks"), today) \
+        if refreshing else []
+    all_weeks = past_weeks + weeks
+    done_ids = []
+    if refreshing:
+        for qid in fields.get("doneTaskIds") or []:
+            if isinstance(qid, str) and qid and qid not in done_ids:
+                done_ids.append(qid[:120])
+        done_ids = done_ids[:2000]
+    total_tasks = sum(len(d["tasks"]) for w in all_weeks
+                      for d in w["days"])
+    job._step("challenge-plan", "done",
+              f"{len(all_weeks)} weeks, {total_tasks} tasks, "
+              f"to {exam['examLabel']} (expected "
+              f"{exam['examDateExpected']}).",
+              activity="building")
+
+    job._step("challenge-words", "running",
+              "Writing your starting note…", activity="writing")
+    intro = (
+        f"Your 99 percentile challenge for {exam['examLabel']}: "
+        "small dated steps, weighted to the chapters that need you "
+        "most. Tick tasks off as you finish them; refresh the plan "
+        "when your practice moves and it reweights around you.")
+    parsed = _model_json(ctx,
+        "Write ONE warm, plain sentence starting a JEE student's "
+        f"99 percentile challenge plan for {exam['examLabel']}. "
+        "Focus chapters: "
+        + (", ".join(e["chapter"] for e in focus) or "a starter mix")
+        + ". 99 percentile is their aspiration: never estimate "
+        "their current percentile or marks, never shame. Reply "
+        "with ONLY JSON: {\"line\": \"...\"}. No author names, "
+        "no links.")
+    line = clean(parsed.get("line"), 300)
+    # Guard: any percentile number other than the 99 aspiration is
+    # an invented estimate — drop the line, keep the honest one.
+    if line and not re.search(
+            r"\b(?!99\b)\d{1,3}\s*(?:percentile|%ile)", line,
+            re.IGNORECASE) and "you are at" not in line.lower():
+        intro = line
+    job._step("challenge-words", "done", "Starting note written.",
+              activity="writing")
+
+    honest_bits = [stale_note] if stale_note else []
+    if starter:
+        honest_bits.append(
+            "No saved attempts, study notes or named chapter to "
+            "weight this from yet, so this starts as a starter "
+            "rotation across subjects — not a list of your "
+            "weaknesses. Practise in drills, then refresh and the "
+            "plan will weight itself to your real attempts.")
+    elif named_only:
+        honest_bits.append(
+            "Built from the chapter you named only — no saved "
+            "attempts or study notes were there to add more. "
+            "Attempt drills and refresh, and the plan broadens "
+            "from your real practice.")
+    elif attempts is None:
+        honest_bits.append(
+            "Saved attempts could not be read here (signing in "
+            "unlocks them), so weighting uses your study notes "
+            "and what you named.")
+    return {
+        "title": f"99 Percentile Challenge — {exam['examLabel']}",
+        "track": track,
+        "examLabel": exam["examLabel"],
+        "examDateExpected": exam["examDateExpected"],
+        "examDateNote": ("Expected date — official dates are "
+                         "announced later; your plan moves when "
+                         "they are."),
+        "sessions": exam["sessions"],
+        "startDate": start.isoformat(),
+        "weeks": all_weeks,
+        "weaknesses": weaknesses,
+        "strengthened": strengthened,
+        "progress": {"doneTaskIds": done_ids,
+                     "updatedAt": int(__import__("time").time() * 1000)},
+        "intro": intro,
+        "honestNote": " ".join(honest_bits),
+        "episodes": episodes,
+        "qids": list(dict.fromkeys(all_qids)),
+        "poolCount": pool_total,
+        "refreshOf": str(fields.get("refreshOf") or "") or None,
+    }

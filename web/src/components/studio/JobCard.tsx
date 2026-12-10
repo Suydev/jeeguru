@@ -18,6 +18,7 @@ export type JobPhase = 'running' | 'done' | 'failed' | 'interrupted'
 export interface JobUi {
   jobId: string
   goal: string
+  fields?: Record<string, unknown>
   title?: string
   steps: StudioStepState[]
   phase: JobPhase

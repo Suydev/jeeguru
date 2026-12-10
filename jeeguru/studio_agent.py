@@ -113,6 +113,7 @@ class Deps:
     get_attempts: Callable | None = None
     get_traps: Callable | None = None
     find_similar: Callable | None = None
+    today: Callable | None = None  # () -> date, tests pin the plan start
 
 
 def _default_traps(chapter: str, subject: str) -> list[dict]:
@@ -248,6 +249,13 @@ def fallback_plan(goal: str) -> dict:
     # Launch-set kinds first: their words ("why do I keep…", "trap
     # passport", "ladder", "echo") must win over generic set/explain.
     launch = None
+    if re.search(r"99\s*(?:percentile|%ile)|percentile challenge|"
+                 r"\bchallenge\b|weak (?:at|in)|i(?:'m| am) weak|"
+                 r"study plan|plan (?:till|until|to) (?:the )?exam", g):
+        track = "advanced" if "advanced" in g else "main"
+        return {"title": "99 Percentile Challenge",
+                "artefacts": [{"kind": "challenge", "topic": goal,
+                               "track": track}]}
     if re.search(r"autopsy|crime scene|why do i keep|keep (?:losing|"
                  r"failing|messing|getting .* wrong)|investigate "
                  r"(?:why|my)", g):
@@ -337,7 +345,7 @@ def _normalise_plan(raw: Any, goal: str) -> dict | None:
         if kind not in KIND_REGISTRY:
             continue
         clean: dict[str, Any] = {"kind": kind}
-        for key in ("chapter", "subject", "topic", "qid"):
+        for key in ("chapter", "subject", "topic", "qid", "track"):
             if spec.get(key):
                 clean[key] = clean_text(spec[key], 120)
         try:
@@ -352,6 +360,11 @@ def _normalise_plan(raw: Any, goal: str) -> dict | None:
             duration = int(spec.get("durationMin") or 0)
         except (TypeError, ValueError):
             duration = 0
+        if kind == "challenge":
+            clean["track"] = ("advanced"
+                              if str(clean.get("track") or "").lower()
+                              == "advanced" or "advanced" in goal.lower()
+                              else "main")
         if kind == "test" and duration:
             clean["durationMin"] = max(1, min(180, duration))
         out.append(clean)
@@ -379,6 +392,7 @@ Chemistry or Mathematics or omit", "topic": "topic in plain words",
 count is questions for pyq-set/test/pdf (default 12, max 50) and
 episodes for qis-series (default 5, max 8). durationMin only for test.
 For ladder/echo, include "qid" only when the student named a question id.
+For challenge, include "track": "main" (default) or "advanced" when named.
 No author names, no links, no tool or model names in the title."""
 
 
@@ -462,10 +476,14 @@ class _BudgetExceeded(Exception):
 
 
 class Job:
-    def __init__(self, job_id: str, goal: str, deps: Deps):
+    def __init__(self, job_id: str, goal: str, deps: Deps,
+                 fields: dict | None = None):
         self.id = job_id
         self.goal = goal
         self.deps = deps
+        # Structured artefact fields from the client (challenge track /
+        # refresh history). The goal stays plain student words.
+        self.fields = fields if isinstance(fields, dict) else {}
         # Owner bound at creation (route-resolved account, "local"
         # for the single-owner install, None signed out on cloud).
         # Snapshot/join check this and nothing else.
@@ -863,6 +881,30 @@ def update_memory_files(files: dict, goal: str, artefacts: list[dict],
             f"- Autopsy verdict ({where}, {day}): "
             f"{clean_text(artefact['habit'], 200)}")
     study["Weaknesses"] = study["Weaknesses"][-20:]
+    # Challenge: track + focus chapters are durable facts (no counts
+    # that keep changing). One living line each, replaced on refresh
+    # so a moved weakness never piles up beside its stale self.
+    for artefact in artefacts:
+        if artefact.get("kind") != "challenge":
+            continue
+        label = clean_text(artefact.get("examLabel"), 60) or "JEE"
+        study["Patterns"] = [
+            ln for ln in study["Patterns"]
+            if not ln.startswith("- 99 percentile challenge:")]
+        study["Patterns"].append(
+            f"- 99 percentile challenge: {label} track ({day})")
+        for weak in artefact.get("weaknesses") or []:
+            name = clean_text((weak or {}).get("chapter"), 80)
+            if not name:
+                continue
+            study["Weaknesses"] = [
+                ln for ln in study["Weaknesses"]
+                if not ln.startswith(f"- Challenge focus ({name},")]
+            study["Weaknesses"].append(
+                f"- Challenge focus ({name}, {day}): weighted into "
+                "the challenge plan")
+        study["Patterns"] = study["Patterns"][-20:]
+        study["Weaknesses"] = study["Weaknesses"][-20:]
     if recall:
         topics = chapters or [clean_text(recall[0].get("title"), 60)]
         for topic in [t for t in topics if t]:
@@ -1458,7 +1500,8 @@ _registry_lock = threading.Lock()
 _slots = threading.Semaphore(MAX_CONCURRENT_JOBS)
 
 
-def start_job(job_id: str, goal: str, deps: Deps) -> Job | None:
+def start_job(job_id: str, goal: str, deps: Deps,
+              fields: dict | None = None) -> Job | None:
     """Start a job, or join the one already running/finished under
     this jobId (leave-and-return, reconnect, Resume after a recycle
     where the registry is empty and this simply starts fresh).
@@ -1473,7 +1516,7 @@ def start_job(job_id: str, goal: str, deps: Deps) -> Job | None:
         if existing is not None:
             return existing if existing.owned_by(deps.account_id) \
                 else None
-        job = Job(job_id, goal, deps)
+        job = Job(job_id, goal, deps, fields=fields)
         _registry[job_id] = job
         # Bound memory: forget the oldest finished jobs first.
         finished = [j for j in _registry.values()
@@ -1545,6 +1588,7 @@ def _plan(job: Job, chapters: list[dict],
 def _resolve_specs(specs: list[dict], goal: str,
                    chapters: list[dict]) -> None:
     for spec in specs:
+        spec["_explicitChapter"] = bool(spec.get("chapter"))
         chapter = match_chapter(
             spec.get("chapter") or spec.get("topic") or goal,
             chapters, spec.get("subject"))
@@ -1924,6 +1968,8 @@ def _artefact_title(spec: dict, rows: list[dict]) -> str:
         return f"{where} — twin ladder"
     if kind == "echo":
         return f"{where} — echo trail"
+    if kind == "challenge":
+        return "99 Percentile Challenge"
     return f"{where} — explanation"
 
 
@@ -1953,6 +1999,8 @@ class _Ctx:
     doc: dict | None = None
     episodes: list | None = None
     recall: list | None = None    # past-chat snippets drawn on
+    chapters: list | None = None  # bank chapter list (challenge)
+    memory_files: dict | None = None  # study.md etc (challenge)
     # Helpers studio_kinds builders use (kept here so that module
     # never imports this one).
     clean: Callable = clean_text
@@ -2128,6 +2176,23 @@ KIND_REGISTRY: dict[str, KindSpec] = {
                ("echo-disguise", "Mapping its disguises", "thinking"),
                ("echo-pattern", "Reading the pattern", "writing")),
         prebuild=lambda ctx: _studio_kinds().build_echo(ctx)),
+    "challenge": KindSpec(
+        "99 percentile challenge",
+        "a dated plan to the exam (JEE Main January+April sessions "
+        "or JEE Advanced in May) weighted to the student's real "
+        "weaknesses from saved attempts, study memory and any "
+        "chapter they name: daily drills, walks and Concept Sheets, "
+        "weekly tests, progress tick-off, refresh reweights it. "
+        "Use when the student says they are weak at a chapter, asks "
+        "for a challenge or a study plan to the exam",
+        lambda ctx: None, select=True, qids=True,
+        steps=(("challenge-read",
+                "Reading your attempts and study notes", "searching"),
+               ("challenge-plan", "Building your dated plan",
+                "building"),
+               ("challenge-words", "Writing your starting note",
+                "writing")),
+        prebuild=lambda ctx: _studio_kinds().build_challenge(ctx)),
 }
 
 
@@ -2170,7 +2235,20 @@ def _execute(job: Job) -> None:
             memory_files = job.deps.memory_store.read_files() or {}
         except Exception:
             memory_files = {}
-    plan = _plan(job, chapters, memory_files)
+    challenge_fields = job.fields.get("challenge") \
+        if isinstance(job.fields.get("challenge"), dict) else None
+    if challenge_fields is not None:
+        # Home entry / Refresh: the student already picked the track
+        # (and sent their finished history), so no planning call is
+        # spent guessing what they meant.
+        track = ("advanced" if str(challenge_fields.get("track")
+                                   or "").lower() == "advanced"
+                 else "main")
+        plan = {"title": "99 Percentile Challenge",
+                "artefacts": [{"kind": "challenge", "topic": job.goal,
+                               "track": track}]}
+    else:
+        plan = _plan(job, chapters, memory_files)
     specs = plan["artefacts"]
     _resolve_specs(specs, job.goal, chapters)
     with job._lock:
@@ -2388,7 +2466,8 @@ def _execute(job: Job) -> None:
                    questions=questions,
                    passages=passages_by_spec.get(i, []),
                    doc=docs_by_spec.get(i),
-                   episodes=episodes_by_spec.get(i), recall=recall)
+                   episodes=episodes_by_spec.get(i), recall=recall,
+                   chapters=chapters, memory_files=memory_files)
         try:
             prebuilt[i] = kind_spec.prebuild(ctx) or {}
         except _ArtefactFailed as e:
@@ -2434,7 +2513,8 @@ def _execute(job: Job) -> None:
                    questions=questions,
                    passages=passages_by_spec.get(i, []),
                    doc=docs_by_spec.get(i),
-                   episodes=episodes_by_spec.get(i), recall=recall)
+                   episodes=episodes_by_spec.get(i), recall=recall,
+                   chapters=chapters, memory_files=memory_files)
         try:
             if i in prebuilt:
                 artefact.update(prebuilt[i])

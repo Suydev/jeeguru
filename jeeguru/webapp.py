@@ -2754,7 +2754,9 @@ class Handler(BaseHTTPRequestHandler):
                 # recall stays unset and the job skips it honestly.
                 deps.recall = lambda terms: \
                     studio_agent.search_past_chats(account_id, terms)
-        job = studio_agent.start_job(job_id, goal, deps)
+        fields = body.get("fields") if isinstance(
+            body.get("fields"), dict) else None
+        job = studio_agent.start_job(job_id, goal, deps, fields=fields)
         if job is None:
             # This jobId belongs to another account: replay nothing,
             # confirm nothing — same answer as an unknown job.

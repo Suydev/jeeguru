@@ -12,6 +12,7 @@ import {
   Sparkles,
   Stamp,
   TrendingUp,
+  Trophy,
   type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -25,6 +26,7 @@ import {
   LadderView,
   PassportView,
 } from './LaunchViews'
+import { ChallengeView, challengeStats } from './ChallengeView'
 import { SeriesView } from './SeriesView'
 import { TestPlayer } from './TestPlayer'
 import { Citations, DocSections } from './shared'
@@ -45,6 +47,12 @@ export interface StudioDetailContext {
   openSheet: (item: StudioArtefact) => void
   /** Close Studio, then drill exactly these real questions. */
   startQids: (qids: string[], title: string) => void
+  /** Close Studio, then open this chapter's Concept Sheet. */
+  openSheetChapter: (chapter: string) => void
+  /** Save an edited artefact in place (challenge tick-off). */
+  updateItem: (item: StudioArtefact) => void
+  /** Re-run the challenge job with the latest attempts. */
+  refreshChallenge: (item: StudioArtefact) => void
 }
 
 export interface StudioKindDef {
@@ -119,6 +127,17 @@ function GenericDetail({ item }: { item: StudioArtefact }) {
 }
 
 export const STUDIO_KINDS: Record<StudioKind, StudioKindDef> = {
+  challenge: {
+    label: '99 Percentile Challenge',
+    icon: Trophy,
+    meta: (item) => {
+      const stats = challengeStats(item)
+      return `${item.examLabel ?? 'Challenge'} · ${stats.done} of ${stats.total} tasks done · ${dateOf(item)}`
+    },
+    detail: (item, ctx) => (
+      <ChallengeView key={item.id} item={item} ctx={ctx} />
+    ),
+  },
   autopsy: {
     label: 'Autopsy boards',
     icon: ScanSearch,
