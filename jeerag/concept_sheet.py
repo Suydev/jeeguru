@@ -84,6 +84,33 @@ def _entry_counts(entry: dict[str, Any]) -> dict[str, int]:
             "remember": len(entry.get("remember", []))}
 
 
+_TOPIC_COUNTS: dict[tuple[str, str], dict[str, int]] = {}
+
+
+def _topic_pyq_count(link: dict[str, Any], topic_entry: dict[str, Any]) -> int:
+    """Linked-question count for one topic, from the chapter's batched
+    counts (one database query per chapter, not per topic)."""
+    bank_topic = str(topic_entry.get("bankTopic") or "").strip()
+    bank_chapter = str(link.get("bankChapter") or "").strip()
+    bank_subject = str(link.get("bankSubject") or "").strip()
+    if not bank_topic or not bank_chapter or not bank_subject:
+        return 0
+    key = (bank_subject.casefold(), bank_chapter.casefold())
+    counts = _TOPIC_COUNTS.get(key)
+    if counts is None:
+        from . import pyq_drill
+        counts = pyq_drill.topic_question_counts(
+            bank_subject, bank_chapter, retrieve.db_path())
+        _TOPIC_COUNTS[key] = counts
+    # Bank topic tags match case-insensitively in list_topic_questions;
+    # keep the same rule here.
+    if bank_topic in counts:
+        return counts[bank_topic]
+    folded = bank_topic.casefold()
+    return sum(n for topic, n in counts.items()
+               if topic.casefold() == folded)
+
+
 def _topic_pyqs(link: dict[str, Any], topic_entry: dict[str, Any]) -> list[dict[str, Any]]:
     """The bank questions linked to one topic sheet: the chapter's
     verified bank join (concept_links) plus the topic's bank topic tag.
@@ -111,7 +138,7 @@ def _topic_summaries(file: str, link: dict[str, Any]) -> list[dict[str, Any]] | 
             continue
         out.append({"name": entry["name"], "title": entry.get("title", ""),
                     "counts": _entry_counts(entry),
-                    "pyqCount": len(_topic_pyqs(link, entry))})
+                    "pyqCount": _topic_pyq_count(link, entry)})
     return out or None
 
 

@@ -109,6 +109,18 @@ def _post_streaming(url: str, headers: dict, payload: dict,
     try:
         conn.request("POST", path, body=body, headers=headers)
         resp = conn.getresponse()
+        if resp.status >= 400:
+            # An error status (429 quota, 401 key, ...) arrives as a JSON
+            # body, not SSE. Without this check the stream loop skipped
+            # every non-data line and reported only "stream ended
+            # without content" — the real reason never reached the
+            # error log, and quota failures looked like lane deaths.
+            try:
+                detail = read_capped(resp, MAX_COMPLETION_BODY_BYTES).decode(
+                    "utf-8", "replace")[:200]
+            except Exception:
+                detail = ""
+            raise LLMProviderError(f"HTTP {resp.status}: {detail}")
         # Before the first SSE data event, use the shorter first-event budget.
         # After that, stream_chat switches the socket to read_timeout.
         _set_read_timeout(resp, conn, min(read_timeout, first_event_timeout))

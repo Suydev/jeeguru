@@ -1032,7 +1032,11 @@ def _retry_walk_tokens(cfg):
 
 def _walk_llm_cfg(cfg):
     """Bounded provider budget for the walk path only (B); the answer path never sees these keys.
-    One streaming attempt per call, no non-streaming fallback, ~10 s connect + 85 s read."""
+    One streaming attempt per call, no non-streaming fallback, ~10 s connect + 85 s read.
+    First-event budget is 45 s, not the chat path's 15: the walk prompt is
+    the largest call we make and the teacher model reasons before its
+    first token (measured ~12 s to first data on a healthy lane, with
+    wide variance) — a 20 s budget killed healthy generations."""
     out=dict(cfg or {})
     def _n(key,default):
         try: return int(out.get(key) or default)
@@ -1040,7 +1044,7 @@ def _walk_llm_cfg(cfg):
     out['llm_retries']=_n('llm_walk_retries',0)
     out['llm_no_complete_fallback']=True
     out['llm_read_timeout']=_n('llm_walk_read_timeout',85)
-    out['llm_first_event_timeout']=_n('llm_walk_first_event_timeout',20)
+    out['llm_first_event_timeout']=_n('llm_walk_first_event_timeout',45)
     return out
 
 # P4: total budget across attempts. Vercel maxDuration is 300 s; one attempt can take

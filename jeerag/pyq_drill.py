@@ -572,6 +572,31 @@ def list_topic_questions(subject: str, chapter: str, topic: str,
     return out
 
 
+def topic_question_counts(subject: str, chapter: str,
+                          db_path: Path | str | None = None) -> dict[str, int]:
+    """Scored-question counts for every topic of one (subject, chapter),
+    in ONE query. The concept-sheet index needs a count per topic
+    (~1,973 topics); asking list_topic_questions per topic opened the
+    database 1,973 times and the cold index took ~53 s live. Same
+    scored rule as list_topic_questions."""
+    con = sqlite3.connect(_path(db_path))
+    con.row_factory = sqlite3.Row
+    try:
+        rows = con.execute(
+            "SELECT topic,gap_flags,answer_text,answer_spec_json "
+            "FROM questions WHERE subject=? COLLATE NOCASE "
+            "AND chapter=? COLLATE NOCASE", (subject, chapter))
+        counts: dict[str, int] = {}
+        for row in rows:
+            if _is_unscored(dict(row)):
+                continue
+            topic = str(row["topic"] or "")
+            counts[topic] = counts.get(topic, 0) + 1
+        return counts
+    finally:
+        con.close()
+
+
 def _image_base() -> str:
     cfg = config.load()
     configured = cfg.get("PYQ_IMAGE_BASE_URL") or cfg.get("pyq_image_base_url")

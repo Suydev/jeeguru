@@ -1260,7 +1260,9 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
                  "that genuinely practise the concept this answer teaches -- "
                  "same topic, same method. Shared words are not enough. If "
                  "none genuinely fit, print 'PYQ-CHOICE: none'. Never write a "
-                 "qid that is not listed above.\n\n")
+                 "qid that is not listed above, and never mention a qid in "
+                 "your answer prose — name a past question by exam and year "
+                 "only (the qid belongs on the PYQ-CHOICE line alone).\n\n")
     user += ("Never replace an equation, symbol or value with a placeholder "
              "token (P4, C0, ρ0 and the like standing where maths belongs) — "
              "always write the real LaTeX, reconstructing clean maths from "
@@ -1289,6 +1291,30 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
 _PYQ_CHOICE_RE = re.compile(r"^PYQ-CHOICE:\s*(.+?)\s*$", re.M)
 _PYQ_QID_RE = re.compile(r"[A-Za-z0-9_-]+")
 
+# Raw bank ids must never reach student-visible prose (observed live:
+# "(JEE Main 2014, qid kMjbNAINowqU3Q4SdJzYM)"). The qid is machinery
+# for the PYQ-CHOICE line and the practice cards only. These patterns
+# strip every prose shape the model copies from the candidate block;
+# the PYQ-CHOICE line itself carries no "qid" word and is untouched.
+_QID_PROSE_RES = (
+    re.compile(r"\[qid\s+[A-Za-z0-9_-]+[^\]]*\]\s*"),
+    re.compile(r"\(qid\s+[A-Za-z0-9_-]+\)"),
+    re.compile(r",?\s*\bqid\s+[A-Za-z0-9_-]+"),
+)
+
+
+def strip_qids(text: str) -> str:
+    """Remove raw qid mentions from answer prose, keeping the sentence."""
+    if not text or "qid" not in text:
+        return text
+    out = text
+    for rx in _QID_PROSE_RES:
+        out = rx.sub("", out)
+    out = re.sub(r"\(\s*\)", "", out)
+    out = re.sub(r"\s+([,.;:)])", r"\1", out)
+    out = re.sub(r"\(\s+", "(", out)
+    return re.sub(r"[ \t]{2,}", " ", out)
+
 
 def parse_pyq_choice(answer: str, candidates: list):
     """Split the model's PYQ-CHOICE line off a finished answer.
@@ -1302,8 +1328,8 @@ def parse_pyq_choice(answer: str, candidates: list):
         return answer, []
     m = _PYQ_CHOICE_RE.search(answer)
     if not m:
-        return answer, []
-    clean = (answer[:m.start()] + answer[m.end():]).strip()
+        return strip_qids(answer), []
+    clean = strip_qids(answer[:m.start()] + answer[m.end():]).strip()
     named = set(_PYQ_QID_RE.findall(m.group(1))) - {"none"}
     chosen = [c for c in candidates if c.get("qid") in named]
     return clean, chosen
@@ -3083,6 +3109,7 @@ class Handler(BaseHTTPRequestHandler):
                             elif m:
                                 pass  # suppress stray markers in the final turn
                             else:
+                                line = strip_qids(line)
                                 answer_parts.append(line + "\n")
                                 send("delta", {"t": line + "\n"})
                     if buf:
@@ -3098,6 +3125,7 @@ class Handler(BaseHTTPRequestHandler):
                         elif m:
                             pass
                         else:
+                            buf = strip_qids(buf)
                             answer_parts.append(buf)
                             send("delta", {"t": buf})
                 except SystemExit:

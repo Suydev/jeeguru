@@ -385,6 +385,12 @@ export function ExchangeView({
   const hasAnswer =
     data.variants.length > 0 || (running && data.liveText.trim().length > 0)
   const canWalk = data.phase === 'done' && Boolean(onOpenWalk)
+  // A guardrail refusal is a boundary, not an answer: no Walk / Listen /
+  // Regenerate / Copy / Save actions under it (observed live). Matched
+  // on the refusal's own opening words so saved chats heal too.
+  const isRefusal = (data.variants[data.variantIdx] ?? '')
+    .trimStart()
+    .startsWith("I can't do that — I can't undress")
 
 
   return (
@@ -656,7 +662,7 @@ export function ExchangeView({
         </div>
       )}
 
-      {data.phase !== 'running' && data.variants.length > 0 && (
+      {data.phase !== 'running' && data.variants.length > 0 && !isRefusal && (
         <div className="mt-6 flex flex-wrap items-center gap-1 border-t border-border pt-2">
           {canWalk && (
             <Button

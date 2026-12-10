@@ -99,6 +99,17 @@ class LLMManager:
                     "first_event_timeout": int(
                         cfg.get("llm_first_event_timeout", 15)
                     ),
+                    # Retry budget rides along too: the walk path sets
+                    # llm_retries=0 + no non-streaming fallback to bound
+                    # one generation attempt, and dropping these keys
+                    # here silently gave every walk call the chat path's
+                    # 3 retries + fallback — attempts multiplied across
+                    # walk strategies until the platform/client timeout
+                    # killed the generation ("Teacher unavailable").
+                    "llm_retries": int(cfg.get("llm_retries", 3)),
+                    "llm_no_complete_fallback": bool(
+                        cfg.get("llm_no_complete_fallback", False)
+                    ),
                 }))
 
         if not providers:
