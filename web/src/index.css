@@ -1413,6 +1413,31 @@ html.lg-refract .glass-shape-bar {
 [data-jg-menu-item] {
   height: auto;
   min-height: 44px;
+  /* The kit row is whitespace-nowrap (one-line actions); jeeguru rows
+     carry a description line, which must wrap inside the panel
+     instead of spilling past its right edge (measured 2026-12-10:
+     ask-menu rows 508–597px of text in a 304px panel). */
+  white-space: normal;
+}
+
+/* The painted list is what the student sees (backing rule below), and
+   nothing clipped it: the popup box capped at the caller's max-height
+   while the list painted its full height over the composer (measured
+   2026-12-10: 947px of rows under a 544px box). Cap and scroll the
+   list itself, inside the same 70vh/34rem the composer menus ask
+   for; shorter menus never reach the cap. */
+[data-jg-menu-content] > [data-glass-list] {
+  max-height: calc(min(70vh, 34rem) - 0.75rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+/* Rows keep their natural height inside the capped list — without
+   this the flex column shrinks them to the 44px floor and two-line
+   rows paint over each other. */
+[data-jg-menu-content] > [data-glass-list] > * {
+  flex-shrink: 0;
 }
 
 /* === Menu readability over text (Suyash's video, 2026-12-10) ===

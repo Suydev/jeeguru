@@ -324,7 +324,7 @@ export default function StudioPanel({
               </Button>
               <Button
                 variant="ghost"
-                className="min-h-11 text-destructive"
+                className="min-h-11 text-error"
                 onClick={() => {
                   persist(items.filter((i) => i.id !== selected.id))
                   setSelectedId(null)
@@ -368,7 +368,7 @@ export default function StudioPanel({
               ))}
             </div>
             {error ? (
-              <p role="alert" className="text-ui text-destructive">{error}</p>
+              <p role="alert" className="text-ui text-error">{error}</p>
             ) : null}
             {items.length === 0 ? (
               <p className="py-4 text-center text-ui text-ink-3">
