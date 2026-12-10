@@ -208,6 +208,14 @@ def _current_fact_question(question: str) -> bool:
 WEB_TOOLS = ("web_search", "web_fetch")
 MAX_PENDING_WEB = 3
 
+# Search tools (Slice 3): when the student's browser holds the index,
+# these run there — the server collects them as pending_search and the
+# ask pauses, exactly like web tools. Server execution stays the
+# fallback (search_mode="server": older clients, kill switch, tests).
+SEARCH_TOOLS = ("search_notes", "search_pyq_bank", "find_similar_pyqs",
+                "make_practice_set")
+MAX_PENDING_SEARCH = 6
+
 
 def _pending_entry(name: str, args: dict) -> dict | None:
     """One browser-executable web request from a planned web step."""
@@ -371,7 +379,7 @@ def _twin_gate(gathered: dict, state: dict) -> dict:
 
 
 def _run_steps(steps, gathered, state, on_event, web_mode="browser",
-               cfg=None) -> None:
+               cfg=None, search_mode="server") -> None:
     """Execute plan steps inside the hard round bound, emitting tool events.
 
     Web steps follow ``web_mode``: "browser" (the ask path) collects them
@@ -400,6 +408,12 @@ def _run_steps(steps, gathered, state, on_event, web_mode="browser",
             if entry and entry not in state["pending_web"] \
                     and len(state["pending_web"]) < MAX_PENDING_WEB:
                 state["pending_web"].append(entry)
+            continue
+        if name in SEARCH_TOOLS and search_mode == "browser":
+            entry = {"tool": name, "args": args}
+            if entry not in state["pending_search"] \
+                    and len(state["pending_search"]) < MAX_PENDING_SEARCH:
+                state["pending_search"].append(entry)
             continue
         if name == "make_twin":
             payload = _twin_gate(gathered, state)
@@ -483,7 +497,7 @@ def _satisfaction(question: str, gathered: dict, cfg: dict, round_no: int,
 
 
 def run_agent(question: str, cfg: dict, chat, on_event=None,
-              web_mode="browser") -> dict | None:
+              web_mode="browser", search_mode="server") -> dict | None:
     """Plan, fetch, check, optionally re-plan once; return gathered evidence.
 
     ``chat(messages, temperature, max_tokens) -> str`` is injected so the loop
@@ -497,7 +511,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
                 "web": [], "seen": set(), "qids": set(), "web_urls": set(),
                 "twin": False}
     state = {"rounds": 0, "tried": [], "bank_tried": False,
-             "pending_web": []}
+             "pending_web": [], "pending_search": []}
 
     plan_messages = [{"role": "user", "content": PLAN_PROMPT.format(
         question=question[:500], max_steps=MAX_TOOL_ROUNDS)}]
@@ -511,7 +525,8 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
                         "source": plan.get("source", "model"),
                         "stage": "deriving",
                         "max_rounds": MAX_TOOL_ROUNDS})
-    _run_steps(plan["steps"], gathered, state, emit, web_mode, cfg=cfg)
+    _run_steps(plan["steps"], gathered, state, emit, web_mode, cfg=cfg,
+               search_mode=search_mode)
 
     verdict = _satisfaction(question, gathered, cfg, 1, emit)
     researches = 0
@@ -521,7 +536,8 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
     # web evidence merged, and its own check runs there.
     while (not verdict["satisfied"] and researches < MAX_RESEARCHES
            and state["rounds"] < MAX_TOOL_ROUNDS
-           and not (web_mode == "browser" and state["pending_web"])):
+           and not (web_mode == "browser" and state["pending_web"])
+           and not (search_mode == "browser" and state["pending_search"])):
         researches += 1
         try:
             synonyms = expand_terms(question)
@@ -542,7 +558,8 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
                              "steps": replan["steps"], "attempt": researches,
                              "stage": "checking",
                              "after_label": verdict["label"]})
-        _run_steps(replan["steps"], gathered, state, emit, web_mode, cfg=cfg)
+        _run_steps(replan["steps"], gathered, state, emit, web_mode, cfg=cfg,
+                   search_mode=search_mode)
         verdict = _satisfaction(question, gathered, cfg, researches + 1, emit)
 
     passages = gathered["passages"]
@@ -554,6 +571,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
         "vision": gathered["vision"],
         "web": gathered["web"],
         "pending_web": state["pending_web"],
+        "pending_search": state["pending_search"],
         "twin_authorised": bool(gathered.get("twin")),
         "plan": plan,
         "tool_rounds": state["rounds"],

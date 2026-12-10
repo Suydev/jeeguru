@@ -23,6 +23,13 @@ import {
   browserTopics,
   browserSheetIndex,
 } from './browserData'
+import {
+  browserBankSearchStudent,
+  browserDailyChallenge,
+  browserNotesSearch,
+  type SearchEvidence,
+  type SearchToolRequest,
+} from './browserSearch'
 
 /**
  * Slice 2 (browser-first): sheets + drills read GitHub data-site pieces
@@ -179,7 +186,13 @@ export type ChatEvent =
   | { type: 'context'; ctx: ChatContext }
   | { type: 'delta'; t: string }
   | { type: 'web_search_request'; requests: WebSearchRequestItem[] }
-  | { type: 'done'; pyqChoice: PyqPick[]; webPending?: boolean }
+  | { type: 'search_request'; requests: SearchToolRequest[]; webRequests: WebSearchRequestItem[] }
+  | {
+      type: 'done'
+      pyqChoice: PyqPick[]
+      webPending?: boolean
+      searchPending?: boolean
+    }
   | { type: 'error'; message: string }
   | { type: 'no_llm'; message: string }
 
@@ -384,6 +397,11 @@ export interface ChatRequest {
    * agent's choice as answered and never asks twice for one question.
    */
   agent_web?: 'fulfilled' | 'unavailable'
+  /** Slice 3: this browser can run the teacher's search tools itself. */
+  browser_search?: boolean
+  /** Search evidence gathered in this browser (search_request resume). */
+  search_evidence?: SearchEvidence
+  agent_search?: 'fulfilled' | 'unavailable'
 }
 
 /**
@@ -472,6 +490,16 @@ function parseFrame(frame: string): ChatEvent | null {
       return { type: 'context', ctx: payload as unknown as ChatContext }
     case 'delta':
       return { type: 'delta', t: String(payload.t ?? '') }
+    case 'search_request':
+      return {
+        type: 'search_request',
+        requests: Array.isArray(payload.requests)
+          ? (payload.requests as SearchToolRequest[])
+          : [],
+        webRequests: Array.isArray(payload.web_requests)
+          ? (payload.web_requests as WebSearchRequestItem[])
+          : [],
+      }
     case 'web_search_request':
       return {
         type: 'web_search_request',
@@ -484,6 +512,7 @@ function parseFrame(frame: string): ChatEvent | null {
         type: 'done',
         pyqChoice: (payload.pyq_choice as PyqPick[] | undefined) ?? [],
         webPending: payload.web_pending === true,
+        searchPending: payload.search_pending === true,
       }
     case 'error':
       return { type: 'error', message: String(payload.message ?? '') }
@@ -614,6 +643,10 @@ export async function searchNotes(
   kind?: 'notes' | 'pyq',
   signal?: AbortSignal,
 ): Promise<SearchResult> {
+  const fromBrowser = await tryBrowser(signal, () =>
+    browserNotesSearch(q, 8, kind ?? null, signal),
+  )
+  if (fromBrowser) return fromBrowser as SearchResult
   const params = new URLSearchParams({ q })
   if (kind) params.set('kind', kind)
   const res = await fetch(`/api/search?${params.toString()}`, { signal })
@@ -842,6 +875,32 @@ export interface PyqBankQuestion {
 export async function searchPyqBank(query: string, signal?: AbortSignal): Promise<PyqBankQuestion[]> {
   const q = query.trim()
   if (!q) return []
+  const fromBrowser = await tryBrowser(signal, async () => {
+    const rows = await browserBankSearchStudent(q, 10, signal)
+    const out: PyqBankQuestion[] = []
+    for (const row of rows) {
+      const body = await tryBrowser(signal, () =>
+        browserDrillQuestion(row.qid, signal),
+      )
+      out.push({
+        qid: row.qid,
+        exam: row.exam,
+        year: row.year ?? undefined,
+        subject: row.subject,
+        chapter: row.chapter,
+        topic: row.topic,
+        difficulty: row.difficulty ?? undefined,
+        type: row.type,
+        stem_text: row.stem_text,
+        stem_html: (body?.stemHtml as string) ?? undefined,
+        options: (body?.options as PyqBankOption[]) ?? undefined,
+        answer_text: (body?.answer as string) ?? undefined,
+        solution_available: Boolean(row.solution_text),
+      })
+    }
+    return out
+  })
+  if (fromBrowser) return fromBrowser
   const res = await fetch(`/api/pyq?q=${encodeURIComponent(q)}&k=10`, {
     signal,
     headers: { accept: 'application/json' },
@@ -881,6 +940,10 @@ export async function fetchDailyChallenge(
   date: string,
   signal?: AbortSignal,
 ): Promise<DailyChallengePayload> {
+  const fromBrowser = await tryBrowser(signal, () =>
+    browserDailyChallenge(date, signal),
+  )
+  if (fromBrowser) return fromBrowser as DailyChallengePayload
   const res = await fetch(`/api/pyq/daily-challenge?date=${encodeURIComponent(date)}`, {
     signal,
     headers: { accept: 'application/json' },

@@ -193,6 +193,17 @@ async function pieceUrl(id: string, signal?: AbortSignal): Promise<string> {
   return piece.url
 }
 
+/** Raw bytes of one manifest piece (Slice 3 search index pieces),
+ *  fetched once and cached on device like every other piece. */
+export async function fetchPieceBytes(
+  id: string,
+  signal?: AbortSignal,
+): Promise<Uint8Array> {
+  const url = await pieceUrl(id, signal)
+  const res = await fetchData(url, { signal })
+  return new Uint8Array(await res.arrayBuffer())
+}
+
 export function loadCatalog(signal?: AbortSignal) {
   catalogPromise ??= fetchJson<{
     generation: string

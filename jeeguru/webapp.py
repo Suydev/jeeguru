@@ -785,7 +785,8 @@ def _teach_question(question: str, res: dict) -> str:
 
 
 def _agent_retrieval(question: str, cfg: dict, kind, on_event,
-                     web_mode: str = "browser") -> dict | None:
+                     web_mode: str = "browser",
+                     search_mode: str = "server") -> dict | None:
     """Agent path: the model plans and fetches its own evidence (TRACK 9).
 
     Returns ``None`` when the agent cannot run or found nothing, so the caller
@@ -798,15 +799,17 @@ def _agent_retrieval(question: str, cfg: dict, kind, on_event,
 
     try:
         res = agent_teacher.run_agent(question, cfg, _agent_chat(cfg),
-                                      on_event=on_event, web_mode=web_mode)
+                                      on_event=on_event, web_mode=web_mode,
+                                      search_mode=search_mode)
     except Exception:
         return None
     # PYQ-only evidence is a real result now (a practice ask answered from
     # the bank); discarding it here was one of the dead end's moving parts.
     if not res or not (res.get("passages") or res.get("web") or res.get("pyq")
-                       or res.get("pending_web")):
+                       or res.get("pending_web") or res.get("pending_search")):
         return None
-    res["pyq"] = res.get("pyq") or (_related_pyq(question) if kind is None else [])
+    if not res.get("pending_search"):
+        res["pyq"] = res.get("pyq") or (_related_pyq(question) if kind is None else [])
     return res
 
 
@@ -821,6 +824,67 @@ def _pending_web_requests(res: dict | None, body: dict) -> list:
     if not res or body.get("agent_web"):
         return []
     return list(res.get("pending_web") or [])
+
+def _pending_search_requests(res: dict | None, body: dict) -> list:
+    """Browser search-tool requests the agent chose (Slice 3).
+
+    Non-empty only on the first pass: once the browser answers
+    (``agent_search`` set — evidence supplied, or honestly
+    unavailable), the ask never pauses for search again; unavailable
+    falls back to server search on the resumed pass.
+    """
+    if not res or body.get("agent_search"):
+        return []
+    return list(res.get("pending_search") or [])
+
+
+def _sanitise_search_evidence(raw) -> dict:
+    """Browser-gathered search evidence -> internal shape (trust boundary).
+
+    Passages keep their provenance fields so the relevance floor grades
+    them exactly like server hits; sizes are capped, malformed rows
+    dropped, never repaired into a fake.
+    """
+    out = {"passages": [], "diagrams": [], "pyq": []}
+    if not isinstance(raw, dict):
+        return out
+    for item in (raw.get("passages") or [])[:48]:
+        if not isinstance(item, dict):
+            continue
+        file = str(item.get("file") or "").strip()
+        text = str(item.get("text") or "").strip()
+        try:
+            page = int(item.get("page"))
+        except (TypeError, ValueError):
+            continue
+        if not file or not text or page < 1:
+            continue
+        hit = {"file": file[:300], "page": page, "text": text[:4000],
+               "topic": str(item.get("topic") or "")[:300],
+               "subject": str(item.get("subject") or "")[:60]}
+        for field in ("score", "bm25_score", "semantic_score", "rrf_score"):
+            value = item.get(field)
+            hit[field] = value if isinstance(value, (int, float)) else None
+        for field in ("retrieval_source", "retrieval_strategy",
+                      "lexical_strategy"):
+            hit[field] = str(item.get(field) or "")[:40]
+        out["passages"].append(hit)
+    for item in (raw.get("diagrams") or [])[:24]:
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("url") or "").strip()
+        if url.startswith(("http://", "https://", "/")):
+            out["diagrams"].append({
+                "file": str(item.get("file") or "")[:300],
+                "page": item.get("page") if isinstance(item.get("page"), int) else 0,
+                "topic": str(item.get("topic") or "")[:300],
+                "path": str(item.get("path") or "")[:300],
+                "url": url[:2000]})
+    for item in (raw.get("pyq") or [])[:24]:
+        if isinstance(item, dict) and str(item.get("qid") or "").strip():
+            out["pyq"].append(item)
+    return out
+
 
 
 def _sanitise_web_evidence(raw) -> list:
@@ -950,9 +1014,27 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
         # resumed pass (agent_web set) its web steps are already answered
         # by the browser evidence merged below, so they are not re-asked.
         web_mode = ("fulfilled" if body.get("agent_web") else "browser")
-        agent_res = _agent_retrieval(effective, cfg, kind,
-                                     on_event or (lambda event, data: None),
-                                     web_mode=web_mode)
+        # Slice 3: the student's browser runs the search tools when it
+        # says it can; the resumed pass carries the evidence, so no
+        # search compute runs here at all. "unavailable" = honest
+        # browser failure -> server search fallback, unchanged.
+        if body.get("agent_search") == "fulfilled":
+            evidence = _sanitise_search_evidence(body.get("search_evidence"))
+            agent_res = {"passages": evidence["passages"],
+                         "diagrams": evidence["diagrams"],
+                         "pyq": evidence["pyq"], "vision": [], "web": [],
+                         "pending_web": [], "pending_search": [],
+                         "method": "agent_teacher_browser_search",
+                         "evidence": {"label": "UNASSESSED", "grades": []},
+                         "loops": 1, "reranked": False,
+                         "query_variants": [effective], "trace": []}
+        else:
+            search_mode = ("browser" if body.get("browser_search")
+                           and not body.get("agent_search") else "server")
+            agent_res = _agent_retrieval(
+                effective, cfg, kind,
+                on_event or (lambda event, data: None),
+                web_mode=web_mode, search_mode=search_mode)
         if agent_res:
             agent_res["mode"] = mode
             agent_res["kind"] = kind
@@ -981,7 +1063,9 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             # notes are silent. ``not_covered`` remains as honest metadata.
             agent_res["not_covered"] = coverage["not_covered"]
             agent_res["notes_covered"] = not coverage["not_covered"]
-            agent_res = _distilled_retry(agent_res, effective, cfg, kind)
+            if agent_res.get("method") != "agent_teacher_browser_search" \
+                    and not agent_res.get("pending_search"):
+                agent_res = _distilled_retry(agent_res, effective, cfg, kind)
             agent_res["elapsed_ms"] = round((time.monotonic() - started) * 1000)
             _metrics_inc("retrieval_latency_ms", agent_res["elapsed_ms"])
             return _merge_browser_web(agent_res, body)
@@ -3319,6 +3403,13 @@ class Handler(BaseHTTPRequestHandler):
                         "pyq_candidates": [], "free_limit_reached": True})
             return
         res = answer_retrieval(question, cfg, body)
+        pending_search = _pending_search_requests(res, body)
+        if pending_search:
+            self._json({"pending_search": pending_search,
+                        "pending_web": _pending_web_requests(res, body),
+                        "search_request": True,
+                        "question": question, "answer": None})
+            return
         pending_web = _pending_web_requests(res, body)
         if pending_web:
             # The agent chose a web search only the caller's browser can
@@ -3508,6 +3599,15 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             send("error", {"message": f"Retrieval unavailable: {e}"})
             send("done", {})
+            return
+        pending_search = _pending_search_requests(res, body)
+        if pending_search:
+            # Slice 3: the agent's search tools run in the student's
+            # browser over its on-device index. Pause before teaching;
+            # the client re-posts with search_evidence + agent_search.
+            send("search_request", {"requests": pending_search,
+                                    "web_requests": _pending_web_requests(res, body)})
+            send("done", {"search_pending": True})
             return
         pending_web = _pending_web_requests(res, body)
         if pending_web:

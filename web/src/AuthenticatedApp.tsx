@@ -30,6 +30,12 @@ import type { AppNavKey } from '@/components/shell/AppNavItems'
 import { stageDisplay, stageLabel, stageToOrb } from '@/lib/agentStages'
 import { attachBrief } from '@/lib/chatBrief'
 import { cacheAgeText, webFetch, webSearch } from '@/lib/webSearch'
+import { browserDataEnabled } from '@/lib/browserData'
+import {
+  runSearchTools,
+  type SearchEvidence,
+  type SearchToolRequest,
+} from '@/lib/browserSearch'
 import {
   fetchPyqMeta,
   loadProviderConfig,
@@ -967,9 +973,16 @@ function Shell() {
     const agentWebBox: { requests: WebSearchRequestItem[] | null } = {
       requests: null,
     }
+    // Slice 3: search-tool requests the agent chose, run in this
+    // browser over the on-device index between passes.
+    const agentSearchBox: { requests: SearchToolRequest[] | null } = {
+      requests: null,
+    }
     const runPass = async (extra: {
       webEvidence?: { title: string; url: string; snippet: string }[]
       agentWeb?: 'fulfilled' | 'unavailable'
+      searchEvidence?: SearchEvidence
+      agentSearch?: 'fulfilled' | 'unavailable'
     }) => {
       for await (const ev of streamChat(
         {
@@ -985,6 +998,9 @@ function Shell() {
           history,
           web_evidence: extra.webEvidence,
           agent_web: extra.agentWeb,
+          browser_search: browserDataEnabled(),
+          search_evidence: extra.searchEvidence,
+          agent_search: extra.agentSearch,
           history_brief: briefSend.history_brief,
           history_pinned: briefSend.history_pinned,
           history_brief_upto: briefSend.history_brief_upto,
@@ -1009,6 +1025,15 @@ function Shell() {
             if (ev.stage && shown.statusText) patch(id, (e) => ({ ...e, ...shown }))
             break
           }
+          case 'search_request':
+            agentSearchBox.requests = ev.requests
+            if (ev.webRequests.length) agentWebBox.requests = ev.webRequests
+            patch(id, (e) => ({
+              ...e,
+              statusText: stageLabel('searching', 'search_notes'),
+              orbState: stageToOrb('searching'),
+            }))
+            break
           case 'web_search_request':
             // The agent's plan called for the web. Nothing is final
             // yet — the requests run in this browser between passes.
@@ -1040,7 +1065,7 @@ function Shell() {
             // A web_pending "done" is a pause, not an ending: the
             // agent asked this browser for a web search, and the ask
             // resumes after runPass returns. Do not finalise.
-            if (ev.webPending) break
+            if (ev.webPending || ev.searchPending) break
             sawTerminalEvent = true
             if (flushTimer) clearTimeout(flushTimer)
             const finalText = live
@@ -1089,7 +1114,67 @@ function Shell() {
     }
     try {
       await runPass({})
-      const agentWebRequests = agentWebBox.requests
+      const agentSearchRequests = agentSearchBox.requests
+      if (
+        agentSearchRequests &&
+        agentSearchRequests.length > 0 &&
+        !ctrl.signal.aborted
+      ) {
+        patch(id, (e) => ({
+          ...e,
+          statusText: stageLabel('searching', 'search_notes'),
+          orbState: stageToOrb('searching'),
+        }))
+        const evidence = await runSearchTools(
+          agentSearchRequests,
+          ctrl.signal,
+        ).catch(() => null)
+        if (ctrl.signal.aborted) {
+          patch(id, (e) => ({ ...e, phase: 'stopped', liveText: '' }))
+        } else if (evidence) {
+          const webReqs = agentWebBox.requests ?? []
+          const found: { title: string; url: string; snippet: string }[] = []
+          for (const reqItem of webReqs.slice(0, 3)) {
+            if (reqItem.tool === 'web_fetch' && reqItem.url) {
+              const fetched = await webFetch(reqItem.url, 4000, ctrl.signal).catch(
+                () => null,
+              )
+              if (fetched?.ok && fetched.text) {
+                found.push({
+                  title: fetched.title,
+                  url: fetched.url,
+                  snippet: fetched.text.slice(0, 2000),
+                })
+              }
+            } else if (reqItem.query) {
+              const outcome = await webSearch(reqItem.query, 5, ctrl.signal).catch(
+                () => null,
+              )
+              if (outcome?.ok) {
+                for (const r of outcome.results) {
+                  found.push({ title: r.title, url: r.url, snippet: r.snippet })
+                }
+              }
+            }
+          }
+          await runPass({
+            searchEvidence: evidence,
+            agentSearch: 'fulfilled',
+            webEvidence: found.length ? found : undefined,
+            agentWeb: webReqs.length
+              ? found.length
+                ? 'fulfilled'
+                : 'unavailable'
+              : undefined,
+          })
+        } else {
+          await runPass({ agentSearch: 'unavailable' })
+        }
+      }
+      const agentWebRequests =
+        agentSearchRequests && agentSearchRequests.length > 0
+          ? null
+          : agentWebBox.requests
       if (agentWebRequests && agentWebRequests.length > 0 && !ctrl.signal.aborted) {
         // The agent chose the web: run its requests HERE, in this
         // browser — cache first, so repeats are free and say their age —
