@@ -75,6 +75,14 @@ class HeaderTests(unittest.TestCase):
         csp = dict(webapp.SECURITY_HEADERS)["Content-Security-Policy"]
         self.assertIn("frame-ancestors 'none'", csp)
         self.assertIn("default-src 'self'", csp)
+        self.assertIn("object-src 'none'", csp)
+        self.assertIn("Permissions-Policy", names)
+        # Drive sync talks browser->Google directly (lib/driveSync):
+        # the GIS script, its sign-in frame and the Drive REST origin
+        # must all be allowed or the feature is dead under CSP.
+        self.assertIn("https://accounts.google.com", csp)
+        self.assertIn("frame-src https://accounts.google.com", csp)
+        self.assertIn("https://www.googleapis.com", csp)
 
     def test_teacher_routes_are_gated(self):
         for route in ("/api/chat", "/api/answer", "/api/tts",
@@ -103,7 +111,7 @@ class HeaderTests(unittest.TestCase):
         # config verbatim — lane key included. It must pop the secret
         # values and report presence only, like GET does.
         import inspect
-        src = inspect.getsource(webapp.Handler._do_POST)  # audit B wrapper split
+        src = inspect.getsource(webapp.Handler.do_POST)
         self.assertIn('resp.pop("llm_api_key"', src)
         self.assertIn('resp.pop("llm_keys"', src)
         self.assertIn('resp.pop("concept_cards_github_token"', src)

@@ -24,6 +24,29 @@ import {
 //    between bank HTML and script running in the app's origin. It
 //    stripped double-quoted event handlers only: a single-quoted
 //    handler, a javascript: link, or an iframe rode through.
+// 2b) SANITISE, audit part C: the old pattern-stripper's known holes —
+// unquoted handlers, entity/space-smuggled schemes, foreign-content
+// tags (svg/math), srcset/formaction-style attributes — all closed by
+// the allowlist, while honest table wording survives untouched.
+{
+  const dirty =
+    '<table><tr><td onclick=alert(1)>onward=5</td>' +
+    '<td><a href="java&#115;cript:alert(2)">x</a></td>' +
+    '<td><a href=" javascript:alert(3)">y</a></td>' +
+    '<td><svg><animate onbegin=alert(4)></animate></svg></td>' +
+    '<td><math><mtext><script>alert(5)</script></mtext></math></td>' +
+    '<td colspan="2" style="color:red" id="z">wide</td>' +
+    '<td><img src=x onerror=alert(6)></td>' +
+    '<td><a href="https://example.com/ok">ok</a></td></tr></table>'
+  const clean = sanitiseQuestionHtml(dirty)
+  for (const bad of [/onclick/i, /onbegin/i, /onerror/i, /javascript:/i, /<svg/i, /<math/i, /<script/i, /style=/i, /id=/i]) {
+    assert.ok(!bad.test(clean), `${bad} survived: ${clean}`)
+  }
+  assert.ok(clean.includes('onward=5'), `cell wording eaten: ${clean}`)
+  assert.ok(clean.includes('colspan="2"'), `honest colspan lost: ${clean}`)
+  assert.ok(clean.includes('href="https://example.com/ok"'), `honest link lost: ${clean}`)
+}
+
 // 3) BOARD-MATH — boardText rewrote mu_0/epsilon_0 even inside text
 //    that already carried $…$ maths, turning valid `$\mu_0$` into the
 //    mangled `$\$\mu_0$$`. Formulae already written stay untouched;
@@ -91,6 +114,29 @@ function tableWalk(): Record<string, unknown> {
     clean.includes('src="https://suydev.github.io/jeeguru/img/q1.png"'),
     `bank figure not repointed: ${clean}`,
   )
+}
+
+// 2b) SANITISE, audit part C: the old pattern-stripper's known holes —
+// unquoted handlers, entity/space-smuggled schemes, foreign-content
+// tags (svg/math), srcset/formaction-style attributes — all closed by
+// the allowlist, while honest table wording survives untouched.
+{
+  const dirty =
+    '<table><tr><td onclick=alert(1)>onward=5</td>' +
+    '<td><a href="java&#115;cript:alert(2)">x</a></td>' +
+    '<td><a href=" javascript:alert(3)">y</a></td>' +
+    '<td><svg><animate onbegin=alert(4)></animate></svg></td>' +
+    '<td><math><mtext><script>alert(5)</script></mtext></math></td>' +
+    '<td colspan="2" style="color:red" id="z">wide</td>' +
+    '<td><img src=x onerror=alert(6)></td>' +
+    '<td><a href="https://example.com/ok">ok</a></td></tr></table>'
+  const clean = sanitiseQuestionHtml(dirty)
+  for (const bad of [/onclick/i, /onbegin/i, /onerror/i, /javascript:/i, /<svg/i, /<math/i, /<script/i, /style=/i, /id=/i]) {
+    assert.ok(!bad.test(clean), `${bad} survived: ${clean}`)
+  }
+  assert.ok(clean.includes('onward=5'), `cell wording eaten: ${clean}`)
+  assert.ok(clean.includes('colspan="2"'), `honest colspan lost: ${clean}`)
+  assert.ok(clean.includes('href="https://example.com/ok"'), `honest link lost: ${clean}`)
 }
 
 // 3) BOARD-MATH: existing $…$ maths untouched, bare words converted.

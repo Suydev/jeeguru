@@ -258,32 +258,81 @@ const BANK_FIGURE_BASE = 'https://suydev.github.io/jeeguru/'
 /** Bank question HTML is content from the question bank, not markup to
  * trust blindly: style and script blocks go WITH their contents (the
  * bank's table CSS printed as raw text on student surfaces before),
- * inline style attributes go (they carry fixed pixel widths — and in
- * places a literal "undefined;"), and bank figures are pointed at the
- * published figure host, the same rule QuestionText uses.
+ * and bank figures are pointed at the published figure host, the
+ * same rule QuestionText uses.
  *
  * The table rides into the question panel through dangerouslySetInnerHTML,
  * so this is the only barrier between bank HTML and script running in
- * the app's origin: event handlers are stripped in either quoting,
- * javascript:/data:/vbscript: links are stripped, and tags that load
- * foreign content (iframe, object, embed, form) go with their contents.
- * (Unquoted handlers are the known residual: bank HTML is serialised
- * with quoted attributes, and stripping bare `on…=` runs would also eat
- * cell text such as "onward=5".) */
+ * the app's origin. It is an ALLOWLIST, not a blocklist (security
+ * audit 2026-12-10, part C — the old pattern-stripper let unquoted
+ * handlers, entity-encoded schemes and foreign-content tags such as
+ * svg/math through): only table-and-text tags survive, only a few
+ * named attributes on them, and a link/image address survives only
+ * as https (or a bank figure path, repointed). Every other tag is
+ * unwrapped to its text; script/style/foreign-content blocks go
+ * with their contents. Text between tags is untouched, so cell
+ * wording like "onward=5" is never eaten. */
+const TABLE_TAGS = new Set([
+  'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption',
+  'colgroup', 'col', 'br', 'span', 'div', 'p', 'b', 'strong', 'i',
+  'em', 'u', 'sub', 'sup', 'small', 'ul', 'ol', 'li', 'a', 'img',
+])
+const TABLE_ATTRS: Record<string, Set<string>> = {
+  td: new Set(['colspan', 'rowspan', 'align', 'valign']),
+  th: new Set(['colspan', 'rowspan', 'align', 'valign', 'scope']),
+  col: new Set(['span', 'align']),
+  colgroup: new Set(['span', 'align']),
+  a: new Set(['href']),
+  img: new Set(['src', 'alt']),
+}
+
+function cleanTableTag(tag: string): string {
+  const m = /^<\s*(\/?)\s*([a-zA-Z][a-zA-Z0-9-]*)([\s\S]*?)\/?>$/.exec(tag)
+  if (!m) return ''
+  const closing = m[1] === '/'
+  const name = m[2].toLowerCase()
+  if (!TABLE_TAGS.has(name)) return ''
+  if (closing) return `</${name}>`
+  const allowed = TABLE_ATTRS[name]
+  const kept: string[] = []
+  if (allowed) {
+    const attrRe = /([a-zA-Z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'`=<>]+))/g
+    let a: RegExpExecArray | null
+    while ((a = attrRe.exec(m[3])) !== null) {
+      const attr = a[1].toLowerCase()
+      if (!allowed.has(attr)) continue
+      let value = a[2] ?? a[3] ?? a[4] ?? ''
+      if (attr === 'href' || attr === 'src') {
+        // Decode the entities a browser would, then demand https —
+        // "java&#115;cript:" and friends never reach the page.
+        const decoded = value
+          .replace(/&#x([0-9a-f]+);?/gi, (_x, h) => String.fromCodePoint(parseInt(h, 16)))
+          .replace(/&#(\d+);?/g, (_x, d) => String.fromCodePoint(parseInt(d, 10)))
+          .replace(/[\u0000-\u0020\u007f]/g, '')
+        if (name === 'img' && /^img\/[A-Za-z0-9_\-.]+$/.test(decoded)) {
+          value = BANK_FIGURE_BASE + decoded
+        } else if (/^https:\/\//i.test(decoded)) {
+          value = decoded
+        } else {
+          continue
+        }
+      } else if (!/^[A-Za-z0-9 _\-.%]+$/.test(value)) {
+        continue
+      }
+      kept.push(` ${attr}="${value.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`)
+    }
+  }
+  if (name === 'img' && !kept.some((k) => k.startsWith(' src='))) return ''
+  if (name === 'img' && !kept.some((k) => k.startsWith(' alt='))) kept.push(' alt=""')
+  return `<${name}${kept.join('')}>`
+}
+
 export function sanitiseQuestionHtml(html: string): string {
   return html
-    .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<(iframe|object|embed|form)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<(iframe|object|embed|form)\b[^>]*\/?>/gi, '')
-    .replace(/\sstyle\s*=\s*"[^"]*"/gi, '')
-    .replace(/\sstyle\s*=\s*'[^']*'/gi, '')
-    .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
-    .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
-    .replace(/\s(?:href|src|xlink:href)\s*=\s*"(?:javascript|data|vbscript):[^"]*"/gi, '')
-    .replace(/\s(?:href|src|xlink:href)\s*=\s*'(?:javascript|data|vbscript):[^']*'/gi, '')
-    .replace(/<img\b[^>]*?\bsrc\s*=\s*"(img\/[^"]+)"[^>]*>/gi,
-      (_m, src: string) => `<img src="${BANK_FIGURE_BASE}${src}" alt="">`)
-    .replace(/<img\b(?![^>]*src\s*=\s*"https:)[^>]*>/gi, '')
+    .replace(/<(style|script|iframe|object|embed|form|svg|math|template|noscript|title|textarea|select|button)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<(style|script|iframe|object|embed|form|svg|math|template|noscript|title|textarea|select|button|link|meta|base|input|audio|video|source|track)\b[^>]*\/?>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<[^>]*>/g, cleanTableTag)
     .trim()
 }
 

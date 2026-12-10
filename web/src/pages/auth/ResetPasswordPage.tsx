@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useId, useMemo, useState, type FormEvent } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -26,6 +26,14 @@ export function ResetPasswordPage() {
   const passwordId = useId()
   const confirmId = useId()
   const { token, linkError } = useMemo(readLinkState, [])
+  // Scrub the one-time token from the address bar as soon as it is
+  // read into memory — it must not sit in history, a copied link or
+  // a screenshot while the student types (audit part C).
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname)
+    }
+  }, [])
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [pending, setPending] = useState(false)

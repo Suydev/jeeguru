@@ -46,6 +46,11 @@ export function Tex({
       katex.renderToString(repairTex(tex, display), {
         displayMode: display,
         throwOnError: false,
+        // Never let TeX emit links/HTML (\href, \htmlClass…): the
+        // formula text can come from the model or the bank. This is
+        // KaTeX's default; stated so a future edit cannot flip it
+        // silently (security audit 2026-12-10, part C).
+        trust: false,
         minRuleThickness: 0.06,
         errorColor: 'var(--text-2)',
         macros: { ...BANK_MACROS },

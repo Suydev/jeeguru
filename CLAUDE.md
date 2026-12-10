@@ -40,7 +40,10 @@ Maximum work in the student's browser, minimum on Vercel (free tiers):
   `docs/knowledge/drive-sync.md`. Privacy page: `/privacy`
   (`web/public/privacy.html`).
 - Model lane: shared free lane (OpenRouter Ember) or student's own key
-  (BYO, browser-only, per account). Lane parity: no feature difference.
+  (BYO: saved per account in the browser only, sent to our server
+  with each ask for forwarding to the provider — never stored/logged
+  server-side; audit part C corrected the old "browser-only" claim).
+  Lane parity: no feature difference.
   Voice: Microsoft Edge Neerja only; clips fetched ahead, captions +
   honest note if clips fail.
 
@@ -165,7 +168,8 @@ tool/model words, no raw ids in prose).
   student-visible surface; search itself untouched.
 - **Student data**: own account only, enforced in data layer; actions
   visible + reversible; agent adds, never silently deletes/overwrites.
-  BYO keys + Premium wallpaper stay on device.
+  BYO keys are saved on device only (transit per ask, above);
+  Premium wallpaper stays on device.
 - **Honesty**: real questions only, honest counts, unlinked/gaps named;
   watermarked figures replaced from official papers, never stripped.
 - **Design**: Quizrr concept-card presentation; Apple Liquid Glass kit

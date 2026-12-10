@@ -6,7 +6,7 @@
  * synchronously from the spec kit.
  */
 import { useEffect, useState } from 'react'
-import type { FigureSpec } from './spec.ts'
+import { parseFigureSpec, type FigureSpec } from './spec.ts'
 import { isChemKind, renderFigure, renderFigureSync, type FigureRender } from './render.ts'
 import { drawingToSvg } from './svg.ts'
 
@@ -50,7 +50,12 @@ export function Figure({
       facts = asyncRender.drawing.facts
     }
   } else {
-    const drawing = renderFigureSync(spec as FigureSpec)
+    // Same strict parse the chemistry route runs: a model-written
+    // spec reaches the SVG builder only after validation, never raw
+    // (security audit 2026-12-10, part C).
+    const parsed = parseFigureSpec(spec)
+    if (!parsed.ok) return null
+    const drawing = renderFigureSync(parsed.spec)
     if (!drawing) return null
     inner = drawingToSvg(drawing)
     facts = drawing.facts

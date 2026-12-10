@@ -1179,7 +1179,7 @@ function ByoModelSection() {
       <div>
         <h3 id="byo-heading" className="text-sm font-medium text-ink-1">Bring your own model</h3>
         <p className="mt-1 text-meta text-ink-3">
-          Your API key stays in this browser. It is sent only with asks to your provider and is never saved to your account.
+          Your API key is saved only in this browser, never to your account. With each ask it passes through JEE Guru’s server to your provider, and is not stored there.
         </p>
       </div>
 

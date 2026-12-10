@@ -5,6 +5,7 @@ import { motion } from 'motion/react'
 import type { DiagramRef, WebSourceItem } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
 import { useDiagramViewer, type DiagramSlide } from '@/lib/diagramViewer'
+import { safeExternalUrl } from '@/lib/safeUrl'
 import { cn } from '@/lib/utils'
 import { GlassLayer } from '@/components/liquid-glass/glass-layer'
 import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeeguru/preset'
@@ -175,6 +176,8 @@ export function CitationCapsules({
       ))}
 
       {webItems.map((item, i) => {
+        const safeUrl = safeExternalUrl(item.url)
+        if (!safeUrl) return null
         let label = item.title?.trim() ?? ''
         if (!label) {
           try {
@@ -186,7 +189,7 @@ export function CitationCapsules({
         return (
           <motion.a
             key={`${item.url}|${i}`}
-            href={item.url}
+            href={safeUrl}
             target="_blank"
             rel="noreferrer"
             data-citation-capsule="web"

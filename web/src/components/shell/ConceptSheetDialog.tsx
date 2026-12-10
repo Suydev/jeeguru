@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Tex } from '@/lib/math'
+import { safeExternalUrl } from '@/lib/safeUrl'
 import { sheetSegments } from '@/lib/sheetText'
 import { ListenButton } from '@/components/voice/ListenButton'
 import {
@@ -155,8 +156,10 @@ function PageChip({
       </button>
     )
   }
+  const safe = safeExternalUrl(url)
+  if (!safe) return <span className={cls}>p.{page}</span>
   return (
-    <a href={url} target="_blank" rel="noreferrer" className={cls}>
+    <a href={safe} target="_blank" rel="noreferrer" className={cls}>
       p.{page}
       <ExternalLink className="size-2.5" />
     </a>

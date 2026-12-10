@@ -181,7 +181,10 @@ export type ChatEvent =
   | { type: 'error'; message: string }
   | { type: 'no_llm'; message: string }
 
-/** BYO model: config lives in this browser only (localStorage). */
+/** BYO model: config is SAVED in this browser only (localStorage,
+ * per account). It is sent to our server with each generation ask,
+ * which forwards it to the student's provider and must not store or
+ * log it (server side: jeeguru/llm/byo.py). */
 export type ProviderFormat = 'openai-chat' | 'openai-responses' | 'anthropic'
 
 export interface ProviderConfig {

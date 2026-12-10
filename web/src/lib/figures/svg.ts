@@ -26,7 +26,12 @@ function tone(name: string | undefined, fallback = 'body'): string {
 }
 
 function esc(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
 
 function arrowHead(x1: number, y1: number, x2: number, y2: number, color: string): string {
@@ -44,7 +49,7 @@ export function nodeToSvg(n: DrawNode): string {
     case 'arrow':
       return `<line x1="${n.x1}" y1="${n.y1}" x2="${n.x2}" y2="${n.y2}" stroke="${tone(n.tone)}" stroke-width="${n.width ?? 2}" stroke-linecap="round"${n.dash ? ' stroke-dasharray="5 4"' : ''}/>` + arrowHead(n.x1, n.y1, n.x2, n.y2, tone(n.tone))
     case 'path':
-      return `<path d="${n.d}" fill="${n.fill ? tone(n.fill) : 'none'}" stroke="${tone(n.tone)}" stroke-width="${n.width ?? 2}" stroke-linecap="round" stroke-linejoin="round"${n.dash ? ' stroke-dasharray="5 4"' : ''}/>`
+      return `<path d="${esc(n.d)}" fill="${n.fill ? tone(n.fill) : 'none'}" stroke="${tone(n.tone)}" stroke-width="${n.width ?? 2}" stroke-linecap="round" stroke-linejoin="round"${n.dash ? ' stroke-dasharray="5 4"' : ''}/>`
     case 'circle':
       return `<circle cx="${n.cx}" cy="${n.cy}" r="${n.r}" fill="${n.fill ? tone(n.fill) : 'none'}" stroke="${tone(n.tone)}" stroke-width="${n.width ?? 2}"/>`
     case 'rect': {
@@ -55,7 +60,7 @@ export function nodeToSvg(n: DrawNode): string {
     case 'polygon':
       return `<polygon points="${n.points.map(([x, y]) => `${x},${y}`).join(' ')}" fill="${n.fill ? tone(n.fill) : 'none'}" stroke="${tone(n.tone)}" stroke-width="${n.width ?? 2}" stroke-linejoin="round"/>`
     case 'text':
-      return `<text x="${n.x}" y="${n.y}" font-size="${n.size ?? 16}" fill="${tone(n.tone)}" text-anchor="${n.anchor ?? 'start'}"${n.italic ? ' font-style="italic"' : ''}>${esc(n.text)}</text>`
+      return `<text x="${n.x}" y="${n.y}" font-size="${n.size ?? 16}" fill="${tone(n.tone)}" text-anchor="${['start', 'middle', 'end'].includes(n.anchor ?? '') ? n.anchor : 'start'}"${n.italic ? ' font-style="italic"' : ''}>${esc(n.text)}</text>`
     case 'plot': {
       const pts: string[] = []
       const N = 60
@@ -82,5 +87,5 @@ export function drawingToSvg(drawing: FigureDrawing, opts: { groups?: string[]; 
     .flatMap((g) => g.nodes)
     .map(nodeToSvg)
     .join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${drawing.width} ${drawing.height}" ${opts.className ? `class="${opts.className}" ` : ''}role="img" style="width:100%;height:auto;display:block">${inner}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${drawing.width} ${drawing.height}" ${opts.className ? `class="${esc(opts.className)}" ` : ''}role="img" style="width:100%;height:auto;display:block">${inner}</svg>`
 }

@@ -11,6 +11,7 @@ import {
   type PreparedAnswer,
 } from '@/lib/answerPipeline'
 import type { Passage } from '@/lib/api'
+import { safeExternalUrl } from '@/lib/safeUrl'
 import { stripExtractionDebris } from '@/lib/sourceText'
 import { cn } from '@/lib/utils'
 
@@ -147,9 +148,11 @@ function buildComponents(ctx: RenderCtx): Components {
           />
         )
       }
+      const safe = safeExternalUrl(href)
+      if (!safe) return <>{children}</>
       return (
         <a
-          href={href}
+          href={safe}
           target="_blank"
           rel="noreferrer"
           className="text-citation underline decoration-citation/40 underline-offset-2 hover:decoration-citation"
@@ -159,9 +162,9 @@ function buildComponents(ctx: RenderCtx): Components {
       )
     },
     img: ({ src, alt }) =>
-      typeof src === 'string' && src ? (
+      typeof src === 'string' && safeExternalUrl(src, 'image') ? (
         <DiagramFigure
-          slide={{ src, alt: alt || 'Source diagram', description: 'Source scan. Zoom and pan only.' }}
+          slide={{ src: safeExternalUrl(src, 'image')!, alt: alt || 'Source diagram', description: 'Source scan. Zoom and pan only.' }}
           className="my-4"
           plateClassName="bg-white p-1.5"
         />

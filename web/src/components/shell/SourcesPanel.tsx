@@ -24,6 +24,7 @@ import type { ChatContext, Passage } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
 import type { DiagramSlide } from '@/lib/diagramViewer'
 import { cn } from '@/lib/utils'
+import { safeExternalUrl } from '@/lib/safeUrl'
 import { stripExtractionDebris } from '@/lib/sourceText'
 
 export interface SourcesPanelProps {
@@ -348,14 +349,20 @@ function PanelBody({
                 <p className="font-mono text-meta text-citation">
                   WEB — not from the notes
                 </p>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1 block text-ui font-medium break-words underline-offset-2 hover:underline"
-                >
-                  {item.title || item.url}
-                </a>
+                {safeExternalUrl(item.url) ? (
+                  <a
+                    href={safeExternalUrl(item.url)!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 block text-ui font-medium break-words underline-offset-2 hover:underline"
+                  >
+                    {item.title || item.url}
+                  </a>
+                ) : (
+                  <p className="mt-1 text-ui font-medium break-words">
+                    {item.title || item.url}
+                  </p>
+                )}
                 <p className="mt-0.5 font-mono text-meta break-all text-ink-3">
                   {item.url}
                 </p>

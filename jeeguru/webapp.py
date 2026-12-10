@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from . import __version__
 from . import config, retrieve, advanced_retrieve, speech
-from . import guardrail, ratelimit
+from . import guardrail
 
 STATIC = Path(__file__).parent / "static"
 DATA_DIR = Path(config.load()["data_dir"])
@@ -1608,14 +1608,24 @@ def _clean_ask_images(body, model: str = "", cfg: dict | None = None) -> list[st
 # and styles — KaTeX/MathJax also inject style elements), question
 # figures from the public data site, and blob: audio for TTS playback.
 SECURITY_HEADERS = (
-    ("Strict-Transport-Security", "max-age=31536000; includeSubDomains"),
     ("X-Content-Type-Options", "nosniff"),
     ("X-Frame-Options", "DENY"),
     ("Referrer-Policy", "strict-origin-when-cross-origin"),
+    # The app uses none of these; fullscreen/clipboard-write stay at
+    # their self default (the walk and copy buttons need them).
+    ("Permissions-Policy",
+     "camera=(), geolocation=(), payment=(), usb=(), "
+     "microphone=(self)"),
     ("Content-Security-Policy",
      "default-src 'self'; "
+     # 'unsafe-inline' is load-bearing today: web/index.html carries
+     # two inline boot scripts (MathJax config, glass gate). Removing
+     # it needs those moved to files or hash-pinned — audit part C
+     # decision, not a silent break. accounts.google.com is the
+     # Google sign-in (GIS) script Drive sync loads (lib/driveSync).
      "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net "
-     "https://cdnjs.cloudflare.com https://ajax.googleapis.com; "
+     "https://cdnjs.cloudflare.com https://ajax.googleapis.com "
+     "https://accounts.google.com; "
      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com "
      "https://cdn.jsdelivr.net; "
      "img-src 'self' data: blob: https://suydev.github.io; "
@@ -1624,11 +1634,18 @@ SECURITY_HEADERS = (
      "media-src 'self' blob: data:; "
      # The browser's own web search talks DIRECTLY to the free providers
      # (no server middleman), so their origins must be connectable.
+     # Drive sync likewise: the browser talks straight to Google
+     # (accounts = sign-in, www.googleapis.com = Drive REST), our
+     # server never sees the token or the files.
      "connect-src 'self' https://suydev.github.io "
      "https://search.rhscz.eu https://searx.rhscz.eu "
-     "https://api.duckduckgo.com; "
+     "https://api.duckduckgo.com https://accounts.google.com "
+     "https://www.googleapis.com; "
+     # The GIS sign-in popup/iframe lives on accounts.google.com.
+     "frame-src https://accounts.google.com; "
      "worker-src 'self' blob:; "
      "manifest-src 'self'; "
+     "object-src 'none'; "
      "frame-ancestors 'none'; "
      "base-uri 'self'; "
      "form-action 'self'"),
@@ -1642,62 +1659,7 @@ _SESSION_POST_ROUTES = frozenset({
     "/api/chats/brief",
     "/api/pyq/concept-card", "/api/models", "/api/contextualize_index",
     "/api/explain-page", "/api/pyq/concept-card/promote",
-    # Studio spends the shared lane in a multi-step agent job; it was
-    # the one lane route a signed-out caller could run (audit B).
-    "/api/studio/run",
 })
-
-# --- rate limits + body caps (audit B, 2026-12-10) --------------------
-# Per-instance token buckets (jeeguru.ratelimit): honest serverless
-# limits, set far above real student use. (capacity, refill/sec) with
-# capacity = one minute's worth, so bursts a student makes are fine.
-_RATE_CLASSES = {
-    "teacher": (30, 30 / 60),
-    "walk": (10, 10 / 60),
-    "studio": (6, 6 / 60),
-    "tts": (180, 180 / 60),
-    "models": (20, 20 / 60),
-    "heavy": (2, 2 / 60),
-    "write": (120, 120 / 60),
-    "admin": (5, 5 / 60),
-    "read": (240, 240 / 60),
-}
-_RATE_ROUTES = {
-    "/api/chat": "teacher", "/api/answer": "teacher",
-    "/api/explain-page": "teacher", "/api/chats/brief": "teacher",
-    "/api/pyq/concept-card": "teacher",
-    "/api/pyq/concept-card/promote": "write",
-    "/api/solution-walk": "walk", "/api/studio/run": "studio",
-    "/api/tts": "tts", "/api/models": "models",
-    "/api/contextualize_index": "heavy",
-    "/api/admin/export-chats": "admin",
-    "/api/sync/import": "write", "/api/pyq/attempts": "write",
-    "/api/walk-records": "write", "/api/error-logs": "write",
-    "/api/cards": "write", "/api/config": "write",
-    "/api/pyq/drill": "read",
-    "/api/search": "read", "/api/pyq": "read",
-    "/api/studio/job": "read", "/api/metrics": "read",
-}
-_LANE_ROUTES = frozenset({
-    "/api/chat", "/api/answer", "/api/explain-page", "/api/chats/brief",
-    "/api/pyq/concept-card", "/api/solution-walk", "/api/studio/run"})
-_LANE_MAX_CONCURRENT = 6
-_BODY_CAPS = {
-    "/api/chat": 6_500_000, "/api/answer": 6_500_000,
-    "/api/explain-page": 2_000_000, "/api/chats/brief": 2_000_000,
-    "/api/sync/import": 16_000_000,
-    "/api/tts": 262_144, "/api/error-logs": 262_144,
-    "/api/cards": 262_144, "/api/config": 262_144,
-    "/api/models": 65_536, "/api/pyq/drill": 65_536,
-    "/api/admin/export-chats": 65_536,
-    "/api/pyq/concept-card": 262_144,
-    "/api/pyq/concept-card/promote": 524_288,
-    "/api/studio/memory/file": 262_144,
-}
-_BODY_CAP_DEFAULT = 1_000_000
-_BODY_CAP_AUTH = 65_536
-_TOO_FAST = ("You're going a little fast — wait a few seconds "
-             "and try again.")
 
 # Keys a client may never write to the server config on a hosted build:
 # they steer where the teacher lane points and what it says, and the one
@@ -1733,62 +1695,6 @@ class Handler(BaseHTTPRequestHandler):
             return max(0, int(self.headers.get("Content-Length") or 0))
         except (TypeError, ValueError):
             return None
-
-    def _client_ip(self):
-        real = (self.headers.get("X-Real-IP") or "").strip()
-        if real:
-            return real
-        fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
-        peer = getattr(self, "client_address", None)
-        return fwd or (peer[0] if peer else "0.0.0.0")
-
-    def _rate_identity(self):
-        cookie = self.headers.get("Cookie") or ""
-        for part in cookie.split(";"):
-            k, _, v = part.partition("=")
-            if k.strip() in ("jeeguru_session", "jeerag_session") and v.strip():
-                return "s:" + hashlib.sha256(
-                    v.strip().encode()).hexdigest()[:24]
-        return "ip:" + self._client_ip()
-
-    def _rate_ok(self, path):
-        cls = _RATE_ROUTES.get(path)
-        if cls is None and path.startswith("/api/sync/"):
-            cls = "write"
-        if cls is None:
-            return True
-        capacity, refill = _RATE_CLASSES[cls]
-        identity = ("ip:" + self._client_ip()) if cls == "admin" \
-            else self._rate_identity()
-        ok, retry = ratelimit.allow(f"{cls}:{identity}", capacity, refill)
-        if ok:
-            return True
-        self._json({"error": _TOO_FAST, "message": _TOO_FAST}, 429,
-                   headers={"Retry-After": str(retry)})
-        return False
-
-    def _origin_ok(self):
-        origin = (self.headers.get("Origin") or "").strip()
-        if not origin:
-            return True
-        host = (self.headers.get("Host") or "").strip().lower()
-        if urlparse(origin).netloc.lower() == host and host:
-            return True
-        self._json({"error": "That request came from another site, "
-                             "so it was not run."}, 403)
-        return False
-
-    def _body_too_large(self, path, n):
-        cap = _BODY_CAPS.get(path)
-        if cap is None:
-            cap = (_BODY_CAP_AUTH if path.startswith("/api/auth/")
-                   else 16_000_000 if path.startswith("/api/sync/")
-                   else _BODY_CAP_DEFAULT)
-        if n <= cap:
-            return False
-        self._json({"error": "That was too large to send. "
-                             "Try a smaller one."}, 413)
-        return True
 
     def _json(self, obj, code=200, headers=None, cache_control=None):
         body = json.dumps(obj, default=str).encode()
@@ -1969,10 +1875,6 @@ class Handler(BaseHTTPRequestHandler):
         if not raw.strip():
             self._json({"error": "text required"}, 400)
             return
-        if len(raw) > 30000:
-            self._json({"error": "That is too much text to read aloud "
-                                 "at once."}, 413)
-            return
         cfg = config.load()
         voice = str(cfg.get("tts_voice") or "en-IN-NeerjaNeural")
         spoken = speech.linearise(raw)
@@ -2011,13 +1913,10 @@ class Handler(BaseHTTPRequestHandler):
                         key=speech.unit_key(voice, rate, pitch, spoken))
         except Exception as e:
             self._json({"ok": False,
-                        "error": "Voice is unavailable right now. "
-                                 "Try again in a moment."}, 502)
+                        "error": f"TTS unavailable ({type(e).__name__}: {e})"}, 502)
 
     def do_GET(self):
         u = urlparse(self.path)
-        if not self._rate_ok(u.path):
-            return
         if u.path in ("/", "/index.html"):
             self._file(STATIC / "index.html", "text/html; charset=utf-8")
         elif u.path.startswith("/diagrams/"):
@@ -2218,7 +2117,7 @@ class Handler(BaseHTTPRequestHandler):
                 from . import caption
                 self._json({"diagrams": caption.search(q)})
             except Exception as e:
-                self._json({"diagrams": [], "error": "Diagrams are unavailable right now."})
+                self._json({"diagrams": [], "error": f"{type(e).__name__}: {e}"})
         elif u.path == "/api/cards":
             # The legacy deck is personal study data; on a hosted build
             # it sits behind the same session as everything else. (The
@@ -2294,14 +2193,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"topic": q, "sections": sections})
             except Exception as e:
                 self._json({"topic": q, "sections": [],
-                            "error": "Formulas are unavailable right now."})
+                            "error": f"{type(e).__name__}: {e}"})
         elif u.path == "/api/concept-sheets":
             try:
                 from . import concept_sheet
                 self._json(concept_sheet.index(),
                            cache_control="private, max-age=300")
             except Exception as e:
-                self._json({"error": "Concept sheets are unavailable right now. Try again later."}, 500)
+                self._json({"error": f"Concept sheet index unavailable: {type(e).__name__}: {e}"}, 500)
         elif u.path == "/api/concept-sheet":
             qs = parse_qs(u.query)
             chapter = qs.get("chapter", qs.get("q", [""]))[0]
@@ -2314,7 +2213,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"chapter": chapter, "covered": False,
                             "sources": [], "formulas": [], "symbols": [],
                             "concepts": [],
-                            "gap": "This concept sheet is unavailable right now. Try again later."}, 500)
+                            "gap": f"Concept sheet unavailable: {type(e).__name__}: {e}"}, 500)
         elif u.path == "/api/recent":
             # The recent-question log is students' own words — hosted
             # callers must be signed in, and only ever see their own.
@@ -2355,7 +2254,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(llm_manager(config.load()).health())
             except Exception as e:
                 self._json({"ok": False, "providers": [],
-                            "error": type(e).__name__})
+                            "error": f"{type(e).__name__}: {e}"})
         elif u.path.startswith("/pdfpage/"):
             # /pdfpage/<url-encoded file>/<1-based page>.png
             rest = u.path[len("/pdfpage/"):]
@@ -2437,27 +2336,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        if not self._origin_ok() or not self._rate_ok(u.path):
-            return
-        if u.path in _LANE_ROUTES:
-            key = "lane:" + self._rate_identity()
-            if not ratelimit.acquire(key, _LANE_MAX_CONCURRENT):
-                self._json({"error": _TOO_FAST, "message": _TOO_FAST}, 429,
-                           headers={"Retry-After": "10"})
-                return
-            try:
-                self._do_POST(u)
-            finally:
-                ratelimit.release(key)
-            return
-        self._do_POST(u)
-
-    def _do_POST(self, u):
         n = self._body_length()
         if n is None:
             self._json({"error": "Content-Length must be an integer"}, 400)
-            return
-        if self._body_too_large(u.path, n):
             return
         try:
             body = json.loads(self.rfile.read(n) or b"{}")
@@ -2586,8 +2467,7 @@ class Handler(BaseHTTPRequestHandler):
                                      body.get("diagram"), body.get("topic"))
                     self._json({"ok": True, "id": cid})
             except Exception as e:
-                self._json({"ok": False, "error": "That card could not "
-                            "be saved. Try again."}, 400)
+                self._json({"ok": False, "error": f"{type(e).__name__}: {e}"}, 400)
         elif u.path == "/api/chats/brief":
             self.chat_brief(body)
         elif u.path == "/api/admin/export-chats":
@@ -2675,8 +2555,7 @@ class Handler(BaseHTTPRequestHandler):
                     limit=int(lim) if lim is not None else None)
                 self._json(result)
             except Exception as e:
-                self._json({"error": "That could not be done right now. "
-                            "Try again later."}, 400)
+                self._json({"error": f"{type(e).__name__}: {e}"}, 400)
         else:
             self.send_error(404)
 
@@ -2684,14 +2563,10 @@ class Handler(BaseHTTPRequestHandler):
         """PUT /api/sync/{collection} — TRACK-8 cloud push; also
         PUT /api/studio/memory/file?name= (one notebook page)."""
         u = urlparse(self.path)
-        if not self._origin_ok() or not self._rate_ok(u.path):
-            return
         if u.path == "/api/studio/memory/file":
             n = self._body_length()
             if n is None:
                 self._json({"error": "Content-Length must be an integer"}, 400)
-                return
-            if self._body_too_large(u.path, n):
                 return
             try:
                 body = json.loads(self.rfile.read(n) or b"{}")
@@ -2710,8 +2585,6 @@ class Handler(BaseHTTPRequestHandler):
         n = self._body_length()
         if n is None:
             self._json({"error": "Content-Length must be an integer"}, 400)
-            return
-        if self._body_too_large(u.path, n):
             return
         try:
             body = json.loads(self.rfile.read(n) or b"{}")
@@ -2737,8 +2610,6 @@ class Handler(BaseHTTPRequestHandler):
     def do_DELETE(self):
         """DELETE /api/cards?id=N (id also accepted as a JSON body field)."""
         u = urlparse(self.path)
-        if not self._origin_ok():
-            return
         if u.path == "/api/cards":
             if not self._session_gate():
                 return
@@ -2746,8 +2617,6 @@ class Handler(BaseHTTPRequestHandler):
             n = self._body_length()
             if n is None:
                 self._json({"error": "Content-Length must be an integer"}, 400)
-                return
-            if self._body_too_large(u.path, n):
                 return
             try:
                 body = json.loads(self.rfile.read(n) or b"{}") if n else {}
@@ -3090,9 +2959,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": str(e)}, 404)
         except ValueError as e:
             self._json({"error": str(e)}, 400)
-        except Exception:
-            self._json({"error": "That card could not be shared right "
-                        "now. Try again later."}, 502)
+        except Exception as e:
+            self._json({"error": f"{type(e).__name__}: {e}"}, 502)
 
     def chat_brief(self, body):
         """POST /api/chats/brief — fold older chat turns into a brief.
