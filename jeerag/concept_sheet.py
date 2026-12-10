@@ -21,6 +21,13 @@ _LINKS: dict[str, dict[str, Any]] | None = None
 _TOPICS: dict[str, dict[str, Any]] | None = None
 _INDEX: list[dict[str, Any]] | None = None
 
+# The files table stores subjects lowercase ("maths"); the library's
+# display subjects are the authored notes' ("Mathematics"). A chapter
+# whose sheet is not authored yet must still land in the same library
+# group as its authored siblings, not in a lowercase group of its own.
+_DISPLAY_SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry",
+                     "maths": "Mathematics"}
+
 
 def _load() -> dict[str, dict[str, Any]]:
     global _DATA
@@ -159,7 +166,9 @@ def index() -> list[dict[str, Any]]:
             "chapter": (note or {}).get("chapter", label),
             "topic": (note or {}).get("topic", ""),
             "title": (note or {}).get("title", ""),
-            "subject": (note or {}).get("subject", "") or str(row.get("subject", "")),
+            "subject": (note or {}).get("subject", "") or _DISPLAY_SUBJECTS.get(
+                str(row.get("subject", "")).strip().lower(),
+                str(row.get("subject", ""))),
             "thin": bool((note or {}).get("thin")),
             "covered": note is not None,
             "counts": counts,
