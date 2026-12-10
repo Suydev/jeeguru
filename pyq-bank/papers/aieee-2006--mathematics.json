@@ -2110,5 +2110,60 @@
   "concept": null,
   "fillSource": "old-bank-jee-pyq-studio",
   "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
+ },
+ "hYawqjqSy59anVIp": {
+  "id": "hYawqjqSy59anVIp",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2006",
+  "paperTitle": "AIEEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The value of integral, $\\int\\limits_3^6 {{{\\sqrt x } \\over {\\sqrt {9 - x}  + \\sqrt x }}} dx$  is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over 2}$ "
+   },
+   {
+    "id": "B",
+    "text": "${3 \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "$2$"
+   },
+   {
+    "id": "D",
+    "text": "$1$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$I = \\int\\limits_3^6 {{{\\sqrt x } \\over {\\sqrt {9 - x}  + \\sqrt x }}} dx\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( 1 \\right)$\n<br><br>$I = \\int\\limits_3^6 {{{\\sqrt {9 - x} } \\over {\\sqrt {9 - x}  + \\sqrt x }}} dx\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( 2 \\right)$\n<br><br>$\\left[ \\, \\right.$ using $\\int\\limits_a^b {f\\left( x \\right)dx = \\int\\limits_a^b {f\\left( {a + b - x} \\right)dx} }$ $\\left. \\, \\right]$\n<br><br>Adding equation $(1)$ and $(2)$ \n<br><br>$2I = \\int\\limits_3^6 {dx}  = 3 \\Rightarrow I = {3 \\over 2}$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillNote": "Re-filed from aieee-2005 on 2026-12-10: ExamSide labels this question AIEEE 2006 in both its chapter-listing badge and its question page, and its AIEEE 2005 chapter listing (226 entries) does not contain it; the bank's aieee-2005 file held 226 records against the official 225 while aieee-2006 was short exactly this one mathematics question. Answer re-verified two ways on ExamSide (answer check B; worked solution derives 3/2 = option B, same option order)."
  }
 }
