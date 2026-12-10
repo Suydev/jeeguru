@@ -2,7 +2,8 @@
 
 Last updated: 2026-12-10. Read this first; it should answer most
 "where/what/how" questions without reading the whole repo. Deeper pages:
-`docs/knowledge/`. No changing numbers live here — counts/sizes point to
+`docs/knowledge/`. Future ideas (idea only, not researched or promised):
+`FUTURE-PLAN.md` at repo root. No changing numbers live here — counts/sizes point to
 living files (see "Where living numbers live").
 
 ## What JEE Guru is
