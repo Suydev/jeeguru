@@ -17,8 +17,17 @@ export interface QisBundle {
 /** say text -> clip path (relative to the player folder), per language. */
 export type QisClips = Partial<Record<'en' | 'hi', Record<string, string>>>
 
+/** One citation strip for every surface. A parenthesised chunk naming
+ * a .pdf file is a source marker: it belongs in the answer's citation
+ * capsules, never on the board and never in the spoken script — the
+ * voice read "(59 ELECTROMAGNETIC WAVES ….pdf, p.2)" aloud on a cached
+ * walk because only board text was stripped. clean() is the funnel
+ * every adapter string passes through (board, says, options, titles),
+ * so the strip lives here and covers them all. */
+const CITATION_RE = /\s*\([^()]*\.pdf\b[^()]*\)/gi
+
 function clean(value: string | undefined, fallback = ''): string {
-  return (value ?? fallback).replace(/\s+/g, ' ').trim()
+  return (value ?? fallback).replace(CITATION_RE, '').replace(/\s+/g, ' ').trim()
 }
 
 function lineSay(line: BoardLine, lang: 'en' | 'hi', fallback: string): string {
@@ -39,9 +48,13 @@ function lineSay(line: BoardLine, lang: 'en' | 'hi', fallback: string): string {
 export function boardText(text: string): string {
   const cleanPart = (part: string): string =>
     part
-      .replace(/\s*\([^()]*\.pdf\b[^()]*\)/gi, '')
+      .replace(CITATION_RE, '')
       .replace(/\bmu_?0\b/gi, '$\\mu_0$')
       .replace(/\bepsilon_?0\b/gi, '$\\epsilon_0$')
+      // Statement style (walk rule B6): "::" is never board writing.
+      // New walks are cleaned at generation; this is the net that keeps
+      // a cached old-shape walk from writing it either.
+      .replace(/:{2,}/g, ':')
       .replace(/\s+/g, ' ')
   // A formula the model already wrote in the text keeps its own dollars:
   // rewriting mu_0 inside $…$ would turn valid `$\mu_0$` into the
@@ -55,10 +68,85 @@ export function boardText(text: string): string {
 }
 
 function lineBoard(line: BoardLine, lang: 'en' | 'hi'): string {
-  const text = boardText(lang === 'hi' ? clean(line.textHi ?? line.text) : clean(line.text))
+  const raw = boardText(lang === 'hi' ? clean(line.textHi ?? line.text) : clean(line.text))
+  // The join below adds the one colon that introduces the formula, so
+  // the text itself must not end with one — a trailing colon in the
+  // text is exactly how "::" reached the board on cached walks.
+  const text = line.tex ? raw.replace(/:\s*$/, '') : raw
   if (line.tex && text) return `${text}: $${line.tex}$`
   if (line.tex) return `$${line.tex}$`
   return text
+}
+
+/** Gate choices, prompts and panel options are plain strings, but a
+ * choice can carry a formula ("kinetic, f_k = μ_k N"). Everywhere else
+ * the walk typesets maths from $…$ spans; a choice written with a bare
+ * formula stayed flat text because nothing wrapped it. Wrap each run
+ * of formula-looking tokens in $…$ so the engine typesets choices
+ * exactly like board lines. Conservative by design: a run only opens
+ * on a token carrying a formula mark (_, ^, \, or an equation sign),
+ * and plain-word options pass through untouched. Text that already
+ * carries $…$ spans keeps them (boardText's split protects them). */
+export function mathsText(text: string): string {
+  const wrapRuns = (part: string): string => {
+    const tokens = part.split(/(\s+)/)
+    const isMark = (t: string) => /[_^\\]/.test(t) || /^[A-Za-z0-9.]+[=<>]/.test(t) || /[=<>]$/.test(t)
+    const isJoiner = (t: string) => /^[A-Za-z0-9.]+$/.test(t) || /^[+\-*/=<>(),.]$/.test(t)
+    let out = ''
+    let run: string[] = []
+    const flush = () => {
+      if (run.length) out += `$${run.join(' ')}$`
+      run = []
+    }
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i]
+      if (/^\s+$/.test(t) || t === '') {
+        if (run.length) {
+          // A space inside a run survives only when the next real
+          // token continues the formula.
+          const next = tokens.slice(i + 1).find((x) => x.trim() !== '')
+          if (next !== undefined && (isMark(next) || isJoiner(next))) continue
+          flush()
+        }
+        out += t
+        continue
+      }
+      if (isMark(t) || (run.length && isJoiner(t))) run.push(t)
+      else {
+        flush()
+        out += t
+      }
+    }
+    flush()
+    return out
+  }
+  return text
+    .split(/(\$\$[^$]*\$\$|\$[^$]*\$)/g)
+    .map((part, i) => (i % 2 === 1 ? part : wrapRuns(part)))
+    .join('')
+}
+
+/** A detour body as the short lines the player writes and speaks one
+ * by one — never one paragraph. ONE source for the lesson and the
+ * voice prefetch (walkSections): a line the lesson speaks but the
+ * prefetch never fetched would play silent. Sentences are the lines;
+ * an over-long sentence is cut at its commas so no single board line
+ * becomes a wall either. */
+export function detourLines(body: string): string[] {
+  const sentences = clean(body).match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) ?? []
+  const lines: string[] = []
+  for (const raw of sentences) {
+    let s = raw.trim()
+    if (!s) continue
+    while (s.length > 140) {
+      const cut = s.lastIndexOf(', ', 140)
+      if (cut < 40) break
+      lines.push(s.slice(0, cut + 1).trim())
+      s = s.slice(cut + 2).trim()
+    }
+    if (s) lines.push(s)
+  }
+  return lines.length ? lines : [clean(body)].filter(Boolean)
 }
 
 /** Shorten at a word boundary: a hard slice can cut a word — or a formula —
@@ -90,7 +178,7 @@ function playerOptions(walk: InteractiveSolutionWalkData): Array<{ id: string; t
   const answer = clean(walk.notes.answer)
   return choices.map((text, index) => ({
     id: String.fromCharCode(65 + index),
-    text,
+    text: mathsText(clean(text)),
     isCorrect: answer ? clean(text).toLowerCase() === answer.toLowerCase() : index === 0,
   }))
 }
@@ -116,13 +204,18 @@ export function toQisQuestion(walk: InteractiveSolutionWalkData): Record<string,
     // the reading phase's diagram first, else the first step's. The
     // player shows it in the question panel while the teacher reads
     // and explains it.
-    figures: walk.reading?.diagram?.src || walk.steps.find((step) => step.diagram?.src)?.diagram?.src
-      ? [{
-          src: (walk.reading?.diagram?.src
-            ?? walk.steps.find((step) => step.diagram?.src)?.diagram?.src) as string,
-          spots: {},
-        }]
-      : [],
+    figures: [
+      ...(walk.reading?.diagram?.src || walk.steps.find((step) => step.diagram?.src)?.diagram?.src
+        ? [{
+            src: (walk.reading?.diagram?.src
+              ?? walk.steps.find((step) => step.diagram?.src)?.diagram?.src) as string,
+            spots: {},
+          }]
+        : []),
+      // Drawn figures (figure specs) are NOT panel pictures: they are
+      // drawn on the board itself, stroke by stroke, through
+      // figureSidecar below — the panel keeps only scanned diagrams.
+    ],
     n: 1,
     section: 'Walk',
   }
@@ -250,18 +343,51 @@ interface LessonSink {
   note: (say: string) => void
 }
 
-/** One step's board items: its lines written in order, its stuck detour
- *  as a side branch, its your-turn gate as a choice question. Shared by
- *  the main walk and the alternate route so both play identically. */
+/** A step's heading: the title written on the board as its own line
+ * when the step starts (Quizrr writes its section headings on the
+ * board; jeerag's adapter used to drop titles entirely, so a student
+ * never saw where a new idea began). The title is also spoken when it
+ * is speakable (a plain-words title — one carrying maths stays a
+ * silent written heading). ONE source for the lesson and the voice
+ * prefetch: a spoken heading the prefetch never fetched would play
+ * silent. */
+export function stepHeading(
+  step: SolutionStep,
+  lang: 'en' | 'hi',
+): { board: string; say: string } | null {
+  const title = clean(lang === 'hi' ? (step.titleHi ?? step.title) : step.title)
+  if (!title) return null
+  const speakable = !/[$\\]/.test(title) && title.length <= 80
+  return { board: mathsText(boardText(title)), say: speakable ? title : '' }
+}
+
+/** One step's board items: its heading, its lines written in order,
+ *  its stuck detour as a side branch, its your-turn gate as a choice
+ *  question. Shared by the main walk and the alternate route so both
+ *  play identically. `starts`, when given, records the item index at
+ *  which each step begins (its heading) — the concept map is built
+ *  from it. */
 function buildStepItems(
   steps: SolutionStep[],
   lang: 'en' | 'hi',
   sink: LessonSink,
   idPrefix = '',
+  starts?: Map<string, number>,
 ) {
   const { items, sides, note } = sink
   steps.slice(0, 16).forEach((step, index) => {
     const stepId = step.id || `step-${index + 1}`
+    if (starts && !starts.has(stepId)) starts.set(stepId, items.length)
+    const heading = stepHeading(step, lang)
+    if (heading) {
+      if (heading.say) note(heading.say)
+      items.push({
+        type: 'write',
+        id: `${idPrefix}${stepId}-head`,
+        board: heading.board,
+        ...(heading.say ? { say: heading.say, caption: heading.say } : {}),
+      })
+    }
     step.lines.forEach((line, lineIndex) => {
       const say = lineSay(line, lang, clean(step.title, `Step ${index + 1}`))
       note(say)
@@ -277,7 +403,11 @@ function buildStepItems(
       const host = idPrefix + (step.stuck.lineId || step.lines[0]?.id || stepId)
       const body = clean(lang === 'hi' ? (step.stuck.bodyHi ?? step.stuck.body) : step.stuck.body)
       if (body) {
-        note(body)
+        // The detour is written onto the board line by line and spoken
+        // line by line (detourLines — the same split the voice
+        // prefetch fetches), never as one paragraph wall.
+        const lines = detourLines(body)
+        lines.forEach((line) => note(line))
         sides[host] = [
           {
             id: `${host}-stuck`,
@@ -285,12 +415,12 @@ function buildStepItems(
               en: clean(step.stuck.title, 'Simpler explanation'),
               hi: clean(step.stuck.titleHi ?? step.stuck.title, 'Simpler explanation'),
             },
-            // The side step needs a board text of its own: the player
+            // Each side step needs a board text of its own: the player
             // writes `board` on the detour card and speaks `say`. Without
             // it the card wrote the word "undefined" (the engine now also
             // falls back to the spoken words, so a missing board can
             // never print raw again).
-            steps: [{ type: 'say', say: body, caption: body, board: boardText(body) }],
+            steps: lines.map((line) => ({ type: 'say', say: line, caption: line, board: boardText(line) })),
           },
         ]
       }
@@ -314,8 +444,8 @@ function buildStepItems(
         type: 'ask',
         id: `${idPrefix}${stepId}-ask`,
         kind: 'choice',
-        board: boardText(prompt),
-        choices: options,
+        board: mathsText(boardText(prompt)),
+        choices: options.map((option) => mathsText(clean(option))),
         answer: gate.correctIndex,
         explain: right,
         say: prompt,
@@ -378,7 +508,39 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
   }
 
   const sides: Record<string, unknown[]> = {}
-  buildStepItems(walk.steps, lang, { items, sides, note })
+  const starts = new Map<string, number>()
+  buildStepItems(walk.steps, lang, { items, sides, note }, '', starts)
+
+  // Concept marks for the player: the item index where each concept
+  // begins. The engine builds its seek segments from these, so every
+  // seek and every resume lands on a concept start — never
+  // mid-concept. The first concept starts at the very first item
+  // (the opening and reading belong to it). A walk without marks
+  // falls back to step starts as the snap points until it is
+  // regenerated with real marks (walk rule K1).
+  const conceptStarts: Array<{ idx: number; title: string }> = []
+  const seenIdx = new Set<number>()
+  const pushConcept = (idx: number, conceptTitle: string) => {
+    if (idx < 0 || seenIdx.has(idx)) return
+    seenIdx.add(idx)
+    conceptStarts.push({
+      idx,
+      title: mathsText(boardText(clean(conceptTitle))) || `Part ${conceptStarts.length + 1}`,
+    })
+  }
+  if (walk.concepts?.length) {
+    walk.concepts.forEach((concept, i) => {
+      const idx = i === 0 ? 0 : starts.get(concept.stepId)
+      if (idx !== undefined) pushConcept(idx, concept.title)
+    })
+  }
+  if (!conceptStarts.length) {
+    walk.steps.slice(0, 16).forEach((step, index) => {
+      const idx = index === 0 ? 0 : starts.get(step.id || `step-${index + 1}`)
+      if (idx !== undefined) pushConcept(idx, step.title || `Step ${index + 1}`)
+    })
+  }
+  conceptStarts.sort((a, b) => a.idx - b.idx)
 
   addSay(walk.ending.confidencePrompt || 'How sure are you now?')
   note(GENERIC_TRY_AGAIN)
@@ -430,11 +592,19 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
         reveal: { say: GENERIC_REVEAL, caption: GENERIC_REVEAL },
       },
       scenes: [{ id: 'main', items }],
+      ...(conceptStarts.length ? { concepts: conceptStarts } : {}),
       ...(faster ? { faster } : {}),
       remember: walk.notes.keyPoints[0]
-        ? { board: walk.notes.keyPoints[0], say: walk.notes.keyPoints[0], caption: walk.notes.keyPoints[0] }
+        ? {
+            board: mathsText(boardText(clean(walk.notes.keyPoints[0]))),
+            say: walk.notes.keyPoints[0],
+            caption: walk.notes.keyPoints[0],
+          }
         : undefined,
-      glance: { method: walk.notes.method ?? walk.insight, formula: walk.notes.keyFormula ?? '' },
+      glance: {
+        method: walk.notes.method ?? walk.insight,
+        formula: walk.notes.keyFormula ? `$${walk.notes.keyFormula}$` : '',
+      },
       speak: [],
     },
     audio,
@@ -498,6 +668,8 @@ export function walkSections(
   }
   walk.steps.slice(0, 16).forEach((step, index) => {
     const says: string[] = []
+    const heading = stepHeading(step, lang)
+    if (heading?.say) says.push(heading.say)
     step.lines.forEach((line) => {
       says.push(lineSay(line, lang, clean(step.title, `Step ${index + 1}`)))
     })
@@ -511,7 +683,7 @@ export function walkSections(
     push(step.id || `step-${index + 1}`, says)
     if (step.stuck) {
       const body = clean(lang === 'hi' ? (step.stuck.bodyHi ?? step.stuck.body) : step.stuck.body)
-      if (body) push(`${step.id || `step-${index + 1}`}-stuck`, [body])
+      if (body) push(`${step.id || `step-${index + 1}`}-stuck`, detourLines(body))
     }
   })
   const ending = [clean(walk.ending.confidencePrompt || 'How sure are you now?')]

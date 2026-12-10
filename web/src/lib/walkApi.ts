@@ -99,6 +99,23 @@ function parseDiagram(v: unknown): SolutionStep['diagram'] {
   return src ? { src, caption: str(r?.caption) } : undefined
 }
 
+function parseConcepts(v: unknown, steps: SolutionStep[]): InteractiveSolutionWalkData['concepts'] {
+  if (!Array.isArray(v)) return undefined
+  const order = new Map(steps.map((step, i) => [step.id, i]))
+  const out: Array<{ id: string; title: string; stepId: string }> = []
+  const seen = new Set<string>()
+  v.forEach((value, i) => {
+    const r = record(value)
+    const stepId = r && str(r.stepId ?? r.step_id)
+    const title = r && str(r.title)
+    if (!stepId || !title || !order.has(stepId) || seen.has(stepId)) return
+    seen.add(stepId)
+    out.push({ id: str(r?.id) ?? `c${i + 1}`, title, stepId })
+  })
+  out.sort((a, b) => (order.get(a.stepId) ?? 0) - (order.get(b.stepId) ?? 0))
+  return out.length ? out : undefined
+}
+
 function parseStuck(v: unknown, lineIds: Set<string>): StuckDetour | undefined {
   const r = record(v)
   if (!r) return
@@ -266,7 +283,7 @@ export function parseWalk(payload: unknown, fallbackQuestion: string): Interacti
     : typeof r.expected_steps === 'number' ? r.expected_steps : undefined
   const truncated = Boolean(r.truncated) || (expected !== undefined && steps.length < expected)
   const walk: InteractiveSolutionWalkData = {
-    schemaVersion: 2,
+    schemaVersion: typeof r.schemaVersion === 'number' ? r.schemaVersion : 2,
     walkId: str(r.walkId ?? r.walk_id) ?? `walk-${Date.now().toString(36)}`,
     question: str(r.question) ?? fallbackQuestion,
     opening: {
@@ -280,6 +297,7 @@ export function parseWalk(payload: unknown, fallbackQuestion: string): Interacti
       } : undefined,
     },
     steps,
+    concepts: parseConcepts(r.concepts, steps),
     reading: parseReading(r.reading),
     keyPoints,
     keyPointsHi: strings(r.keyPointsHi ?? r.key_points_hi, 8),

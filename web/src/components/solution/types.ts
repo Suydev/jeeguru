@@ -85,6 +85,16 @@ export interface SolutionStep {
   gate?: SolutionGate
 }
 
+/** A concept mark: the player may land a seek or a resume only at a
+ * concept's first step — never mid-concept. Set by the model when the
+ * walk is built (walk rule K1); walks without marks fall back to step
+ * starts as the snap points. */
+export interface WalkConcept {
+  id: string
+  title: string
+  stepId: string
+}
+
 export interface SolutionEvidenceChip {
   file: string
   page: number
@@ -138,7 +148,7 @@ export interface WalkIncomplete {
 }
 
 export interface InteractiveSolutionWalkData {
-  schemaVersion: 2
+  schemaVersion: number
   walkId: string
   question: string
   /** The bank's own HTML for this question, when the client could
@@ -149,6 +159,7 @@ export interface InteractiveSolutionWalkData {
   questionHtml?: string
   opening: WalkOpening
   reading?: WalkReading
+  concepts?: WalkConcept[]
   steps: SolutionStep[]
   keyPoints: string[]
   keyPointsHi?: string[]
