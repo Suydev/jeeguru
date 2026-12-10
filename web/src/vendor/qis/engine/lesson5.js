@@ -17855,6 +17855,12 @@ export default function (rt) {
     };
     P.replay = function () {
       if (!this.board) return;
+      try {
+        var key = this._walkPosKey();
+        if (key) localStorage.removeItem(key);
+      } catch (e) {
+        /* nothing to forget */
+      }
       return this.route && this.route.way ? this.startWay(this.route) : this.start();
     };
     // A way, from its top, on its own clean board: its name first, so the board says which solution this is
@@ -18205,17 +18211,47 @@ export default function (rt) {
             t += d;
           }
         });
-      r.items.forEach(function (it, i) {
-        if (!self.isStepSeg(it)) return;
-        segs.push({
-          k: segs.length,
-          idx: i,
-          at: segs.length ? i : 0,
-          t0: segs.length ? list[i].t0 : 0,
-          ask: it.type === 'ask',
-          title: LC.stepTitle(self.twinItem(it)),
+      // Concept marks (jeerag walk rule K1): when the lesson carries
+      // concepts — the item index where each concept begins — the
+      // bar's segments ARE the concepts, so every seek the bar offers
+      // lands on a concept start, never mid-concept. The adapter
+      // always supplies them (a walk without marks gets step starts
+      // as its snap points until regenerated).
+      var conceptSegs = null;
+      var cl = self.lesson && self.lesson.concepts;
+      if (cl && cl.length) {
+        conceptSegs = [];
+        cl.forEach(function (c) {
+          var i = c.idx | 0;
+          if (i < 0 || i >= r.items.length) return;
+          if (conceptSegs.length && i <= conceptSegs[conceptSegs.length - 1].idx) return;
+          conceptSegs.push({
+            k: conceptSegs.length,
+            idx: i,
+            at: i,
+            t0: list[i].t0,
+            ask: r.items[i].type === 'ask',
+            title: c.title || LC.stepTitle(self.twinItem(r.items[i])),
+          });
         });
-      });
+        if (conceptSegs.length) {
+          conceptSegs[0].at = 0;
+          conceptSegs[0].t0 = 0;
+          segs = conceptSegs;
+        }
+      }
+      if (!conceptSegs || !conceptSegs.length)
+        r.items.forEach(function (it, i) {
+          if (!self.isStepSeg(it)) return;
+          segs.push({
+            k: segs.length,
+            idx: i,
+            at: segs.length ? i : 0,
+            t0: segs.length ? list[i].t0 : 0,
+            ask: it.type === 'ask',
+            title: LC.stepTitle(self.twinItem(it)),
+          });
+        });
       if (!segs.length && list.length)
         segs.push({ k: 0, idx: 0, at: 0, t0: 0, ask: false, title: LC.stepTitle(self.twinItem(r.items[0])) });
       segs.forEach(function (s, k) {
@@ -18266,6 +18302,47 @@ export default function (rt) {
       tl = tl || this.timeline();
       for (var k = tl.segs.length - 1; k > 0; k--) if (t >= tl.segs[k].t0 - 1) return k;
       return 0;
+    };
+    // Resume (jeerag walk rule): the playhead position is kept on
+    // this device per walk (keyed by a hash of the question text, the
+    // one identity every language twin of a walk shares). A resumed
+    // walk starts at a concept start — the saved time is snapped
+    // down to the segment (concept) holding it, never mid-concept.
+    P._walkPosKey = function () {
+      try {
+        var q = (this.lesson && this.lesson.question && this.lesson.question.text) || (this.lesson && this.lesson.title) || '';
+        if (!q) return null;
+        var h = 5381;
+        for (var i = 0; i < q.length; i++) h = ((h << 5) + h + q.charCodeAt(i)) | 0;
+        return 'jeerag.walkpos.' + (h >>> 0).toString(36);
+      } catch (e) {
+        return null;
+      }
+    };
+    P._resumeWalk = function () {
+      try {
+        var key = this._walkPosKey();
+        if (!key) return;
+        var raw = localStorage.getItem(key);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        if (!saved || !(saved.t > 0)) return;
+        var tl = this.timeline();
+        if (saved.t >= tl.total - 500) return; // finished last time: start clean
+        // The saved segment index is the robust half of the save: clip
+        // durations are estimates until each clip's audio loads, so
+        // the same saved time can sit in a different segment on the
+        // next mount — the index cannot drift. Older saves carry only
+        // a time; those still snap through segAt.
+        if (typeof saved.seg === 'number' && saved.seg > 0 && saved.seg < tl.segs.length) {
+          this.seekStep(saved.seg);
+          return;
+        }
+        var k = this.segAt(saved.t, tl);
+        if (k > 0) this.seekStep(k);
+      } catch (e) {
+        /* a device without storage just starts from the top */
+      }
     };
     P.canSeek = function (quiet) {
       if (!this.board || this.modal.hidden) return false;
@@ -18414,6 +18491,21 @@ export default function (rt) {
             })
             .pop() || cands[0];
       if (ms < 0 && pick && now <= 250) pick = null; // already at the very start
+      // Concept snap (jeerag walk rule): a skip never lands
+      // mid-concept — the pick drops to the start of the segment
+      // (concept) holding it; a forward skip whose concept start is
+      // at or before the current position takes the next concept
+      // start instead, so the key still moves the way it points.
+      if (pick) {
+        var cs = tl.segs,
+          ck = 0;
+        for (var ci = 0; ci < cs.length; ci++) if (cs[ci].t0 <= pick.t + 1) ck = ci;
+        var cg = cs[ck];
+        if (cg && cg.t0 < pick.t - 1) {
+          if (ms > 0 && cg.t0 <= now + 250 && cs[ck + 1]) cg = cs[ck + 1];
+          pick = { idx: cg.at, at: 0, t: cg.t0 };
+        }
+      }
       if (!pick || !ms) {
         this._seekT = null;
         return false;
@@ -18932,6 +19024,22 @@ export default function (rt) {
         f = s ? Math.max(0, Math.min(1, (t - s.t0) / Math.max(1, s.end - s.t0))) : 0;
       var txt = mmss(t),
         tot = mmss(tl.total);
+      // Keep the resume position (throttled: on a segment change or
+      // every few seconds of play). Reaching the end clears it, so a
+      // finished walk opens fresh next time.
+      try {
+        var wp = this._walkPosSave;
+        if (!wp || wp.k !== k || t - wp.t > 4000) {
+          this._walkPosSave = { k: k, t: t };
+          var wkey = this._walkPosKey();
+          if (wkey) {
+            if (t >= tl.total - 500) localStorage.removeItem(wkey);
+            else if (t > 0) localStorage.setItem(wkey, JSON.stringify({ t: Math.round(t), seg: k }));
+          }
+        }
+      } catch (e) {
+        /* storage is a convenience, never a requirement */
+      }
       this.win.steps.set({
         k: k,
         f: f,
@@ -19410,7 +19518,13 @@ export default function (rt) {
     };
     P.go = function (how) {
       if (typeof how === 'number' && this.routeList()[how]) this.switchRoute(this.routeList()[how]);
-      else this.start();
+      else {
+        this.start();
+        if (!this._resumeDone) {
+          this._resumeDone = true;
+          this._resumeWalk();
+        }
+      }
     }; // a way asked for by number, else the full solution
     P.playIntro = async function (I, due, then) {
       var self = this,

@@ -14,6 +14,31 @@ export const StepsBar = ({ store, player, engine }) => {
   const tipRef = useRef(null);
   const drag = useRef(null);
   const [dragging, setDragging] = useState(false);
+  // The lens (the liquid-glass kit's slider gesture, on this rail):
+  // while the student drags, a wide glass lens rides the pointer over
+  // the segments and stretches with the drag's speed; on release the
+  // engine's drop lands on the segment under it — a concept start,
+  // never mid-concept (the segments ARE the concepts). The kit's
+  // canvas refraction cannot run inside this runtime, so the lens is
+  // the same material recipe in CSS (see engine/styles.js).
+  const [lens, setLens] = useState(null);
+  const lensMove = (event) => {
+    const x = xOf(event.clientX);
+    const d = drag.current;
+    let stretch = 1;
+    if (d && d.lensX != null) {
+      const now = performance.now();
+      const dt = Math.max(1, now - (d.lensT || now));
+      const v = Math.abs(x - d.lensX) / dt; // px per ms
+      stretch = 1 + Math.min(0.38, v * 0.55);
+      d.lensX = x;
+      d.lensT = now;
+    } else if (d) {
+      d.lensX = x;
+      d.lensT = performance.now();
+    }
+    setLens({ x, stretch });
+  };
 
   useLayoutEffect(() => {
     const tr = trackRef.current,
@@ -60,6 +85,7 @@ export const StepsBar = ({ store, player, engine }) => {
     if (!d || event.pointerId !== d.id) return;
     drag.current = null;
     setDragging(false);
+    setLens(null);
     try {
       event.currentTarget.releasePointerCapture(event.pointerId);
     } catch (x) {
@@ -87,7 +113,10 @@ export const StepsBar = ({ store, player, engine }) => {
         if (event.pointerType === 'touch' && !drag.current) return;
         const j = segOf(event.clientX);
         player.stepsHover(j, xOf(event.clientX));
-        if (drag.current) drag.current.k = j;
+        if (drag.current) {
+          drag.current.k = j;
+          lensMove(event);
+        }
       }}
       onPointerLeave={() => {
         if (!drag.current) player.stepsLeave();
@@ -103,6 +132,8 @@ export const StepsBar = ({ store, player, engine }) => {
           /* not capturable */
         }
         setDragging(true);
+        drag.current.lensX = null;
+        setLens({ x: xOf(event.clientX), stretch: 1 });
         player.stepsHover(drag.current.k, xOf(event.clientX));
       }}
       onPointerUp={(event) => end(event, true)}
@@ -123,6 +154,13 @@ export const StepsBar = ({ store, player, engine }) => {
         })}
       </div>
       <span ref={headRef} className="l5-steps-head" aria-hidden="true" />
+      {lens && (
+        <span
+          className="l5-steps-lens"
+          aria-hidden="true"
+          style={{ transform: `translate(${lens.x.toFixed(1)}px, -50%) translateX(-50%) scaleX(${lens.stretch.toFixed(3)})` }}
+        />
+      )}
       <div ref={tipRef} className="l5-steps-tip" aria-hidden="true" hidden={tipTitle == null}>
         <b>{tipTitle}</b>
         <span>{tipAt}</span>
