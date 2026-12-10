@@ -18,8 +18,8 @@
  * next deploy. Until one exists, Settings says so plainly.
  */
 import {
-  applyBundle,
-  collectBundle,
+  applyBundleFull,
+  collectBundleFull,
   mergeFiles,
   type StudentDataBundle,
 } from './studentData'
@@ -329,12 +329,13 @@ export async function syncWithDrive(
     remoteFiles[bundlePath(meta.name)] = await client.download(meta.id)
   }
 
-  const local = collectBundle(accountId)
+  const local = await collectBundleFull(accountId)
   const merged = mergeFiles(local.files, remoteFiles)
   const bundle: StudentDataBundle = { ...local, files: merged.files }
-  applyBundle(accountId, bundle)
+  await applyBundleFull(accountId, bundle)
   // Re-collect so creations/settings merges are reflected in the push.
-  const finalFiles: Record<string, string> = collectBundle(accountId).files
+  const finalFiles: Record<string, string> =
+    (await collectBundleFull(accountId)).files
   for (const [path, content] of Object.entries(merged.files)) {
     if (path.startsWith('memory/')) finalFiles[path] = content
   }

@@ -11,9 +11,9 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { useAuthSnapshot } from '@/lib/auth'
 import {
-  applyBundle,
+  applyBundleFull,
   bundleCounts,
-  collectBundle,
+  collectBundleFull,
   parseBundle,
   type StudentDataBundle,
 } from '@/lib/studentData'
@@ -56,8 +56,8 @@ export function YourDataSection() {
     }
   }
 
-  function exportCopy() {
-    const bundle = collectBundle(accountId)
+  async function exportCopy() {
+    const bundle = await collectBundleFull(accountId)
     const blob = new Blob([JSON.stringify(bundle, null, 2)], {
       type: 'application/json',
     })
@@ -68,31 +68,57 @@ export function YourDataSection() {
     a.click()
     URL.revokeObjectURL(url)
     const counts = bundleCounts(bundle)
+    const total = counts.lines.reduce((n, l) => n + l.count, 0)
     toast(
-      `Copy saved — ${counts.memoryFiles} agent files and ${counts.creations} Studio creations. Keep it somewhere safe.`,
+      `Copy saved — ${total} items of yours in one file. Keep it somewhere safe.`,
     )
   }
 
-  async function pickImport(file: File) {
-    const bundle = parseBundle(await file.text())
-    if (!bundle) {
+  async function pickImport(files: File[]) {
+    let bundle: StudentDataBundle | null = null
+    const memoryFiles: Record<string, string> = {}
+    for (const file of files) {
+      if (/\.md$/i.test(file.name)) {
+        memoryFiles[`memory/${file.name}`] = await file.text()
+        continue
+      }
+      bundle = parseBundle(await file.text()) ?? bundle
+    }
+    if (!bundle && Object.keys(memoryFiles).length === 0) {
       toast('That file is not a JEE Guru data copy. Nothing was changed.')
       return
     }
-    setPendingImport(bundle)
+    setPendingImport(
+      bundle
+        ? { ...bundle, files: { ...bundle.files, ...memoryFiles } }
+        : {
+            format: 'jeeguru-student-data',
+            version: 1,
+            exportedAt: '',
+            files: memoryFiles,
+          },
+    )
   }
 
-  function confirmImport() {
+  async function confirmImport() {
     if (!pendingImport) return
-    const report = applyBundle(accountId, pendingImport)
+    const report = await applyBundleFull(accountId, pendingImport)
     setPendingImport(null)
     const kept =
-      report.memoryFiles.keptBoth.length + report.creationsKeptBoth
+      report.memoryFiles.keptBoth.length +
+      report.creationsKeptBoth +
+      report.stores.reduce((n, l) => n + l.keptBoth, 0)
+    const added =
+      report.memoryFiles.added.length +
+      report.creationsAdded +
+      report.deckCardsAdded +
+      report.stores.reduce((n, l) => n + l.added, 0)
     toast(
-      `Imported — ${report.memoryFiles.added.length} agent files and ${report.creationsAdded} creations added` +
+      `Imported — ${added} items added` +
         (kept > 0
           ? `, ${kept} differing ${kept === 1 ? 'copy' : 'copies'} kept beside the original.`
-          : '.'),
+          : '.') +
+        (report.notes.length ? ` ${report.notes[0]}` : ''),
     )
   }
 
@@ -104,15 +130,18 @@ export function YourDataSection() {
         <Label>Your copy</Label>
         <p className="text-meta text-ink-3">
           Save everything of yours — agent memory files, Guru Studio
-          creations and device preferences — as one file. On a new
-          browser, import it and everything is back. Keys and passwords
-          are never included.
+          creations, chats, Doubt Deck, Notebook, saved sheets, drill
+          progress and settings — as one file. On a new browser, import
+          it and everything is back. You can also pick the .md memory
+          files from your Drive “JEE Guru” folder. Your own-model API
+          key and passwords are never included — add the key again on
+          the new browser.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button
             className="min-h-11"
             disabled={busy !== null}
-            onClick={exportCopy}
+            onClick={() => void run('export', exportCopy)}
           >
             Export everything
           </Button>
@@ -127,26 +156,37 @@ export function YourDataSection() {
           <input
             ref={fileRef}
             type="file"
-            accept="application/json,.json"
+            accept="application/json,.json,.md,text/markdown"
+            multiple
             className="hidden"
             aria-label="Choose your JEE Guru data copy"
             onChange={(e) => {
-              const file = e.target.files?.[0]
+              const files = e.target.files ? [...e.target.files] : []
               e.target.value = ''
-              if (file) void pickImport(file)
+              if (files.length) void pickImport(files)
             }}
           />
         </div>
         {pendingImport && counts ? (
           <div className="space-y-2 rounded-lg border p-3">
-            <p className="text-meta">
-              This copy holds {counts.memoryFiles} agent files and{' '}
-              {counts.creations} Studio creations. Anything different
-              from what is here is kept beside the original — nothing
-              is overwritten.
+            <p className="text-meta">This copy holds:</p>
+            <ul className="space-y-0.5 text-meta text-ink-3">
+              {counts.lines.map((l) => (
+                <li key={l.label}>
+                  {l.label}: {l.count}
+                </li>
+              ))}
+            </ul>
+            <p className="text-meta text-ink-3">
+              Anything different from what is here is kept beside the
+              original — nothing is overwritten.
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button className="min-h-11" onClick={confirmImport}>
+              <Button
+                className="min-h-11"
+                disabled={busy !== null}
+                onClick={() => void run('import', confirmImport)}
+              >
                 Import now
               </Button>
               <Button
