@@ -258,7 +258,13 @@ def _create_or_recover_user(email: str, password: str):
         s_status, s_body = 0, {}
     if s_status == 200 and s_body.get("user", {}).get("id"):
         return s_body["user"]["id"], created_fresh, "ok"
-    if s_status == 400 or supabase_auth.is_already_registered(body):
+    # "taken" comes ONLY from the create answer itself saying the email
+    # is already registered. A 400 sign-in must not imply it: a sign-in
+    # also 400s when the Auth user does not exist at all, so a transient
+    # create failure (429, 500, an invalid-email answer) used to be
+    # misreported as "this email already exists" — a dead end, since
+    # logging in then fails too. That case is "unavailable": retryable.
+    if supabase_auth.is_already_registered(body):
         return None, created_fresh, "taken"
     return None, created_fresh, "unavailable"
 
