@@ -636,6 +636,48 @@ function wrapScriptGroupOver(text: string): string {
 }
 
 /**
+ * Rendered MathJax pasted into a bank record (2026-12-10, ml89h5wn): a
+ * span.math-inline holding hidden <mathml>/<asciimath> source plus an
+ * <mjx-container> SVG. Left in, the hidden source's $...$ pairs swallow the
+ * whole blob into one maths span and pages of SVG path data print where the
+ * formula belonged. Recover the formula from the asciimath source; a blob
+ * with no recoverable source is dropped whole, never printed. Mirrors
+ * recover_rendered_mathjax in jeerag/pyq_bank.py.
+ */
+function asciimathToLatex(source: string): string {
+  let tex = source.trim()
+  tex = tex.replace(/\bbar\(([A-Za-z])\)/g, '\\bar{$1}')
+  tex = tex.replace(/\bln\b/g, '\\ln')
+  tex = tex.replace(/\^\(([^()]*)\)/g, '^{$1}')
+  tex = tex.replace(/_\(([^()]*)\)/g, '_{$1}')
+  for (let pass = 0; pass < 4; pass++) {
+    tex = tex.replace(/\(([^()]*)\)\/\(([^()]*)\)/g, '\\frac{$1}{$2}')
+  }
+  tex = tex.replace(/(\d)(dm|cm|mm|m)(\^\{)/g, '$1\\,\\mathrm{$2}$3')
+  tex = tex.replace(/(\d)K(?![A-Za-z])/g, '$1\\,\\mathrm{K}')
+  return tex
+}
+
+export function recoverRenderedMathjax(text: string): string {
+  if (!text.includes('mjx-container') && !text.includes('<mathml') && !text.includes('<asciimath')) {
+    return text
+  }
+  return text
+    .replace(
+      /<span\b[^>]*class="[^"]*math-inline[^"]*"[^>]*>[\s\S]*?<\/mjx-container>\s*<\/span>/gi,
+      (blob) => {
+        const source = blob.match(/<asciimath\b[^>]*>([\s\S]*?)<\/asciimath\s*>/i)
+        return source ? '$' + asciimathToLatex(source[1]) + '$' : ''
+      },
+    )
+    .replace(
+      /<(mjx-container|mathmlword|mathml|asciimath)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi,
+      (_m, tag: string, inner: string) =>
+        tag.toLowerCase() === 'asciimath' ? '$' + asciimathToLatex(inner) + '$' : '',
+    )
+}
+
+/**
  * Pre-HTML step: a separately delimited minus immediately before a digit is a
  * stored sign, not a TeX span. Convert it to Unicode minus so the surrounding
  * sup/sub tag can convert normally, and decode HTML entities inside maths spans.
@@ -645,7 +687,7 @@ function wrapScriptGroupOver(text: string): string {
  */
 export function normaliseBankText(text: string): string {
   if (!text) return text
-  let base = text
+  let base = recoverRenderedMathjax(text)
     // Embedded stylesheet blocks (encoded or raw) are not question content;
     // left in, their CSS prints as prose and breaks maths extraction.
     .replace(/&lt;style[^&]*?&gt;[\s\S]*?&lt;\/style&gt;/gi, '')
@@ -696,7 +738,7 @@ export function normaliseBankText(text: string): string {
  */
 export function stripBankCodeBlocks(text: string): string {
   if (!text) return text
-  return text
+  return recoverRenderedMathjax(text)
     .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
     .replace(/&lt;(style|script)\b[^&]*?&gt;[\s\S]*?&lt;\/\1\s*&gt;/gi, '')
     // Any opener still standing is unclosed (its block was cut by the

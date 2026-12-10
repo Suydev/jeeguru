@@ -114,3 +114,17 @@ for (const tex of [
 assert.equal(normaliseBankText(screenshotOnce), screenshotOnce, 'normaliseBankText not idempotent on the screenshot stem')
 
 console.log('bank_normalise_test: screenshot-question assertions passed')
+
+// Rendered MathJax pasted into a record (ml89h5wn, 2026-12-10): the blob is
+// replaced by the formula its hidden asciimath source carries, and a blob
+// with no source is dropped whole — SVG path data can never print as text.
+const mjxBlob =
+  'from <span class="math-inline "><mathml style="display: none;">$2 dm 3^{}$</mathml>' +
+  '<asciimath style="display: none;">2dm^(3)</asciimath>' +
+  '<mjx-container class="MathJax" jax="SVG"><svg><path data-c="32" d="M109 429Q82 429"></path></svg></mjx-container></span> to'
+assert.equal(normaliseBankText(mjxBlob), 'from $2\\,\\mathrm{dm}^{3}$ to')
+assert.equal(
+  normaliseBankText('x <mjx-container class="MathJax"><svg><path d="M1 2"></path></svg></mjx-container> y'),
+  'x  y',
+)
+console.log('bank_normalise_test: rendered-MathJax assertions passed')

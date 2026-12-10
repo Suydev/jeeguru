@@ -72,6 +72,25 @@ class TinyBankTests(unittest.TestCase):
         self.assertEqual([r["qid"] for r in fts], ["match"])
         con.close()
 
+    def test_rendered_mathjax_blob_recovers_formula_and_lints(self):
+        # ml89h5wn (2026-12-10): rendered MathJax pasted into the record
+        # printed pages of SVG path data where the formula belonged.
+        blob = (
+            'from <span class="math-inline ">'
+            '<mathml style="display: none;">$2 dm 3^{}$</mathml>'
+            '<asciimath style="display: none;">2dm^(3)</asciimath>'
+            '<mjx-container class="MathJax" jax="SVG"><svg>'
+            '<path data-c="32" d="M109 429Q82 429"></path>'
+            "</svg></mjx-container></span> to"
+        )
+        html_out, _, _ = pyq_bank.sanitize_display_html(blob)
+        self.assertEqual(html_out, r"from $2\,\mathrm{dm}^{3}$ to")
+        self.assertEqual(pyq_bank.html_to_text(blob), r"from $2\,\mathrm{dm}^{3}$ to")
+        self.assertIn("rendered-mathjax-markup", pyq_bank.lint_flags(blob))
+        # A blob with no hidden source is dropped whole, never printed.
+        bare = 'x <mjx-container class="MathJax"><svg><path d="M1 2"></path></svg></mjx-container> y'
+        self.assertEqual(pyq_bank.sanitize_display_html(bare)[0], "x  y")
+
     def test_image_refs_survive_display_html_but_not_search_text(self):
         image = "img/abcdef1234567890.webp"
         bad = "https://example.invalid/not-local.webp"

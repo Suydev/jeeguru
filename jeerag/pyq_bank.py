@@ -34,6 +34,18 @@ _TAG_RE = re.compile(r"<[^>]+>", re.S)
 # survived naive tag-stripping as visible prose in stem_text.
 _CODE_BLOCK_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1\s*>", re.S | re.I)
 _CODE_BLOCK_ESCAPED_RE = re.compile(r"&lt;(script|style)\b.*?&gt;.*?&lt;/\1\s*&gt;", re.S | re.I)
+# Rendered MathJax pasted into a bank record (2026-12-10, ml89h5wn): a
+# span.math-inline holding hidden <mathml>/<asciimath> source plus an
+# <mjx-container> SVG. The sanitiser escaped those unknown tags as inert
+# text, so pages of SVG path data printed where the formula belonged.
+# Recover the formula from the hidden asciimath source; any such markup
+# without a recoverable source is dropped whole, never printed.
+_MATHJAX_SPAN_RE = re.compile(
+    r"<span\b[^>]*class=\"[^\"]*math-inline[^\"]*\"[^>]*>.*?</mjx-container>\s*</span>",
+    re.S | re.I)
+_MATHJAX_ELEMENT_RE = re.compile(
+    r"<(mjx-container|mathmlword|mathml|asciimath)\b[^>]*>.*?</\1\s*>", re.S | re.I)
+_ASCIIMATH_RE = re.compile(r"<asciimath\b[^>]*>(.*?)</asciimath\s*>", re.S | re.I)
 _SPACE_RE = re.compile(r"[ \t\f\v]+")
 _TOKEN_RE = re.compile(r"[a-z0-9]+", re.I)
 # Canonical bank diagram ref is img/<id>.webp (Round 0 contract §5). ~150 source
@@ -74,6 +86,7 @@ LINT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("garbled-frac-script", re.compile(r"\\frac\{\{\}\^\{")),
     ("spaced-negative-exponent", re.compile(r"\^\{-\s+")),
     ("replacement-character", re.compile("�")),
+    ("rendered-mathjax-markup", re.compile(r"<(mjx-container|mathml|asciimath)\b", re.I)),
 )
 
 
@@ -142,6 +155,45 @@ class _DisplaySanitizer(HTMLParser):
         self.parts.append(f"&#{name};")
 
 
+def asciimath_to_latex(source: str) -> str:
+    """The small asciimath dialect the rendered-MathJax blobs carry."""
+    tex = html.unescape(source).strip()
+    tex = re.sub(r"\bbar\(([A-Za-z])\)", r"\\bar{\1}", tex)
+    tex = re.sub(r"\bln\b", r"\\ln", tex)
+    tex = re.sub(r"\^\(([^()]*)\)", r"^{\1}", tex)
+    tex = re.sub(r"_\(([^()]*)\)", r"_{\1}", tex)
+    for _ in range(4):
+        tex = re.sub(r"\(([^()]*)\)/\(([^()]*)\)", r"\\frac{\1}{\2}", tex)
+    # Bare units after a number read as units, not variables: 2dm^3, =320K.
+    tex = re.sub(r"(\d)(dm|cm|mm|m)(\^\{)", r"\1\\,\\mathrm{\2}\3", tex)
+    tex = re.sub(r"(\d)K(?![A-Za-z])", r"\1\\,\\mathrm{K}", tex)
+    return tex
+
+
+def recover_rendered_mathjax(value: str | None) -> str:
+    """Replace rendered-MathJax blobs with the formula they were drawn from.
+
+    The hidden <asciimath> source is the record's own formula; a blob with
+    no such source is removed whole so its SVG can never print as text.
+    """
+    value = value or ""
+    if "mjx-container" not in value and "<mathml" not in value and "<asciimath" not in value:
+        return value
+
+    def _span(match: re.Match[str]) -> str:
+        source = _ASCIIMATH_RE.search(match.group(0))
+        if not source:
+            return ""
+        return "$" + asciimath_to_latex(source.group(1)) + "$"
+
+    value = _MATHJAX_SPAN_RE.sub(_span, value)
+    # Any element left standing (no math-inline wrapper) goes the same way.
+    value = _MATHJAX_ELEMENT_RE.sub(
+        lambda m: ("$" + asciimath_to_latex(m.group(0).split(">", 1)[1].rsplit("<", 1)[0]) + "$")
+        if m.group(1).lower() == "asciimath" else "", value)
+    return value
+
+
 def sanitize_display_html(value: str | None, location: str = "") -> tuple[str, list[dict[str, str]], int]:
     """Keep the bank's display HTML subset and canonical image refs only."""
     parser = _DisplaySanitizer()
@@ -151,7 +203,7 @@ def sanitize_display_html(value: str | None, location: str = "") -> tuple[str, l
         # inert *visible* text that leaks into excerpts and the full render.
         # Escape every "<" that does not open/close an allowed tag. Bank maths such as
         # "0<A,B,C<\\frac" otherwise reads as an unterminated tag and HTMLParser drops it.
-        parser.feed(_STRAY_LT_RE.sub("&lt;", _CODE_BLOCK_RE.sub("", value or "")))
+        parser.feed(_STRAY_LT_RE.sub("&lt;", _CODE_BLOCK_RE.sub("", recover_rendered_mathjax(value))))
         parser.close()
     except Exception:
         # HTMLParser is forgiving, but in the worst case preserve text only.
@@ -260,6 +312,7 @@ def html_to_text(value: str | None) -> str:
     value = value or ""
     # Code blocks out first, contents included — a tag-strip alone leaves the
     # CSS/JS body behind as prose (the Notebook raw-CSS bug, 2026-12-10).
+    value = recover_rendered_mathjax(value)
     value = _CODE_BLOCK_RE.sub("", value)
     value = _CODE_BLOCK_ESCAPED_RE.sub("", value)
     value = _BREAK_RE.sub("\n", value)
