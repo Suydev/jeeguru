@@ -113,7 +113,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--papers-dir", default=str(ROOT / "pyq-bank"),
                         help="bank dir holding papers/ (and gapfill/ if present)")
-    parser.add_argument("--out", default=str(ROOT / "jeerag" / "extra_chapters.json"),
+    parser.add_argument("--out", default=str(ROOT / "jeeguru" / "extra_chapters.json"),
                         help="sidecar path to write")
     args = parser.parse_args()
 
