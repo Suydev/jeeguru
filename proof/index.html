@@ -240,8 +240,11 @@ async function boot() {
       s.src = "sqlite3.js"; s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     });
-    const entry = performance.getEntriesByName(new URL("sqlite3.js", location.href).href).pop();
-    if (entry) { tally.engine += entry.transferSize || entry.encodedBodySize || entry.decodedBodySize || 0; paintStats(); }
+    /* Count the engine script's true size by measuring its bytes; it is
+       served from the same GitHub origin and cached, so this measures the
+       file, not a second download. (Performance resource entries are not
+       reported by every browser, so the page measures bytes itself.) */
+    fetchBytes("sqlite3.js", "engine").catch(() => {});
     const wasmBuf = await fetchBytes("sqlite3.wasm", "engine");
     const sqlite3 = await self.sqlite3InitModule({ wasmBinary: wasmBuf });
     setStatus("Downloading the index — once…");
