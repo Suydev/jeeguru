@@ -77,11 +77,11 @@ def check_past_chats(page, vp):
           'Q1. ' + Q1[:25] in text and 'kinetic' in text and 'Sources' in text and Q2[:20] not in text,
           'bytes=' + str(len(raw)))
 
-    # Delete chat A (not open): confirm first, then only A goes.
+    # Delete chat A (not open): the glass alert asks first, then only A goes.
     row_a.get_by_test_id('chat-options').click()
     page.get_by_role('menuitem', name='Delete this chat').click()
     page.wait_for_timeout(300)
-    confirm = page.get_by_role('group', name='Confirm delete chat')
+    confirm = page.get_by_role('alertdialog')
     check(p + 'Addendum 3B single delete asks for a confirm first',
           confirm.count() == 1 and page.get_by_test_id('chat-options').count() == 2, 'confirms=' + str(confirm.count()))
     shot(page, vp + '-past-chats-confirm')
@@ -94,7 +94,7 @@ def check_past_chats(page, vp):
     # Delete the open chat B: the thread clears and it stays gone on reload.
     page.get_by_test_id('chat-options').first.click()
     page.get_by_role('menuitem', name='Delete this chat').click()
-    page.get_by_role('group', name='Confirm delete chat').get_by_role('button', name='Delete this chat').click()
+    page.get_by_role('alertdialog').get_by_role('button', name='Delete this chat').click()
     page.wait_for_timeout(600)
     page.keyboard.press('Escape')
     page.wait_for_timeout(300)

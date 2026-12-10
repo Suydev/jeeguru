@@ -23,6 +23,15 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+} from '@/components/liquid-glass/glass-dialog'
+import { GlassSlideToConfirm } from '@/components/liquid-glass/glass-slide-to-confirm'
 import type { ChatSummary } from '@/lib/chatStore'
 
 const rtf = new Intl.RelativeTimeFormat('en-IN', { numeric: 'auto' })
@@ -74,6 +83,8 @@ export function PastChatsSheet({
 }: PastChatsSheetProps) {
   const [confirmClear, setConfirmClear] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
+  const confirmDeleteChat =
+    chats.find((chat) => chat.id === confirmDelete) ?? null
 
   return (
     <Sheet
@@ -117,7 +128,7 @@ export function PastChatsSheet({
               title, date and length — and reopens exactly as you left it.
             </p>
           ) : (
-            <ul className="-mx-1 min-h-0 flex-1 space-y-1 overflow-y-auto px-1">
+            <ul className="scroll-edge-soft -mx-1 min-h-0 flex-1 space-y-1 overflow-y-auto px-1">
               {chats.map((chat) => {
                 const isActive = chat.id === activeId
                 return (
@@ -191,36 +202,6 @@ export function PastChatsSheet({
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
-                    {confirmDelete === chat.id && (
-                      <div
-                        role="group"
-                        aria-label={`Confirm delete chat: ${chat.title}`}
-                        className="mt-1 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2"
-                      >
-                        <p className="text-meta text-ink-2">
-                          Delete this chat from this device?
-                        </p>
-                        <div className="mt-2 flex justify-end gap-1.5">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setConfirmDelete(null)}
-                          >
-                            Cancel
-                          </Button>
-                          <Button
-                            variant="destructive"
-                            size="sm"
-                            onClick={() => {
-                              setConfirmDelete(null)
-                              onDeleteChat(chat.id)
-                            }}
-                          >
-                            Delete this chat
-                          </Button>
-                        </div>
-                      </div>
-                    )}
                   </li>
                 )
               })}
@@ -231,28 +212,25 @@ export function PastChatsSheet({
             <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
               {confirmClear ? (
                 <>
-                  <span className="text-meta text-ink-2">
-                    Delete all {chats.length}?
-                  </span>
-                  <span className="flex gap-1.5">
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      onClick={() => setConfirmClear(false)}
-                    >
-                      Cancel
-                    </Button>
-                    <Button
-                      variant="destructive"
-                      size="xs"
-                      onClick={() => {
-                        onClearAll()
-                        setConfirmClear(false)
-                      }}
-                    >
-                      Delete all
-                    </Button>
-                  </span>
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    onClick={() => setConfirmClear(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <GlassSlideToConfirm
+                    size="sm"
+                    className="min-w-0 flex-1"
+                    fillClassName="bg-destructive text-white"
+                    successLabel="Deleted"
+                    onConfirm={() => {
+                      onClearAll()
+                      setConfirmClear(false)
+                    }}
+                  >
+                    {`Slide to delete all ${chats.length} ${chats.length === 1 ? 'chat' : 'chats'}`}
+                  </GlassSlideToConfirm>
                 </>
               ) : (
                 <>
@@ -272,6 +250,34 @@ export function PastChatsSheet({
             </div>
           )}
         </div>
+
+        <GlassDialog
+          alert
+          open={confirmDeleteChat !== null}
+          onOpenChange={(next) => {
+            if (!next) setConfirmDelete(null)
+          }}
+        >
+          <GlassDialogContent>
+            <GlassDialogTitle>Delete this chat?</GlassDialogTitle>
+            <GlassDialogDescription>
+              {confirmDeleteChat
+                ? `“${confirmDeleteChat.title}” will be deleted from this device.`
+                : 'This chat will be deleted from this device.'}
+            </GlassDialogDescription>
+            <GlassDialogFooter>
+              <GlassDialogClose>Cancel</GlassDialogClose>
+              <GlassDialogClose
+                variant="destructive"
+                onClick={() => {
+                  if (confirmDeleteChat) onDeleteChat(confirmDeleteChat.id)
+                }}
+              >
+                Delete this chat
+              </GlassDialogClose>
+            </GlassDialogFooter>
+          </GlassDialogContent>
+        </GlassDialog>
       </SheetContent>
     </Sheet>
   )

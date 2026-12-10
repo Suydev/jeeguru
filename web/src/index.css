@@ -1279,3 +1279,22 @@ html.lg-refract .glass-shape-bar {
 .scenery .sidebar-glass {
   background-color: var(--bg-1);
 }
+
+/* ── OS-2 scroll-edge system (shipped iOS 27) ──────────────────────────────
+   Scrolling content separates from the bar above it in two strengths:
+   · soft — the content dissolves under the bar (a mask, not a blur panel:
+     the material lives on the bar, the content just fades);
+   · hard — a hairline sits at the boundary (control-dense bars prefer
+     this harder, more-opaque separation).
+   Masks and shadows are static paint — reduced-motion safe by construction. */
+.scroll-edge-soft {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 26px);
+}
+.scroll-edge-hard {
+  box-shadow: inset 0 1px 0 var(--border);
+}
+.scroll-edge-bar {
+  background: var(--popover);
+  border-bottom: 1px solid var(--border);
+}

@@ -317,7 +317,7 @@ export function CommandPalette({
           onValueChange={setQuery}
           placeholder="Search notes, chats, actions…"
         />
-        <CommandList>
+        <CommandList className="scroll-edge-hard">
           <CommandEmpty>
             {trimmed.length < 2
               ? 'Type two characters to search your indexed notes.'

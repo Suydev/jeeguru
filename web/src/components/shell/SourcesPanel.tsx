@@ -242,7 +242,7 @@ function PanelBody({
   }
 
   return (
-    <div className="overflow-y-auto px-4 pb-6">
+    <div className="scroll-edge-soft overflow-y-auto px-4 pb-6">
       <Tabs defaultValue="cited">
         <TabsList>
           <TabsTrigger value="cited">Cited ({citations.length})</TabsTrigger>
