@@ -31,19 +31,26 @@ rebuild. Machine-readable copy of the same facts:
 | `0006_walk_records.sql` | applied — see the gap note below |
 | `0007_error_logs.sql` | applied — see the gap note below |
 | `0007_walk_cache.sql` | applied — see the gap note below |
+| `0008_db_hardening.sql` | 2026-12-10 |
 
 Live tables in the database today (14, `public` schema):
 `_jeerag_migrations`, `accounts`, `chats`, `deck_entries`, `error_logs`,
 `exchanges`, `generated_items`, `login_attempts`, `pyq_attempts`, `runs`,
 `sessions`, `settings`, `walk_cache`, `walk_records`.
 
-> **Gap 1 — the tracker is behind.** The `_jeerag_migrations` table only
-> has rows for 0001–0005, but the tables from 0006 and both 0007 files
-> (`walk_records`, `walk_cache`, `error_logs`) exist live, so those files
-> *were* applied — just not recorded in the tracker. On a rebuild, apply
-> every file in `migrations/` in filename order and do not trust the
-> tracker alone. (Backfilling the three missing tracker rows is a small
-> open tidy-up, noted here, not done in this pass.)
+> **Gap 1 — the tracker is behind. RESOLVED 2026-12-10.** The
+> `_jeerag_migrations` table only had rows for 0001–0005, but the
+> tables from 0006 and both 0007 files (`walk_records`, `walk_cache`,
+> `error_logs`) existed live, so those files *were* applied — just
+> not recorded in the tracker. Migration `0008_db_hardening.sql`
+> backfilled the three missing rows with the files' true checksums;
+> the ledger now records all 9 migrations. The same migration also
+> switched row-level security ON for the ledger itself (it was the
+> one table without it) and removed the unused API roles'
+> (anon/authenticated) default table grants — the full audit and
+> drill record is in `docs/REBUILD-DATABASE.md`, and the complete
+> current structure as one SQL file is `docs/database-schema.sql`.
+> On a rebuild, apply every file in `migrations/` in filename order.
 
 ### Backups
 
@@ -195,9 +202,10 @@ list *is* their record. Times are IST.
 
 ## 6. The gaps — what cannot be captured as code, and the manual steps
 
-1. **Migration tracker behind** (see §1): 0006 + both 0007 files are
-   applied but have no tracker rows. Rebuild rule: apply all files in
-   order; don't trust the tracker alone.
+1. **Migration tracker behind** (see §1): 0006 + both 0007 files were
+   applied but had no tracker rows. **Resolved 2026-12-10** by
+   migration 0008, which backfilled the rows; the ledger now records
+   all 9 migrations. Rebuild rule stands: apply all files in order.
 2. **`JEERAG_CLOUD_DATABASE_URL` target/type is not readable** through
    either Vercel account's env-list API (the field comes back redacted).
    On rebuild: set it for production on the main project, and for
