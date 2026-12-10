@@ -256,3 +256,39 @@ list *is* their record. Times are IST.
 8. Re-enable GitHub Pages on `data-site`; recreate the §5 jobs;
    restore data from the latest backup snapshot if migrating real
    students rather than starting empty.
+
+
+## 8. Deploying — manual only (Suyash, 2026-12-10)
+
+Git pushes do **not** deploy any more. `vercel.json` carries
+`"git": {"deploymentEnabled": {"*": false, "master": false}}` (same
+gate on the `data-site` branch copy, which Vercel reads for that
+branch). Reason: aggressive pushing hit Vercel's deployment rate
+limit ("Deployment rate limited — retry in 24 hours") on 2026-12-10.
+Standing rule: finish a **large chunk**, verify it, then deploy once,
+manually, with the token.
+
+Manual production deploy of current `master` (Vercel REST API, second
+account; token value never recorded — it lives in the
+`custom.vercel-staging` connector vault):
+
+```text
+POST https://api.vercel.com/v13/deployments?teamId=team_LWAUy45W757IhYODSABBCdMb
+{
+  "name": "jeerag",
+  "project": "prj_hwqV5hitV0sUdjAwJ3Ox9ZyxUjA3",
+  "target": "production",
+  "gitSource": {"type": "github", "repoId": 1453625928, "ref": "master"}
+}
+```
+
+Then poll `GET /v13/deployments/<id>?teamId=...` until `readyState`
+is `READY` (or `ERROR` — read the build logs, fix, redeploy), and
+confirm https://jeerag.vercel.app serves the new bundle (a recent
+landed marker present in the served JS). Redeploying an existing
+deployment: same POST with `"deploymentId": "<id>"` and
+`forceNew=1` as a query parameter. If Vercel answers with the
+deployment rate limit, wait for the window to lift — do not retry in
+a loop. Daily work is unchanged otherwise: push large verified
+chunks to `master` freely; they simply wait for the next manual
+deploy.
