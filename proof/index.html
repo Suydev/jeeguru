@@ -235,13 +235,13 @@ async function boot() {
   bootPromise = (async () => {
     const t0 = performance.now();
     setStatus("Loading the search engine (SQLite as WebAssembly)…");
-    const jsText = new TextDecoder().decode(await fetchBytes("sqlite3.js", "engine"));
-    const jsBlob = URL.createObjectURL(new Blob([jsText], { type: "text/javascript" }));
     await new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = jsBlob; s.onload = resolve; s.onerror = reject;
+      s.src = "sqlite3.js"; s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     });
+    const entry = performance.getEntriesByName(new URL("sqlite3.js", location.href).href).pop();
+    if (entry) { tally.engine += entry.transferSize || entry.encodedBodySize || entry.decodedBodySize || 0; paintStats(); }
     const wasmBuf = await fetchBytes("sqlite3.wasm", "engine");
     const sqlite3 = await self.sqlite3InitModule({ wasmBinary: wasmBuf });
     setStatus("Downloading the index — once…");
@@ -264,7 +264,7 @@ async function boot() {
     return db;
   })().catch((err) => {
     bootPromise = null;
-    setStatus('<span class="err">The search engine could not load (' + err.message + "). Check the connection and tap the box to retry.</span>");
+    setStatus('<span class="err">The search engine could not load (' + ((err && err.message) || err) + "). Check the connection and tap the box to retry.</span>");
     throw err;
   });
   return bootPromise;
