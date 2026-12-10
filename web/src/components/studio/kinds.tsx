@@ -8,6 +8,12 @@ import {
   ListChecks,
   MonitorPlay,
   Play,
+  Clock3,
+  Eraser,
+  Gavel,
+  Layers,
+  Moon,
+  ShieldCheck,
   ScanSearch,
   Sparkles,
   Stamp,
@@ -27,6 +33,15 @@ import {
   PassportView,
 } from './LaunchViews'
 import { ChallengeView, challengeStats } from './ChallengeView'
+import { BoardReplayView, WeekAgoView } from './Round3Views'
+import {
+  ArgumentView,
+  ConstitutionView,
+  DetourReelView,
+  MemoryPrunerView,
+  OvernightView,
+  PageBoardView,
+} from './Round4Views'
 import { SeriesView } from './SeriesView'
 import { TestPlayer } from './TestPlayer'
 import { Citations, DocSections } from './shared'
@@ -183,6 +198,73 @@ export const STUDIO_KINDS: Record<StudioKind, StudioKindDef> = {
       return `${item.echoes?.length ?? item.qids.length} echoes${span ? ` · ${span}` : ''} · ${dateOf(item)}`
     },
     detail: (item, ctx) => <EchoView key={item.id} item={item} ctx={ctx} />,
+  },
+  'week-ago': {
+    label: 'Week-ago me',
+    icon: Clock3,
+    meta: (item) => {
+      const beliefs = item.beliefCount ?? item.capsules?.length ?? 0
+      return beliefs
+        ? `${beliefs} old belief${beliefs === 1 ? '' : 's'} checked · ${dateOf(item)}`
+        : `Waiting for more chats · ${dateOf(item)}`
+    },
+    detail: (item, ctx) => <WeekAgoView key={item.id} item={item} ctx={ctx} />,
+  },
+  'board-replay': {
+    label: 'Board replays',
+    icon: MonitorPlay,
+    meta: (item) =>
+      item.anchor
+        ? `Your wrong path vs the right path · ${dateOf(item)}`
+        : `Waiting for a wrong attempt · ${dateOf(item)}`,
+    detail: (item, ctx) => (
+      <BoardReplayView key={item.id} item={item} ctx={ctx} />
+    ),
+  },
+  constitution: {
+    label: 'Study constitution',
+    icon: ShieldCheck,
+    meta: (item) =>
+      `${item.constitutionArticles?.length ?? 0} articles · ${dateOf(item)}`,
+    detail: (item, ctx) => (
+      <ConstitutionView key={item.id} item={item} ctx={ctx} />
+    ),
+  },
+  argument: {
+    label: 'The argument',
+    icon: Gavel,
+    meta: (item) =>
+      `${item.forEvidence?.length ?? 0} for · ${item.againstEvidence?.length ?? 0} against · ${dateOf(item)}`,
+    detail: (item, ctx) => <ArgumentView key={item.id} item={item} ctx={ctx} />,
+  },
+  'memory-pruner': {
+    label: 'Memory cleanup',
+    icon: Eraser,
+    meta: (item) =>
+      `${item.proposals?.length ?? 0} proposed · ${item.keptCount ?? 0} kept · ${dateOf(item)}`,
+    detail: (item, ctx) => (
+      <MemoryPrunerView key={item.id} item={item} ctx={ctx} />
+    ),
+  },
+  overnight: {
+    label: 'Overnight queue',
+    icon: Moon,
+    meta: (item) =>
+      `${item.queue?.length ?? 0} queued for tomorrow · ${dateOf(item)}`,
+    detail: (item, ctx) => <OvernightView key={item.id} item={item} ctx={ctx} />,
+  },
+  'page-board': {
+    label: 'Page on the board',
+    icon: FileText,
+    meta: (item) => `${item.pageLabel ?? 'Notes page'} · ${dateOf(item)}`,
+    detail: (item, ctx) => <PageBoardView key={item.id} item={item} ctx={ctx} />,
+  },
+  'detour-reel': {
+    label: 'Detour reel',
+    icon: Layers,
+    meta: (item) =>
+      `${item.episodes?.length ?? 0} slip${(item.episodes?.length ?? 0) === 1 ? '' : 's'} to reteach · ${dateOf(item)}`,
+    detail: (item, ctx) => <DetourReelView key={item.id} item={item} ctx={ctx} />,
   },
   test: {
     label: 'Tests',

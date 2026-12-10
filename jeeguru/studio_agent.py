@@ -266,6 +266,29 @@ def fallback_plan(goal: str) -> dict:
     elif re.search(r"\bladder\b|twin ladder|easy (?:one )?to "
                    r"(?:this|hard)|climb (?:up )?to this", g):
         launch = "ladder"
+    elif re.search(r"constitution|study rules|rules for me|coach me", g):
+        launch = "constitution"
+    elif re.search(r"argument|prove me wrong|challenge (?:this|your memory)|"
+                   r"memory claim", g):
+        launch = "argument"
+    elif re.search(r"clean (?:up )?(?:your )?memory|prune (?:your )?memory|"
+                   r"what do you remember|forget (?:the )?wrong", g):
+        launch = "memory-pruner"
+    elif re.search(r"overnight|before (?:i )?sleep|queue for tomorrow|"
+                   r"while i sleep", g):
+        launch = "overnight"
+    elif re.search(r"detour reel|reteach my (?:slips|mistakes)|"
+                   r"reel of my (?:slips|mistakes)", g):
+        launch = "detour-reel"
+    elif re.search(r"page \d+|draw (?:this |the )?page|teach (?:me )?page", g):
+        launch = "page-board"
+    elif re.search(r"week[- ]ago|month ago|past me|old me|"
+                   r"what did i believe|resurrect|past chats?", g):
+        launch = "week-ago"
+    elif re.search(r"board replay|draw my wrong|wrong solution "
+                   r"(?:next to|vs|versus) (?:the )?right|replay "
+                   r"my mistake|side by side", g):
+        launch = "board-replay"
     elif re.search(r"\becho\b|family tree|asked (?:this )?before|"
                    r"different costume|across (?:the )?years|"
                    r"disguise", g):
@@ -393,9 +416,7 @@ count is questions for pyq-set/test/pdf (default 12, max 50) and
 episodes for qis-series (default 5, max 8). durationMin only for test.
 For ladder/echo, include "qid" only when the student named a question id.
 For challenge, include "track": "main" (default) or "advanced" when named.
-No author names, no links, no tool or model names in the title.
-Title language: English by default; mirror the student only when
-they asked in Hinglish or Hindi."""
+No author names, no links, no tool or model names in the title."""
 
 
 # --- question selection ------------------------------------------------------
@@ -2195,12 +2216,98 @@ KIND_REGISTRY: dict[str, KindSpec] = {
                ("challenge-words", "Writing your starting note",
                 "writing")),
         prebuild=lambda ctx: _studio_kinds().build_challenge(ctx)),
+    "week-ago": KindSpec(
+        "week-ago me",
+        "finds an old belief from the student's past chats and checks "
+        "later real attempts on the same topic: dated quote, correction, "
+        "evidence questions. Use for week-ago/past-me/what-did-I-believe asks",
+        lambda ctx: None, select=True, qids=True,
+        steps=(("weekago-recall", "Finding our past chats", "searching"),
+               ("weekago-beliefs", "Finding what you believed", "thinking"),
+               ("weekago-check", "Checking what happened later", "checking"),
+               ("weekago-write", "Writing your capsules", "writing")),
+        prebuild=lambda ctx: _studio_round3().build_week_ago(ctx)),
+    "board-replay": KindSpec(
+        "board replay",
+        "draw the reconstructed wrong path next to the right path for "
+        "one real question the student got wrong, gate at the divergence. "
+        "Use for draw-my-wrong-solution / replay-my-mistake asks",
+        lambda ctx: None, select=True, qids=True,
+        steps=(("replay-read", "Reading your saved attempts", "searching"),
+               ("replay-slip", "Reconstructing the slip", "thinking"),
+               ("replay-board", "Preparing the board replay", "drawing"),
+               ("replay-check", "Checking the board", "checking")),
+        prebuild=lambda ctx: _studio_round3().build_board_replay(ctx)),
+    "constitution": KindSpec(
+        "study constitution",
+        "drafts the student's editable study constitution from memory "
+        "files and real attempt evidence, weakness clauses with pointer qids",
+        lambda ctx: None, select=True, qids=True,
+        steps=(("const-memory", "Reading what I remember", "searching"),
+               ("const-evidence", "Checking the evidence", "checking"),
+               ("const-draft", "Drafting your articles", "writing")),
+        prebuild=lambda ctx: _studio_round4().build_constitution(ctx)),
+    "argument": KindSpec(
+        "the argument",
+        "tests a challenged memory claim with for/against evidence and "
+        "five deciding real questions; memory diff proposed, never silent",
+        lambda ctx: None, select=True, qids=True,
+        steps=(("arg-claim", "Finding the claim", "searching"),
+               ("arg-evidence", "Collecting both sides", "checking"),
+               ("arg-deciders", "Choosing deciding questions", "building"),
+               ("arg-verdict", "Writing the verdict", "writing")),
+        prebuild=lambda ctx: _studio_round4().build_argument(ctx)),
+    "memory-pruner": KindSpec(
+        "memory cleanup",
+        "proposes prune/fix of remembered lines with evidence; student "
+        "approves each change, nothing deleted silently",
+        lambda ctx: None,
+        steps=(("prune-read", "Reading what I remember", "searching"),
+               ("prune-scan", "Checking lines against your attempts", "checking"),
+               ("prune-words", "Putting reasons in plain words", "writing")),
+        prebuild=lambda ctx: _studio_round4().build_memory_pruner(ctx)),
+    "overnight": KindSpec(
+        "overnight queue",
+        "a queue ready for tomorrow from weaknesses and recent wrongs; "
+        "honest that nothing runs while the phone sleeps",
+        lambda ctx: None, select=True, qids=True,
+        steps=(("night-read", "Looking at recent wrongs", "searching"),
+               ("night-note", "Writing your dawn note", "writing")),
+        prebuild=lambda ctx: _studio_round4().build_overnight(ctx)),
+    "page-board": KindSpec(
+        "page on the board",
+        "draws one notes page on the whiteboard with gates and linked "
+        "real PYQs, board payload checked",
+        lambda ctx: None, select=True, qids=True, notes=True,
+        steps=(("page-find", "Finding that page in your notes", "searching"),
+               ("page-outline", "Outlining the board lesson", "writing"),
+               ("page-check", "Checking the board", "checking")),
+        prebuild=lambda ctx: _studio_round4().build_page_board(ctx)),
+    "detour-reel": KindSpec(
+        "detour reel",
+        "one board episode per slip, built from real wrong attempts "
+        "clustered by topic",
+        lambda ctx: None, select=True, qids=True,
+        steps=(("reel-read", "Gathering your wrong attempts", "searching"),
+               ("reel-cluster", "Building one episode per slip", "drawing"),
+               ("reel-check", "Checking the boards", "checking")),
+        prebuild=lambda ctx: _studio_round4().build_detour_reel(ctx)),
 }
 
 
 def _studio_kinds():
     from . import studio_kinds
     return studio_kinds
+
+
+def _studio_round3():
+    from . import studio_round3
+    return studio_round3
+
+
+def _studio_round4():
+    from . import studio_round4
+    return studio_round4
 KINDS = tuple(KIND_REGISTRY)
 _KIND_LABEL = {name: spec.label for name, spec in KIND_REGISTRY.items()}
 

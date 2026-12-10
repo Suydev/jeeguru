@@ -28,6 +28,14 @@ export type StudioKind =
   | 'ladder'
   | 'echo'
   | 'challenge'
+  | 'week-ago'
+  | 'board-replay'
+  | 'constitution'
+  | 'argument'
+  | 'memory-pruner'
+  | 'overnight'
+  | 'page-board'
+  | 'detour-reel'
 
 export interface StudioDocSection {
   heading: string
@@ -123,6 +131,137 @@ export interface StudioChallengeWeek {
   days: { date: string; tasks: StudioChallengeTask[] }[]
 }
 
+
+/** Week-Ago Me: one dated belief capsule (Fable round 3). */
+export interface WeekAgoEvidence {
+  qid: string
+  correct?: boolean | null
+  partial?: boolean | null
+  timeMs?: number | null
+  checkedAt?: string | null
+  exam?: string | null
+  year?: number | null
+  subject?: string | null
+  chapter?: string | null
+  topic?: string | null
+}
+
+export interface WeekAgoCapsule {
+  id: string
+  area?: string | null
+  title?: string | null
+  quoteText: string
+  quoteKind?: 'verbatim' | 'summary'
+  date?: string | null
+  chatId?: string | null
+  chatTitle?: string | null
+  seq?: number | string | null
+  correction: string
+  signal?: 'wrong-later' | 'mixed-later' | 'right-later' | 'no-later'
+  evidence: WeekAgoEvidence[]
+}
+
+/** Board Replay: reconstructed slip (Opus round 3). Never the
+ *  student's exact working — source says where it came from. */
+export interface StudioSlip {
+  label: string
+  verdict: string
+  source:
+    | 'matched-trap'
+    | 'reconstruction'
+    | 'no-wrong'
+    | 'no-attempts'
+    | 'unavailable'
+}
+
+export interface StudioMemoryNote {
+  qid: string
+  slip: string
+  date: string
+  chapter?: string
+}
+
+
+export interface StudioQidEvidence {
+  qid: string
+  correct?: boolean | null
+  partial?: boolean | null
+  timeMs?: number | null
+  checkedAt?: string | null
+  exam?: string | null
+  year?: number | null
+  subject?: string | null
+  chapter?: string | null
+  topic?: string | null
+}
+
+export interface ConstitutionArticle {
+  id: string
+  title: string
+  body: string
+  qids?: string[]
+  reason?: string
+  editable?: boolean
+}
+
+export interface ConstitutionStatBlock {
+  memoryFiles?: number
+  memoryLines?: number
+  attempts?: number
+  pointerQids?: number
+}
+
+export interface ConstitutionDiffItem {
+  op: 'add' | 'remove' | 'replace' | 'keep'
+  section: string
+  text: string
+  reason?: string
+  qids?: string[]
+}
+
+export interface ArgumentClaim {
+  file?: string
+  lineNumber?: number | null
+  text: string
+  source?: string
+}
+
+export interface MemoryDiffProposal {
+  action: 'keep' | 'repoint' | 'prune' | 'hold'
+  targetFile: string
+  lineNumber?: number | null
+  oldLine: string
+  newLine: string
+  reason: string
+  evidenceQids?: string[]
+  applied?: boolean
+}
+
+export interface StudioPruneProposal {
+  file: string
+  op: 'remove' | 'rewrite' | 'number'
+  text: string
+  suggestion: string
+  reason: string
+  evidence: string[]
+}
+
+export interface StudioQueueItem {
+  type: 'set' | 'episode' | 'sheet'
+  title: string
+  subtitle?: string
+  qids?: string[]
+  episodeId?: string
+  chapter?: string
+  subject?: string
+  action: 'startSet' | 'play' | 'openSheetChapter'
+}
+
+export interface StudioClusterMeta {
+  topic: string
+  count: number
+}
+
 export interface StudioArtefact {
   id: string
   kind: StudioKind
@@ -189,6 +328,32 @@ export interface StudioArtefact {
   intro?: string
   /** Set on a refreshed plan: the artefact it replaces. */
   refreshOf?: string | null
+  // -- round 3 kinds (optional; older items load unchanged) --
+  capsules?: WeekAgoCapsule[]
+  beliefCount?: number
+  recallCount?: number
+  starterAction?: string
+  evidenceCount?: number
+  anchor?: StudioQidCard
+  slip?: StudioSlip
+  divergence?: string
+  memoryNote?: StudioMemoryNote | string
+  // -- round 4 kinds --
+  constitutionArticles?: ConstitutionArticle[]
+  constitutionStats?: ConstitutionStatBlock
+  constitutionDiff?: ConstitutionDiffItem[]
+  argumentClaim?: ArgumentClaim | null
+  forEvidence?: StudioQidEvidence[]
+  againstEvidence?: StudioQidEvidence[]
+  decidingQids?: string[]
+  memoryDiff?: MemoryDiffProposal | null
+  proposals?: StudioPruneProposal[]
+  keptCount?: number
+  queue?: StudioQueueItem[]
+  dawnNote?: string
+  dueCount?: number | null
+  pageLabel?: string
+  reelClusters?: StudioClusterMeta[]
 }
 
 export type StudioStepStatus = 'pending' | 'running' | 'done' | 'failed'
