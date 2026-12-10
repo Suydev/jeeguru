@@ -19,11 +19,26 @@ _FENCE='`'*3
 _cache=collections.OrderedDict()
 _lock=threading.Lock()
 _CITE_RE=re.compile(r'[(]([^()]+[.]pdf)[ ]*,[ ]*p[.][ ]*([0-9]{1,4})[)]',re.I)
+# Any parenthesised chunk naming a .pdf file is a citation marker,
+# whatever its exact shape ("(59 ELECTROMAGNETIC WAVES T24J1-min.pdf,
+# p.2)" carries a leading chapter number the strict _CITE_RE shape
+# still catches, but looser variants reach the model too). Markers are
+# collected for the evidence capsules, then REMOVED from every field —
+# board and narration alike: the voice must never read a file name
+# aloud, and a cached walk must never serve one unstripped.
+_CITE_PAREN_RE=re.compile(r'\s*\([^()]*[.]pdf\b[^()]*\)',re.I)
+def _strip_cites(v):
+    if not isinstance(v,str): return v
+    out=_CITE_PAREN_RE.sub('',v)
+    out=re.sub(r'\s+',' ',out).strip()
+    out=re.sub(r'\s+([.,!?])',r'\1',out)
+    return out or None
 
 _WALK_SHAPE='''Each step: {id,title,titleHi?,lines,diagram?,figure?,stuck?,gate?}. Each line: {id,role,text?,textHi?,tex?,narration?,narrationHi?,referBackLineId?}; role is exactly one of given, find, derivation, correct, wrong, key-point. tex is raw TeX without dollar signs or citations; narration is what the teacher says while that line is written.
 The board is continuous: each step appends only its new lines. Cite notes ONLY as a (file.pdf, p.N) marker at the very end of a line's narration, using only the supplied excerpts — never inside text or tex (rule 6 of the TEACHING MANUAL below).
 diagram may name only a file and page from DIAGRAMS AVAILABLE; omit it rather than guess.
 figure is a FIGURE SPEC (FIGURE RULES in the TEACHING MANUAL below): one small object naming a kind of figure plus the few numbers or names that kind needs — a SMILES string, a circuit parts list, a focal length. You never draw and never give pixel coordinates: checked code on the board computes the drawing (image positions, ray paths, force directions) from your numbers, and a spec that fails its check is dropped whole — the walk continues in words. The reading section may carry a figure too: it draws the question's own apparatus while the question is read.
+concepts (top level) is [{id,title,stepId}]: 2–6 concepts covering the whole walk in order; the first concept's stepId is the first step's id; every step belongs to exactly one concept (a concept runs from its step until the step before the next concept's step). Concept titles name the idea, like step titles. The player lets the student jump only to concept starts, so a concept must begin exactly where a new idea begins.
 stuck is {lineId,title,titleHi?,body,bodyHi?}: a detour named for that step, tied to a real line in it, with a shorter simpler explanation from the same evidence.
 gate (at most one per step) is either {id,type:"your-turn",prompt,promptHi?,options,optionsHi?,correctIndex,hint?,hintHi?,wrongExplanation?,wrongExplanationHi?,correctExplanation?,correctExplanationHi?} with 2 to 5 full-row options and a valid 0-based correctIndex (hint is spoken only, never reveal the answer in it), or {id,type:"check-in",prompt,promptHi?} which collects feedback and must not reteach.
 HARD REQUIREMENT — choice questions: the walk MUST contain your-turn gates: at least one inside the first three steps, and at least one per three steps overall, never fewer than two in the whole walk. Check-in gates do not count toward this. A walk that breaks this is rejected and regenerated.
@@ -40,6 +55,9 @@ B2. Board text MUST use real symbols (μ₀ ε₀ ∮ Φ θ λ π Δ, unicode su
 B3. Every formula MUST appear in tex (raw TeX, no $ signs) on the line where it is first used. A formula MUST NEVER exist only in the narration.
 B4. A line that concludes from the line above MUST start with ∴. A side computation MUST be its own derivation line placed BEFORE the line that uses it, NEVER buried inside another line.
 B5. Board text MUST NEVER contain a file name, a citation marker, a URL, or the words "the notes" or "the excerpt".
+B6. Board text is STATEMENT style: a short statement or naming phrase that NEVER ends with a colon, and the two-character sequence "::" MUST NEVER appear anywhere (text, tex, titles, gate fields, detour fields). The formula follows in the same line's tex: write text "kinetic friction" with tex "f_k = \\mu_k N", NEVER text "kinetic friction:".
+B7. A line MUST NEVER name or promise a picture it does not carry: the words "diagram" or "figure" may appear in a line's text or narration ONLY when that step (or the reading section) carries a real diagram or a figure spec. A plan written as text ("diagram: assume, solve, test the limit") is forbidden — write the actual moves as their own lines, and attach the figure to the step that needs it.
+B8. Formula fidelity: every equation in tex MUST be copied from, or derived by a shown step from, the supplied ANSWER and notes. NEVER invent a factor, a symbol, or a term (writing fR = I·c·m·α when the physics is τ = I·c·α is a broken walk). When unsure of an equation, split the step into smaller lines that each stay grounded, rather than writing one ungrounded equation.
 
 VOICE RULES (narration — what the teacher says while the line is written; a different string from text, NEVER a copy of it)
 V1. Narration MUST be full spoken sentences, at most 45 words per line, and MUST spell every symbol as spoken words ("mu zero", "epsilon zero", "d phi E by dt", "the closed integral of B dot d l").
@@ -59,18 +77,22 @@ S4. For match questions, each step MUST decide exactly ONE List I entry; the dec
 
 GATE RULES (your-turn gates — the student produces the next small thing; they do not watch it)
 G1. A your-turn gate MUST ask for the NEXT step's first move — the next value, the next law, the sign, the next pairing. It MUST NEVER ask for a recap of what was just taught.
-G2. Gate options MUST number 2–4, each short. At least one option MUST be the classic trap at that exact point (the wrong formula, the sign error, the swapped pair, the flux/circulation mix-up).
+G2. Gate options MUST number 2–4, each short. At least one option MUST be the classic trap at that exact point (the wrong formula, the sign error, the swapped pair, the flux/circulation mix-up). An option (or prompt) that contains a formula MUST wrap the formula part in $…$ exactly as it would appear in tex — e.g. "kinetic, $f_k = \\mu_k N$" — so the app typesets it like the board; a bare formula typed as flat words in an option is a defect.
 G3. The hint MUST point at the deciding idea and MUST NEVER contain or imply the correct option.
 G4. correctExplanation MUST say why the correct pick is right, in 1–2 sentences tied to the line just written. wrongExplanation MUST name the exact misconception behind a wrong pick and point at the earlier line that settles it ("look back at the … line"); it MUST NEVER name the correct option, because the player asks again after it.
 G5. A check-in gate MUST carry a prompt only and MUST NEVER reteach; use at most one check-in in a walk.
 
 DETOUR RULES (stuck — a complete mini-lesson for the one line students trip on)
 D1. A detour title MUST be a question in a student's own words ("Why is the B flux zero?"). It MUST NEVER be a topic label ("Gauss law explanation").
-D2. A detour body MUST be present and complete: 2–4 plain sentences, at most 90 words, rebuilding the host line's idea from something simpler (a picture in words, an extreme case, a one-line derivation), and it MUST end by restating the host line's result in plain words. If a complete body cannot be written, the detour MUST be omitted — a detour with a title and no real body is a broken walk.
+D2. A detour body MUST be present and complete, and it is written as SHORT LINES, never a paragraph: 3–6 sentences, one idea per sentence, at most 90 words in total, each sentence short enough to be one handwritten board line (the player writes the body onto the board line by line, like bullet points). It rebuilds the host line's idea from something simpler (a picture in words, an extreme case, a one-line derivation), and its LAST sentence MUST restate the host line's result in plain words. If a complete body cannot be written, the detour MUST be omitted — a detour with a title and no real body is a broken walk.
 D3. A detour body MUST NEVER contain TeX, a citation marker, or a file name; its symbols MUST be spelled as spoken words (the body is spoken aloud and shown as text).
 
+CONCEPT RULES (concepts — the only places the student may jump to)
+K1. concepts MUST cover the whole walk: the first concept starts at the first step, concepts are in step order, and no step sits outside a concept. 2–6 concepts per walk; a concept is one idea the student could re-enter cold (the ceiling test, the moving friction, landing the answer).
+K2. A concept MUST start exactly at the step where its idea starts — never mid-derivation. If a step mixes two ideas, split it into two steps so each concept has a clean start.
+
 CITATION RULES
-C1. A citation marker (file.pdf, p.N) MUST appear only at the very end of a narration, after the full stop of its last sentence. It MUST NEVER appear in text, tex, a step title, a gate field, a detour title or body, keyPoints, insight, or notes. (The app turns narration markers into the student's source capsules and removes them before the voice speaks — the student never hears or reads a file name. A marker inside text is handwritten onto the board: a defect.)
+C1. A citation marker (file.pdf, p.N) MUST appear only at the very end of a narration, after the full stop of its last sentence. It MUST NEVER appear in text, tex, a step title, a gate field, a detour title or body, keyPoints, insight, or notes. (The app collects narration markers into the student's source capsules and removes them from the narration itself before anything is served — the student never hears or reads a file name, on the board or in the voice. A marker inside text is handwritten onto the board: a defect.)
 C2. The file name MUST be copied character-for-character from a NOTES EXCERPTS header ([file | p.N]) and the page MUST be one actually supplied. A line drawn from the supplied ANSWER MUST carry no marker.
 
 ENDING RULES
@@ -85,7 +107,7 @@ The Hinglish (*Hi) fields follow the same rules in Roman-script Hinglish: board 
 
 WORKED EXAMPLE — a complete walk that obeys every rule above. Copy its shape.
 Question it teaches: "A block of mass 2 kg rests on a rough horizontal surface. A horizontal force of 10 N is applied to the block. The coefficient of static friction is 0.4 and the coefficient of kinetic friction is 0.3. Take g = 10 m/s². The acceleration of the block is: A) 0 m/s² B) 2 m/s² C) 5 m/s² D) 1 m/s²"
-{"totalSteps": 3, "opening": {"intro": "This one looks like a straight friction calculation, but the real trick is checking first whether the block moves at all."}, "reading": {"lines": [{"id": "r1", "role": "given", "text": "mass m:", "tex": "m = 2\\\\ \\\\mathrm{kg}", "narration": "A block of mass two kilograms rests on a rough horizontal surface."}, {"id": "r2", "role": "given", "text": "applied force F:", "tex": "F = 10\\\\ \\\\mathrm{N}", "narration": "A horizontal force of ten newtons is applied to the block."}, {"id": "r3", "role": "given", "text": "static coefficient μₛ:", "tex": "\\\\mu_s = 0.4", "narration": "The coefficient of static friction is zero point four."}, {"id": "r4", "role": "given", "text": "kinetic coefficient μₖ:", "tex": "\\\\mu_k = 0.3", "narration": "The coefficient of kinetic friction is zero point three."}, {"id": "r5", "role": "given", "text": "g:", "tex": "g = 10\\\\ \\\\mathrm{m/s^2}", "narration": "And g is ten metres per second squared."}, {"id": "r6", "role": "find", "text": "find: acceleration a", "tex": "a = ?", "narration": "We have to find the acceleration of the block."}]}, "steps": [{"id": "s1", "title": "The friction ceiling: will it move?", "lines": [{"id": "s1l1", "role": "derivation", "text": "normal N:", "tex": "N = mg = 2 \\\\times 10 = 20\\\\ \\\\mathrm{N}", "narration": "Vertically nothing moves, so the normal reaction balances the weight: N equals m g, two times ten, twenty newtons. (11 FRICTION NOTES T25J1-min.pdf, p.4)"}, {"id": "s1l2", "role": "derivation", "text": "max static friction:", "tex": "f_{s,\\\\max} = \\\\mu_s N = 0.4 \\\\times 20 = 8\\\\ \\\\mathrm{N}", "narration": "Static friction can hold up to mu s times N — zero point four times twenty, eight newtons. That is the ceiling: below it, the block does not move at all."}], "gate": {"id": "s1g", "type": "your-turn", "prompt": "F = 10 N against a ceiling of 8 N — the block…?", "options": ["stays at rest", "starts moving"], "correctIndex": 1, "hint": "Compare the push with the ceiling — that comparison alone decides it.", "wrongExplanation": "Rest would need static friction to match the full ten newtons, but look back at the ceiling line — static friction stops at eight.", "correctExplanation": "Right — ten newtons beats the eight-newton ceiling, so the block breaks free and starts moving."}}, {"id": "s2", "title": "Moving means kinetic friction", "lines": [{"id": "s2l1", "role": "derivation", "text": "kinetic friction:", "tex": "f_k = \\\\mu_k N = 0.3 \\\\times 20 = 6\\\\ \\\\mathrm{N}", "narration": "Once it moves, static friction is gone; kinetic friction takes over at mu k times N — zero point three times twenty, six newtons, opposing the motion."}, {"id": "s2l2", "role": "derivation", "text": "net force:", "tex": "F_{net} = 10 - 6 = 4\\\\ \\\\mathrm{N}", "narration": "So the net force is ten minus six — four newtons in the direction of the push."}], "stuck": {"lineId": "s2l1", "title": "Why does friction drop once it moves?", "body": "Think of the two surfaces as tiny interlocking teeth. At rest the teeth settle into each other and grip hard, so static friction can rise all the way to its ceiling. Once the block slides, the teeth keep breaking contact and never fully settle, so the grip stays weaker. That is why the kinetic friction here is six newtons, below the static ceiling of eight."}, "gate": {"id": "s2g", "type": "your-turn", "prompt": "a = F_net / m = ?", "options": ["5 m/s²", "2 m/s²", "1 m/s²"], "correctIndex": 1, "hint": "Use the net force from the line above, not the full push.", "wrongExplanation": "That pick uses the wrong force. Look back at the net-force line — only the net force, after friction has taken its share, accelerates the block.", "correctExplanation": "Exactly — four newtons over two kilograms gives two metres per second squared."}}, {"id": "s3", "title": "Land the answer", "lines": [{"id": "s3l1", "role": "correct", "text": "∴ a = 2 m/s² → option B", "tex": "a = \\\\frac{4}{2} = 2\\\\ \\\\mathrm{m/s^2}", "narration": "Look back at the net-force line — its four newtons over the two-kilogram mass give the acceleration: two metres per second squared, which is option B.", "referBackLineId": "s2l2"}, {"id": "s3l2", "role": "key-point", "text": "∴ check the μₛN ceiling first", "narration": "The transferable test: before any friction calculation, compare the push with the static ceiling — it decides whether anything moves at all."}, {"id": "s3l3", "role": "key-point", "text": "∴ moving → μₖ, never μₛ", "narration": "And the trap: once the block moves, only the kinetic coefficient is allowed in the friction force."}]}], "keyPoints": ["Check the μₛN ceiling before calculating", "Moving means kinetic friction"], "insight": "The ceiling test decides the whole question before any arithmetic.", "notes": {"answer": "2 m/s²", "method": "Compare F with the static ceiling μₛN to test motion, then use μₖN for the moving friction and divide the net force by m.", "keyFormula": "f_{s,\\\\max} = \\\\mu_s N", "keyPoints": ["Check the μₛN ceiling first", "Moving → μₖ, never μₛ"]}, "ending": {"confidencePrompt": "How sure are you now that you would check the ceiling first?"}}}
+{"totalSteps": 3, "opening": {"intro": "This one looks like a straight friction calculation, but the real trick is checking first whether the block moves at all."}, "reading": {"lines": [{"id": "r1", "role": "given", "text": "mass m", "tex": "m = 2\\\\ \\\\mathrm{kg}", "narration": "A block of mass two kilograms rests on a rough horizontal surface."}, {"id": "r2", "role": "given", "text": "applied force F", "tex": "F = 10\\\\ \\\\mathrm{N}", "narration": "A horizontal force of ten newtons is applied to the block."}, {"id": "r3", "role": "given", "text": "static coefficient μₛ", "tex": "\\\\mu_s = 0.4", "narration": "The coefficient of static friction is zero point four."}, {"id": "r4", "role": "given", "text": "kinetic coefficient μₖ", "tex": "\\\\mu_k = 0.3", "narration": "The coefficient of kinetic friction is zero point three."}, {"id": "r5", "role": "given", "text": "value of g", "tex": "g = 10\\\\ \\\\mathrm{m/s^2}", "narration": "And g is ten metres per second squared."}, {"id": "r6", "role": "find", "text": "find: acceleration a", "tex": "a = ?", "narration": "We have to find the acceleration of the block."}]}, "concepts": [{"id": "c1", "title": "Will it move?", "stepId": "s1"}, {"id": "c2", "title": "Friction once it moves", "stepId": "s2"}, {"id": "c3", "title": "Land the answer", "stepId": "s3"}], "steps": [{"id": "s1", "title": "The friction ceiling: will it move?", "lines": [{"id": "s1l1", "role": "derivation", "text": "normal reaction N", "tex": "N = mg = 2 \\\\times 10 = 20\\\\ \\\\mathrm{N}", "narration": "Vertically nothing moves, so the normal reaction balances the weight: N equals m g, two times ten, twenty newtons. (11 FRICTION NOTES T25J1-min.pdf, p.4)"}, {"id": "s1l2", "role": "derivation", "text": "max static friction", "tex": "f_{s,\\\\max} = \\\\mu_s N = 0.4 \\\\times 20 = 8\\\\ \\\\mathrm{N}", "narration": "Static friction can hold up to mu s times N — zero point four times twenty, eight newtons. That is the ceiling: below it, the block does not move at all."}], "gate": {"id": "s1g", "type": "your-turn", "prompt": "F = 10 N against a ceiling of 8 N — the block…?", "options": ["stays at rest", "starts moving"], "correctIndex": 1, "hint": "Compare the push with the ceiling — that comparison alone decides it.", "wrongExplanation": "Rest would need static friction to match the full ten newtons, but look back at the ceiling line — static friction stops at eight.", "correctExplanation": "Right — ten newtons beats the eight-newton ceiling, so the block breaks free and starts moving."}}, {"id": "s2", "title": "Moving means kinetic friction", "lines": [{"id": "s2l1", "role": "derivation", "text": "kinetic friction", "tex": "f_k = \\\\mu_k N = 0.3 \\\\times 20 = 6\\\\ \\\\mathrm{N}", "narration": "Once it moves, static friction is gone; kinetic friction takes over at mu k times N — zero point three times twenty, six newtons, opposing the motion."}, {"id": "s2l2", "role": "derivation", "text": "net force", "tex": "F_{net} = 10 - 6 = 4\\\\ \\\\mathrm{N}", "narration": "So the net force is ten minus six — four newtons in the direction of the push."}], "stuck": {"lineId": "s2l1", "title": "Why does friction drop once it moves?", "body": "Think of the two surfaces as tiny interlocking teeth. At rest the teeth settle into each other and grip hard, so static friction can rise all the way to its ceiling. Once the block slides, the teeth keep breaking contact and never fully settle, so the grip stays weaker. That is why the kinetic friction here is six newtons, below the static ceiling of eight."}, "gate": {"id": "s2g", "type": "your-turn", "prompt": "a = F_net / m = ?", "options": ["5 m/s²", "2 m/s²", "1 m/s²"], "correctIndex": 1, "hint": "Use the net force from the line above, not the full push.", "wrongExplanation": "That pick uses the wrong force. Look back at the net-force line — only the net force, after friction has taken its share, accelerates the block.", "correctExplanation": "Exactly — four newtons over two kilograms gives two metres per second squared."}}, {"id": "s3", "title": "Land the answer", "lines": [{"id": "s3l1", "role": "correct", "text": "∴ a = 2 m/s² → option B", "tex": "a = \\\\frac{4}{2} = 2\\\\ \\\\mathrm{m/s^2}", "narration": "Look back at the net-force line — its four newtons over the two-kilogram mass give the acceleration: two metres per second squared, which is option B.", "referBackLineId": "s2l2"}, {"id": "s3l2", "role": "key-point", "text": "∴ check the μₛN ceiling first", "narration": "The transferable test: before any friction calculation, compare the push with the static ceiling — it decides whether anything moves at all."}, {"id": "s3l3", "role": "key-point", "text": "∴ moving → μₖ, never μₛ", "narration": "And the trap: once the block moves, only the kinetic coefficient is allowed in the friction force."}]}], "keyPoints": ["Check the μₛN ceiling before calculating", "Moving means kinetic friction"], "insight": "The ceiling test decides the whole question before any arithmetic.", "notes": {"answer": "2 m/s²", "method": "Compare F with the static ceiling μₛN to test motion, then use μₖN for the moving friction and divide the net force by m.", "keyFormula": "f_{s,\\\\max} = \\\\mu_s N", "keyPoints": ["Check the μₛN ceiling first", "Moving → μₖ, never μₛ"]}, "ending": {"confidencePrompt": "How sure are you now that you would check the ceiling first?"}}
 
 FIGURE RULES (figure — a spec the board's checked code draws for you)
 FG1. A step (or the reading section) MAY carry ONE figure spec: an object with "kind" plus that kind's fields, listed in FG3 — nothing else exists. You write the spec; code in the student's browser validates it and computes the drawing. You MUST NEVER give pixel coordinates, path data, or freehand drawing instructions. A spec that fails its check (an impossible molecule, a circuit whose wires do not join up, a number out of range) is dropped whole and silently — the walk continues in words, so a figure must never carry information the narration does not also carry.
@@ -292,17 +314,31 @@ def _clean_lines(raw,sid,seen=None):
         if not isinstance(x,dict): continue
         text=_s(x.get('text')); tex=_s(x.get('tex'))
         if not text and not tex: continue
+        if text:
+            # Statement style, enforced deterministically (rule B6): a
+            # label colon in the text plus the join colon the player
+            # adds is exactly how "::" reached the board. The text
+            # never carries the colon; the tex carries the formula.
+            text=text.replace('::',':').rstrip()
+            if tex and text.endswith(':'): text=text[:-1].rstrip()
+            if not text: text=None
         lid=_unique_id(_s(x.get('id')) or f'{sid}-l{i+1}',seen)
         role=_s(x.get('role'))
         line={'id':lid,'role':role if role in LINE_ROLES else 'derivation'}
-        if text: line['text']=text
-        if tex: line['tex']=tex
-        for field in ('textHi','narration','narrationHi','referBackLineId'):
-            val=_s(x.get(field))
-            if val: line[field]=val
-        out.append(line)
+        # Citations are collected for the evidence capsules FIRST,
+        # then stripped from the text and the narration alike — the
+        # strip rule covers spoken lines too, not just the board.
         for source in (text or '',_s(x.get('narration')) or ''):
             cited.extend((f.strip(),int(p)) for f,p in _CITE_RE.findall(source))
+        if text: text=_strip_cites(text)
+        if text: line['text']=text
+        if tex: line['tex']=tex
+        for field in ('textHi','narration','narrationHi'):
+            val=_s(x.get(field))
+            if val: val=_strip_cites(val)
+            if val: line[field]=val
+        if _s(x.get('referBackLineId')): line['referBackLineId']=_s(x['referBackLineId'])
+        out.append(line)
     return out,cited
 
 def _clean_gate(raw,sid,seen=None):
@@ -310,20 +346,21 @@ def _clean_gate(raw,sid,seen=None):
     typ=raw['type']
     gid=_s(raw.get('id')) or sid+'-gate'
     if seen is not None: gid=_unique_id(gid,seen)
-    prompt=_s(raw.get('prompt'))
+    prompt=_strip_cites(_s(raw.get('prompt')))
     if typ=='check-in':
         out={'id':gid,'type':typ,'prompt':prompt or 'Clear so far?'}
-        if _s(raw.get('promptHi')): out['promptHi']=_s(raw['promptHi'])
+        if _s(raw.get('promptHi')): out['promptHi']=_strip_cites(_s(raw['promptHi']))
         return out
-    options=_sl(raw.get('options'),MAX_OPTIONS)
+    options=[o for o in (_strip_cites(o) for o in _sl(raw.get('options'),MAX_OPTIONS)) if o]
     try: correct=int(raw.get('correctIndex'))
     except (TypeError,ValueError): return None
     if not prompt or len(options)<2 or correct<0 or correct>=len(options): return None
     out={'id':gid,'type':typ,'prompt':prompt,'options':options,'correctIndex':correct}
-    hi=_sl(raw.get('optionsHi'),MAX_OPTIONS)
+    hi=[o for o in (_strip_cites(o) for o in _sl(raw.get('optionsHi'),MAX_OPTIONS)) if o]
     if len(hi)==len(options): out['optionsHi']=hi
     for field in ('promptHi','hint','hintHi','wrongExplanation','wrongExplanationHi','correctExplanation','correctExplanationHi'):
         val=_s(raw.get(field))
+        if val: val=_strip_cites(val)
         if val: out[field]=val
     return out
 
@@ -333,10 +370,35 @@ def _clean_stuck(raw,ids):
     if not title or not body: return None
     if lid not in ids: lid=next(iter(ids),None)
     if not lid: return None
-    out={'lineId':lid,'title':title,'body':body}
+    out={'lineId':lid,'title':_strip_cites(title) or title,'body':_strip_cites(body) or body}
     for field in ('titleHi','bodyHi'):
         val=_s(raw.get(field))
+        if val: val=_strip_cites(val)
         if val: out[field]=val
+    return out
+
+def _clean_concepts(raw,steps):
+    """Concept marks: the only places the player may land a seek or a
+    resume. Validated against the real step ids, kept in step order;
+    when the model supplied none (or none survive), every step starts
+    its own concept named by the step's title — the fallback is stated
+    in the walk-quality report, and new generations are rejected by
+    _violations until they carry real concepts."""
+    order={s['id']:i for i,s in enumerate(steps)}
+    out=[]; seen=set()
+    for x in (raw if isinstance(raw,list) else []):
+        if not isinstance(x,dict): continue
+        sid=_s(x.get('stepId')); title=_s(x.get('title'))
+        if sid not in order or sid in seen or not title: continue
+        seen.add(sid)
+        out.append({'id':_s(x.get('id')) or f'c{len(out)+1}','title':title,'stepId':sid})
+    out.sort(key=lambda c: order[c['stepId']])
+    if not out or out[0]['stepId']!=steps[0]['id']:
+        have={c['stepId'] for c in out}
+        derived=[{'id':f'c{i+1}','title':s.get('title') or f'Step {i+1}','stepId':s['id']}
+                 for i,s in enumerate(steps) if s['id'] not in have]
+        out=sorted(derived+out,key=lambda c: order[c['stepId']])
+        for i,c in enumerate(out): c['id']=f'c{i+1}'
     return out
 
 # --- figures: the shared figure spec (web/src/lib/figures) --------
@@ -628,12 +690,13 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
     steps,cited=_clean_steps(data.get('steps'),diagrams,line_seen)
     if not steps: raise ValueError('no usable steps')
     evidence=_evidence(cited,passages)
-    keypoints=_sl(data.get('keyPoints'),8)
-    insight=_s(data.get('insight')) or ''
+    keypoints=[k for k in (_strip_cites(k) for k in _sl(data.get('keyPoints'),8)) if k]
+    insight=_strip_cites(_s(data.get('insight'))) or ''
     opening={}
     raw_open=data.get('opening') if isinstance(data.get('opening'),dict) else {}
     for field in ('intro','introHi'):
         val=_s(raw_open.get(field))
+        if val: val=_strip_cites(val)
         if val: opening[field]=val
     safe=_attempt(attempt); echo=_attempt_echo(safe)
     if echo: opening['attemptEcho']=echo; opening['attempt']=safe
@@ -643,6 +706,7 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
         val=_s(raw_notes.get(field))
         if val: notes[field]=val
     walk={'schemaVersion':2,'walkId':walk_id,'question':question,'opening':opening,'steps':steps,
+          'concepts':_clean_concepts(data.get('concepts'),steps),
           'keyPoints':keypoints,'insight':insight,'evidence':evidence,'notes':notes,
           'ending':{'confidencePrompt':'How sure are you now?'}}
     reading=_clean_reading(data.get('reading'),diagrams,line_seen)
@@ -767,11 +831,43 @@ def _required_gates(n_steps):
     gates, never fewer than 2. Check-ins never count."""
     return max(2,-(-int(n_steps)//3))
 
-def _violations(walk):
+_EQ_TOKEN_RE=re.compile(r'\\[a-zA-Z]+|[A-Za-z]|\d+(?:\.\d+)?|[^\sA-Za-z0-9\\]')
+
+def _eq_tokens(tex):
+    """An equation as a symbol-token list for comparison: braces and
+    spacing commands dropped, so I_c and I_{c} compare equal, while an
+    inserted or missing symbol (the fR = I_c m α garble, where the
+    answer's equation is fR = I_c α) shows up as a one-token difference."""
+    s=str(tex or '')
+    for cmd in ('\\left','\\right','\\displaystyle','\\,','\\;','\\:','\\ ','~'):
+        s=s.replace(cmd,' ')
+    return [t for t in _EQ_TOKEN_RE.findall(s) if t not in ('{','}')]
+
+def _answer_equations(answer,walk):
+    eqs=[]
+    for span in re.findall(r'\$([^$]{3,120})\$',str(answer or '')):
+        if '=' in span: eqs.append(span)
+    key=((walk.get('notes') or {}).get('keyFormula') or '')
+    if key and '=' in key: eqs.append(key)
+    return eqs
+
+def _one_token_off(walk_tokens,answer_tokens):
+    """True when the two token lists are identical except for exactly
+    one inserted (or missing) token — a near-copy of a real equation
+    with one symbol garbled, not a genuinely different derived line."""
+    if abs(len(walk_tokens)-len(answer_tokens))!=1: return False
+    longer,shorter=(walk_tokens,answer_tokens) if len(walk_tokens)>len(answer_tokens) else (answer_tokens,walk_tokens)
+    return any(longer[:i]+longer[i+1:]==shorter for i in range(len(longer)))
+
+def _violations(walk,answer=None):
     """Why this walk may not be shown yet, in the model's own complaint
-    language. Empty list = the walk keeps both guarantees: enough
-    your-turn choice questions (one early), and a reading section that
-    writes the givens and the find target on the board."""
+    language. Empty list = the walk keeps its guarantees: enough
+    your-turn choice questions (one early), a reading section that
+    writes the givens and the find target on the board, statement-style
+    board text (no "::"), balanced tex, detours within their word cap,
+    no line promising a picture it does not carry, concept marks that
+    group the steps, and no board equation that is a one-symbol garble
+    of an equation in the supplied answer."""
     out=[]
     steps=walk.get('steps') or []
     yt=[i for i,s in enumerate(steps) if (s.get('gate') or {}).get('type')=='your-turn']
@@ -783,6 +879,58 @@ def _violations(walk):
     roles={line.get('role') for line in (walk.get('reading') or {}).get('lines',[])}
     if 'given' not in roles or 'find' not in roles:
         out.append('its reading section does not write both the given data (role given) and the find target (role find) on the board')
+    # Statement style + tex sanity + picture honesty + detour size.
+    has_picture=bool((walk.get('reading') or {}).get('diagram'))
+    all_lines=[(None,line) for line in (walk.get('reading') or {}).get('lines',[])]
+    for step in steps:
+        all_lines.extend((step,line) for line in step.get('lines',[]))
+    for step,line in all_lines:
+        text=line.get('text') or ''
+        tex=line.get('tex') or ''
+        if '::' in text or '::' in tex:
+            out.append(f'line {line.get("id")} contains "::" — board text is statement style and never carries a label colon (rule B6)')
+        if tex and tex.replace('\\{','').replace('\\}','').count('{')!=tex.replace('\\{','').replace('\\}','').count('}'):
+            out.append(f'line {line.get("id")} has unbalanced braces in its tex — the formula cannot be typeset')
+        names_picture=re.search(r'\b(diagram|figure)\b',text+' '+(line.get('narration') or ''),re.I)
+        step_picture=bool(step and (step.get('diagram') or step.get('figure')))
+        if names_picture and not has_picture and not step_picture:
+            out.append(f'line {line.get("id")} names a diagram or figure but no step carries one — attach a real diagram or a figure spec, or rewrite the line without promising a picture (rule B7)')
+    for step in steps:
+        if '::' in (step.get('title') or ''):
+            out.append(f'step {step.get("id")} has "::" in its title (rule B6)')
+        gate=step.get('gate') or {}
+        for field in ('prompt','hint','wrongExplanation','correctExplanation'):
+            if '::' in (gate.get(field) or ''):
+                out.append(f'the gate in step {step.get("id")} contains "::" in its {field} (rule B6)')
+        for opt in gate.get('options') or []:
+            if '::' in opt:
+                out.append(f'a gate option in step {step.get("id")} contains "::" (rule B6)')
+        stuck=step.get('stuck') or {}
+        body=stuck.get('body') or ''
+        if '::' in (stuck.get('title') or '') or '::' in body:
+            out.append(f'the detour in step {step.get("id")} contains "::" (rule B6)')
+        if body and len(body.split())>90:
+            out.append(f'the detour in step {step.get("id")} runs to {len(body.split())} words; a detour body is at most 90 words in short lines (rule D2)')
+    # Concept marks must group the steps, not mirror them.
+    concepts=walk.get('concepts') or []
+    if len(steps)>=4 and len(concepts)>=len(steps):
+        out.append('its concepts mirror the steps one-for-one; concepts must group steps into 2–6 ideas (rule K1)')
+    if steps and concepts and concepts[0].get('stepId')!=steps[0].get('id'):
+        out.append('its first concept does not start at the first step (rule K1)')
+    # Formula sanity against the supplied answer (rule B8).
+    if answer:
+        answer_eqs=[(span,_eq_tokens(span)) for span in _answer_equations(answer,walk)]
+        answer_eqs=[(span,toks) for span,toks in answer_eqs if len(toks)>=4]
+        if answer_eqs:
+            for step,line in all_lines:
+                tex=line.get('tex') or ''
+                if '=' not in tex: continue
+                toks=_eq_tokens(tex)
+                if len(toks)<4: continue
+                for span,atoks in answer_eqs:
+                    if toks!=atoks and _one_token_off(toks,atoks):
+                        out.append(f'line {line.get("id")} writes "{tex}" which differs from the supplied answer\'s "{span.strip()}" by one symbol — copy the answer\'s equation exactly (rule B8)')
+                        break
     return out
 
 def _norm_text(text):
@@ -826,20 +974,73 @@ def _fallback_reading(walk):
     walk['reading']=reading
     return True
 
-def _apply_fallbacks(walk,options,correct_text):
+def _apply_fallbacks(walk,options,correct_text,answer=None):
     """The deterministic last resorts, in order. Returns the walk when
     the guarantees now hold, else None (the caller fails honestly)."""
-    if not _violations(walk): return walk
+    if not _violations(walk,answer): return walk
     steps=walk.get('steps') or []
     _fallback_gate(steps,options,correct_text)
     roles={line.get('role') for line in (walk.get('reading') or {}).get('lines',[])}
     if 'given' not in roles or 'find' not in roles: _fallback_reading(walk)
-    return None if _violations(walk) else walk
+    return None if _violations(walk,answer) else walk
+
+def _strip_walk_citations(w):
+    """Serve-time citation strip over a whole walk payload. Walks
+    generated before the generation cleaners learned to strip carry
+    citation markers in their narration (the voice read a file name
+    aloud); every cached walk reaches the student through
+    _personalise, so stripping here means no cached walk keeps
+    serving them. Board fields are stripped too — same rule, every
+    surface."""
+    def strip_line(line):
+        if not isinstance(line,dict): return
+        for field in ('text','textHi','narration','narrationHi'):
+            if isinstance(line.get(field),str):
+                val=_strip_cites(line[field])
+                if val: line[field]=val
+                else: line.pop(field,None)
+    def strip_gate(gate):
+        if not isinstance(gate,dict): return
+        for field in ('prompt','promptHi','hint','hintHi','wrongExplanation','wrongExplanationHi','correctExplanation','correctExplanationHi'):
+            if isinstance(gate.get(field),str):
+                val=_strip_cites(gate[field])
+                if val: gate[field]=val
+                else: gate.pop(field,None)
+        for field in ('options','optionsHi'):
+            if isinstance(gate.get(field),list):
+                gate[field]=[o for o in (_strip_cites(o) if isinstance(o,str) else o for o in gate[field]) if o]
+    def strip_step(step):
+        if not isinstance(step,dict): return
+        for line in step.get('lines') or []: strip_line(line)
+        strip_gate(step.get('gate'))
+        stuck=step.get('stuck')
+        if isinstance(stuck,dict):
+            for field in ('title','titleHi','body','bodyHi'):
+                if isinstance(stuck.get(field),str):
+                    val=_strip_cites(stuck[field])
+                    if val: stuck[field]=val
+    for field in ('intro','introHi'):
+        if isinstance((w.get('opening') or {}).get(field),str):
+            val=_strip_cites(w['opening'][field])
+            if val: w['opening'][field]=val
+            else: w['opening'].pop(field,None)
+    for line in ((w.get('reading') or {}).get('lines') or []): strip_line(line)
+    for step in w.get('steps') or []: strip_step(step)
+    for alt in w.get('alternateSolutions') or []:
+        for step in (alt.get('steps') or []): strip_step(step)
+    for field in ('keyPoints','keyPointsHi'):
+        if isinstance(w.get(field),list):
+            w[field]=[k for k in (_strip_cites(k) if isinstance(k,str) else k for k in w[field]) if k]
+    if isinstance(w.get('insight'),str): w['insight']=_strip_cites(w['insight']) or ''
+    notes=w.get('notes')
+    if isinstance(notes,dict) and isinstance(notes.get('keyPoints'),list):
+        notes['keyPoints']=[k for k in (_strip_cites(k) if isinstance(k,str) else k for k in notes['keyPoints']) if k]
+    return w
 
 def _personalise(walk,attempt):
     """Serve-time attempt echo for a shared walk: the stored walk is
     attempt-free; the opening echo is recomputed for THIS student."""
-    w=json.loads(json.dumps(walk))
+    w=_strip_walk_citations(json.loads(json.dumps(walk)))
     safe=_attempt(attempt); echo=_attempt_echo(safe)
     if echo: w['opening']['attemptEcho']=echo; w['opening']['attempt']=safe
     else:
@@ -916,6 +1117,7 @@ def _generate_chunked(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,
     merged=dict(part2)
     merged['opening']=part1.get('opening')
     merged['reading']=part1.get('reading')
+    merged['concepts']=(part1.get('concepts') or [])+(part2.get('concepts') or [])
     merged['steps']=(part1.get('steps') or [])+(part2.get('steps') or [])
     # The promise part 1 made: its own totalSteps when it gave one, else
     # the steps it wrote plus the plan it announced. Under-delivery is
@@ -1004,7 +1206,7 @@ def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=N
                                        prompt_attempt,student_context,plan,max_tokens,complaint)
             except Exception as e:
                 errors.append(e); break
-            violations=_violations(walk)
+            violations=_violations(walk,answer)
             if not violations:
                 return _store_walk(shared_key,walk,attempt)
             if complaint is None and tries==1:
@@ -1014,7 +1216,7 @@ def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=N
                            '; '.join(violations)+
                            '. Fix exactly these problems and return the complete walk again.')
                 continue
-            fixed=_apply_fallbacks(walk,options,correct_answer or (walk.get('notes') or {}).get('answer'))
+            fixed=_apply_fallbacks(walk,options,correct_answer or (walk.get('notes') or {}).get('answer'),answer)
             if fixed is not None:
                 return _store_walk(shared_key,fixed,attempt)
             errors.append(_TooFewSteps('walk failed the gate/reading guarantee'))
