@@ -145,11 +145,11 @@ class LLMManager:
 
         for idx in order:
             p = self.providers[idx]
+            yielded = False
             try:
                 temp = temperature if temperature is not None else float(
                     getattr(p, "temperature", 0.2) or 0.2
                 )
-                yielded = False
                 for delta in p.stream_chat(messages, temp, max_tokens):
                     yielded = True
                     yield delta
@@ -157,11 +157,20 @@ class LLMManager:
                     return  # success — stop trying other providers
             except LLMProviderError as e:
                 last_err = LLMManagerError(f"provider {p.name}: {e}")
+                if yielded:
+                    # Part of this provider's answer already reached the
+                    # caller: rotating now would stitch the next
+                    # provider's whole answer onto the fragment. Raise
+                    # instead — the caller reports the failure honestly
+                    # rather than serving a two-headed answer.
+                    raise last_err
                 continue
             except Exception as e:  # noqa: BLE001
                 last_err = LLMManagerError(
                     f"provider {p.name}: {type(e).__name__}: {e}"
                 )
+                if yielded:
+                    raise last_err
                 continue
 
         raise last_err or LLMManagerError("no provider produced output")
