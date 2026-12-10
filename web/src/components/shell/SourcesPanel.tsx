@@ -262,7 +262,8 @@ function PanelBody({
         <TabsContent value="cited" className="space-y-3 pt-4">
           {citations.length === 0 && (
             <p className="text-ui text-ink-2">
-              This answer did not cite a source page.
+              {ctx.citation_note ??
+                'This answer did not cite a source page.'}
             </p>
           )}
           {citations.map(citedRow)}

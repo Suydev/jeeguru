@@ -1600,12 +1600,92 @@ _IMAGE_DATA_URL_RE = re.compile(
     r"^data:image/(?:jpeg|png|webp);base64,([A-Za-z0-9+/=\s]+)$")
 
 # The question the teaching prompt uses when the student sent ONLY an
-# image (a screenshot of a question, no typed words). Retrieval runs on
-# it too — a poor match there just means the beyond-notes path teaches
-# from the image, which is the honest outcome.
+# image (a screenshot of a question, no typed words). Retrieval must
+# NOT run on this placeholder — it matches nothing, which is why photo
+# asks showed "0 passages cited" live (2026-12-11). The photo is first
+# transcribed (transcribe_photo_question) and retrieval runs on the
+# transcribed text; this placeholder is only the teaching prompt's
+# fallback when transcription fails.
 IMAGE_ONLY_QUESTION = (
     "The student shared an image as their question (no typed text). "
     "Read the image, state the question it shows, and teach it.")
+
+PHOTO_TRANSCRIBE_PROMPT = (
+    "Transcribe the question shown in the attached image(s) exactly, "
+    "in plain text: the full question stem, every option, and all "
+    "values, symbols and formulas (write formulas in LaTeX). Include "
+    "any labels or data shown in a diagram. Do not solve it, do not "
+    "explain, do not add anything that is not in the image. If the "
+    "image contains no readable question text, reply with exactly: "
+    "NO_QUESTION_TEXT")
+
+# Honest wording when the photo could not be turned into searchable
+# text: the answer still teaches from the photo, but no notes search
+# was possible, so no passages can be cited — say so plainly instead
+# of a bare "0 passages cited".
+PHOTO_NO_CITATION_NOTE = (
+    "We couldn't read searchable text from your photo, so the notes "
+    "couldn't be searched for this one — this answer is from your "
+    "photo alone, with no notes passages cited. Typing the question "
+    "out will get you cited notes pages.")
+PHOTO_NO_MATCH_NOTE = (
+    "We read your photo and searched the notes with its text, but no "
+    "notes page matched closely enough to cite — this answer is from "
+    "your photo, without cited passages.")
+
+
+def transcribe_photo_question(images, cfg, byo_cfg=None) -> str:
+    """Read the photo's question text with the ask's own model lane.
+
+    One small vision call on the same lane that will teach (shared or
+    the student's own model — lane parity). Returns "" on any failure
+    so the caller falls back honestly; never raises.
+    """
+    if not images:
+        return ""
+    try:
+        from jeeguru.llm import byo
+        from jeeguru.llm.manager import llm_manager
+        mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
+        parts = [{"type": "text", "text": PHOTO_TRANSCRIBE_PROMPT}]
+        for url in images:
+            parts.append({"type": "image_url",
+                          "image_url": {"url": url}})
+        messages = [{"role": "user", "content": parts}]
+        text = "".join(mgr.chat(messages, 0.0, 1500)).strip()
+    except Exception:
+        return ""
+    if not text or text.strip().upper().startswith("NO_QUESTION_TEXT"):
+        return ""
+    return text[:6000]
+
+
+def _photo_search_question(question, images, cfg, byo_cfg=None):
+    """(retrieval_question, transcribed_text, refusal_or_None).
+
+    Typed words plus the photo's transcribed text drive notes
+    retrieval, so a question that lives only in the photo still finds
+    and cites its notes pages. The transcribed text also passes the
+    teacher guardrail — a refusal request inside a photo is refused
+    exactly like a typed one.
+    """
+    if not images:
+        return question, "", None
+    transcribed = transcribe_photo_question(images, cfg, byo_cfg)
+    if transcribed:
+        refusal = guardrail.check(transcribed)
+        if refusal:
+            return question, transcribed, refusal
+    typed = "" if question == IMAGE_ONLY_QUESTION else question.strip()
+    combined = "\n\n".join(x for x in (typed, transcribed) if x)
+    return (combined or question), transcribed, None
+
+
+def _photo_citation_note(images, transcribed, passages) -> str:
+    """Plain-words note when a photo ask ends with nothing to cite."""
+    if not images or passages:
+        return ""
+    return PHOTO_NO_MATCH_NOTE if transcribed else PHOTO_NO_CITATION_NOTE
 
 # Model families that plainly CAN see images, and families that plainly
 # cannot. Vision wins when both could match ("deepseek-vl" is a vision
@@ -3402,7 +3482,22 @@ class Handler(BaseHTTPRequestHandler):
                         "passages": [], "diagrams": [], "pyq": [],
                         "pyq_candidates": [], "free_limit_reached": True})
             return
-        res = answer_retrieval(question, cfg, body)
+        # Photo ask: transcribe first so notes retrieval searches the
+        # photo's own text, not the typed caption alone.
+        search_question, photo_text, photo_refusal = \
+            _photo_search_question(question, images, cfg, byo_cfg)
+        if photo_refusal:
+            self._json({"question": question, "answer": photo_refusal,
+                        "passages": [], "diagrams": [], "pyq": [],
+                        "pyq_candidates": [], "guardrail": True})
+            return
+        res = answer_retrieval(search_question, cfg, body)
+        if images:
+            res["photo_transcription"] = photo_text
+            note = _photo_citation_note(images, photo_text,
+                                        res.get("passages"))
+            if note:
+                res["citation_note"] = note
         pending_search = _pending_search_requests(res, body)
         if pending_search:
             self._json({"pending_search": pending_search,
@@ -3438,7 +3533,11 @@ class Handler(BaseHTTPRequestHandler):
         try:
             from jeeguru.llm.manager import llm_manager
             ctx = context_from_passages(question, hits, res.get("vision"), res.get("web"))
-            messages = build_messages(_teach_question(question, res),
+            teach_q = _teach_question(question, res)
+            if photo_text:
+                teach_q += ("\n\n(Question text read from the "
+                            "student's photo:\n" + photo_text + ")")
+            messages = build_messages(teach_q,
                                       body.get("history") or [],
                                       cfg, ctx, diags, pyq=pyq, evidence=res.get("evidence"),
                                       notes_covered=res.get("notes_covered", True),
@@ -3607,9 +3706,25 @@ class Handler(BaseHTTPRequestHandler):
             send("delta", {"t": limit_msg})
             send("done", {"pyq_choice": [], "free_limit_reached": True})
             return
+        # Photo ask: transcribe first so notes retrieval searches the
+        # photo's own text, not the typed caption alone.
+        if images:
+            progress("reading", "Reading your photo")
+        search_question, photo_text, photo_refusal = \
+            _photo_search_question(question, images, cfg, byo_cfg)
+        if photo_refusal:
+            send("delta", {"t": photo_refusal})
+            send("done", {"pyq_choice": []})
+            return
         try:
-            res = answer_retrieval(question, cfg, body, on_progress=progress,
-                                   on_event=send)
+            res = answer_retrieval(search_question, cfg, body,
+                                   on_progress=progress, on_event=send)
+            if images:
+                res["photo_transcription"] = photo_text
+                note = _photo_citation_note(images, photo_text,
+                                            res.get("passages"))
+                if note:
+                    res["citation_note"] = note
         except Exception as e:
             send("error", {"message": f"Retrieval unavailable: {e}"})
             send("done", {})
@@ -3654,7 +3769,11 @@ class Handler(BaseHTTPRequestHandler):
             ctx = context_from_passages(question, hits, res.get("vision"), res.get("web"))
             if res.get("method") == "agent_teacher":
                 progress("writing", "Writing the answer")
-            messages = build_messages(_teach_question(question, res),
+            teach_q = _teach_question(question, res)
+            if photo_text:
+                teach_q += ("\n\n(Question text read from the "
+                            "student's photo:\n" + photo_text + ")")
+            messages = build_messages(teach_q,
                                       history, cfg, ctx, diags,
                                       pyq=pyq, evidence=res.get("evidence"),
                                       notes_covered=res.get("notes_covered", True),

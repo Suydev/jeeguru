@@ -142,6 +142,10 @@ export interface ChatContext {
   loops: number
   mode: string
   kind: string | null
+  /** plain-words reason a photo ask has no cited passages */
+  citation_note?: string
+  /** question text read from the student's photo, when one was sent */
+  photo_transcription?: string
 }
 
 /** A chosen practice question — a full bank record, not an OCR excerpt. */
