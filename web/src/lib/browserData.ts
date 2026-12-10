@@ -1,7 +1,8 @@
 /**
  * Browser-first data layer (Slice 2): Concept Sheets and drills read
- * content fetched as needed from the GitHub data-site
- * (suydev.github.io/jeeguru), never bulk-filled. Only the map lives on
+ * content fetched as needed from the data host (lib/dataHost.ts —
+ * GitHub Pages today, Cloudflare Pages once flipped, GitHub stays
+ * fallback), never bulk-filled. Only the map lives on
  * the device: the catalogue (sheets index + drill meta) and the slim
  * bank-meta rows drills filter/count over. Question bodies and sheet
  * payloads are fetched one chapter at a time and cached on device.
@@ -11,7 +12,9 @@
  * surface. Kill switch: localStorage 'jeeguru:browser-data' = 'off'.
  */
 
-export const DATA_BASE = 'https://suydev.github.io/jeeguru/'
+import { DATA_BASE, dataUrl, dataUrls } from './dataHost'
+
+export { DATA_BASE }
 
 interface Piece {
   id: string
@@ -110,17 +113,31 @@ async function fetchData(
   path: string,
   opts: { networkFirst?: boolean; signal?: AbortSignal } = {},
 ): Promise<Response> {
-  const url = DATA_BASE + path
+  const url = dataUrl(path)
   if (!opts.networkFirst) {
-    const hit = await cacheGet(url)
-    if (hit) return hit
+    // Cache is keyed by primary URL; also honour pieces cached under
+    // the fallback (GitHub) URL from before a host flip.
+    for (const candidate of dataUrls(path)) {
+      const hit = await cacheGet(candidate)
+      if (hit) return hit
+    }
   }
   const started = Date.now()
   try {
-    const res = await fetch(url, { signal: opts.signal })
-    if (!res.ok) throw new Error(`browser data ${res.status}: ${path}`)
-    void cachePut(url, res.clone())
-    return res
+    // Primary host first, fallback host second (dataHost.ts).
+    let lastError: unknown = null
+    for (const candidate of dataUrls(path)) {
+      try {
+        const res = await fetch(candidate, { signal: opts.signal })
+        if (!res.ok) throw new Error(`browser data ${res.status}: ${path}`)
+        void cachePut(url, res.clone())
+        return res
+      } catch (err) {
+        lastError = err
+        if (opts.signal?.aborted) throw err
+      }
+    }
+    throw lastError ?? new Error(`browser data: ${path}`)
   } catch (err) {
     if (opts.networkFirst) {
       const hit = await cacheGet(url)
@@ -447,10 +464,10 @@ export async function browserDrillQuestion(
     solutionText: row.solutionText,
     imageRefs: refs,
     gapFlags: row.gapFlags ?? [],
-    imageUrls: refs.map((ref) => DATA_BASE + ref.replace(/^\//, '')),
+    imageUrls: refs.map((ref) => dataUrl(ref)),
     resolvedImages: refs.map((ref) => ({
       ref,
-      url: DATA_BASE + ref.replace(/^\//, ''),
+      url: dataUrl(ref),
     })),
     unscored: meta.unscored,
     derivedClass: meta.derivedClass ?? undefined,
@@ -544,7 +561,11 @@ async function sha256Hex(buf: ArrayBuffer): Promise<string | null> {
 
 /** A cached piece counts only if size + checksum match the manifest. */
 async function verifiedCached(piece: Piece): Promise<boolean> {
-  const hit = await cacheGet(DATA_BASE + piece.url)
+  let hit: Response | null = null
+  for (const candidate of dataUrls(piece.url)) {
+    hit = await cacheGet(candidate)
+    if (hit) break
+  }
   if (!hit) return false
   try {
     const buf = await hit.arrayBuffer()
@@ -558,7 +579,9 @@ async function verifiedCached(piece: Piece): Promise<boolean> {
     // Corrupt or stale piece: drop it so it is fetched cleanly.
     try {
       const cache = await caches.open(CACHE_NAME)
-      await cache.delete(DATA_BASE + piece.url)
+      for (const candidate of dataUrls(piece.url)) {
+        await cache.delete(candidate)
+      }
     } catch {
       // best effort
     }
@@ -579,9 +602,20 @@ async function downloadPieceResumable(
   }
   for (let attempt = 0; attempt < 2; attempt++) {
     const have = existing?.size ?? 0
-    const res = await fetch(DATA_BASE + piece.url, {
-      headers: have > 0 ? { Range: `bytes=${have}-` } : undefined,
-    })
+    let res: Response | null = null
+    let fetchError: unknown = null
+    for (const candidate of dataUrls(piece.url)) {
+      try {
+        const attempt = await fetch(candidate, {
+          headers: have > 0 ? { Range: `bytes=${have}-` } : undefined,
+        })
+        if (attempt.ok || attempt.status === 416) { res = attempt; break }
+        fetchError = new Error(`browser data ${attempt.status}`)
+      } catch (err) {
+        fetchError = err
+      }
+    }
+    if (!res) throw fetchError ?? new Error('browser data: piece fetch failed')
     if (res.status === 416 && have > 0) {
       await partialDelete(key)
       existing = null
@@ -639,7 +673,7 @@ async function downloadPieceResumable(
       }
     }
     await cachePut(
-      DATA_BASE + piece.url,
+      dataUrl(piece.url),
       new Response(blob, {
         headers: { 'content-type': 'application/octet-stream' },
       }),

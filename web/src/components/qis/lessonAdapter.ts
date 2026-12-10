@@ -1,5 +1,6 @@
 import type { InteractiveSolutionWalkData, BoardLine, SolutionStep } from '@/components/solution/types'
 import { renderWalkFigures } from './figureToQis.ts'
+import { dataUrl } from '@/lib/dataHost'
 
 export const QIS_PLAYER_VERSION = '047a2d8ff504'
 export const JEEGURU_QIS_LESSON_KEY = 'jeeguruwalk00000000000001'
@@ -253,8 +254,6 @@ export function questionClauses(question: string): string[] {
   return clauses.slice(0, 6)
 }
 
-const BANK_FIGURE_BASE = 'https://suydev.github.io/jeeguru/'
-
 /** Bank question HTML is content from the question bank, not markup to
  * trust blindly: style and script blocks go WITH their contents (the
  * bank's table CSS printed as raw text on student surfaces before),
@@ -310,7 +309,7 @@ function cleanTableTag(tag: string): string {
           .replace(/&#(\d+);?/g, (_x, d) => String.fromCodePoint(parseInt(d, 10)))
           .replace(/[\u0000-\u0020\u007f]/g, '')
         if (name === 'img' && /^img\/[A-Za-z0-9_\-.]+$/.test(decoded)) {
-          value = BANK_FIGURE_BASE + decoded
+          value = dataUrl(decoded)
         } else if (/^https:\/\//i.test(decoded)) {
           value = decoded
         } else {

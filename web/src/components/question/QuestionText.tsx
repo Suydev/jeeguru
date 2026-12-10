@@ -10,13 +10,12 @@ import {
   rewriteDollarSpans,
 } from '@/lib/bankTextNormalise'
 import { cn } from '@/lib/utils'
+import { dataUrl } from '@/lib/dataHost'
 
 const NO_PASSAGES: Passage[] = []
 const NO_OPENED_KEYS = new Set<string>()
 const ignoreCitation = (_: Citation): void => {}
 
-/** Bank figures are published on the jeeguru data site as img/<id>.webp. */
-const BANK_FIGURE_BASE = 'https://suydev.github.io/jeeguru/'
 
 /**
  * Stripping table tags leaves each cell on a line indented by the source
@@ -75,7 +74,7 @@ function htmlToMarkdownText(text: string): string {
     // Any other <img> has no serving route; never emit a broken image.
     .replace(
       /<img\b[^>]*?src="(img\/[A-Za-z0-9_-]+\.webp)"[^>]*>/gi,
-      '\n\n![Question figure](' + BANK_FIGURE_BASE + '$1)\n\n',
+      (_m, ref: string) => '\n\n![Question figure](' + dataUrl(ref) + ')\n\n',
     )
     .replace(/<img\b[^>]*>/gi, '')
     .replace(/<[^>]+>/g, '')
