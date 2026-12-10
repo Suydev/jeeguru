@@ -319,8 +319,20 @@ async function search(raw) {
     box.appendChild(card);
   }
 }
+function plainMath(tex) {
+  return tex
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
+    .replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, "$1")
+    .replace(/\\([a-zA-Z]+)/g, (m, n) =>
+      Object.prototype.hasOwnProperty.call(SYMBOLS, n) ? SYMBOLS[n] : n)
+    .replace(/[_^]\{([^{}]+)\}/g, "$1")
+    .replace(/[_^]([A-Za-z0-9+\-])/g, "$1")
+    .replace(/\\[,;:!]/g, " ").replace(/[{}\\]/g, "");
+}
 function markSnippet(s) {
-  const esc = s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const plain = s.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g,
+    (m, a, b) => plainMath(a || b));
+  const esc = plain.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return esc.replace(/«([^»]+)»/g, "<mark>$1</mark>");
 }
 
