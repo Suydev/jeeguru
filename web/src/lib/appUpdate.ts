@@ -23,9 +23,34 @@ const UPDATED_NOTICE_KEY = 'jeerag:updated-notice'
 
 const blockers = new Set<string>()
 
+let updateSW: ((reloadPage?: boolean) => Promise<void>) | null = null
+let updateReady = false // a new shell is downloaded and waiting
+let chunkReloadWanted = false // a stale chunk asked for the same path
+let controllingReloadWanted = false // the new shell already took control
+let applying = false
+let reloadIssued = false // one reload per page life, however asked
+let applyTimer: ReturnType<typeof setTimeout> | null = null
+
+function updatePending(): boolean {
+  return updateReady || chunkReloadWanted || controllingReloadWanted
+}
+
 export function setUpdateBusy(reason: string, busy: boolean): void {
-  if (busy) blockers.add(reason)
-  else blockers.delete(reason)
+  if (busy) {
+    blockers.add(reason)
+    return
+  }
+  blockers.delete(reason)
+  // The last blocker just cleared: a waiting update applies at this
+  // safe moment, not up to APPLY_RETRY_MS later (by when the student
+  // may be mid-something again).
+  if (blockers.size === 0 && updatePending() && !applying) {
+    if (applyTimer !== null) {
+      clearTimeout(applyTimer)
+      applyTimer = null
+    }
+    scheduleApply(0)
+  }
 }
 
 export function updateBlocked(): boolean {
@@ -55,11 +80,11 @@ function stampReload(): void {
   }
 }
 
-let updateSW: ((reloadPage?: boolean) => Promise<void>) | null = null
-let updateReady = false // a new shell is downloaded and waiting
-let chunkReloadWanted = false // a stale chunk asked for the same path
-let applying = false
-let applyTimer: ReturnType<typeof setTimeout> | null = null
+function reloadPage(): void {
+  if (reloadIssued) return
+  reloadIssued = true
+  window.location.reload()
+}
 
 function scheduleApply(delayMs: number): void {
   if (applyTimer !== null || applying) return
@@ -68,7 +93,7 @@ function scheduleApply(delayMs: number): void {
 
 function tryApply(): void {
   applyTimer = null
-  if (applying || (!updateReady && !chunkReloadWanted)) return
+  if (applying || !updatePending()) return
   if (updateBlocked()) {
     scheduleApply(APPLY_RETRY_MS)
     return
@@ -83,17 +108,40 @@ function tryApply(): void {
   }
   applying = true
   stampReload()
-  if (updateReady && updateSW) {
+  if (updateReady || controllingReloadWanted) {
     try {
       sessionStorage.setItem(UPDATED_NOTICE_KEY, '1')
     } catch {
       // The update still applies; only the after-note is lost.
     }
-    // Posts SKIP_WAITING to the waiting worker; the page reloads once
-    // it takes control (reloadPage = true).
-    void updateSW(true)
+  }
+  if (controllingReloadWanted) {
+    // The new shell is already in control; a plain reload lands on it.
+    reloadPage()
+  } else if (updateReady && updateSW) {
+    // Posts SKIP_WAITING to the waiting worker; the reload itself is
+    // ours to make when it takes control (handleNewBuildControlling),
+    // so another tab applying first can never reload this tab
+    // mid-work.
+    void updateSW(true).catch(() => {
+      applying = false
+      scheduleApply(APPLY_RETRY_MS)
+    })
+    // Watchdog: if control never arrives (the waiting worker was
+    // already gone), do not sit in `applying` forever — that would
+    // also block the stale-chunk reload path for this tab's life.
+    setTimeout(() => {
+      if (!applying) return
+      if (updateBlocked()) {
+        applying = false
+        controllingReloadWanted = true
+        scheduleApply(0)
+      } else {
+        reloadPage()
+      }
+    }, 15_000)
   } else {
-    window.location.reload()
+    reloadPage()
   }
 }
 
@@ -102,6 +150,23 @@ function tryApply(): void {
  *  land mid-answer. */
 export function requestReloadForStaleChunk(): void {
   chunkReloadWanted = true
+  scheduleApply(0)
+}
+
+/** The new shell took control of this tab. That happens when THIS tab
+ *  applied the update at a safe moment — reload now — but also when
+ *  ANOTHER tab applied it while this one was mid-answer, mid-walk or
+ *  mid-drill: then the reload waits for this tab's own safe moment,
+ *  exactly like a freshly downloaded update. Without this handler the
+ *  PWA register code reloads the page itself on control change,
+ *  bypassing every blocker. */
+export function handleNewBuildControlling(): void {
+  if (applying && !updateBlocked()) {
+    reloadPage()
+    return
+  }
+  applying = false
+  controllingReloadWanted = true
   scheduleApply(0)
 }
 
@@ -126,6 +191,7 @@ export function initAppUpdate(): void {
     .then(({ registerSW }) => {
       updateSW = registerSW({
         immediate: true,
+        onNeedReload: handleNewBuildControlling,
         onNeedRefresh() {
           updateReady = true
           scheduleApply(0)
