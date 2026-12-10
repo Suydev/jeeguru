@@ -7,7 +7,9 @@
 import type { FigureDrawing, FigureSpec } from './spec.ts'
 import { parseFigureSpec } from './spec.ts'
 import { renderCircuit } from './circuit.ts'
-import { renderIncline, renderLens, renderMirror, renderSilveredLens } from './scene.ts'
+import { renderFlow } from './flow.ts'
+import { renderFreehand } from './freehand.ts'
+import { renderIncline, renderLens, renderMirror, renderRolling, renderSilveredLens } from './scene.ts'
 import { renderFischer, renderNewman } from './templates.ts'
 import { renderPlot } from './plot.ts'
 import { renderMechanism, validateReaction, validateStructure } from './chem.ts'
@@ -23,7 +25,10 @@ export function renderFigureSync(spec: FigureSpec): FigureDrawing | null {
     case 'mirror': return renderMirror(spec)
     case 'silvered-lens': return renderSilveredLens(spec)
     case 'incline': return renderIncline(spec)
+    case 'rolling': return renderRolling(spec)
+    case 'freehand': return renderFreehand(spec)
     case 'circuit': return renderCircuit(spec)
+    case 'flow': return renderFlow(spec)
     case 'fischer': return renderFischer(spec)
     case 'newman': return renderNewman(spec)
     case 'plot': return renderPlot(spec)

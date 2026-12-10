@@ -182,6 +182,44 @@ point, and 134 voice clips with English and Hindi bundles both present.
   pointer over the segment rail and stretches with drag speed;
   releasing lands on the concept start under it.
 
+- **Every visual is drawn live — the figure ladder (manual FG1–FG6).**
+  Suyash's rule (2026-12-10): "all visuals — literal drawing, anything.
+  Live pen drawing, no popping in from nowhere", and "if undrawable,
+  draw it by bare hand". The ladder: (1) spec-drawn by checked kit code
+  — the kit grew three kinds: `rolling` (ring/disc/sphere on flat or a
+  slope; centre, contact, weight, normal and the spin sense all
+  computed from rolling without slipping — the spin has no field, so it
+  cannot contradict the travel), `flow` (process/chain/flowchart on the
+  D2 pattern: parts + labelled joins, a small in-kit layered layout —
+  no D2 engine embedded; parts drawn first in written order, joins
+  after; a looping, disconnected, dangling or over-layered slip is
+  rejected whole), and the existing kinds; (2) bare-hand `freehand` —
+  the model's own pen strokes in a fixed 480×360 box, validated before
+  serving (only M L C Q A Z commands, every coordinate in the box,
+  stroke count and total length sane, labels are pen-written text,
+  never letters drawn as strokes); (3) words only when even freehand
+  fails. A popped-in ready-made image is banned at every tier: older
+  cached walks' image diagrams now wipe in like a pen pass (vendor
+  `.l5-q-img img` and the fixture player's `.walk-diagram img`).
+  `chem-reaction` and `mechanism` cannot be drawn by the walk board
+  (they render only on flat surfaces through the async chemistry
+  engine), so in a walk they are undrawable: the cleaner drops them and
+  the drop is recorded; any dropped figure — unknown kind, failed
+  check, walk-undrawable — becomes a `_violations` complaint, so
+  generation regenerates or fails honestly instead of serving a walk
+  that promised a picture. The drop record never reaches a store or a
+  student. Honest limits, seen by eye at phone size: freehand apparatus
+  and waveform sketches read well; a human-eye ray sketch came out
+  rough and its rays stopped at the lens instead of reaching the
+  retina — where the geometry IS the physics, freehand can mislead, so
+  optics stay with the checked lens/mirror kinds and freehand is for
+  shapes whose exact geometry does not carry the lesson. Long reagent
+  labels on a horizontal flow chain are readable but cramped; fewer
+  parts or `direction: "down"` gives them room. Proof: figure gates
+  4/4 at 390×844 for circuit, lens, incline (regression) and rolling,
+  freehand, flow-decay, flow-reaction, with ink-growth series recorded;
+  kit test and `tests/test_walk_figure_ladder.py` green.
+
 ## 6. What the walk does not include
 
 - **No notes/transcript artefact in the walk** — by Suyash's order.

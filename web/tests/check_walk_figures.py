@@ -51,6 +51,21 @@ QUESTIONS = {
     "incline": "A block of mass 2 kg is placed on a smooth inclined "
                "plane making 30 degrees with the horizontal. Taking "
                "g = 10 m/s^2, the acceleration of the block is:",
+    "rolling": "A ring of mass 2 kg rolls without slipping to the right "
+               "on a rough horizontal surface. A horizontal force of "
+               "10 N pulls its centre to the right. The friction at "
+               "the contact point acts:",
+    "freehand": "A student fills a burette with sodium hydroxide "
+                "solution. The liquid level stands at the 12.4 mL "
+                "mark. Before starting the titration, the student must:",
+    "flow-decay": "Uranium-238 decays by alpha emission to "
+                  "thorium-234, which then undergoes two successive "
+                  "beta-minus decays. The final nucleus is:",
+    "flow-reaction": "Ethanol is heated with concentrated sulphuric "
+                     "acid at 170°C, the product is treated with "
+                     "bromine in carbon tetrachloride, and that "
+                     "product is heated with alcoholic KOH. The final "
+                     "product is:",
 }
 
 
@@ -215,7 +230,8 @@ def main() -> int:
         BASE = f"http://127.0.0.1:{PORT}"
         print(f"port busy; using {PORT}")
     which = os.environ.get("FIGWALK", "all")
-    names = ["circuit", "lens", "incline"] if which == "all" else [which]
+    names = ["circuit", "lens", "incline", "rolling", "freehand",
+             "flow-decay", "flow-reaction"] if which == "all" else [which]
     preview = subprocess.Popen(
         [str(WEB / "node_modules/.bin/vite"), "preview", "--host", "127.0.0.1",
          "--strictPort", "--bypass-lock", "--port", str(PORT)],

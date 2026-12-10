@@ -1037,6 +1037,19 @@ html.lg-refract .glass-shape-bar {
   object-position: left top;
   filter: invert(0.93) hue-rotate(180deg) contrast(1.05);
   mix-blend-mode: screen;
+  /* Older walks carry ready-made diagram images: they must never
+     pop in whole. The picture is wiped in left to right, like a pen
+     pass, when its step is reached. */
+  animation: walk-diagram-draw-in 1.15s ease-out both;
+}
+
+@keyframes walk-diagram-draw-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walk-diagram img { animation: none; }
 }
 
 .walk-diagram figcaption {

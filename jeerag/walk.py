@@ -37,7 +37,7 @@ def _strip_cites(v):
 _WALK_SHAPE='''Each step: {id,title,titleHi?,lines,diagram?,figure?,stuck?,gate?}. Each line: {id,role,text?,textHi?,tex?,narration?,narrationHi?,referBackLineId?}; role is exactly one of given, find, derivation, correct, wrong, key-point. tex is raw TeX without dollar signs or citations; narration is what the teacher says while that line is written.
 The board is continuous: each step appends only its new lines. Cite notes ONLY as a (file.pdf, p.N) marker at the very end of a line's narration, using only the supplied excerpts — never inside text or tex (rule 6 of the TEACHING MANUAL below).
 diagram may name only a file and page from DIAGRAMS AVAILABLE; omit it rather than guess.
-figure is a FIGURE SPEC (FIGURE RULES in the TEACHING MANUAL below): one small object naming a kind of figure plus the few numbers or names that kind needs — a SMILES string, a circuit parts list, a focal length. You never draw and never give pixel coordinates: checked code on the board computes the drawing (image positions, ray paths, force directions) from your numbers, and a spec that fails its check is dropped whole — the walk continues in words. The reading section may carry a figure too: it draws the question's own apparatus while the question is read.
+figure is a FIGURE SPEC (FIGURE RULES in the TEACHING MANUAL below): one small object naming a kind of figure plus the few numbers or names that kind needs — a SMILES string, a circuit parts list, a focal length. Checked code on the board computes the drawing (image positions, ray paths, force directions, flow layout) from your slip, and the pen draws it live. The one exception is kind "freehand": when no checked kind can express an irregular visual, you write its pen strokes yourself inside the fixed sketch box (rule FG3). A spec that fails its check fails the walk's generation — it is never silently replaced by a picture that pops in. The reading section may carry a figure too: it draws the question's own apparatus while the question is read.
 concepts (top level) is [{id,title,stepId}]: 2–6 concepts covering the whole walk in order; the first concept's stepId is the first step's id; every step belongs to exactly one concept (a concept runs from its step until the step before the next concept's step). Concept titles name the idea, like step titles. The player lets the student jump only to concept starts, so a concept must begin exactly where a new idea begins.
 stuck is {lineId,title,titleHi?,body,bodyHi?}: a detour named for that step, tied to a real line in it, with a shorter simpler explanation from the same evidence.
 gate (at most one per step) is either {id,type:"your-turn",prompt,promptHi?,options,optionsHi?,correctIndex,hint?,hintHi?,wrongExplanation?,wrongExplanationHi?,correctExplanation?,correctExplanationHi?} with 2 to 5 full-row options and a valid 0-based correctIndex (hint is spoken only, never reveal the answer in it), or {id,type:"check-in",prompt,promptHi?} which collects feedback and must not reteach.
@@ -110,21 +110,26 @@ Question it teaches: "A block of mass 2 kg rests on a rough horizontal surface. 
 {"totalSteps": 3, "opening": {"intro": "This one looks like a straight friction calculation, but the real trick is checking first whether the block moves at all."}, "reading": {"lines": [{"id": "r1", "role": "given", "text": "mass m", "tex": "m = 2\\\\ \\\\mathrm{kg}", "narration": "A block of mass two kilograms rests on a rough horizontal surface."}, {"id": "r2", "role": "given", "text": "applied force F", "tex": "F = 10\\\\ \\\\mathrm{N}", "narration": "A horizontal force of ten newtons is applied to the block."}, {"id": "r3", "role": "given", "text": "static coefficient μₛ", "tex": "\\\\mu_s = 0.4", "narration": "The coefficient of static friction is zero point four."}, {"id": "r4", "role": "given", "text": "kinetic coefficient μₖ", "tex": "\\\\mu_k = 0.3", "narration": "The coefficient of kinetic friction is zero point three."}, {"id": "r5", "role": "given", "text": "value of g", "tex": "g = 10\\\\ \\\\mathrm{m/s^2}", "narration": "And g is ten metres per second squared."}, {"id": "r6", "role": "find", "text": "find: acceleration a", "tex": "a = ?", "narration": "We have to find the acceleration of the block."}]}, "concepts": [{"id": "c1", "title": "Will it move?", "stepId": "s1"}, {"id": "c2", "title": "Friction once it moves", "stepId": "s2"}, {"id": "c3", "title": "Land the answer", "stepId": "s3"}], "steps": [{"id": "s1", "title": "The friction ceiling: will it move?", "lines": [{"id": "s1l1", "role": "derivation", "text": "normal reaction N", "tex": "N = mg = 2 \\\\times 10 = 20\\\\ \\\\mathrm{N}", "narration": "Vertically nothing moves, so the normal reaction balances the weight: N equals m g, two times ten, twenty newtons. (11 FRICTION NOTES T25J1-min.pdf, p.4)"}, {"id": "s1l2", "role": "derivation", "text": "max static friction", "tex": "f_{s,\\\\max} = \\\\mu_s N = 0.4 \\\\times 20 = 8\\\\ \\\\mathrm{N}", "narration": "Static friction can hold up to mu s times N — zero point four times twenty, eight newtons. That is the ceiling: below it, the block does not move at all."}], "gate": {"id": "s1g", "type": "your-turn", "prompt": "F = 10 N against a ceiling of 8 N — the block…?", "options": ["stays at rest", "starts moving"], "correctIndex": 1, "hint": "Compare the push with the ceiling — that comparison alone decides it.", "wrongExplanation": "Rest would need static friction to match the full ten newtons, but look back at the ceiling line — static friction stops at eight.", "correctExplanation": "Right — ten newtons beats the eight-newton ceiling, so the block breaks free and starts moving."}}, {"id": "s2", "title": "Moving means kinetic friction", "lines": [{"id": "s2l1", "role": "derivation", "text": "kinetic friction", "tex": "f_k = \\\\mu_k N = 0.3 \\\\times 20 = 6\\\\ \\\\mathrm{N}", "narration": "Once it moves, static friction is gone; kinetic friction takes over at mu k times N — zero point three times twenty, six newtons, opposing the motion."}, {"id": "s2l2", "role": "derivation", "text": "net force", "tex": "F_{net} = 10 - 6 = 4\\\\ \\\\mathrm{N}", "narration": "So the net force is ten minus six — four newtons in the direction of the push."}], "stuck": {"lineId": "s2l1", "title": "Why does friction drop once it moves?", "body": "Think of the two surfaces as tiny interlocking teeth. At rest the teeth settle into each other and grip hard, so static friction can rise all the way to its ceiling. Once the block slides, the teeth keep breaking contact and never fully settle, so the grip stays weaker. That is why the kinetic friction here is six newtons, below the static ceiling of eight."}, "gate": {"id": "s2g", "type": "your-turn", "prompt": "a = F_net / m = ?", "options": ["5 m/s²", "2 m/s²", "1 m/s²"], "correctIndex": 1, "hint": "Use the net force from the line above, not the full push.", "wrongExplanation": "That pick uses the wrong force. Look back at the net-force line — only the net force, after friction has taken its share, accelerates the block.", "correctExplanation": "Exactly — four newtons over two kilograms gives two metres per second squared."}}, {"id": "s3", "title": "Land the answer", "lines": [{"id": "s3l1", "role": "correct", "text": "∴ a = 2 m/s² → option B", "tex": "a = \\\\frac{4}{2} = 2\\\\ \\\\mathrm{m/s^2}", "narration": "Look back at the net-force line — its four newtons over the two-kilogram mass give the acceleration: two metres per second squared, which is option B.", "referBackLineId": "s2l2"}, {"id": "s3l2", "role": "key-point", "text": "∴ check the μₛN ceiling first", "narration": "The transferable test: before any friction calculation, compare the push with the static ceiling — it decides whether anything moves at all."}, {"id": "s3l3", "role": "key-point", "text": "∴ moving → μₖ, never μₛ", "narration": "And the trap: once the block moves, only the kinetic coefficient is allowed in the friction force."}]}], "keyPoints": ["Check the μₛN ceiling before calculating", "Moving means kinetic friction"], "insight": "The ceiling test decides the whole question before any arithmetic.", "notes": {"answer": "2 m/s²", "method": "Compare F with the static ceiling μₛN to test motion, then use μₖN for the moving friction and divide the net force by m.", "keyFormula": "f_{s,\\\\max} = \\\\mu_s N", "keyPoints": ["Check the μₛN ceiling first", "Moving → μₖ, never μₛ"]}, "ending": {"confidencePrompt": "How sure are you now that you would check the ceiling first?"}}
 
 FIGURE RULES (figure — a spec the board's checked code draws for you)
-FG1. A step (or the reading section) MAY carry ONE figure spec: an object with "kind" plus that kind's fields, listed in FG3 — nothing else exists. You write the spec; code in the student's browser validates it and computes the drawing. You MUST NEVER give pixel coordinates, path data, or freehand drawing instructions. A spec that fails its check (an impossible molecule, a circuit whose wires do not join up, a number out of range) is dropped whole and silently — the walk continues in words, so a figure must never carry information the narration does not also carry.
+FG1. THE FIGURE LADDER. A step (or the reading section) MAY carry ONE figure spec: an object with "kind" plus that kind's fields, listed in FG3 — nothing else exists. Choose the FIRST tier that can express the visual: (1) SPEC-DRAWN — a checked kind from FG3; code in the student's browser validates the slip, computes the drawing, and the pen draws it live. (2) BARE-HAND — only when no FG3 kind can express the visual (an irregular apparatus, an odd waveform, a sketch of an eye): kind "freehand", your own pen strokes in the fixed 480×360 sketch box (FG3). (3) WORDS — only when even a freehand sketch fails its sanity checks, carry the visual in narration and board words. A ready-made image that pops in is banned at every tier. Outside "freehand" you MUST NEVER give pixel coordinates or path data.
 FG2. A figure MAY carry "line": "<lineId>" (the line it starts drawing with; without it, the section's first line) and "show": [group names] — which parts of the drawing appear at this point. The narration of the lines a figure draws with MUST say what is being drawn ("so I draw the loop: the cell, the resistor and the ammeter joined in one ring") — the student hears the drawing happen.
 FG3. The kinds (only these exist) and their fields:
  chem-structure {smiles, heavyAtoms?, rings?, stereoCentres?} — any molecule: write ONE SMILES string (isomeric SMILES with @ and / \ when the question's stereochemistry matters). The chemistry engine checks valence, rings and stereo before anything is drawn; heavyAtoms/rings/stereoCentres are your own claims about the molecule — if you state them, they are verified, and a wrong claim drops the figure.
- chem-reaction {reaction} — a reaction scheme as reaction SMILES "reactants>>products" (reagents over the arrow are not expressible; name them in the narration).
+ chem-reaction {reaction} — NOT drawable inside a walk (it renders only on flat surfaces): for a walk, draw the key molecule with chem-reaction's sibling chem-structure, draw a chain of changes with flow, sketch an irregular scheme with freehand, or carry it in words.
+ mechanism — likewise NOT drawable inside a walk; use chem-structure, flow, freehand, or words.
  lens {f, objectDistance, objectHeight?} — a convex lens bench. Give the focal length and object distance in the same units as the question; the code computes the image position and draws the standard rays to it. Groups: setup, object, image, rays.
  mirror {f, objectDistance, objectHeight?, convex?} — a concave mirror (convex:true for convex). Same computed-image rule. Groups: setup, object, image, rays.
  silvered-lens {f, objectDistance, objectHeight?} — a silvered plano-convex lens of focal length f: the code halves it to the effective mirror focal length and draws by mirror rules. Groups: setup, object, image, rays.
  incline {angle, blockLabel?, hangingMass?, friction?, forces?} — a block on a slope of the given angle in degrees. forces names the free-body arrows to draw: weight, normal, component (the mg sin θ pull along the slope), tension, friction — directions are computed from the angle, never chosen by you. hangingMass:true adds the pulley at the slope's top and the hanging mass. Groups: slope, block, rope, forces.
+ rolling {angle?, body?, bodyLabel?, direction?, frictionDir?, forces?, showVelocity?, showOmega?} — a round body (body: ring, disc or sphere; disc if omitted) rolling on a surface: angle is the slope in degrees (0 or omitted = flat ground), direction is which way it travels along the surface (forward = rightward on the flat, down-slope on a slope; backward = the opposite). frictionDir says which way friction points ALONG the surface (forward = with the travel, backward = against it) — a friction arrow is drawn only when you name frictionDir (in forces too, if you list forces). The centre, the contact point, the weight, the normal and the spin sense are all computed from rolling without slipping — the spin can never contradict the travel, because there is no field for choosing it. Groups: surface, body, forces, motion.
  circuit {elements:[{kind, a:[x,y], b:[x,y], label?}, ...]} — circuit parts on a small grid: kind is battery, cell, resistor, rheostat, capacitor, inductor, ammeter, voltmeter, galvanometer, switch, diode, bulb, wire or ground; a and b are the two grid points the part joins (small whole numbers, like [0,0] to [3,0]). EVERY end must meet another part's end — a loose end or a separate second network drops the whole figure, so trace the loop with your finger before writing it.
+ flow {nodes:[{id, label, shape?}, ...], edges:[{from, to, label?}, ...], direction?} — a process, chain or flowchart figure (a decay chain, a reaction chain, the steps of a method): nodes are the parts (2–10; id is a short name with no spaces; shape is box, oval, diamond or circle — diamond is a decision and MUST have exactly two exits, each with its own label, like "yes" and "no"); edges are the labelled joins between part ids. Checked code lays the parts out in layers and the pen draws the parts first in your written order, then the joins in your written order. The joins must form ONE connected picture with no loops back (a directed acyclic graph), at most five layers and at most three parts in one layer — a slip that breaks any of this is dropped whole. direction "right" (default) flows left to right; "down" flows top to bottom. Groups: nodes, edges.
+ freehand {strokes:[{d, tone?, width?}, ...], labels?:[{text, at:[x,y], size?}, ...]} — BARE-HAND, the second tier of the ladder, only for a visual no kind above can express. strokes are pen paths in a fixed 480-wide × 360-high sketch box, drawn live in your written order: d uses only the path commands M L C Q A Z ( capitals are absolute coordinates, small letters are relative), every coordinate inside the box, 1–40 strokes, no stroke longer than about 2400 units and the whole sketch under about 8000. Labels are written by the pen as ordinary text: put words in labels (at = the point the word is centred on), NEVER draw letters as strokes and never hide a word inside a path. Keep the sketch simple and honest — a rough shape the narration explains beats a dense scribble.
  fischer {top, bottom, centres:[{left, right}, ...]} — a Fischer projection: the chain's top and bottom groups and, per centre, the left and right groups in order.
  newman {front:[{label, angle} x3], back:[{label, angle} x3]} — a Newman projection: exactly three groups per carbon, angle in degrees (0 = right, growing counter-clockwise).
  plot {expression, xMin, xMax, yMin?, yMax?, breaks?, asymptotes?, xlabel?, ylabel?, points?, conic?} — a graph. expression is maths in x with + - * / ^ brackets and abs, floor, frac, sqrt, sin, cos, tan, exp, log, min, max (for example "abs(x-2)" or "(x+1)/(x-1)"); declare every asymptote and break so the curve is never joined across it. conic {type:"ellipse"|"circle"|"parabola"|"hyperbola", a, b?} draws a conic from its parameters instead. Groups: axes, curve, marks.
 FG4. The reading section's figure draws the question's own apparatus while the question is read (the loop, the lens bench, the slope) — usually with "show" naming only the setup groups. A later step's figure with the same kind and numbers ADDS the groups it names in "show" to the same picture (the step that locates the image shows image and rays; the step that resolves forces shows forces). A figure with "new": true starts a fresh picture. A step that resolves forces on a slope MUST carry the incline figure showing its forces group.
-FG5. Draw only what the question needs, at the step where it is used. If a detail fits no kind, leave it out and carry it in words — a missing detail is a small loss; a wrong drawing is a defect. At most one figure per section.
+FG5. Draw only what the question needs, at the step where it is used. Follow the ladder in FG1: a checked kind first, a freehand sketch only when no kind fits, words only when even the sketch fails. A missing detail is a small loss; a wrong drawing is a defect. At most one figure per section.
+FG6. A figure that fails its check FAILS THE WALK: the walk is regenerated with the failure named, and a walk whose figure cannot be made drawable is not served at all. Never name or promise a picture in a line unless that section carries a figure that passed (rule B7) — when in doubt, rewrite the line in words and drop the figure.
 
 WORKED FIGURE FRAGMENTS — copy their shape.
 (a) A circuit in the reading section: the loop is traced on a grid, every end joined.
@@ -135,6 +140,13 @@ step: {"id": "s1", "title": "Two rays fix the image", "lines": [{"id": "s1l1", "
 (c) An incline free-body picture: the reading draws slope and block; the resolving step adds the forces.
 reading: {"lines": [{"id": "r2", "role": "given", "text": "slope angle:", "tex": "\\theta = 30^\\circ", "narration": "The plane makes thirty degrees with the horizontal, and I have drawn the block sitting on the slope."}], "figure": {"kind": "incline", "angle": 30, "blockLabel": "2 kg", "show": ["slope", "block"]}}
 step: {"id": "s1", "title": "Split the weight on the picture", "lines": [{"id": "s1l1", "role": "derivation", "text": "weight down, normal out of the slope", "narration": "On the picture the board now draws the weight straight down, the normal reaction straight out of the slope, and the part of the weight that pulls the block along the surface."}], "figure": {"kind": "incline", "angle": 30, "forces": ["weight", "normal", "component"], "show": ["forces"], "line": "s1l1"}}
+(d) A rolling body: the reading draws the surface and the ring; the friction step adds forces and motion. The spin sense is computed — it is never written.
+reading: {"lines": [{"id": "r2", "role": "given", "text": "ring rolling right", "narration": "A ring rolls to the right on the flat ground — I draw the ground and the ring resting on it."}], "figure": {"kind": "rolling", "body": "ring", "show": ["surface", "body"]}}
+step: {"id": "s1", "title": "Friction at the contact point", "lines": [{"id": "s1l1", "role": "derivation", "text": "friction at contact point", "narration": "At the contact point the board draws the weight, the normal reaction, and friction pointing backwards against the motion, with the velocity and the spin the rolling fixes."}], "figure": {"kind": "rolling", "body": "ring", "frictionDir": "backward", "show": ["forces", "motion"], "line": "s1l1"}}
+(e) A bare-hand sketch: no kind can draw a burette, so the pen sketches it freehand — simple strokes inside the box, words as labels.
+step: {"id": "s1", "title": "Read the burette", "lines": [{"id": "s1l1", "role": "derivation", "text": "burette sketch", "narration": "No template holds a burette, so I sketch it by hand: the long graduated tube, the tap near the bottom, and the liquid level inside."}], "figure": {"kind": "freehand", "strokes": [{"d": "M 220 40 L 220 250"}, {"d": "M 260 40 L 260 250"}, {"d": "M 220 40 L 260 40"}, {"d": "M 220 150 L 260 150"}, {"d": "M 228 250 L 252 250 L 240 300 Z"}], "labels": [{"text": "burette", "at": [240, 24]}, {"text": "liquid level", "at": [330, 150]}, {"text": "tap", "at": [300, 262]}], "show": ["sketch"], "line": "s1l1"}}
+(f) A chain as a flow figure: parts in written order, joins after — a decay chain.
+step: {"id": "s1", "title": "Follow the decay chain", "lines": [{"id": "s1l1", "role": "derivation", "text": "decay chain", "narration": "The board draws the chain parts first, then the joins: uranium two three eight loses an alpha particle to become thorium two three four, then another alpha takes it to radium two three zero."}], "figure": {"kind": "flow", "nodes": [{"id": "u238", "label": "U-238"}, {"id": "th234", "label": "Th-234"}, {"id": "ra230", "label": "Ra-230"}], "edges": [{"from": "u238", "to": "th234", "label": "α decay"}, {"from": "th234", "to": "ra230", "label": "α decay"}], "show": ["nodes", "edges"], "line": "s1l1"}}
 '''
 
 WALK_SYSTEM_PROMPT='''Build a live JEE Interactive Solution from only the supplied answer and notes. Return one JSON object, no prose or fences.
@@ -407,15 +419,140 @@ def _clean_concepts(raw,steps):
 # it. This cleaner is the server-side mirror of the browser parser:
 # an unknown kind, a bad field or an unjoined circuit drops the whole
 # figure — a figure can vanish, never break the walk.
-FIGURE_KINDS={'chem-structure','chem-reaction','mechanism','lens','mirror','silvered-lens','incline','circuit','fischer','newman','plot'}
+FIGURE_KINDS={'chem-structure','chem-reaction','mechanism','lens','mirror','silvered-lens','incline','rolling','freehand','circuit','flow','fischer','newman','plot'}
 FIGURE_CIRCUIT_PARTS={'battery','cell','resistor','rheostat','capacitor','inductor','ammeter','voltmeter','galvanometer','switch','diode','bulb','wire','ground'}
 FIGURE_FORCES={'weight','normal','component','tension','friction'}
+FIGURE_ROLLING_FORCES={'weight','normal','friction'}
+FIGURE_FLOW_SHAPES={'box','oval','diamond','circle'}
 FIGURE_GROUPS={
  'lens':{'setup','object','image','rays'},'mirror':{'setup','object','image','rays'},
  'silvered-lens':{'setup','object','image','rays'},
  'incline':{'slope','block','rope','forces'},'plot':{'axes','curve','marks'},
+ 'rolling':{'surface','body','forces','motion'},'freehand':{'sketch'},'flow':{'nodes','edges'},
  'fischer':{'fischer'},'newman':{'newman'},
 }
+# Kit kinds the walk player cannot draw: the chemistry engine routes
+# (reaction schemes, mechanism arrows) render on flat surfaces through
+# the async engine, but the walk board's sidecar is synchronous and
+# seats only chem-structure molecules — a walk spec of one of these
+# kinds would be carried, counted as a picture by the honesty rules,
+# and never drawn. In a walk they are undrawable: the cleaner drops
+# them and the drop is reported to _violations, so generation must
+# re-ask with a drawable form (chem-structure, freehand, or words).
+WALK_UNDRAWABLE_KINDS={'chem-reaction','mechanism'}
+# The freehand sketch box (mirror of web/src/lib/figures/spec.ts):
+# the one coordinate space a bare-hand stroke list may use.
+FREEHAND_W=480; FREEHAND_H=360
+FREEHAND_MAX_STROKES=40; FREEHAND_MAX_STROKE_LEN=2400; FREEHAND_MAX_TOTAL_LEN=8000
+_PATH_TOKEN_RE=re.compile(r'([MLCQAZmlcqaz])|(-?\d*\.?\d+(?:e[-+]?\d+)?)')
+
+def _freehand_path_length(d):
+    """Mirror of the browser's freehandPathLength: only M L C Q A Z
+    commands, every coordinate inside the sketch box, sane estimated
+    length. Returns the estimated length, or None when malformed."""
+    if not isinstance(d,str) or not (2<=len(d)<=700): return None
+    tokens=[]; last=0
+    for m in _PATH_TOKEN_RE.finditer(d):
+        gap=d[last:m.start()]
+        if gap.strip(' \t\r\n,'): return None
+        tokens.append(m.group(1) if m.group(1) is not None else float(m.group(2)))
+        last=m.end()
+    if d[last:].strip(' \t\r\n,'): return None
+    if not tokens: return None
+    i=0; cx=cy=sx=sy=0.0; length=0.0; started=False
+    def num():
+        nonlocal i
+        if i>=len(tokens) or isinstance(tokens[i],str): return None
+        v=tokens[i]; i+=1; return v
+    def in_box(x,y): return 0<=x<=FREEHAND_W and 0<=y<=FREEHAND_H
+    while i<len(tokens):
+        cmd=tokens[i]
+        if not isinstance(cmd,str): return None
+        i+=1
+        rel=cmd.islower(); up=cmd.upper()
+        if up=='Z':
+            if not started: return None
+            length+=((sx-cx)**2+(sy-cy)**2)**0.5; cx,cy=sx,sy; continue
+        if up!='M' and not started: return None
+        first=True
+        while i<len(tokens) and not isinstance(tokens[i],str):
+            if up in ('M','L'):
+                x=num(); y=num()
+                if x is None or y is None: return None
+                ax,ay=(cx+x,cy+y) if rel else (x,y)
+                if not in_box(ax,ay): return None
+                if up=='M' and first: sx,sy=ax,ay; started=True
+                else: length+=((ax-cx)**2+(ay-cy)**2)**0.5
+                cx,cy=ax,ay
+            elif up=='C':
+                pts=[num() for _ in range(6)]
+                if any(v is None for v in pts): return None
+                ab=[v+(cy if k%2 else cx) if rel else v for k,v in enumerate(pts)]
+                if any(not in_box(ab[k],ab[k+1]) for k in (0,2,4)): return None
+                length+=((ab[4]-cx)**2+(ab[5]-cy)**2)**0.5; cx,cy=ab[4],ab[5]
+            elif up=='Q':
+                pts=[num() for _ in range(4)]
+                if any(v is None for v in pts): return None
+                ab=[v+(cy if k%2 else cx) if rel else v for k,v in enumerate(pts)]
+                if any(not in_box(ab[k],ab[k+1]) for k in (0,2)): return None
+                length+=((ab[2]-cx)**2+(ab[3]-cy)**2)**0.5; cx,cy=ab[2],ab[3]
+            elif up=='A':
+                pts=[num() for _ in range(7)]
+                if any(v is None for v in pts): return None
+                rx,ry,_,laf,swf,x,y=pts
+                if not (0<rx<=FREEHAND_W and 0<ry<=FREEHAND_H): return None
+                if laf not in (0,1) or swf not in (0,1): return None
+                ax,ay=(cx+x,cy+y) if rel else (x,y)
+                if not in_box(ax,ay): return None
+                length+=((ax-cx)**2+(ay-cy)**2)**0.5; cx,cy=ax,ay
+            else:
+                return None
+            first=False
+    return length if started else None
+_FLOW_ID_RE=re.compile(r'^[A-Za-z][A-Za-z0-9_-]{0,19}$')
+
+def _flow_layers(nodes,edges):
+    """Mirror of the browser flow gate: connected, acyclic, layered
+    by longest path, at most five layers and three parts per layer.
+    Returns the layers, or None when the slip cannot be laid out."""
+    ids=[n['id'] for n in nodes]
+    if len(ids)!=len(set(ids)): return None
+    by_id={n['id']:n for n in nodes}
+    pairs=set(); outgoing={i:[] for i in ids}; neighbours={i:set() for i in ids}
+    for e in edges:
+        if e['from'] not in by_id or e['to'] not in by_id or e['from']==e['to']: return None
+        pair=(e['from'],e['to'])
+        if pair in pairs: return None
+        pairs.add(pair); outgoing[e['from']].append(e)
+        neighbours[e['from']].add(e['to']); neighbours[e['to']].add(e['from'])
+    for n in nodes:
+        if not neighbours[n['id']]: return None
+        out=outgoing[n['id']]
+        if n.get('shape','box')=='diamond':
+            labels=[(e.get('label') or '').strip().lower() for e in out]
+            if len(out)!=2 or any(not x for x in labels) or len(set(labels))!=2: return None
+        elif len(out)>3: return None
+    seen={ids[0]}; stack=[ids[0]]
+    while stack:
+        cur=stack.pop()
+        for nxt in neighbours[cur]:
+            if nxt not in seen: seen.add(nxt); stack.append(nxt)
+    if len(seen)!=len(ids): return None
+    indegree={i:0 for i in ids}; layer={i:0 for i in ids}
+    for e in edges: indegree[e['to']]+=1
+    queue=[i for i in ids if indegree[i]==0]; done=0
+    while queue:
+        cur=queue.pop(0); done+=1
+        for e in outgoing[cur]:
+            layer[e['to']]=max(layer[e['to']],layer[cur]+1)
+            indegree[e['to']]-=1
+            if indegree[e['to']]==0: queue.append(e['to'])
+    if done!=len(ids): return None
+    layers=[[] for _ in range(max(layer.values())+1)]
+    for n in nodes: layers[layer[n['id']]].append(n['id'])
+    if len(layers)>5 or max(len(x) for x in layers)>3: return None
+    return layers
+
 _SMILES_OK=re.compile(r'^[A-Za-z0-9\[\]()\\/=#+@\-\.%%:]+$')
 _FIG_TEXT_BAD=re.compile(r'[<>{}$\\]')
 
@@ -461,6 +598,7 @@ def _clean_figure(raw,line_ids):
     if not isinstance(raw,dict): return None
     kind=_s(raw.get('kind'))
     if kind not in FIGURE_KINDS: return None
+    if kind in WALK_UNDRAWABLE_KINDS: return None
     out={'kind':kind}
     cap=_fig_label(raw.get('caption'))
     if cap: out['caption']=cap
@@ -523,6 +661,99 @@ def _clean_figure(raw,line_ids):
         if isinstance(forces,list):
             forces=[f for f in forces if f in FIGURE_FORCES][:5]
             if forces: out['forces']=forces
+    elif kind=='rolling':
+        if raw.get('angle') is not None:
+            ang=_fig_num(raw.get('angle'),0,60)
+            if ang is None: return None
+            out['angle']=ang
+        if raw.get('body') is not None:
+            if raw.get('body') not in ('ring','disc','sphere'): return None
+            out['body']=raw['body']
+        lab=_fig_label(raw.get('bodyLabel'))
+        if raw.get('bodyLabel') is not None and not lab: return None
+        if lab: out['bodyLabel']=lab
+        for f in ('direction','frictionDir'):
+            if raw.get(f) is not None:
+                if raw.get(f) not in ('forward','backward'): return None
+                out[f]=raw[f]
+        forces=raw.get('forces')
+        if forces is not None:
+            if not isinstance(forces,list) or len(forces)>3 or len(set(forces))!=len(forces) or any(f not in FIGURE_ROLLING_FORCES for f in forces): return None
+            out['forces']=forces
+        wanted=out.get('forces') or (['weight','normal','friction'] if out.get('frictionDir') else ['weight','normal'])
+        if 'friction' in wanted and not out.get('frictionDir'): return None
+        for f in ('showVelocity','showOmega'):
+            if raw.get(f) is not None:
+                if not isinstance(raw.get(f),bool): return None
+                out[f]=raw[f]
+    elif kind=='freehand':
+        strokes=raw.get('strokes')
+        if not isinstance(strokes,list) or not (1<=len(strokes)<=FREEHAND_MAX_STROKES): return None
+        clean=[]; total=0.0
+        for s in strokes:
+            if not isinstance(s,dict) or any(k not in ('d','tone','width') for k in s): return None
+            length=_freehand_path_length(s.get('d'))
+            if length is None or length>FREEHAND_MAX_STROKE_LEN: return None
+            total+=length
+            if total>FREEHAND_MAX_TOTAL_LEN: return None
+            entry={'d':s['d']}
+            if s.get('tone') is not None:
+                if not isinstance(s.get('tone'),str) or not re.fullmatch(r'[a-z-]{1,20}',s['tone']): return None
+                entry['tone']=s['tone']
+            if s.get('width') is not None:
+                w=_fig_num(s.get('width'),0.5,8)
+                if w is None: return None
+                entry['width']=w
+            clean.append(entry)
+        out['strokes']=clean
+        labels=raw.get('labels')
+        if labels is not None:
+            if not isinstance(labels,list) or len(labels)>8: return None
+            clean_labels=[]
+            for l in labels:
+                if not isinstance(l,dict) or any(k not in ('text','at','size') for k in l): return None
+                text=_fig_label(l.get('text'))
+                at=l.get('at')
+                if not text or not isinstance(at,(list,tuple)) or len(at)!=2: return None
+                x=_fig_num(at[0],0,FREEHAND_W); y=_fig_num(at[1],0,FREEHAND_H)
+                if x is None or y is None: return None
+                entry={'text':text,'at':[x,y]}
+                if l.get('size') is not None:
+                    size=_fig_num(l.get('size'),8,40)
+                    if size is None: return None
+                    entry['size']=size
+                clean_labels.append(entry)
+            out['labels']=clean_labels
+    elif kind=='flow':
+        nodes=raw.get('nodes'); edges=raw.get('edges')
+        if not isinstance(nodes,list) or not (2<=len(nodes)<=10): return None
+        if not isinstance(edges,list) or not (1<=len(edges)<=14): return None
+        clean_nodes=[]
+        for n in nodes:
+            if not isinstance(n,dict) or any(k not in ('id','label','shape') for k in n): return None
+            nid=_s(n.get('id')); label=_fig_label(n.get('label'),30)
+            if not nid or not _FLOW_ID_RE.fullmatch(nid) or not label: return None
+            entry={'id':nid,'label':label}
+            if n.get('shape') is not None:
+                if n.get('shape') not in FIGURE_FLOW_SHAPES: return None
+                entry['shape']=n['shape']
+            clean_nodes.append(entry)
+        clean_edges=[]
+        for e in edges:
+            if not isinstance(e,dict) or any(k not in ('from','to','label') for k in e): return None
+            frm=_s(e.get('from')); to=_s(e.get('to'))
+            if not frm or not to: return None
+            entry={'from':frm,'to':to}
+            if e.get('label') is not None:
+                label=_fig_label(e.get('label'),24)
+                if not label: return None
+                entry['label']=label
+            clean_edges.append(entry)
+        if _flow_layers(clean_nodes,clean_edges) is None: return None
+        if raw.get('direction') is not None:
+            if raw.get('direction') not in ('right','down'): return None
+            out['direction']=raw['direction']
+        out['nodes']=clean_nodes; out['edges']=clean_edges
     elif kind=='circuit':
         elements=raw.get('elements')
         if not isinstance(elements,list) or not (1<=len(elements)<=40): return None
@@ -622,7 +853,18 @@ def _clean_figure(raw,line_ids):
     if raw.get('new') is True: out['new']=True
     return out
 
-def _clean_steps(raw,diagrams,line_seen=None):
+def _figure_drop(raw):
+    """Why a figure the model asked for did not survive cleaning, in
+    the terms _violations reports back to the model. The drop itself
+    is silent on the student's screen; the complaint is not."""
+    kind=raw.get('kind') if isinstance(raw,dict) else None
+    if not isinstance(kind,str) or kind not in FIGURE_KINDS:
+        return {'kind':kind if isinstance(kind,str) else 'unknown','why':'unknown figure kind'}
+    if kind in WALK_UNDRAWABLE_KINDS:
+        return {'kind':kind,'why':'not drawable in a walk'}
+    return {'kind':kind,'why':'failed its drawing check'}
+
+def _clean_steps(raw,diagrams,line_seen=None,drops=None):
     out=[]; cited=[]; seen=set(); gate_seen=set(); index=_diagram_index(diagrams)
     if line_seen is None: line_seen=set()
     for i,x in enumerate(raw[:MAX_STEPS] if isinstance(raw,list) else []):
@@ -642,6 +884,8 @@ def _clean_steps(raw,diagrams,line_seen=None):
         if gate: step['gate']=gate
         fspec=_clean_figure(x.get('figure'),[z['id'] for z in lines])
         if fspec: step['figure']=fspec
+        elif x.get('figure') is not None and drops is not None:
+            drop=_figure_drop(x.get('figure')); drop['where']=sid; drops.append(drop)
         out.append(step); cited.extend(refs)
     # validate referBackLineId against ALL line ids across all steps
     all_ids={line['id'] for step in out for line in step['lines']}
@@ -651,7 +895,7 @@ def _clean_steps(raw,diagrams,line_seen=None):
                 line.pop('referBackLineId',None)
     return out,cited
 
-def _clean_reading(raw,diagrams,line_seen=None):
+def _clean_reading(raw,diagrams,line_seen=None,drops=None):
     """The reading section: lines the teacher writes while reading the
     question aloud — the given data extracted, the find target, and a
     diagram explanation when a real diagram exists. Cleaned with the
@@ -667,6 +911,8 @@ def _clean_reading(raw,diagrams,line_seen=None):
     if fig: out['diagram']=fig
     fspec=_clean_figure(raw.get('figure'),[z['id'] for z in lines])
     if fspec: out['figure']=fspec
+    elif raw.get('figure') is not None and drops is not None:
+        drop=_figure_drop(raw.get('figure')); drop['where']='reading'; drops.append(drop)
     return out
 
 def _evidence(cited,passages):
@@ -687,7 +933,8 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
     # (or two step lines) must never share an id — the player and the
     # lesson use ids as keys, and a repeat conflates two different lines.
     line_seen=set()
-    steps,cited=_clean_steps(data.get('steps'),diagrams,line_seen)
+    figure_drops=[]
+    steps,cited=_clean_steps(data.get('steps'),diagrams,line_seen,figure_drops)
     if not steps: raise ValueError('no usable steps')
     evidence=_evidence(cited,passages)
     keypoints=[k for k in (_strip_cites(k) for k in _sl(data.get('keyPoints'),8)) if k]
@@ -709,7 +956,7 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
           'concepts':_clean_concepts(data.get('concepts'),steps),
           'keyPoints':keypoints,'insight':insight,'evidence':evidence,'notes':notes,
           'ending':{'confidencePrompt':'How sure are you now?'}}
-    reading=_clean_reading(data.get('reading'),diagrams,line_seen)
+    reading=_clean_reading(data.get('reading'),diagrams,line_seen,figure_drops)
     if reading: walk['reading']=reading
     if _s(data.get('insightHi')): walk['insightHi']=_s(data['insightHi'])
     if _sl(data.get('keyPointsHi'),8): walk['keyPointsHi']=_sl(data['keyPointsHi'],8)
@@ -723,10 +970,11 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
             # An alternate the player can actually open carries its own
             # steps (cleaned like the main walk's); a label alone stays a
             # label — the chooser offers only alternates with steps.
-            alt_steps,_=_clean_steps(x.get('steps'),diagrams)
+            alt_steps,_=_clean_steps(x.get('steps'),diagrams,None,figure_drops)
             if alt_steps: alt['steps']=alt_steps
             alts.append(alt)
     if alts: walk['alternateSolutions']=alts[:3]
+    if figure_drops: walk['_figureDrops']=figure_drops
     return walk
 
 # Generation budgets derive from the ACTIVE model's own limits
@@ -880,7 +1128,19 @@ def _violations(walk,answer=None):
     if 'given' not in roles or 'find' not in roles:
         out.append('its reading section does not write both the given data (role given) and the find target (role find) on the board')
     # Statement style + tex sanity + picture honesty + detour size.
-    has_picture=bool((walk.get('reading') or {}).get('diagram'))
+    has_picture=bool((walk.get('reading') or {}).get('diagram') or (walk.get('reading') or {}).get('figure'))
+    # The figure ladder, enforced: any figure the model asked for
+    # that cleaning dropped is a generation defect, not a silent
+    # words-only walk — the model must re-ask with a drawable form.
+    for drop in walk.get('_figureDrops') or []:
+        where=drop.get('where') or 'a section'
+        kind=drop.get('kind') or 'unknown'
+        if drop.get('why')=='not drawable in a walk':
+            out.append(f'the figure in {where} uses kind "{kind}", which the walk board cannot draw — use chem-structure for a molecule, a flow slip for a chain or process, a freehand sketch for an irregular shape, or carry it in words (figure ladder)')
+        elif drop.get('why')=='unknown figure kind':
+            out.append(f'the figure in {where} uses unknown kind "{kind}" — use one of the kinds in rule FG3, a valid freehand sketch, or carry the visual in words (figure ladder)')
+        else:
+            out.append(f'the figure in {where} (kind "{kind}") failed its drawing check and was dropped — fix the spec, replace it with a valid freehand sketch, or rewrite the lines so no picture is promised (figure ladder)')
     all_lines=[(None,line) for line in (walk.get('reading') or {}).get('lines',[])]
     for step in steps:
         all_lines.extend((step,line) for line in step.get('lines',[]))
@@ -1041,6 +1301,7 @@ def _personalise(walk,attempt):
     """Serve-time attempt echo for a shared walk: the stored walk is
     attempt-free; the opening echo is recomputed for THIS student."""
     w=_strip_walk_citations(json.loads(json.dumps(walk)))
+    w.pop('_figureDrops',None)
     safe=_attempt(attempt); echo=_attempt_echo(safe)
     if echo: w['opening']['attemptEcho']=echo; w['opening']['attempt']=safe
     else:
@@ -1158,7 +1419,9 @@ def _generation_failure(cfg,last):
 
 def _store_walk(shared_key,walk,attempt):
     # Shared caches hold the attempt-free walk; the echo is added
-    # per student at serve time (see _personalise).
+    # per student at serve time (see _personalise). The generation-
+    # only figure-drop record never reaches a store or a student.
+    walk.pop('_figureDrops',None)
     _shared_put(shared_key,walk)
     cache_put(shared_key,walk)
     return _personalise(walk,attempt)

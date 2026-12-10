@@ -11,6 +11,7 @@ type LensSpec = Extract<FigureSpec, { kind: 'lens' }>
 type MirrorSpec = Extract<FigureSpec, { kind: 'mirror' }>
 type SilveredSpec = Extract<FigureSpec, { kind: 'silvered-lens' }>
 type InclineSpec = Extract<FigureSpec, { kind: 'incline' }>
+type RollingSpec = Extract<FigureSpec, { kind: 'rolling' }>
 
 const AXIS_Y = 205
 
@@ -278,6 +279,170 @@ export function renderIncline(spec: InclineSpec): FigureDrawing {
       { id: 'forces', nodes: forces },
     ],
     facts: { angle: spec.angle },
+  }
+}
+
+/**
+ * A round body rolling on a surface — flat ground or a slope. The
+ * spec names the body and the choices (which way it travels, which
+ * way friction points along the surface); every direction in the
+ * drawing is computed: the centre sits one radius along the surface
+ * normal from the contact point, the weight hangs straight down,
+ * the normal is the surface normal itself, and the spin sense is
+ * derived from the travel direction by rolling without slipping
+ * (the contact point's rotational velocity must cancel the travel
+ * velocity) — a spec cannot ask for a spin that contradicts its
+ * travel, because there is no field for it.
+ */
+export function renderRolling(spec: RollingSpec): FigureDrawing {
+  const th = ((spec.angle ?? 0) * Math.PI) / 180
+  const ux = Math.cos(th)
+  const uy = -Math.sin(th) // up-slope / rightward along the surface
+  const nx = Math.sin(th)
+  const ny = -Math.cos(th) // outward normal (surface -> centre)
+  const R = 46
+  const groundY = 302
+  const surface: DrawNode[] = [
+    { t: 'line', x1: 30, y1: groundY, x2: 452, y2: groundY, tone: 'body', width: 2.2 },
+  ]
+  for (let x = 38; x < 448; x += 14) {
+    surface.push({ t: 'line', x1: x, y1: groundY, x2: x - 8, y2: groundY + 8, tone: 'muted', width: 1.1 })
+  }
+  // Contact point P and centre C.
+  let P: [number, number]
+  if (th > 0) {
+    const base: [number, number] = [56, groundY]
+    const top: [number, number] = [base[0] + 308 * ux, base[1] + 308 * uy]
+    surface.push({ t: 'line', x1: base[0], y1: base[1], x2: top[0], y2: top[1], tone: 'body', width: 2.4 })
+    surface.push({ t: 'line', x1: top[0], y1: top[1], x2: top[0], y2: groundY, tone: 'muted', width: 1.2, dash: true })
+    const arcPts: Array<[number, number]> = []
+    for (let i = 0; i <= 16; i++) {
+      const a = (th * i) / 16
+      arcPts.push([base[0] + 52 * Math.cos(a), base[1] - 52 * Math.sin(a)])
+    }
+    surface.push({
+      t: 'path',
+      d: arcPts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' '),
+      tone: 'muted', width: 1.4,
+    })
+    surface.push({ t: 'text', x: base[0] + 66, y: base[1] - 8, text: `${trimNum(spec.angle ?? 0)}°`, size: 15, tone: 'muted' })
+    P = [base[0] + 168 * ux, base[1] + 168 * uy]
+  } else {
+    P = [216, groundY]
+  }
+  const C: [number, number] = [P[0] + R * nx, P[1] + R * ny]
+  // Travel direction along the surface: forward is rightward on the
+  // flat, down-slope on a slope; backward is its opposite.
+  const fwd: [number, number] = th > 0 ? [-ux, -uy] : [1, 0]
+  const tHat: [number, number] = spec.direction === 'backward' ? [-fwd[0], -fwd[1]] : fwd
+  const bodyKind = spec.body ?? 'disc'
+  const body: DrawNode[] = [
+    { t: 'circle', cx: C[0], cy: C[1], r: R, tone: 'warn', width: 2.4 },
+  ]
+  if (bodyKind === 'ring') {
+    body.push({ t: 'circle', cx: C[0], cy: C[1], r: R * 0.55, tone: 'warn', width: 1.8 })
+  }
+  if (bodyKind === 'sphere') {
+    const dx = R * 0.45
+    const dy = R * 0.89
+    body.push({
+      t: 'path',
+      d: `M ${C[0] - dx} ${C[1] - dy} Q ${C[0] + R * 0.3} ${C[1]} ${C[0] - dx} ${C[1] + dy}`,
+      tone: 'warn', width: 1.6,
+    })
+  }
+  // A spoke, so the spin reads: centre dot, a line to the rim, and
+  // the radius line down to the contact point.
+  const spokeA = Math.atan2(ny, nx) + 0.7
+  body.push({ t: 'line', x1: C[0], y1: C[1], x2: C[0] + R * Math.cos(spokeA), y2: C[1] + R * Math.sin(spokeA), tone: 'warn', width: 2 })
+  body.push({ t: 'line', x1: C[0], y1: C[1], x2: P[0], y2: P[1], tone: 'muted', width: 1.2, dash: true })
+  body.push({ t: 'circle', cx: C[0], cy: C[1], r: 3, fill: 'warn' })
+  body.push({ t: 'circle', cx: P[0], cy: P[1], r: 3, fill: 'body' })
+  if (spec.bodyLabel) {
+    body.push({ t: 'text', x: C[0], y: C[1] - R - 12, text: spec.bodyLabel, size: 15, anchor: 'middle' })
+  }
+  const forcesWanted = spec.forces ?? (spec.frictionDir !== undefined ? ['weight', 'normal', 'friction'] : ['weight', 'normal'])
+  const forces: DrawNode[] = []
+  const arrowFrom = (O: [number, number], dx: number, dy: number, len: number, label: string, tone: string, side = false) => {
+    const mag = Math.hypot(dx, dy) || 1
+    const ex = O[0] + (dx / mag) * len
+    const ey = O[1] + (dy / mag) * len
+    forces.push({ t: 'arrow', x1: O[0], y1: O[1], x2: ex, y2: ey, tone, width: 2.4 })
+    if (side) {
+      // The label rides beside the shaft: beyond the tip it would
+      // cross the surface (the weight) or bury itself in the body
+      // (the normal).
+      const px = (-dy / mag) * 16
+      const py = (-dx / mag) * 16
+      forces.push({ t: 'text', x: O[0] + (dx / mag) * len * 0.62 + px, y: O[1] + (dy / mag) * len * 0.62 + py + 5, text: label, size: 15, tone, anchor: 'middle' })
+    } else {
+      forces.push({ t: 'text', x: ex + (dx / mag) * 16, y: ey + (dy / mag) * 16 + 5, text: label, size: 15, tone, anchor: 'middle' })
+    }
+  }
+  if (forcesWanted.includes('weight')) {
+    // The centre sits one radius above the surface, so a weight
+    // arrow longer than the vertical drop to the surface plane
+    // would pierce the ground: stop just above it.
+    const drop = R / Math.max(0.35, Math.cos(th))
+    arrowFrom(C, 0, 1, Math.min(84, drop - 2), 'mg', 'bad', true)
+  }
+  if (forcesWanted.includes('normal')) arrowFrom(P, nx, ny, 80, 'N', 'accent', true)
+  if (forcesWanted.includes('friction')) {
+    const s = spec.frictionDir === 'backward' ? -1 : 1
+    arrowFrom(P, s * tHat[0], s * tHat[1], 64, 'f', 'warn')
+  }
+  const motion: DrawNode[] = []
+  if (spec.showVelocity !== false) {
+    const ex = C[0] + tHat[0] * 82
+    const ey = C[1] + tHat[1] * 82
+    motion.push({ t: 'arrow', x1: C[0], y1: C[1], x2: ex, y2: ey, tone: 'good', width: 2.4 })
+    motion.push({ t: 'text', x: ex + tHat[0] * 14, y: ey + tHat[1] * 14 + 5, text: 'v', size: 16, tone: 'good', anchor: 'middle' })
+  }
+  if (spec.showOmega !== false) {
+    // Rolling without slipping: the contact point's rotational
+    // velocity cancels the travel velocity. uRot is the contact
+    // point's tangential direction for a screen-clockwise spin.
+    const uRot: [number, number] = [ny, -nx]
+    const rotSign = -Math.sign(uRot[0] * tHat[0] + uRot[1] * tHat[1]) || 1
+    const rO = R + 17
+    const a0 = (-150 * Math.PI) / 180
+    const a1 = (-30 * Math.PI) / 180
+    const pts: Array<[number, number]> = []
+    const N = 20
+    for (let i = 0; i <= N; i++) {
+      const f = rotSign > 0 ? i / N : 1 - i / N
+      const a = a0 + (a1 - a0) * f
+      pts.push([C[0] + rO * Math.cos(a), C[1] + rO * Math.sin(a)])
+    }
+    motion.push({
+      t: 'path',
+      d: pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' '),
+      tone: 'good', width: 2.2,
+    })
+    // Arrowhead at the arc's end, along its tangent.
+    const end = pts[N]
+    const prev = pts[N - 2]
+    const tx = end[0] - prev[0]
+    const ty = end[1] - prev[1]
+    const tm = Math.hypot(tx, ty) || 1
+    const uxT = tx / tm
+    const uyT = ty / tm
+    for (const s of [1, -1]) {
+      const bx = -uxT * Math.cos(0.45) + s * -uyT * Math.sin(0.45)
+      const by = -uyT * Math.cos(0.45) + s * uxT * Math.sin(0.45)
+      motion.push({ t: 'line', x1: end[0], y1: end[1], x2: end[0] + bx * 13, y2: end[1] + by * 13, tone: 'good', width: 2.2 })
+    }
+    motion.push({ t: 'text', x: C[0], y: C[1] - rO - 10, text: 'ω', size: 17, tone: 'good', anchor: 'middle' })
+  }
+  return {
+    width: 480, height: 360,
+    groups: [
+      { id: 'surface', nodes: surface },
+      { id: 'body', nodes: body },
+      ...(forces.length ? [{ id: 'forces', nodes: forces }] : []),
+      ...(motion.length ? [{ id: 'motion', nodes: motion }] : []),
+    ],
+    facts: { angle: spec.angle ?? 0, body: bodyKind },
   }
 }
 

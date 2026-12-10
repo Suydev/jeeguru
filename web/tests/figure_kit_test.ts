@@ -10,7 +10,9 @@ import assert from 'node:assert/strict'
 
 const { parseFigureSpec } = await import('../src/lib/figures/spec.ts')
 const { validateCircuit, renderCircuit } = await import('../src/lib/figures/circuit.ts')
-const { renderLens, renderSilveredLens, renderIncline } = await import('../src/lib/figures/scene.ts')
+const { renderLens, renderSilveredLens, renderIncline, renderRolling } = await import('../src/lib/figures/scene.ts')
+const { renderFreehand } = await import('../src/lib/figures/freehand.ts')
+const { renderFlow, flowError } = await import('../src/lib/figures/flow.ts')
 const { renderPlot, evaluateExpression } = await import('../src/lib/figures/plot.ts')
 const { renderFischer, renderNewman } = await import('../src/lib/figures/templates.ts')
 const { renderWalkFigures } = await import('../src/components/qis/figureToQis.ts')
@@ -59,6 +61,80 @@ assert.equal(weight.x1, weight.x2, 'weight points straight down')
 const normal = arrows[1] as { x1: number; y1: number; x2: number; y2: number }
 assert.ok(Math.abs((normal.x2 - normal.x1) - (normal.y1 - normal.y2) * Math.tan(Math.PI / 6)) < 2.5,
   'normal is perpendicular to the 30 degree slope')
+
+// --- rolling: geometry computed, spin derived ---------------------------
+assert.equal(parseFigureSpec({ kind: 'rolling', body: 'ring', frictionDir: 'backward' }).ok, true)
+assert.equal(parseFigureSpec({ kind: 'rolling', forces: ['friction'] }).ok, false, 'friction without frictionDir rejected')
+assert.equal(parseFigureSpec({ kind: 'rolling', angle: 75 }).ok, false, 'rolling angle out of range rejected')
+const roll = renderRolling({ kind: 'rolling', body: 'ring', frictionDir: 'backward' })
+assert.deepEqual(roll.groups.map((g) => g.id), ['surface', 'body', 'forces', 'motion'])
+const rollArrows = roll.groups.flatMap((g) => g.nodes).filter((n) => n.t === 'arrow') as Array<{ x1: number; y1: number; x2: number; y2: number; tone?: string }>
+const rWeight = rollArrows.find((a) => a.tone === 'bad')!
+assert.equal(rWeight.x1, rWeight.x2, 'rolling weight points straight down')
+const rNormal = rollArrows.find((a) => a.tone === 'accent')!
+assert.ok(rNormal.y2 < rNormal.y1 && rNormal.x1 === rNormal.x2, 'flat normal points straight up from the contact point')
+const rFriction = rollArrows.find((a) => a.tone === 'warn')!
+assert.ok(rFriction.x2 < rFriction.x1, 'frictionDir backward draws friction against the travel')
+const omegaArc = roll.groups.find((g) => g.id === 'motion')!.nodes.find((n) => n.t === 'path') as { d: string }
+const arcPts = omegaArc.d.match(/-?\d+\.?\d*/g)!.map(Number)
+assert.ok(arcPts[0] < rWeight.x1 && arcPts[arcPts.length - 2] > rWeight.x1,
+  'forward travel on the flat: the spin arc runs left to right over the top (clockwise)')
+// Spin sense flips with travel: forward on the flat is clockwise, so the
+// arc is traversed from its left end to its right end over the top;
+// backward travel must traverse it the other way.
+const rollBack = renderRolling({ kind: 'rolling', body: 'disc', direction: 'backward', showVelocity: false })
+const backArc = rollBack.groups.find((g) => g.id === 'motion')!.nodes.find((n) => n.t === 'path') as { d: string }
+assert.notEqual(backArc.d, omegaArc.d, 'spin sense derives from travel direction')
+
+// --- freehand: the bare-hand tier ---------------------------------------
+const sketch = {
+  kind: 'freehand' as const,
+  strokes: [{ d: 'M 40 300 L 440 300' }, { d: 'M 100 300 C 160 120 220 120 280 300' }],
+  labels: [{ text: 'ray', at: [190, 130] as [number, number] }],
+}
+assert.equal(parseFigureSpec(sketch).ok, true)
+assert.equal(parseFigureSpec({ kind: 'freehand', strokes: [{ d: 'M 40 40 H 200' }] }).ok, false, 'unsupported path command rejected')
+assert.equal(parseFigureSpec({ kind: 'freehand', strokes: [{ d: 'M 40 40 L 900 40' }] }).ok, false, 'stroke leaving the box rejected')
+assert.equal(parseFigureSpec({ kind: 'freehand', strokes: Array.from({ length: 41 }, () => ({ d: 'M 1 1 L 2 2' })) }).ok, false, 'too many strokes rejected')
+assert.equal(parseFigureSpec({ kind: 'freehand', strokes: [{ d: 'M 1 1 L 2 2', script: 'x' }] }).ok, false, 'unknown stroke field rejected')
+const fh = renderFreehand(sketch)
+assert.equal(fh.groups.length, 1)
+assert.equal(fh.groups[0].id, 'sketch')
+assert.equal(fh.groups[0].nodes.filter((n) => n.t === 'path').length, 2, 'strokes stay strokes, in order')
+assert.equal(fh.groups[0].nodes.filter((n) => n.t === 'text').length, 1, 'labels are pen text, never stroke tricks')
+
+// --- flow: parts first in written order, joins after ---------------------
+const decay = {
+  kind: 'flow' as const,
+  nodes: [
+    { id: 'u238', label: 'U-238' },
+    { id: 'th234', label: 'Th-234' },
+    { id: 'ra230', label: 'Ra-230' },
+  ],
+  edges: [
+    { from: 'u238', to: 'th234', label: 'α decay' },
+    { from: 'th234', to: 'ra230', label: 'α decay' },
+  ],
+}
+assert.equal(parseFigureSpec(decay).ok, true)
+assert.equal(flowError(decay), null)
+const flow = renderFlow(decay)!
+assert.deepEqual(flow.groups.map((g) => g.id), ['nodes', 'edges'], 'parts group before joins group')
+const flowTexts = flow.groups[0].nodes.filter((n) => n.t === 'text').map((n) => (n as { text: string }).text)
+assert.deepEqual(flowTexts, ['U-238', 'Th-234', 'Ra-230'], 'parts keep the written order')
+assert.ok(flow.groups[1].nodes.filter((n) => n.t === 'path').length === 2, 'joins drawn after the parts')
+assert.ok(flowError({ kind: 'flow', nodes: decay.nodes, edges: [{ from: 'u238', to: 'ghost' }] })?.includes('missing part'), 'dangling join rejected')
+assert.ok(flowError({
+  kind: 'flow',
+  nodes: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }],
+  edges: [{ from: 'a', to: 'b' }, { from: 'b', to: 'a' }],
+})?.includes('loop'), 'a looping flow is rejected, never drawn wrong')
+assert.ok(flowError({
+  kind: 'flow',
+  nodes: [{ id: 'q', label: 'Sure?', shape: 'diamond' }, { id: 'y', label: 'Yes path' }, { id: 'n', label: 'No path' }],
+  edges: [{ from: 'q', to: 'y', label: 'yes' }, { from: 'q', to: 'n' }],
+})?.includes('two different labelled exits'), 'a decision diamond needs two labelled exits')
+assert.equal(parseFigureSpec({ kind: 'flow', nodes: decay.nodes, edges: [{ from: 'u238', to: 'nowhere' }] }).ok, false)
 
 // --- plots --------------------------------------------------------------
 assert.equal(evaluateExpression('abs(x-2)', 5), 3)
@@ -123,5 +199,47 @@ assert.equal(chem.diagrams.length, 1)
 const chemItems = chem.draws['r1'][0].items as Array<Record<string, unknown>>
 assert.equal(chemItems[0].type, 'molecule', 'chemistry rides the board molecule item')
 assert.equal(chemItems[0].smiles, 'CCO')
+
+const rollWalk = {
+  ...walk,
+  reading: { lines: [line('r1'), line('r2')], figure: { kind: 'rolling', body: 'ring', show: ['surface', 'body'] } },
+  steps: [{
+    id: 's1', lines: [line('s1l1')],
+    figure: { kind: 'rolling', body: 'ring', frictionDir: 'backward', show: ['forces', 'motion'], line: 's1l1' },
+  }],
+} as never
+const rolled = renderWalkFigures(rollWalk)
+assert.equal(rolled.diagrams.length, 1, 'rolling walk opens one picture')
+assert.ok(Object.keys(rolled.draws).length >= 3, 'rolling groups land across reading + step lines')
+
+const fhWalk = {
+  ...walk,
+  reading: { lines: [line('r1')], figure: sketch },
+  steps: [],
+} as never
+const fhOut = renderWalkFigures(fhWalk)
+assert.equal(fhOut.diagrams.length, 1, 'freehand walk opens one picture')
+assert.ok((fhOut.draws['r1'][0].items as Array<Record<string, unknown>>).length > 0, 'freehand strokes reach the board')
+
+const flowWalk = {
+  ...walk,
+  reading: { lines: [line('r1'), line('r2')], figure: { ...decay, show: ['nodes'] } },
+  steps: [{
+    id: 's1', lines: [line('s1l1')],
+    figure: { ...decay, show: ['edges'], line: 's1l1' },
+  }],
+} as never
+const flowOut = renderWalkFigures(flowWalk)
+assert.equal(flowOut.diagrams.length, 1, 'flow walk opens one picture')
+assert.ok(flowOut.draws['r1']?.length === 1 && flowOut.draws['s1l1']?.length === 1,
+  'flow parts land in the reading, joins land at the step that names them')
+
+const mechWalk = {
+  ...walk,
+  reading: { lines: [line('r1')], figure: { kind: 'mechanism', fragments: ['CCO'], arrows: [{ from: { fragment: 0, atom: 0 }, to: { fragment: 0, atom: 1 } }] } },
+  steps: [],
+} as never
+const mech = renderWalkFigures(mechWalk)
+assert.equal(mech.diagrams.length, 0, 'a mechanism spec draws nothing in a walk (server checker refuses it at generation)')
 
 console.log('figure_kit_test: all assertions passed')

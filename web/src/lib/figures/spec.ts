@@ -52,6 +52,8 @@ export interface AtomRef {
   bond?: [number, number]
 }
 
+import { flowError } from './flow.ts'
+
 export type FigureSpec =
   | { kind: 'chem-structure'; smiles: string; caption?: string; formula?: string; heavyAtoms?: number; rings?: number; stereoCentres?: number }
   | { kind: 'chem-reaction'; reaction: string; caption?: string }
@@ -60,7 +62,20 @@ export type FigureSpec =
   | { kind: 'mirror'; f: number; objectDistance: number; objectHeight?: number; convex?: boolean; caption?: string }
   | { kind: 'silvered-lens'; f: number; objectDistance: number; objectHeight?: number; caption?: string }
   | { kind: 'incline'; angle: number; blockLabel?: string; hangingMass?: boolean; friction?: boolean; forces?: string[]; caption?: string }
+  | {
+      kind: 'rolling'; angle?: number; body?: 'ring' | 'disc' | 'sphere'; bodyLabel?: string
+      direction?: 'forward' | 'backward'; frictionDir?: 'forward' | 'backward'; forces?: string[]
+      showVelocity?: boolean; showOmega?: boolean; caption?: string
+    }
+  | {
+      kind: 'freehand'; strokes: Array<{ d: string; tone?: string; width?: number }>
+      labels?: Array<{ text: string; at: [number, number]; size?: number }>; caption?: string
+    }
   | { kind: 'circuit'; elements: CircuitElementSpec[]; caption?: string }
+  | {
+      kind: 'flow'; nodes: Array<{ id: string; label: string; shape?: 'box' | 'oval' | 'diamond' | 'circle' }>
+      edges: Array<{ from: string; to: string; label?: string }>; direction?: 'right' | 'down'; caption?: string
+    }
   | { kind: 'fischer'; top: string; bottom: string; centres: Array<{ left: string; right: string; tag?: string }>; caption?: string }
   | { kind: 'newman'; front: Array<{ label: string; angle: number }>; back: Array<{ label: string; angle: number }>; caption?: string }
   | {
@@ -73,7 +88,7 @@ export type FigureSpec =
 
 export const FIGURE_KINDS = [
   'chem-structure', 'chem-reaction', 'mechanism', 'lens', 'mirror',
-  'silvered-lens', 'incline', 'circuit', 'fischer', 'newman', 'plot',
+  'silvered-lens', 'incline', 'rolling', 'freehand', 'circuit', 'flow', 'fischer', 'newman', 'plot',
 ] as const
 
 export const CIRCUIT_PARTS = [
@@ -84,6 +99,108 @@ export const CIRCUIT_PARTS = [
 
 export const INCLINE_FORCES = ['weight', 'normal', 'tension', 'friction', 'component'] as const
 
+export const ROLLING_FORCES = ['weight', 'normal', 'friction'] as const
+
+/** The freehand sketch box: the one coordinate space a freehand
+ *  stroke list may use — the same 480×360 stage every scene draws on.
+ *  A stroke that leaves the box is a reject, never a crop. */
+export const FREEHAND_W = 480
+export const FREEHAND_H = 360
+export const FREEHAND_MAX_STROKES = 40
+export const FREEHAND_MAX_STROKE_LEN = 2400
+export const FREEHAND_MAX_TOTAL_LEN = 8000
+
+const PATH_TOKEN = /([MLCQAZmlcqaz])|(-?\d*\.?\d+(?:e[-+]?\d+)?)/g
+
+/** Validate one freehand stroke path: only M L C Q A Z commands,
+ *  every coordinate inside the sketch box, and a sane estimated
+ *  length (endpoint distances summed — curves count a little more
+ *  than their chords, which is the safe direction for a cap).
+ *  Returns the estimated length, or null when the path is malformed. */
+export function freehandPathLength(d: unknown): number | null {
+  if (typeof d !== 'string' || d.length < 2 || d.length > 700) return null
+  const tokens: Array<string | number> = []
+  let last = 0
+  for (const m of d.matchAll(PATH_TOKEN)) {
+    if (m.index !== last && d.slice(last, m.index).trim() !== '' && !/^[\s,]+$/.test(d.slice(last, m.index))) return null
+    tokens.push(m[1] ?? Number(m[2]))
+    last = m.index + m[0].length
+  }
+  if (d.slice(last).trim() !== '' || !tokens.length) return null
+  let i = 0
+  let cx = 0
+  let cy = 0
+  let sx = 0
+  let sy = 0
+  let len = 0
+  let started = false
+  const num = (): number | null => {
+    const v = tokens[i]
+    if (typeof v !== 'number' || !Number.isFinite(v)) return null
+    i++
+    return v
+  }
+  const inBox = (x: number, y: number) => x >= 0 && x <= FREEHAND_W && y >= 0 && y <= FREEHAND_H
+  while (i < tokens.length) {
+    const cmd = tokens[i]
+    if (typeof cmd !== 'string') return null
+    i++
+    const rel = cmd === cmd.toLowerCase()
+    const up = cmd.toUpperCase()
+    if (up === 'Z') {
+      if (!started) return null
+      len += Math.hypot(sx - cx, sy - cy)
+      cx = sx
+      cy = sy
+      continue
+    }
+    if (up !== 'M' && !started) return null
+    let first = true
+    // A command consumes coordinate groups until the next command.
+    while (i < tokens.length && typeof tokens[i] === 'number') {
+      if (up === 'M' || up === 'L') {
+        const x = num(); const y = num()
+        if (x === null || y === null) return null
+        const ax = rel ? cx + x : x
+        const ay = rel ? cy + y : y
+        if (!inBox(ax, ay)) return null
+        if (up === 'M' && first) { sx = ax; sy = ay; started = true } else len += Math.hypot(ax - cx, ay - cy)
+        cx = ax; cy = ay
+      } else if (up === 'C') {
+        const pts: number[] = []
+        for (let k = 0; k < 6; k++) { const v = num(); if (v === null) return null; pts.push(v) }
+        const abs = pts.map((v, k) => (rel ? v + (k % 2 ? cy : cx) : v))
+        for (let k = 0; k < 6; k += 2) if (!inBox(abs[k], abs[k + 1])) return null
+        len += Math.hypot(abs[4] - cx, abs[5] - cy)
+        cx = abs[4]; cy = abs[5]
+      } else if (up === 'Q') {
+        const pts: number[] = []
+        for (let k = 0; k < 4; k++) { const v = num(); if (v === null) return null; pts.push(v) }
+        const abs = pts.map((v, k) => (rel ? v + (k % 2 ? cy : cx) : v))
+        for (let k = 0; k < 4; k += 2) if (!inBox(abs[k], abs[k + 1])) return null
+        len += Math.hypot(abs[2] - cx, abs[3] - cy)
+        cx = abs[2]; cy = abs[3]
+      } else if (up === 'A') {
+        const pts: number[] = []
+        for (let k = 0; k < 7; k++) { const v = num(); if (v === null) return null; pts.push(v) }
+        const [rx, ry, , laf, swf, x, y] = pts
+        if (rx <= 0 || ry <= 0 || rx > FREEHAND_W || ry > FREEHAND_H) return null
+        if (laf !== 0 && laf !== 1) return null
+        if (swf !== 0 && swf !== 1) return null
+        const ax = rel ? cx + x : x
+        const ay = rel ? cy + y : y
+        if (!inBox(ax, ay)) return null
+        len += Math.hypot(ax - cx, ay - cy)
+        cx = ax; cy = ay
+      } else {
+        return null
+      }
+      first = false
+    }
+  }
+  return started ? len : null
+}
+
 const FIELDS: Record<string, string[]> = {
   'chem-structure': ['kind', 'smiles', 'caption', 'formula', 'heavyAtoms', 'rings', 'stereoCentres'],
   'chem-reaction': ['kind', 'reaction', 'caption'],
@@ -92,7 +209,10 @@ const FIELDS: Record<string, string[]> = {
   'mirror': ['kind', 'f', 'objectDistance', 'objectHeight', 'convex', 'caption'],
   'silvered-lens': ['kind', 'f', 'objectDistance', 'objectHeight', 'caption'],
   'incline': ['kind', 'angle', 'blockLabel', 'hangingMass', 'friction', 'forces', 'caption'],
+  'rolling': ['kind', 'angle', 'body', 'bodyLabel', 'direction', 'frictionDir', 'forces', 'showVelocity', 'showOmega', 'caption'],
+  'freehand': ['kind', 'strokes', 'labels', 'caption'],
   'circuit': ['kind', 'elements', 'caption'],
+  'flow': ['kind', 'nodes', 'edges', 'direction', 'caption'],
   'fischer': ['kind', 'top', 'bottom', 'centres', 'caption'],
   'newman': ['kind', 'front', 'back', 'caption'],
   'plot': ['kind', 'expression', 'xMin', 'xMax', 'yMin', 'yMax', 'breaks', 'asymptotes', 'xlabel', 'ylabel', 'points', 'conic', 'caption'],
@@ -192,6 +312,62 @@ export function parseFigureSpec(raw: unknown): ParseResult {
       }
       break
     }
+    case 'rolling': {
+      if (o.angle !== undefined && (!isNum(o.angle) || o.angle < 0 || o.angle > 60)) return bad('rolling angle must be 0-60')
+      if (o.body !== undefined && !['ring', 'disc', 'sphere'].includes(o.body as string)) return bad('bad rolling body')
+      if (o.bodyLabel !== undefined && !isText(o.bodyLabel)) return bad('bad bodyLabel')
+      for (const k of ['direction', 'frictionDir'] as const) {
+        if (o[k] !== undefined && !['forward', 'backward'].includes(o[k] as string)) return bad(`bad ${k}`)
+      }
+      if (o.forces !== undefined && (!Array.isArray(o.forces) || o.forces.length > 3
+        || !o.forces.every((f) => (ROLLING_FORCES as readonly string[]).includes(f as string))
+        || new Set(o.forces).size !== o.forces.length)) {
+        return bad('unknown rolling force name')
+      }
+      const forces = (o.forces as string[] | undefined) ?? (o.frictionDir !== undefined ? ['weight', 'normal', 'friction'] : ['weight', 'normal'])
+      if (forces.includes('friction') && o.frictionDir === undefined) {
+        return bad('a friction arrow needs frictionDir — its direction along the surface is a choice, never a guess')
+      }
+      for (const k of ['showVelocity', 'showOmega'] as const) {
+        if (o[k] !== undefined && typeof o[k] !== 'boolean') return bad(`bad ${k}`)
+      }
+      break
+    }
+    case 'freehand': {
+      if (!Array.isArray(o.strokes) || o.strokes.length < 1 || o.strokes.length > FREEHAND_MAX_STROKES) {
+        return bad(`freehand needs 1-${FREEHAND_MAX_STROKES} strokes`)
+      }
+      let total = 0
+      for (const s of o.strokes as Array<Record<string, unknown>>) {
+        if (!s || typeof s !== 'object' || Array.isArray(s)) return bad('bad freehand stroke')
+        for (const key of Object.keys(s)) {
+          if (!['d', 'tone', 'width'].includes(key)) return bad(`unknown freehand stroke field "${key}"`)
+        }
+        const len = freehandPathLength(s.d)
+        if (len === null) return bad('a freehand stroke is malformed or leaves the sketch box')
+        if (len > FREEHAND_MAX_STROKE_LEN) return bad('a freehand stroke runs too long')
+        total += len
+        if (s.tone !== undefined && (typeof s.tone !== 'string' || !/^[a-z-]{1,20}$/.test(s.tone))) return bad('bad stroke tone')
+        if (s.width !== undefined && (!isNum(s.width) || s.width < 0.5 || s.width > 8)) return bad('bad stroke width')
+      }
+      if (total > FREEHAND_MAX_TOTAL_LEN) return bad('the freehand sketch runs too long in total')
+      if (o.labels !== undefined) {
+        if (!Array.isArray(o.labels) || o.labels.length > 8) return bad('freehand needs at most 8 labels')
+        for (const l of o.labels as Array<Record<string, unknown>>) {
+          if (!l || typeof l !== 'object') return bad('bad freehand label')
+          for (const key of Object.keys(l)) {
+            if (!['text', 'at', 'size'].includes(key)) return bad(`unknown freehand label field "${key}"`)
+          }
+          if (!isText(l.text)) return bad('bad freehand label text')
+          if (!Array.isArray(l.at) || l.at.length !== 2 || !isNum(l.at[0]) || !isNum(l.at[1])
+            || l.at[0] < 0 || l.at[0] > FREEHAND_W || l.at[1] < 0 || l.at[1] > FREEHAND_H) {
+            return bad('freehand label sits outside the sketch box')
+          }
+          if (l.size !== undefined && (!isNum(l.size) || l.size < 8 || l.size > 40)) return bad('bad label size')
+        }
+      }
+      break
+    }
     case 'circuit': {
       if (!Array.isArray(o.elements) || o.elements.length < 1 || o.elements.length > 40) {
         return bad('circuit needs 1-40 elements')
@@ -202,6 +378,28 @@ export function parseFigureSpec(raw: unknown): ParseResult {
         if (e.a[0] === e.b[0] && e.a[1] === e.b[1]) return bad('circuit element has zero length')
         if (e.label !== undefined && !isText(e.label)) return bad('bad element label')
       }
+      break
+    }
+    case 'flow': {
+      if (o.direction !== undefined && !['right', 'down'].includes(o.direction as string)) return bad('bad flow direction')
+      if (!Array.isArray(o.nodes) || !Array.isArray(o.edges)) return bad('flow needs parts and joins')
+      for (const n of o.nodes as Array<Record<string, unknown>>) {
+        if (!n || typeof n !== 'object' || Array.isArray(n)) return bad('bad flow part')
+        for (const key of Object.keys(n)) {
+          if (!['id', 'label', 'shape'].includes(key)) return bad(`unknown flow part field "${key}"`)
+        }
+        if (typeof n.id !== 'string' || !isText(n.label) || (n.label as string).length > 30) return bad('bad flow part')
+      }
+      for (const e of o.edges as Array<Record<string, unknown>>) {
+        if (!e || typeof e !== 'object' || Array.isArray(e)) return bad('bad flow join')
+        for (const key of Object.keys(e)) {
+          if (!['from', 'to', 'label'].includes(key)) return bad(`unknown flow join field "${key}"`)
+        }
+        if (typeof e.from !== 'string' || typeof e.to !== 'string') return bad('bad flow join')
+        if (e.label !== undefined && (!isText(e.label) || (e.label as string).length > 24)) return bad('bad flow join label')
+      }
+      const err = flowError(o as unknown as Extract<FigureSpec, { kind: 'flow' }>)
+      if (err) return bad(err)
       break
     }
     case 'fischer': {
