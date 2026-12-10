@@ -1304,7 +1304,19 @@ function Shell() {
       </AnimatePresence>
 
       <div className="flex min-w-0 flex-1 flex-col">
-      <TopBar onMenuClick={onMenuClick} />
+      {/* The top panel floats on the same insets as the sidebar panel
+          (Suyash, 2026-12-10): 12px off the window edges on wide
+          screens, 8px on phones. With the sidebar open at lg the left
+          inset comes from the sidebar shell's own float gap instead,
+          so the two panels sit exactly one gap (12px) apart and their
+          top edges align; the padding easing keeps the corner calm
+          while the sidebar glides. */}
+      <div
+        data-topbar-float=""
+        className={`flex-none px-2 pt-2 transition-[padding] duration-300 ease-out motion-reduce:transition-none sm:px-3 sm:pt-3 ${sidebarOpen ? 'lg:pl-0' : ''}`}
+      >
+        <TopBar onMenuClick={onMenuClick} />
+      </div>
 
       <main
         ref={scrollRef}
