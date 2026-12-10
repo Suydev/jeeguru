@@ -134,20 +134,42 @@
   "concept": "Total Probability Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "An unbiased coin is tossed. If the result is a head, a pair of unbiased dice is rolled and the number obtained by adding the numbers on the two faces is noted. If the result is a tail, a card from a well shuffled pack of eleven cards numbered $2, 3,4,.....12$ is picked and the number on the card is noted. What is the probability that the noted number is either $7$ or $8$?",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{11}{36}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2}{11}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{193}{792}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{11}{72}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $H$ and $T$ denote the events of getting a head and a tail on tossing the coin, respectively. Then,\n\n$P(H)=\\frac{1}{2},P(T)=\\frac{1}{2}$\n\nLet $E$ be the event that the noted number is either $7$ or $8$.\n\nWhen a head appears, a pair of unbiased dice is rolled. The sample space contains $6\\times6=36$ equally likely outcomes. The pairs yielding a sum of $7$ are $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$, and those yielding a sum of $8$ are $(2,6),(3,5),(4,4),(5,3),(6,2)$.\n\n$=6+5=11$\n\n$P(E\\mid H)=\\frac{11}{36}$\n\nWhen a tail appears, a card is drawn from a pack of $11$ cards numbered $2,3,\\ldots,12$. The favourable cards bearing numbers $7$ or $8$ are $2$ in total.\n\n$P(E\\mid T)=\\frac{2}{11}$\n\nBy the law of total probability,\n\n$P(E)=P(H)P(E\\mid H)+P(T)P(E\\mid T)$\n\n$P(E)=\\frac{1}{2}\\times\\frac{11}{36}+\\frac{1}{2}\\times\\frac{2}{11}=\\frac{11}{72}+\\frac{1}{11}=\\frac{121+72}{792}=\\frac{193}{792}$\n\nHence, the required probability is $\\frac{193}{792}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "86K6uFq3xhnsoU6T": {
   "id": "86K6uFq3xhnsoU6T",
@@ -613,20 +635,42 @@
   "concept": "Plane in Space",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A unit vector perpendicular to the plane determined by the points $P\\left( {1, - 1,2} \\right)Q\\left( {2,0, - 1} \\right)$ and $R\\left( {0,2,1} \\right)$ is ............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$-\\frac{{2\\hat{i} + \\hat{j} + \\hat{k}}}{{\\sqrt{6}}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{{-8\\hat{i} - 4\\hat{j} - 4\\hat{k}}}{{\\sqrt{6}}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{{2\\hat{i} + \\hat{j} + \\hat{k}}}{{4\\sqrt{6}}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{{-2\\hat{i} - 4\\hat{j} - 4\\hat{k}}}{{\\sqrt{6}}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "A vector perpendicular to the plane $PQR$ is $P\\rightarrow\\leftarrow R$, and so is its negative.\n\n$P\\rightarrow\\leftarrow Q$\n\n$P\\rightarrow\\leftarrow R$\n\nIts magnitude is $\\sqrt{64+16+16}=4\\sqrt{6}$, so a unit vector perpendicular to the plane is\n\n$\\frac{-8\\hat{i}-4\\hat{j}-4\\hat{k}}{4\\sqrt{}6}=-(\\frac{2\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{}6}),$\n\nthe other one being its negative $\\frac{2\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{}6}$.\n\nHence, a required unit vector is $-(\\frac{2\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{}6})$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "cRfsdCbNwwr2rb5P": {
   "id": "cRfsdCbNwwr2rb5P",
@@ -1490,20 +1534,42 @@
   "concept": "Tangent and Normal",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The curve $y = a{x^3} + b{x^2} + cx + 5$, touches the $x$-axis at $P(-2, 0)$ and cuts the $y$ axis at a point $Q$, where its gradient is $3$. Find $a, b, c$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$a = -\\frac{1}{2},\\ b = -\\frac{3}{4},\\ c = 3$"
+   },
+   {
+    "id": "B",
+    "text": "$a = \\frac{1}{2},\\ b = -\\frac{3}{4},\\ c = 3$"
+   },
+   {
+    "id": "C",
+    "text": "$a = -\\frac{1}{2},\\ b = \\frac{3}{4},\\ c = 3$"
+   },
+   {
+    "id": "D",
+    "text": "$a = -\\frac{1}{2},\\ b = -\\frac{3}{4},\\ c = -3$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "$y=ax^{3}+bx^{2}+cx+5,\\frac{dy}{dx}=3ax^{2}+2bx+c.$\n\nThe curve cuts the $y$-axis at $Q(0,5)$, where the gradient is $3$. So $(\\frac{dy}{dx})x=0=c=3$.\n\nThe curve touches the $x$-axis at $P(-2,0)$, so $P$ lies on the curve and the tangent there is horizontal:\n\n$y(-2)=0:-8a+4b-2c+5=0\\Rightarrow-8a+4b=1,$\n\n$y^{'}(-2)=0:12a-4b+c=0\\Rightarrow12a-4b=-3.$\n\nAdding, $4a=-2$, so $a=-\\frac{1}{2}$. Then $4b=1+8a=-3$, so $b=-\\frac{3}{4}$.\n\nHence, $a=-\\frac{1}{2}$, $b=-\\frac{3}{4}$ and $c=3$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "19hlgVJJaWFbOcEB": {
   "id": "19hlgVJJaWFbOcEB",
@@ -2129,22 +2195,45 @@
   "topic": "Tangent and Normal",
   "topicId": "tangent-and-normal",
   "concept": "Tangent and Normal",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $C$ be the curve ${y^3} - 3xy + 2 = 0$. If $H$ is the set of points on the curve $C$ where the tangent is horizontal and $V$ is the set of the point on the curve $C$ where the tangent is vertical then $H=$.............. and $V=$ .................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$H = \\phi$"
+   },
+   {
+    "id": "B",
+    "text": "$V = \\{(1, 1)\\}$"
+   },
+   {
+    "id": "C",
+    "text": "$H = \\{(1, 1)\\}$"
+   },
+   {
+    "id": "D",
+    "text": "$V = \\phi$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Differentiating $y^{3}-3xy+2=0$ with respect to $x$,\n\n$3y2\\frac{dy}{dx}-3y-3x\\frac{dy}{dx}=0\\Rightarrow\\frac{dy}{dx}=\\frac{y}{y^{2}-x}.$\n\nHorizontal tangent: $\\frac{dy}{dx}=0$, i.e. $y=0$. Putting $y=0$ in the equation of the curve gives $2=0$, which is impossible. So no point of $C$ has a horizontal tangent, and $H=\\phi$.\n\nVertical tangent: $\\frac{dx}{dy}=\\frac{y^{2}-x}{y}=0$, i.e. $x=y^{2}$ with $y\\ne0$. Substituting in the curve, $y^{3}-3y^{3}+2=0$, so $y^{3}=1$, giving $y=1$ and $x=1$. Thus the only such point is $(1,1)$.\n\nHence, $H=\\phi$ and $V=\\{(1,1)\\}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "NqvdGf3pyBRbDqbY": {
   "id": "NqvdGf3pyBRbDqbY",

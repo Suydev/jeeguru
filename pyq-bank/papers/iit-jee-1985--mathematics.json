@@ -1047,22 +1047,26 @@
   "topic": "Properties of Determinants",
   "topicId": "properties-of-determinants",
   "concept": "Properties of Determinants",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $\\left| {\\matrix{    a & {{a^2}} & {1 + {a^3}}  \\cr     b & {{b^2}} & {1 + {b^3}}  \\cr     c & {{c^2}} & {1 + {c^3}}  \\cr   } } \\right| = 0$ and the vectors \n<br>$\\overrightarrow A  = \\left( {1,a,{a^2}} \\right),\\,\\,\\overrightarrow B  = \\left( {1,b,{b^2}} \\right),\\,\\,\\overrightarrow C  = \\left( {1,c,{c^2}} \\right),$ are non-coplannar, then the product $abc=$ .......",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "-1",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": -1
   },
-  "solution": "",
+  "solution": "The given determinant can be split into the sum of two determinants:\n\n$\\mid$\n\nIn the first determinant, interchanging columns $C_{1}\\leftrightarrow C_{3}$ followed by $C_{2}\\leftrightarrow C_{3}$ gives:\n\n$\\mid$\n\nIn the second determinant, factoring out $a$, $b$, and $c$ from rows $R_{1}$, $R_{2}$, and $R_{3}$ respectively yields:\n\n$\\mid$\n\nSubstituting these into the given relation:\n\n$(1+abc)\\mid$\n\nSince the vectors $\\vec{A}=(1,a,a^{2})$, $\\vec{B}=(1,b,b^{2})$, and $\\vec{C}=(1,c,c^{2})$ are non-coplanar, their scalar triple product is non-zero:\n\n$[\\vec{A}\\vec{B}\\vec{C}]=\\mid$\n\nTherefore,\n\n$1+abc=0\\Longrightarrow abc=-1$\n\nHence, the product $abc=-1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "LvrXChYcO3IRstf0": {
   "id": "LvrXChYcO3IRstf0",
@@ -1572,22 +1576,26 @@
   "topic": "Centers of Triangle",
   "topicId": "centers-of-triangle",
   "concept": "Centers of Triangle",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The orthocentre of the triangle formed by the lines $x + y = 1,\\,2x + 3y = 6$ and $4x - y + 4 = 0$ lies in quadrant number .............",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "1",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 1
   },
-  "solution": "",
+  "solution": "Let $L_{1}:x+y=1$ (slope $-1$), $L_{2}:2x+3y=6$ (slope $-\\frac{2}{3}$) and $L_{3}:4x-y+4=0$ (slope $4$).\n\nThe vertex $P=L_{1}\\cap L_{2}$: from $x+y=1$ and $2x+3y=6$, $y=4$ and $x=-3$, so $P(-3,4)$. The vertex $Q=L_{2}\\cap L_{3}$: putting $y=4x+4$ in $2x+3y=6$ gives $14x=-6$, so $Q(-\\frac{3}{7},\\frac{16}{7})$.\n\nThe altitude through $P$ is perpendicular to $L_{3}$, so its slope is $-\\frac{1}{4}$:\n\n$y-4=-\\frac{1}{4}(x+3)\\Rightarrow x+4y-13=0.$\n\nThe altitude through $Q$ is perpendicular to $L_{1}$, so its slope is $1$:\n\n$y-\\frac{16}{7}=x+\\frac{3}{7}\\Rightarrow y=x+\\frac{19}{7}.$\n\nSolving, $x+4x+\\frac{76}{7}-13=0$, so $5x=\\frac{15}{7}$, $x=\\frac{3}{7}$ and $y=\\frac{22}{7}$. The orthocentre $(\\frac{3}{7},\\frac{22}{7})$ has both coordinates positive.\n\nHence, the orthocentre lies in the first quadrant.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "kuCcu43jHSsjSyX2": {
   "id": "kuCcu43jHSsjSyX2",

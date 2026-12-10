@@ -19,22 +19,45 @@
   "topic": "Permutation and Combination Based Problem",
   "topicId": "permutation-and-combination-based-problem",
   "concept": "Permutation and Combination Based Problem",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "Six boys and six girls sit in a row randomly. Find the probability that \n<br>(i) the six girls sit together \n<br>(ii) the boys and girls sit alternately.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "The probability that the six girls sit together is $\\frac{1}{132}$"
+   },
+   {
+    "id": "B",
+    "text": "The probability that the boys and girls sit alternately is $\\frac{1}{462}$"
+   },
+   {
+    "id": "C",
+    "text": "The probability that the six girls sit together is $\\frac{1}{462}$"
+   },
+   {
+    "id": "D",
+    "text": "The probability that the boys and girls sit alternately is $\\frac{1}{132}$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The total number of ways to arrange 6 boys and 6 girls in a row is\n\n$n(S)=12!$\n\n(i) Considering the 6 girls as a single group, there are $6+1=7$ units to be arranged in $7!$ ways. Within the group, the 6 girls can be arranged among themselves in $6!$ ways.\n\nThe number of favourable arrangements is\n\n$n(E_{1})=7!\\times6!$\n\nTherefore, the required probability is\n\n$P(E1)=\\frac{7!\\times6!}{12!}=\\frac{6!}{12\\times11\\times10\\times9\\times8}=\\frac{1}{132}$\n\n(ii) For the boys and girls to sit alternately, the arrangement must follow either the pattern $$ or $$.\n\nFor each pattern, the boys can occupy their positions in $6!$ ways and the girls in $6!$ ways. The total number of favourable arrangements is\n\n$n(E_{2})=2\\times6!\\times6!$\n\nTherefore, the required probability is\n\n$P(E2)=\\frac{2\\times6!\\times6!}{12!}=\\frac{2}{(126)}=\\frac{2}{924}=\\frac{1}{462}$\n\nHence, the required probabilities are (i) $\\frac{1}{132}$ and (ii) $\\frac{1}{462}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "IjyJeFkyNGgG3d2B": {
   "id": "IjyJeFkyNGgG3d2B",
@@ -422,22 +445,45 @@
   "topic": "AM, GM and HM",
   "topicId": "am-gm-and-hm",
   "concept": "AM, GM and HM",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "easy",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "The harmonic mean of two numbers is 4.Their arithmetic mean $A$ and the geometric mean $G$ satisfy the relation. $2A + {G^2} = 27$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "One of the two numbers is $3$"
+   },
+   {
+    "id": "B",
+    "text": "One of the two numbers is $6$"
+   },
+   {
+    "id": "C",
+    "text": "One of the two numbers is $9$"
+   },
+   {
+    "id": "D",
+    "text": "One of the two numbers is $18$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the two numbers be $a$ and $b$.\n\nThe arithmetic mean $A$, geometric mean $G$, and harmonic mean $H$ of two numbers satisfy\n\n$G^{2}=AH$\n\nGiven that $H=4$,\n\n$G^{2}=4A$\n\nThe given relation is\n\n$2A+G^{2}=27$\n\nSubstituting $G^{2}=4A$,\n\n$2A+4A=27\\Longrightarrow6A=27\\Longrightarrow A=\\frac{9}{2}$\n\nTherefore,\n\n$a+b=2A=9$\n\nand\n\n$ab=G^{2}=4A=18$\n\nThe numbers $a$ and $b$ are the roots of the quadratic equation\n\n$t^{2}-(a+b)t+ab=0$\n\n$t^{2}-9t+18=0$\n\n$(t-3)(t-6)=0$\n\n$t=3t=6$\n\nHence, the two numbers are 3 and 6.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "iuQ54c1dQsd3E1dE": {
   "id": "iuQ54c1dQsd3E1dE",
@@ -845,11 +891,30 @@
   "concept": "Methods of Differentiation",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "Find the derivative of  $f\\left( x \\right) = \\left\\{ {\\matrix{    {{{x - 1} \\over {2{x^2} - 7x + 5}}} & {when\\,\\,x \\ne 1}  \\cr     { - {1 \\over 3}} & {when\\,\\,x = 1}  \\cr   } } \\right.$\n<br>at $x=1$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$-\\frac{2}{9}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2}{9}$"
+   },
+   {
+    "id": "C",
+    "text": "$-\\frac{1}{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$-\\frac{9}{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -858,7 +923,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "l8joHjKLHexoYAjO": {
   "id": "l8joHjKLHexoYAjO",

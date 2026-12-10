@@ -453,22 +453,46 @@
   "topic": "Projection Rule",
   "topicId": "projection-rule",
   "concept": "Projection Rule",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A vertical tower $PQ$ stands at a point $P$. Points $A$ and $B$ are located to the South and East of $P$ respectively. $M$ is the mid point of $AB$. $PAM$ is an equilateral triangle; and $N$ is the foot of the perpendicular from $P$ and $AB$. Let $AN$$=20$ mrtres and the angle of elevation of the top of the tower at $N$ is ${\\tan ^{ - 1}}\\left( 2 \\right)$. Determine the height of the tower and the angles of elevation of the top of the tower at $A$ and $B$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "The height of the tower is $40\\sqrt{3}$ m"
+   },
+   {
+    "id": "B",
+    "text": "The angle of elevation of the top of the tower at $A$ is $60^{\\circ}$"
+   },
+   {
+    "id": "C",
+    "text": "The angle of elevation of the top of the tower at $B$ is $45^{\\circ}$"
+   },
+   {
+    "id": "D",
+    "text": "The angle of elevation of the top of the tower at $B$ is $60^{\\circ}$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B",
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $A$ is to the South and $B$ to the East of $P$, $\\angle APB=90^{\\circ}$. The mid-point $M$ of the hypotenuse $AB$ is equidistant from $A$, $B$ and $P$, so $PM=AM=MB$. As the triangle $PAM$ is equilateral, $\\angle PAB=60^{\\circ}$ and $\\angle PBA=30^{\\circ}$.\n\n$N$ is the foot of the perpendicular from $P$ to $AB$. In the right-angled triangle $PNA$,\n\n$AN=PA\\cos60^{\\circ}\\Rightarrow PA=\\frac{20}{1/2}=40,PN=PA\\sin60^{\\circ}=20\\sqrt{3}$\n\nThe angle of elevation of the top $Q$ at $N$ is $\\tan-^{1}2$, so the height of the tower is\n\n$PQ=2PN=40\\sqrt{3}$\n\nIn the right-angled triangle $APB$, $PB=PA\\tan60^{\\circ}=40\\sqrt{3}$ m.\n\nAt $A$: $\\tan\\angle PAQ=\\frac{PQ}{PA}=\\frac{40\\sqrt{3}}{40}=\\sqrt{3}$, so the angle of elevation is $60^{\\circ}$.\n\nAt $B$: $\\tan\\angle PBQ=\\frac{PQ}{PB}=\\frac{40\\sqrt{3}}{40\\sqrt{}3}=1$, so the angle of elevation is $45^{\\circ}$.\n\nHence, the height of the tower is $40\\sqrt{3}$ m, and the angles of elevation of its top at $A$ and $B$ are $60^{\\circ}$ and $45^{\\circ}$ respectively.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "5HyNDuzft96yCaGz": {
   "id": "5HyNDuzft96yCaGz",
@@ -1105,22 +1129,26 @@
   "topic": "Differentiation of Composite Function",
   "topicId": "differentiation-of-composite-function",
   "concept": "Differentiation of Composite Function",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $f\\left( x \\right) = \\left| {x - 2} \\right|$ and $g\\left( x \\right) = f\\left[ {f\\left( x \\right)} \\right]$, then $g'\\left( x \\right) = ...............$ for $x > 20$",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "1",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 1
   },
-  "solution": "",
+  "solution": "For $x>20$, $x-2>0$, so $f(x)=x-2$. Then $f(x)-2=x-4>0$, so\n\n$g(x)=f(f(x))=|(x-2)-2|=x-4(x>20).$\n\nHence, $g^{'}(x)=1$ for $x>20$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "IhyGb2B6pZPsLQ92": {
   "id": "IhyGb2B6pZPsLQ92",
@@ -1198,19 +1226,41 @@
   "concept": "Locus",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A line cuts the $x$-axis at $A (7, 0)$ and the $y$-axis at $B (0, -5)$. A variable line $PQ$ is drawn perpendicular to $AB$ cutting the $x$ axis in $P$ and they $Y$-axis in $Q$. If $AQ$ and $BP$ intersect at $R$, find the locus of R. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2}+y^{2}-7x+5y=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2}+y^{2}+7x+5y=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}+y^{2}-7x-5y=0$"
+   },
+   {
+    "id": "D",
+    "text": "$7x+5y=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The slope of $AB$ is $\\frac{-5-0}{0-7}=\\frac{5}{7}$, so $PQ$, being perpendicular to $AB$, has slope $-\\frac{7}{5}$. Let $PQ$ be $7x+5y=k$. Then $P=(\\frac{k}{7},0)$ and $Q=(0,\\frac{k}{5})$.\n\n$AQ$ joins $(7,0)$ and $(0,\\frac{k}{5})$, so it is $\\frac{x}{7}+\\frac{5y}{k}=1$, which gives $\\frac{1}{k}=\\frac{7-x}{35y}$.\n\n$BP$ joins $(0,-5)$ and $(\\frac{k}{7},0)$, so it is $\\frac{7x}{k}-\\frac{y}{5}=1$, which gives $\\frac{1}{k}=\\frac{5+y}{35x}$.\n\nAt $R$ both hold. Eliminating $k$,\n\n$\\frac{7-x}{y}=\\frac{5+y}{x}\\Rightarrow7x-x^{2}=5y+y^{2}\\Rightarrow x^{2}+y^{2}-7x+5y=0.$\n\nThis is the circle on $AB$ as diameter. (In triangle $ABQ$, $QP\u27c2AB$ and $AP\u27c2BQ$, so $P$ is its orthocentre, $BP\u27c2AQ$ and $\\angle ARB=90^{\\circ}$.)\n\nHence, the locus of $R$ is $x^{2}+y^{2}-7x+5y=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

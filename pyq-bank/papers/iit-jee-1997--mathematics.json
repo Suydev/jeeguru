@@ -230,22 +230,26 @@
   "topic": "Parametric Form of a Circle",
   "topicId": "parametric-form-of-a-circle",
   "concept": "Parametric Form of a Circle",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "For each natural number k, let ${C_k}$ denote the circle with radius $k$ centimetres and centre at the origin. On the circle ${C_k}$, a-particle moves k centimetres in the counter-clockwise direction. After completing its motion on ${C_k}$, the particle moves to ${C_{k + 1}}$ in the radial direction. The motion of the patticle continues in the manner. The particle starts at (1, 0). If the particle crosses the positive direction of the x-axis for the first time on the circle ${C_n}$ then n = ..............",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "7",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 7
   },
-  "solution": "",
+  "solution": "On $C_{k}$ the particle moves along an arc of length k on a circle of radius k, so the angle it describes at the origin is $\\frac{k}{k}=1$ radian. The radial moves from $C_{k}$ to $Ck+1$ do not change this angle.\n\nThe particle starts at $(1,0)$, on the positive x-axis. After completing its motion on $C_{1},C_{2},\\ldots,C_{m}$, it has turned through m radians counter-clockwise. It crosses the positive x-axis for the first time when the total angle passes $2\\pi\\approx6.28$ radians.\n\nAfter $C_{6}$ the angle is 6 radians, which is less than $2\\pi$. During the motion on $C_{7}$ the angle increases from 6 to 7 radians and passes $2\\pi$, so the first crossing occurs on $C_{7}$.\n\nHence, $n=7$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "rVaDYAUUq3KbBudC": {
   "id": "rVaDYAUUq3KbBudC",
@@ -269,20 +273,42 @@
   "concept": "Chord of Contact",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The chords of contact of the pair of tangents drawn from each point on the line 2x + y = 4 to circle ${x^2} + {y^2} = 1$ pass through the point........................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(\\frac{1}{4},\\frac{1}{2})$"
+   },
+   {
+    "id": "B",
+    "text": "$(\\frac{1}{2},\\frac{1}{4})$"
+   },
+   {
+    "id": "C",
+    "text": "$(0,0)$"
+   },
+   {
+    "id": "D",
+    "text": "$(0,1)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Any point on $2x+y=4$ is $(h,4-2h)$. The distance of this line from the origin is $\\frac{4}{\\sqrt{}5}>1$, so every such point lies outside the circle $x^{2}+y^{2}=1$ and has a chord of contact.\n\nThe chord of contact of $(h,4-2h)$ with respect to $x^{2}+y^{2}=1$ is\n\n$hx+(4-2h)y=1\\Rightarrow(4y-1)+h(x-2y)=0$\n\nFor every h this line passes through the intersection of $4y-1=0$ and $x-2y=0$, i.e. $y=\\frac{1}{4}$, $x=\\frac{1}{2}$.\n\nHence, the chords of contact pass through the point $(\\frac{1}{2},\\frac{1}{4})$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "YmsHHEIjqIa9YdYR": {
   "id": "YmsHHEIjqIa9YdYR",
@@ -400,22 +426,26 @@
   "topic": "Properties of Definite Integration",
   "topicId": "properties-of-definite-integration",
   "concept": "Properties of Definite Integration",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The value of $\\int_1^{{e^{37}}} {{{\\pi \\sin \\left( {\\pi In\\,x} \\right)} \\over x}\\,dx}$ is ...............",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "2",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 2
   },
-  "solution": "",
+  "solution": "Put $\\ln x=t$, so that $\\frac{dx}{x}=dt$. When $x=1$, $t=0$; when $x=e^{37}$, $t=37$. Then\n\n$\\int_{1}^{e37}\\frac{\\pi\\sin(\\pi\\ln x)}{x}dx=\\int_{0}^{37}\\pi\\sin\\pi tdt=[-\\cos\\pi t]_{0}^{37}=-\\cos37\\pi+\\cos0=1+1.$\n\nHence, the required value is $2$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "kfAfOEDXTHi89lt4": {
   "id": "kfAfOEDXTHi89lt4",
@@ -552,22 +582,26 @@
   "topic": "Algebra and Modulus of Vectors",
   "topicId": "algebra-and-modulus-of-vectors",
   "concept": "Algebra and Modulus of Vectors",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $OA=a,$ $OB=10a+2b$ and $OC=b$ where $O,A$ and $C$ are non-collinear points. Let $p$ denote the area of the quadrilateral $OABC,$ and let $q$ denote the area of the parallelogram with $OA$ and $OC$ as adjacent sides. If $p=kq,$ then $k=$.........",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "6",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 6
   },
-  "solution": "",
+  "solution": "Take O as the origin, so that the position vectors of A, B, C are $a\u20d7$, $10a\u20d7+2\\vec{b}$ and $\\vec{b}$. Since O, A, C are non-collinear, $a\u20d7\\times\\vec{b}\\ne\\vec{0}$.\n\nThe area of a quadrilateral is half the magnitude of the cross product of its diagonals. The diagonals of OABC are\n\n$O\\rightarrow\\leftarrow B$\n\n$O\\rightarrow\\leftarrow B$\n\nso $p=\\frac{1}{2}\\cdot12|a\u20d7\\times\\vec{b}|=6|a\u20d7\\times\\vec{b}|$.\n\nThe parallelogram with OA and OC as adjacent sides has area $q=|a\u20d7\\times\\vec{b}|$. Thus $p=6q$.\n\nHence, $k=6$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "9y17DMKOefFojmeU": {
   "id": "9y17DMKOefFojmeU",

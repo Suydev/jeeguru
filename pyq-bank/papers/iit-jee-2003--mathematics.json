@@ -21,20 +21,42 @@
   "concept": "Conditional Probability and Multiplication Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "For a student to qualify, he must pass at least two out of three exams. The probability that he will pass the $1^{st}$ exam is $p.$ If he fails in one of the exams then the probability of his passing in the next exam is ${p \\over 2}$ otherwise it remains the same. Find the probability that he will qualify. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$2p^{2}-p^{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$p^{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$p^{2}+\\frac{p^{2}(1-p)}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$2p^{2}+p^{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $E_{1}$, $E_{2}$, $E_{3}$ be the events of passing the first, second and third exams. Each exam is passed with probability $p$, except an exam that follows a failed one, which is passed with probability $\\frac{p}{2}$.\n\nHe qualifies in three mutually exclusive ways: passing the first two exams (the third does not matter), pass-fail-pass, or fail-pass-pass.\n\n$P(E_{1}\\cap E_{2})=p\\cdot p=p^{2}$\n\n$P(E_{1}\\cap E\u2013_{2}$\n\nIn fail-pass-pass, the second exam follows a failure (probability $\\frac{p}{2}$) and the third follows a pass (probability $p$):\n\n$P(E\u2013_{1}$\n\nAdding the three cases,\n\n$P=p^{2}+\\frac{p^{2}(1-p)}{2}+\\frac{p^{2}(1-p)}{2}=p^{2}+p^{2}(1-p)=2p^{2}-p^{3}$\n\nHence, the answer is $2p^{2}-p^{3}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "IdPfLw5Mya9cwg0U": {
   "id": "IdPfLw5Mya9cwg0U",
@@ -285,22 +307,45 @@
   "topic": "Plane in Space",
   "topicId": "plane-in-space",
   "concept": "Plane in Space",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "(i) Find the equation of the plane passing through the points $(2, 1, 0), (5, 0, 1)$ and $(4, 1, 1).$ \n<br>(ii) If $P$ is the point $(2, 1, 6)$ then find the point $Q$ such that $PQ$ is perpendicular to the plane in (i) and the mid point of $PQ$ lies on it. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "The plane is $x+y-2z=3$"
+   },
+   {
+    "id": "B",
+    "text": "$Q$ is the point $(6, 5, -2)$"
+   },
+   {
+    "id": "C",
+    "text": "The plane is $x+y+2z=3$"
+   },
+   {
+    "id": "D",
+    "text": "$Q$ is the point $(6, 5, 2)$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "(i) Let the points be $A(2,1,0)$, $B(5,0,1)$ and $C(4,1,1)$. Then $A\\rightarrow\\leftarrow B$ and $A\\rightarrow\\leftarrow C$. A normal to the plane is\n\n$A\\rightarrow\\leftarrow B$\n\nSo the normal has direction ratios $1,1,-2$, and the plane through $(2,1,0)$ is\n\n$(x-2)+(y-1)-2z=0\\Rightarrow x+y-2z=3.$\n\nCheck: $(5,0,1)$ gives $5-2=3$ and $(4,1,1)$ gives $4+1-2=3$.\n\n(ii) $PQ$ is perpendicular to the plane and is bisected by it, so $Q$ is the image of $P(2,1,6)$ in the plane. The image of $(x_{1},y_{1},z_{1})$ in $ax+by+cz+d=0$ is given by\n\n$\\frac{x-x_{1}}{a}=\\frac{y-y_{1}}{b}=\\frac{z-z_{1}}{c}=\\frac{-2(ax_{1}+by_{1}+cz_{1}+d)}{a^{2}+b^{2}+c^{2}}.$\n\nHere $a=1$, $b=1$, $c=-2$, $d=-3$ and $ax_{1}+by_{1}+cz_{1}+d=2+1-12-3=-12$, so\n\n$\\frac{x-2}{1}=\\frac{y-1}{1}=\\frac{z-6}{-2}=\\frac{-2(-12)}{6}=4.$\n\nThis gives $x=6$, $y=5$, $z=-2$. The mid-point $(4,3,2)$ of $PQ$ satisfies $4+3-4=3$, so it lies on the plane.\n\nHence, the plane is $x+y-2z=3$ and $Q$ is the point $(6,5,-2)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "4xkEM1fnCBKiwhHB": {
   "id": "4xkEM1fnCBKiwhHB",
@@ -381,22 +426,26 @@
   "topic": "Normal to Parabola",
   "topicId": "normal-to-parabola",
   "concept": "Normal to Parabola",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Normals are drawn from the point $P$ with slopes ${m_1}$, ${m_2}$, ${m_3}$ to the parabola ${y^2} = 4x$. If locus of $P$ with ${m_1}$ ${m_2}$$= \\alpha$ is a part of the parabola itself then find $\\alpha$.",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "2",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 2
   },
-  "solution": "",
+  "solution": "The normal to $y^{2}=4x$ with slope $m$ is $y=mx-2m-m^{3}$. If it passes through $P(h,k)$,\n\n$m^{3}+(2-h)m+k=0$\n\nIts roots $m_{1},m_{2},m_{3}$ satisfy $m_{1}m_{2}m_{3}=-k$. Given $m_{1}m_{2}=\\alpha$, so $m_{3}=-\\frac{k}{\\alpha}$. Since $m_{3}$ is a root,\n\n$-\\frac{k^{3}}{\\alpha^{3}}-(2-h)\\frac{k}{\\alpha}+k=0$\n\nFor $k\\ne0$, multiplying by $-\\frac{\\alpha^{3}}{k}$,\n\n$k^{2}+(2-h)\\alpha^{2}-\\alpha^{3}=0\\Rightarrow k^{2}=\\alpha^{2}h+\\alpha^{3}-2\\alpha^{2}$\n\nSo the locus of $P$ is $y^{2}=\\alpha^{2}x+\\alpha^{2}(\\alpha-2)$. This is (a part of) the parabola $y^{2}=4x$ itself if\n\n$\\alpha^{2}=4\\alpha^{2}(\\alpha-2)=0$\n\nwhich together give $\\alpha=2$.\n\nHence, the required value is $\\alpha=2$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "WMeCfkPqoIoy6G74": {
   "id": "WMeCfkPqoIoy6G74",

@@ -494,20 +494,42 @@
   "concept": "Newton-Lebnitz Rule of Differentiation",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $y\\left( x \\right) = \\int\\limits_{{x^2}/16}^{{x^2}} {{{\\cos x\\cos \\sqrt \\theta  } \\over {1 + {{\\sin }^2}\\sqrt \\theta  }}d\\theta ,}$ then find ${{dy} \\over {dx}}$ at $x = \\pi$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$0$"
+   },
+   {
+    "id": "B",
+    "text": "$-2\\pi$"
+   },
+   {
+    "id": "C",
+    "text": "$2\\pi$"
+   },
+   {
+    "id": "D",
+    "text": "$\\pi$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $\\cos x$ does not depend on $\\theta$, it comes out of the integral:\n\n$y(x)=\\cos x\\pi_{2}\\int/x16^{2}\\frac{\\cos\\sqrt{\\theta}}{1+\\sin2\\sqrt{}\\theta}d\\theta$\n\nBy the product rule and the Leibniz rule (with $\\sqrt{x^{2}}=x$ for $x>0$),\n\n$\\frac{dy}{dx}=-\\sin x\\pi_{2}\\int/x16^{2}\\frac{\\cos\\sqrt{\\theta}}{1+\\sin2\\sqrt{}\\theta}d\\theta+\\cos x\\cdot\\frac{\\cos x}{1+\\sin2x}\\cdot2x$\n\nAt $x=\\pi$, $\\sin\\pi=0$ removes the first term, and $\\cos\\pi=-1$:\n\n$\\frac{dy}{dx}\\mid$\n\nHence, the answer is $2\\pi$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "vaT8eQduNCSdgoQh": {
   "id": "vaT8eQduNCSdgoQh",

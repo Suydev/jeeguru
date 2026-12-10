@@ -240,22 +240,26 @@
   "topic": "Relation Between Roots and Coefficients",
   "topicId": "relation-between-roots-and-coefficients",
   "concept": "Relation Between Roots and Coefficients",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If the product of the roots of the equation $\\,{x^2} - 3\\,k\\,x + 2\\,{e^{2lnk}} - 1 = 0\\,\\,\\,\\,is\\,7$, then the roots are real for k = .................................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "2",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 2
   },
-  "solution": "",
+  "solution": "Given equation is\n\n$x^{2}-3kx+2e^{2\\ln k}-1=0$\n\nFor $\\ln k$ to be defined, $k>0$.\n\nUsing $e2\\ln k=e\\ln(k^{2})=k2$, the equation becomes\n\n$x^{2}-3kx+(2k^{2}-1)=0$\n\nThe product of the roots is 7, so\n\n$2k^{2}-1=7\\Rightarrow k^{2}=4$\n\nSince $k>0$, $k=2$.\n\nThe discriminant of the equation is\n\n$D=(-3k)^{2}-4(1)(2k^{2}-1)=k^{2}+4$\n\nFor $k=2$, $D=4+4=8>0$, confirming that the roots are real.\n\nHence, the required value is 2.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ButIKHVoEsa0FCA1": {
   "id": "ButIKHVoEsa0FCA1",
@@ -1382,20 +1386,42 @@
   "concept": "Properties of Inverse Trigonometric Functions",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The numerical value of $\\tan \\left\\{ {2{{\\tan }^{ - 1}}\\left( {{1 \\over 5}} \\right) - {\\pi  \\over 4}} \\right\\}$  is equal to __________",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$-\\frac{7}{17}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{7}{17}$"
+   },
+   {
+    "id": "C",
+    "text": "$-\\frac{7}{12}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{5}{12}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $\\theta=\\tan-^{1}\\frac{1}{5}$. Then\n\n$\\tan2\\theta=\\frac{2\\tan\\theta}{1-\\tan2\\theta}=\\frac{\\frac{2}{5}}{1-251}=\\frac{2}{5}\\cdot\\frac{25}{24}=\\frac{5}{12}$\n\nTherefore\n\n$\\tan(2\\theta-\\frac{\\pi}{4})=\\frac{\\tan2\\theta-1}{1+\\tan2\\theta}=\\frac{\\frac{5}{12}-1}{1+125}=\\frac{-\\frac{7}{12}}{1712}=-\\frac{7}{17}$\n\nHence, the required value is $-\\frac{7}{17}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "bMHxNbfwobC906VK": {
   "id": "bMHxNbfwobC906VK",
@@ -1538,20 +1564,42 @@
   "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "$A, B, C$ and $D,$ are four points in a plane with position vectors $a, b, c$ and $d$ respectively such that $\\left( {\\overrightarrow a  - \\overrightarrow d } \\right)\\left( {\\overrightarrow b  - \\overrightarrow c } \\right) = \\left( {\\overrightarrow b  - \\overrightarrow d } \\right)\\left( {\\overrightarrow c  - \\overrightarrow a } \\right) = 0$\n<p>The point $D,$ then, is the ................ of the triangle $ABC.$</p>",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "centroid"
+   },
+   {
+    "id": "B",
+    "text": "circumcentre"
+   },
+   {
+    "id": "C",
+    "text": "orthocentre"
+   },
+   {
+    "id": "D",
+    "text": "incentre"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The given conditions are the dot products\n\n$(a\u20d7-\\vec{d})\\cdot(\\vec{b}-c\u20d7)=0,(\\vec{b}-\\vec{d})\\cdot(c\u20d7-a\u20d7)=0.$\n\nHere $a\u20d7-\\vec{d}=D\\rightarrow\\leftarrow A$, $\\vec{b}-c\u20d7=C\\rightarrow\\leftarrow B$, $\\vec{b}-\\vec{d}=D\\rightarrow\\leftarrow B$ and $c\u20d7-a\u20d7=A\\rightarrow\\leftarrow C$. So the first condition says $DA\u27c2BC$ and the second says $DB\u27c2CA$.\n\nThus $D$ lies on the perpendicular from $A$ to $BC$ and on the perpendicular from $B$ to $CA$, i.e. on two altitudes of triangle $ABC$. The altitudes meet at the orthocentre.\n\nHence, $D$ is the orthocentre of triangle $ABC$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "F9LxZMeBVyMLaVhk": {
   "id": "F9LxZMeBVyMLaVhk",

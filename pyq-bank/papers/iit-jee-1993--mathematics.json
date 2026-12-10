@@ -186,22 +186,45 @@
   "topic": "Applications of Complex Numbers in Coordinate Geometry",
   "topicId": "applications-of-complex-numbers-in-coordinate-geometry",
   "concept": "Applications of Complex Numbers in Coordinate Geometry",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "$ABCD$ is a rhombus. Its diagonals $AC$ and $BD$ intersect at the point $M$ and satisfy $BD$ = 2$ AC$. If the points $D$ and $M$ represent the complex numbers $1 + i$ and $2 - i$ respectively, then A represents the comp[lex number ..........or..........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$3-\\frac{i}{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$1-\\frac{3}{2}i$"
+   },
+   {
+    "id": "C",
+    "text": "$3+\\frac{i}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$1+\\frac{3}{2}i$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The diagonals of a rhombus bisect each other at right angles. So M is the midpoint of both AC and BD, and $MA\u27c2MD$. Also $BD=2AC$ gives $2MD=2(2MA)$, i.e. $MA=\\frac{1}{2}MD$.\n\n$D-M=(1+i)-(2-i)=-1+2i$\n\nThe vector MA is obtained by rotating the vector MD through $\\pm\\frac{\\pi}{2}$ and halving its length:\n\n$A-M=\\pm\\frac{i}{2}(D-M)=\\pm\\frac{i}{2}(-1+2i)=\\pm(-1-\\frac{i}{2})$\n\nTherefore\n\n$A=(2-i)-1-\\frac{i}{2}=1-\\frac{3}{2}iA=(2-i)+1+\\frac{i}{2}=3-\\frac{i}{2}$\n\nHence, A represents the complex number $3-\\frac{i}{2}$ or $1-\\frac{3}{2}i$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "fw5ejgFZ1MSjvolo": {
   "id": "fw5ejgFZ1MSjvolo",

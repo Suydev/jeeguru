@@ -171,20 +171,42 @@
   "concept": "Integration by Substitution",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "For any natural number $m$, evaluate\n<br>$\\int {\\left( {{x^{3m}} + {x^{2m}} + {x^m}} \\right){{\\left( {2{x^{2m}} + 3{x^m} + 6} \\right)}^{l/m}}dx,x > 0.}$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{6(m+1)}\\left(2x^{3m}+3x^{2m}+6x^{m}\\right)^{\\frac{m+1}{m}}+C$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{6m}\\left(2x^{3m}+3x^{2m}+6x^{m}\\right)^{\\frac{m+1}{m}}+C$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{6(m+1)}\\left(2x^{3m}+3x^{2m}+6x^{m}\\right)^{\\frac{1}{m}}+C$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{6}\\left(2x^{3m}+3x^{2m}+6x^{m}\\right)^{\\frac{m+1}{m}}+C$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "For $x>0$, $x=(x^{m})^{1/m}$, so\n\n$(x^{3m}+x^{2m}+x^{m})(2x^{2m}+3x^{m}+6)^{1/m}=(x^{3m-1}+x^{2m-1}+x^{m-1})\\cdot x(2x^{2m}+3x^{m}+6)^{1/m}$\n\n$=(x^{3m-1}+x^{2m-1}+x^{m-1})(2x^{3m}+3x^{2m}+6x^{m})^{1/m}.$\n\nPut $2x^{3m}+3x^{2m}+6x^{m}=t$. Then\n\n$dt=(6mx^{3m-1}+6mx^{2m-1}+6mx^{m-1})dx=6m(x^{3m-1}+x^{2m-1}+x^{m-1})dx.$\n\nSo the integral is\n\n$I=\\frac{1}{6m}\\int t1/mdt=\\frac{1}{6m}\\cdot\\frac{t\\frac{1}{m}+1}{m1+1}+C=\\frac{1}{6(m+1)}t\\frac{m+1}{m}+C.$\n\nHence, $I=\\frac{1}{6}\\cdot\\frac{(2x^{3m}+3x^{2m}+6x^{m})\\frac{m+1}{m}}{m+1}+C$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "naq5HRCgevFeVdMs": {
   "id": "naq5HRCgevFeVdMs",
@@ -430,22 +452,26 @@
   "topic": "Various Forms of Straight Line",
   "topicId": "various-forms-of-straight-line",
   "concept": "Various Forms of Straight Line",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A straight line $L$ with negative slope passes through the point $(8, 2)$ and cuts the positive coordinate axes at points $P$ and $Q$. Find the absolute minimum value of $OP + OQ,$ as $L$ varies, where $O$ is the origin.",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "18",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 18
   },
-  "solution": "",
+  "solution": "Let the slope of $L$ be $-t$, where $t>0$. Then $L$ is $y-2=-t(x-8)$.\n\nPutting $y=0$ gives $x=8+\\frac{2}{t}$, so $OP=8+\\frac{2}{t}$. Putting $x=0$ gives $y=2+8t$, so $OQ=2+8t$. Both intercepts are positive. Thus\n\n$OP+OQ=10+8t+\\frac{2}{t}.$\n\nBy the A.M.-G.M. inequality,\n\n$8t+\\frac{2}{t}\\ge2\\sqrt{8t\\cdot}\\frac{2}{t}=8,$\n\nwith equality when $8t=\\frac{2}{t}$, that is, $t=\\frac{1}{2}$.\n\nSo $OP+OQ\\ge18$, and the value $18$ is attained by the line of slope $-\\frac{1}{2}$, namely $x+2y=12$, for which $OP=12$ and $OQ=6$.\n\nHence, the absolute minimum value of $OP+OQ$ is $18$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "MmaJoN8oaZpto9qm": {
   "id": "MmaJoN8oaZpto9qm",

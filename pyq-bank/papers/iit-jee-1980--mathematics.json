@@ -841,20 +841,42 @@
   "concept": "Area of Triangle",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "$ABC$ is a triangle, $P$ is a point on $AB$, and $Q$ is point on $AC$ such that $\\angle AQP = \\angle ABC$. Complete the relation  ${{area\\,\\,of\\,\\,\\Delta APQ} \\over {area\\,\\,of\\,\\,\\Delta ABC}} = {{\\left( {...} \\right)} \\over {A{C^2}}}$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$AP^{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$AQ^{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$AB^{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$QP^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "In the triangles $AQP$ and $ABC$, the angle $A$ is common and $\\angle AQP=\\angle ABC$. Hence the triangles are similar, with $A$, $Q$, $P$ corresponding to $A$, $B$, $C$ respectively, so that\n\n$\\frac{AQ}{AB}=\\frac{QP}{BC}=\\frac{AP}{AC}$\n\nThe ratio of the areas of two similar triangles equals the square of the ratio of corresponding sides. Taking the corresponding sides $AP$ and $AC$,\n\n$\\frac{\\Delta APQ}{\\Delta ABC}=\\frac{AP^{2}}{AC^{2}}$\n\nHence, the missing term is $AP^{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1sCztTgS52bwHiTR": {
   "id": "1sCztTgS52bwHiTR",
@@ -1260,22 +1282,45 @@
   "topic": "Various Forms of Straight Line",
   "topicId": "various-forms-of-straight-line",
   "concept": "Various Forms of Straight Line",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A straight line $L$ is perpendicular to the line $5x - y = 1.$ The area of the triangle formed by the line $L$ and the coordinate axes is $5$. Find the equation of the Line $L$.  ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x + 5y - 5\\sqrt{2} = 0$"
+   },
+   {
+    "id": "B",
+    "text": "$x + 5y + 5\\sqrt{2} = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$5x - y = 1$"
+   },
+   {
+    "id": "D",
+    "text": "$x + 5y = 0$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The slope of $5x-y=1$ is $5$, so the perpendicular line $L$ has slope $-\\frac{1}{5}$ and can be written as $x+5y=k$, $k\\ne0$.\n\nIts intercepts on the axes are $k$ on the $x$-axis and $\\frac{k}{5}$ on the $y$-axis. The area of the triangle formed with the axes is\n\n$\\frac{1}{2}|k|\\cdot\\mid$\n\nHence, the line $L$ is $x+5y-5\\sqrt{2}=0$ or $x+5y+5\\sqrt{2}=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "Til57z3vWzuGGXJI": {
   "id": "Til57z3vWzuGGXJI",

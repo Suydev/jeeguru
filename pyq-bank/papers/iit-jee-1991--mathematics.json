@@ -134,20 +134,42 @@
   "concept": "Binomial Distribution",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If the mean and the variance of binomial variate $X$ are $2$ and $1$ respectively, then the probability that $X$ takes a value greater than one is equal to ...............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{5}{16}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{11}{16}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{16}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{2}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "For a binomial variate $X\\sim B(n,p)$, the mean and variance are given by\n\n$=np=2$\n\n$=npq=1$\n\nwhere $q=1-p$.\n\nDividing the variance by the mean gives\n\n$q=\\frac{npq}{np}=\\frac{1}{2}$\n\n$\\therefore p=1-q=\\frac{1}{2}$\n\nSubstituting $p=\\frac{1}{2}$ into $np=2$,\n\n$n=4$\n\nThe probability mass function of $X$ is\n\n$P(X=k)=(_{k}^{4})(\\frac{1}{2})^{k}(\\frac{1}{2})^{4-k}=(_{k}^{4})(\\frac{1}{2})^{4}$\n\nThe probability that $X$ takes a value greater than one is\n\n$P(X>1)=1-P(X\\le1)=1-[P(X=0)+P(X=1)]$\n\n$P(X>1)=1-[(_{0}^{4})(\\frac{1}{2})^{4}+(_{1}^{4})(\\frac{1}{2})^{4}]=1-(\\frac{1+4}{16})=\\frac{11}{16}$\n\nHence, the required probability is $\\frac{11}{16}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "8Yvc4MVHNUtxsupa": {
   "id": "8Yvc4MVHNUtxsupa",
@@ -223,22 +245,26 @@
   "topic": "Family of Circle",
   "topicId": "family-of-circle",
   "concept": "Family of Circle",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If a circle passes through the points of intersection of the coordinate axes with the lines $\\lambda \\,x - y + 1 = 0$ and x - 2y + 3 = 0, then the value of $\\lambda$ = .........",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "2",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 2
   },
-  "solution": "",
+  "solution": "The line $\\lambda x-y+1=0$ meets the axes at $(-\\frac{1}{\\lambda},0)$ and $(0,1)$; the line $x-2y+3=0$ meets them at $(-3,0)$ and $(0,\\frac{3}{2})$.\n\nLet the circle be $x^{2}+y^{2}+2gx+2fy+c=0$. Its points on the x-axis are given by $x^{2}+2gx+c=0$, so the product of their abscissae is $c$. Similarly, the product of the ordinates of its points on the y-axis is $c$. The circle passes through the four points above, so\n\n$(-\\frac{1}{\\lambda})(-3)=(1)(\\frac{3}{2})\\Rightarrow\\frac{3}{\\lambda}=\\frac{3}{2}\\Rightarrow\\lambda=2$\n\nHence, $\\lambda=2$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "3RL0A91NxyXnQxQq": {
   "id": "3RL0A91NxyXnQxQq",
@@ -588,11 +614,30 @@
   "concept": "Properties of Definite Integration",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Evaluate $\\,\\int\\limits_0^\\pi  {{{x\\,\\sin \\,2x\\,\\sin \\left( {{\\pi  \\over 2}\\cos x} \\right)} \\over {2x - \\pi }}dx}$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{8}{\\pi^{2}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{4}{\\pi^{2}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{2}{\\pi}$"
+   },
+   {
+    "id": "D",
+    "text": "$0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -601,7 +646,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "u4IV3TYpSZlkmxqg": {
   "id": "u4IV3TYpSZlkmxqg",
@@ -625,20 +673,42 @@
   "concept": "Reduction Formula",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The value of \n<br>$\\sin {\\pi  \\over {14}}\\sin {{3\\pi } \\over {14}}\\sin {{5\\pi } \\over {14}}\\sin {{7\\pi } \\over {14}}\\sin {{9\\pi } \\over {14}}\\sin {{11\\pi } \\over {14}}\\sin {{13\\pi } \\over {14}}$ is equal to ______.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{8}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{64}$"
+   },
+   {
+    "id": "C",
+    "text": "$-\\frac{1}{8}$"
+   },
+   {
+    "id": "D",
+    "text": "$1$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $\\sin\\frac{7\\pi}{14}=\\sin\\frac{\\pi}{2}=1$ and $\\sin(\\pi-\\theta)=\\sin\\theta$,\n\n$\\sin\\frac{13\\pi}{14}=\\sin\\frac{\\pi}{14},\\sin\\frac{11\\pi}{14}=\\sin\\frac{3\\pi}{14},\\sin\\frac{9\\pi}{14}=\\sin\\frac{5\\pi}{14}.$\n\nSo the product is $P^{2}$, where $P=\\sin\\frac{\\pi}{14}\\sin\\frac{3\\pi}{14}\\sin\\frac{5\\pi}{14}$. Writing $\\sin\\theta=\\cos(\\frac{\\pi}{2}-\\theta)$,\n\n$P=\\cos\\frac{3\\pi}{7}\\cos\\frac{2\\pi}{7}\\cos\\frac{\\pi}{7}=-\\cos\\frac{\\pi}{7}\\cos\\frac{2\\pi}{7}\\cos\\frac{4\\pi}{7},$\n\nbecause $\\cos\\frac{3\\pi}{7}=-\\cos\\frac{4\\pi}{7}$. Multiplying and dividing by $\\sin\\frac{\\pi}{7}$ and using $2\\sin A\\cos A=\\sin2A$ three times,\n\n$\\cos\\frac{\\pi}{7}\\cos\\frac{2\\pi}{7}\\cos\\frac{4\\pi}{7}=\\frac{\\sin\\frac{8\\pi}{7}}{8\\sin_{7}^{\\pi}}=\\frac{-\\sin\\frac{\\pi}{7}}{8\\sin_{7}^{\\pi}}=-\\frac{1}{8}.$\n\nThus $P=\\frac{1}{8}$, and the product is $P2=\\frac{1}{64}$.\n\nHence, the required value is $\\frac{1}{64}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "P256ghMhbIBzuy7N": {
   "id": "P256ghMhbIBzuy7N",

@@ -235,20 +235,42 @@
   "concept": "Pair of Tangents",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $\\,2{x^2}\\, + \\,{y^2} - \\,3xy = 0$ be the equation of a pair of tangents drawn from the origin O to a circle of radius 3 with centre in the first quadrant. If A is one of the points of contact, find the length of OA.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$3(3+\\sqrt{10})$"
+   },
+   {
+    "id": "B",
+    "text": "$3(\\sqrt{10}-3)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\sqrt{10}-3$"
+   },
+   {
+    "id": "D",
+    "text": "$3$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "$2x^{2}-3xy+y^{2}=0\\Rightarrow(2x-y)(x-y)=0$\n\nSo the tangents are $y=x$ and $y=2x$. If $\\alpha$ is the acute angle between them,\n\n$\\tan\\alpha=\\frac{2-1}{1+2\\cdot1}=\\frac{1}{3}$\n\nThe circle lies in one of the angles formed by the two tangents, with its centre C on the bisector of that angle. The bisector of the obtuse angle passes through the second and fourth quadrants, so a centre in the first quadrant lies on the bisector of the acute angle between $y=x$ and $y=2x$, and the angle between the tangents OA and OB is $\\alpha$.\n\nIn the triangle OAC, right-angled at the point of contact A, $\\angle AOC=\\frac{\\alpha}{2}$ and $CA=3$, so\n\n$OA=\\frac{CA}{\\tan(\\alpha/2)}=\\frac{3}{\\tan(\\alpha/2)}$\n\nLet $t=\\tan\\frac{\\alpha}{2}$. Then\n\n$\\frac{2t}{1-t^{2}}=\\frac{1}{3}\\Rightarrow t^{2}+6t-1=0\\Rightarrow t=\\sqrt{10}-3$\n\ntaking the positive root since $\\frac{\\alpha}{2}$ is acute. Therefore\n\n$OA=\\frac{3}{\\sqrt{}10-3}=\\frac{3(\\sqrt{10+}3)}{10-9}=3(3+\\sqrt{10)}$\n\nHence, the required length is $OA=3(3+\\sqrt{10)}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "PAsr19TD3jx6eWKD": {
   "id": "PAsr19TD3jx6eWKD",

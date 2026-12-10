@@ -277,22 +277,26 @@
   "topic": "Algebraic Equations of Higher Degree",
   "topicId": "algebraic-equations-of-higher-degree",
   "concept": "Algebraic Equations of Higher Degree",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The coeffcient of ${x^{99}}$ in the polynomial (x -1) (x - 2)...(x - 100) is ..............",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "-5050",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": -5050
   },
-  "solution": "",
+  "solution": "The given polynomial is\n\n$(x-1)(x-2)\\ldots(x-100)$\n\nThe expansion of a product of linear factors is given by\n\n$\\prod_{k=1}^{n}(x-a_{k})=x^{n}-(_{k}\\sum_{=1}^{n}a_{k})x^{n-1}+\\cdots+(-1)^{n}\\prod_{k=1}^{n}a_{k}$\n\nHere, $n=100$ and $a_{k}=k$ for each $k\\in\\{1,2,\\ldots,100\\}$.\n\nTherefore, the coefficient of $x99$ is\n\n$-k100\\sum=1k=-\\frac{100(100+1)}{2}=-5050$\n\nHence, the required coefficient is $-5050$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "6y6BnwcbVS9nUqKS": {
   "id": "6y6BnwcbVS9nUqKS",
@@ -550,22 +554,26 @@
   "topic": "Position of a Point with respect to Circle",
   "topicId": "position-of-a-point-with-respect-to-circle",
   "concept": "Position of a Point with respect to Circle",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If A and B are points in the plane such that PA/PB = k (constant) for all P on a given circle, then the value of k cannot be equal to ..........................................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "1",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 1
   },
-  "solution": "",
+  "solution": "Take the mid-point of AB as origin and the line AB as the x-axis, so that $A=(-a,0)$ and $B=(a,0)$ with $a\\ne0$. For a point $P(x,y)$, the condition $PA=kPB$ gives\n\n$(x+a)^{2}+y^{2}=k^{2}[(x-a)^{2}+y^{2}]$\n\n$\\Rightarrow(1-k^{2})(x^{2}+y^{2})+2a(1+k^{2})x+a^{2}(1-k^{2})=0$\n\nFor $k\\ne1$ the coefficient of $x^{2}+y^{2}$ is non-zero and the equation represents a circle (the circle of Apollonius), so a circle on which $PA/PB=k$ exists.\n\nFor $k=1$ the equation reduces to $4ax=0$, i.e. $x=0$, which is the perpendicular bisector of AB, a straight line. All the points of a circle cannot lie on a straight line, so $PA/PB$ cannot equal 1 for every point P of a circle.\n\nHence, the value of $k$ cannot be equal to 1.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "z4HzGl7m75nELoy9": {
   "id": "z4HzGl7m75nELoy9",
@@ -587,22 +595,45 @@
   "topic": "Normal to Parabola",
   "topicId": "normal-to-parabola",
   "concept": "Normal to Parabola",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "$A$ is point on the parabola ${y^2} = 4ax$. The normal at $A$ cuts the parabola again at point $B$. If $AB$ subtends a right angle at the vertex of the parabola. Find the slope of $AB$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "The slope of $AB$ is $\\sqrt{2}$"
+   },
+   {
+    "id": "B",
+    "text": "The slope of $AB$ is $-\\sqrt{2}$"
+   },
+   {
+    "id": "C",
+    "text": "The slope of $AB$ is $2$"
+   },
+   {
+    "id": "D",
+    "text": "The slope of $AB$ is $-2$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $A=(at_{1}^{2},2at_{1})$ and $B=(at_{2}^{2},2at_{2})$. The normal at $A$ has slope $-t_{1}$, and the chord $AB$ has slope $\\frac{2}{t_{1}+t_{2}}$. Since $AB$ is the normal at $A$,\n\n$\\frac{2}{t_{1}+t_{2}}=-t1\\Rightarrow t2=-t1-\\frac{2}{t_{1}}$\n\nThe slopes of $OA$ and $OB$ are $\\frac{2}{t_{1}}$ and $\\frac{2}{t_{2}}$. Since $\\angle AOB=90^{\\circ}$,\n\n$\\frac{2}{t_{1}}\\cdot\\frac{2}{t_{2}}=-1\\Rightarrow t_{1}t_{2}=-4$\n\nBut $t_{1}t_{2}=-t_{1}^{2}-2$, so $-t_{1}^{2}-2=-4$, i.e. $t_{1}^{2}=2$ and $t_{1}=\\pm\\sqrt{2}$.\n\nThe slope of $AB$ is the slope of the normal at $A$, namely $-t_{1}=\\mp\\sqrt{2}$.\n\nHence, the slope of $AB$ is $\\pm\\sqrt{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "BEPBx84rKcv33Kru": {
   "id": "BEPBx84rKcv33Kru",
@@ -680,20 +711,42 @@
   "concept": "Geometric Progression (G.P)",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Does there exist a geometric progression containing $27, 8$ and $12$ as three of its terms? If it exits, how many such progressions are possible ?  ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "Infinitely many"
+   },
+   {
+    "id": "B",
+    "text": "Exactly one"
+   },
+   {
+    "id": "C",
+    "text": "Exactly three"
+   },
+   {
+    "id": "D",
+    "text": "None - no such progression exists"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the geometric progression have first term $a$ and common ratio $r$.\n\nLet the $p$, $q$, and $s$ terms of the progression be $27$, $8$, and $12$ respectively, where $p,q,s$ are distinct positive integers.\n\n$T_{p}=ar^{p-1}=27\\ldots()$\n\n$T_{q}=ar^{q-1}=8\\ldots()$\n\n$T_{s}=ar^{s-1}=12\\ldots()$\n\nDividing (i) by (ii) and (iii) by (ii),\n\n$rp-q=\\frac{27}{8}=(\\frac{3}{2})3$\n\n$rs-q=\\frac{12}{8}=\\frac{3}{2}$\n\nSubstituting $\\frac{3}{2}=r^{s-q}$ into the expression for $rp-q$,\n\n$rp-q=(rs-q)3=r3(s-q)$\n\nEquating the exponents gives\n\n$p-q=3(s-q)\\Longrightarrow p+2q=3s$\n\nFor any positive integer $k$, setting $q=1$ and $s=k+1$ yields $p=3k+1$, where $p,q,s$ are distinct positive integers for every $k\\ge1$.\n\nThe corresponding common ratio is given by $r=(\\frac{3}{2})1/k$ with first term $a=8$. Since each positive integer $k$ yields a distinct value of $r$, there exist infinitely many such geometric progressions.\n\nHence, such a geometric progression exists, and infinitely many such progressions are possible.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "TAMBiNpz54tIIjku": {
   "id": "TAMBiNpz54tIIjku",
@@ -1486,22 +1539,26 @@
   "topic": "Successive Differentiation",
   "topicId": "successive-differentiation",
   "concept": "Successive Differentiation",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $f$ be a twice differentiable function such that \n<p>$f''\\left( x \\right) =  - f\\left( x \\right),$ and $f'\\left( x \\right) = g\\left( x \\right),h\\left( x \\right) = {\\left[ {f\\left( x \\right)} \\right]^2} + {\\left[ {g\\left( x \\right)} \\right]^2}$ </p>\n<p>Find $h\\left( {10} \\right)$ if $h(5)=11$</p>",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "11",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 11
   },
-  "solution": "",
+  "solution": "Since $g(x)=f^{'}(x)$, $g^{'}(x)=f^{''}(x)=-f(x)$. Differentiating $h(x)=[f(x)]^{2}+[g(x)]^{2}$,\n\n$h^{'}(x)=2f(x)f^{'}(x)+2g(x)g^{'}(x)=2f(x)g(x)+2g(x)(-f(x))=0.$\n\nSo $h$ is constant for all $x$, and $h(10)=h(5)=11$.\n\nHence, $h(10)=11$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "IwqPE2pzilqnGWBY": {
   "id": "IwqPE2pzilqnGWBY",
@@ -1566,20 +1623,42 @@
   "concept": "Multiple and Sub Multiple Angle Formula",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Without using tables, prove that  $\\left( {\\sin \\,{{12}^ \\circ }} \\right)\\left( {\\sin \\,{{48}^ \\circ }} \\right)\\left( {\\sin \\,{{54}^ \\circ }} \\right) = {1 \\over 8}.$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{8}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{4}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{8\\cos 36^{\\circ}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{\\sin 36^{\\circ}}{4}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "For any $\\theta$, using $\\sin(A-B)\\sin(A+B)=\\sin2A-\\sin2B$,\n\n$\\sin\\theta\\sin(60^{\\circ}-\\theta)\\sin(60^{\\circ}+\\theta)=\\sin\\theta(\\sin260^{\\circ}-\\sin2\\theta)=\\frac{3\\sin\\theta-4\\sin3\\theta}{4}=\\frac{1}{4}\\sin3\\theta.$\n\nPutting $\\theta=12^{\\circ}$,\n\n$\\sin12^{\\circ}\\sin48^{\\circ}\\sin72^{\\circ}=\\frac{1}{4}\\sin36^{\\circ}.$\n\nSince $\\sin72^{\\circ}=2\\sin36^{\\circ}\\cos36^{\\circ}$, this gives\n\n$\\sin12\\circ\\sin48\\circ=\\frac{\\sin36^{\\circ}}{8\\sin36^{\\circ}\\cos36^{\\circ}}=\\frac{1}{8\\cos36^{\\circ}}.$\n\nAlso $\\sin54^{\\circ}=\\sin(90^{\\circ}-36^{\\circ})=\\cos36^{\\circ}$. Therefore\n\n$\\sin12^{\\circ}\\sin48^{\\circ}\\sin54^{\\circ}=\\frac{1}{8\\cos36^{\\circ}}\\cdot\\cos36^{\\circ}=\\frac{1}{8}.$\n\nHence, $(\\sin12^{\\circ})(\\sin48^{\\circ})(\\sin54^{\\circ})=\\frac{1}{8}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "E7PtfTP6EIAQsJfN": {
   "id": "E7PtfTP6EIAQsJfN",

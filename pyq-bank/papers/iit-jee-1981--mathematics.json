@@ -263,11 +263,30 @@
   "concept": "Integration by Substitution",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Evaluate $\\int {\\left( {{e^{\\log x}} + \\sin x} \\right)\\cos x\\,\\,dx.}$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x\\sin x + \\cos x - \\frac{1}{4}\\cos 2x + C$"
+   },
+   {
+    "id": "B",
+    "text": "$x\\sin x + \\cos x + \\frac{1}{4}\\cos 2x + C$"
+   },
+   {
+    "id": "C",
+    "text": "$x\\sin x - \\cos x - \\frac{1}{4}\\cos 2x + C$"
+   },
+   {
+    "id": "D",
+    "text": "$x\\sin x + \\cos x - \\frac{1}{2}\\cos 2x + C$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -276,7 +295,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "37aX6Js94lESHSyT": {
   "id": "37aX6Js94lESHSyT",
@@ -1012,20 +1034,42 @@
   "concept": "Properties of Inverse Trigonometric Functions",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the value of : $\\cos \\left( {2{{\\cos }^{ - 1}}x + {{\\sin }^{ - 1}}x} \\right)$ at $x = {1 \\over 5}$, where \n<br>$0 \\le {\\cos ^{ - 1}}x \\le \\pi$ and $- \\pi /2 \\le {\\sin ^{ - 1}}x \\le \\pi /2$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$-\\frac{2\\sqrt{6}}{5}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2\\sqrt{6}}{5}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{5}$"
+   },
+   {
+    "id": "D",
+    "text": "$-\\frac{\\sqrt{6}}{5}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $\\sin-^{1}x+\\cos-^{1}x=\\frac{\\pi}{2}$ for $x\\in[-1,1]$,\n\n$2\\cos-^{1}x+\\sin-^{1}x=\\cos-^{1}x+\\frac{\\pi}{2}$\n\nTherefore\n\n$\\cos(2\\cos-^{1}x+\\sin-^{1}x)=\\cos(\\frac{\\pi}{2}+\\cos-^{1}x)=-\\sin(\\cos-^{1}x)=-\\sqrt{1-x^{2}}$\n\nThe positive root is taken because $0\\le\\cos-^{1}x\\le\\pi$ makes $\\sin(\\cos-^{1}x)\\ge0$.\n\nAt $x=\\frac{1}{5}$,\n\n$-\\sqrt{1-}\\frac{1}{25}=-\\sqrt{}\\frac{24}{25}=-\\frac{2\\sqrt{6}}{5}$\n\nHence, the required value is $-\\frac{2\\sqrt{6}}{5}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "nu1stHh58ym3DzJt": {
   "id": "nu1stHh58ym3DzJt",
@@ -1047,22 +1091,26 @@
   "topic": "Locus",
   "topicId": "locus",
   "concept": "Locus",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The area enclosed within the curve $\\left| x \\right| + \\left| y \\right| = 1$ is .................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "2",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 2
   },
-  "solution": "",
+  "solution": "In the four quadrants the curve $|x|+|y|=1$ is made up of the segments $x+y=1$, $-x+y=1$, $-x-y=1$ and $x-y=1$, which join the points $(1,0)$, $(0,1)$, $(-1,0)$, $(0,-1)$ in order. The enclosed region is the square with these vertices.\n\nIts diagonals lie along the axes, are perpendicular to each other, and each has length $2$. So the area is\n\n$\\frac{1}{2}\\times d_{1}\\times d_{2}=\\frac{1}{2}\\times2\\times2=2.$\n\nHence, the required area is $2$ sq. units.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "IuEVJgqdwtazVq2W": {
   "id": "IuEVJgqdwtazVq2W",

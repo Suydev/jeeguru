@@ -21,11 +21,30 @@
   "concept": "Rate Laws and Rate Constant",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The ionisation constant of $NH_4^+$ in water is 5.6 $\\times$ $10^{-10}$ at $25^{o}$C. The rate constant for the reaction of $NH_4^+$ and $OH^-$ to form $NH_{3}$ and $H_{2}$O at $25^{o}$C is 3.4 $\\times$ $10^{10}$ L $mol^{-1}s^{-1}$. Calculate the rate constant for proton transfer from water to $NH_{3}$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$3.4 \\times 10^{10}$"
+   },
+   {
+    "id": "B",
+    "text": "$6.07 \\times 10^{5}$"
+   },
+   {
+    "id": "C",
+    "text": "$1.90 \\times 10^{15}$"
+   },
+   {
+    "id": "D",
+    "text": "$6.07 \\times 10^{-5}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -34,7 +53,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "kLq03YOcaEYzmZZ1": {
   "id": "kLq03YOcaEYzmZZ1",
@@ -255,22 +277,45 @@
   "topic": "Bond Parameters",
   "topicId": "bond-parameters",
   "concept": "Bond Parameters",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "When $N_{2}$, the N-N bond distance _____ and when $O_{2}$ goes to $O_2^+$  the O-O bond distance ___.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "When $N_{2}$ goes to $N_{2}^{+}$, the N-N bond distance increases"
+   },
+   {
+    "id": "B",
+    "text": "When $O_{2}$ goes to $O_{2}^{+}$, the O-O bond distance decreases"
+   },
+   {
+    "id": "C",
+    "text": "When $N_{2}$ goes to $N_{2}^{+}$, the N-N bond distance decreases"
+   },
+   {
+    "id": "D",
+    "text": "When $O_{2}$ goes to $O_{2}^{+}$, the O-O bond distance increases"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The bond distance decreases as the bond order increases, where bond order $=\\frac{1}{2}(N_{b}-N_{a})$.\n\nN$2$ has 14 electrons with the configuration KK $\\sigma2s^{2}\\sigma^{*}2s^{2}\\pi2p_{x}^{2}\\pi2p_{y}^{2}\\sigma2p_{z}^{2}$, so its bond order is $\\frac{8-2}{2}=3$. When N$2$ goes to N$+2$, the electron is removed from the bonding $\\sigma2p_{z}$ orbital:\n\n$N_{2}^{+}:KK\\sigma2s^{2}\\sigma^{*}2s^{2}\\pi2p_{x}^{2}\\pi2p_{y}^{2}\\sigma2p_{z}^{1},=\\frac{7-2}{2}=2.5$\n\nThe bond order falls from 3 to 2.5, so the N\u2013N bond distance increases (from about 110 pm to 112 pm).\n\nO$2$ has 16 electrons with the configuration KK $\\sigma2s^{2}\\sigma^{*}2s^{2}\\sigma2p_{z}^{2}\\pi2p_{x}^{2}\\pi2p_{y}^{2}\\pi^{*}2p_{x}^{1}\\pi^{*}2p_{y}^{1}$, so its bond order is $\\frac{8-4}{2}=2$. When O$2$ goes to O$+2$, the electron is removed from an antibonding $\\pi^{*}$ orbital:\n\n$O_{2}^{+}:KK\\sigma2s^{2}\\sigma^{*}2s^{2}\\sigma2p_{z}^{2}\\pi2p_{x}^{2}\\pi2p_{y}^{2}\\pi^{*}2p_{x}^{1},=\\frac{8-3}{2}=2.5$\n\nThe bond order rises from 2 to 2.5, so the O\u2013O bond distance decreases (from about 121 pm to 112 pm).\n\nHence, the N\u2013N bond distance increases and the O\u2013O bond distance decreases.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "C4fcS1Mi7nEObJrv": {
   "id": "C4fcS1Mi7nEObJrv",
@@ -625,11 +670,30 @@
   "concept": "Electrochemical Series, Cell and Their EMF",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The standard reduction potential for $Cu^{2+}$|Cu is +0.34 V. Calculate the reduction potential at pH = 14 for the above couple. $K_{sp}$ of Cu(OH)_{2} is 1.0 $\\times$ $10^{-19}$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$-0.22$ V"
+   },
+   {
+    "id": "B",
+    "text": "$+0.34$ V"
+   },
+   {
+    "id": "C",
+    "text": "$+0.22$ V"
+   },
+   {
+    "id": "D",
+    "text": "$-0.56$ V"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -638,7 +702,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ofM4Xd43eipn8JNA": {
   "id": "ofM4Xd43eipn8JNA",
@@ -662,11 +729,30 @@
   "concept": "Relative Lowering of Vapour Pressure and Roult\u2019s Law",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The molar volume of liquid benzene (density = 0.877 g $mL^{-1}$) increases by a factor of 2750 as it vaporises at $20^{o}$C and that of liquid toluene (density = 0.867 g $mL^{-1}$) increases by a factor of 7720 at $20^{o}$C. A solution of benzene and toluene at $20^{o}$C has vapour pressure of  $46.0\\text{ T}$ orr. Find the mole fraction of benzene in the vapour above the solution.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$0.735$"
+   },
+   {
+    "id": "B",
+    "text": "$0.45$"
+   },
+   {
+    "id": "C",
+    "text": "$0.55$"
+   },
+   {
+    "id": "D",
+    "text": "$0.060$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -675,6 +761,9 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

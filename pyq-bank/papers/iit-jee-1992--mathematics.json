@@ -338,20 +338,42 @@
   "concept": "Chord with A Given Middle Point",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let a circle be given by 2x (x - a) + y (2y - b) = 0, $(a\\, \\ne \\,0,\\,\\,b\\, \\ne 0)$. Find the condition on a abd b if two chords, each bisected by the x-axis, can be drawn to the circle from $\\left( {a,\\,\\,{b \\over 2}} \\right)$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$a^{2}>2b^{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$a^{2}<2b^{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$a^{2}>b^{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$2a^{2}>b^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The circle is $2x^{2}+2y^{2}-2ax-by=0$, i.e. $x^{2}+y^{2}-ax-\\frac{b}{2}y=0$. The point $(a,\\frac{b}{2})$ lies on it, since $a^{2}+\\frac{b^{2}}{4}-a^{2}-\\frac{b^{2}}{4}=0$.\n\nLet a chord from $(a,\\frac{b}{2})$ be bisected by the x-axis at $(h,0)$. Its other end is $(2h-a,-\\frac{b}{2})$, which must lie on the circle:\n\n$(2h-a)^{2}+\\frac{b^{2}}{4}-a(2h-a)+\\frac{b^{2}}{4}=0$\n\n$\\Rightarrow4h^{2}-6ah+2a^{2}+\\frac{b^{2}}{2}=0\\Rightarrow8h^{2}-12ah+4a^{2}+b^{2}=0$\n\nSince $b\\ne0$, the other end is never the point $(a,\\frac{b}{2})$ itself, so every real root h gives a chord. Two such chords exist if this quadratic in h has two distinct real roots:\n\n$144a^{2}-32(4a^{2}+b^{2})>0\\Rightarrow16a^{2}-32b^{2}>0\\Rightarrow a^{2}>2b^{2}$\n\nHence, the required condition is $a^{2}>2b^{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "AMM0Ff4odm1LiDGD": {
   "id": "AMM0Ff4odm1LiDGD",
@@ -429,20 +451,42 @@
   "concept": "AM, GM and HM",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let the harmonic mean and geometric mean of two positive numbers be the ratio 4 : 5. Then the two number are in the ratio .........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$4:1$"
+   },
+   {
+    "id": "B",
+    "text": "$2:1$"
+   },
+   {
+    "id": "C",
+    "text": "$5:2$"
+   },
+   {
+    "id": "D",
+    "text": "$16:1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the two positive numbers be $a$ and $b$.\n\nThe harmonic mean $H$ and geometric mean $G$ are\n\n$H=\\frac{2ab}{a+b}G=\\sqrt{ab}$\n\nGiven that $H:G=4:5$,\n\n$\\frac{H}{G}=\\frac{2ab}{(a+b)\\sqrt{}ab}=\\frac{2\\sqrt{ab}}{a+b}=\\frac{4}{5}$\n\nDividing the numerator and denominator of the left-hand side by $\\sqrt{ab}$,\n\n$\\sqrt{+}\\frac{a}{b}2\ue001\u23b7\ue000$\n\n$\\sqrt{}\\frac{a}{b}+\\sqrt{}\\frac{b}{a}=\\frac{5}{2}$\n\nSetting $t=\\sqrt{a/b}$,\n\n$t+\\frac{1}{t}=\\frac{5}{2}\\Longrightarrow2t^{2}-5t+2=0$\n\n$(2t-1)(t-2)=0\\Longrightarrow t=2t=\\frac{1}{2}$\n\nSquaring both sides gives\n\n$\\frac{a}{b}=4\\frac{a}{b}=\\frac{1}{4}$\n\nHence, the required ratio is $4:1$ (or $1:4$).",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "sdtZIPDqpv4GXuy0": {
   "id": "sdtZIPDqpv4GXuy0",
@@ -464,22 +508,26 @@
   "topic": "Circumcenter, Incenter and Orthocenter",
   "topicId": "circumcenter-incenter-and-orthocenter",
   "concept": "Circumcenter, Incenter and Orthocenter",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Three circles touch the one another externally. The tangent at their point of contact meet at a point whose distance from a point of contact is $4$. Find the ratio of the product of the radii to the sum of the radii of the circles.",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "16",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 16
   },
-  "solution": "",
+  "solution": "Let the circles have centres $O_{1}$, $O_{2}$, $O_{3}$ and radii $r_{1}$, $r_{2}$, $r_{3}$. Since they touch externally, $O_{2}O_{3}=r_{2}+r_{3}$, $O_{3}O_{1}=r_{3}+r_{1}$, $O_{1}O_{2}=r_{1}+r_{2}$, and the points of contact $D$, $E$, $F$ lie on $O_{2}O_{3}$, $O_{3}O_{1}$, $O_{1}O_{2}$ respectively, with $O_{1}E=O_{1}F=r_{1}$, $O_{2}F=O_{2}D=r_{2}$ and $O_{3}D=O_{3}E=r_{3}$.\n\nThe common tangent at $D$ is perpendicular to $O_{2}O_{3}$, and similarly at $E$ and $F$. Let the three tangents meet at $T$. The lines $TD$ and $TF$ are tangents from $T$ to the circle with centre $O_{2}$, so $TD=TF$; similarly $TD=TE$. Thus $TD=TE=TF=4$, and $T$ is at the distance $4$ from each side of the triangle $O_{1}O_{2}O_{3}$, the perpendiculars meeting the sides at $D$, $E$, $F$. So $T$ is the incentre of the triangle $O_{1}O_{2}O_{3}$ and its inradius is $\\rho=4$.\n\nThe semi-perimeter of the triangle $O_{1}O_{2}O_{3}$ is $s=r_{1}+r_{2}+r_{3}$, and $s-O_{2}O_{3}=r_{1}$, $s-O_{3}O_{1}=r_{2}$, $s-O_{1}O_{2}=r_{3}$. By Heron's formula its area is\n\n$\\Delta=\\sqrt{(r_{1}+r_{2}+r_{3})r_{1}r_{2}r_{3}}$\n\nTherefore\n\n$\\rho2=\\frac{\\Delta^{2}}{s^{2}}=\\frac{r_{1}r_{2}r_{3}}{r_{1}+r_{2}+r_{3}}\\Rightarrow\\frac{r_{1}r_{2}r_{3}}{r_{1}+r_{2}+r_{3}}=16$\n\nHence, the ratio of the product of the radii to the sum of the radii is $16:1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "blDcNMlk1nuoNNuw": {
   "id": "blDcNMlk1nuoNNuw",
@@ -676,13 +724,33 @@
   "topic": "Monotonicity",
   "topicId": "monotonicity",
   "concept": "Monotonicity",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In this questions there are entries in columns $I$ and $II$. Each entry in column $I$ is related to exactly one entry in column $II$. Write the correct letter from column $II$ against the entry number in column $I$ in your answer book.\n<p>Let the functions defined in column $I$ have domain $\\left( { - {\\pi  \\over 2},{\\pi  \\over 2}} \\right)$ </p>\n<p>$\\,\\,\\,\\,$<b>Column $I$</b>\n<br>(A) $x + \\sin x$\n<br>(B) $\\sec x$</p>\n<p>$\\,\\,\\,\\,$<b>Column $II$</b>\n<br>(p) increasing \n<br>(q) decreasing\n<br>(r) neither increasing nor decreasing</p>",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x + \\sin x$ is increasing on $\\left( {-\\frac{\\pi }{2},\\frac{\\pi }{2}} \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\sec x$ is decreasing on $\\left( {-\\frac{\\pi }{2},\\frac{\\pi }{2}} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\sec x$ is neither increasing nor decreasing on $\\left( {-\\frac{\\pi }{2},\\frac{\\pi }{2}} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$x + \\sin x$ is decreasing on $\\left( {-\\frac{\\pi }{2},\\frac{\\pi }{2}} \\right)$"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -691,7 +759,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "Ir33PJBr9KF1ARet": {
   "id": "Ir33PJBr9KF1ARet",

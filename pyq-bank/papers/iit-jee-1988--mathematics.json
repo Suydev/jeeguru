@@ -702,20 +702,42 @@
   "concept": "Area of Triangle",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A sign -post in the form of an isosceles triangle $ABC$ is mounted on a pole of height $h$ fixed to the ground. The base $BC$ of the triangle is parallel to the ground. A man standing on the ground at a distance $d$ from the sign-post finds that the top vertex $A$ of the triangle subtends an angle $\\beta$ and either of the other two vertices subtends the same angle $\\alpha$ at his feet. Find the area of the triangle.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(d\\tan\\beta - h)\\sqrt{h^{2}\\cot^{2}\\alpha - d^{2}}$"
+   },
+   {
+    "id": "B",
+    "text": "$d\\tan\\beta\\sqrt{h^{2}\\cot^{2}\\alpha - d^{2}}$"
+   },
+   {
+    "id": "C",
+    "text": "$(d\\tan\\beta - h)\\left( {h\\cot\\alpha - d} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\sqrt{h^{2}\\cot^{2}\\alpha - d^{2}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The sign-post $ABC$ lies in a vertical plane, with $AB=AC$, the vertex $A$ at the top and the base $BC$ horizontal at the height $h$ of the pole. Let $D$ be the mid-point of $BC$. Then $AD\u27c2BC$, so $AD$ is vertical, and the pole stands at the point $O$ of the ground vertically below $D$ and $A$, with $OD=h$. The man stands at $P$ on the ground, with $OP=d$ perpendicular to the plane of the sign-post.\n\nElevation of $A$: since $A$ is vertically above $O$, $OA=OP\\tan\\beta=d\\tan\\beta$. Therefore the altitude of the triangle is\n\n$AD=OA-OD=d\\tan\\beta-h$\n\nElevation of $B$: let $B^{'}$ be the foot of the perpendicular from $B$ to the ground. Then $BB^{'}=h$, so $PB^{'}=h\\cot\\alpha$. Also $OB^{'}=DB$, and $OB^{'}$ lies in the plane of the sign-post, so $OB^{'}\u27c2OP$. In the right-angled triangle $POB^{'}$,\n\n$DB^{2}=OB^{'2}=PB^{'2}-OP^{2}=h^{2}\\cot2\\alpha-d^{2}$\n\nThe vertex $C$ gives the same result by symmetry. Therefore\n\n$\\Delta ABC=\\frac{1}{2}\\cdot BC\\cdot AD=DB\\cdot AD=(d\\tan\\beta-h)\\sqrt{h^{2}\\cot2\\alpha-d^{2}}$\n\nHence, the area of the triangle is $(d\\tan\\beta-h)\\sqrt{h^{2}\\cot2\\alpha-d^{2}}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "XPSQPqXjRK8IqAFj": {
   "id": "XPSQPqXjRK8IqAFj",
@@ -822,11 +844,30 @@
   "concept": "Properties of Definite Integration",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Evaluate $\\int\\limits_0^1 {\\log \\left[ {\\sqrt {1 - x}  + \\sqrt {1 + x} } \\right]dx}$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{2}\\left[\\log 2+\\frac{\\pi}{2}-1\\right]$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{2}\\log 2$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{2}\\left[\\log 2+\\frac{\\pi}{2}+1\\right]$"
+   },
+   {
+    "id": "D",
+    "text": "$\\log 2+\\frac{\\pi}{2}-1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -835,7 +876,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "dosGLnb9k2G8ICDz": {
   "id": "dosGLnb9k2G8ICDz",

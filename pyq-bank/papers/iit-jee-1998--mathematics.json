@@ -75,20 +75,42 @@
   "concept": "Venn Diagram and Set Theory",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let ${C_1}$ and ${C_2}$ be the graphs of the functions $y = {x^2}$ and $y = 2x,$ $0 \\le x \\le 1$ respectively. Let ${C_3}$ be the graph of a function $y=f(x),$ $0 \\le x \\le 1,$ $f(0)=0.$ For a point $P$ on ${C_1},$ let the lines through $P,$ parallel to the axes, meet ${C_2}$ and ${C_3}$ at $Q$ and $R$ respectively (see figure.) If for every position of $P$ (on ${C_1}$ ), the areas of the shaded regions $OPQ$ and $ORP$ are equal, determine the function $f(x).$\n<img src=\"img/e24cdbbc2d0ec3c34438.webp\"> ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$f(x)=x^{3}-x^{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$f(x)=x^{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$f(x)=\\frac{x^{4}}{4}-\\frac{x^{3}}{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$f(x)=\\frac{2}{3}x^{3}-\\frac{x^{4}}{4}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the coordinates of point $P$ on $C_{1}$ be $(t,t^{2})$, where $t\\in[0,1]$.\n\nSince the line through $P$ parallel to the $x$-axis meets $C_{2}$ ($y=2x$) at $Q$, the $y$-coordinate of $Q$ is $t^{2}$, which gives $Q=(\\frac{t^{2}}{2},t^{2})$.\n\nThe line through $P$ parallel to the $y$-axis meets $C_{3}$ ($y=f(x)$) at $R$, which gives $R=(t,f(t))$.\n\nThe shaded region $OPQ$ is bounded by $C_{2}$ ($x=y/2$), $C_{1}$ ($x=\\sqrt{y}$), and the horizontal line segment $QP$ ($y=t^{2}$). Integrating with respect to $y$,\n\n$(OPQ)=\\int_{0}^{t^{2}}(\\sqrt{y}-\\frac{y}{2})dy=[\\frac{2}{3}y^{3/2}-\\frac{y^{2}}{4}]_{0}^{t^{2}}=\\frac{2}{3}t^{3}-\\frac{t^{4}}{4}$\n\nThe shaded region $ORP$ is bounded above by $C_{1}$ ($y=x^{2}$), below by $C_{3}$ ($y=f(x)$), and on the right by the vertical line segment $PR$ ($x=t$). Integrating with respect to $x$,\n\n$(ORP)=\\int_{0}^{t}(x^{2}-f(x))dx=\\frac{t^{3}}{3}-\\int_{0}^{t}f(x)dx$\n\nSince the areas of the shaded regions $OPQ$ and $ORP$ are equal for every position of $P$,\n\n$\\frac{2}{3}t^{3}-\\frac{t^{4}}{4}=\\frac{t^{3}}{3}-\\int_{0}^{t}f(x)dx$\n\n$\\int_{0}^{t}f(x)dx=\\frac{t^{4}}{4}-\\frac{t^{3}}{3}$\n\nDifferentiating both sides with respect to $t$ using the Fundamental Theorem of Calculus,\n\n$f(t)=t^{3}-t^{2}$\n\nHence, the required function is $f(x)=x^{3}-x^{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "IbR3lnXjPI9YhEWD": {
   "id": "IbR3lnXjPI9YhEWD",
