@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { ThinkingOrb } from 'thinking-orbs'
 
@@ -123,6 +123,27 @@ export function InteractiveSolutionPanel({
   const { status, walk, error, retry } = state
   const stageMessage = state.status === 'building' ? state.stageMessage : undefined
 
+  // The bank's own HTML for the question (when the request carries it)
+  // rides onto the walk here, so the player's question panel can show
+  // the question's table — the generated walk's plain-text question
+  // keeps only a match question's lead-in line. Memoised on the walk
+  // and the HTML: a fresh object every render would bust the player's
+  // bundle memo, re-run its mount effect, destroy the runtime and throw
+  // the student back to the start of the walk on any re-render of this
+  // panel (typing in the composer, a mode tap, the palette — all legal
+  // mid-walk). The hook's own guarantee ("an identity-only request
+  // change cannot replace the player") stops at this spread. This hook
+  // sits above the early returns below: a hook after them would run on
+  // some renders and not others (React error #310), and it must tolerate
+  // walk being null while the walk is still building.
+  const fullWalk = useMemo(
+    () =>
+      walk && request?.questionHtml && !walk.questionHtml
+        ? { ...walk, questionHtml: request.questionHtml }
+        : walk,
+    [walk, request?.questionHtml],
+  )
+
   if (status === 'building') return <Shell onBackToAnswer={onBackToAnswer}>
     <div className="flex items-center gap-2.5" role="status" data-walk-building>
       <ThinkingOrb state="working" size={32} color="var(--highlight)" />
@@ -151,17 +172,9 @@ export function InteractiveSolutionPanel({
 
   if (status !== 'ready' || !walk) return null
 
-  // The bank's own HTML for the question (when the request carries it)
-  // rides onto the walk here, so the player's question panel can show
-  // the question's table — the generated walk's plain-text question
-  // keeps only a match question's lead-in line.
-  const fullWalk = request?.questionHtml && !walk.questionHtml
-    ? { ...walk, questionHtml: request.questionHtml }
-    : walk
-
   // The extracted QIS player renders the walk (web/src/vendor/qis). The previous
   // jeerag player (InteractiveSolutionWalk) stays in the tree, unused here.
   void onOpenNotes
   void renderStuckBranch
-  return <PlayerWithVoice walk={fullWalk} language={request?.language} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
+  return <PlayerWithVoice walk={fullWalk ?? walk} language={request?.language} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
 }
