@@ -67,6 +67,9 @@ export default defineConfig({
         // precaching them would tax every first view for a rare surface.
         globIgnores: ['vendor/**', 'qis/**'],
         navigateFallback: '/index.html',
+        // The privacy page is a real static file (Google's consent
+        // screen links to it); never let the app shell swallow it.
+        navigateFallbackDenylist: [/^\/privacy(\.html)?$/],
       },
     }),
   ],

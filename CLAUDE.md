@@ -33,9 +33,12 @@ Maximum work in the student's browser, minimum on Vercel (free tiers):
 - **Supabase** (slim): auth, chats (full text, never summaries), Doubt
   Deck, error logs. PYQ data never in Supabase. JEE Guru has its OWN
   Supabase project — never mix with Isotope's.
-- **Student Drive sync** (direction): agent memory files + artefacts sync
+- **Student Drive sync**: agent memory files + artefacts sync
   browser↔student's Google Drive directly; server never touches them.
-  Export/import bundle in Settings shares the same format.
+  Export/import bundle in Settings shares the same format. Google
+  setup + Client ID wiring + live-proof steps:
+  `docs/knowledge/drive-sync.md`. Privacy page: `/privacy`
+  (`web/public/privacy.html`).
 - Model lane: shared free lane (OpenRouter Ember) or student's own key
   (BYO, browser-only, per account). Lane parity: no feature difference.
   Voice: Microsoft Edge Neerja only; clips fetched ahead, captions +

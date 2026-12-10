@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy — JEE Guru</title>
+    <meta
+      name="description"
+      content="How JEE Guru handles your data: what stays on your device, what syncs to your own Google Drive, and what our server holds."
+    />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0 auto; max-width: 44rem; padding: 2rem 1.25rem 4rem;
+        font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .25rem; }
+      h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+      p, li { margin: .5rem 0; }
+      .updated { opacity: .7; font-size: .9rem; }
+      a { color: inherit; }
+      header a { text-decoration: none; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <header><a href="/">JEE Guru</a></header>
+    <main>
+      <h1>Privacy</h1>
+      <p class="updated">Last updated 10 December 2026.</p>
+      <p>
+        JEE Guru is a study workspace for JEE Main and Advanced. This page
+        says, plainly, where your data lives and who can see it.
+      </p>
+
+      <h2>Your Google Drive (only if you connect it)</h2>
+      <p>
+        Connecting Google Drive is optional. If you connect it, JEE Guru
+        creates a visible folder named “JEE Guru” in <em>your</em> Drive and
+        syncs your agent memory files and Guru Studio creations there, so
+        they follow you between browsers.
+      </p>
+      <ul>
+        <li>
+          Your browser talks straight to Google Drive. The sign-in token
+          lives only in your browser's memory, and our server never sees
+          the token or the files — we cannot read them.
+        </li>
+        <li>
+          JEE Guru asks Google only for the <strong>drive.file</strong>
+          permission: it can touch only the files it creates itself, never
+          anything else in your Drive.
+        </li>
+        <li>
+          Disconnecting stops syncing; the files stay in your Drive, yours
+          to keep or delete. Deleting the “JEE Guru” folder deletes that
+          copy completely.
+        </li>
+      </ul>
+
+      <h2>What our server holds</h2>
+      <p>
+        To run your account, our database (Supabase) holds: your sign-in
+        details (email and a securely hashed password — never the password
+        itself), your chats in full, your Doubt Deck, and error logs that
+        help us fix faults. Study content — notes, previous-year questions,
+        concept sheets — is the same for every student and is not personal
+        data.
+      </p>
+      <p>
+        When you ask a question, the question and the notes passages used to
+        answer it are sent to the model provider that writes the answer. If
+        you add your own model key, it stays in your browser and is sent
+        only to that provider.
+      </p>
+
+      <h2>What stays on your device</h2>
+      <p>
+        Settings, cached study material, Studio creations and agent memory
+        files work on your device first. Nothing about your studying is
+        sold, and there are no adverts or third-party trackers.
+      </p>
+
+      <h2>Your copies, your call</h2>
+      <ul>
+        <li>
+          <strong>Export:</strong> Settings → Your data downloads one file
+          with your agent memory files, Studio creations and preferences.
+          Passwords and keys are never included.
+        </li>
+        <li>
+          <strong>Import:</strong> the same file restores everything in a
+          new browser. Anything different is kept beside the original,
+          never overwritten silently.
+        </li>
+        <li>
+          <strong>Delete:</strong> delete creations, deck entries and memory
+          files in the app; delete the Drive folder in Drive. To delete
+          your account and its server data, contact us and we will remove
+          it.
+        </li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this page: <a href="/">JEE Guru home</a>. If this
+        policy changes, the date at the top changes with it.
+      </p>
+    </main>
+  </body>
+</html>

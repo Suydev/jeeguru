@@ -10,6 +10,10 @@
   },
   "rewrites": [
     {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
       "source": "/diagrams/:path*",
       "destination": "https://cdn.jsdelivr.net/gh/Suydev/jeeguru@master/data/diagrams/:path*"
     }

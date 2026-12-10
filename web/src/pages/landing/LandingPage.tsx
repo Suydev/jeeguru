@@ -105,7 +105,13 @@ export function LandingPage() {
 
       <footer className="border-t border-border">
         <p className="mx-auto max-w-[800px] px-4 py-4 text-center text-meta text-ink-3 sm:px-6">
-          JEE Guru — a study workspace for JEE Main and Advanced.
+          JEE Guru — a study workspace for JEE Main and Advanced.{' '}
+          <a
+            href="/privacy"
+            className="underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Privacy
+          </a>
         </p>
       </footer>
     </div>
