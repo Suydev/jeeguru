@@ -21,7 +21,7 @@ Client sends `browser_search: true`. Agent search tools
 (`search_notes`, `search_pyq_bank`, `find_similar_pyqs`,
 `make_practice_set`) are collected as `pending_search`; the ask
 pauses with a `search_request` SSE event (web requests chosen in the
-same plan ride along). Browser runs them (`lib/browserSearch.ts`)
+same plan ride along). Browser runs them (`web/src/lib/browserSearch.ts`)
 and resumes with `search_evidence` + `agent_search: 'fulfilled'`.
 Server sanitises evidence and still grades it through the relevance
 floor. `agent_search: 'unavailable'` (browser failure) falls back to
@@ -30,11 +30,11 @@ server search unchanged. Kill switch:
 
 ## Surfaces moved
 `searchNotes`, `searchPyqBank`, `fetchDailyChallenge` in
-`lib/api.ts` are browser-first with server fallback. Question bodies
+`web/src/lib/api.ts` are browser-first with server fallback. Question bodies
 still fetch one chapter piece at a time — no bulk fill; only the
 search index (the map) lives on device.
 
-## GuruRank (on-device rerank, landed dark)
+## GuruRank (on-device rerank)
 After hybrid search picks its top 20 notes passages, a small model
 (Tiny, int8 ~4.5 MB) running in the student's browser re-reads those
 20 against the question and nudges their order — student search and
@@ -58,14 +58,17 @@ Fusion is exactly the measured one: z-normalised model score +
 - Kill switches: `localStorage 'jeeguru:gururank' = 'off'`, the
   existing `'jeeguru:browser-data' = 'off'`, or publishing a manifest
   without the pieces (no app deploy needed).
-- Publish step (not yet done — feature is dark until then): export
-  with `python -m jeeguru.browser_export --gururank-dir <dir with
-  model_quantized.onnx + tokenizer.json>` (engine .wasm is copied
-  from the pinned `web/node_modules/onnxruntime-web`), publish the
-  payload to the data-site as usual, then verify on a real device:
-  student + teacher search, each kill switch, airplane-mode cached
-  run, slow-device fallback. Rollback = republish manifest without
-  the pieces.
+- Publish step (permanent, 2026-12-11): the model + tokenizer live in
+  the repo at `models/gururank-tiny/` (licence/training note in its
+  README), and `.github/workflows/index.yml` installs the web
+  dependencies and exports with `--gururank-dir models/gururank-tiny`
+  on every data publish, so the pieces can never be silently dropped
+  by a later publish. The engine .wasm comes from the exact
+  onnxruntime-web version pinned in `web/package.json`. Rollback =
+  remove the `--gururank-dir` flag (next publish drops the pieces) or
+  republish a manifest without them. Still owed after the app deploy:
+  real-device check — student + teacher search, each kill switch,
+  airplane-mode cached run, slow-device fallback.
 Files: `web/src/lib/gururankCore.ts` (pure fusion/tokenizer/gate),
 `gururank.ts` (download/switches/budget), `gururankWorker.ts`
 (model), `web/tests/gururank_test.ts`, `web/tests/gururank_smoke.mjs`

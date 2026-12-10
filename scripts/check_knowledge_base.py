@@ -48,6 +48,10 @@ def looks_like_path(tok):
         return False
     if tok.startswith(("http", "JEEGURU", "JEERAG", "_", "drive.")):
         return False
+    # Site routes (/privacy, /api/...) and npm package names
+    # (@sqlite.org/sqlite-wasm) are not repo paths.
+    if tok.startswith(("/", "@")):
+        return False
     if "/" in tok:
         return True
     return bool(re.search(r"\.(py|ts|tsx|md|json|yml|yaml|sql|toml|css|html)$", tok))

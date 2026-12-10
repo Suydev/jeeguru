@@ -18,6 +18,9 @@ on:
       - 'jeeguru/concept_sheet.py'
       - 'jeeguru/pyq_drill.py'
       - 'scripts/publish_browser_data.py'
+      - 'models/gururank-tiny/**'
+      - 'web/package.json'
+      - 'web/package-lock.json'
       - '.github/workflows/index.yml'
   workflow_dispatch:
     inputs:
@@ -73,11 +76,28 @@ jobs:
         run: |
           python project-knowledge/code/build_extra_chapters.py
 
+      # GuruRank pieces ride every publish: model + tokenizer live in
+      # models/gururank-tiny/ in this repo, and the engine .wasm comes
+      # from the exact onnxruntime-web version pinned in web/package.json
+      # (installed here), so it can never drift from the app code.
+      - name: Set up Node.js (for the pinned GuruRank engine)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies (pinned onnxruntime-web)
+        run: |
+          npm ci --prefix web --ignore-scripts --no-audit --no-fund
+          test -f web/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm
+
       - name: Export browser-data payload (browser-first Slice 1)
         env:
           JEEGURU_SOURCE_COMMIT: ${{ github.sha }}
         run: |
-          python -m jeeguru.browser_export --db data/index.db --out browser-payload
+          python -m jeeguru.browser_export --db data/index.db --out browser-payload \
+            --gururank-dir models/gururank-tiny
 
       - name: Verify browser-data payload against its manifest
         run: |

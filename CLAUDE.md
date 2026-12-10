@@ -1,6 +1,6 @@
 # CLAUDE.md — JEE Guru knowledge base for agents
 
-Last updated: 2026-12-10. Read this first; it should answer most
+Last updated: 2026-12-11. Read this first; it should answer most
 "where/what/how" questions without reading the whole repo. Deeper pages:
 `docs/knowledge/`. Future ideas (idea only, not researched or promised):
 `FUTURE-PLAN.md` at repo root. No changing numbers live here — counts/sizes point to
@@ -73,7 +73,10 @@ browser-data exporter; `websearch.py` provider-pluggable search;
 `speech.py`/`caption.py` voice text; `vision.py` photo questions;
 `data_quality.py` ingest lints; `review.py`/`tracker.py` study tracking;
 `eval.py`; `config.py`; `cli.py`; `mcp_server.py` MCP tools for external
-agents; `__init__.py`. Data sidecars: `derived_unique.json` (unique PYQ
+agents; `ratelimit.py` per-instance rate limiting; `studio_agent.py`
+Guru Studio multi-step creation jobs, `studio_kinds.py` launch-set
+Studio kinds, `studio_round3.py`/`studio_round4.py` later Studio
+builders; `__init__.py`. Data sidecars: `derived_unique.json` (unique PYQ
 set), `extra_chapters.json` (dual chapter membership),
 `concept_topics.json`/`concept_links.json`/`concept_notes.json`.
 `jeeguru/static/` is the legacy zero-build UI (vendored KaTeX/marked) —
@@ -107,7 +110,11 @@ storage copy-migration; `appUpdate.ts` silent auto-update;
 `bankTextNormalise.ts`; `sheetText.ts`/`sourceText.ts`;
 `moreLikeThis.ts`; `errorLog.ts`/`appErrorCapture.ts`/
 `appErrorBoundary.ts`; `routeGuard.ts`; `lazyWithReload.ts`;
-`statusBrief.ts`; `diagramViewer.tsx`; `utils.ts`.
+`statusBrief.ts`; `diagramViewer.tsx`; `utils.ts`;
+`safeUrl.ts` gate for outside links/images; `scrollFeed.ts` scroll
+feed cards; `sessionRestore.ts` reopen-where-you-left-off;
+`speechInput.ts` voice input; `gururank.ts`/`gururankCore.ts`/
+`gururankWorker.ts` on-device rerank (see browser-search page).
 
 Data + docs: `pyq-bank/papers/` per-paper JSON = bank truth,
 `pyq-bank/meta.json`, `topic_taxonomy.json`, `topic_tags.json`,
@@ -122,8 +129,9 @@ design); `contracts/` payload contracts + examples; `tests/` checks
 deploy + rename sequence, `docs/NOTES-FLOW.md`, `docs/ARCHITECTURE.md`,
 `docs/OPERATIONS.md`, `docs/REBUILD-DATABASE.md`, `docs/TOOLS.md`,
 `docs/IDEAS.md`;
-`.github/workflows/index.yml` notes→index→publish automation,
-`.github/workflows/ci.yml`.
+`.github/workflows/index.yml` notes→index→publish automation (also
+publishes the GuruRank pieces from `models/gururank-tiny/` on every
+run), `.github/workflows/ci.yml`.
 
 ## Data shapes (essentials)
 
