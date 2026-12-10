@@ -57,6 +57,7 @@ import {
   type AnimMode,
 } from '@/lib/animPerf'
 import { QuestionText } from '@/components/question/QuestionText'
+import { YourDataSection } from './YourDataSection'
 import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
 import PyqDrillStatsSection from '@/components/drill/PyqDrillStatsSection'
 import MasteryMap from '@/components/drill/MasteryMap'
@@ -1730,6 +1731,7 @@ export function SettingsDialog({
             <TabsTrigger value="voice">Voice</TabsTrigger>
             <TabsTrigger value="model">Model</TabsTrigger>
             <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="data">Your data</TabsTrigger>
           </TabsList>
 
           <TabsContent value="general" className="space-y-5 pt-4">
@@ -1849,6 +1851,10 @@ export function SettingsDialog({
 
           <TabsContent value="account" className="pt-4">
             <ChangePasswordSection />
+          </TabsContent>
+
+          <TabsContent value="data" className="pt-4">
+            <YourDataSection />
           </TabsContent>
         </Tabs>
       </DialogContent>
