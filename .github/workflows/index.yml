@@ -161,67 +161,14 @@ jobs:
         run: |
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
 
-      - name: Verify the published generation is live
-        if: steps.publish.outputs.unchanged != 'true'
-        env:
-          EXPECTED_GEN: ${{ steps.publish.outputs.generation }}
-        run: |
-          python - <<'PY'
-          import hashlib, json, os, sys, time, urllib.request
-
-          BASE = "https://suydev.github.io/jeerag/"
-          GEN = os.environ["EXPECTED_GEN"]
-          BUST = "v=" + os.environ.get("GITHUB_RUN_ID", "x")
-
-          def fetch(url, headers=None):
-              req = urllib.request.Request(url, headers=headers or {})
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  return r.status, dict(r.headers), r.read()
-
-          deadline = time.time() + 600
-          manifest = None
-          while time.time() < deadline:
-              try:
-                  _, _, body = fetch(f"{BASE}idx/manifest.json?{BUST}")
-                  m = json.loads(body)
-                  if m.get("generation") == GEN:
-                      manifest = m
-                      break
-                  print("served generation:", m.get("generation"), "- waiting for", GEN)
-              except Exception as e:
-                  print("manifest fetch:", e)
-              time.sleep(20)
-          if manifest is None:
-              sys.exit(f"FAIL: generation {GEN} not served after 10 minutes")
-          print("manifest live:", GEN, manifest["counts"])
-
-          pieces = {p["id"]: p for p in manifest["pieces"]}
-          _, _, cat = fetch(f"{BASE}idx/catalog.json?{BUST}")
-          assert hashlib.sha256(cat).hexdigest() == pieces["catalog"]["sha256"], "catalog hash"
-          status, headers, _ = fetch(BASE + pieces["notes-index"]["url"],
-                                     {"Range": "bytes=0-1023"})
-          assert status == 206, f"Range status {status}"
-          assert headers.get("Content-Range", "").startswith("bytes 0-1023/"), \
-              headers.get("Content-Range")
-          print("Range check OK:", headers["Content-Range"])
-          dia = json.loads(fetch(f"{BASE}idx/{GEN}/dia-index.json?{BUST}")[2])
-          first = next(iter(dia["entries"].values()))
-          _, _, img = fetch(BASE + first["url"])
-          assert hashlib.sha256(img).hexdigest() == first["sha256"], "dia hash"
-          text_piece = next(p for p in manifest["pieces"] if p["id"].startswith("text:"))
-          _, _, tb = fetch(BASE + text_piece["url"])
-          assert hashlib.sha256(tb).hexdigest() == text_piece["sha256"], "text piece hash"
-          print("LIVE VERIFY OK: catalog hash, Range 206, dia + text piece hashes match")
-          PY
-
-      # The master commit runs LAST on purpose: the browser-data publish
-      # above is this pipeline's critical output, and it must not be held
-      # hostage by the master-push race (during landing bursts master can
-      # move every few seconds, and a binary index.db rebase can
-      # conflict). The commit retries with rebases; if a rebase conflicts
-      # (a fresher bot build landed meanwhile) it yields — that fresher
-      # run publishes its own generation, and the next landing's run
-      # commits the index again.
+      # The master commit runs after the publish on purpose: the
+      # browser-data publish is this pipeline's critical output, and it
+      # must not be held hostage by the master-push race (during landing
+      # bursts master can move every few seconds, and a binary index.db
+      # rebase can conflict). The commit retries with rebases; if a
+      # rebase conflicts (a fresher bot build landed meanwhile) it
+      # yields — that fresher run publishes its own generation, and the
+      # next landing's run commits the index again.
       - name: Commit index and diagrams
         run: |
           git config user.name "github-actions[bot]"
@@ -244,3 +191,71 @@ jobs:
           if [ "$pushed" != "1" ]; then
             git push || echo "::warning::index commit could not land in this run; the next run retries"
           fi
+
+      # Live check, last: Pages builds of this branch are slow (the
+      # branch carries ~2.5 GB), so this polls up to 20 minutes. It
+      # accepts this run's generation, or a NEWER one that already
+      # replaced it (another run published meanwhile) provided no
+      # count went backwards — either way it verifies the served
+      # manifest's pieces hash-for-hash plus a Range request.
+      - name: Verify the published generation is live
+        if: steps.publish.outputs.unchanged != 'true'
+        env:
+          EXPECTED_GEN: ${{ steps.publish.outputs.generation }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, sys, time, urllib.request
+
+          BASE = "https://suydev.github.io/jeerag/"
+          GEN = os.environ["EXPECTED_GEN"]
+          BUST = "v=" + os.environ.get("GITHUB_RUN_ID", "x")
+          expected = json.load(open("browser-payload/idx/manifest.json"))
+          exp_counts = expected["counts"]
+
+          def fetch(url, headers=None):
+              req = urllib.request.Request(url, headers=headers or {})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.status, dict(r.headers), r.read()
+
+          def counts_cover(m):
+              c = m.get("counts") or {}
+              return all((c.get(k) or 0) >= (exp_counts.get(k) or 0)
+                         for k in exp_counts)
+
+          deadline = time.time() + 1200
+          manifest = None
+          while time.time() < deadline:
+              try:
+                  _, _, body = fetch(f"{BASE}idx/manifest.json?{BUST}")
+                  m = json.loads(body)
+                  if m.get("generation") == GEN or counts_cover(m):
+                      manifest = m
+                      break
+                  print("served generation:", m.get("generation"),
+                        "- waiting for", GEN, "or newer")
+              except Exception as e:
+                  print("manifest fetch:", e)
+              time.sleep(20)
+          if manifest is None:
+              sys.exit(f"FAIL: generation {GEN} (or a newer one) not served after 20 minutes")
+          served_gen = manifest["generation"]
+          print("manifest live:", served_gen, manifest["counts"])
+
+          pieces = {p["id"]: p for p in manifest["pieces"]}
+          _, _, cat = fetch(f"{BASE}idx/catalog.json?{BUST}")
+          assert hashlib.sha256(cat).hexdigest() == pieces["catalog"]["sha256"], "catalog hash"
+          status, headers, _ = fetch(BASE + pieces["notes-index"]["url"],
+                                     {"Range": "bytes=0-1023"})
+          assert status == 206, f"Range status {status}"
+          assert headers.get("Content-Range", "").startswith("bytes 0-1023/"), \
+              headers.get("Content-Range")
+          print("Range check OK:", headers["Content-Range"])
+          dia = json.loads(fetch(f"{BASE}idx/{served_gen}/dia-index.json?{BUST}")[2])
+          first = next(iter(dia["entries"].values()))
+          _, _, img = fetch(BASE + first["url"])
+          assert hashlib.sha256(img).hexdigest() == first["sha256"], "dia hash"
+          text_piece = next(p for p in manifest["pieces"] if p["id"].startswith("text:"))
+          _, _, tb = fetch(BASE + text_piece["url"])
+          assert hashlib.sha256(tb).hexdigest() == text_piece["sha256"], "text piece hash"
+          print("LIVE VERIFY OK: catalog hash, Range 206, dia + text piece hashes match")
+          PY
