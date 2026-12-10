@@ -411,6 +411,7 @@ def _schema(con: sqlite3.Connection) -> None:
     DROP TABLE IF EXISTS questions_fts;
     DROP TABLE IF EXISTS questions;
     DROP TABLE IF EXISTS questions_build;
+    DROP TABLE IF EXISTS question_topics;
     CREATE TABLE questions(
         qid TEXT PRIMARY KEY,
         exam TEXT,
@@ -457,6 +458,29 @@ def _schema(con: sqlite3.Connection) -> None:
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL
     );
+    CREATE TABLE question_topics(
+        qid TEXT NOT NULL,
+        role TEXT NOT NULL,
+        subject TEXT,
+        chapter_id TEXT,
+        chapter TEXT,
+        topic_id TEXT,
+        topic TEXT,
+        subtopic_id TEXT,
+        subtopic TEXT,
+        exam TEXT,
+        year INTEGER,
+        paper_key TEXT,
+        shift TEXT,
+        type TEXT,
+        marks REAL,
+        neg_marks REAL,
+        has_solution INTEGER NOT NULL DEFAULT 0,
+        has_image INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (qid, role, chapter_id, topic_id)
+    );
+    CREATE INDEX question_topics_topic ON question_topics(subject, chapter_id, topic_id);
+    CREATE INDEX question_topics_subtopic ON question_topics(subtopic_id);
     """)
 
 
@@ -478,12 +502,19 @@ def ingest(
         questions.extend(_records(path))
     propar_path = bank_dir / "propar-advanced-answers.json"
     propar = json.loads(propar_path.read_text(encoding="utf-8")) if propar_path.exists() else []
+    tags_path = bank_dir / "topic_tags.json"
+    topic_tags: dict[str, Any] = {}
+    if tags_path.exists():
+        raw_tags = json.loads(tags_path.read_text(encoding="utf-8"))
+        if isinstance(raw_tags, dict):
+            topic_tags = {k: v for k, v in raw_tags.items() if not k.startswith("_")}
     fills, skipped = _prepare_crossfill(questions, propar, similarity_threshold)
 
     db_path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(db_path)
     exams: Counter[str] = Counter()
     flagged = images_stripped = crossfilled = questions_with_image_refs = 0
+    tag_rows = tagged_from_file = tagged_fallback = 0
     try:
         con.execute("BEGIN IMMEDIATE")
         _schema(con)
@@ -571,6 +602,40 @@ def ingest(
                         (cur.lastrowid, stem_text, solution_text, q.get("subject") or "",
                          q.get("chapter") or "", q.get("topic") or ""))
 
+            # question_topics: the tag + metadata layer (one row per
+            # question-topic pair). Classification comes from the bank-dir
+            # sidecar topic_tags.json; a question the sidecar does not cover
+            # yet (e.g. a freshly added bank record) falls back to its own
+            # record's chapter/topic as a single primary row, so the table
+            # always covers every question in the bank.
+            entries = topic_tags.get(qid)
+            if entries:
+                tagged_from_file += 1
+            else:
+                tagged_fallback += 1
+                entries = [{
+                    "role": "primary",
+                    "chapter_id": q.get("chapterId") or "",
+                    "chapter": q.get("chapter") or "",
+                    "topic_id": q.get("topicId") or "",
+                    "topic": q.get("topic") or "",
+                    "subtopic_id": "",
+                    "subtopic": "",
+                }]
+            for e in entries:
+                con.execute(
+                    "INSERT OR REPLACE INTO question_topics VALUES ("
+                    + ",".join("?" * 18) + ")",
+                    (qid, e.get("role") or "primary", q.get("subject") or "",
+                     e.get("chapter_id") or "", e.get("chapter") or "",
+                     e.get("topic_id") or "", e.get("topic") or "",
+                     e.get("subtopic_id") or "", e.get("subtopic") or "",
+                     exam, q.get("year"), q.get("paperKey") or "",
+                     q.get("shift"), q.get("type") or "",
+                     q.get("marks"), q.get("negMarks"),
+                     int(bool(solution_text)), int(has_image)))
+                tag_rows += 1
+
         stats: dict[str, Any] = {
             "rows_total": len(questions),
             "by_exam": dict(sorted(exams.items())),
@@ -580,6 +645,9 @@ def ingest(
             "images_stripped": images_stripped,
             "questions_with_image_refs": questions_with_image_refs,
             "paper_files": len(paper_files),
+            "topic_tag_rows": tag_rows,
+            "topic_tagged_from_file": tagged_from_file,
+            "topic_tagged_fallback": tagged_fallback,
             "similarity_threshold": similarity_threshold,
             "storage": "zlib-compressed-display-fields",
         }
