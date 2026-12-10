@@ -44,6 +44,14 @@
     ],
     "page": 15,
     "text": "Every modified graph comes from one parent graph: in $y = af[b(x+c)] + d$, $a$ scales vertically, $b$ scales horizontally, $c$ shifts horizontally and $d$ shifts vertically. Swapping $x$ and $y$ gives the inverse function, the mirror image in $y = x$."
+   },
+   {
+    "text": "The chapter's traps are all sign-and-range traps: quadrant fixes trig signs, principal range fixes inverse values, the inside of a bracket shifts a graph the 'wrong' way, and $x\\ll1$ in radians is the licence for every small-quantity approximation.",
+    "marks": [
+     "sign-and-range traps",
+     "licence for every small-quantity approximation"
+    ],
+    "page": 3
    }
   ],
   "callout": {
@@ -138,7 +146,7 @@
     "pattern": "Find all $\\theta$ with $0^\\circ < \\theta < 360^\\circ$ for which $\\sin\\theta = -\\sqrt{3}/2$"
    },
    {
-    "move": "Set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants I and II.",
+    "move": "Set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants IV and I.",
     "page": 9,
     "pattern": "Express $\\cos[\\tan^{-1}(u)]$ in terms of $u$ alone"
    },
@@ -213,6 +221,15 @@
       "page": 15
      }
     ]
+   },
+   {
+    "text": "A point spring — zero natural length, or length tiny beside its elongation — exerts the vector force $-k(\\vec{r} - \\vec{r}_0)$ when its free end is pulled to $\\vec{r}$ from a fixed end at $\\vec{r}_0$, which turns angled spring problems into plain vector algebra.",
+    "marks": [
+     "point spring",
+     "vector force",
+     "vector algebra"
+    ],
+    "page": 27
    }
   ],
   "callout": {
@@ -376,6 +393,15 @@
     ],
     "page": 24,
     "text": "For an extended body at rest, add torque balance to force balance: the net torque of all forces about every point is zero. Under exactly three forces, equilibrium forces the three lines of action to be concurrent."
+   },
+   {
+    "text": "Friction can lock a system completely: pushing at an angle inside the friction cone, the required force for impending slip grows without bound, so equilibrium holds however hard the push — the same geometry that makes a wedge hold its load.",
+    "marks": [
+     "lock a system completely",
+     "inside the friction cone",
+     "however hard the push"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -539,6 +565,15 @@
       "page": 18
      }
     ]
+   },
+   {
+    "text": "For a point moving on the surface of a sphere, the component of acceleration towards the sphere's centre is $v^2/R$ with $R$ the sphere's radius, whatever the path on the surface — the tangential part contributes nothing towards the centre.",
+    "marks": [
+     "surface of a sphere",
+     "towards the sphere's centre",
+     "$v^2/R$"
+    ],
+    "page": 20
    }
   ],
   "callout": {
@@ -707,6 +742,14 @@
     ],
     "page": 15,
     "text": "A force is conservative when its work is path independent — equivalently, zero round a closed path. All central forces and their superpositions are conservative; for them $\\Delta U$ is minus the work done, and work done against them is fully retrievable."
+   },
+   {
+    "text": "To recover $U$ from a conservative force, integrate one component at a time: partial integration adds an arbitrary function of the other variables, and that function is fixed by feeding the result into the next component's equation — never by integrating each equation separately and adding.",
+    "marks": [
+     "arbitrary function of the other variables",
+     "never by integrating each equation separately"
+    ],
+    "page": 36
    }
   ],
   "callout": {
@@ -877,6 +920,14 @@
       "page": 20
      }
     ]
+   },
+   {
+    "text": "A couple's work is $dW=M\\,d\\theta$, positive when the rotation is in the sense of the couple, and it is independent of the translating frame chosen — so a couple can be priced into an equilibrium by its moment times the virtual angle.",
+    "marks": [
+     "$dW=M\\,d\\theta$",
+     "independent of the translating frame"
+    ],
+    "page": 23
    }
   ],
   "callout": {
@@ -1057,6 +1108,14 @@
     ],
     "page": 19,
     "text": "The CM frame is a zero-momentum frame. Total kinetic energy splits as $K = K_{cm} + K_0$, CM motion plus motion about the CM, so $K$ is least when seen from the CM frame; for two bodies $K_0 = \\frac{1}{2}\\mu v_{rel}^2$."
+   },
+   {
+    "text": "The interaction impulse between two particles is $J=\\mu\\,\\Delta v_{rel}$: only the change in their relative velocity, times the reduced mass, decides how much momentum each one exchanges.",
+    "marks": [
+     "$J=\\mu\\,\\Delta v_{rel}$",
+     "change in their relative velocity"
+    ],
+    "page": 22
    }
   ],
   "callout": {
@@ -1065,7 +1124,7 @@
     "Work in an inertial frame moving with the initial velocity of the CM — the NTF.",
     "Momentum and energy equations collapse: often one equation, one line."
    ],
-   "title": "Ninja Teknik Frame"
+   "title": "The Initial-CM-Velocity Frame"
   },
   "formulas": [
    {
@@ -1156,7 +1215,7 @@
     "pattern": "A shell explodes in mid-air into fragments; locate the other fragment"
    },
    {
-    "move": "Use the Ninja Teknik Frame: in the NTF the whole rise is $\\frac{1}{2}\\mu v^2 = mgh$, giving $h = Mv^2/[2(M+m)g]$ in one line.",
+    "move": "Use the initial-CM-velocity frame: in that frame the whole rise is $\\frac{1}{2}\\mu v^2 = mgh$, giving $h = Mv^2/[2(M+m)g]$ in one line.",
     "page": 28,
     "pattern": "A disc climbs a smooth movable ramp; maximum height asked"
    }
@@ -1220,6 +1279,14 @@
     ],
     "page": 14,
     "text": "In an oblique collision, resolve velocities along and perpendicular to the line of impact: the perpendicular components remain unchanged, and every head-on formula applies to the normal components alone, with $u_1, u_2, v_1, v_2$ replaced by $u_{1N}, u_{2N}, v_{1N}, v_{2N}$."
+   },
+   {
+    "text": "Collisions are classified by $e$ through the energy loss: $e=1$ loses nothing, $0<e<1$ loses part of the CM-frame kinetic energy, and $e=0$ loses all of it — the loss is the fraction $(1-e^2)$ of the CM-frame energy, never of the lab-frame energy.",
+    "marks": [
+     "fraction $(1-e^2)$ of the CM-frame energy",
+     "never of the lab-frame energy"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -1381,6 +1448,13 @@
       "page": 15
      }
     ]
+   },
+   {
+    "text": "Heat lost when links stop suddenly is frame independent, so it can be computed in whichever frame makes it obvious — from the hand's frame in the pulled-back chain, the chain's whole initial kinetic energy is the heat.",
+    "marks": [
+     "Heat lost when links stop suddenly is frame independent"
+    ],
+    "page": 17
    }
   ],
   "callout": {
@@ -1548,6 +1622,14 @@
     ],
     "page": 15,
     "text": "As a load grows, the normal reaction shifts towards the edge it will topple about. Toppling starts when the whole normal sits at that edge; slipping starts at limiting friction — whichever threshold is reached first happens first."
+   },
+   {
+    "text": "A body in equilibrium under exactly three forces has them concurrent or parallel: if two lines of action meet at a point, the third must pass through that point too, or its torque about the point would be unbalanced.",
+    "marks": [
+     "concurrent or parallel",
+     "third must pass through that point"
+    ],
+    "page": 9
    }
   ],
   "callout": {
@@ -1685,7 +1767,7 @@
      "parallel-axis through the centroidal axis"
     ],
     "page": 21,
-    "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia in the notes are old ones moved, not integrated afresh."
+    "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia here are old ones moved, not integrated afresh."
    },
    {
     "marks": [
@@ -1700,6 +1782,14 @@
       "page": 27
      }
     ]
+   },
+   {
+    "text": "Scaling is a trap of its own: $I$ grows as mass times length squared, so when a disc's radius, thickness or density changes, rescale the mass first and only then the length factor. A squeezed shape (ellipse from circle) scales $I$ by the square of the squeeze factor in that direction.",
+    "marks": [
+     "mass times length squared",
+     "square of the squeeze factor"
+    ],
+    "page": 26
    }
   ],
   "callout": {
@@ -1875,6 +1965,14 @@
     ],
     "page": 13,
     "text": "Everything else is machinery on the standard table: constant-multiple, sum and difference rules split a function up; product, quotient and chain rules handle it assembled; logarithmic, implicit and parametric differentiation are chosen by the shape of the relation, not by habit."
+   },
+   {
+    "text": "The standard table is the chapter's engine, and its signs are the trap: cosine, cotangent and cosecant differentiate to negatives, as do $\\cos^{-1}x$ and $\\cot^{-1}x$, while sine, tangent, $\\sin^{-1}x$ and $\\tan^{-1}x$ stay positive.",
+    "marks": [
+     "its signs are the trap",
+     "stay positive"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -1983,7 +2081,7 @@
    "An infinitesimal interval is arbitrarily close to zero, not literal zero — $0/0$ itself is undefined.",
    "Do not use the quotient rule just because something is written as a quotient: divide first when you can, e.g. $(3x^2 + 2\\sqrt{x})/x = 3x + 2x^{-1/2}$.",
    "For $f(x)^{g(x)}$, take logarithm before differentiating — $x$ is an argument of both parts, so direct chain rule cannot be done.",
-   "Differentiating with respect to a third variable, never drop the chain factor: the notes flag 'Remember to put $dx/d\\theta$'.",
+   "Differentiating with respect to a third variable, never drop the chain factor: remember explicitly to put $dx/d\\theta$.",
    "In implicit work, every $y$-term differentiated with respect to $x$ must carry its own $y'$ factor."
   ],
   "thin": false
@@ -2044,6 +2142,14 @@
     ],
     "page": 13,
     "text": "A is as good as a permanent axis for velocities, kinetic energy and angular momentum, but not for accelerations: its own acceleration need not be zero. To write $\\tau = I\\alpha$ about A, first add the pseudo force for A's acceleration; for a balanced wheel that pseudo force passes through the CM, so its torque about A (and about C) vanishes."
+   },
+   {
+    "text": "Rolling energy has a shortcut with a condition: $KE=\\frac{1}{2}I_A\\omega^2$ about the contact point works only in pure rolling, where the contact really is A. The moment the wheel slips, A moves off the contact and the shortcut must be rebuilt about the true instantaneous axis.",
+    "marks": [
+     "only in pure rolling",
+     "A moves off the contact"
+    ],
+    "page": 10
    }
   ],
   "callout": {
@@ -2152,7 +2258,7 @@
    "Velocity of the instantaneous axis is zero, its acceleration is not — never treat A as a fixed axis for accelerations without pseudo forces.",
    "In slipping, never write $W_f = -\\mu mg\\cos\\theta \\times l$ — different particles keep coming into contact; integrate the power of friction or use the work–energy theorem.",
    "In pure rolling, assume friction in either direction freely — a negative answer simply means it acts the other way.",
-   "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative (Irodov missed this case).",
+   "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative.",
    "The bottommost point is not automatically the instantaneous axis: for a ring with a welded bead on a smooth surface it is not, and the ring's centre is not the system's CM."
   ],
   "thin": false
@@ -2208,6 +2314,14 @@
     ],
     "page": 25,
     "text": "In 3D, angular velocities add as vectors and, about principal axes, $\\vec L = I_x\\omega_x\\hat i + I_y\\omega_y\\hat j + I_z\\omega_z\\hat k$ — so $\\vec L$ need not be parallel to $\\vec\\omega$, and a rotating $\\vec L$ gives precession via $\\vec\\tau = d\\vec L/dt$."
+   },
+   {
+    "text": "Choosing the point is the whole skill in collisions: conserve $L$ about the pivot, the step edge or the contact line — wherever the unknown impulses have no moment — and energy and linear momentum may both fail while $L$ about that point survives untouched.",
+    "marks": [
+     "Choosing the point is the whole skill",
+     "unknown impulses have no moment"
+    ],
+    "page": 17
    }
   ],
   "callout": {
@@ -2378,6 +2492,14 @@
     ],
     "page": 28,
     "text": "In an accelerating or rotating vessel, work in the vessel frame with pseudo-gravity: the free surface tilts so that $\\tan\\theta = a/g$, isobars stay parallel to it, and buoyancy gains an extra term along the acceleration. Under steady rotation the surface becomes the paraboloid $y = \\omega^2 x^2/2g$."
+   },
+   {
+    "text": "Gauge pressure is the working pressure of hydrostatics: atmospheric pressure acts on both sides of walls and gates and cancels in net force and torque, so $F_R=P_cA$ and buoyancy are computed with gauge pressures unless a vacuum or trapped gas makes the offset real.",
+    "marks": [
+     "Gauge pressure is the working pressure",
+     "cancels in net force and torque"
+    ],
+    "page": 11
    }
   ],
   "callout": {
@@ -2480,7 +2602,7 @@
    {
     "move": "Use the hollow method: while fully submerged a density-matched sphere costs no work; once it emerges, work = gain in the sphere's potential energy minus the potential energy lost by surface water scraped to fill the hollow, giving $W = mgr$.",
     "page": 23,
-    "pattern": "Work done in slowly pulling a submerged body out of water (Pathfinder sphere of water's own density resting on the bottom)"
+    "pattern": "Work done in slowly pulling a submerged body out of water (sphere of water's own density resting on the bottom)"
    }
   ],
   "remember": [
@@ -2718,6 +2840,14 @@
       "page": 35
      }
     ]
+   },
+   {
+    "text": "Scaling decides most elongation questions before any numbers: $\\Delta L=FL/(YA)$ is proportional to length, inversely proportional to area, and a rod is a spring of stiffness $YA/L$. Series rods add stretches, parallel rods share load — the spring rules with $YA/L$ in place of $k$.",
+    "marks": [
+     "$\\Delta L=FL/(YA)$",
+     "spring of stiffness $YA/L$"
+    ],
+    "page": 17
    }
   ],
   "callout": {
@@ -2815,12 +2945,12 @@
    {
     "move": "Tension varies along the rod, $T(x) = Wx/l$, so use local strain: integrate $dy = \\frac{F}{AY}\\,dx$ to get $\\Delta l = \\frac{Wl}{2AY}$; volume change follows from $\\frac{\\Delta V}{V} = (1-2\\nu)\\frac{\\Delta l}{l}$.",
     "page": 23,
-    "pattern": "Elongation of a rod under its own weight (Irodov 1.298)"
+    "pattern": "Elongation of a rod under its own weight"
    },
    {
     "move": "Write the bending moment $M(x)$ from a sectional FBD, insert it in Euler's equation $\\frac{d^2y}{dx^2} = \\frac{M}{YI}$ with $I = bd^3/12$, and integrate twice using slope zero at the centre — giving $\\delta = \\frac{Wl^3}{4bd^3Y}$.",
     "page": 29,
-    "pattern": "Maximum sag of a simply supported beam under a central point load (NCERT)"
+    "pattern": "Maximum sag of a simply supported beam under a central point load"
    }
   ],
   "remember": [
@@ -2889,6 +3019,15 @@
     ],
     "page": 13,
     "text": "A sphere in laminar flow feels Stokes drag $F_v = 6\\pi\\mu r v$, growing with speed. A sinking (or rising) ball accelerates until drag exactly balances weight minus buoyancy — that balance speed is the terminal velocity, and it scales as $r^2|\\rho - \\sigma|$, not as $r$."
+   },
+   {
+    "text": "The flow regime is not decided by speed alone: the Reynolds number folds in density, viscosity and the geometry's characteristic length, and the middle band is a transition, not a sharp switch — laminar below roughly $2000$–$2300$, turbulent above roughly $2000$–$2900$ depending on the convention quoted.",
+    "marks": [
+     "transition",
+     "not a sharp switch",
+     "characteristic length"
+    ],
+    "page": 15
    }
   ],
   "callout": {
@@ -3084,6 +3223,14 @@
     ],
     "page": 8,
     "text": "The meniscus shape is set by the contest between adhesive forces (liquid–solid) and cohesive forces (liquid–liquid): adhesion winning gives an acute contact angle and a concave meniscus, cohesion winning gives an obtuse angle and a convex one. The same balance drives capillary rise — or capillary fall when the angle is obtuse."
+   },
+   {
+    "text": "Where three films meet along a line, force balance alone fixes the geometry: three equal pulls can only balance at $120^\\circ$ to each other, so every film junction is a $120^\\circ$ junction.",
+    "marks": [
+     "three equal pulls",
+     "$120^\\circ$"
+    ],
+    "page": 13
    }
   ],
   "callout": {
@@ -3264,6 +3411,14 @@
     ],
     "page": 11,
     "text": "For any new system, do not guess a period — generate the SHM equation by one of three routes: force method ($\\vec{F} = m\\vec{a}$ at a general coordinate), torque method ($\\tau = I\\alpha$), or the energy method (write KE + PE = constant in one variable, differentiate, cancel the velocity). Then read $\\omega$ off the standard form. Near any stable equilibrium this collapses to $T = 2\\pi\\sqrt{m/U''(x_0)}$, and the simple pendulum is just the physical pendulum with $I_O = ml^2$."
+   },
+   {
+    "text": "SHM is the small-oscillation limit of almost everything: near a stable equilibrium any potential is locally quadratic, $T = 2\\pi\\sqrt{m/U''(x_0)}$, and only the exactly quadratic potential keeps that period independent of amplitude.",
+    "marks": [
+     "locally quadratic",
+     "independent of amplitude"
+    ],
+    "page": 32
    }
   ],
   "callout": {
@@ -3454,6 +3609,14 @@
       "page": 18
      }
     ]
+   },
+   {
+    "text": "Three different frequencies run through this chapter and must not be swapped: the undamped $\\omega_0$, the damped oscillation $\\sqrt{\\omega_0^2-\\beta^2}$, and the resonance peak $\\sqrt{\\omega_0^2-2\\beta^2}$ — in that descending order.",
+    "marks": [
+     "Three different frequencies",
+     "descending order"
+    ],
+    "page": 19
    }
   ],
   "callout": {
@@ -3634,6 +3797,14 @@
     ],
     "page": 11,
     "text": "If the same measured variable appears in two parts of an expression, the errors are correlated: never add the parts' fractional errors separately. Simplify to one expression in the raw variables, collect each variable's coefficient, and only then take the modulus."
+   },
+   {
+    "text": "The most expensive error habit is splitting a formula whose parts share a variable: combine first, collect each variable's coefficient, and take moduli only at the end.",
+    "marks": [
+     "combine first",
+     "moduli only at the end"
+    ],
+    "page": 11
    }
   ],
   "callout": {
@@ -3797,7 +3968,7 @@
      "set its derivative to zero"
     ],
     "page": 7,
-    "text": "Every applied optimisation in the notes follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point."
+    "text": "Every applied optimisation follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point."
    },
    {
     "marks": [
@@ -3805,6 +3976,14 @@
     ],
     "page": 16,
     "text": "Related rates are one differentiation away: write the geometric relation between the quantities, then differentiate both sides with respect to time — as with the balloon, $V=\\frac{4}{3}\\pi r^3$ gives $\\dot r = \\frac{1}{4\\pi r^2}\\dot V$."
+   },
+   {
+    "text": "An inflection point is certified by a sign change of $f''$, not by $f''=0$ alone — exactly parallel to an extremum needing a sign change of $f'$, not merely $f'=0$.",
+    "marks": [
+     "certified by a sign change of $f''$",
+     "not merely $f'=0$"
+    ],
+    "page": 6
    }
   ],
   "callout": {
@@ -3873,7 +4052,7 @@
     "label": "Radius of curvature of y = f(x)",
     "page": 22,
     "symbols": {},
-    "tex": "R = \\frac{(1+y'^2)^{3/2}}{y''}"
+    "tex": "R = \\frac{(1+y'^2)^{3/2}}{|y''|}"
    }
   ],
   "patterns": [
@@ -3883,7 +4062,7 @@
     "pattern": "Absolute maximum/minimum asked on a closed interval, e.g. $f(x)=10x(2-\\ln x)$ on $[1,e^2]$"
    },
    {
-    "move": "Solve $f'(x)=0$ and read the sign of $f''$ at each point; if $f''=0$ there, check the sign of $f''$ on either side — for $(x^2-1)^3$, $x=\\pm1$ turn out to be neither maximum nor minimum.",
+    "move": "Solve $f'(x)=0$ and read the sign of $f''$ at each point; if $f''=0$ there, check the sign of $f'$ on either side — for $(x^2-1)^3$, $x=\\pm1$ turn out to be neither maximum nor minimum.",
     "page": 4,
     "pattern": "Classify the critical points of a given function"
    },
@@ -3900,7 +4079,7 @@
    {
     "move": "Write total time $T$ using the constraint linking the two legs, set $dT=0$ and eliminate the other rate; light gives Snell's law, the car gives turn-off distance $x = l/\\sqrt{\\eta^2-1}$.",
     "page": 9,
-    "pattern": "Quickest path across two regions of different speeds (light across media, car leaving a highway — Irodov 1.17)"
+    "pattern": "Quickest path across two regions of different speeds (light across media, car leaving a highway)"
    },
    {
     "move": "Write the constraint relation, first eliminate the extra variable using the geometry (in the cone, similar triangles give $x=y/2$, so $V=\\frac{1}{12}\\pi y^3$), then differentiate with respect to $t$ and put in the instant's values.",
@@ -3911,7 +4090,7 @@
   "remember": [
    "On a limited domain, always check the end points as well — an end point can be the absolute extremum.",
    "$f'(x)=0$ does not guarantee an extremum: $f(x)=x^3$ has a critical point at $x=0$ that is neither maximum nor minimum.",
-   "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f''$ on either side before concluding.",
+   "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f'$ on either side before concluding.",
    "In related rates and Taylor estimates, always convert angles to radians before differentiating.",
    "Linear approximation is only as good as $\\Delta x$ is small — if $\\Delta x$ is large, the error in the estimate increases."
   ],
@@ -3959,6 +4138,14 @@
     ],
     "page": 11,
     "text": "Which quantities are 'fundamental' is pure convention, not physics: SI chose seven, but force, velocity and time work just as well as a base set — provided no member of the set can be expressed through the others (energy, momentum, velocity fail, since $E = p \\times v$)."
+   },
+   {
+    "text": "Behind Rayleigh's method stands the Buckingham $\\pi$ theorem: $n$ quantities spanning $k$ dimensions collapse into $n-k$ dimensionless ratios, and the physics is a relation between those ratios alone.",
+    "marks": [
+     "Buckingham",
+     "dimensionless ratios"
+    ],
+    "page": 9
    }
   ],
   "callout": {
@@ -4161,6 +4348,14 @@
     ],
     "page": 4,
     "text": "When the main-scale mark that coincides is not named, the leftover fraction $x$ of the reading obeys $0 < x < 1\\,\\mathrm{VSD}$; that bound alone fixes the unknown integer mark $n$ in the coincidence equation."
+   },
+   {
+    "text": "Vernier divisions need not even be equal: when they shrink in arithmetic progression ($0.95, 0.90, 0.85, 0.80$ mm, ...), add the actual lengths of the divisions before the coinciding one into the coincidence equation instead of writing $k\\,\\mathrm{VSD}$.",
+    "marks": [
+     "need not even be equal",
+     "actual lengths"
+    ],
+    "page": 5
    }
   ],
   "callout": {
@@ -4290,6 +4485,14 @@
     ],
     "page": 3,
     "text": "The error in any screw gauge or micrometer measurement is one least count. Propagate it by log differentiation: a quantity raised to a power contributes that many times its relative error."
+   },
+   {
+    "text": "Comparing two instruments is a least-count comparison done symbolically: build the vernier least count from $\\mathrm{MSD} - \\mathrm{VSD}$ and the screw-gauge least count from pitch over divisions, keeping the pitch in main-scale divisions until a value is forced.",
+    "marks": [
+     "least-count comparison done symbolically",
+     "keeping the pitch in main-scale divisions"
+    ],
+    "page": 5
    }
   ],
   "callout": {
@@ -4460,6 +4663,14 @@
     ],
     "page": 4,
     "text": "Temperature cannot fall indefinitely: if the molecules of a gas stopped colliding with the walls, its pressure would be zero, and setting $P = 0$ in the gas-thermometer formula gives about $-273.16^\\circ\\mathrm{C}$. Temperatures below this cannot exist — it is the theoretically minimum achievable temperature, and the zero of the Kelvin scale."
+   },
+   {
+    "text": "Two absolute scales differ only in the size of their degree: each reading is its own triple-point value times the same pressure fraction $P/P_{tr}$, so converting between them is a pure ratio with no offset.",
+    "marks": [
+     "differ only in the size of their degree",
+     "pure ratio with no offset"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -4640,6 +4851,14 @@
     ],
     "page": 9,
     "text": "On a pressure–temperature phase diagram the three curves meet at the triple point, where solid, liquid and gas coexist; for water this is $(0.006\\ \\mathrm{atm},\\ 0.01^\\circ\\mathrm{C})$, and beyond the critical temperature $374^\\circ\\mathrm{C}$ no pressure can liquefy the gas."
+   },
+   {
+    "text": "Steam mixing is decided the same way as ice mixing: compare the heat released by condensing all the steam against the heat needed to melt all the ice, assume a final state, solve, and then check the temperature lies in the range that state allows.",
+    "marks": [
+     "decided the same way as ice mixing",
+     "check the temperature lies in the range"
+    ],
+    "page": 6
    }
   ],
   "callout": {
@@ -4831,6 +5050,14 @@
     ],
     "page": 9,
     "text": "If expansion is prevented, it reappears as elastic stress: imagine the body first expanding freely to its natural size, then being compressed back to the constrained size by the walls. That compression gives the stress and the force."
+   },
+   {
+    "text": "A bimetallic strip turns unequal expansion into bending: the metal with the larger $\\alpha$ takes the longer, convex path, with interface radius about $t/[(\\alpha_2-\\alpha_1)\\Delta T]$ for strips of thickness $t$ each.",
+    "marks": [
+     "turns unequal expansion into bending",
+     "convex path"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -5021,6 +5248,14 @@
     ],
     "page": 28,
     "text": "Equipartition splits energy equally: each degree of freedom carries $\\frac{1}{2}kT$ per particle, so $U = \\frac{f}{2}nRT$ with $f = 3$ (monoatomic), $5$ (diatomic), $6$ (non-linear polyatomic), excluding vibration. Real gases break the ideal assumptions; van der Waals repairs them with attraction ($a$) and excluded volume ($b$)."
+   },
+   {
+    "text": "Specific heats read straight off the degrees of freedom: $C_V = \\frac{f}{2}R$, $C_P = C_V + R$, so $\\gamma = 1 + 2/f$ — and a mixture is handled by mole-averaging $f$ first, never by averaging $\\gamma$.",
+    "marks": [
+     "read straight off the degrees of freedom",
+     "mole-averaging $f$ first"
+    ],
+    "page": 31
    }
   ],
   "callout": {
@@ -5200,6 +5435,14 @@
     ],
     "page": 17,
     "text": "Non-polytropic curves can turn inside the process. At an interior maximum or minimum of $T$ the curve is tangent to an isotherm; at a heat-reversal point it is tangent to an adiabat. In free expansion $\\Delta Q = \\Delta W = \\Delta U = 0$ — it is simultaneously adiabatic and isothermal."
+   },
+   {
+    "text": "Throttling through a porous plug conserves enthalpy, $H=U+PV=\\text{const}$, not $U$: an ideal gas keeps its temperature, a real gas may heat or cool. Free expansion is the opposite bookkeeping — there $U$ itself is conserved.",
+    "marks": [
+     "conserves enthalpy, $H=U+PV=\\text{const}$, not $U$",
+     "Free expansion is the opposite bookkeeping"
+    ],
+    "page": 25
    }
   ],
   "callout": {
@@ -5375,6 +5618,14 @@
     ],
     "page": 13,
     "text": "Entropy is a state property: $\\Delta S = \\int dQ_{rev}/T$ depends only on the end states, so even when a change is irreversible, calculate $\\Delta S$ along an imagined reversible path between the same states; over any complete cycle $\\Delta S = 0$."
+   },
+   {
+    "text": "Entropy ties the chapter together: $\\Delta S=\\int dQ_{rev}/T$ is a state property, $S=k\\ln\\Omega$ counts microstates, and $\\oint\\delta Q/T\\le 0$ tests every claimed cycle — equality only when reversible.",
+    "marks": [
+     "$\\Delta S=\\int dQ_{rev}/T$ is a state property",
+     "$\\oint\\delta Q/T\\le 0$"
+    ],
+    "page": 21
    }
   ],
   "callout": {
@@ -5564,6 +5815,14 @@
     ],
     "page": 22,
     "text": "Planck's radiation law gives the whole blackbody spectrum $I(\\lambda, T)$. Integrating it over all wavelengths yields Stefan's $T^4$ law; differentiating it yields Wien's law, $\\lambda_{max} T = b$ — the peak shifts to shorter wavelengths as the body gets hotter."
+   },
+   {
+    "text": "Radiation geometry is its own tool: solid angle, Lambert's $\\cos\\theta$, $E=\\pi I$ and view factors with $A_1f_{12}=A_2f_{21}$ decide where the $\\sigma T^4$ power actually goes; unpowered surfaces settle where received and emitted radiation balance.",
+    "marks": [
+     "Radiation geometry is its own tool",
+     "$A_1f_{12}=A_2f_{21}$"
+    ],
+    "page": 29
    }
   ],
   "callout": {
@@ -5747,6 +6006,14 @@
     ],
     "page": 11,
     "text": "A definite integral is a sum of infinitesimal parts. For lengths, areas and volumes, write one small element ($dl$, $dA$ or $dV$) and integrate it over the whole figure."
+   },
+   {
+    "text": "Definite-integral properties are area bookkeeping: zero width gives zero, constant multiples and sums pass through the integral sign, and adjoining intervals add — all read off the signed-area picture.",
+    "marks": [
+     "area bookkeeping",
+     "adjoining intervals add"
+    ],
+    "page": 6
    }
   ],
   "callout": {
@@ -5916,6 +6183,14 @@
     ],
     "page": 10,
     "text": "For continuous charge, take an element $dQ$, write its field, and let symmetry kill one component before integrating: ring elements give the disc, the disc with $R \\to \\infty$ gives the sheet, and a lamina reduces to its solid angle."
+   },
+   {
+    "text": "Continuous charge is handled by elements plus symmetry: ring, arc, disc and rod results all come from killing one component before integrating, and the lamina shortcut $E_N=k\\sigma\\Omega$ replaces integration by solid angle when $\\sigma$ is uniform.",
+    "marks": [
+     "elements plus symmetry",
+     "$E_N=k\\sigma\\Omega$"
+    ],
+    "page": 18
    }
   ],
   "callout": {
@@ -6117,6 +6392,14 @@
     ],
     "page": 12,
     "text": "Field and potential are two views of the same thing: $\\vec E = -\\vec\\nabla V$ — the field is the negative rate of change of potential in each direction. Reverse it by partial integration: integrating w.r.t. $x$ leaves an arbitrary function of the other variables, fixed by the remaining components and the chosen reference point."
+   },
+   {
+    "text": "Potential is the scalar shortcut: superposition adds $kq/r$ terms without components, $\\vec E=-\\vec\\nabla V$ recovers the field, and pair counting $U=\\sum kq_iq_j/r_{ij}$ (each pair once) gives system energy — with $U=0$ forced when every charge is in equilibrium.",
+    "marks": [
+     "Potential is the scalar shortcut",
+     "each pair once"
+    ],
+    "page": 7
    }
   ],
   "callout": {
@@ -6295,6 +6578,14 @@
     ],
     "page": 9,
     "text": "Everything a dipole does in a field follows from $U = -\\vec p \\cdot \\vec E$: torque $\\vec\\tau = \\vec p \\times \\vec E$ turns it, $\\vec F = -\\nabla U$ pulls it in a non-uniform field, and minimum $U$ at $\\theta = 0^\\circ$ is its stable equilibrium."
+   },
+   {
+    "text": "One scalar runs the chapter: $U=-\\vec p\\cdot\\vec E$ gives torque by rotation, force by $\\vec F=-\\vec\\nabla U$, dipole–dipole energy by inserting one dipole's field, and stability from its minima — while $V=kp\\cos\\theta/r^2$ and $\\vec E$ falling as $1/r^3$ describe what the dipole itself produces.",
+    "marks": [
+     "One scalar runs the chapter: $U=-\\vec p\\cdot\\vec E$",
+     "falling as $1/r^3$"
+    ],
+    "page": 9
    }
   ],
   "callout": {
@@ -6466,6 +6757,14 @@
     ],
     "page": 42,
     "text": "Total electrostatic energy = self energies + interaction energies. Self energy is the work of assembling a body from infinity, and it is stored in the field itself, with density $u = \\frac{1}{2}\\epsilon_0 E^2$ everywhere in space."
+   },
+   {
+    "text": "Self energy depends on how the charge is spread, not only on $Q$ and $R$: a shell stores $kQ^2/2R$, a uniformly charged solid sphere $3kQ^2/5R$ (the extra tenth, $kQ^2/10R$, sits in the field inside the sphere), and a uniform disc $8kQ^2/3\\pi R$. In every case $U \\propto Q^2/\\text{(linear size)}$.",
+    "marks": [
+     "depends on how the charge is spread",
+     "extra tenth"
+    ],
+    "page": 41
    }
   ],
   "callout": {
@@ -6660,6 +6959,14 @@
       "page": 21
      }
     ]
+   },
+   {
+    "text": "Earthing fixes potential, not charge: an earthed conductor sits at zero potential but can still carry charge whenever other charges are nearby — earth supplies exactly the charge that the zero-potential condition demands, no more and no less.",
+    "marks": [
+     "fixes potential, not charge",
+     "zero-potential condition demands"
+    ],
+    "page": 28
    }
   ],
   "callout": {
@@ -6824,6 +7131,14 @@
     ],
     "page": 36,
     "text": "Gravity is a central force, so in any orbit both angular momentum and mechanical energy are conserved. For an ellipse the energy depends only on the semi-major axis, $E = -\\frac{GMm}{2a}$ — orbits with the same major axis but different eccentricities carry the same total energy."
+   },
+   {
+    "text": "Gravitation has its own Gauss law with a sign change: the flux of $\\vec g$ through a closed surface is $-4\\pi G M_{in}$, negative because field lines point inwards towards mass. Field, potential, flux and shell results all mirror electrostatics with mass in the role of charge.",
+    "marks": [
+     "sign change",
+     "point inwards towards mass"
+    ],
+    "page": 54
    }
   ],
   "callout": {
@@ -6999,6 +7314,14 @@
     ],
     "page": 43,
     "text": "Two equal waves travelling in opposite directions superpose into a standing wave $y = 2A \\sin kx \\cos \\omega t$: nodes (never move) sit every $\\lambda/2$, antinodes midway between them, and no power crosses a node or an antinode."
+   },
+   {
+    "text": "At a junction, amplitude and energy tell different stories: entering a rarer string the transmitted amplitude can exceed the incident one, yet the transmitted energy fraction $4v_1v_2/(v_1+v_2)^2$ is always below 1 — the lighter string moves more but carries energy away no faster than it arrives.",
+    "marks": [
+     "amplitude and energy tell different stories",
+     "always below 1"
+    ],
+    "page": 41
    }
   ],
   "callout": {
@@ -7186,6 +7509,14 @@
       "page": 30
      }
     ]
+   },
+   {
+    "text": "Reflection at a boundary between two media is decided by the product $\\rho v$ (the acoustic impedance), not by speed alone: sound going from air to water has its displacement wave flipped by $\\pi$ even though sound is faster in water, because $\\rho v$ is far larger there.",
+    "marks": [
+     "acoustic impedance",
+     "not by speed alone"
+    ],
+    "page": 20
    }
   ],
   "callout": {
@@ -7383,6 +7714,14 @@
     ],
     "page": 20,
     "text": "When a switch is shifted, charges move almost instantaneously and part of the battery's work is lost as heat (radiation): $\\Delta W_{bat} = \\Delta U + \\Delta H$. If the change is made very slowly — plates moved or a slab inserted gradually — no heat is generated, but the external agent's work must enter the balance: $\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$."
+   },
+   {
+    "text": "Concentric shells with earthing become an ordinary circuit: imagine one more shell at infinity shorted to earth (zero potential), put one capacitor in each gap between neighbouring shells, label equal potentials with one node, and combine — a shorted or hanging gap-capacitor then drops out by itself.",
+    "marks": [
+     "one more shell at infinity",
+     "drops out by itself"
+    ],
+    "page": 34
    }
   ],
   "callout": {
@@ -7562,6 +7901,14 @@
     ],
     "page": 12,
     "text": "Fully filling a parallel-plate capacitor multiplies capacitance by $K$: at the same plate charge the bound charge cuts the field to $E_0/K$, so the potential difference falls by $K$ and $C' = KC$."
+   },
+   {
+    "text": "At a dielectric boundary the two components behave oppositely: the tangential field is continuous, $E_{1t}=E_{2t}$, while the normal field jumps so that $K_1E_{1N}=K_2E_{2N}$ when no free charge sits on the boundary. Field lines therefore bend (refract) on entering a dielectric.",
+    "marks": [
+     "tangential field is continuous",
+     "normal field jumps"
+    ],
+    "page": 6
    }
   ],
   "callout": {
@@ -7761,6 +8108,14 @@
     ],
     "page": 19,
     "text": "The dot product keeps the parallel part of one vector along another and returns a scalar, $\\vec A \\cdot \\vec B = AB\\cos\\theta$; the cross product builds a new vector perpendicular to both, of size $AB\\sin\\theta$. Work and projection run on the dot; torque and area run on the cross."
+   },
+   {
+    "text": "Three vectors give volume through the scalar triple product, $V=|(\\vec a\\times\\vec b)\\cdot\\vec c|$, and zero volume is the coplanarity test — the 3D partner of the dot product's perpendicularity test and the cross product's parallelism test.",
+    "marks": [
+     "zero volume is the coplanarity test",
+     "parallelism test"
+    ],
+    "page": 26
    }
   ],
   "callout": {
@@ -7924,6 +8279,14 @@
     ],
     "page": 16,
     "text": "Every circuit of batteries, current sources and resistors is linear: each branch current is a linear combination of the sources. That one fact powers superposition, Thevenin, Norton, Millman and reciprocity — replace a messy network by one source and one resistance seen from the load's terminals."
+   },
+   {
+    "text": "A steady current needs surface charge: when a circuit is first closed, charge briefly accumulates on the conductor surface and that distribution creates the field inside the wire that drives the current along it, even though the net charge enclosed in the volume stays zero. The tangential field just outside equals the tangential field just inside.",
+    "marks": [
+     "surface charge",
+     "tangential field just outside"
+    ],
+    "page": 7
    }
   ],
   "callout": {
@@ -8120,6 +8483,14 @@
       "page": 8
      }
     ]
+   },
+   {
+    "text": "Every real meter loads the circuit it measures: an ammeter's small resistance adds in series and a voltmeter's finite resistance draws a parallel current. Null methods — metre bridge and potentiometer — escape this at balance, because the galvanometer branch then carries no current at all.",
+    "marks": [
+     "loads the circuit",
+     "no current at all"
+    ],
+    "page": 11
    }
   ],
   "callout": {
@@ -8313,6 +8684,14 @@
     ],
     "page": 6,
     "text": "Energy bookkeeping while charging: $\\mathcal{E}i = i^2R + iq/C$ splits battery power into heat and storage. In complete charging from zero charge, exactly $50\\%$ is dissipated and $50\\%$ is stored."
+   },
+   {
+    "text": "A leaky capacitor is an ideal capacitor in parallel with its own dielectric resistance, so it self-discharges with $\\tau=\\rho\\epsilon_0k$ whatever its shape or size. Even held at fixed voltage it keeps passing a steady leakage current — it never becomes a perfect open circuit.",
+    "marks": [
+     "leaky capacitor",
+     "never becomes a perfect open circuit"
+    ],
+    "page": 15
    }
   ],
   "callout": {
@@ -8498,6 +8877,14 @@
     ],
     "page": 33,
     "text": "A wire is a system of moving charges, so $d\\vec F = I\\,d\\vec l \\times \\vec B$; in uniform $\\vec B$ the whole wire feels $\\vec F = I\\,\\vec l \\times \\vec B$ with $\\vec l$ joining its end points. A loop is then a magnetic dipole $\\vec m = I\\vec A$: it feels torque $\\vec\\tau = \\vec m \\times \\vec B$ and carries energy $U = -\\vec m \\cdot \\vec B$, exactly like an electric dipole."
+   },
+   {
+    "text": "With friction or viscous drag added, the split of labour is clean: magnetic force supplies only the centripetal acceleration and friction only the tangential acceleration, so energy loss is entirely friction's doing while the velocity vector still rotates at the gyro-frequency $\\omega=qB/m$.",
+    "marks": [
+     "split of labour",
+     "entirely friction's doing"
+    ],
+    "page": 13
    }
   ],
   "callout": {
@@ -8684,6 +9071,14 @@
     ],
     "page": 19,
     "text": "Ampere's law trades integration for symmetry: $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}$. Only enclosed current counts — currents outside the loop contribute nothing to the circulation. With a well-chosen Amperian loop it gives the cylinder, solenoid, toroid and current sheet in a few lines."
+   },
+   {
+    "text": "Parallel wires attract or repel with force per unit length $F/l=\\mu_0I_1I_2/2\\pi d$: like currents attract, unlike currents repel. This fixed the classical ampere — 1 A in wires 1 m apart gives $2\\times10^{-7}$ N/m.",
+    "marks": [
+     "like currents attract",
+     "classical ampere"
+    ],
+    "page": 16
    }
   ],
   "callout": {
@@ -8869,6 +9264,14 @@
     ],
     "page": 26,
     "text": "Ferromagnetism comes from domains: microscopic regions where all atomic moments already align. A field grows the favourably aligned domains; above the Curie temperature the domain structure collapses and the material turns paramagnetic. Hysteresis — retentivity and coercivity — then decides permanent magnet versus electromagnet material."
+   },
+   {
+    "text": "Choosing a magnet material is reading a hysteresis loop: high retentivity and coercivity for permanent magnets, high permeability with a slim loop for electromagnets and cores, and soft iron again when the job is shielding a cavity from the field.",
+    "marks": [
+     "reading a hysteresis loop",
+     "shielding a cavity"
+    ],
+    "page": 30
    }
   ],
   "callout": {
@@ -9060,6 +9463,14 @@
     ],
     "page": 19,
     "text": "A changing $\\vec{B}$ creates a real, non-conservative electric field $\\vec{E}^{*}$ in space, with or without a conductor. In such fields Kirchhoff's law survives only loop-wise, $\\sum iR = \\varepsilon_{loop}$; branch-wise EMF and even potential difference may be unknowable without symmetry."
+   },
+   {
+    "text": "In a time-varying field the safe objects are whole loops: EMF, current and $iR$ drops are loop quantities, a voltmeter reads the $iR$ of its own branch, and eddy currents are the same loop law acting inside bulk metal.",
+    "marks": [
+     "safe objects are whole loops",
+     "inside bulk metal"
+    ],
+    "page": 20
    }
   ],
   "callout": {
@@ -9253,6 +9664,14 @@
       "page": 26
      }
     ]
+   },
+   {
+    "text": "One bookkeeping rule runs through the chapter: flux linkage $Li$ behaves like momentum — conserved across forced switching and in superconducting loops, divided by changes in parallel, and exchanged with charge in LC oscillation.",
+    "marks": [
+     "flux linkage $Li$ behaves like momentum",
+     "exchanged with charge in LC oscillation"
+    ],
+    "page": 14
    }
   ],
   "callout": {
@@ -9395,7 +9814,7 @@
      "rectified average value"
     ],
     "page": 1,
-    "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two."
+    "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. Any periodic function is therefore characterised by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two."
    },
    {
     "marks": [
@@ -9440,6 +9859,14 @@
       "page": 25
      }
     ]
+   },
+   {
+    "text": "Every AC answer is a phasor answer at one frequency: convert elements to impedances at that $\\omega$, combine them like resistances, and keep peak and rms values in separate columns until the end.",
+    "marks": [
+     "phasor answer at one frequency",
+     "keep peak and rms values in separate columns"
+    ],
+    "page": 14
    }
   ],
   "callout": {
@@ -9611,6 +10038,14 @@
     ],
     "page": 9,
     "text": "The wave's energy is shared equally between its electric and magnetic parts, flows along $\\vec E \\times \\vec B$ as the Poynting vector, and carries momentum — which is why radiation exerts pressure on a surface."
+   },
+   {
+    "text": "One ratio organises the whole chapter: $E/B$ equals the wave speed — $c$ in free space, $c/n$ in a dielectric — and with it come equal electric and magnetic energies, intensity $I = uc$ and pressure $I/c$.",
+    "marks": [
+     "One ratio organises the whole chapter",
+     "pressure $I/c$"
+    ],
+    "page": 22
    }
   ],
   "callout": {
@@ -9659,7 +10094,7 @@
     "tex": "u = u_E + u_B = \\frac{1}{2} \\epsilon_0 E^2 + \\frac{B^2}{2\\mu_0}, \\qquad u_E = u_B = \\frac{u}{2}"
    },
    {
-    "label": "Poynting vector (notes write it as I)",
+    "label": "Poynting vector",
     "page": 11,
     "symbols": {},
     "tex": "\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}"
@@ -9789,6 +10224,14 @@
     ],
     "page": 13,
     "text": "Graphs are the same calculus read geometrically: slope of $x$–$t$ is velocity and its concavity gives the sign of $a$; area under $v$–$t$ is displacement, under $a$–$t$ is change in velocity, under $a$–$x$ is change in kinetic energy per unit mass."
+   },
+   {
+    "text": "Relative motion is subtraction done consistently: relative position, velocity and acceleration are each the second body's quantity minus the first's, and meeting problems become one quadratic in the relative frame.",
+    "marks": [
+     "subtraction done consistently",
+     "one quadratic in the relative frame"
+    ],
+    "page": 21
    }
   ],
   "callout": {
@@ -9951,6 +10394,14 @@
       "page": 19
      }
     ]
+   },
+   {
+    "text": "Two habits solve most reflection problems: signed angles run in arithmetic progression between inclined mirrors, and Newtonian coordinates $xy = f^2$ turn spherical-mirror positions, magnifications and velocities into mental arithmetic.",
+    "marks": [
+     "signed angles run in arithmetic progression",
+     "mental arithmetic"
+    ],
+    "page": 21
    }
   ],
   "callout": {
@@ -10141,6 +10592,14 @@
     ],
     "page": 19,
     "text": "A prism is two refractions tied by $r_1 + r_2 = A$, giving deviation $\\delta = i + e - A$. At minimum deviation the passage is symmetric, $r_1 = r_2 = A/2$ and $i = e$; for a thin prism $\\delta = (\\mu - 1)A$, independent of $i$, and $\\mu$ varying with colour is what disperses white light."
+   },
+   {
+    "text": "Where the index varies continuously, Snell's law becomes an invariant along the ray: $\\mu\\sin\\theta$ constant for layered media, $\\mu r\\sin\\theta$ constant for spherically symmetric media — the ray bends gradually towards higher index instead of kinking at one surface.",
+    "marks": [
+     "invariant along the ray",
+     "bends gradually towards higher index"
+    ],
+    "page": 13
    }
   ],
   "callout": {
@@ -10270,7 +10729,8 @@
    "If the observation medium is denser than the object's, the relative index flips the result: apparent depth can exceed the real depth.",
    "An image formed before crossing the last refracting surface — even one inside the slab — is virtual, however real the geometry looks.",
    "In prism combinations $A_i$ is signed: an inverted prism enters with a negative angle in both $\\sum (\\mu_i - 1)A_i = 0$ and the achromatic condition.",
-   "A slab does disperse a single ray, but a real bundle emerges white; the common textbook slab diagram drawn as two opposed prisms is wrong."
+   "A slab does disperse a single ray, but a real bundle emerges white; the common textbook slab diagram drawn as two opposed prisms is wrong.",
+   "At Brewster's angle the reflected beam is completely polarized even though nothing totally reflects there — partial reflection below $\\theta_c$ is polarization-selective."
   ],
   "thin": false
  },
@@ -10330,6 +10790,14 @@
     ],
     "page": 19,
     "text": "Combinations are handled event by event, never by a new theory: lenses in contact add powers, $P = P_1 + P_2$ with $P = 1/f$; two separated lenses need the $-d/f_1f_2$ correction; and a silvered lens behaves as one effective mirror because the light refracts through the lens twice and reflects once."
+   },
+   {
+    "text": "A cylindrical lens focuses to a line, not a point — infinite radius in one plane, finite in the other — and that one-directional power is what corrects astigmatism.",
+    "marks": [
+     "focuses to a line, not a point",
+     "corrects astigmatism"
+    ],
+    "page": 37
    }
   ],
   "callout": {
@@ -10462,7 +10930,8 @@
    "Newtonian $xy = -f^2$ for a diverging lens is a silly-mistake trap: avoid it or use it with great caution.",
    "The separated-doublet equivalent lens is valid only for an object at infinity — never use it for any other case.",
    "Power in dioptres needs $f$ in metres in $P = 1/f$: converging lenses have positive power, diverging lenses negative.",
-   "Cutting off or blackening part of a lens (cut parallel to the principal axis) does not change the image's size or position — only its brightness drops; complete the lens mentally to locate the principal axis before solving."
+   "Cutting off or blackening part of a lens (cut parallel to the principal axis) does not change the image's size or position — only its brightness drops; complete the lens mentally to locate the principal axis before solving.",
+   "A thin film of any material on a surface does not move or resize the image; imagining such films is how silvered and liquid-filled systems are split into solvable pieces."
   ],
   "thin": false
  },
@@ -10522,6 +10991,14 @@
     ],
     "page": 40,
     "text": "A single slit is a continuum of phasors: they cancel completely when the top-to-bottom phase difference is $2m\\pi$, giving minima at $a\\sin\\theta = m\\lambda$ and one dominant central maximum of angular width $2\\lambda/a$. A double slit is the two-slit interference pattern multiplied by this diffraction envelope."
+   },
+   {
+    "text": "Multiple slits add as a phasor geometric series, amplitude $a\\sin(N\\delta/2)/\\sin(\\delta/2)$: more slits means sharper principal maxima at the same positions.",
+    "marks": [
+     "phasor geometric series",
+     "sharper principal maxima"
+    ],
+    "page": 46
    }
   ],
   "callout": {
@@ -10652,7 +11129,8 @@
    "A thin film over a slit shifts the whole pattern towards that slit but leaves the fringe width unchanged — only the optical path changes.",
    "Reflection from a denser medium adds a $\\pi$ phase shift: in thin films and Lloyd's mirror the maxima and minima conditions swap, and Lloyd's point in front of the mid-point is dark despite zero path difference.",
    "When $d/\\lambda$ is an exact integer, the outermost maxima and minima lie at infinity and are not on the screen — subtract 2 from the GIF count.",
-   "For slits of unequal width, question setters take each slit's intensity as proportional to its width; then add amplitudes ($\\sqrt{I}$), never intensities, to get $I_{max}/I_{min}$."
+   "For slits of unequal width, question setters take each slit's intensity as proportional to its width; then add amplitudes ($\\sqrt{I}$), never intensities, to get $I_{max}/I_{min}$.",
+   "A wide source washes fringes out once patterns from its two ends shift by half a fringe against each other."
   ],
   "thin": false
  },
@@ -10713,6 +11191,14 @@
     ],
     "page": 14,
     "text": "Superposing two mutually perpendicular polarized waves gives elliptically polarized light in general; with equal amplitudes and a phase difference of $\\pi/2$ the $\\vec{E}$ tip traces a circle — circularly polarized light. A birefringent quarter-wave plate supplies exactly this phase shift, converting plane polarized light to circular and back."
+   },
+   {
+    "text": "Real polarizers leak a little of the blocked component, so crossed sheets never give perfect extinction and the degree of polarization from any real stack stays below 1.",
+    "marks": [
+     "Real polarizers leak",
+     "stays below 1"
+    ],
+    "page": 12
    }
   ],
   "callout": {
@@ -10824,7 +11310,8 @@
    "With crossed first and last polarizers, the middle sheet's second angle is $90^\\circ - \\theta$, so the product is $\\cos^2\\theta\\,\\sin^2\\theta$, not $\\cos^4\\theta$.",
    "At Brewster's angle only the reflected beam is completely polarized; the refracted beam is only slightly polarized.",
    "Partially polarized light never goes dark through a rotating analyzer — $I_{\\min} > 0$; full extinction means the light was fully plane polarized.",
-   "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed."
+   "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed.",
+   "Brewster's law and the critical angle both use the relative index of the pair of media, not the absolute index of one side."
   ],
   "thin": false
  },
@@ -10879,12 +11366,20 @@
       "page": 6
      }
     ]
+   },
+   {
+    "text": "A pinhole camera images by similar triangles alone, $m = v/u$, inverted and dim: what a lens adds is brightness, gathering rays the pinhole throws away.",
+    "marks": [
+     "similar triangles alone",
+     "what a lens adds is brightness"
+    ],
+    "page": 19
    }
   ],
   "callout": {
    "lines": [
     "NCERT calls the optical tube length $L$ (focus of objective to focus of eyepiece) just 'tube length'.",
-    "In JEE Main, 'tube length' is ambiguous but mostly means mechanical tube length: $f_o + L + f_e$."
+    "In JEE Main, 'tube length' is ambiguous but mostly means optical tube length $L$; mechanical tube length is $f_o + L + f_e$."
    ],
    "title": "Tube Length Trap"
   },
@@ -11006,11 +11501,12 @@
    }
   ],
   "remember": [
-   "JEE 'tube length' usually means mechanical tube length ($f_o + L + f_e$), not NCERT's optical tube length $L$ — read the question before substituting.",
+   "JEE 'tube length' is ambiguous but mostly means optical tube length $L$; mechanical tube length is $f_o + L + f_e$ — read the question before substituting.",
    "If the data for the objective looks insufficient, use $|u_o| \\approx f_o$: the object sits just past the objective's focus for maximum linear magnification.",
    "Compound microscope and astronomical telescope images are inverted — keep the negative sign in $M$; dropping it is fine only when just the magnitude is asked.",
    "The near point recedes with age (about 7 cm at age 10, about 200 cm at age 60) and can be under 25 cm for the young — never force $D = 25$ cm when the problem gives its own value.",
-   "For an arbitrary microscope adjustment you cannot just replace $D$ by the image distance $l$ as you can for a telescope — in a microscope $\\theta = h/D$ itself depends on $D$."
+   "For an arbitrary microscope adjustment you cannot just replace $D$ by the image distance $l$ as you can for a telescope — in a microscope $\\theta = h/D$ itself depends on $D$.",
+   "Numerical aperture is capped by the immersion index, $N.A. \\le \\mu$ — in air it can never exceed 1."
   ],
   "thin": false
  },
@@ -11071,6 +11567,13 @@
     ],
     "page": 14,
     "text": "By symmetry with light, de Broglie gave every moving particle a wave, $\\lambda = h/p$. The wave is a probability wave — its squared magnitude gives the probability of finding the particle — confirmed by electron diffraction, the Davisson–Germer experiment and electron double-slit interference, where the pattern builds up spot by spot."
+   },
+   {
+    "text": "Electron diffraction off a nickel crystal peaks where $d\\sin\\phi = n\\lambda$, and the wavelength from the peak matches $\\sqrt{150/V}$ Å from the accelerating voltage — matter waves measured, not just proposed.",
+    "marks": [
+     "matter waves measured, not just proposed"
+    ],
+    "page": 16
    }
   ],
   "callout": {
@@ -11198,7 +11701,8 @@
    "Below the cut-off frequency there is no emission at any intensity, and emission is effectively instant (within 10⁻⁹ s) — both facts kill the classical wave picture.",
    "Keep every energy in eV with hc = 1242 eV·nm; mixing hc/λ in joules with φ in eV is the standard numerical slip.",
    "A free electron cannot absorb a photon completely — momentum and energy conservation together would force it past c (the notes get v = 2c); likewise pair production cannot happen in free space and needs a nucleus nearby.",
-   "A particle in a box can never sit at n = 0: that would make ψ zero everywhere, so it can have neither zero momentum nor zero energy."
+   "A particle in a box can never sit at n = 0: that would make ψ zero everywhere, so it can have neither zero momentum nor zero energy.",
+   "Annihilation and pair production both need momentum bookkeeping: two photons out, or a nucleus nearby to take momentum in."
   ],
   "thin": false
  },
@@ -11788,6 +12292,15 @@
      "unit vectors themselves rotate"
     ],
     "page": 24
+   },
+   {
+    "text": "The safety envelope $y = \\frac{u^2}{2g} - \\frac{gx^2}{2u^2}$ is the outer boundary of every point reachable at speed $u$: a point on it is the maximum achievable height for that $x$, and a point outside it cannot be hit at any launch angle.",
+    "marks": [
+     "safety envelope",
+     "maximum achievable height",
+     "cannot be hit at any launch angle"
+    ],
+    "page": 21
    }
   ],
   "callout": {
@@ -11898,7 +12411,7 @@
    "Projection down the incline needs no new derivation — substitute $\\beta \\to -\\beta$ in every up-the-incline formula.",
    "In polar coordinates $\\hat{\\theta}$ is perpendicular to $\\vec{r}$, not the tangent to the path; take $\\theta$ positive anticlockwise only, or use the vector formulas.",
    "For maximum range on an incline, the landing velocity is perpendicular to the launching velocity.",
-   "Velocity at the highest point is $u\\cos\\theta$, not zero: the kinetic energy there is $K\\cos^2\\theta$ of the launch value — the notes use exactly this $\\frac{1}{2}m(u\\cos\\theta)^2$ term in the energy-conservation step on page 15."
+   "Velocity at the highest point is $u\\cos\\theta$, not zero: the kinetic energy there is $K\\cos^2\\theta$ of the launch value $K$."
   ],
   "thin": false
  },
@@ -12720,6 +13233,15 @@
     ],
     "page": 17,
     "text": "Velocity of separation and angular velocity are just the two components of relative velocity: the component along the line joining the particles gives $dl/dt$, the component perpendicular to it, divided by $l$, gives the rate at which the joining line turns. Both can be found by superposing each particle's motion separately."
+   },
+   {
+    "text": "A frame can be invented purely to simplify: choose a hypothetical particle whose frame makes the observed particle's initial velocity or acceleration zero — a freely falling frame for a projectile, or a frame moving with the initial velocity so the chase starts from rest.",
+    "marks": [
+     "hypothetical particle",
+     "initial velocity or acceleration zero",
+     "starts from rest"
+    ],
+    "page": 2
    }
   ],
   "callout": {
@@ -12889,12 +13411,21 @@
       "page": 26
      }
     ]
+   },
+   {
+    "text": "Bodies not moving relative to each other can share one combined free-body diagram, and one body can be split into sections with a diagram for each section — the combined view kills internal forces, the sectional view exposes an internal tension.",
+    "marks": [
+     "combined free-body diagram",
+     "split into sections",
+     "exposes an internal tension"
+    ],
+    "page": 13
    }
   ],
   "callout": {
    "lines": [
     "A simple Atwood pair looks, to its support, like a single mass $M_{eff} = \\dfrac{4m_1m_2}{m_1+m_2}$.",
-    "Support tension $T' = M_{eff}\\,g = 2T$ — the notes insist this be memorised by heart.",
+    "Support tension $T' = M_{eff}\\,g = 2T$ — memorise this swap by heart.",
     "Nested Atwood machines collapse from the inside out using the same swap."
    ],
    "title": "Memorise: The Atwood Swap"
