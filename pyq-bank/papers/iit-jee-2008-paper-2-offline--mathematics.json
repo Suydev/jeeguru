@@ -1134,5 +1134,61 @@
   "concept": null,
   "fillSource": "old-bank-jee-pyq-studio",
   "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
+ },
+ "vNJOkKpMOLxeYY88": {
+  "id": "vNJOkKpMOLxeYY88",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2008-paper-2-offline",
+  "paperTitle": "IIT-JEE 2008 Paper 2 Offline",
+  "year": 2008,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differentiation",
+  "chapterId": "differentiation",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Successive Differentiation",
+  "topicId": "successive-differentiation",
+  "concept": "Successive Differentiation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider the function $f:(-\\infty,\\infty)\\rightarrow(-\\infty,\\infty)$ defined by \n<br><br>$f(x)=\\frac{x^{2}-ax+1}{x^{2}+ax+1},0<a<2.$\n<p>Which of the following is true?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(2+a)^{2}f^{''}(1)+(2-a)^{2}f^{''}(-1)=0$"
+   },
+   {
+    "id": "B",
+    "text": "$(2-a)^{2}f^{''}(1)-(2+a)^{2}f^{''}(-1)=0$"
+   },
+   {
+    "id": "C",
+    "text": "$f^{'}(1)f^{'}(-1)=(2-a)^{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$f^{'}(1)f^{'}(-1)=-(2+a)^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(x)=\\frac{x^{2}-ax+1}{x^{2}+ax+1}$</p>\n<p>for differentiation, we can write f(x) as</p>\n<p>$f(x)=1-\\frac{2ax}{x^{2}+ax+1}$</p>\n<p>Now, on differentiation</p>\n<p>$f'(x)=\\frac{2a(x^{2}-1)}{(x^{2}+ax+1)^{2}}$ ..... (i)</p>\n<p>$f^{'}(1)=0=f^{'}(-1)$</p>\n<p>Then again differentiation (1)</p>\n<p>$(x^{2}+ax+1)^{2}.2x-(x^{2}-1)$</p>\n<p>$f''(x)=2a.\\frac{2(x^{2}+ax+1)(2x+a)}{(x^{2}+ax+1)^{4}}$</p>\n<p>$f''(-1)=\\frac{-4a}{(2-a)^{2}}$</p>\n<p>$f''(1)=\\frac{4a}{(2+a)^{2}}$</p>\n<p>Combining both</p>\n<p>$f^{''}(1)(2+a)^{2}+f^{''}(-1)(2-a)^{2}=0$</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/consider-the-function-fleft-infty-infty-right-to-left-infty-jee-advanced-2008-marks-4-vnjokkpmolxeyy88.htm",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "IIT-JEE 2008 per-question marks from the ExamSide badge (paper section scheme, consistent with sibling records in this paper); answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
  }
 }

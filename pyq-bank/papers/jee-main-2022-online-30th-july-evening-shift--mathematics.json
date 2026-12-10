@@ -1078,5 +1078,451 @@
   "concept": null,
   "fillSource": "old-bank-jee-pyq-studio",
   "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
+ },
+ "mvjekrin": {
+  "id": "mvjekrin",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-30th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 30th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-30T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "$2\\sum\\infty n=2\\frac{n(2n^{2}+3)}{(n+1)!}$\n<p>is equal to</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2(e+7)$"
+   },
+   {
+    "id": "B",
+    "text": "$2e+1$"
+   },
+   {
+    "id": "C",
+    "text": "$2e+9$"
+   },
+   {
+    "id": "D",
+    "text": "$2(e+1)$"
+   }
+  ],
+  "correct": [],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Put $m=n+1$: $n(2n^{2}+3)=2(m-1)^{3}+3(m-1)=2m(m-1)(m-2)+5m-5$.</p>\n<p>$\\sum_{n=2}^{\\infty}\\frac{n(2n^{2}+3)}{(n+1)!}=_{m}\\sum_{=3}^{\\infty}[\\frac{2}{(m-3)!}+\\frac{5}{(m-1)!}-\\frac{5}{m!}]$</p>\n<p>$=2e+5(e-2)-5(e-\\frac{5}{2})=2e+\\frac{5}{2}$.</p>\n<p>So the given expression $=2(2e+\\frac{5}{2})=4e+5\\approx15.87$.</p>\n<p>This value equals none of the four options.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/2sumn2inftyfracn2n23n1-pis-equal-jee-main-mathematics-ylriimc5kdrqj029",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "Dropped question in the official paper: ExamSide answer check returns no correct option and its worked solution shows the computed value matches none of the options; landed with correct=[] per the bank convention for dropped questions; marks +4/-1 per the paper scheme (2026-12-10 audit fill)."
+ },
+ "mvjekslv": {
+  "id": "mvjekslv",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-30th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 30th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-30T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Definite Integral as a Limit of Sum",
+  "topicId": "definite-integral-as-a-limit-of-sum",
+  "concept": "Definite Integral as a Limit of Sum",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "$limn\\rightarrow\\infty\\sum nk=1\\frac{n(n^{2}+k^{2})}{(n^{4}+n^{2}k^{2}+k^{4})}$\n<p>is equal to</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\pi}{\\sqrt{}3}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2\\pi}{3\\sqrt{}3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\pi}{2\\sqrt{}3}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{\\pi}{3}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\frac{n(n^{2}+k^{2})}{n^{4}+n^{2}k^{2}+k^{4}}=\\frac{1}{n}\\cdot\\frac{1+(k/n)^{2}}{1+(k/n)^{2}+(k/n)^{4}}$.</p>\n<p>Limit $=\\int_{0}^{1}\\frac{1+x^{2}}{1+x^{2}+x^{4}}dx=\\int_{0}^{1}\\frac{1+\\frac{1}{x^{2}}}{(x-_{x}^{1})^{2}+3}dx$.</p>\n<p>Put $u=x-\\frac{1}{x}$ ($u$ goes from $-\\infty$ to $0$): $\\int_{-\\infty}^{0}\\frac{du}{u^{2}+3}=\\frac{1}{\\sqrt{}3}\\cdot\\frac{\\pi}{2}=\\frac{\\pi}{2\\sqrt{}3}$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/limntoinftysumk1nfracnleftn2k2right-jee-main-mathematics-umg0tapy3fjm4kgr",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main official scheme +4/-1; answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
+ },
+ "mvjekqqn": {
+  "id": "mvjekqqn",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-30th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 30th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-30T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $A$ be a matrix and $[1021]A[-2101]=[1001]$. If $|A|$ and $|A^{2}|$ are the roots of the quadratic equation $ax^{2}+bx+3=0$, then $a+b-ab$ is equal to</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-34$"
+   },
+   {
+    "id": "B",
+    "text": "$50$"
+   },
+   {
+    "id": "C",
+    "text": "$-390$"
+   },
+   {
+    "id": "D",
+    "text": "$438$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Taking determinants: $\\mid$.</p>\n<p>$|A^{2}|=|A|^{2}=\\frac{1}{4}$.</p>\n<p>Product of roots: $\\frac{3}{a}=\\frac{1}{8}\\Rightarrow a=24$; sum of roots: $-\\frac{b}{a}=\\frac{3}{4}\\Rightarrow b=-18$.</p>\n<p>$a+b-ab=24-18+432=438$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/plet-a-be-a-matrix-and-beginbmatrix1201endbmat-jee-main-mathematics-xqes5s4u0qltks5x",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main official scheme +4/-1; answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
+ },
+ "mvjektkk": {
+  "id": "mvjektkk",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-30th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 30th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-30T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $ax+by+cz+3=0$ be the plane which bisects the acute angle between the planes $2x-y-2z+3=0$ and $3x-2y+6z+8=0$. Then $a+b+c$ is equal to</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-31$"
+   },
+   {
+    "id": "B",
+    "text": "$28$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{14}{15}$"
+   },
+   {
+    "id": "D",
+    "text": "$-28$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Bisectors: $\\frac{2x-y-2z+3}{3}=\\pm\\frac{3x-2y+6z+8}{7}$ (both constant terms positive).</p>\n<p>$a_{1}a_{2}+b_{1}b_{2}+c_{1}c_{2}=6+2-12=-4<0$, so the bisector with the $+$ sign bisects the acute angle.</p>\n<p>$7(2x-y-2z+3)=3(3x-2y+6z+8)\\Rightarrow5x-y-32z-3=0$.</p>\n<p>In the form $ax+by+cz+3=0$: $-5x+y+32z+3=0$, so $a+b+c=-5+1+32=28$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/plet-axbycz30-be-the-plane-which-bisects-the-acute-a-jee-main-mathematics-3hyd0zce9cqn16ws",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main official scheme +4/-1; answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
+ },
+ "mvjekteo": {
+  "id": "mvjekteo",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-30th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 30th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-30T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Locus",
+  "topicId": "locus",
+  "concept": "Locus",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the curves $y^{2}=kx$ and $xy=-1$ have a common tangent, whose slope is $\\frac{1}{2}$. Then $k$ can <strong>NOT</strong> lie in the interval</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(2,4]$"
+   },
+   {
+    "id": "B",
+    "text": "$(-3,-1)$"
+   },
+   {
+    "id": "C",
+    "text": "$[-4,-3)$"
+   },
+   {
+    "id": "D",
+    "text": "$(1,3)$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Tangent to $y^{2}=kx$ with slope $m=\\frac{1}{2}$: $y=mx+\\frac{k}{4m}=\\frac{x}{2}+\\frac{k}{2}$.</p>\n<p>It touches $xy=-1$: $x(\\frac{x}{2}+\\frac{k}{2})=-1\\Rightarrow x^{2}+kx+2=0$ must have equal roots.</p>\n<p>$k^{2}-8=0\\Rightarrow k=\\pm2\\sqrt{2}\\approx\\pm2.83$.</p>\n<p>$2\\sqrt{2}$ lies in $(2,4]$ and in $(1,3)$; $-2\\sqrt{2}$ lies in $(-3,-1)$; neither value lies in $[-4,-3)$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/plet-the-curves-y2kx-and-xy-1-have-a-common-tangent-jee-main-mathematics-stoargvxcsp8owff",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main official scheme +4/-1; answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
+ },
+ "mvjekuez": {
+  "id": "mvjekuez",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-30th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 30th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-30T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Height and Distance",
+  "chapterId": "height-and-distance",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Height and Distance",
+  "topicId": "height-and-distance",
+  "concept": "Height and Distance",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The angle of elevation of the top P of a vertical tower for a person standing at a point A on the horizontal ground due north of the tower is $45^{\\circ}$. Another person B is standing $50m$ west of A on the ground. If the angle of elevation of P at B is $30^{\\circ}$ then the height (in meters) of the tower is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$25\\sqrt{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$50\\sqrt{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$25\\sqrt{6}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{50}{\\sqrt{}3-1}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let $O$ be the foot of the tower and $h$ its height. At A: $\\tan45^{\\circ}=\\frac{h}{OA}\\Rightarrow OA=h$.</p>\n<p>$OA$ is along north–south and $AB=50m$ is along east–west, so $OB^{2}=h^{2}+50^{2}$.</p>\n<p>At B: $\\tan30^{\\circ}=\\frac{h}{OB}\\Rightarrow OB=\\sqrt{3}h$.</p>\n<p>$3h^{2}=h^{2}+2500\\Rightarrow h^{2}=1250\\Rightarrow h=25\\sqrt{2}m$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/pthe-angle-of-elevation-of-the-top-p-of-a-vertical-tower-f-jee-main-mathematics-eka0uc0maeeil4u2",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main official scheme +4/-1; answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
+ },
+ "mvjekr60": {
+  "id": "mvjekr60",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-30th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 30th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-30T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "General Term",
+  "topicId": "general-term",
+  "concept": "General Term",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The coefficient of $x1011$ in the expression $(1+2x)^{2022}+2x(1+2x)^{2021}+(2x)^{2}(1+2x)^{2020}+\\ldots+(2x)^{2022}$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2022C1011$"
+   },
+   {
+    "id": "B",
+    "text": "$2022C1011\\times(2)1011$"
+   },
+   {
+    "id": "C",
+    "text": "$2023C1011\\times(2)1011$"
+   },
+   {
+    "id": "D",
+    "text": "$2023C1011$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The expression is $\\sum2022r=0(1+2x)2022-r(2x)r$, a G.P. of $2023$ terms with ratio $\\frac{2x}{1+2x}$.</p>\n<p>Sum $=\\frac{(1+2x)^{2023}-(2x)^{2023}}{(1+2x)-2x}=(1+2x)^{2023}-(2x)^{2023}$.</p>\n<p>$(2x)^{2023}$ has no $x1011$ term, so the coefficient is $2023C1011\\times21011$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/pthe-coefficient-of-x1011-in-the-expression-12x-jee-main-mathematics-0l6cfck1ob1nhthn",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main official scheme +4/-1; answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
+ },
+ "mvjekukj": {
+  "id": "mvjekukj",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-30th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 30th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-30T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Statement",
+  "topicId": "logical-statement",
+  "concept": "Logical Statement",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Which of the following is a contradiction?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$((\\sim p)\\vee q)\\Rightarrow\\sim(p\\Rightarrow q)$"
+   },
+   {
+    "id": "B",
+    "text": "$(\\sim(p\\Rightarrow q))\\wedge(\\sim p)$"
+   },
+   {
+    "id": "C",
+    "text": "$(p\\Rightarrow q)\\wedge p$"
+   },
+   {
+    "id": "D",
+    "text": "$(\\sim p)\\wedge(\\sim q)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(1) $(\\sim p)\\vee q\\equiv p\\Rightarrow q$, so it is $(p\\Rightarrow q)\\Rightarrow\\sim(p\\Rightarrow q)\\equiv\\sim(p\\Rightarrow q)\\equiv p\\wedge\\sim q$: true when $p$ is T and $q$ is F.</p>\n<p>(2) $\\sim(p\\Rightarrow q)\\wedge(\\sim p)\\equiv(p\\wedge\\sim q)\\wedge\\sim p\\equiv(p\\wedge\\sim p)\\wedge\\sim q$: false for every truth value, a contradiction.</p>\n<p>(3) $(p\\Rightarrow q)\\wedge p\\equiv p\\wedge q$: true when $p$ and $q$ are both T.</p>\n<p>(4) $(\\sim p)\\wedge(\\sim q)$: true when $p$ and $q$ are both F.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/pwhich-of-the-following-is-a-contradictionp-jee-main-mathematics-fhzmgvrck1r32ldj",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main official scheme +4/-1; answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
  }
 }

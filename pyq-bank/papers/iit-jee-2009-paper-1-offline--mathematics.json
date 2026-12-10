@@ -981,5 +981,117 @@
   "sourceUrl": "",
   "tags": [],
   "marksSource": "IIT-JEE 2009 Paper 1 Section IV (matrix match): +2 per correct row, 4 rows = +8 max, no negative marking (paper instructions in FIITJEE solutions); identified as a match-the-column question from the question text"
+ },
+ "i8CdIhXNdutjJXjY": {
+  "id": "i8CdIhXNdutjJXjY",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2009-paper-1-offline",
+  "paperTitle": "IIT-JEE 2009 Paper 1 Offline",
+  "year": 2009,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The number of seven digit integers, with sum of the digits equal to 10 and formed by using the digits 1, 2 and 3 only, is",
+  "options": [
+   {
+    "id": "A",
+    "text": "55"
+   },
+   {
+    "id": "B",
+    "text": "66"
+   },
+   {
+    "id": "C",
+    "text": "77"
+   },
+   {
+    "id": "D",
+    "text": "88"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let the number contain $a$ ones, $b$ twos and $c$ threes. Then</p>\n<p>$a+b+c=7,a+2b+3c=10.$</p>\n<p>Subtracting gives $b+2c=3$, so $(b,c)=(3,0)$ with $a=4$, or $(b,c)=(1,1)$ with $a=5$.</p>\n<p>Four 1's and three 2's (seven digits) can be arranged in $\\frac{7!}{4!3!}=35$ ways.</p>\n<p>Five 1's, one 2 and one 3 (seven digits) can be arranged in $\\frac{7!}{5!1!1!}=42$ ways.</p>\n<p>The number of such integers is $35+42=77$.</p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/the-number-of-seven-digit-integers-with-sum-of-the-digits-eq-jee-advanced-2009-marks-4-i8cdihxndutjjxjy.htm",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "IIT-JEE 2009 per-question marks from the ExamSide badge (paper section scheme, consistent with sibling records in this paper); answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill)."
+ },
+ "dYbRtuZzT709nwkF": {
+  "id": "dYbRtuZzT709nwkF",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2009-paper-1-offline",
+  "paperTitle": "IIT-JEE 2009 Paper 1 Offline",
+  "year": 2009,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A fair die is tossed repeatedly until a six is obtained. Let X denote the number of tosses required.</p>\n<p>The probability that $X\\ge3$ equals :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{125}{216}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{25}{36}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{5}{36}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{25}{216}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The probability $P(X\\ge3)$ is nothing but the probability of $P(X\\le2)$:</p>\n<p>$\\frac{1}{6}+\\frac{5}{6}\\times\\frac{1}{6}=\\frac{11}{36}$</p>\n<p>The required probability is</p>\n<p>$1-\\frac{11}{36}=\\frac{25}{36}$</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/a-fair-die-is-tossed-repeatedly-until-a-six-is-obtained-let-jee-advanced-2009-marks-4-dybrtuzzt709nwkf.htm",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "IIT-JEE 2009 per-question marks from the ExamSide badge (paper section scheme, consistent with sibling records in this paper); answer verified via ExamSide answer check against its worked solution (2026-12-10 audit fill). Passage-twin of bank record D9mm7FKcmY3f5qBo - a distinct question (different ask), verified from the full question page."
  }
 }
