@@ -109,23 +109,6 @@ jobs:
           print(retrieve.stats())
           "
 
-      - name: Commit index and diagrams
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/index.db data/diagrams/ papers/ jeerag/extra_chapters.json
-          git commit -m "Build index (notes + PYQ bank) (${{ github.sha }})" || echo "nothing to commit"
-          # Master moves while this job runs (other landings): rebase the
-          # bot commit onto the fresh head and retry, instead of failing
-          # the whole run on a non-fast-forward push.
-          for attempt in 1 2 3; do
-            if git push; then break; fi
-            echo "push rejected (attempt $attempt) - fetching and rebasing"
-            git fetch origin master
-            git rebase origin/master
-          done
-          git push
-
       - name: Checkout the data-site branch
         uses: actions/checkout@v4
         with:
@@ -230,3 +213,34 @@ jobs:
           assert hashlib.sha256(tb).hexdigest() == text_piece["sha256"], "text piece hash"
           print("LIVE VERIFY OK: catalog hash, Range 206, dia + text piece hashes match")
           PY
+
+      # The master commit runs LAST on purpose: the browser-data publish
+      # above is this pipeline's critical output, and it must not be held
+      # hostage by the master-push race (during landing bursts master can
+      # move every few seconds, and a binary index.db rebase can
+      # conflict). The commit retries with rebases; if a rebase conflicts
+      # (a fresher bot build landed meanwhile) it yields — that fresher
+      # run publishes its own generation, and the next landing's run
+      # commits the index again.
+      - name: Commit index and diagrams
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/index.db data/diagrams/ papers/ jeerag/extra_chapters.json
+          git commit -m "Build index (notes + PYQ bank) (${{ github.sha }})" || echo "nothing to commit"
+          pushed=0
+          for attempt in 1 2 3; do
+            if git push; then pushed=1; break; fi
+            echo "push rejected (attempt $attempt) - fetching and rebasing"
+            git fetch origin master
+            if ! git rebase origin/master; then
+              git rebase --abort
+              echo "::warning::index commit yielded: a fresher build landed on master during this run"
+              git reset --hard origin/master
+              pushed=1
+              break
+            fi
+          done
+          if [ "$pushed" != "1" ]; then
+            git push || echo "::warning::index commit could not land in this run; the next run retries"
+          fi
