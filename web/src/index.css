@@ -1382,6 +1382,35 @@ html.lg-refract .glass-shape-bar {
   min-height: 44px;
 }
 
+/* === Menu readability over text (Suyash's video, 2026-12-10) ===
+   A kit popup's material is the engine canvas alone: a 60% tint whose
+   frost depends on the engine's snapshot of the page. Over a dense
+   answer the words behind stayed sharp enough to fight the menu's own
+   text, and on reopen the surface could come back with no glass at
+   all. The list therefore carries its own backing — the overlay
+   ladder colour at 90% over a real backdrop blur — so what is behind
+   stops competing whether or not the engine paints. The backing sits
+   on the list, not the popup box: the list rides and fades with the
+   glass (the kit drives its opacity/translate/clip), so the backing
+   arrives with the motion instead of popping in full-size, and the
+   canvas rim and neck stay visible around it (concentric radius:
+   the popup's rounded-3xl minus its p-1.5). One rule for every kit
+   popup that floats over text — dropdown menus (composer mode/scope,
+   account, notebook, sheet, past chats), popovers and selects. */
+[data-glass-popup] > :is([data-glass-list], [role="listbox"]) {
+  /* Menu text takes the theme's ink, not the kit's tone guess: when the
+     engine has not set data-glass-tone (slow first frames, reopen), the
+     kit leaves near-black text on the dark backing. */
+  color: var(--text-1);
+  background: color-mix(in srgb, var(--bg-3) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text-1) 10%, transparent),
+    var(--overlay-shadow);
+}
+
 /* === Apple rebuild: switch OFF capsule (Suyash's design) ===
    Geometry matches the kit switch at its largest size exactly:
    track 82.2×36, knob 48.6×30.6 resting 2.7px from the track's
