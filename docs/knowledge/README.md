@@ -34,4 +34,7 @@ paragraph here in the same change — never append a log. Run
   APIs/env, verify).
   Read before touching any dashboard/setting.
 - `docs/knowledge/studio-harness.md` — Guru Studio agent harness.
+- `docs/knowledge/swizzr-notes.md` — Swizzr study notes (own name,
+  patterns only): their revise-only language vs our concept-first
+  deep teaching; do NOT adapt revise patterns, concepts only.
 - `docs/knowledge/walk-player.md` — QIS walk player.
