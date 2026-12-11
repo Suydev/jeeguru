@@ -50,3 +50,17 @@ leaving, and make that surface's close/exit pop via
 `restoreReturnPlace`. A close that is really a jump elsewhere
 sets `suppressConceptReturn` so it does not pop on its way out.
 Tests: `web/tests/nav_return_test.ts` (8 checks).
+
+## Sidebar height rule
+
+The desktop sidebar (`AppSidebar.tsx`) carries explicit `h-full`;
+never rely on flex stretch alone for its height. Its inner frame,
+scene and glass column are all `h-full`, and the nav region is
+`flex-1 min-h-0` — if the aside's height is only stretch-derived,
+some engines resolve the inner percentage heights against content
+instead, the nav region collapses to 0px, and the theme footer
+paints over Home/Search/More (live retest 2026-12-11: panel 128px
+in a 900px window, Home unclickable). The phone drawer
+(`AppNavDrawer.tsx`) inner glass host is `flex-1 min-h-0 w-full`
+for the same reason — percentage height inside the Sheet's flex
+column is not the load-bearing size.

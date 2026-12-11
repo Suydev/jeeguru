@@ -94,7 +94,7 @@ export function AppSidebar(props: AppNavProps & { active: AppNavKey }) {
   return (
     <motion.aside
       aria-label="Primary navigation"
-      className="hidden flex-none overflow-hidden text-foreground lg:flex"
+      className="hidden h-full flex-none overflow-hidden text-foreground lg:flex"
       data-testid="app-sidebar"
       initial={prefersReducedMotion ? false : 'closed'}
       animate="open"
