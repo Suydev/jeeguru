@@ -70,6 +70,9 @@ last-updated time before quoting.
   flip/rollback, failures.
 - `github-data.md` — repo, branches, Pages, workflows, PAT shape,
   data publishing, yearly update.
+- `huggingface-kaggle.md` — GuruRank training on Kaggle (private
+  dataset, GPU kernels) + model publish on Hugging Face, exact
+  steps, verify, failures.
 - `apis-env.md` — every API route group, every env name (never
   values), external APIs used, kill switches.
 - `verify-failures.md` — end-to-end proof checklist + common

@@ -21,7 +21,8 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/retrieval.md` — notes retrieval/ranking.
 - `docs/knowledge/setup/README.md` — SETUP DOCS: how to use this
   knowledge base + recreate the whole system from zero (Supabase,
-  Google, Vercel, Cloudflare, GitHub data, APIs/env, verify).
+  Google, Vercel, Cloudflare, GitHub data, Hugging Face + Kaggle,
+  APIs/env, verify).
   Read before touching any dashboard/setting.
 - `docs/knowledge/studio-harness.md` — Guru Studio agent harness.
 - `docs/knowledge/walk-player.md` — QIS walk player.
