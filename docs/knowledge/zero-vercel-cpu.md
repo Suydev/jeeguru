@@ -79,21 +79,33 @@ routes in `web/src/lib/api.ts` are browser-first with one retry on a
 transient storage failure before any Vercel fallback route is touched
 (`tryBrowser`), so a single blip never wakes Vercel.
 
-Shelf config landed: `web/public/_redirects` (only `/api/*` and
-`/pdfpage/*` proxy to the Vercel doorway; everything else is the
-static shell) and `web/public/_headers` (same security/cache rules as
-`vercel_app.py _serve_dist`). Preview-first: no domain switch without
-Suyash word; Vercel stays rollback.
+Shelf config: `web/public/_worker.js` (advanced-mode Pages worker:
+only `/api/*` and `/pdfpage/*` pass to the Vercel doorway, with the
+same cross-site Origin guard the doorway applies, then Origin is
+rewritten to the doorway so its check passes; a plain `_redirects`
+rule cannot proxy outside, proven live), `web/public/_redirects`
+(SPA shell fallback only) and `web/public/_headers` (same
+security/cache rules as `vercel_app.py _serve_dist`). Direct-upload
+deployments must send `_worker.js`/`_headers`/`_redirects`/
+`_routes.json` as separate multipart form fields with filenames,
+not as manifest assets, or functions silently never register
+(`uses_functions: false`). `_routes.json` includes only `/api/*`
+and `/pdfpage/*`, so static files never invoke the worker.
+
+Preview shelf proven 2026-12-11: https://jeeguru-app-preview.pages.dev
+(Pages project jeeguru-app-preview, static dist of master, dummy
+student signed up through the shelf, session + sync via doorway,
+search index/diagram/figure files browser-direct from the data
+shelves, zero direct browser calls to vercel.app). Figure search and
+PYQ year counts (components/shell/corpusApi.ts) read browser-direct
+first; /api/diagrams, /api/pyq and /api/search still appear as
+fallback calls in universal search and remain a CPU-cut item.
+GuruRank model pieces ride the same data-host manifest (idle
+download; not triggered in the Obscura test browser). Preview-first:
+no domain switch without Suyash word; Vercel stays rollback.
 
 Remaining Vercel calls after this cut: model doorway (/api/chat,
 answer, explain-page, walk, QIS, Studio), voice /api/tts (own lite
 function; browser-direct Edge clips are the next voice slice, CORS/
 protocol proof owed), sign-in/sync, free-limit/models, and content
 fallbacks only after browser-direct fails twice.
-
-Preview shelf live 2026-12-11: https://jeeguru-preview.pages.dev
-(Pages project jeeguru-preview, static dist). Figure search and
-PYQ year counts (components/shell/corpusApi.ts) now read
-browser-direct first; /api/diagrams and /api/pyq are fallback only.
-Dummy-student real-browser proof on the preview still owed
-(Obscura paints blank on production too). No domain switch.

@@ -1,9 +1,7 @@
 # Cloudflare Pages = file shelf only (Suyash ruling 2026-12-11).
-# Static PWA files are served from the shelf with no server CPU.
-# Only /api/* is proxied to the Vercel model doorway (shared key stays
-# hidden there, free limits for students). Diagrams, figures, search,
-# GuruRank and notes data never pass through here: the browser fetches
-# them directly from the Cloudflare/GitHub data hosts (lib/dataHost.ts).
-/api/*  https://jeeguru.vercel.app/api/:splat  200
-/pdfpage/*  https://jeeguru.vercel.app/pdfpage/:splat  200
+# /api/* and /pdfpage/* are passed to the Vercel model doorway by
+# public/_worker.js (a plain redirect rule cannot proxy outside).
+# Everything else is the static PWA shell.
+# Diagrams, figures, search, GuruRank and notes data never pass
+# through here: browser -> Cloudflare/GitHub storage direct.
 /*  /index.html  200
