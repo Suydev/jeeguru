@@ -59,7 +59,7 @@ const REEL_EXTRAS: Record<string, ReelExtra> = {
 // per chapter + kind, stored on device only, and re-rank tomorrow's
 // feed. No dark patterns: calm end card stays, nothing autoplays on.
 const SIGNALS_KEY = 'jeeguru:scroll-reels-signals:v1'
-export type ReelSignal = 'skip' | 'finish' | 'reveal' | 'poll' | 'save' | 'hide'
+export type ReelSignal = 'skip' | 'finish' | 'reveal' | 'poll' | 'save' | 'hide' | 'step'
 interface ReelSignals { chapter: Record<string, number>; kind: Record<string, number>; saved: string[]; hidden: string[] }
 const readSignals = (): ReelSignals => {
   const empty: ReelSignals = { chapter: {}, kind: {}, saved: [], hidden: [] }
@@ -72,7 +72,7 @@ const readSignals = (): ReelSignals => {
 export function loadReelSignals(): ReelSignals { return readSignals() }
 export function recordReelSignal(card: ScrollCard, signal: ReelSignal): ReelSignals {
   const s = readSignals()
-  const delta = { skip: -3, finish: 2, reveal: 2, poll: 3, save: 4, hide: -8 }[signal]
+  const delta = { skip: -3, finish: 2, reveal: 2, poll: 3, save: 4, hide: -8, step: 1 }[signal]
   s.chapter[card.chapter] = Math.max(-12, Math.min(12, (s.chapter[card.chapter] ?? 0) + delta))
   s.kind[card.kind] = Math.max(-8, Math.min(8, (s.kind[card.kind] ?? 0) + Math.sign(delta)))
   if (signal === 'save' && !s.saved.includes(card.id)) s.saved.push(card.id)
@@ -532,6 +532,9 @@ export const SEED_CARDS: ScrollCard[] = [
   card({ id: 'life-percentile-honesty', kind: 'gossip', subject: 'Maths', chapter: 'Probability', topic: 'Percentile', title: '0.57 Percentile AMA', juicy: 'A scorecard went viral for the wrong end of the list — and the honesty got more respect than toppers.', body: 'Percentile is rank in disguise: fraction of students below you.\nOne bad mock is one sample, not your distribution.\nAnalyse, fix one chapter, resample.', reveal: 'Confusing motivation with preparation is the real trap. Systems beat mood.' }),
   card({ id: 'life-mock-analysis', kind: 'challenge', subject: 'Physics', chapter: 'Rotational Motion', topic: 'Mock Analysis', title: 'Mock Done. Now What?', juicy: 'Mock khatam, score dekha, phone uthaya. That is where the marks leaked, bhai.', body: 'After a mock: tag every loss — concept, calculation, time, or silly.\nRedo wrong questions after 2 days without seeing solutions.\nWeak chapter gets the next study block.', reveal: 'AIR routines are unglamorous: mock, analyse carefully, revise weak areas.' }),
   card({ id: 'life-kota-loop', kind: 'cliffhanger', subject: 'Chemistry', chapter: 'General Organic Chemistry', topic: 'The Loop', title: 'Stuck In The Loop?', juicy: 'Kota Factory ending hits different after results. The loop breaks when you ask for help early.', body: 'A doubt kept for a week becomes a chapter kept for a month.\nAsk the teacher, a friend, or Guru — same day.\nResonance never teleports atoms; help never teleports either, you walk to it.' }),
+  card({ id: 'life-january-mock-stuck', kind: 'hook', subject: 'Maths', chapter: 'Probability', topic: 'Mock Marks Stuck', title: 'January Close. Marks Stuck?', juicy: 'Mock after mock, same score. January is close and the graph refuses to move.', body: 'Stop starting new chapters for one week.\nOpen your wrong list and name each mistake: concept, formula, or silly.\nPick one mistake, learn that concept, drill its PYQs.', reveal: 'Marks move when the same mistake stops repeating. One fix at a time.' }),
+  card({ id: 'life-boards-vs-jee', kind: 'gossip', subject: 'Chemistry', chapter: 'Equilibrium', topic: 'Boards vs JEE', title: 'Boards Or JEE?', juicy: 'Class 12 group chat war: boards first or January first? Both sides are scared, both are half right.', body: 'January attempt comes first on the calendar.\nBoards derivations still earn marks in both exams.\nSplit the day: PYQ drill first, one boards answer written fully after.', reveal: 'Do not choose one and abandon the other. Sequence them.' }),
+  card({ id: 'life-syllabus-panic', kind: 'trap', subject: 'Physics', chapter: 'Ray Optics', topic: 'Syllabus Panic', title: 'Deleted Topic, Still Asked?', juicy: 'A video said topics are deleted. Then an old PYQ on the same topic smiled at you.', body: 'Deleted from syllabus is not deleted from old papers.\nCheck the current syllabus list before dropping a topic.\nIf it is out, skip it calmly and spend the hour on a live chapter.', reveal: 'Panic is not a syllabus. The official list is.' }),
 
 ]
 
@@ -595,6 +598,7 @@ export function buildScrollFeed(cards: ScrollCard[] = SEED_CARDS): ScrollCard[] 
   let echoesMade = 0 // cap total echoes at 4, not just pending
 
   const strongest =
+    remaining.find((item) => item.id === 'life-january-mock-stuck') ??
     remaining.find((item) => item.id === 'physics-friction-cycle') ??
     remaining
       .filter((item) => item.kind === 'hook' || item.kind === 'trap')

@@ -81,7 +81,7 @@ function FormulaBlock({ formula }: { formula: string }) {
 /** Small white-ink diagrams, drawn live as SVG — the reel visual. */
 function ReelDiagram({ kind }: { kind: NonNullable<ScrollCard['diagram']> }) {
   const stroke = 'currentColor'
-  const common = 'h-20 w-full text-white/90'
+  const common = 'h-28 w-full text-white/90'
   if (kind === 'friction')
     return (
       <svg viewBox="0 0 320 120" className={common} role="img" aria-label="Cycle wheel, friction pushing forward">
@@ -183,7 +183,7 @@ function PollBlock({ card, onAnswer }: { card: ScrollCard; onAnswer: () => void 
                 setPicked(i)
                 onAnswer()
               }}
-              className={cn('min-h-10 rounded-xl border border-white/15 bg-white/5 px-3 text-left text-sm font-semibold text-white/90 outline-none transition focus-visible:ring-2 focus-visible:ring-highlight', state)}
+              className={cn('min-h-11 rounded-xl border border-white/15 bg-white/5 px-3 text-left text-sm font-semibold text-white/90 outline-none transition focus-visible:ring-2 focus-visible:ring-highlight', state)}
             >
               {option}
             </button>
@@ -204,6 +204,7 @@ function ReelView({
   onSave,
   onHide,
   onPoll,
+  onStep,
   reduced,
 }: {
   card: ScrollCard
@@ -214,11 +215,17 @@ function ReelView({
   onSave: () => void
   onHide: () => void
   onPoll: () => void
+  onStep: () => void
   reduced: boolean
 }) {
   const kind = kindMeta[card.kind]
   const KindIcon = kind.Icon
-  const bodyLines = card.body.split(/\n+/).map((l) => l.trim()).filter(Boolean).slice(0, card.poll || card.diagram ? 1 : 3)
+  const bodyLines = card.body.split(/\n+/).map((l) => l.trim()).filter(Boolean).slice(0, 3)
+  // Slow story: hook first, then ONE idea per tap, then think, then loop.
+  const [step, setStep] = useState(0)
+  const [pollDone, setPollDone] = useState(false)
+  const thinkStage = step >= bodyLines.length
+  const loopStage = thinkStage && (revealed || pollDone || (!card.poll && !card.reveal))
 
   return (
     <motion.article
@@ -232,7 +239,7 @@ function ReelView({
       <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-[color:var(--accent)]/25 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-20 size-72 rounded-full bg-[color:var(--subject)]/25 blur-3xl" />
 
-      <div className="relative flex min-h-0 flex-1 flex-col justify-start gap-2 px-5 pb-16 pt-[8.5rem] pr-[4.75rem] sm:mx-auto sm:w-full sm:max-w-[34rem]">
+      <div className="relative flex min-h-0 flex-1 flex-col justify-center gap-3 px-5 pb-16 pt-[8.5rem] pr-[4.75rem] sm:mx-auto sm:w-full sm:max-w-[34rem]">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 text-[11px] font-bold uppercase tracking-[0.16em]">
             <span className="size-2 rounded-full bg-[color:var(--subject)]" />
@@ -259,17 +266,26 @@ function ReelView({
         ) : null}
         {card.formula ? <FormulaBlock formula={card.formula} /> : null}
 
-        <div className="space-y-1.5">
-          {bodyLines.map((line) => (
-            <p key={line} className="text-[0.98rem] leading-snug text-white/78">
-              {line}
+        {step > 0 && !thinkStage ? (
+          <motion.p key={step} className="text-[1.25rem] font-semibold leading-snug text-white/92" initial={reduced ? { opacity: 1 } : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+            {bodyLines[step - 1]}
+          </motion.p>
+        ) : null}
+
+        {!thinkStage ? (
+          <div>
+            <button type="button" onClick={() => { setStep((v) => v + 1); onStep() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white text-sm font-bold text-black outline-none focus-visible:ring-2 focus-visible:ring-highlight">
+              {step === 0 ? 'See it slowly' : 'Next idea'}
+            </button>
+            <p className="mt-2 text-center text-xs font-semibold text-white/55" aria-label={`Step ${step + 1} of ${bodyLines.length + 1}`}>
+              One idea at a time · {bodyLines.map((_, i) => (i < step ? '●' : '○')).join(' ')}
             </p>
-          ))}
-        </div>
+          </div>
+        ) : null}
 
-        <PollBlock card={card} onAnswer={onPoll} />
+        {thinkStage ? <PollBlock card={card} onAnswer={() => { setPollDone(true); onPoll() }} /> : null}
 
-        {card.reveal ? (
+        {thinkStage && card.reveal ? (
           <AnimatePresence mode="wait" initial={false}>
             {!revealed ? (
               <motion.button
@@ -296,7 +312,13 @@ function ReelView({
           </AnimatePresence>
         ) : null}
 
-        {card.nextTease ? <p className="text-sm italic text-white/55">{card.nextTease} ↓</p> : null}
+        {loopStage ? (
+          <p className="rounded-2xl bg-white/10 p-3.5 text-[0.98rem] font-semibold leading-snug text-white/90">
+            Loop back: {card.title}. Say the safe move in one line.
+          </p>
+        ) : null}
+
+        {loopStage && card.nextTease ? <p className="text-sm italic text-white/55">{card.nextTease} ↓</p> : null}
       </div>
 
       {/* Right rail — Shorts muscle memory, study actions */}
@@ -518,6 +540,7 @@ export function ScrollFeed({ open, onClose }: { open: boolean; onClose: () => vo
           >
             {Math.abs(index - activeIndex) <= 2 ? (
               <ReelView
+                key={`${card.id}-${index}`}
                 card={card}
                 active={index === activeIndex}
                 revealed={revealed.has(card.id)}
@@ -533,6 +556,7 @@ export function ScrollFeed({ open, onClose }: { open: boolean; onClose: () => vo
                   scrollToIndex(index + 1)
                 }}
                 onPoll={() => recordReelSignal(card, 'poll')}
+                onStep={() => recordReelSignal(card, 'step')}
               />
             ) : (
               <div className="h-full bg-[oklch(0.16_0.02_260)]" />
