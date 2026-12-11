@@ -5968,61 +5968,101 @@
  "Complex Numbers": {
   "chapter": "Complex Numbers",
   "subject": "Mathematics",
-  "topic": "Distance and angle in the plane: locus (set of points), conjugate (mirror image), De Moivre powers and roots of unity",
-  "title": "Read every complex number as a point: distance first, angle second",
+  "topic": "From the first definition to locus (set of points): algebra, conjugate (mirror image), modulus (distance), argument (angle), De Moivre powers and roots of unity",
+  "title": "A point with a distance and an angle: read the picture before the algebra",
   "core": [
    {
-    "text": "Write $z=x+iy$. Its mirror image across the real axis is the conjugate $\\bar z=x-iy$, and its distance from the origin is the modulus $|z|=\\sqrt{x^2+y^2}$. Keep three swaps ready: $|z|^2=z\\bar z$, $z+\\bar z=2x$ and $z-\\bar z=2iy$. To split a fraction into real and imaginary parts, multiply top and bottom by the conjugate of the bottom so the bottom becomes a plain real number.",
+    "text": "Start from the definition, not from formulas: $z=x+iy$ with $x,y$ real and $i^2=-1$ is the point $(x,y)$ in the Argand plane (the $x$-$y$ plane for complex numbers). $x=\\operatorname{Re}z$ is the real part, $y=\\operatorname{Im}z$ is the imaginary part — note $y$ itself is real. If $y=0$ the number is real; if $x=0,\\ y\\ne0$ it is purely imaginary; if $y\\ne0$ it is imaginary (non-real). Two complex numbers are equal only when real parts match AND imaginary parts match, so one complex equation is always two real equations — that split is the workhorse of this chapter.",
     "marks": [
-     "distance from the origin is the modulus",
-     "multiply top and bottom by the conjugate"
+     "one complex equation is always two real equations",
+     "$y$ itself is real"
     ],
-    "page": null
+    "page": 3,
+    "notesSlug": "complex-numbers"
    },
    {
-    "text": "The argument is the angle of the point, measured from the positive real axis. The principal value $\\operatorname{Arg}z$ is kept in $(-\\pi,\\pi]$, so first look at which quarter (quadrant) the point is in — $\\tan^{-1}(y/x)$ alone gives the wrong angle when $x<0$. In polar form $z=r(\\cos\\theta+i\\sin\\theta)=re^{i\\theta}$: $r$ is distance, $\\theta$ is angle.",
+    "text": "Powers of $i$ repeat every 4: $i,\\ -1,\\ -i,\\ 1,\\ i,\\dots$ So for $i^n$ only the remainder of $n$ on dividing by 4 matters, and $1+i+i^2+i^3=0$. The same cycle idea returns for $\\omega$ (cycle 3) and for roots of unity (cycle $n$): group full cycles first, only the leftover terms survive. Also $1/i=-i$ and $1/(1+i)=(1-i)/2$ type shortcuts come from multiplying by the conjugate (mirror image, next point).",
     "marks": [
-     "first look at which quarter",
-     "$r$ is distance, $\\theta$ is angle"
+     "only the remainder of $n$ on dividing by 4 matters",
+     "group full cycles first"
     ],
-    "page": null
+    "page": 4,
+    "notesSlug": "complex-numbers"
    },
    {
-    "text": "Multiplying is easy in polar form: distances multiply and angles add. Dividing: distances divide and angles subtract. So a big power is never expanded — write each factor like $1+i$, $1-i$, $\\sqrt3\\pm i$, $-1+i\\sqrt3$ with its standard angle ($\\pi/4$, $-\\pi/4$, $\\pm\\pi/6$, $2\\pi/3$) and use De Moivre: $(\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta$. At the end, bring the angle back into $(-\\pi,\\pi]$ by adding or subtracting $2\\pi$.",
+    "text": "Algebra is ordinary algebra with $i^2=-1$ at the end: add/subtract part by part, multiply by expanding, and divide by multiplying top and bottom by the conjugate of the bottom so the bottom becomes a plain real number. Example shape from the papers: $50\\left(\\frac{2x}{1+3i}-\\frac{y}{1-2i}\\right)=31+17i$ with $x,y$ real — rationalise (make the denominator real) each fraction, then match real and imaginary parts to get two equations. Never match parts before the number is fully in $x+iy$ form.",
     "marks": [
-     "distances multiply and angles add",
-     "bring the angle back into $(-\\pi,\\pi]$"
+     "multiplying top and bottom by the conjugate of the bottom",
+     "Never match parts before"
     ],
-    "page": null
+    "page": 9,
+    "notesSlug": "complex-numbers"
    },
    {
-    "text": "The biggest family in the papers (locus and geometry, 53 of 190) is one translation: $|z-a|$ means distance from $z$ to the fixed point $a$. So $|z-a|=r$ is a circle, $|z-a|\\le r$ is the filled disc, $|z-a|=|z-b|$ is the perpendicular bisector line (points equally far from $a$ and $b$), and $|z-a|<|z-b|$ is the half-plane on the $a$ side. Draw it before doing algebra.",
+    "text": "The conjugate $\\bar z=x-iy$ is the mirror image of $z$ across the real axis, and the modulus $|z|=\\sqrt{x^2+y^2}$ is its distance from the origin. Keep four swaps ready: $|z|^2=z\\bar z$, $z+\\bar z=2x$, $z-\\bar z=2iy$, and $1/z=\\bar z/|z|^2$ ($z\\ne0$). Mirror rules: $\\overline{z_1\\pm z_2}=\\bar z_1\\pm\\bar z_2$, $\\overline{z_1z_2}=\\bar z_1\\bar z_2$, $\\overline{z_1/z_2}=\\bar z_1/\\bar z_2$. Test with the mirror: $w$ is real exactly when $w=\\bar w$; purely imaginary exactly when $w+\\bar w=0$ and $w\\ne0$.",
+    "marks": [
+     "mirror image of $z$ across the real axis",
+     "$w$ is real exactly when $w=\\bar w$"
+    ],
+    "page": 11,
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "text": "Modulus rules are distance rules: $|z_1z_2|=|z_1||z_2|$, $|z_1/z_2|=|z_1|/|z_2|$, $|\\bar z|=|z|$, and the triangle inequality $\\big||z_1|-|z_2|\\big|\\le|z_1\\pm z_2|\\le|z_1|+|z_2|$, with equality on the right only when $z_1,z_2$ point the same way. Parallelogram law: $|z_1+z_2|^2+|z_1-z_2|^2=2|z_1|^2+2|z_2|^2$. A unimodular number means $|z|=1$; then $\\bar z=1/z$, which turns $z+1/z$ into $2\\operatorname{Re}z$ and $\\frac{z-1}{z+1}$ ($z\\ne-1$) into a purely imaginary number.",
+    "marks": [
+     "equality on the right only when $z_1,z_2$ point the same way",
+     "then $\\bar z=1/z$"
+    ],
+    "page": 38,
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "text": "The argument is the angle of the point from the positive real axis. The principal value $\\operatorname{Arg}z$ is kept in $(-\\pi,\\pi]$ and is undefined for $z=0$. First look at which quarter (quadrant) the point is in: $\\tan^{-1}(y/x)$ alone gives the wrong angle when $x<0$ — add or subtract $\\pi$ to land in the right quarter; on the axes read the angle directly ($\\pi$ for negative real, $\\pm\\pi/2$ for imaginary). Standard trap: $1+\\cos\\theta+i\\sin\\theta=2\\cos(\\theta/2)\\,e^{i\\theta/2}$, so its modulus is $|2\\cos(\\theta/2)|$ and the sign of $\\cos(\\theta/2)$ can flip the argument by $\\pi$.",
+    "marks": [
+     "First look at which quarter",
+     "the sign of $\\cos(\\theta/2)$ can flip the argument by $\\pi$"
+    ],
+    "page": 22,
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "text": "Polar (trigonometric) form packs distance and angle: $z=r(\\cos\\theta+i\\sin\\theta)=re^{i\\theta}$ with $r=|z|\\ge0$. Multiplying: distances multiply, angles add. Dividing: distances divide, angles subtract — always modulo $2\\pi$, and bring the final $\\operatorname{Arg}$ back into $(-\\pi,\\pi]$. So write standard numbers by their angle at sight: $1+i$ is $\\sqrt2\\,e^{i\\pi/4}$, $1-i$ is $\\sqrt2\\,e^{-i\\pi/4}$, $\\sqrt3+i$ is $2e^{i\\pi/6}$, $-1+i\\sqrt3$ is $2e^{2\\pi i/3}$, $i$ itself is $e^{i\\pi/2}$ — multiplying by $i$ turns a point $90^\\circ$ anticlockwise about the origin.",
+    "marks": [
+     "distances multiply, angles add",
+     "multiplying by $i$ turns a point $90^\\circ$ anticlockwise"
+    ],
+    "page": 31,
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "text": "De Moivre: $(\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta$ for integer $n$ — a power multiplies the angle, it is never expanded. For roots, $z^n=w$ ($w\\ne0$) has exactly $n$ roots $|w|^{1/n}e^{i(\\operatorname{Arg}w+2k\\pi)/n}$, $k=0,1,\\dots,n-1$: equal spacing $2\\pi/n$ on one circle. Square root is the $n=2$ case and also has an algebraic form: set $\\sqrt{a+ib}=u+iv$, match $u^2-v^2=a$, $2uv=b$; the two roots are negatives of each other. Watch the sign of $b$: it decides whether $u,v$ have the same sign or opposite signs.",
+    "marks": [
+     "a power multiplies the angle, it is never expanded",
+     "the two roots are negatives of each other"
+    ],
+    "page": 65,
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "text": "The biggest family in the papers (locus and geometry, 53 of 190) is one translation: $|z-a|$ means distance from $z$ to the fixed point $a$. So $|z-a|=r$ is a circle, $|z-a|\\le r$ the filled disc, $r_1\\le|z-a|\\le r_2$ a ring (annulus), $|z-a|=|z-b|$ the perpendicular bisector line, $|z-a|<|z-b|$ the half-plane on the $a$ side. A ratio $\\left|\\frac{z-a}{z-b}\\right|=k$ means $|z-a|=k|z-b|$: $k=1$ gives the bisector line, $k\\ne1$ gives a circle (Apollonius circle) with centre on line $ab$ — square, collect $z\\bar z$ terms, read centre and radius. Draw the picture before doing algebra.",
     "marks": [
      "$|z-a|$ means distance from $z$ to the fixed point $a$",
-     "Draw it before doing algebra"
+     "Draw the picture before doing algebra"
     ],
     "page": 89,
     "notesSlug": "complex-numbers"
    },
    {
-    "text": "A ratio of distances is the repeat trap of recent years: $\\left|\\frac{z-a}{z-b}\\right|=k$ means $|z-a|=k|z-b|$. If $k=1$ it is the perpendicular bisector line; if $k\\ne1$ it is a circle (Apollonius circle) whose centre lies on line $ab$ — square both sides, collect $z\\bar z$ terms, then read centre and radius. The same squaring reads $|z-a|^2-|z-b|^2=$ constant as a straight line, because the $z\\bar z$ terms cancel.",
+    "text": "Sum and difference of distances give conic curves: $|z-a|+|z-b|=2k$ with $2k>|a-b|$ is an ellipse with foci (two fixed points) $a,b$; $\\big||z-a|-|z-b|\\big|=2k$ with $2k<|a-b|$ is a hyperbola; distance to a point equals distance to a line, like $|z-a|=\\operatorname{Re}z$ type, is a parabola. Always compare the constant with $|a-b|$ first: equal can collapse to a segment or rays, too small or too big can make the set empty — and that decides intersection counts before any solving.",
     "marks": [
-     "if $k\\ne1$ it is a circle",
-     "the $z\\bar z$ terms cancel"
-    ],
-    "page": null
-   },
-   {
-    "text": "Sum and difference of distances give conic curves (ellipse, hyperbola, parabola): $|z-a|+|z-b|=2k$ with $2k>|a-b|$ is an ellipse with foci (two fixed points) $a,b$; $\\big||z-a|-|z-b|\\big|=2k$ with $2k<|a-b|$ is a hyperbola; $|z-a|=\\operatorname{Re}z$ type, distance to a point equals distance to a line, is a parabola. First compare the constant with $|a-b|$ — if the constant is too small the set can be empty or just a segment, and intersection counts change.",
-    "marks": [
-     "First compare the constant with $|a-b|$",
-     "the set can be empty or just a segment"
+     "Always compare the constant with $|a-b|$ first",
+     "that decides intersection counts before any solving"
     ],
     "page": 89,
     "notesSlug": "complex-numbers"
    },
    {
-    "text": "An angle condition $\\arg\\frac{z-a}{z-b}=\\theta$ means the angle $azb$ seen from $z$ is fixed, so $z$ lies on an arc of a circle through $a$ and $b$, not the whole circle, and $z=a,b$ are never allowed. The sign of $\\theta$ picks which side of line $ab$ the arc is on. For $\\theta=\\pm\\pi/2$ the arc is a semicircle with diameter $ab$.",
+    "text": "An angle condition $\\arg\\frac{z-a}{z-b}=\\theta$ means the angle $azb$ seen from $z$ is fixed, so $z$ lies on an arc of a circle through $a$ and $b$, not the whole circle, and $z=a,b$ are never allowed. The sign of $\\theta$ picks which side of line $ab$ the arc is on; $\\theta=\\pm\\pi/2$ gives a semicircle with diameter $ab$. Real/imaginary-part conditions are the same picture in disguise: $z(1+i)+\\bar z(1-i)=2(x-y)$ is always real, so $\\ge c$ is a half-plane cut by line $x-y=c/2$; $\\operatorname{Re}\\frac{z-a}{z-b}=k$ becomes a line or circle after $z=x+iy$, excluding $z=b$.",
     "marks": [
      "not the whole circle",
      "$z=a,b$ are never allowed"
@@ -6031,255 +6071,243 @@
     "notesSlug": "complex-numbers"
    },
    {
-    "text": "Real-part and imaginary-part conditions are usually lines or circles in disguise. $z(1+i)+\\bar z(1-i)$ is always real and equals $2(x-y)$, so $z(1+i)+\\bar z(1-i)\\ge c$ is a half-plane cut by the line $x-y=c/2$ — this exact shape cuts a disc in many recent questions. Similarly $\\operatorname{Re}\\frac{z-a}{z-b}=k$ or $\\operatorname{Im}\\frac{z-a}{z-b}=k$: set $z=x+iy$, separate parts, and a circle or line appears; exclude the point where the denominator is zero.",
+    "text": "General forms save time: a line is $\\bar a z+a\\bar z+b=0$ with $b$ real and $a\\ne0$; a circle is $z\\bar z+\\bar a z+a\\bar z+c=0$ with $c$ real, centre $-a$ (sign flip!) and radius $\\sqrt{|a|^2-c}$, real only when $|a|^2>c$. If the coefficient of $z\\bar z$ is not 1, divide first. Biggest/smallest distance is geometry, not calculus: on $|z-b|=r$ the farthest point from $a$ is at distance $|a-b|+r$, the nearest at $\\big||a-b|-r\\big|$, both on the line through $a$ and centre $b$ — but if a half-plane cuts the disc, first check that point survives the cut; if not, the answer is where the cutting line meets the circle.",
     "marks": [
-     "$z(1+i)+\\bar z(1-i)$ is always real",
-     "exclude the point where the denominator is zero"
-    ],
-    "page": null
-   },
-   {
-    "text": "General forms save time: a line is $\\bar a z+a\\bar z+b=0$ with $b$ real, and a circle is $z\\bar z+\\bar a z+a\\bar z+c=0$ with centre $-a$ (note the sign flip) and radius $\\sqrt{|a|^2-c}$. Two lines through the centre (normals) meet at the centre; a tangent line's distance from the centre is the radius. If the coefficient of $z\\bar z$ is not 1, divide first.",
-    "marks": [
-     "centre $-a$ (note the sign flip)",
-     "divide first"
+     "centre $-a$ (sign flip!)",
+     "first check that point survives the cut"
     ],
     "page": 85,
     "notesSlug": "complex-numbers"
    },
    {
-    "text": "Biggest and smallest distance questions are geometry, not calculus: on circle $|z-b|=r$, the farthest point from $a$ is at distance $|a-b|+r$ and the nearest at $\\big||a-b|-r\\big|$, both on the line through $a$ and the centre $b$. If a half-plane cuts the disc, check whether that farthest point still lies inside the allowed part — if not, the answer sits where the cutting line meets the circle. The same line-of-centres idea gives nearest distance between two discs: centre distance minus both radii.",
+    "text": "Equations mixing $z$, $\\bar z$ and $|z|$ — $4z^2+\\bar z=0$, $\\bar z=i(z^2+\\operatorname{Re}\\bar z)$, $|z|^3+2z^2+4\\bar z-8=0$ — are not normal polynomials, so do not expect the usual number of roots. Two first moves: take modulus of both sides to fix $|z|$, or take the conjugate of the whole equation and subtract (the Advanced 2023 move that gives $z+\\bar z=2$ at once). Then set $z=x+iy$ (or $z=re^{i\\theta}$ when only $|z|$ and angle matter), separate parts, and count every root including $z=0$ when it works, before summing $|z|^2$ over the set.",
     "marks": [
-     "both on the line through $a$ and the centre $b$",
-     "check whether that farthest point still lies inside the allowed part"
-    ],
-    "page": null
-   },
-   {
-    "text": "To test real or purely imaginary, use the mirror: $w$ is real exactly when $w=\\bar w$, and purely imaginary exactly when $w+\\bar w=0$ (and $w\\ne0$). For a fraction containing $\\sin\\theta$ or $\\cos\\theta$, multiply by the conjugate of the denominator and set the unwanted part to zero — it becomes a simple trig equation, then keep only angles inside the given interval. A number on the unit circle, $|z|=1$, satisfies $\\bar z=1/z$, which makes $\\frac{z-1}{z+1}$ purely imaginary and $z+1/z=2\\operatorname{Re}z$ real between $-2$ and $2$.",
-    "marks": [
-     "$w$ is real exactly when $w=\\bar w$",
-     "keep only angles inside the given interval"
-    ],
-    "page": null
-   },
-   {
-    "text": "Equations mixing $z$, $\\bar z$ and $|z|$ — like $z^2+\\bar z=0$, $\\bar z=iz^2$, $|z|^3+2z^2+4\\bar z-8=0$ — are not normal polynomials, so do not expect the usual number of roots. First take modulus of both sides to fix $|z|$ (often $|z|=0$ or $1$), then set $z=x+iy$ or $z=re^{i\\theta}$ and separate real and imaginary parts. Count every root found, including $z=0$ when it works, before summing $|z|^2$ over all roots.",
-    "marks": [
-     "First take modulus of both sides to fix $|z|$",
+     "take the conjugate of the whole equation and subtract",
      "including $z=0$ when it works"
     ],
     "page": null
    },
    {
-    "text": "Roots of unity are equally spaced points on the unit circle. For cube roots $1,\\omega,\\omega^2$ with $\\omega=e^{2\\pi i/3}$: $\\omega^3=1$ and $1+\\omega+\\omega^2=0$, so reduce every power by its remainder on dividing by 3, and use $1+\\omega=-\\omega^2$. A root $\\alpha$ of $x^2+x+1=0$ is exactly such an $\\omega$. For $n$-th roots of 1 the sum of all roots is 0 (for $n>1$); powers of $i$ repeat every 4. Group full cycles first, only the leftover terms survive.",
+    "text": "Roots of unity are equally spaced points on the unit circle. Cube roots $1,\\omega,\\omega^2$, $\\omega=e^{2\\pi i/3}$: $\\omega^3=1$, $1+\\omega+\\omega^2=0$, $\\omega^2=\\bar\\omega=1/\\omega$, $1+\\omega=-\\omega^2$; reduce every power by its remainder on dividing by 3. A root of $x^2+x+1=0$ is exactly such an $\\omega$, and $\\alpha^k+1/\\alpha^k$ is $2$ when $3\\mid k$, $-1$ otherwise — cycle counting answers long sums. For $n$-th roots of 1 the sum of all roots is 0 ($n>1$). For quadratic roots $\\alpha,\\beta$ raised to big powers use sum/product (Vieta) and the recurrence $s_{n+2}=(\\alpha+\\beta)s_{n+1}-\\alpha\\beta s_n$; conjugate pairs are guaranteed only when coefficients are real. Rotation finishes geometry: $\\frac{z_3-z_1}{z_2-z_1}$ has modulus = ratio of side lengths and argument = angle at $z_1$, settling equilateral ($e^{\\pm i\\pi/3}$), square and right-isosceles triangles in one step; centroid is $(z_1+z_2+z_3)/3$.",
     "marks": [
      "reduce every power by its remainder on dividing by 3",
-     "Group full cycles first"
+     "conjugate pairs are guaranteed only when coefficients are real"
     ],
-    "page": 74,
+    "page": 70,
     "notesSlug": "complex-numbers"
-   },
-   {
-    "text": "For quadratic roots $\\alpha,\\beta$, do not solve then raise to power 15 or 99. Use sum and product (Vieta) plus one of two moves: if $\\alpha,\\beta$ are conjugates, $\\alpha/\\beta$ has modulus 1 and a standard angle, so powers rotate; or build the recurrence $s_{n+2}=(\\alpha+\\beta)s_{n+1}-\\alpha\\beta s_n$ for $s_n=\\alpha^n+\\beta^n$. Conjugate pairs are guaranteed only when coefficients are real — with complex coefficients like $2z^2-3z-2i=0$, the other root is not the mirror image. Rotation ties geometry together: multiplying by $i$ turns a point $90^\\circ$ anticlockwise about the origin, and $\\frac{z_3-z_1}{z_2-z_1}$ has modulus = ratio of side lengths and argument = angle at $z_1$, which settles equilateral, square and right-isosceles triangles in one step.",
-    "marks": [
-     "do not solve then raise to power 15 or 99",
-     "Conjugate pairs are guaranteed only when coefficients are real"
-    ],
-    "page": null
    }
   ],
   "formulas": [
    {
-    "tex": "|z|^2=z\\bar z=x^2+y^2,\\quad z+\\bar z=2x,\\quad z-\\bar z=2iy",
-    "label": "Modulus (distance) and conjugate (mirror) basics",
-    "page": null,
+    "tex": "z=x+iy,\\quad \\operatorname{Re}z=\\frac{z+\\bar z}{2},\\quad \\operatorname{Im}z=\\frac{z-\\bar z}{2i},\\quad z_1=z_2\\iff \\operatorname{Re}z_1=\\operatorname{Re}z_2,\\ \\operatorname{Im}z_1=\\operatorname{Im}z_2",
+    "label": "Definition and equality: one complex equation = two real equations (x, y real)",
+    "page": 5,
     "symbols": {
      "x": "real part",
-     "y": "imaginary part"
-    }
+     "y": "imaginary part (a real number)"
+    },
+    "notesSlug": "complex-numbers"
    },
    {
-    "tex": "z=r(\\cos\\theta+i\\sin\\theta)=re^{i\\theta},\\quad \\theta=\\operatorname{Arg}z\\in(-\\pi,\\pi]",
-    "label": "Polar form: r = distance, theta = principal angle",
-    "page": null,
-    "symbols": {
-     "r": "|z|",
-     "\\theta": "principal argument"
-    }
-   },
-   {
-    "tex": "|z_1z_2|=|z_1||z_2|,\\quad \\arg(z_1z_2)=\\arg z_1+\\arg z_2\\ (\\text{mod }2\\pi);\\quad \\left|\\frac{z_1}{z_2}\\right|=\\frac{|z_1|}{|z_2|},\\ \\arg\\frac{z_1}{z_2}=\\arg z_1-\\arg z_2",
-    "label": "Multiply/divide: distances multiply/divide, angles add/subtract",
-    "page": null,
-    "symbols": {}
-   },
-   {
-    "tex": "(\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta\\quad(n\\in\\mathbb{Z})",
-    "label": "De Moivre: power multiplies the angle",
-    "page": null,
-    "symbols": {}
-   },
-   {
-    "tex": "z^n=w\\Rightarrow z=|w|^{1/n}e^{i(\\operatorname{Arg}w+2k\\pi)/n},\\ k=0,1,\\dots,n-1",
-    "label": "All n roots: equal spacing 2pi/n on one circle",
-    "page": 74,
+    "tex": "i^{4k}=1,\\ i^{4k+1}=i,\\ i^{4k+2}=-1,\\ i^{4k+3}=-i\\quad(k\\in\\mathbb{Z});\\qquad 1+i+i^2+i^3=0",
+    "label": "Powers of i: cycle of 4, remainder decides",
+    "page": 4,
     "symbols": {},
     "notesSlug": "complex-numbers"
    },
    {
-    "tex": "1+\\omega+\\omega^2=0,\\quad \\omega^3=1,\\quad \\omega^2=\\bar\\omega=1/\\omega,\\quad \\omega=e^{2\\pi i/3}",
-    "label": "Cube roots of unity",
-    "page": null,
-    "symbols": {}
+    "tex": "\\frac{1}{a+ib}=\\frac{a-ib}{a^2+b^2}\\quad(a+ib\\ne0);\\qquad \\frac{z_1}{z_2}=\\frac{z_1\\bar z_2}{|z_2|^2}",
+    "label": "Division: multiply by conjugate of denominator (denominator non-zero)",
+    "page": 9,
+    "symbols": {},
+    "notesSlug": "complex-numbers"
    },
    {
-    "tex": "|z-a|=r\\ \\text{circle};\\quad |z-a|=|z-b|\\ \\text{perp. bisector};\\quad \\arg\\frac{z-a}{z-b}=\\theta\\ \\text{arc through }a,b",
+    "tex": "|z|^2=z\\bar z=x^2+y^2,\\quad z+\\bar z=2x,\\quad z-\\bar z=2iy,\\quad \\frac1z=\\frac{\\bar z}{|z|^2}\\ (z\\ne0)",
+    "label": "Modulus (distance) and conjugate (mirror) basics",
+    "page": 11,
+    "symbols": {},
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "tex": "w\\in\\mathbb{R}\\iff w=\\bar w;\\qquad w\\text{ purely imaginary}\\iff w+\\bar w=0,\\ w\\ne0",
+    "label": "Real / purely imaginary tests via the mirror",
+    "page": 35,
+    "symbols": {},
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "tex": "z=r(\\cos\\theta+i\\sin\\theta)=re^{i\\theta},\\quad r=|z|\\ge0,\\quad \\theta=\\operatorname{Arg}z\\in(-\\pi,\\pi]\\ (z\\ne0)",
+    "label": "Polar form: r = distance, theta = principal angle (undefined at 0)",
+    "page": 31,
+    "symbols": {
+     "r": "|z|",
+     "\\theta": "principal argument"
+    },
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "tex": "|z_1z_2|=|z_1||z_2|,\\ \\arg(z_1z_2)=\\arg z_1+\\arg z_2\\ (\\text{mod }2\\pi);\\quad \\left|\\frac{z_1}{z_2}\\right|=\\frac{|z_1|}{|z_2|},\\ \\arg\\frac{z_1}{z_2}=\\arg z_1-\\arg z_2\\ (z_2\\ne0)",
+    "label": "Multiply/divide: distances multiply/divide, angles add/subtract modulo 2pi",
+    "page": 45,
+    "symbols": {},
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "tex": "(\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta\\quad(n\\in\\mathbb{Z})",
+    "label": "De Moivre: integer power multiplies the angle",
+    "page": 65,
+    "symbols": {},
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "tex": "z^n=w\\ne0\\Rightarrow z=|w|^{1/n}e^{i(\\operatorname{Arg}w+2k\\pi)/n},\\ k=0,1,\\dots,n-1",
+    "label": "All n roots: equal spacing 2pi/n on one circle (w non-zero)",
+    "page": 66,
+    "symbols": {},
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "tex": "\\sqrt{a+ib}=\\pm\\left(\\sqrt{\\frac{r+a}{2}}+i\\,\\operatorname{sgn}(b)\\sqrt{\\frac{r-a}{2}}\\right),\\ r=\\sqrt{a^2+b^2}\\quad(b\\ne0)",
+    "label": "Square root of a complex number: two opposite roots; sign of b fixes sign pattern",
+    "page": 19,
+    "symbols": {},
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "tex": "1+\\omega+\\omega^2=0,\\quad \\omega^3=1,\\quad \\omega^2=\\bar\\omega=1/\\omega,\\quad \\omega=e^{2\\pi i/3},\\quad 1+\\omega=-\\omega^2",
+    "label": "Cube roots of unity (omega not 1)",
+    "page": 70,
+    "symbols": {},
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "tex": "|z-a|=r\\ \\text{circle};\\quad |z-a|=|z-b|\\ \\text{perp. bisector};\\quad \\arg\\frac{z-a}{z-b}=\\theta\\ \\text{arc through }a,b\\ (z\\ne a,b)",
     "label": "Locus dictionary: distance and angle readings",
     "page": 89,
     "symbols": {},
     "notesSlug": "complex-numbers"
    },
    {
-    "tex": "|z-a|=k|z-b|\\ (k\\ne1):\\ \\text{centre}=\\frac{a-k^2b}{1-k^2},\\quad r=\\frac{k|a-b|}{|1-k^2|}",
-    "label": "Apollonius circle: fixed ratio of distances",
+    "tex": "|z-a|=k|z-b|\\ (k>0,\\ k\\ne1):\\ \\text{centre}=\\frac{a-k^2b}{1-k^2},\\quad r=\\frac{k|a-b|}{|1-k^2|};\\quad k=1:\\text{ bisector line}",
+    "label": "Apollonius circle: fixed ratio of distances (k=1 is the line case)",
     "page": null,
     "symbols": {}
    },
    {
     "tex": "|z-a|+|z-b|=2k>|a-b|\\ \\text{ellipse};\\quad \\big||z-a|-|z-b|\\big|=2k<|a-b|\\ \\text{hyperbola}",
-    "label": "Sum/difference of distances to two fixed points",
+    "label": "Sum/difference of distances: compare constant with |a-b| first",
     "page": 89,
     "symbols": {},
     "notesSlug": "complex-numbers"
    },
    {
-    "tex": "\\bar a z+a\\bar z+b=0\\ (b\\in\\mathbb{R});\\qquad z(1+i)+\\bar z(1-i)=2(x-y)",
-    "label": "General line; and the repeated half-plane shape",
-    "page": 80,
-    "symbols": {},
-    "notesSlug": "complex-numbers"
-   },
-   {
-    "tex": "z\\bar z+\\bar a z+a\\bar z+c=0:\\quad \\text{centre }-a,\\quad r=\\sqrt{|a|^2-c}\\quad(|a|^2>c)",
-    "label": "General circle: read centre and radius directly",
+    "tex": "\\bar a z+a\\bar z+b=0\\ (a\\ne0,\\ b\\in\\mathbb{R})\\ \\text{line};\\qquad z\\bar z+\\bar a z+a\\bar z+c=0\\ (c\\in\\mathbb{R}):\\ \\text{centre }-a,\\ r=\\sqrt{|a|^2-c}\\ (|a|^2>c)",
+    "label": "General line and general circle: read centre/radius directly, conditions included",
     "page": 85,
     "symbols": {},
     "notesSlug": "complex-numbers"
    },
    {
-    "tex": "z_3-z_1=(z_2-z_1)e^{i\\theta};\\qquad \\text{equilateral: }z_3-z_1=(z_2-z_1)e^{\\pm i\\pi/3}",
-    "label": "Rotation about a point; equilateral third vertex",
-    "page": null,
-    "symbols": {}
-   },
-   {
     "tex": "\\big||z_1|-|z_2|\\big|\\le|z_1\\pm z_2|\\le|z_1|+|z_2|;\\qquad \\max_{|z-b|=r}|z-a|=|a-b|+r,\\ \\min=\\big||a-b|-r\\big|",
-    "label": "Triangle inequality and farthest/nearest point on a circle",
+    "label": "Triangle inequality and farthest/nearest point on a circle (full circle; check cuts separately)",
     "page": null,
     "symbols": {}
-   },
-   {
-    "tex": "\\frac1z=\\frac{\\bar z}{|z|^2};\\qquad |z|=1\\Rightarrow\\bar z=1/z,\\ z+\\frac1z=2\\cos\\theta,\\ z^n+\\frac1{z^n}=2\\cos n\\theta",
-    "label": "Reciprocal via conjugate; unit-circle simplification",
-    "page": null,
-    "symbols": {}
-   },
-   {
-    "tex": "\\frac{z_2-z_1}{z_4-z_3}\\in\\mathbb{R}\\Rightarrow\\text{lines parallel};\\qquad \\frac{z_2-z_1}{z_4-z_3}\\ \\text{purely imaginary}\\Rightarrow\\text{lines perpendicular}",
-    "label": "Complex slope: direction of one line compared with another",
-    "page": 81,
-    "symbols": {},
-    "notesSlug": "complex-numbers"
    }
   ],
   "patterns": [
    {
-    "pattern": "Locus equation in |z-a| form: name the curve, centre, radius, or area",
-    "move": "Translate distance first: circle, disc, bisector line or half-plane. If a ratio |z-a|/|z-b| = k appears, square and collect; k=1 is a line, k not 1 is a circle. Area of a disc cut by a line: draw both, use sector minus/plus triangle.",
+    "pattern": "Locus in |z-a| form: name curve, centre, radius, area (38 of 190 stems show |z-a| distance form; locus/region/area wording in 24 stems)",
+    "move": "Translate distance first: circle, disc, ring, bisector line or half-plane, and draw it. Ratio |z-a|/|z-b|=k: square and collect; k=1 line, k not 1 circle. Area of disc cut by a line: sector plus/minus triangle from the drawing.",
     "page": 89,
     "notesSlug": "complex-numbers"
    },
    {
-    "pattern": "Disc cut by a half-plane, e.g. |z-2| <= 1 with z(1+i)+zbar(1-i) >= 4; max/min of |z-a| or area of the common part",
-    "move": "Rewrite the second condition as x-y >= constant (a straight cut). Farthest/nearest point lies on the line through centre and a if that point survives the cut; otherwise it is an end point where cut meets circle. Check survival before answering.",
+    "pattern": "Disc or ring cut by a half-plane, e.g. |z-2|<=1 with z(1+i)+zbar(1-i)>=c; max/min of |z-a| (max/min/closest wording in 32 stems)",
+    "move": "Rewrite the cut as x-y>=constant. Farthest/nearest point is on the line through centre and a IF it survives the cut; otherwise an endpoint where cut meets circle. For a ring r1<=|z-a|<=r2, nearest distance can come from the inner circle — check which boundary is closer.",
     "page": null
    },
    {
-    "pattern": "arg((z-a)/(z-b)) = theta, sometimes with |z| fixed or nearest point asked",
-    "move": "It is an arc through a and b on one side of line ab, endpoints excluded. Find the circle through a, b with the right subtended angle, keep only the correct arc, then nearest distance is to the arc — check if the closest point of the full circle lies on the kept arc.",
+    "pattern": "arg((z-a)/(z-b)) = theta, sometimes with |z| fixed or nearest point asked (arg/argument in 18 stems)",
+    "move": "Arc through a and b on one side of line ab, endpoints excluded. Find the circle through a, b subtending the right angle, keep only the correct arc, then nearest distance is to the arc — check the full circle's closest point actually lies on the kept arc.",
     "page": 87,
     "notesSlug": "complex-numbers"
    },
    {
-    "pattern": "Fraction is real / purely imaginary, or Re/Im of a fraction equals a constant, often with sin theta or cos theta",
-    "move": "Multiply by conjugate of denominator, set the unwanted part to zero. With theta, this gives a trig equation; list all angles in the interval, including repeats from sin/cos. Exclude any z or theta making the denominator zero.",
-    "page": null
-   },
-   {
-    "pattern": "Equation mixing z, conjugate and |z|: z^2+zbar=0, zbar = i z^2, |z|^3+...=0; count roots or sum |z|^2",
-    "move": "Take modulus first to fix |z|. Then z = x+iy (or re^{i theta}) and separate parts. Test z=0 separately. These are not polynomial equations, so root count must be found, not assumed.",
-    "page": null
-   },
-   {
-    "pattern": "Huge power or product of standard numbers: (sqrt3+i)^100, (-1+i sqrt3)^21/(1-i)^24, (1+i)(1+2i)...(1+ni)",
-    "move": "Polar form each factor; distances multiply, angles add, reduce angle mod 2pi. For a product 1+ki, only modulus may be needed: |z|^2 = product of (1+k^2). Never expand.",
-    "page": null
-   },
-   {
-    "pattern": "Omega sums and powers: alpha root of x^2+x+1=0, sums of (alpha^k+1/alpha^k)^2, (1+alpha)^7 type",
-    "move": "alpha is a cube root of unity: reduce exponents mod 3, use 1+alpha = -alpha^2 and 1/alpha = alpha^2. Group terms in cycles of 3; leftover terms decide the sum.",
-    "page": 74,
+    "pattern": "Fraction is real / purely imaginary, or Re/Im of a fraction = constant, often with sin theta / cos theta (real/purely-imaginary wording in 29 stems; sin/cos in 12 stems)",
+    "move": "Use w = wbar (real) or w + wbar = 0 (purely imaginary), or multiply by conjugate of denominator and set the unwanted part to zero. With theta it becomes a trig equation: list every angle in the interval. Exclude zeros of denominators; note any given condition like Im z non-zero before dividing by it.",
+    "page": 35,
     "notesSlug": "complex-numbers"
    },
    {
-    "pattern": "Quadratic roots alpha, beta raised to large powers, or alpha^15+beta^15, (alpha/beta)^n = 1",
-    "move": "Use sum/product first. If conjugates, alpha/beta has modulus 1 — find its angle and rotate. Else use recurrence s_{n+2}=(alpha+beta)s_{n+1}-alpha beta s_n. Check: conjugate pair only if coefficients are real.",
+    "pattern": "Equation mixing z, conjugate and |z|: 4z^2+zbar=0, zbar=i(z^2+Re zbar), |z|^3+2z^2+4zbar-8=0; count roots or sum |z|^2 (conjugate appears in 47 stems)",
+    "move": "Take modulus first to fix |z|, or conjugate the whole equation and subtract. Then z=x+iy or z=re^{i theta}, separate parts, case-split on factors (y=0 or x=constant type). Test z=0 separately. Root count is found, never assumed from degree.",
     "page": null
    },
    {
-    "pattern": "|z| = 1 with (z-1)/(z+1), z/zbar + zbar/z, or points at given arguments on unit circle",
-    "move": "Use zbar = 1/z. Then z/zbar = z^2, (z-1)/(z+1) is purely imaginary (z not -1), z+1/z = 2cos theta. Convert argument data to z = e^{i theta} when points are named by angle.",
-    "page": null
+    "pattern": "Huge power or product: (1-sqrt3 i)^200, (sqrt3/2+i/2)^201, (1+i)(1+2i)...(1+ni) (power 10 or more in 16 stems)",
+    "move": "Polar form each factor; distances multiply, angles add, reduce angle modulo 2pi, then match real/imaginary parts if p+iq form is given. For product (1+ki) when only modulus is asked: |z|^2 = product of (1+k^2). Never expand.",
+    "page": 65,
+    "notesSlug": "complex-numbers"
    },
    {
-    "pattern": "Triangle/square from points: equilateral with origin, right-isosceles with hypotenuse OB, area of z, iz, z+iz",
-    "move": "Use rotation ratio (z3-z1)/(z2-z1): modulus 1 and angle +-pi/3 for equilateral; angle pi/2 and modulus 1 for right-isosceles at z1; multiply by i for 90 degree turn. Area from (1/2)|z|^2 type readings, sign of angle picks the side.",
-    "page": null
+    "pattern": "Omega sums and powers: alpha root of x^2+x+1=0, sums of (alpha^k+1/alpha^k)^2 up to k=25, (1+alpha)^2026 type (omega/cube-root in 15 stems+solutions)",
+    "move": "Alpha is a cube root of unity: reduce exponents mod 3, 1+alpha=-alpha^2, 1/alpha=alpha^2. alpha^k+1/alpha^k is 2 if 3 divides k else -1. Count full cycles of 3 plus leftover; for a geometric sum of (-omega)^n use the sum formula then Arg in (-pi, pi].",
+    "page": 70,
+    "notesSlug": "complex-numbers"
    },
    {
-    "pattern": "Two moving points or two curves: min |z1-z2| on two discs, circle meeting ellipse |z|+|z-4|=6, common points count",
-    "move": "Centre distance minus radii for two discs (if discs overlap, min is 0). For curve meetings, compare sizes first: ellipse semi-major axis vs circle reach tells 0, 1 or 2 meetings without solving. Tangency is the border case.",
-    "page": null
+    "pattern": "Quadratic roots alpha, beta to large powers, P_n=alpha^n-beta^n given, or alpha^15+beta^15 (alpha/beta roots language in 38 stems)",
+    "move": "Sum/product (Vieta) first. Recurrence s_{n+2}=(alpha+beta)s_{n+1}-alpha beta s_n (signs from the actual equation). If roots are conjugates, alpha/beta has modulus 1 — rotate by its angle. Conjugate pair only if coefficients are real; with complex coefficients solve via square root of the discriminant.",
+    "page": 19,
+    "notesSlug": "complex-numbers"
    },
    {
-    "pattern": "Set defined by a polynomial modulus, e.g. |z^2+z+1|=1, z^4-|z|^4=4i z^2, or Re/Im conditions on a set S (Advanced style)",
-    "move": "Factor or rewrite using zbar: z^2+z+1 = (z-omega)(z-omega^2) type, or divide by a power of z after checking z=0. Turn the condition into distance/angle facts, then test each statement against the picture; boundary points included or not decide truth.",
+    "pattern": "Equality of complex numbers with real unknowns, or square root of a+ib inside a quadratic (Algebra topic 43 of 190; Square Root topic 2)",
+    "move": "Rationalise denominators, get fully into x+iy form, match real and imaginary parts — two real equations. For sqrt(a+ib) set u+iv and match u^2-v^2, 2uv, or spot a perfect square like (3+sqrt6 i)^2=3+2sqrt(-54); keep both +- roots until the question picks one.",
+    "page": 5,
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "pattern": "Triangle/square/centroid from points: equilateral with origin, right-isosceles, area of z, iz, z+iz (triangle/square/vertices in 10 stems)",
+    "move": "Rotation ratio (z3-z1)/(z2-z1): modulus 1 and angle +-pi/3 equilateral; angle pi/2 and modulus 1 right-isosceles at z1; multiply by i for a 90-degree turn. Centroid (z1+z2+z3)/3. Sign of the angle picks which side the third vertex is on.",
+    "page": 53,
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "pattern": "Two moving points or two curves: min |z1-z2| on two discs, disc meeting ellipse |z-2|+|z+2|=5, common-points count (number-of/common/intersection in 19 stems)",
+    "move": "Centre distance minus radii for two discs (overlap means min 0); for disc vs ellipse compare extreme points on the line of centres first. Tangency is the border case. Integer-point counting inside a disc cut by a half-plane: list lattice points from the drawing, boundary included only if <=.",
+    "page": 89,
+    "notesSlug": "complex-numbers"
+   },
+   {
+    "pattern": "Set S by a polynomial modulus or transformation, Advanced style: |z^2+z+1|=1, z^4-|z|^4=4i z^2, (a omega+b)/(c omega+d) (Advanced 18 of 190)",
+    "move": "Factor or rewrite with zbar: z^2+z+1=(z-omega)(z-omega^2), |z|^4=(z zbar)^2, divide by a power of z only after checking z=0. Turn the condition into distance/angle facts (xy=1 hyperbola, chord vs arc length), then test each statement against the picture; boundary included or not decides truth.",
     "page": null
    }
   ],
   "remember": [
-   "Principal argument lives in (-pi, pi]. tan^-1(y/x) alone is wrong when x<0 — fix by quadrant, adding or subtracting pi.",
-   "Angles add only up to a multiple of 2pi: after multiplying or taking powers, bring Arg back into (-pi, pi] before reporting.",
-   "|z|^2 = z times zbar, not z^2. And Im(z) = (z-zbar)/(2i) — dropping the i is the classic slip.",
-   "arg((z-a)/(z-b)) = theta is an arc, not the full circle, and z = a, b are excluded. The sign of theta chooses the side.",
-   "|z-a| = k|z-b| is a line only when k=1. For k not 1 it is a circle whose centre is not the midpoint.",
-   "Ellipse needs |z-a|+|z-b| strictly greater than |a-b|; equal gives a segment, smaller gives empty set. Check before counting intersections.",
-   "Circle z zbar + abar z + a zbar + c = 0 has centre -a, not a, and is a real circle only if |a|^2 > c. Divide by the z zbar coefficient first if it is not 1.",
-   "Equality |z1+z2| = |z1|+|z2| needs z1, z2 pointing the same way (positive real multiple), not just equal modulus.",
-   "Purely imaginary means real part 0 and z not 0 in most JEE wording; real includes 0. Check which is asked before counting.",
-   "De Moivre with a fractional power gives one root only. z^n = w has n roots, spaced by 2pi/n — list k = 0 to n-1. Square roots come in +- pairs.",
-   "1+omega+omega^2 = 0 but omega is not 1 and not real. Never cancel a (1-omega) factor without checking it is non-zero, and reduce powers mod 3, not mod 2.",
-   "Conjugate root pairs need real coefficients. With complex coefficients, and in z/zbar/|z| equations, roots must be found and counted by hand — z=0 is often a missed root."
+   "Principal argument lives in (-pi, pi] and Arg 0 is undefined. tan^-1(y/x) alone is wrong when x<0 — fix by quadrant; negative real axis is pi, not -pi.",
+   "Angles add only modulo 2pi: after multiplying, dividing or taking powers, bring Arg back into (-pi, pi] before reporting. arg(z1 z2) can differ from arg z1 + arg z2 by 2pi.",
+   "|z|^2 = z times zbar, not z^2. And Im(z) = (z-zbar)/(2i) — dropping the i, and calling Im z a complex number, are the classic slips. Im z is real.",
+   "Equality needs both parts: matching only real parts (or only modulus, or only argument) never proves two complex numbers equal. |z1|=|z2| and arg equal (both non-zero) does.",
+   "arg((z-a)/(z-b)) = theta is an arc, not the full circle, and z = a, b are excluded. The sign of theta chooses the side of line ab.",
+   "|z-a| = k|z-b| is a line only when k=1. For k not 1 it is a circle whose centre is not the midpoint — centre (a-k^2 b)/(1-k^2).",
+   "Ellipse needs |z-a|+|z-b| strictly greater than |a-b|; equal gives a segment, smaller gives empty set. Hyperbola needs the reverse strict inequality. Check before counting intersections.",
+   "Circle z zbar + abar z + a zbar + c = 0 (c real) has centre -a, not a, and is a real circle only if |a|^2 > c. Divide by the z zbar coefficient first if it is not 1.",
+   "Equality |z1+z2| = |z1|+|z2| needs z1, z2 pointing the same way (positive real multiple), not just equal modulus. Farthest-point formulas assume the full circle — a cut can move the answer to the cut's endpoints.",
+   "Purely imaginary means real part 0 and z not 0 in most JEE wording; real includes 0. Check which is asked, and any given Im z non-zero condition, before counting or dividing.",
+   "De Moivre with a fractional power gives one root only. z^n = w (w non-zero) has n roots spaced 2pi/n — list k=0 to n-1. Square roots come in +- pairs; sign of b in sqrt(a+ib) fixes the sign pattern.",
+   "1+omega+omega^2 = 0 but omega is not 1 and not real; reduce powers mod 3, not mod 2. Conjugate root pairs need real coefficients — in z/zbar/|z| equations roots are found and counted by hand, z=0 included."
   ],
   "callout": {
    "title": "NCERT HOTS — inside the sheet, worked in easy words",
    "lines": [
-    "HOTS 1: If |z-3+2i| <= 4, find max/min of |z|. Centre is 3-2i, distance from origin sqrt(13), radius 4, so max |z| = sqrt(13)+4 and min |z| = 4-sqrt(13), both on the line from origin through the centre. No algebra needed.",
-    "HOTS 2: z + 1/z = 2cos(theta) type: first prove |z|=1 (take modulus or conjugate), write z = e^{i theta}, then z^n + z^-n = 2cos(n theta) by De Moivre. Without |z|=1 this fails.",
-    "HOTS 3: Mixed equation z^2 + |z|^2 = 0: set z = x+iy, separate parts to get 2x^2 = 0 and 2xy = 0, so x=0 and y free on the imaginary axis — modulus-first thinking finds all of them.",
-    "HOTS 4: Equilateral triangle vertices z1,z2,z3 exactly when z1^2+z2^2+z3^2 = z1z2+z2z3+z3z1. Use it when rotation form is messy; use rotation z3-z1 = (z2-z1)e^{+-i pi/3} when the third vertex itself is asked.",
-    "HOTS 5: Angle hidden in a fraction: ((z-a)/(z-b)) + its conjugate = 2Re((z-a)/(z-b)) is real and its sign tells whether angle azb is acute or obtuse. Argument conditions and real-part conditions are two views of the same arc."
+    "HOTS 1: Modulus and argument of 1+cos theta + i sin theta (0<theta<pi): factor 2cos(theta/2) to get 2cos(theta/2) e^{i theta/2}; modulus 2cos(theta/2), argument theta/2. If cos(theta/2) were negative, modulus takes absolute value and argument shifts by pi — the sign check is the whole question.",
+    "HOTS 2: If |z-3+2i| <= 4, max/min of |z|: centre 3-2i is sqrt(13) from origin, radius 4, so max |z| = sqrt(13)+4 and min |z| = 4-sqrt(13), both on the line from origin through the centre. Distance picture, no algebra.",
+    "HOTS 3: z + 1/z = 2cos(theta) type: first prove |z|=1 (modulus or conjugate), write z=e^{i theta}, then z^n+z^{-n}=2cos(n theta) by De Moivre. Without |z|=1 the identity fails — check the condition before using it.",
+    "HOTS 4: Square root by matching parts: sqrt(3+4i)=a+ib gives a^2-b^2=3, 2ab=4, so a=2, b=1 (same sign because b-part 4 is positive); roots +-(2+i). Opposite sign pattern when the imaginary part is negative.",
+    "HOTS 5: Equilateral triangle z1,z2,z3 exactly when z1^2+z2^2+z3^2 = z1z2+z2z3+z3z1. Use it when rotation form is messy; use z3-z1=(z2-z1)e^{+-i pi/3} when the third vertex itself is asked — the +- chooses the side."
    ]
   },
   "pyqEvidence": {
@@ -6403,6 +6431,30 @@
     [
      "Cube Roots of Unity",
      5
+    ],
+    [
+     "Argument of Complex Numbers",
+     2
+    ],
+    [
+     "De-Moivre's Theorem",
+     2
+    ],
+    [
+     "Modulus of Complex Numbers",
+     2
+    ],
+    [
+     "Conjugate of Complex Numbers",
+     2
+    ],
+    [
+     "nth Roots of Unity",
+     1
+    ],
+    [
+     "Square Root of a Complex Number",
+     1
     ]
    ],
    "solutionCoverage": {
@@ -6420,34 +6472,37 @@
     ]
    },
    "scriptDetected": {
-    "set z=x+iy separate parts": 68,
-    "distance reading |z-a|": 43,
-    "conjugate in stem/solution": 42,
-    "real/purely imaginary test": 37,
-    "max/min/closest wording": 35,
-    "polar form": 29,
-    "arg quotient": 27,
-    "set intersection/count": 16,
-    "trig theta in fraction": 16
+    "conjugate in stem": 47,
+    "distance reading |z-a| in stem": 38,
+    "alpha/beta roots language in stem": 38,
+    "max/min/closest wording in stem": 32,
+    "real/purely imaginary wording in stem": 29,
+    "locus/region/area wording in stem": 24,
+    "number-of/common/intersection in stem": 19,
+    "arg/argument in stem": 18,
+    "power 10 or more in stem": 16,
+    "omega/cube root in stem+solution": 15,
+    "sin/cos theta in stem": 12,
+    "triangle/square/vertices in stem": 10
    },
    "notesCoverage": {
     "slug": "complex-numbers",
-    "pagesInPack": "71-102 only",
-    "units": 118,
-    "unitsRead": 118,
-    "note": "Notes text in pack is thin OCR from page 71 onward; page links used only where a heading clearly matches (74 roots of unity, 80-81 lines/slope, 82 reflection, 83 distance, 85 circle, 87 arc, 88 inverse/concyclic, 89 loci, 90 log). No page guessed for earlier theory."
+    "pagesInPack": "1-102 (printed 1-100)",
+    "units": 419,
+    "unitsRead": 419,
+    "note": "Regenerated pack: all 419 notes units read (168 headings, 224 figures, 27 questions), pages 1-102, printed pages 1-100. Early theory now included: introduction/classification printed p.1, powers of i p.2, algebra/equality p.3, addition-multiplication p.6, division p.7, conjugate p.9, modulus p.10, square root p.17, argument cases p.20-21, cartesian p.26, polar p.29, exponential p.32, conjugate/modulus/argument properties p.33-43, rotation p.51, De Moivre p.63, roots working rule p.64, cube roots p.68, nth roots p.72, line p.78, slope/parallel-perpendicular p.79, reflection p.80, perpendicular bisector/distance p.81, circle p.83, arc note p.85, concyclic/inverse p.86, general loci p.87, logarithm p.88. Page chips use printed_page only where a heading truly matches; notes text is thin OCR (headings/figure captions), so no chip is guessed from body text."
    },
-   "method": "All 190 PYQ stems read topic by topic (2019-2026, Main 172 + Advanced 18) and script-counted; all 118 notes units read. Counts are script detections, one question can hit several moves. Existing sheet was not copied: its counts (155, Main-only) and duplicate formulas/patterns were dropped."
+   "method": "Script-counted all 190 PYQs (2019-2026, Main 172 + Advanced 18) by exam/year/topic/type/difficulty and stem detections; read 50 full questions+solutions (all 18 Advanced + 32 Main across every topic, newest first; 1 Advanced 2025 solution empty in pack, stem read). All 419 notes units read including early pages. Counts are script detections, one question can hit several moves. Sheet rewritten fresh; old page chips corrected from pdf page to printed page (e.g. loci 89->87, arc 87->85, circle 85->83)."
   },
   "notesSlugs": [
    "complex-numbers"
   ],
   "bonus": [
-   "Bonus — Roots-of-unity filter (picking every n-th term): if omega = e^{2pi i/n}, then 1+omega^k+omega^{2k}+...+omega^{(n-1)k} equals n when n divides k and 0 otherwise. It picks out every n-th coefficient of a polynomial or binomial sum. For prime p the primitive p-th roots sum to -1; for composite n, separate roots by their exact order first — the 2026 pi/11 product is this idea in disguise.",
-   "Bonus — Reflection and inversion in a circle: the mirror image of z in circle |z-a|=r is z* = a + r^2/conjugate(z-a), on the same ray from a with |z-a||z*-a| = r^2; points on the circle stay, centre has no finite image. Inversion turns lines not through a into circles through a, so tangency at a becomes parallel lines. (Notes: inverse point, page 88.)",
-   "Bonus — Four points concyclic (on one circle) or collinear exactly when their cross-ratio ((z3-z1)(z4-z2))/((z3-z2)(z4-z1)) is real. One real-number test replaces angle chasing; check all points are distinct before dividing. (Notes: concyclic condition, page 88.)",
-   "Bonus — Reflection in a line and complex slope: for line $\\bar a z+a\\bar z+b=0$ ($b$ real), the mirror image of $z_0$ is $z_0' = z_0 - a\\,(\\bar a z_0+a\\bar z_0+b)/|a|^2$ — in easy words, move from $z_0$ straight toward the line by twice the signed distance, in the direction perpendicular to the line. Direction comparison: $(z_2-z_1)/(z_4-z_3)$ real means parallel lines, purely imaginary means perpendicular. (Notes: slope page 81, reflection page 82, distance page 83.)",
-   "Bonus — Logarithm of a complex number (notes page 90; rare in JEE, know the shape only): log z = ln|z| + i(Arg z + 2k pi) for any integer k, so it has infinitely many values differing by 2pi i. That is why i^i has many real values e^{-(4k+1)pi/2}. Never treat log z as single-valued in a proof."
+   "Bonus — Roots-of-unity filter (picking every n-th term): if omega = e^{2pi i/n}, then 1+omega^k+omega^{2k}+...+omega^{(n-1)k} equals n when n divides k and 0 otherwise. It picks out every n-th coefficient of a polynomial or binomial sum. For prime p the primitive p-th roots sum to -1; for composite n, separate roots by their exact order first — the 2026 pi/11 product is this idea in disguise. (Notes: nth roots of unity, printed page 72.)",
+   "Bonus — Reflection and inversion in a circle: the mirror image of z in circle |z-a|=r is z* = a + r^2/conjugate(z-a), on the same ray from a with |z-a||z*-a| = r^2; points on the circle stay, centre has no finite image. Inversion turns lines not through a into circles through a, so tangency at a becomes parallel lines. (Notes: inverse point, printed page 86.)",
+   "Bonus — Four points concyclic (on one circle) or collinear exactly when their cross-ratio ((z3-z1)(z4-z2))/((z3-z2)(z4-z1)) is real. One real-number test replaces angle chasing; check all points are distinct before dividing. (Notes: concyclic condition, printed page 86.)",
+   "Bonus — Reflection in a line and complex slope: for line $\\bar a z+a\\bar z+b=0$ ($b$ real, $a\\ne0$), the mirror image of $z_0$ is $z_0' = z_0 - a\\,(\\bar a z_0+a\\bar z_0+b)/|a|^2$ — in easy words, move from $z_0$ straight toward the line by twice the signed distance, perpendicular to the line. Direction comparison: $(z_2-z_1)/(z_4-z_3)$ real means parallel lines, purely imaginary means perpendicular. (Notes: slope printed page 79, reflection page 80, distance page 81.)",
+   "Bonus — Logarithm of a complex number (notes printed page 88; rare in JEE, know the shape only): log z = ln|z| + i(Arg z + 2k pi) for any integer k, z non-zero, so it has infinitely many values differing by 2pi i. That is why i^i has many real values e^{-(4k+1)pi/2}. Never treat log z as single-valued in a proof."
   ]
  },
  "Quadratic Equation and Inequalities": {
@@ -7437,27 +7492,65 @@
  "Functions": {
   "chapter": "Functions",
   "subject": "Mathematics",
-  "topic": "Functional equations, classification and counting, composition, domain, range and inverse",
+  "topic": "Sets and definition, domain, range, standard families, classification and counting, composition, functional equations and inverse",
   "title": "First ask where it lives, then what it does",
   "core": [
    {
-    "text": "Domain first, before any simplifying: every piece must be legal at the same time — denominator not zero, square-root inside not negative, log inside positive (and log base positive, not 1), and $\\sin^{-1}$ or $\\cos^{-1}$ inside between $-1$ and $1$. Take the overlap (intersection) of all conditions. Cancelling a factor first can wrongly let in a banned point: $(x^2-1)/(x-1)$ is still not defined at $x=1$.",
+    "text": "A set has no repeated member and no order, but an ordered pair $(a,b)$ does have order — $(a,b)\\ne(b,a)$ unless $a=b$. A relation from $A$ to $B$ is any subset of $A\\times B$ (all ordered pairs); a function is the special relation where every input in $A$ has exactly one output in $B$. So a vertical line $x=a$ may cut the graph at most once, and if $f(a)=b$ then $b$ is the image of $a$ and $a$ is a pre-image of $b$ — one output can have many pre-images.",
+    "marks": [
+     "every input in $A$ has exactly one output",
+     "a vertical line $x=a$ may cut the graph at most once"
+    ],
+    "page": 5,
+    "notesSlug": "functions"
+   },
+   {
+    "text": "For $f:A\\to B$, the domain is the allowed inputs $A$, the codomain is the declared target set $B$, and the range is the outputs that actually occur — so range $\\subseteq$ codomain, often strictly smaller. Two functions are equal (identical) only when they have the same domain and give the same value at every point of it; the same formula on a smaller domain, like $\\sqrt{x^2}$ versus $x$, is a different function. Always read the stated domain and codomain before judging anything.",
+    "marks": [
+     "range $\\subseteq$ codomain",
+     "same domain and give the same value at every point"
+    ],
+    "page": 7,
+    "notesSlug": "functions"
+   },
+   {
+    "text": "Domain first, before any simplifying: every piece must be legal at the same time — denominator not zero, square-root inside not negative, log inside positive with base positive and not $1$, and $\\sin^{-1}$ or $\\cos^{-1}$ inside between $-1$ and $1$ (for $\\sec^{-1},\\cosec^{-1}$ the inside must satisfy $|\\cdot|\\ge1$). Take the overlap (intersection) of all conditions on a number line. Cancelling a factor first can wrongly let in a banned point: $(x^2-1)/(x-1)$ is still not defined at $x=1$.",
     "marks": [
      "every piece must be legal at the same time",
      "Cancelling a factor first can wrongly let in a banned point"
     ],
-    "page": null
+    "page": 8,
+    "notesSlug": "functions"
    },
    {
-    "text": "Range means: which $y$ values actually come out? $y$ is in the range only if $f(x)=y$ has a real solution $x$ inside the domain. For fractions and quadratics, rearrange $y=f(x)$ as an equation in $x$ and demand a real $x$ (discriminant $\\ge0$ — discriminant means the $b^2-4ac$ test for real roots). For a steadily rising or falling piece, end values and limits give the range — but a limit value counts only if some $x$ truly gives it.",
+    "text": "Range means: which $y$ values actually come out? $y$ is in the range only if $f(x)=y$ has a real solution $x$ inside the domain. For fractions and quadratics, rearrange $y=f(x)$ as an equation in $x$ and demand a real $x$ (discriminant $\\ge0$ — discriminant means the $b^2-4ac$ test for real roots), checking the special $y$ that kills the $x^2$ coefficient separately. For a steadily rising or falling piece, end values and limits give the range — but a limit value counts only if some $x$ truly gives it.",
     "marks": [
      "only if $f(x)=y$ has a real solution",
      "a limit value counts only if some $x$ truly gives it"
     ],
-    "page": null
+    "page": 10,
+    "notesSlug": "functions"
    },
    {
-    "text": "One-one (injective) means different inputs never give the same output: prove $f(a)=f(b)\\Rightarrow a=b$, or show the function only rises or only falls on the whole domain. Onto (surjective) means every value in the codomain (the declared target set) is hit, i.e. range $=$ codomain — so onto always needs the words 'onto what'. Both together is bijective, and only then does a true inverse exist.",
+    "text": "Know the standard families cold, with graph, domain and range together: $\\sin x,\\cos x$ live on all $\\mathbb{R}$ with range $[-1,1]$; $\\tan x,\\cot x$ miss their asymptotes and reach all $\\mathbb{R}$; $\\sec x,\\cosec x$ never land in $(-1,1)$. A polynomial lives on all $\\mathbb{R}$; a rational function misses denominator zeros. For $a>0,a\\ne1$, $a^x$ is always positive with range $(0,\\infty)$, rising if $a>1$ and falling if $0<a<1$, while $\\log_a x$ needs $x>0$, reaches all $\\mathbb{R}$, and is its mirror inverse.",
+    "marks": [
+     "never land in $(-1,1)$",
+     "$a^x$ is always positive"
+    ],
+    "page": 14,
+    "notesSlug": "functions"
+   },
+   {
+    "text": "The step and sign functions: $[x]$ (greatest integer) rounds down, so $[-0.5]=-1$; $\\{x\\}=x-[x]$ (fractional part) always lies in $[0,1)$, repeats with period $1$, and $x=[x]+\\{x\\}$ always. Modulus $|x|$ is distance from $0$, handled by splitting into sign cases, and signum is just the sign: $1,0,-1$ for positive, zero, negative. In equations solve for the integer $[x]$ first — each value then gives a whole interval $[n,n+1)$ of $x$, not one point. A constant function returns one value; the identity returns $x$ itself.",
+    "marks": [
+     "$[x]$ (greatest integer) rounds down",
+     "each value then gives a whole interval"
+    ],
+    "page": 31,
+    "notesSlug": "functions"
+   },
+   {
+    "text": "One-one (injective) means different inputs never give the same output: prove $f(a)=f(b)\\Rightarrow a=b$, show the function only rises or only falls on the whole domain, or check that no horizontal line cuts the graph twice. Onto (surjective) means every value in the codomain is hit, i.e. range $=$ codomain — so onto always needs the words 'onto what'; into means some codomain value is missed. Both together is bijective (one-one onto), and only then does a true inverse exist.",
     "marks": [
      "different inputs never give the same output",
      "onto always needs the words 'onto what'"
@@ -7466,17 +7559,16 @@
     "notesSlug": "functions"
    },
    {
-    "text": "Counting functions between finite sets is choice-counting: from $m$ inputs to $n$ possible outputs there are $n^m$ functions in all and $P(n,m)=n!/(n-m)!$ one-one ones (zero if $m>n$). Onto ones need inclusion–exclusion (add all, subtract those missing a value, add back those missing two, and so on). Many-one $=$ total $-$ one-one; into $=$ total $-$ onto. A fixed condition (like '$f(k)$ is a multiple of 3') is handled first, then the free inputs are counted.",
+    "text": "Counting functions between finite sets is choice-counting: from $m$ inputs to $n$ possible outputs there are $n^m$ functions in all and $P(n,m)=n!/(n-m)!$ one-one ones (zero if $m>n$). Onto ones need inclusion–exclusion (add all, subtract those missing a value, add back those missing two, and so on); bijective needs $m=n$ and gives $m!$. Many-one $=$ total $-$ one-one; into $=$ total $-$ onto. A fixed condition (like '$f(k)$ is a multiple of 3') is handled first, then the free inputs are counted.",
     "marks": [
      "choice-counting",
-     "A fixed condition",
-     "then the free inputs are counted"
+     "A fixed condition"
     ],
     "page": 59,
     "notesSlug": "functions"
    },
    {
-    "text": "Composition means one function inside another: $(f\\circ g)(x)=f(g(x))$, so $g$ acts first. Its domain needs both checks — $x$ must be allowed in $g$, and the output $g(x)$ must be allowed in $f$. The final simplified formula alone can hide a banned point. Order matters: $f\\circ g$ and $g\\circ f$ are usually different functions.",
+    "text": "Composition means one function inside another: $(f\\circ g)(x)=f(g(x))$, so $g$ acts first. Its domain needs both checks — $x$ must be allowed in $g$, and the output $g(x)$ must be allowed in $f$; for sums and products $f\\pm g,fg$ the domain is the overlap of the two domains, and $f/g$ also needs $g(x)\\ne0$. The final simplified formula alone can hide a banned point. Order matters: $f\\circ g$ and $g\\circ f$ are usually different functions, and a piecewise outer function is chosen by where the inner output lands.",
     "marks": [
      "$g$ acts first",
      "both checks"
@@ -7485,7 +7577,24 @@
     "notesSlug": "functions"
    },
    {
-    "text": "Inverse $f^{-1}$ undoes $f$: it swaps domain and range and mirrors the graph in the line $y=x$. To find it, write $y=f(x)$, solve for $x$ in terms of $y$, then swap the names — and state the new domain. If $f$ is not one-one on its full domain, first cut the domain to one rising-or-falling piece; that cut is part of the answer, not a detail.",
+    "text": "The two big functional equations (a functional equation is a rule linking $f$ at different inputs): $f(x+y)=f(x)+f(y)$ makes values add up like $f(n)=nf(1)$ on natural numbers (an arithmetic progression, equal steps); $f(x+y)=f(x)f(y)$ makes them multiply like $f(n)=f(1)^n$ (a geometric progression, equal ratios). Most JEE sums then collapse to a standard AP or GP sum — first find $f(1)$, then the pattern, then the sum. If the rule holds on all reals, also settle $f(0)$ and $f(-x)$ before going further.",
+    "marks": [
+     "first find $f(1)$, then the pattern, then the sum"
+    ],
+    "page": 65,
+    "notesSlug": "functions"
+   },
+   {
+    "text": "Partner-equation trick: if the rule links $f(x)$ with $f(1/x)$, $f(-x)$, $f(24/x)$ or $f\\left(\\frac{1}{1-x}\\right)$, replace $x$ by that partner to get a second equation in the same two unknowns, then solve the pair. The partner $\\frac{1}{1-x}$ cycles back after 3 steps ($x\\to\\frac1{1-x}\\to\\frac{x-1}{x}\\to x$), so three equations appear. Never divide by something that can be zero, and always test the final $f$ in the original rule.",
+    "marks": [
+     "replace $x$ by that partner to get a second equation",
+     "always test the final $f$ in the original rule"
+    ],
+    "page": 65,
+    "notesSlug": "functions"
+   },
+   {
+    "text": "Inverse $f^{-1}$ undoes $f$: it swaps domain and range and mirrors the graph in the line $y=x$, and it is unique when it exists. To find it, write $y=f(x)$, solve for $x$ in terms of $y$, then swap the names — and state the new domain. If $f$ is not one-one on its full domain, first cut the domain to one rising-or-falling piece; that cut is part of the answer, not a detail. A periodic function repeats its values, so it has no inverse on all of $\\mathbb{R}$.",
     "marks": [
      "swaps domain and range",
      "that cut is part of the answer"
@@ -7494,32 +7603,7 @@
     "notesSlug": "functions"
    },
    {
-    "text": "The two big functional equations (a functional equation is a rule linking $f$ at different inputs): $f(x+y)=f(x)+f(y)$ makes values add up like $f(n)=nf(1)$ on natural numbers (an arithmetic progression, equal steps); $f(x+y)=f(x)f(y)$ makes them multiply like $f(n)=f(1)^n$ (a geometric progression, equal ratios). Most JEE sums then collapse to a standard AP or GP sum — first find $f(1)$, then the pattern, then the sum.",
-    "marks": [
-     "first find $f(1)$, then the pattern, then the sum"
-    ],
-    "page": 65,
-    "notesSlug": "functions"
-   },
-   {
-    "text": "Partner-equation trick: if the rule links $f(x)$ with $f(1/x)$, $f(-x)$ or $f\\left(\\frac{1}{1-x}\\right)$, replace $x$ by that partner to get a second equation in the same two unknowns, then solve the pair. The partner $\\frac{1}{1-x}$ cycles back after 3 steps ($x\\to\\frac1{1-x}\\to\\frac{x-1}{x}\\to x$), so three equations appear. Always test the final $f$ in the original rule.",
-    "marks": [
-     "replace $x$ by that partner to get a second equation",
-     "Always test the final $f$ in the original rule"
-    ],
-    "page": 65,
-    "notesSlug": "functions"
-   },
-   {
-    "text": "Pairing trick for long sums: for $f(x)=\\dfrac{a^x}{a^x+\\sqrt a}$ (and its cousins $\\dfrac{4^x}{4^x+2}$, $\\dfrac{2^{2x}}{2^{2x}+2}$), check $f(t)+f(1-t)=1$. Then a sum like $f(1/2023)+\\dots+f(2022/2023)$ pairs up into half as many 1's — no term-by-term work. Spot it whenever the sum runs over fractions $k/n$ with $k$ and $n-k$ both present.",
-    "marks": [
-     "check $f(t)+f(1-t)=1$",
-     "pairs up into half as many 1's"
-    ],
-    "page": null
-   },
-   {
-    "text": "Even means $f(-x)=f(x)$ (mirror in the $y$-axis), odd means $f(-x)=-f(x)$ (mirror through the origin) — and both first need a symmetric domain: if $x$ is allowed but $-x$ is not, the function is neither. Any function on a symmetric domain splits into an even part plus an odd part. An odd function defined at $0$ must have $f(0)=0$.",
+    "text": "Even means $f(-x)=f(x)$ (mirror in the $y$-axis), odd means $f(-x)=-f(x)$ (mirror through the origin) — and both first need a symmetric domain: if $x$ is allowed but $-x$ is not, the function is neither. Any function on a symmetric domain splits into an even part plus an odd part. An odd function defined at $0$ must have $f(0)=0$; a bounded function is one whose whole graph fits between two horizontal lines, i.e. its range is bounded.",
     "marks": [
      "both first need a symmetric domain",
      "splits into an even part plus an odd part"
@@ -7528,50 +7612,64 @@
     "notesSlug": "functions"
    },
    {
-    "text": "Periodic means the graph repeats: $f(x+T)=f(x)$ for every allowed $x$; the fundamental period is the smallest positive such $T$. For $f(ax+b)$ the period divides by $|a|$. A sum's period is often the LCM (least common multiple) of the parts, but cancellation can make it smaller — always test smaller candidates. A constant function repeats for every $T$, so it has no fundamental period, and a truly periodic function can never be one-one on all of $\\mathbb{R}$, so it has no inverse there.",
+    "text": "Periodic means the graph repeats: $f(x+T)=f(x)$ for every allowed $x$; the fundamental period is the smallest positive such $T$. For $f(ax+b)$ the period divides by $|a|$. A sum's period is often the LCM (least common multiple) of the parts — for fractions, LCM of numerators over HCF of denominators — but cancellation can make it smaller, so always test smaller candidates. A constant function repeats for every $T$, so it has no fundamental period, and $\\{x\\}$ and $[x]-x$-type pieces repeat with period $1$.",
     "marks": [
      "the smallest positive such $T$",
      "cancellation can make it smaller"
     ],
     "page": 76,
     "notesSlug": "functions"
-   },
-   {
-    "text": "The step functions: $[x]$ (greatest integer) rounds down, so $[-0.5]=-1$; $\\{x\\}=x-[x]$ (fractional part) always lies in $[0,1)$ and repeats with period 1; $x=[x]+\\{x\\}$ always. In equations, solve for $[x]$ first — each integer value of $[x]$ then gives a whole interval of $x$, not one point. Modulus $|x|$ and signum (just the sign: $1,0,-1$) are handled by splitting into sign cases.",
-    "marks": [
-     "solve for $[x]$ first",
-     "each integer value of $[x]$ then gives a whole interval of $x$"
-    ],
-    "page": null
-   },
-   {
-    "text": "Graphs move in two opposite ways: changes outside, like $y=f(x)+b$ (up by $b$) and $y=-f(x)$ (flip over the $x$-axis), act directly; changes inside, like $y=f(x-a)$ (right by $a$, not left) and $y=f(-x)$ (flip over the $y$-axis), act in reverse. $y=|f(x)|$ flips the below-axis part up; $y=f(|x|)$ copies the right half to the left. Counting solutions of $f(x)=k$ is counting where the horizontal line $y=k$ cuts the graph — touching points and jump points are where the count changes.",
-    "marks": [
-     "changes inside",
-     "act in reverse",
-     "touching points and jump points are where the count changes"
-    ],
-    "page": null
    }
   ],
   "formulas": [
    {
     "tex": "\\text{denominator}\\ne0,\\ \\text{inside }\\sqrt{\\ }\\ge0,\\ \\text{inside }\\log>0,\\ |\\text{inside }\\sin^{-1},\\cos^{-1}|\\le1",
     "label": "Domain checklist — all must hold together",
-    "page": null,
-    "symbols": {}
+    "page": 8,
+    "symbols": {},
+    "notesSlug": "functions"
    },
    {
-    "tex": "\\operatorname{dom}(f\\circ g)=\\{x\\in\\operatorname{dom}g:\\ g(x)\\in\\operatorname{dom}f\\}",
-    "label": "Domain of a composite (both checks)",
-    "page": 60,
-    "symbols": {}
+    "tex": "\\operatorname{dom}(f\\pm g)=\\operatorname{dom}(fg)=\\operatorname{dom}f\\cap\\operatorname{dom}g;\\quad \\operatorname{dom}(f/g)=\\text{same, plus }g(x)\\ne0",
+    "label": "Algebraic operations — overlap the domains",
+    "page": 12,
+    "symbols": {},
+    "notesSlug": "functions"
    },
    {
-    "tex": "y\\in\\operatorname{range}f\\iff f(x)=y\\text{ has a solution }x\\in\\operatorname{dom}f",
+    "tex": "y\\in\\operatorname{range}f\\iff f(x)=y\\text{ has a solution }x\\in\\operatorname{dom}f\\quad(\\text{range}\\subseteq\\text{codomain})",
     "label": "Range test — is the $y$ really hit?",
-    "page": null,
-    "symbols": {}
+    "page": 7,
+    "symbols": {},
+    "notesSlug": "functions"
+   },
+   {
+    "tex": "\\sin x,\\cos x:\\ \\mathbb{R}\\to[-1,1];\\quad \\tan x,\\cot x:\\ \\text{range }\\mathbb{R};\\quad \\sec x,\\cosec x:\\ |y|\\ge1",
+    "label": "Trig families — domain and range together",
+    "page": 14,
+    "symbols": {},
+    "notesSlug": "functions"
+   },
+   {
+    "tex": "a>0,\\ a\\ne1:\\quad a^x>0\\ \\forall x,\\qquad \\log_a x\\text{ needs }x>0,\\qquad \\log_a(a^x)=x,\\ a^{\\log_a x}=x\\ (x>0)",
+    "label": "Exponential and log are inverse pairs",
+    "page": 23,
+    "symbols": {},
+    "notesSlug": "functions"
+   },
+   {
+    "tex": "[x]\\le x<[x]+1,\\qquad \\{x\\}=x-[x]\\in[0,1),\\qquad x=[x]+\\{x\\},\\qquad \\{x+1\\}=\\{x\\}",
+    "label": "Greatest integer and fractional part",
+    "page": 31,
+    "symbols": {},
+    "notesSlug": "functions"
+   },
+   {
+    "tex": "y-\\beta=f(x-\\alpha)\\text{ shifts the graph to }(\\alpha,\\beta);\\quad y=f(x-a)\\text{ right }a,\\ y=f(x)+b\\text{ up }b",
+    "label": "Graph shifts — inside reverse, outside direct",
+    "page": 27,
+    "symbols": {},
+    "notesSlug": "functions"
    },
    {
     "tex": "|A|=m,\\ |B|=n:\\ \\#\\text{functions}=n^m,\\quad \\#\\text{one-one}=P(n,m)=\\frac{n!}{(n-m)!}\\ (m\\le n)",
@@ -7580,126 +7678,118 @@
     "symbols": {
      "m": "number of inputs",
      "n": "number of possible outputs"
-    }
+    },
+    "notesSlug": "functions"
    },
    {
-    "tex": "\\#\\text{onto}=\\sum_{k=0}^{n}(-1)^k\\binom{n}{k}(n-k)^m",
+    "tex": "\\#\\text{onto}=\\sum_{k=0}^{n}(-1)^k\\binom{n}{k}(n-k)^m\\qquad(m\\ge n;\\ \\text{else }0)",
     "label": "Counting onto functions (inclusion–exclusion)",
     "page": 59,
     "symbols": {
      "m": "number of inputs",
      "n": "number of possible outputs"
-    }
+    },
+    "notesSlug": "functions"
+   },
+   {
+    "tex": "\\operatorname{dom}(f\\circ g)=\\{x\\in\\operatorname{dom}g:\\ g(x)\\in\\operatorname{dom}f\\}",
+    "label": "Domain of a composite (both checks)",
+    "page": 60,
+    "symbols": {},
+    "notesSlug": "functions"
    },
    {
     "tex": "f^{-1}(f(x))=x\\ (x\\in\\operatorname{dom}f),\\qquad f(f^{-1}(y))=y\\ (y\\in\\operatorname{range}f)",
     "label": "Inverse undoes the function both ways",
     "page": 66,
-    "symbols": {}
+    "symbols": {},
+    "notesSlug": "functions"
    },
    {
-    "tex": "(f\\circ g)^{-1}=g^{-1}\\circ f^{-1}",
+    "tex": "(f\\circ g)^{-1}=g^{-1}\\circ f^{-1}\\qquad\\text{(both bijective; order reverses)}",
     "label": "Inverse of a composite — order reverses",
     "page": 70,
-    "symbols": {}
-   },
-   {
-    "tex": "y=\\frac{ax+b}{cx+d}\\ \\Rightarrow\\ x=\\frac{b-dy}{cy-a}\\quad(c\\ne0:\\ y\\ne a/c\\text{ in the range})",
-    "label": "Inverting a linear-fraction function",
-    "page": null,
-    "symbols": {}
-   },
-   {
-    "tex": "f(x)=\\underbrace{\\frac{f(x)+f(-x)}{2}}_{\\text{even part}}+\\underbrace{\\frac{f(x)-f(-x)}{2}}_{\\text{odd part}}",
-    "label": "Even + odd split (symmetric domain)",
-    "page": 73,
-    "symbols": {}
-   },
-   {
-    "tex": "f\\text{ has period }T\\ \\Rightarrow\\ f(ax+b)\\text{ has period }\\frac{T}{|a|}\\ (a\\ne0)",
-    "label": "Period shrinks when $x$ is stretched",
-    "page": 77,
-    "symbols": {}
-   },
-   {
-    "tex": "[x]\\le x<[x]+1,\\qquad \\{x\\}=x-[x]\\in[0,1),\\qquad x=[x]+\\{x\\}",
-    "label": "Greatest integer and fractional part",
-    "page": null,
-    "symbols": {}
+    "symbols": {},
+    "notesSlug": "functions"
    },
    {
     "tex": "f(x+y)=f(x)+f(y)\\Rightarrow f(n)=nf(1);\\qquad f(x+y)=f(x)f(y)\\Rightarrow f(n)=f(1)^n\\quad(n\\in\\mathbb{N})",
     "label": "Additive gives AP, multiplicative gives GP",
     "page": 65,
-    "symbols": {}
+    "symbols": {},
+    "notesSlug": "functions"
    },
    {
-    "tex": "f(x)=\\frac{a^x}{a^x+\\sqrt a}\\ \\Rightarrow\\ f(t)+f(1-t)=1",
+    "tex": "f(x)=\\frac{a^x}{a^x+\\sqrt a}\\ \\Rightarrow\\ f(t)+f(1-t)=1\\qquad(a>0)",
     "label": "Pairing identity for long sums",
     "page": null,
     "symbols": {}
    },
    {
-    "tex": "y=f(x-a)\\text{ right }a;\\quad y=f(x)+b\\text{ up }b;\\quad y=|f(x)|,\\ y=f(|x|)\\text{ flips}",
-    "label": "Graph moves — inside reverse, outside direct",
-    "page": null,
-    "symbols": {}
+    "tex": "f(x)=\\underbrace{\\frac{f(x)+f(-x)}{2}}_{\\text{even part}}+\\underbrace{\\frac{f(x)-f(-x)}{2}}_{\\text{odd part}}\\qquad(\\text{symmetric domain})",
+    "label": "Even + odd split (symmetric domain)",
+    "page": 73,
+    "symbols": {},
+    "notesSlug": "functions"
    },
    {
-    "tex": "f(a)=f(b)\\Rightarrow a=b\\ \\text{(one-one)};\\qquad \\operatorname{range}f=\\text{codomain}\\ \\text{(onto)}",
-    "label": "The two classification tests",
-    "page": 53,
-    "symbols": {}
+    "tex": "f\\text{ has period }T\\ \\Rightarrow\\ f(ax+b)\\text{ has period }\\frac{T}{|a|}\\ (a\\ne0);\\quad \\text{test smaller divisors too}",
+    "label": "Period shrinks when $x$ is stretched",
+    "page": 77,
+    "symbols": {},
+    "notesSlug": "functions"
    }
   ],
   "patterns": [
    {
-    "pattern": "Functional equation $f(x+y)=f(x)+f(y)$ or $f(x)f(y)$, then a sum (45 of 162 PYQs; 20 carry a sum sign)",
+    "pattern": "Functional equation $f(x+y)=f(x)+f(y)$ or $f(x)f(y)$, then a sum (45 of 162 PYQs; 18 of them carry a sum sign)",
     "move": "Find $f(1)$ first. On natural numbers the values form an AP (additive) or GP (multiplicative); write $f(n)$ in closed form, then use the standard AP/GP sum. If the rule holds on all reals, also settle $f(0)$ and $f(-x)$ before going further.",
     "page": 65,
     "notesSlug": "functions"
    },
    {
-    "pattern": "Rule linking $f(x)$ with $f(1/x)$, $f(-x)$ or $f(1/(1-x))$; find $f$ or one value",
+    "pattern": "Rule linking $f(x)$ with $f(1/x)$, $f(-x)$, $f(c/x)$ or $f(1/(1-x))$; find $f$ or one value",
     "move": "Replace $x$ by the partner to get a second (or third) equation in the same unknowns and solve the small system. Never divide by something that can be zero — split that case off. Test the answer in the original rule.",
     "page": 65,
     "notesSlug": "functions"
    },
    {
     "pattern": "Long sum $f(1/n)+f(2/n)+\\dots+f((n-1)/n)$ for an exponential fraction $f$",
-    "move": "Check the pairing $f(t)+f(1-t)$ first — it is usually the constant 1. Pair $k/n$ with $(n-k)/n$; if $n$ is even, the middle term $f(1/2)$ stands alone.",
+    "move": "Check the pairing $f(t)+f(1-t)$ first — it is usually the constant 1 (watch the centre: $5^x/(5^x+5)$ pairs $t$ with $2-t$). Pair $k/n$ with its partner; a middle term like $f(1/2)$ stands alone.",
     "page": null
    },
    {
-    "pattern": "Explicit $f$ (trig, log or exponential) and a dressed-up input like $f\\left(\\frac{2x}{1+x^2}\\right)$ or $f_4(x)-f_6(x)$",
-    "move": "Do not expand blindly: use the identity the dress-up is hiding ($\\sin^2+\\cos^2=1$, log of a quotient, $2x/(1+x^2)$ with $x=\\tan\\theta$). Simplify inside first, keep the stated domain in sight.",
+    "pattern": "Explicit $f$ dressed up — determinant, $f\\left(\\frac{2x}{1+x^2}\\right)$, $f_4(x)-f_6(x)$, polynomial values",
+    "move": "Do not expand blindly: simplify first with the identity the dress-up is hiding ($\\sin^2+\\cos^2=1$, log of a quotient, row/column moves in a determinant, $x=\\tan\\theta$). Many 'functional equation' PYQs are really one simplification, then a value or a max/min.",
     "page": null
    },
    {
-    "pattern": "Domain of nested log / $\\sin^{-1}$ / root / $[x]$ (22 PYQs; log in 15, inverse-trig in 12, $[x]$ in 6)",
-    "move": "Write one condition per piece and overlap them on a number line. With $[x]$ inside, first bound $[x]$ as an integer, then turn each integer into its interval $[n,n+1)$. Endpoints: $\\sin^{-1}$ allows $\\pm1$, a denominator or a log inside never allows its zero.",
-    "page": null
+    "pattern": "Domain of nested log / $\\sin^{-1}$ / root / $[x]$ (22 PYQs, all Main; log in 15, inverse-trig in 12, $[x]$ in 6)",
+    "move": "Write one condition per piece and overlap them on a number line; chain nested pieces from inside out. With $[x]$ inside, first bound $[x]$ as an integer, then turn each integer into its interval $[n,n+1)$. Endpoints: $\\sin^{-1}$ allows $\\pm1$, a denominator or a log inside never allows its zero, and a log base must be positive and not 1.",
+    "page": 8,
+    "notesSlug": "functions"
    },
    {
     "pattern": "Range of a fraction, quadratic or trig expression (17 PYQs)",
-    "move": "Set $y=f(x)$ and ask for which $y$ a real $x$ exists: discriminant $\\ge0$ for quadratics in $x$, known bounds ($\\sin$, $e^x$, $1/(1+x^2)$) for the rest. Then check each end value separately — is it truly attained, and does it kill a denominator?",
-    "page": null
+    "move": "Set $y=f(x)$ and ask for which $y$ a real $x$ exists: discriminant $\\ge0$ for quadratics in $x$ (special $y$ checked apart), known bounds ($\\sin$, $e^x$, $1/(1+x^2)$, $\\sin^2\\theta\\in[0,1]$) for the rest, pushing the bound through log/reciprocal carefully — reciprocals flip the order. Then check each end value: is it truly attained, and does it kill a denominator?",
+    "page": 10,
+    "notesSlug": "functions"
    },
    {
-    "pattern": "Count functions between finite sets, with a condition (16 of the 35 classification PYQs)",
-    "move": "Handle the condition first (fixed values, multiples, forbidden values), then count the free inputs by choices. Onto with some values already covered: inclusion–exclusion only over the still-uncovered values. Many-one $=$ total $-$ one-one; into $=$ total $-$ onto.",
+    "pattern": "Count functions between finite sets, with a condition (20 of the 35 classification PYQs say 'number of')",
+    "move": "Handle the condition first (fixed values, multiples, forbidden values, a sum condition that forces which values can appear), then count the free inputs by choices. Onto with some values already covered: inclusion–exclusion only over the still-uncovered values. Many-one $=$ total $-$ one-one; into $=$ total $-$ onto.",
     "page": 59,
     "notesSlug": "functions"
    },
    {
     "pattern": "One-one / onto check, often with a parameter to find",
-    "move": "One-one: $f(a)=f(b)\\Rightarrow a=b$, or one sign of slope everywhere (derivative sign on the whole domain, not piece by piece). Onto: range must equal the stated codomain — the parameter is usually fixed by a range end value (vertex or limit). Test the borderline parameter value separately.",
-    "page": 56,
+    "move": "One-one: $f(a)=f(b)\\Rightarrow a=b$, two inputs with one output as a quick kill, or one sign of slope everywhere (derivative sign on the whole domain, not piece by piece). Onto: range must equal the stated codomain — the parameter is usually fixed by a range end value (vertex or limit). Test the borderline parameter value separately, and remember a cut domain can change both answers.",
+    "page": 53,
     "notesSlug": "functions"
    },
    {
     "pattern": "Composite $f\\circ g$: piecewise pieces, unknown $f$ from $g(f(x))$, or iterates $f(f(x))$ (33 PYQs)",
-    "move": "Work inside-out: the inner output decides which piece of the outer function applies, so split $x$ by where $g(x)$ crosses the outer breakpoints. For unknown $f$, match the given composite as an identity in $x$ and use any given value like $f(0)$ to pick the right branch. For iterates, apply the rule again and count solutions piece by piece.",
+    "move": "Work inside-out: the inner output decides which piece of the outer function applies, so split $x$ by where $g(x)$ crosses the outer breakpoints. For unknown $f$, match the given composite as an identity in $x$ and use any given value like $f(0)$ to pick the right branch. For iterates, look for a cycle ($f^2$, $f^3$, $f^4$ coming back) before computing term by term.",
     "page": 62,
     "notesSlug": "functions"
    },
@@ -7711,29 +7801,30 @@
    },
    {
     "pattern": "Even/odd split, or fundamental period (only 5 PYQs together, but heavy in the notes)",
-    "move": "Even/odd: check symmetric domain first, then compare $f(-x)$ with $\\pm f(x)$; the split formulas give the two parts directly. Period: get a candidate $T$ (LCM of parts, divided by $|a|$ for $f(ax+b)$), then test its smaller divisors — cancellation often shrinks it.",
+    "move": "Even/odd: check symmetric domain first, then compare $f(-x)$ with $\\pm f(x)$; the split formulas give the two parts directly. Period: get a candidate $T$ (LCM of parts, divided by $|a|$ for $f(ax+b)$), then test its smaller divisors — cancellation often shrinks it. A sum of trig pieces often simplifies to one sine wave before any period is read off.",
     "page": 76,
     "notesSlug": "functions"
    },
    {
     "pattern": "Equation with $[x]$, $\\{x\\}$, $|x|$ or signum; count solutions",
-    "move": "Replace $x=[x]+\\{x\\}$ with $[x]$ an integer and $0\\le\\{x\\}<1$, solve for the integer part first, then keep only fractional parts in range. For $|x|$ and signum, split by sign and check each piece's answer lies in that piece. A graph sketch catches touching and jump cases.",
-    "page": null
+    "move": "Replace $x=[x]+\\{x\\}$ with $[x]$ an integer and $0\\le\\{x\\}<1$, solve for the integer part first, then keep only fractional parts in range — remember $\\{x\\}>0$ in a denominator just means $x$ is not an integer. For $|x|$ and signum, split by sign and check each piece's answer lies in that piece. A graph sketch catches touching and jump cases.",
+    "page": 32,
+    "notesSlug": "functions"
    }
   ],
   "remember": [
-   "Simplifying before finding the domain changes the function: $(x^2-1)/(x-1)$ still has a hole at $x=1$.",
-   "Onto is meaningless without 'onto what' — $x^2$ is not onto $\\mathbb{R}$ but is onto $[0,\\infty)$.",
+   "Simplifying before finding the domain changes the function: $(x^2-1)/(x-1)$ still has a hole at $x=1$, and equal functions need the same domain, not just the same formula.",
+   "Range is not codomain: onto is meaningless without 'onto what' — $x^2$ is not onto $\\mathbb{R}$ but is onto $[0,\\infty)$.",
    "$f^{-1}(x)$ is the inverse, never $1/f(x)$; it exists only when $f$ is bijective on the stated domain and codomain.",
    "Domain of $f\\circ g$ is not where the final formula works — $x$ must pass $g$ first, then $g(x)$ must pass $f$.",
-   "A range end value from a limit is included only if some allowed $x$ actually produces it.",
+   "A range end value from a limit is included only if some allowed $x$ actually produces it; check the $y$ that makes the quadratic coefficient zero separately.",
    "Period of a sum need not be the LCM: $\\sin^2x+\\cos^2x$ is constant. Always test smaller candidates.",
    "Even/odd fails at the first step if the domain is not symmetric, whatever the formula looks like.",
    "$[-0.5]=-1$ and $\\{-0.5\\}=0.5$: $[x]$ rounds down, $\\{x\\}$ is never negative.",
    "In a functional equation, dividing by an expression that can be zero throws away solutions — split that case off.",
-   "One-one on each piece is not one-one overall ($x^2$ on $\\mathbb{R}$, $1/x$ across its two branches) — check across pieces too.",
+   "One-one on each piece is not one-one overall ($x^2$ on $\\mathbb{R}$, $1/x$ across its two branches) — check across pieces too; a horizontal line cutting twice kills it.",
    "Counting: $n^m$ has the output count $n$ as the base and the input count $m$ as the power — swapping them is the classic slip.",
-   "In a pairing sum with even $n$, the middle term $f(1/2)$ has no partner — count it once, separately."
+   "In a pairing sum, find the true centre first ($t$ with $1-t$, or with $2-t$); the unpaired middle term is counted once, separately."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -7741,7 +7832,7 @@
     "Partner system: $f(x)+2f(1/x)=3x$ — replace $x$ by $1/x$, solve the two equations together for $f(x)$, then verify.",
     "Given $f\\left(x+\\frac1x\\right)$ in terms of $x$, set $t=x+1/x$ and rewrite the right side in $t$; remember $|t|\\ge2$, so the found $f$ only lives there.",
     "Additive rule $f(x+y)=f(x)+f(y)$ plus one value: build $f(0)$, $f(-x)$, $f(nx)$ and $f(x/n)$ step by step — do not just write $f(x)=cx$ on all reals without a continuity-type clue.",
-    "Nested domain like $\\sqrt{\\sin^{-1}x}$: the inner output range must sit inside the outer domain — chain the inequalities from inside out.",
+    "Nested domain like $\\sqrt{\\sin^{-1}x}$ or $\\log$ inside $\\sin^{-1}$: the inner output range must sit inside the outer domain — chain the inequalities from inside out, log base included.",
     "Equation in $[x]$ alone, like $[x]^2-5[x]+6=0$: solve for the integer $[x]$ first; each value gives a whole interval $[n,n+1)$ of solutions."
    ]
   },
@@ -7869,11 +7960,11 @@
    "detectedInStems": [
     [
      "sum sign (functional equations)",
-     20
+     18
     ],
     [
-     "counting functions (classification)",
-     16
+     "'number of' counting (classification)",
+     20
     ],
     [
      "log inside (domain)",
@@ -7893,38 +7984,38 @@
      "slug": "functions",
      "chapter": "Functions",
      "pages": 82,
-     "unitsRead": 141,
-     "unitPagesInPack": "52-82",
+     "unitsRead": 364,
+     "unitPagesInPack": "printed 1-80 (pdf 1-82)",
      "kinds": [
       [
        "heading",
-       62
+       151
       ],
       [
        "figure",
-       58
+       178
       ],
       [
        "question",
-       14
+       18
       ],
       [
        "box",
-       7
+       17
       ]
      ],
-     "gap": "Pack holds notes units only from page 52 (classification onwards); early domain/range pages are not in the pack, so domain/range items carry page null instead of an invented link."
+     "gap": "Regenerated pack now holds the early pages too (224 units on printed pp.1-50: sets, relation/function definition, domain/codomain/range, standard families, modulus/signum, [x]/{x}, equal functions), so early items carry real printed-page chips. Page fields are printed_page values. Pairing-sum and dressed-up-input patterns have no single notes page and keep page null. Notes OCR text is garbled in places; headings/boxes/questions were read as the map."
     }
    ],
-   "method": "All 162 PYQs script-analysed (topic, exam, year, type, difficulty, stem keyword clusters); all 14 Advanced stems and every functional-equation stem read; all 141 notes units in the pack read. Counts above are from the pack files, not the old sheet (which covered 133 Main questions, 2020-2026, and repeated some core/formula/pattern lines)."
+   "method": "All 162 PYQs script-counted (topic, exam, year, type, difficulty, stem keyword clusters); 60 full questions+solutions read (all 14 Advanced plus a topic-spread of Main); all 364 notes units read, early pages included. Counts are from the pack files."
   },
   "notesSlugs": [
    "functions"
   ],
   "bonus": [
-   "Bonus — Self-inverse functions: $f(f(x))=x$ means the graph mirrors in $y=x$ and $f$ is its own inverse, hence bijective onto its range. If such an $f$ is also strictly increasing on an interval, it must be $f(x)=x$ there — only a decreasing rule like $c-x$ can truly swap pairs of points.",
+   "Bonus — Self-inverse functions: $f(f(x))=x$ means the graph mirrors in $y=x$ and $f$ is its own inverse, hence bijective onto its range; a linear-fraction rule $\\frac{ax+b}{cx-a}$ does this automatically where defined. If such an $f$ is also strictly increasing on an interval, it must be $f(x)=x$ there — only a decreasing rule like $c-x$ can truly swap pairs of points.",
    "Bonus — Solving $f(x)=f^{-1}(x)$: for increasing $f$ every solution lies on $y=x$ (if $f(x)>x$ then $f^{-1}(x)<x$), so just solve $f(x)=x$ on the common domain. For decreasing $f$ this fails: off-line solutions occur in mirror pairs, and most wrong answers come from forgetting to restrict to where both $f$ and $f^{-1}$ are defined.",
-   "Bonus — What the two halves of a composite prove: if $f\\circ g$ is one-one then $g$ is one-one, and if $f\\circ g$ is onto then $f$ is onto — but the reverse claims are false in general. On finite sets of equal size one-one and onto come together; between $\\mathbb{N}$ and $\\mathbb{Z}$ they split apart, which is exactly the Advanced trap.",
+   "Bonus — What the two halves of a composite prove: if $f\\circ g$ is one-one then $g$ is one-one, and if $f\\circ g$ is onto then $f$ is onto — but the reverse claims are false in general. On finite sets of equal size one-one and onto come together; between $\\mathbb{N}$ and $\\mathbb{Z}$ they split apart, which is exactly the Advanced trap (a $g$ with $g(f(x))=2^x$ forces $f$ one-one).",
    "Bonus — Multiplicative counting on a finite set: for $f(mn)=f(m)\\cdot f(n)$ whenever $mn$ stays in the set, values at primes (and at 1) are free and everything else is forced — but a number with two factorisations inside the set forces a consistency condition. Count the truly free choices, not the elements.",
    "Bonus — Regularity (a smoothness clue) decides functional equations on $\\mathbb{R}$: $f(x+y)=f(x)+f(y)$ plus continuity at one point, or monotonicity, or boundedness on any interval, forces $f(x)=cx$; with no such clue, wild solutions exist and JEE silently assumes the nice one. For $f(x+y)=f(x)f(y)$, settle $f(0)$ first: $f(0)=0$ forces $f\\equiv0$, otherwise $f(0)=1$ and values stay positive where the rule allows halving."
   ]
@@ -12742,320 +12833,353 @@
  "Trigonometric Ratio and Identites": {
   "chapter": "Trigonometric Ratio and Identites",
   "subject": "Mathematics",
-  "topic": "One idea runs this chapter: change the angle until it becomes a known angle. All 59 PYQs (2019-2026, JEE Main) do this - most by doubling, halving, or joining two angles into one.",
-  "title": "Change the angle, then the answer falls out",
+  "topic": "Change the angle until it is known: all 59 PYQs (JEE Main 2019-2026) join, double, halve, transform or bound an angle, led by multiple/sub-multiple angles (15).",
+  "title": "First fix the angle, then the value falls out",
   "core": [
    {
-    "text": "First fix the unit and the sign. $180^\\circ=\\pi$ radians (radians = angle measured by arc length; arc and sector formulas need radians). Signs by quarter (quadrant): All positive, then Sin, Tan, Cos. For a turned angle like $\\tfrac{3\\pi}{2}-\\theta$: if the number of quarter-turns is odd, sin and cos swap; if even, the function stays. The sign comes from the quarter where the full angle lands, treating $\\theta$ as small and positive.",
+    "text": "Angle measure first. Degrees split a right angle into $90^\\circ$ ($1^\\circ=60'$, $1'=60''$); radians measure angle by arc: $\\theta=\\dfrac{\\text{arc}}{r}$, so arc $=r\\theta$ and sector area $=\\tfrac12r^2\\theta$ only in radians, with $180^\\circ=\\pi$ rad. No unit written means radians. For a very small radian angle, $\\sin\\theta\\approx\\theta$, $\\tan\\theta\\approx\\theta$, $\\cos\\theta\\approx1$ - hence $\\sin1^\\circ\\ne1$; first write $1^\\circ=\\pi/180$ rad. This early tools material is the root of every later formula.",
     "marks": [
-     "odd, sin and cos swap",
-     "sign comes from the quarter"
+     "only in radians",
+     "$\\sin1^\\circ\\ne1$"
     ],
-    "page": 13,
+    "page": 3,
+    "notesSlug": "trigonometry"
+   },
+   {
+    "text": "A ratio is a point on the unit circle: $(\\cos\\theta,\\sin\\theta)$, so $\\tan\\theta=\\sin\\theta/\\cos\\theta$, $\\cot\\theta=\\cos\\theta/\\sin\\theta$, $\\sec\\theta=1/\\cos\\theta$, $\\operatorname{cosec}\\theta=1/\\sin\\theta$, wherever the bottom is not zero. Signs by quadrant (quarter): All, Sin, Tan, Cos positive in quarters 1-4. Reduction/allied angles $\\tfrac{n\\pi}{2}\\pm\\theta$: odd $n$ swaps sin$\\leftrightarrow$cos (tan$\\leftrightarrow$cot, sec$\\leftrightarrow$cosec), even $n$ keeps the function; sign from the quadrant of the whole angle, treating $\\theta$ acute. Periods: sin/cos/sec/cosec $2\\pi$, tan/cot $\\pi$.",
+    "marks": [
+     "unit circle",
+     "odd $n$ swaps"
+    ],
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "The mother identity is $\\sin^2\\theta+\\cos^2\\theta=1$. Dividing by $\\cos^2\\theta$ gives $1+\\tan^2\\theta=\\sec^2\\theta$; dividing by $\\sin^2\\theta$ gives $1+\\cot^2\\theta=\\operatorname{cosec}^2\\theta$. So $|\\sin\\theta|,|\\cos\\theta|\\le 1$ always, and $|\\sec\\theta|,|\\operatorname{cosec}\\theta|\\ge 1$ wherever they exist. Any equation that breaks these bounds has no answer - check this before solving.",
+    "text": "The mother identity $\\sin^2\\theta+\\cos^2\\theta=1$ gives $1+\\tan^2\\theta=\\sec^2\\theta$ ($\\cos\\theta\\ne0$) and $1+\\cot^2\\theta=\\operatorname{cosec}^2\\theta$ ($\\sin\\theta\\ne0$). Conjugate pairs (partners whose product is 1) do heavy work: $(\\sec\\theta+\\tan\\theta)(\\sec\\theta-\\tan\\theta)=1$, $(\\operatorname{cosec}\\theta+\\cot\\theta)(\\operatorname{cosec}\\theta-\\cot\\theta)=1$, and $\\dfrac{1+\\sin\\theta}{1-\\sin\\theta}=(\\sec\\theta+\\tan\\theta)^2$. Bounds follow: $|\\sin\\theta|,|\\cos\\theta|\\le1$, $|\\sec\\theta|,|\\operatorname{cosec}\\theta|\\ge1$ where defined; an equation breaking a bound has no solution.",
     "marks": [
-     "$\\sin^2\\theta+\\cos^2\\theta=1$",
-     "no answer"
+     "mother identity",
+     "Conjugate pairs"
     ],
     "page": 5,
-    "notesSlug": "trigonometric-ratios-and-identities"
+    "notesSlug": "trigonometry"
    },
    {
-    "text": "Joining two angles (compound angles): $\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B$ keeps the sign, but $\\cos(A\\pm B)=\\cos A\\cos B\\mp\\sin A\\sin B$ flips it. Read these both ways. Left to right splits a big angle; right to left joins two terms into one angle - the joining direction is what most PYQs hide. Big messy angles like $\\tfrac{15\\theta}{2}$ with $8\\theta$ are built to join back into $\\tfrac{\\theta}{2}$.",
+    "text": "Know the standard table cold ($0,30,45,60,90$ degrees) and its order for acute $\\theta$: sin and tan grow, cos and cot fall; e.g. below $45^\\circ$, $\\cos\\theta>\\sin\\theta$ and $\\cot\\theta>\\tan\\theta$, reversed above $45^\\circ$. Built angles: $15^\\circ=45^\\circ-30^\\circ$, $75^\\circ=45^\\circ+30^\\circ$, $\\tan15^\\circ=2-\\sqrt3$, $\\tan75^\\circ=2+\\sqrt3$; $\\sin18^\\circ=\\tfrac{\\sqrt5-1}{4}$, $\\cos36^\\circ=\\tfrac{\\sqrt5+1}{4}$ (so $\\cos36^\\circ-\\sin18^\\circ=\\tfrac12$); $\\tan22.5^\\circ=\\sqrt2-1$. Whenever $18,36,54,72$ appear, think $\\sqrt5$; whenever $9,27,63,81$ appear, pair complements.",
     "marks": [
-     "flips it",
-     "joining direction"
+     "standard table",
+     "think $\\sqrt5$"
     ],
-    "page": 24,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "For tangent: $\\tan(A\\pm B)=\\dfrac{\\tan A\\pm\\tan B}{1\\mp\\tan A\\tan B}$. A fraction that looks like this IS one angle in disguise - read it backwards. But a tangent value alone does not fix the angle: $\\tan(A+B)=1$ can mean $\\pi/4$ or $5\\pi/4$. Use the given range of $A$ and $B$ to pick the right one. Also keep $\\tan A-\\tan B=\\dfrac{\\sin(A-B)}{\\cos A\\cos B}$ ready; it turns tangent differences into sine.",
+    "text": "Compound angles join or split: $\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B$ keeps the sign, $\\cos(A\\pm B)=\\cos A\\cos B\\mp\\sin A\\sin B$ flips it. Read both ways - splitting makes $75^\\circ,15^\\circ,120^\\circ$; joining collapses two terms into one known angle, which is the hidden move in most PYQs. Giant near-equal angles are built to join back: $\\sin\\tfrac{15\\theta}{2}\\cos8\\theta+\\cos\\tfrac{15\\theta}{2}\\sin8\\theta=\\sin\\tfrac{31\\theta}{2}$ is wrong grouping; regroup cross terms to get $\\cos(8\\theta-\\tfrac{15\\theta}{2})+\\sin(\\tfrac{15\\theta}{2}-8\\theta)=\\cos\\tfrac\\theta2-\\sin\\tfrac\\theta2$.",
     "marks": [
-     "read it backwards",
-     "range of $A$ and $B$"
+     "keeps the sign",
+     "joining collapses"
     ],
-    "page": 30,
-    "notesSlug": "trigonometric-ratios-and-identities"
+    "page": 11,
+    "notesSlug": "trigonometry"
    },
    {
-    "text": "Products and sums swap into each other. Product to sum: $2\\sin A\\cos B=\\sin(A+B)+\\sin(A-B)$, $2\\cos A\\cos B=\\cos(A+B)+\\cos(A-B)$, $2\\sin A\\sin B=\\cos(A-B)-\\cos(A+B)$. Sum to product: $\\sin C+\\sin D=2\\sin\\tfrac{C+D}{2}\\cos\\tfrac{C-D}{2}$ and $\\cos C-\\cos D=-2\\sin\\tfrac{C+D}{2}\\sin\\tfrac{C-D}{2}$ (note the minus). Use product-to-sum when angles differ by a fixed step; use sum-to-product when you want a factor to cancel or become zero.",
+    "text": "Tangent joins as $\\tan(A\\pm B)=\\dfrac{\\tan A\\pm\\tan B}{1\\mp\\tan A\\tan B}$ and $\\cot(A+B)=\\dfrac{\\cot A\\cot B-1}{\\cot B+\\cot A}$, valid where every tangent/cotangent used exists and the bottom is not zero. Reverse-read a tangent fraction as one angle. But a tangent value is not an angle: use the given ranges of $A,B$ (hence of $A+B$) to choose the branch, and get signs of $\\tan(\\alpha\\pm\\beta)$ from those ranges before joining, as in $\\tan2\\alpha=\\tan[(\\alpha+\\beta)+(\\alpha-\\beta)]$. Keep $\\tan A-\\tan B=\\dfrac{\\sin(A-B)}{\\cos A\\cos B}$ ready.",
     "marks": [
-     "fixed step",
-     "note the minus"
+     "Reverse-read",
+     "tangent value is not an angle"
     ],
-    "page": 27,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "Doubling: $\\sin 2A=2\\sin A\\cos A$, $\\cos 2A=2\\cos^2A-1=1-2\\sin^2A=\\cos^2A-\\sin^2A$, $\\tan 2A=\\dfrac{2\\tan A}{1-\\tan^2A}$. Even powers always halve: $\\sin^2A=\\tfrac{1-\\cos 2A}{2}$, $\\cos^2A=\\tfrac{1+\\cos 2A}{2}$, and $\\sin^4A+\\cos^4A=1-\\tfrac12\\sin^22A$, which lives in $[\\tfrac12,1]$. If a question has $\\sin^4,\\cos^4,\\sin^8-\\cos^8$ or $\\sec 2\\theta$, factor or halve first - the $\\cos 2\\theta$ factor usually cancels.",
+    "text": "Transformation swaps products and sums. Product to sum: $2\\sin A\\cos B=\\sin(A+B)+\\sin(A-B)$, $2\\cos A\\cos B=\\cos(A+B)+\\cos(A-B)$, $2\\sin A\\sin B=\\cos(A-B)-\\cos(A+B)$. Sum to product: $\\sin C+\\sin D=2\\sin\\tfrac{C+D}{2}\\cos\\tfrac{C-D}{2}$, $\\cos C-\\cos D=-2\\sin\\tfrac{C+D}{2}\\sin\\tfrac{C-D}{2}$ (real minus). Sums become factors that can cancel or vanish; products become sums that can telescope (middle terms cancel). Also $\\cos^2A-\\sin^2B=\\cos(A+B)\\cos(A-B)$ and $\\sin^2A-\\sin^2B=\\sin(A+B)\\sin(A-B)$.",
     "marks": [
-     "Even powers always halve",
-     "usually cancels"
+     "Sums become factors",
+     "real minus"
     ],
-    "page": 33,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "Tripling: $\\sin 3A=3\\sin A-4\\sin^3A$ and $\\cos 3A=4\\cos^3A-3\\cos A$. The factor forms win products: $\\sin 3A=4\\sin A\\sin(60^\\circ+A)\\sin(60^\\circ-A)$ and $\\cos 3A=4\\cos A\\cos(60^\\circ+A)\\cos(60^\\circ-A)$. So $\\sin10^\\circ\\sin50^\\circ\\sin70^\\circ=\\tfrac18$ (take $A=10^\\circ$, then $\\sin30^\\circ=4\\times$ product) and $\\cos20^\\circ\\cos40^\\circ\\cos80^\\circ=\\tfrac18$. Spot angles sitting $60^\\circ$ apart around a small angle.",
+    "text": "Double angle: $\\sin2A=2\\sin A\\cos A=\\dfrac{2\\tan A}{1+\\tan^2A}$, $\\cos2A=\\cos^2A-\\sin^2A=2\\cos^2A-1=1-2\\sin^2A=\\dfrac{1-\\tan^2A}{1+\\tan^2A}$, $\\tan2A=\\dfrac{2\\tan A}{1-\\tan^2A}$ ($\\tan A$ defined, $\\tan^2A\\ne1$ for the last). Even powers halve: $\\sin^2A=\\tfrac{1-\\cos2A}{2}$, $\\cos^2A=\\tfrac{1+\\cos2A}{2}$, $\\sin^4A+\\cos^4A=1-\\tfrac12\\sin^22A\\in[\\tfrac12,1]$. Pick the face matching what is given; $1+\\cos2A=2\\cos^2A$ and $1-\\cos2A=2\\sin^2A$ kill roots and even powers.",
     "marks": [
-     "factor forms win products",
-     "$60^\\circ$ apart"
+     "Even powers halve",
+     "Pick the face"
     ],
-    "page": 39,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "Halving: $\\sin\\tfrac{A}{2}=\\pm\\sqrt{\\tfrac{1-\\cos A}{2}}$, $\\cos\\tfrac{A}{2}=\\pm\\sqrt{\\tfrac{1+\\cos A}{2}}$, $\\tan\\tfrac{A}{2}=\\dfrac{\\sin A}{1+\\cos A}=\\dfrac{1-\\cos A}{\\sin A}$. The $\\pm$ is decided by the quarter of $A/2$, not of $A$ - write the range of $A/2$ down first. Roots keep their modulus (absolute value): $\\sqrt{1-\\cos A}=\\sqrt2\\,|\\sin\\tfrac{A}{2}|$ and $\\sqrt{1+\\sin A}=|\\sin\\tfrac{A}{2}+\\cos\\tfrac{A}{2}|$. Dropping the modulus is the most common lost mark here.",
+    "text": "Triple angle: $\\sin3A=3\\sin A-4\\sin^3A$, $\\cos3A=4\\cos^3A-3\\cos A$, $\\tan3A=\\dfrac{3\\tan A-\\tan^3A}{1-3\\tan^2A}$. Factor forms win products: $\\sin3A=4\\sin A\\sin(60^\\circ+A)\\sin(60^\\circ-A)$ and $\\cos3A=4\\cos A\\cos(60^\\circ+A)\\cos(60^\\circ-A)$, so $\\sin10^\\circ\\sin50^\\circ\\sin70^\\circ=\\tfrac18$ and $16\\sin20^\\circ\\sin40^\\circ\\sin80^\\circ=2\\sqrt3$. Also $4\\cos^2A-1=\\dfrac{\\sin3A}{\\sin A}$ ($\\sin A\\ne0$), which chains $9^\\circ,27^\\circ,81^\\circ,243^\\circ$ into cancellation.",
     "marks": [
-     "quarter of $A/2$, not of $A$",
-     "Dropping the modulus"
+     "Factor forms win products",
+     "chains"
     ],
-    "page": 43,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "Known angles beyond the table: $\\sin18^\\circ=\\tfrac{\\sqrt5-1}{4}$, $\\cos36^\\circ=\\tfrac{\\sqrt5+1}{4}$, so $\\cos36^\\circ-\\sin18^\\circ=\\tfrac12$; $15^\\circ=45^\\circ-30^\\circ$ and $75^\\circ=45^\\circ+30^\\circ$ by compound formulas; $\\tan15^\\circ=2-\\sqrt3$, $\\tan75^\\circ=2+\\sqrt3$. The $9^\\circ,27^\\circ,63^\\circ,81^\\circ$ family pairs up by complementary angles ($63^\\circ=90^\\circ-27^\\circ$): $\\tan9^\\circ-\\tan27^\\circ-\\tan63^\\circ+\\tan81^\\circ=4$. Whenever $18,36,54,72$ appear, think $\\sqrt5$.",
+    "text": "Half angle carries a sign earned from the quadrant of $A/2$: $\\sin\\tfrac A2=\\pm\\sqrt{\\tfrac{1-\\cos A}{2}}$, $\\cos\\tfrac A2=\\pm\\sqrt{\\tfrac{1+\\cos A}{2}}$, but $\\tan\\tfrac A2=\\dfrac{\\sin A}{1+\\cos A}=\\dfrac{1-\\cos A}{\\sin A}$ needs no $\\pm$ (where defined) - prefer it, e.g. $\\cot\\tfrac\\pi{24}$ from $\\cos\\tfrac\\pi{12},\\sin\\tfrac\\pi{12}$. Roots keep modulus: $\\sqrt{1-\\cos A}=\\sqrt2\\,|\\sin\\tfrac A2|$, $\\sqrt{1+\\sin A}=|\\sin\\tfrac A2+\\cos\\tfrac A2|$, $\\sqrt{1-\\sin A}=|\\sin\\tfrac A2-\\cos\\tfrac A2|$. Write the range of $A/2$ before choosing any sign.",
     "marks": [
-     "think $\\sqrt5$",
-     "complementary angles"
+     "sign earned",
+     "Roots keep modulus"
     ],
-    "page": 50,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "A mix $a\\sin x+b\\cos x$ is one shifted sine wave: its values fill $[-\\sqrt{a^2+b^2},\\,\\sqrt{a^2+b^2}]$, nothing outside. So $3\\sin x+4\\cos x=k+1$ has an answer only for $-5\\le k+1\\le5$. First merge terms with the same angle (expand $\\sin(\\theta-\\pi/6)$ etc.), then read the range. For squares like $a\\sin^2x+b\\sin x\\cos x+c\\cos^2x$, halve the angles first, then use the same range idea on $2x$.",
+    "text": "A mix $a\\sin x+b\\cos x$ is one shifted wave with range $[-\\sqrt{a^2+b^2},\\sqrt{a^2+b^2}]$; maximum $\\sqrt{a^2+b^2}$, never $a+b$. First merge same-angle terms (expand $\\sin(\\theta-\\pi/6)$ etc.), then read the range; on a cut interval also test endpoints, since the peak may lie outside. Squares $a\\sin^2x+b\\sin x\\cos x+c\\cos^2x$ halve first into a constant plus a wave in $2x$. A product that collapses to $6+\\sin12x$ has range $[5,7]$ - collapse before ranging.",
     "marks": [
-     "one shifted sine wave",
-     "halve the angles first"
+     "one shifted wave",
+     "collapse before ranging"
     ],
-    "page": 63,
-    "notesSlug": "trigonometric-ratios-and-identities"
+    "page": 13,
+    "notesSlug": "trigonometry"
    },
    {
-    "text": "Given a condition, do not find the angle - find the needed piece. If $\\sin\\theta+\\cos\\theta$ is given, square it to get $\\sin2\\theta$. If $15\\sin^4\\alpha+10\\cos^4\\alpha=6$ is given, use $\\cos^2=1-\\sin^2$ to get one equation in $\\sin^2\\alpha$, solve, then build $\\sec^6,\\operatorname{cosec}^6$ from it. If $\\sin x+\\sin^2x=1$, then $\\cos^2x=\\sin x$ and $\\tan^2x=\\sin x$ - high powers collapse to low ones. Always reduce powers before expanding.",
+    "text": "Given a condition, do not find the angle - find the needed piece. Square $\\sin\\theta+\\cos\\theta$ to get $\\sin2\\theta$, then $\\cos4\\theta,\\sin6\\theta$ follow. Conditions like $15\\sin^4\\alpha+10\\cos^4\\alpha=6$ are perfect squares in disguise: rewrite $6=6(\\sin^2\\alpha+\\cos^2\\alpha)^2$ to get $(3\\sin^2\\alpha-2\\cos^2\\alpha)^2=0$. If $\\sin x+\\sin^2x=1$ then $\\cos^2x=\\sin x$ and high powers collapse. Infinite geometric sums in $\\tan^2\\theta$ or $\\cos^2\\theta$ also collapse by $1/(1-r)$, only when $|r|<1$.",
     "marks": [
      "do not find the angle",
-     "reduce powers before expanding"
+     "perfect squares in disguise"
     ],
-    "page": 7,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "Long sums and products collapse by cancellation (telescoping - middle terms kill each other). Doubling product: $\\cos x\\cos2x\\cos4x\\cdots\\cos2^{n-1}x=\\dfrac{\\sin2^nx}{2^n\\sin x}$ (multiply top and bottom by $\\sin x$). Equal-step sine sum: multiply by $\\sin(\\text{step}/2)$ and each term becomes a difference of cosines. Two ready-made pieces: $\\dfrac{1}{\\sin A\\sin B}=\\dfrac{\\cot A-\\cot B}{\\sin(B-A)}$ and $\\dfrac{\\sin\\theta}{\\cos3\\theta}=\\tfrac12(\\tan3\\theta-\\tan\\theta)$ - both turn a sum into first-minus-last.",
+    "text": "Long sums/products collapse by cancellation. Doubling product $\\cos x\\cos2x\\cdots\\cos2^{n-1}x=\\dfrac{\\sin2^nx}{2^n\\sin x}$ ($\\sin x\\ne0$): multiply top and bottom by $\\sin x$. Equal-step sine/cosine sums: multiply by $\\sin(\\text{step}/2)$. Ready pieces: $\\dfrac1{\\sin A\\sin B}=\\dfrac{\\cot A-\\cot B}{\\sin(B-A)}$, $\\dfrac{\\sin\\theta}{\\cos3\\theta}=\\tfrac12(\\tan3\\theta-\\tan\\theta)$, $\\cot\\theta-2\\cot2\\theta=\\tan\\theta$ - each turns a sum into first-minus-last. Count factors/terms before trusting the last term.",
     "marks": [
      "first-minus-last",
-     "multiply top and bottom by $\\sin x$"
+     "Count factors"
     ],
-    "page": 73,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "text": "Last, respect where things exist and where equality can hold. $\\tan x$ fails at $\\pi/2+k\\pi$; dividing by $\\cos x$ can delete real answers, so test $\\cos x=0$ in the original first. If a bound is touched exactly (like $\\cos x+\\cos y-\\cos(x+y)=\\tfrac32$), equality forces special angles - squeeze with $\\sin\\le1,\\cos\\le1$ to find them. And an excluded point can empty a set: if the only angle giving $a^2=1$ is one the question banned, the answer count is zero.",
+    "text": "Respect domain, equality and conditions. $\\tan x$ fails at $\\pi/2+k\\pi$, $\\cot x,\\operatorname{cosec}x$ at $k\\pi$; dividing by $\\cos x$ can delete answers, so test that case in the original. If a bound is touched exactly, equality forces special angles - squeeze with $\\sin\\le1,\\cos\\le1$. A banned angle can empty a set: if $a^2=1$ only at $\\tan^2\\theta=1$ and those $\\theta$ are excluded, the count is zero. If $A+B+C=\\pi$: $\\tan A+\\tan B+\\tan C=\\tan A\\tan B\\tan C$, $\\sum\\cot A\\cot B=1$, $\\sum\\cos^2A+2\\cos A\\cos B\\cos C=1$, $\\sin2A+\\sin2B+\\sin2C=4\\sin A\\sin B\\sin C$ - only under that condition, with care where a tangent fails. Elimination uses the same mother identity: $x=\\cos\\theta,y=\\sin\\theta\\Rightarrow x^2+y^2=1$.",
     "marks": [
-     "test $\\cos x=0$ in the original first",
-     "equality forces special angles"
+     "banned angle can empty a set",
+     "only under that condition"
     ],
-    "page": 60,
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    }
   ],
   "formulas": [
    {
+    "tex": "\\theta=\\dfrac{\\text{arc}}{r},\\quad \\text{arc}=r\\theta,\\quad \\text{sector}=\\tfrac12r^2\\theta\\quad(\\theta\\text{ in radians})",
+    "label": "Angle, arc, sector - radians only",
+    "page": 3,
+    "symbols": {
+     "r": "radius"
+    },
+    "notesSlug": "trigonometry"
+   },
+   {
+    "tex": "\\sin\\theta\\approx\\theta,\\ \\tan\\theta\\approx\\theta,\\ \\cos\\theta\\approx1\\quad(\\theta\\to0,\\ \\theta\\text{ in radians})",
+    "label": "Small angle - radians only",
+    "page": 9,
+    "symbols": {},
+    "notesSlug": "trigonometry"
+   },
+   {
+    "tex": "\\sin^2\\theta+\\cos^2\\theta=1,\\ 1+\\tan^2\\theta=\\sec^2\\theta\\ (\\cos\\theta\\ne0),\\ 1+\\cot^2\\theta=\\operatorname{cosec}^2\\theta\\ (\\sin\\theta\\ne0)",
+    "label": "Mother identity + partners",
+    "page": 5,
+    "symbols": {},
+    "notesSlug": "trigonometry"
+   },
+   {
+    "tex": "(\\sec\\theta+\\tan\\theta)(\\sec\\theta-\\tan\\theta)=1,\\ (\\operatorname{cosec}\\theta+\\cot\\theta)(\\operatorname{cosec}\\theta-\\cot\\theta)=1",
+    "label": "Conjugate pairs (where defined)",
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
+   },
+   {
     "tex": "\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B",
     "label": "Join / split sine",
-    "page": 24,
+    "page": null,
     "symbols": {
      "A,B": "angles"
-    }
+    },
+    "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
     "tex": "\\cos(A\\pm B)=\\cos A\\cos B\\mp\\sin A\\sin B",
     "label": "Join / split cosine (sign flips)",
-    "page": 24,
-    "symbols": {}
+    "page": 11,
+    "symbols": {},
+    "notesSlug": "trigonometry"
    },
    {
     "tex": "\\tan(A\\pm B)=\\dfrac{\\tan A\\pm\\tan B}{1\\mp\\tan A\\tan B},\\quad \\tan A-\\tan B=\\dfrac{\\sin(A-B)}{\\cos A\\cos B}",
-    "label": "Tangent join + tangent difference",
-    "page": 30,
-    "symbols": {}
+    "label": "Tangent join + difference (all tangents defined, bottom $\\ne0$)",
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "tex": "\\sin C+\\sin D=2\\sin\\dfrac{C+D}{2}\\cos\\dfrac{C-D}{2},\\quad \\cos C+\\cos D=2\\cos\\dfrac{C+D}{2}\\cos\\dfrac{C-D}{2}",
-    "label": "Sum to product",
-    "page": 28,
-    "symbols": {}
-   },
-   {
-    "tex": "\\sin C-\\sin D=2\\cos\\dfrac{C+D}{2}\\sin\\dfrac{C-D}{2},\\quad \\cos C-\\cos D=-2\\sin\\dfrac{C+D}{2}\\sin\\dfrac{C-D}{2}",
-    "label": "Difference to product (minus in cosine)",
-    "page": 28,
-    "symbols": {}
-   },
-   {
-    "tex": "2\\sin A\\cos B=\\sin(A+B)+\\sin(A-B),\\quad 2\\sin A\\sin B=\\cos(A-B)-\\cos(A+B)",
+    "tex": "2\\sin A\\cos B=\\sin(A+B)+\\sin(A-B),\\ 2\\cos A\\cos B=\\cos(A+B)+\\cos(A-B),\\ 2\\sin A\\sin B=\\cos(A-B)-\\cos(A+B)",
     "label": "Product to sum",
-    "page": 27,
-    "symbols": {}
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "tex": "\\sin2A=2\\sin A\\cos A,\\quad \\cos2A=2\\cos^2A-1=1-2\\sin^2A,\\quad \\tan2A=\\dfrac{2\\tan A}{1-\\tan^2A}",
-    "label": "Double angle",
-    "page": 33,
-    "symbols": {}
+    "tex": "\\sin C+\\sin D=2\\sin\\tfrac{C+D}{2}\\cos\\tfrac{C-D}{2},\\ \\sin C-\\sin D=2\\cos\\tfrac{C+D}{2}\\sin\\tfrac{C-D}{2},\\ \\cos C+\\cos D=2\\cos\\tfrac{C+D}{2}\\cos\\tfrac{C-D}{2},\\ \\cos C-\\cos D=-2\\sin\\tfrac{C+D}{2}\\sin\\tfrac{C-D}{2}",
+    "label": "Sum to product (minus in cosine difference)",
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "tex": "\\sin^2A=\\dfrac{1-\\cos2A}{2},\\quad \\cos^2A=\\dfrac{1+\\cos2A}{2},\\quad \\sin^4A+\\cos^4A=1-\\dfrac{\\sin^22A}{2}",
+    "tex": "\\sin2A=2\\sin A\\cos A=\\dfrac{2\\tan A}{1+\\tan^2A},\\ \\cos2A=2\\cos^2A-1=1-2\\sin^2A=\\dfrac{1-\\tan^2A}{1+\\tan^2A},\\ \\tan2A=\\dfrac{2\\tan A}{1-\\tan^2A}",
+    "label": "Double angle ($\\tan A$ defined; $\\tan^2A\\ne1$ for $\\tan2A$)",
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
+   },
+   {
+    "tex": "\\sin^2A=\\dfrac{1-\\cos2A}{2},\\quad \\cos^2A=\\dfrac{1+\\cos2A}{2},\\quad \\sin^4A+\\cos^4A=1-\\dfrac{\\sin^22A}{2}\\in\\left[\\tfrac12,1\\right]",
     "label": "Even powers halve",
-    "page": 36,
-    "symbols": {}
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "tex": "\\sin3A=3\\sin A-4\\sin^3A,\\quad \\cos3A=4\\cos^3A-3\\cos A,\\quad \\tan3A=\\dfrac{3\\tan A-\\tan^3A}{1-3\\tan^2A}",
-    "label": "Triple angle",
-    "page": 39,
-    "symbols": {}
+    "tex": "\\sin3A=3\\sin A-4\\sin^3A=4\\sin A\\sin(60^\\circ+A)\\sin(60^\\circ-A),\\ \\cos3A=4\\cos^3A-3\\cos A=4\\cos A\\cos(60^\\circ+A)\\cos(60^\\circ-A)",
+    "label": "Triple angle + product form",
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "tex": "\\sin3A=4\\sin A\\sin(60^\\circ+A)\\sin(60^\\circ-A),\\quad \\cos3A=4\\cos A\\cos(60^\\circ+A)\\cos(60^\\circ-A)",
-    "label": "Triple angle as product",
-    "page": 40,
-    "symbols": {}
+    "tex": "\\sin\\dfrac A2=\\pm\\sqrt{\\dfrac{1-\\cos A}{2}},\\ \\cos\\dfrac A2=\\pm\\sqrt{\\dfrac{1+\\cos A}{2}},\\ \\tan\\dfrac A2=\\dfrac{\\sin A}{1+\\cos A}=\\dfrac{1-\\cos A}{\\sin A}",
+    "label": "Half angle (sign from $A/2$; last forms where defined)",
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "tex": "\\sin\\dfrac{A}{2}=\\pm\\sqrt{\\dfrac{1-\\cos A}{2}},\\quad \\cos\\dfrac{A}{2}=\\pm\\sqrt{\\dfrac{1+\\cos A}{2}},\\quad \\tan\\dfrac{A}{2}=\\dfrac{\\sin A}{1+\\cos A}",
-    "label": "Half angle (sign from A/2)",
-    "page": 33,
-    "symbols": {}
-   },
-   {
-    "tex": "\\sin2A=\\dfrac{2\\tan A}{1+\\tan^2A},\\quad \\cos2A=\\dfrac{1-\\tan^2A}{1+\\tan^2A}",
-    "label": "Double angle from tan A alone",
-    "page": 33,
-    "symbols": {}
-   },
-   {
-    "tex": "\\sin18^\\circ=\\dfrac{\\sqrt5-1}{4},\\quad \\cos36^\\circ=\\dfrac{\\sqrt5+1}{4},\\quad \\tan15^\\circ=2-\\sqrt3,\\quad \\tan75^\\circ=2+\\sqrt3",
+    "tex": "\\sin18^\\circ=\\dfrac{\\sqrt5-1}{4},\\ \\cos36^\\circ=\\dfrac{\\sqrt5+1}{4},\\ \\tan15^\\circ=2-\\sqrt3,\\ \\tan75^\\circ=2+\\sqrt3,\\ \\tan22.5^\\circ=\\sqrt2-1",
     "label": "Special known angles",
-    "page": 50,
-    "symbols": {}
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
     "tex": "-\\sqrt{a^2+b^2}\\le a\\sin x+b\\cos x\\le\\sqrt{a^2+b^2}",
     "label": "Range of a sin x + b cos x",
-    "page": 63,
+    "page": 13,
     "symbols": {
-     "a,b": "fixed numbers"
-    }
+     "a,b": "constants"
+    },
+    "notesSlug": "trigonometry"
    },
    {
-    "tex": "\\cos x\\cos2x\\cdots\\cos2^{n-1}x=\\dfrac{\\sin2^nx}{2^n\\sin x}\\ (\\sin x\\ne0),\\quad \\dfrac{\\sin\\theta}{\\cos3\\theta}=\\dfrac12(\\tan3\\theta-\\tan\\theta)",
-    "label": "Collapsing product + sum piece",
-    "page": 45,
-    "symbols": {}
+    "tex": "\\cos x\\cos2x\\cdots\\cos2^{n-1}x=\\dfrac{\\sin2^nx}{2^n\\sin x}\\ (\\sin x\\ne0),\\quad \\dfrac{\\sin\\theta}{\\cos3\\theta}=\\tfrac12(\\tan3\\theta-\\tan\\theta),\\quad \\dfrac1{\\sin A\\sin B}=\\dfrac{\\cot A-\\cot B}{\\sin(B-A)}",
+    "label": "Collapsing product + sum pieces (denominators $\\ne0$)",
+    "page": null,
+    "symbols": {},
+    "notesSlug": "trigonometric-ratios-and-identities"
    }
   ],
   "patterns": [
    {
-    "pattern": "A fraction of tangents, like $(\\tan A+\\tan B)/(1-\\tan A\\tan B)$ or $(1-\\tan x)/(1+\\tan x)$",
-    "move": "Read it backwards as $\\tan(A+B)$ or $\\tan(\\pi/4-x)$. Then use the angle range to pick the actual angle, not just its tangent.",
-    "page": 30,
+    "pattern": "Tangent fraction $(\\tan A+\\tan B)/(1-\\tan A\\tan B)$, roots $\\tan A,\\tan B$ of a quadratic, or $\\tan(\\theta+\\pi/3)$ vs $\\tan(\\theta+\\pi/6)$ locus (about 6 PYQs)",
+    "move": "Read backwards as $\\tan(A+B)$; sum/product of roots give it directly. Then use angle ranges to pick the branch and signs.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "Product $\\cos x\\cos2x\\cos4x\\cdots$ where each angle doubles, or sines of $\\pi/8,2\\pi/8,3\\pi/8\\dots$",
-    "move": "Multiply and divide by $\\sin x$; each $2\\sin t\\cos t=\\sin2t$ step eats one factor. For sine products, first turn sines into cosines of complementary angles.",
-    "page": 45,
+    "pattern": "Doubling product $\\cos x\\cos2x\\cos4x\\cdots$, $\\cos\\tfrac\\pi{33}\\cos\\tfrac{2\\pi}{33}\\cdots$, or sine products over $\\pi/8,2\\pi/8,\\dots$ (about 5 PYQs)",
+    "move": "Multiply and divide by $\\sin x$; each $2\\sin t\\cos t=\\sin2t$ eats one factor. Turn sines into complementary cosines first when needed. Count factors for the power of 2.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "$\\sin10^\\circ\\sin50^\\circ\\sin70^\\circ$, $\\sin20^\\circ\\sin40^\\circ\\sin80^\\circ$, or $16\\sin20^\\circ\\sin40^\\circ\\sin80^\\circ$ type",
-    "move": "Use the triple-angle product form with the smallest angle as $A$: the other two sit at $60^\\circ\\pm A$. Answer is usually a clean fraction like $1/8$ or $\\sqrt3/8$ - check with the known $\\sin3A$ or $\\cos3A$ value.",
-    "page": 40,
+    "pattern": "$\\sin10^\\circ\\sin50^\\circ\\sin70^\\circ$, $16\\sin20^\\circ\\sin40^\\circ\\sin80^\\circ$, $\\cos x\\cos(60^\\circ-x)\\cos(60^\\circ+x)$ (about 5 PYQs)",
+    "move": "Triple-angle product form with smallest angle as $A$; others sit at $60^\\circ\\pm A$. Check against known $\\sin3A$ or $\\cos3A$.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "$\\sin^4\\theta+\\cos^4\\theta+\\lambda=0$, $\\cos^82\\theta$ style, or $2(\\cos^8\\theta-\\sin^8\\theta)\\sec2\\theta$",
-    "move": "Halve or factor: $\\sin^4+\\cos^4=1-\\tfrac12\\sin^22\\theta$; $\\cos^8-\\sin^8$ factors down to $(\\cos^4+\\sin^4)\\cos2\\theta$ so $\\sec2\\theta$ cancels. Then read the range, and check banned angles separately.",
-    "page": 36,
+    "pattern": "Even powers $\\sin^4+\\cos^4+\\lambda=0$, $\\cos^8-\\sin^8$ times $\\sec2\\theta$, $\\sin^4(3\\pi/2-\\theta)+\\sin^4(3\\pi+\\theta)$ (about 5 PYQs)",
+    "move": "Halve or factor: $\\sin^4+\\cos^4=1-\\tfrac12\\sin^22\\theta$; $\\cos^8-\\sin^8$ factors to $(\\cos^4+\\sin^4)\\cos2\\theta$ so $\\sec2\\theta$ cancels. Read range; check banned angles separately.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "A condition like $15\\sin^4\\alpha+10\\cos^4\\alpha=6$, $\\sin x+\\sin^2x=1$, or $\\sin\\theta+\\cos\\theta=1/2$, asking for high powers",
-    "move": "Never solve for the angle. Turn the condition into $\\sin^2$ (or $\\sin2\\theta$) only, then reduce every high power using that one relation.",
-    "page": 7,
+    "pattern": "Condition $15\\sin^4\\alpha+10\\cos^4\\alpha=6$, $\\sin x+\\sin^2x=1$, $\\sin\\theta+\\cos\\theta=1/2$, log condition on $\\sin x\\cos x$ (about 5 PYQs)",
+    "move": "Never solve for the angle. Rewrite the constant with $(\\sin^2+\\cos^2)^2$ to expose a perfect square, or square the sum; reduce every high power from that one relation.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "$3\\sin x+4\\cos x=k+1$, maximum of $3\\cos\\theta+5\\sin(\\theta-\\pi/6)$, or $4\\cos\\theta-3\\sin\\theta=1$ on a small interval",
-    "move": "Merge into one $a\\sin x+b\\cos x$ first; range is $\\pm\\sqrt{a^2+b^2}$. On a cut interval, also test the end points - the peak may lie outside.",
-    "page": 63,
+    "pattern": "$3\\sin x+4\\cos x=k+1$, max of $3\\cos\\theta+5\\sin(\\theta-\\pi/6)$, $4\\cos\\theta-3\\sin\\theta=1$ on $[0,\\pi/4]$ (3 PYQs, plus range-after-collapse)",
+    "move": "Merge into one $a\\sin x+b\\cos x$; range $\\pm\\sqrt{a^2+b^2}$. On a cut interval test endpoints too; squaring needs a sign check against the interval.",
+    "page": 13,
+    "notesSlug": "trigonometry"
+   },
+   {
+    "pattern": "Given $\\cot\\theta$/$\\tan x$ with a quadrant, asking $\\sin\\tfrac\\theta2\\pm\\cos\\tfrac\\theta2$, $\\sqrt{1\\pm\\cos2\\theta}$, $\\cot\\pi/24$ (about 4 PYQs)",
+    "move": "Get $\\cos\\theta$ with sign from the quadrant; $(\\sin\\tfrac\\theta2\\pm\\cos\\tfrac\\theta2)^2=1\\pm\\sin\\theta$; sign from range of $\\theta/2$. Keep modulus on roots.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "Given $\\cot\\theta$ or $\\tan x$ with a quarter, asking for $\\sin\\tfrac{\\theta}{2}\\pm\\cos\\tfrac{\\theta}{2}$ or $\\sqrt{1\\pm\\cos2\\theta}$ pieces",
-    "move": "First get $\\cos\\theta$ with its sign from the quarter. Then $(\\sin\\tfrac{\\theta}{2}\\pm\\cos\\tfrac{\\theta}{2})^2=1\\pm\\sin\\theta$, and pick the sign from the range of $\\theta/2$. Keep modulus on every root.",
-    "page": 43,
+    "pattern": "Giant near-equal angles: $\\sin\\tfrac{15\\theta}{2}(\\cos8\\theta+\\sin8\\theta)+\\cos\\tfrac{15\\theta}{2}(\\cos8\\theta-\\sin8\\theta)$ (2 PYQs, 2026)",
+    "move": "Expand and regroup cross terms into $\\cos(8\\theta-\\tfrac{15\\theta}{2})$ and $\\sin(\\tfrac{15\\theta}{2}-8\\theta)$. The giant angles cancel to $\\theta/2$ - that cancellation is the question.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "Huge angles that nearly match, like $\\sin\\tfrac{15\\theta}{2}(\\cos8\\theta+\\sin8\\theta)+\\cos\\tfrac{15\\theta}{2}(\\cos8\\theta-\\sin8\\theta)$",
-    "move": "Expand and regroup into $\\cos(8\\theta-\\tfrac{15\\theta}{2})$ and $\\sin(\\tfrac{15\\theta}{2}-8\\theta)$ pieces. The giant angles cancel down to $\\theta/2$ - that cancellation is the whole question.",
-    "page": 24,
+    "pattern": "Equal-step sums $\\sum1/(\\sin A\\sin B)$, $\\sin3^\\circ/\\cos9^\\circ+\\sin9^\\circ/\\cos27^\\circ+\\cdots$, $\\cos\\tfrac{2\\pi}7+\\cos\\tfrac{4\\pi}7+\\cos\\tfrac{6\\pi}7$ (about 4 PYQs)",
+    "move": "Write each term as a difference ($\\cot A-\\cot B$ over $\\sin(B-A)$, or $\\tfrac12(\\tan3\\theta-\\tan\\theta)$); middle cancels, first and last survive.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "Sum of $1/(\\sin A\\sin B)$ with equal steps, or $\\sin3^\\circ/\\cos9^\\circ+\\sin9^\\circ/\\cos27^\\circ+\\cdots$",
-    "move": "Write each term as a difference: $\\cot A-\\cot B$ over $\\sin(B-A)$, or $\\tfrac12(\\tan3\\theta-\\tan\\theta)$. Middle terms cancel; only first and last survive.",
-    "page": 77,
+    "pattern": "$\\operatorname{cosec}10^\\circ-\\sqrt3\\sec10^\\circ$, $\\sqrt3\\operatorname{cosec}20^\\circ-\\sec20^\\circ$, $\\sin70^\\circ(\\cot10^\\circ\\cot70^\\circ-1)$ (3 PYQs)",
+    "move": "One common denominator. The top becomes sin/cos of a joined known angle ($30^\\circ-10^\\circ$, $60^\\circ-20^\\circ$, $80^\\circ$). Never compute pieces alone.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "$\\operatorname{cosec}10^\\circ-\\sqrt3\\sec10^\\circ$, $\\sqrt3\\operatorname{cosec}20^\\circ-\\sec20^\\circ$, or $\\sin70^\\circ(\\cot10^\\circ\\cot70^\\circ-1)$",
-    "move": "Take one common denominator. The top becomes $\\sin$ or $\\cos$ of a joined angle like $60^\\circ-10^\\circ$ or $30^\\circ-20^\\circ$, a known value. Never compute each piece alone.",
-    "page": 72,
+    "pattern": "$\\tan9^\\circ-\\tan27^\\circ-\\tan63^\\circ+\\tan81^\\circ$ or $(4\\cos^29^\\circ-1)(4\\cos^227^\\circ-1)\\cdots$ (3 PYQs)",
+    "move": "Pair complements: $\\tan63^\\circ=\\cot27^\\circ$, $\\tan81^\\circ=\\cot9^\\circ$, use $\\tan A+\\cot A=2/\\sin2A$ and $\\sin18^\\circ,\\sin54^\\circ$. For $4\\cos^2A-1=\\sin3A/\\sin A$, chain the tripling.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    },
    {
-    "pattern": "$\\tan9^\\circ-\\tan27^\\circ-\\tan63^\\circ+\\tan81^\\circ$ or $(4\\cos^29^\\circ-1)(4\\cos^227^\\circ-1)\\cdots$",
-    "move": "Pair complementary angles: $\\tan63^\\circ=\\cot27^\\circ$, $\\tan81^\\circ=\\cot9^\\circ$, and use $\\cot A-\\tan A=2\\cot2A$ twice. For $4\\cos^2A-1$ pieces, note $\\cos3A/\\cos A=4\\cos^2A-3$, so $4\\cos^2A-1$ chains with sine doubling.",
-    "page": 42,
-    "notesSlug": "trigonometric-ratios-and-identities"
-   },
-   {
-    "pattern": "Equation only in $\\sin x$ (like $e^{\\sin x}-2e^{-\\sin x}=2$) or $\\lambda$ range from $\\cos2x+a\\sin x=2a-7$",
-    "move": "Set $t=\\sin x$ with $-1\\le t\\le1$ and solve as plain algebra; throw away roots outside $[-1,1]$. For $\\lambda$ or $a$, turn it into a square in $\\sin x$ and read which values the square can take.",
-    "page": 60,
+    "pattern": "Equation only in $\\sin x$ ($e^{\\sin x}-2e^{-\\sin x}=2$), $\\lambda$ range from $\\cos2x+a\\sin x=2a-7$, equality $\\cos x+\\cos y-\\cos(x+y)=3/2$ (about 4 PYQs)",
+    "move": "Set $t=\\sin x$, $-1\\le t\\le1$, solve as algebra, reject outside roots. Factor $(\\sin x-2)$ type pieces. Exact bound means squeeze to special angles.",
+    "page": null,
     "notesSlug": "trigonometric-ratios-and-identities"
    }
   ],
   "remember": [
-   "Sign flip pair: $\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B$ and $\\tan(A+B)$ has $1-\\tan A\\tan B$ below. Plus on top means minus below - the top silly-error of this chapter.",
-   "$\\sqrt{1-\\cos A}=\\sqrt2\\,|\\sin(A/2)|$, not $\\sqrt2\\sin(A/2)$. Dropping the modulus flips signs on half the interval.",
-   "Half-angle sign comes from the quarter of $A/2$. Write $A$'s range, halve both ends, then decide - never guess from $A$ alone.",
-   "$\\sin^2(x/2)=(1-\\cos x)/2$ but $\\sin^2x=(1-\\cos2x)/2$. Halving twice by mistake is a classic slip; say the angle out loud.",
-   "Maximum of $a\\sin x+b\\cos x$ is $\\sqrt{a^2+b^2}$, not $a+b$. On a cut interval the end points can beat the peak formula - test them.",
-   "$\\cos C-\\cos D=-2\\sin\\tfrac{C+D}{2}\\sin\\tfrac{C-D}{2}$ carries a real minus; $\\sin C-\\sin D$ does not. Mixing them flips the answer sign.",
-   "Dividing by $\\cos x$ or $\\sin x$ can delete answers where that factor is zero. Test those angles in the original equation first.",
-   "A tangent value is not an angle. $\\tan(A+B)=1$ needs the range of $A+B$ to choose between $\\pi/4,5\\pi/4,\\dots$",
-   "$\\sin\\theta+\\operatorname{cosec}\\theta$ and $\\tan\\theta+\\cot\\theta$ never lie strictly between $-2$ and $2$. An equation claiming $=1$ has no solution.",
-   "Degrees and radians are different numbers: $\\sin2$ (radians) is not $\\sin2^\\circ$. Arc length $r\\theta$ and sector area $\\tfrac12r^2\\theta$ demand radians.",
-   "In doubling products, count the factors: $\\cos x\\cos2x\\cdots\\cos2^{n-1}x$ divides by $2^n\\sin x$, and the formula needs $\\sin x\\ne0$.",
-   "$1+\\sin A=(\\sin\\tfrac{A}{2}+\\cos\\tfrac{A}{2})^2$ and $1-\\sin A=(\\sin\\tfrac{A}{2}-\\cos\\tfrac{A}{2})^2$ - roots of these still need modulus signs."
+   "Sign-flip pair: $\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B$ and $\\tan(A+B)$ has $1-\\tan A\\tan B$ below. Plus on top, minus below.",
+   "$\\sqrt{1-\\cos A}=\\sqrt2\\,|\\sin(A/2)|$, not $\\sqrt2\\sin(A/2)$. Dropping modulus flips signs on half the interval.",
+   "Half-angle sign comes from the quadrant of $A/2$. Halve both ends of $A$'s range first; never guess from $A$ alone.",
+   "$\\sin^2(x/2)=(1-\\cos x)/2$ but $\\sin^2x=(1-\\cos2x)/2$. Say the angle out loud before halving.",
+   "Maximum of $a\\sin x+b\\cos x$ is $\\sqrt{a^2+b^2}$, not $a+b$; on a cut interval endpoints can beat the peak formula.",
+   "$\\cos C-\\cos D=-2\\sin\\tfrac{C+D}{2}\\sin\\tfrac{C-D}{2}$ carries a real minus; $\\sin C-\\sin D$ does not.",
+   "Dividing by $\\cos x$ or $\\sin x$ can delete answers where that factor is zero. Test those angles in the original first.",
+   "A tangent value is not an angle: $\\tan(A+B)=1$ needs the range of $A+B$ to choose $\\pi/4$ vs $5\\pi/4$.",
+   "$\\sin\\theta+\\operatorname{cosec}\\theta$ and $\\tan\\theta+\\cot\\theta$ never lie strictly between $-2$ and $2$ (where defined).",
+   "Degrees are not radians: $\\sin2\\ne\\sin2^\\circ$, small-angle $\\sin\\theta\\approx\\theta$ and arc $r\\theta$ demand radians; $\\sin1^\\circ\\approx\\pi/180$, not 1.",
+   "Doubling product $\\cos x\\cos2x\\cdots\\cos2^{n-1}x$ divides by $2^n\\sin x$ and needs $\\sin x\\ne0$; count the factors.",
+   "$1+\\sin A=(\\sin\\tfrac A2+\\cos\\tfrac A2)^2$, $1-\\sin A=(\\sin\\tfrac A2-\\cos\\tfrac A2)^2$ - roots still need modulus signs."
   ],
   "callout": {
    "title": "NCERT HOTS",
    "lines": [
-    "Prove $\\cos36^\\circ-\\cos72^\\circ=1/2$: set $\\theta=18^\\circ$, use $\\sin18^\\circ=\\cos72^\\circ$ and $\\cos36^\\circ=\\sin54^\\circ$; double and triple angle give $4\\sin^218^\\circ+2\\sin18^\\circ-1=0$, then read both values off.",
-    "If $\\tan A=1/2$ and $\\tan B=1/3$ with $A,B$ acute, show $A+B=\\pi/4$: join the tangents to get $\\tan(A+B)=1$, then the range $0<A+B<\\pi$ picks $\\pi/4$ - the range step is the proof.",
-    "Show $\\sin^2A+\\sin^2B-\\sin^2(A+B)$ style identities by halving every square first ($\\sin^2=\\tfrac{1-\\cos2}{2}$); even powers always halve before expanding.",
-    "Maximum of $\\sin x+\\cos x$ on $[0,\\pi]$ is $\\sqrt2$ at $\\pi/4$, minimum is $-1$ at $x=\\pi$: the wave peak gives one end, the interval end gives the other.",
-    "Evaluate $\\cos(\\pi/5)\\cos(2\\pi/5)=1/4$: multiply and divide by $\\sin(\\pi/5)$, double twice, and use $\\sin(4\\pi/5)=\\sin(\\pi/5)$.",
-    "Worked: $\\cos20^\\circ\\cos40^\\circ\\cos80^\\circ$. Multiply by $\\sin20^\\circ$ and double thrice: $\\sin160^\\circ/8=\\sin20^\\circ/8$, so the product is $1/8$."
+    "Prove $\\cos36^\\circ-\\cos72^\\circ=1/2$: $\\sin18^\\circ=\\cos72^\\circ$, $\\cos36^\\circ=\\sin54^\\circ$; double/triple angle gives $4\\sin^218^\\circ+2\\sin18^\\circ-1=0$, then read both values off.",
+    "If $\\tan A=1/2$, $\\tan B=1/3$, $A,B$ acute, show $A+B=\\pi/4$: joining gives $\\tan(A+B)=1$ and range $0<A+B<\\pi$ picks $\\pi/4$ - the range step is the proof.",
+    "Show $\\sin^2A+\\sin^2B-\\sin^2(A+B)$-type identities by halving every square first ($\\sin^2=\\tfrac{1-\\cos2}{2}$); even powers halve before expanding.",
+    "Maximum of $\\sin x+\\cos x$ on $[0,\\pi]$ is $\\sqrt2$ at $\\pi/4$, minimum $-1$ at $x=\\pi$: wave peak gives one end, interval end gives the other.",
+    "Evaluate $\\cos(\\pi/5)\\cos(2\\pi/5)=1/4$: multiply/divide by $\\sin(\\pi/5)$, double twice, use $\\sin(4\\pi/5)=\\sin(\\pi/5)$.",
+    "Worked: $\\cos20^\\circ\\cos40^\\circ\\cos80^\\circ$. Multiply by $\\sin20^\\circ$, double thrice: $\\sin160^\\circ/8=\\sin20^\\circ/8$, so product $=1/8$. Also $\\sin1^\\circ+\\sin3^\\circ+\\cdots+\\sin89^\\circ=1/(2\\sin1^\\circ)$ by equal-step sum."
    ]
   },
   "pyqEvidence": {
@@ -13162,48 +13286,29 @@
      "slug": "trigonometric-ratios-and-identities",
      "pages": 84,
      "units": 301,
-     "usedPages": [
-      5,
-      7,
-      13,
-      24,
-      27,
-      28,
-      30,
-      33,
-      36,
-      39,
-      40,
-      42,
-      43,
-      45,
-      50,
-      60,
-      63,
-      72,
-      73,
-      77
-     ]
+     "printedPageUnits": 0,
+     "note": "All 301 units read (basic identities/proofs, angle measure, reduction/signs/table, compound, transformation, multiple/submultiple, conditional identities, graphs, range types, summation, elimination). No printed_page in pack, so no page chip is taken from this slug."
     },
     {
      "slug": "trigonometry",
      "pages": 75,
-     "units": 172,
-     "note": "Mostly vectors/calculus in the pack; series page only. Sheet page refs point to the first notes set."
+     "units": 240,
+     "printedPageUnits": 240,
+     "note": "All 240 units read. Early trigonometry is printed pp.1-11 (pdf pp.3-13): radian/arc, ratios, identities, small angle, sin75, cos120, max of a sin+b cos. Rest is tools material (quadratic, binomial, log, series, coordinate geometry, calculus, vectors) read but not used for this sheet. Chips use printed_page from this slug only."
     }
    ],
-   "method": "All 59 PYQs script-counted from the pack (JEE Main, 2019-2026; 50 MCQ + 9 integer, every solution present) and every stem read. 40+ notes units read across both note sets; page refs are from the trigonometric-ratios-and-identities set. Existing sheet covered 52 PYQs (2020-2026); this redo adds the 7 from 2019 and the 2025-2026 shapes (regroup-to-half-angle, banned-angle set, tangent-difference sums)."
+   "method": "Script-counted all 59 PYQs (JEE Main 2019-2026, 50 MCQ + 9 integer, all solutions present) by year/topic/type; every stem and solution read. All 541 notes units read (301 + 240), including early trigonometry printed pp.1-11. Page chips are printed_page only and only on true matches, all from slug trigonometry; trigonometric-ratios-and-identities has printed_page null throughout, so its material carries page null. Fresh sheet, not a copy of the old one."
   },
   "notesSlugs": [
    "trigonometric-ratios-and-identities",
    "trigonometry"
   ],
   "bonus": [
-   "Bonus - multiple angles are polynomials (a polynomial = sum of powers of one letter): $\\cos n\\theta=T_n(\\cos\\theta)$ with $T_0=1$, $T_1=x$, $T_{n+1}=2xT_n-T_{n-1}$, and $\\sin n\\theta=\\sin\\theta\\,U_{n-1}(\\cos\\theta)$. So $\\cos\\tfrac{\\pi}{7},\\cos\\tfrac{2\\pi}{7},\\cos\\tfrac{3\\pi}{7}$ are roots of one cubic, and their sum and product come from its coefficients - no angle-by-angle work. This is how $\\cos\\tfrac{2\\pi}{7}+\\cos\\tfrac{4\\pi}{7}+\\cos\\tfrac{6\\pi}{7}=-1/2$ is proved cleanly.",
-   "Bonus - equally spaced angles sum and multiply cleanly: for whole $n>1$, $\\sum_{k=1}^{n-1}\\cos\\tfrac{2k\\pi}{n}=-1$ and $\\prod_{k=1}^{n-1}\\sin\\tfrac{k\\pi}{n}=\\tfrac{n}{2^{n-1}}$. The range of $k$ is the trap: adding $k=0$ adds $\\cos0=1$ to the sum and a zero factor to the product, which is exactly how options are made to differ.",
-   "Bonus - equal-step sums have a closed form: $\\sum_{k=1}^{n}\\cos kx=\\dfrac{\\sin((n+\\tfrac12)x)}{2\\sin(x/2)}-\\tfrac12$ and $\\sum_{k=1}^{n}\\sin kx=\\dfrac{\\sin(nx/2)\\sin((n+1)x/2)}{\\sin(x/2)}$, for $x$ not a multiple of $2\\pi$. If you forget it, rebuild it: multiply by $2\\sin(x/2)$, turn each term into a cosine difference, and let the middle cancel.",
-   "Bonus - tangent sums collapse by $\\cot\\theta-2\\cot2\\theta=\\tan\\theta$. So $\\tan\\theta+2\\tan2\\theta+4\\tan4\\theta+\\cdots+2^{n-1}\\tan2^{n-1}\\theta=\\cot\\theta-2^n\\cot2^n\\theta$. Each term is a difference of two cotangents; the whole chain keeps only the two ends. Check the doubling count before trusting the last term.",
-   "Bonus - if $A+B+C=\\pi$ (angles of a triangle), then $\\tan A+\\tan B+\\tan C=\\tan A\\tan B\\tan C$, $\\cot A\\cot B+\\cot B\\cot C+\\cot C\\cot A=1$, and $\\cos^2A+\\cos^2B+\\cos^2C+2\\cos A\\cos B\\cos C=1$. These need the condition $A+B+C=\\pi$ exactly; without it none of them hold, and right-angled cases need care where a tangent fails to exist."
+   "Bonus - multiple angles are polynomials (a polynomial = sum of powers of one letter): $\\cos n\\theta=T_n(\\cos\\theta)$, $T_0=1$, $T_1=x$, $T_{n+1}=2xT_n-T_{n-1}$, and $\\sin n\\theta=\\sin\\theta\\,U_{n-1}(\\cos\\theta)$. So $\\cos\\tfrac\\pi7,\\cos\\tfrac{2\\pi}7,\\cos\\tfrac{3\\pi}7$ are roots of one cubic; sum/product come from coefficients. This proves $\\cos\\tfrac{2\\pi}7+\\cos\\tfrac{4\\pi}7+\\cos\\tfrac{6\\pi}7=-1/2$ cleanly.",
+   "Bonus - equally spaced angles: for whole $n>1$, $\\sum_{k=1}^{n-1}\\cos\\tfrac{2k\\pi}{n}=-1$ and $\\prod_{k=1}^{n-1}\\sin\\tfrac{k\\pi}{n}=\\tfrac{n}{2^{n-1}}$. The $k$ range is the trap: adding $k=0$ adds $\\cos0=1$ to the sum and a zero factor to the product.",
+   "Bonus - equal-step sums closed form: $\\sum_{k=1}^{n}\\cos kx=\\dfrac{\\sin((n+\\tfrac12)x)}{2\\sin(x/2)}-\\tfrac12$, $\\sum_{k=1}^{n}\\sin kx=\\dfrac{\\sin(nx/2)\\sin((n+1)x/2)}{\\sin(x/2)}$, $x$ not a multiple of $2\\pi$. Rebuild by multiplying by $2\\sin(x/2)$ and cancelling.",
+   "Bonus - tangent chain: $\\cot\\theta-2\\cot2\\theta=\\tan\\theta$, so $\\tan\\theta+2\\tan2\\theta+4\\tan4\\theta+\\cdots+2^{n-1}\\tan2^{n-1}\\theta=\\cot\\theta-2^n\\cot2^n\\theta$ (where defined). Notes form: $\\tan a+2\\tan2a+4\\tan4a+8\\cot8a=\\cot a$. Check the doubling count.",
+   "Bonus - if $A+B+C=\\pi$, also $\\cos2A+\\cos2B+\\cos2C=-1-4\\cos A\\cos B\\cos C$ and $\\tan\\tfrac A2\\tan\\tfrac B2+\\tan\\tfrac B2\\tan\\tfrac C2+\\tan\\tfrac C2\\tan\\tfrac A2=1$. Triangle inequalities from notes: in any triangle $\\cos A\\cos B\\cos C\\le\\tfrac18$, equality only for equilateral. Condition must hold exactly; right-angled cases need care where tangent fails."
   ]
  },
  "Trigonometric Equations": {

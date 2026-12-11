@@ -121,16 +121,32 @@ rows (topics/years/types/moves), read 30–70 full questions with
 solutions spread across topics/years (small chapters read all), read
 its notes units, and wrote the sheet fresh: core 13–14, formulas
 15–16 with conditions, patterns 12 with evidence counts, remember 12,
-NCERT HOTS inside only, bonus 5 last. Totals: core 385, formulas 439,
-patterns 348, remember 348, bonus 145; page chips 636/824 items
+NCERT HOTS inside only, bonus 5 last. Totals: core 387, formulas 442,
+patterns 348, remember 348, bonus 145; page chips 897/1177 core/formula/pattern items
 (strong notes-heading match only, else null, never invented).
 Per-chapter audit notes (evidence, moves, read counts, gaps) live with
 the build packs. Honest gaps named in sheets: 24 bank rows under
 alternate chapter names (Application of Integration 12, Trigonometric
 Functions & Equations 9, Mathematical Induction and Binomial Theorem
-3) sit outside the 29 packs; some notes chapters start mid-book in
-the index (Functions p.52+, Complex p.71+) so early-theory items carry
-page null; a few bank solutions are empty or wrong and were flagged,
+3) sit outside the 29 packs; a few bank solutions are empty or wrong and were flagged,
 not used. Core text is newly written, so Remembered / Not yet marks
 keyed by old concept text may reset for Maths. Preview-first: Obscura
 + preview deploy + dummy-account test before production.
+
+## Early-pages fix (2026-12-11, Suyash)
+
+The "notes start mid-book" claim was wrong: no Maths page was lost
+(PDF 2,286 = images = OCR = index). The headings/figures list for
+Functions (from p.52), Complex Numbers (p.71) and Trigonometry (p.25)
+was truncated, so those 3 packs/sheets missed early theory. Index
+rebuilt with all units (Functions 364, Complex 419, Trigonometry 240);
+the 3 packs regenerated from the fixed index and the 3 sheets rewritten
+by the same per-chapter method (all chapter PYQs 2019–2026 with
+solutions + full notes): Functions 162 PYQs, Complex 190, Trigonometric
+Ratio 59. Early depth now in: sets/relation/function definition,
+domain–codomain–range, standard families; complex definition/equality,
+i-powers, division, argument quadrants; radian/arc, small-angle rule,
+unit-circle signs. Page chips are index pages, honest strong matches
+only (Trig Ratio chips fewer: its main notes slug carries no printed
+page numbers, so unmatched items stay null). Preview-first, no
+production deploy with this landing.
