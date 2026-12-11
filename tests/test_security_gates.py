@@ -83,6 +83,15 @@ class HeaderTests(unittest.TestCase):
         self.assertIn("https://accounts.google.com", csp)
         self.assertIn("frame-src https://accounts.google.com", csp)
         self.assertIn("https://www.googleapis.com", csp)
+        # Study data lives on the four Cloudflare Pages shards
+        # (web/.env.production VITE_*_BASE_URL). Every shard origin
+        # must be fetchable (connect-src) and loadable as an image
+        # (img-src), or the first-load gate dies under CSP with
+        # "Something interrupted the download" (live defect
+        # 2026-12-11 after the GitHub Pages fallback was retired).
+        for shard in ("jeeguru-data", "jeeguru-dia",
+                      "jeeguru-img-1", "jeeguru-img-2"):
+            self.assertIn(f"https://{shard}.pages.dev", csp)
 
     def test_teacher_routes_are_gated(self):
         for route in ("/api/chat", "/api/answer", "/api/tts",

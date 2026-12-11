@@ -1825,7 +1825,18 @@ SECURITY_HEADERS = (
      "https://accounts.google.com; "
      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com "
      "https://cdn.jsdelivr.net; "
-     "img-src 'self' data: blob: https://suydev.github.io; "
+     # Study data + figures live on the four Cloudflare Pages shards
+     # (web/.env.production VITE_*_BASE_URL, lib/dataHost.ts). Their
+     # origins must be in img-src AND connect-src: when the GitHub
+     # Pages fallback was retired (91b1f144) the missing Cloudflare
+     # origins made every first-load fetch die under CSP and the
+     # Loading-data gate showed "Something interrupted the download"
+     # on a healthy connection (live defect 2026-12-11). suydev
+     # .github.io stays for figure URLs already stored in old chats.
+     "img-src 'self' data: blob: https://suydev.github.io "
+     "https://jeeguru-data.pages.dev https://jeeguru-dia.pages.dev "
+     "https://jeeguru-img-1.pages.dev "
+     "https://jeeguru-img-2.pages.dev; "
      "font-src 'self' data: https://fonts.gstatic.com "
      "https://cdn.jsdelivr.net; "
      "media-src 'self' blob: data:; "
@@ -1835,6 +1846,9 @@ SECURITY_HEADERS = (
      # (accounts = sign-in, www.googleapis.com = Drive REST), our
      # server never sees the token or the files.
      "connect-src 'self' https://suydev.github.io "
+     "https://jeeguru-data.pages.dev https://jeeguru-dia.pages.dev "
+     "https://jeeguru-img-1.pages.dev "
+     "https://jeeguru-img-2.pages.dev "
      "https://search.rhscz.eu https://searx.rhscz.eu "
      "https://api.duckduckgo.com https://accounts.google.com "
      "https://www.googleapis.com; "

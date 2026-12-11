@@ -193,3 +193,20 @@ branch tree in the migration report). Rules:
   rollback and nothing new lands there. Delete order after
   deploy proof: disable Pages, verify app data still loads,
   then delete `data-site`.
+
+## CSP must name every shard (live defect 2026-12-11)
+
+The page security header (CSP in `jeeguru/webapp.py`
+SECURITY_HEADERS) must list all four shard origins
+(jeeguru-data / jeeguru-dia / jeeguru-img-1 / jeeguru-img-2
+`.pages.dev`) in BOTH `connect-src` (fetching data pieces) and
+`img-src` (figure images). It originally named only
+`suydev.github.io`; while GitHub Pages was the fallback, blocked
+Cloudflare fetches silently fell back and nobody saw it. When
+91b1f144 retired the fallback and that build deployed, the
+first-load gate could not fetch the manifest at all and showed
+"Something interrupted the download — check your connection"
+on a healthy connection. Rule: any new data host or shard is
+added to `web/.env.production`, `web/src/lib/dataHost.ts` AND
+the CSP in the same change; `tests/test_security_gates.py`
+asserts the four shard origins stay in the CSP.
