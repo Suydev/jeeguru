@@ -15,6 +15,8 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/figure-kit.md` — figure drawing kit.
 - `docs/knowledge/free-limit-openrouter.md` — free limit + BYO lane.
 - `docs/knowledge/google-signin.md` — Google sign-in wiring.
+- `docs/knowledge/one-harness.md` — ONE teacher agent, all tools,
+  every surface; moving never kills it (`jeeguru/harness.py`).
 - `docs/knowledge/max-github-min-vercel.md` — hosting split route table.
 - `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
   (design pages beside it).

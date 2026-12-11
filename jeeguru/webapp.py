@@ -4025,34 +4025,31 @@ class Handler(BaseHTTPRequestHandler):
             send("done", {})
             return
 
-        from . import agent_teacher, tools as _tools
+        from . import agent_teacher, harness, tools as _tools
 
         diagrams = pt.get("diagrams") or []
         consulted = [page]
         looked = False
         saw_image = False
-        system = (
-            "You are JEE Guru's page explainer: a JEE teacher reading ONE "
-            "scanned page of the student's own notes with them. You are "
-            "given the page's extracted text. Extraction from handwriting "
-            "is imperfect — trust the structure, and if a formula or a "
-            "diagram is unclear, LOOK at the page image before teaching "
-            "it.\n\n"
-            "Tools — emit on its own line, exactly:\n"
-            'TOOL open_page {"file": "' + file + '", "page": N} — read '
-            "another page's text. Use it when this page starts or ends "
-            "mid-derivation, or clearly continues elsewhere.\n"
-            'TOOL open_page_image {"file": "' + file + '", "page": N} — '
-            "LOOK at the actual page image; a visual reading comes back. "
-            "Use it when a diagram matters or the text is garbled.\n"
-            "At most 3 tool calls in total, then teach.\n\n"
-            "The explanation itself: what this page is about, the core "
+        # ONE harness (2026-12-11): explain-page is a surface of the
+        # same teacher as chat/QIS/Studio — all tools, context that
+        # follows the student. start_page = where they tapped;
+        # page = where they are now if they moved mid-explanation.
+        try:
+            start_page = int(body.get("start_page") or page)
+        except (TypeError, ValueError):
+            start_page = page
+        ctx = harness.SurfaceContext(
+            surface="explain_page", file=file, page=page,
+            start_page=start_page)
+        system = harness.system_prompt(ctx, max_calls=3) + (
+            "\n\nYou are given the page's extracted text. Extraction "
+            "from handwriting is imperfect — trust the structure, and "
+            "if a formula or a diagram is unclear, LOOK at the page "
+            "image (open_page_image) before teaching it. The "
+            "explanation itself: what this page is about, the core "
             "idea, the derivation or result step by step, and what an "
-            "examiner would test from it. Concept first, plain words, "
-            "LaTeX $...$ for maths. Never mention tools or extraction. "
-            "If part of the page is genuinely unreadable, say what is "
-            "unclear instead of inventing it."
-        )
+            "examiner would test from it.")
         seed = (
             f"FILE: {file}\n"
             f"PAGE: {page}" + (f" of {total_pages}" if total_pages else "") + "\n"
@@ -4071,7 +4068,7 @@ class Handler(BaseHTTPRequestHandler):
                 reply = chat(messages, temperature=0.0)
                 markers = [(n, a) for n, a in
                            agent_teacher.TOOL_RE.findall(reply or "")
-                           if n in ("open_page", "open_page_image")]
+                           if n in harness.ALL_TOOLS]
                 if not markers:
                     direct = (reply or "").strip()
                     break
@@ -4085,17 +4082,21 @@ class Handler(BaseHTTPRequestHandler):
                             args = {}
                     except Exception:
                         args = {}
-                    args["file"] = file  # the viewer owns the file choice
-                    try:
-                        args["page"] = max(1, min(int(args.get("page") or page), 9999))
-                    except (TypeError, ValueError):
-                        args["page"] = page
+                    if name in ("open_page", "open_page_image"):
+                        args["file"] = file  # viewer owns the file
+                        try:
+                            args["page"] = max(1, min(
+                                int(args.get("page") or page), 9999))
+                        except (TypeError, ValueError):
+                            args["page"] = page
                     tool_calls += 1
                     if name == "open_page_image":
                         looked = True
                         progress("reading", f"Looking at page {args['page']} closely")
-                    else:
+                    elif name == "open_page":
                         progress("reading", f"Reading page {args['page']} too")
+                    else:
+                        progress("reading", "Checking one more thing")
                     res_tool = _tools.execute(
                         name, args, cfg=cfg,
                         timeout_s=30 if name == "open_page_image" else 10)

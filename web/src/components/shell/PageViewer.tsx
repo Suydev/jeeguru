@@ -411,17 +411,14 @@ function ViewerBody({
     pages: number[]
     vision: boolean
     message: string
-  }>({ state: 'idle', stage: '', text: '', pages: [], vision: false, message: '' })
+    startPage: number
+  }>({ state: 'idle', stage: '', text: '', pages: [], vision: false, message: '', startPage: 0 })
   const explainAbort = useRef<AbortController | null>(null)
 
-  // A new page is a new question: never carry an explanation across.
-  useEffect(() => {
-    explainAbort.current?.abort()
-    setExplainOpen(false)
-    setExplain({ state: 'idle', stage: '', text: '', pages: [], vision: false, message: '' })
-  }, [target.file, page])
-
-  useEffect(() => () => explainAbort.current?.abort(), [])
+  // ONE harness (Suyash, 2026-12-11): moving pages NEVER kills the
+  // teacher. The explanation keeps running, the panel stays, and a
+  // plain note says where the teacher started vs where the student
+  // is now. Only tapping Explain again starts a fresh explanation.
 
   const runExplain = useCallback(async () => {
     explainAbort.current?.abort()
@@ -435,6 +432,7 @@ function ViewerBody({
       pages: [page],
       vision: false,
       message: '',
+      startPage: page,
     })
     let sawDone = false
     let gotText = false
@@ -589,6 +587,16 @@ function ViewerBody({
             data-page-explain=""
             className="max-h-[36dvh] overflow-y-auto rounded-lg border border-border bg-panel px-3 py-2"
           >
+            {explain.startPage > 0 && page !== explain.startPage && (
+              <p data-explain-follow="" className="text-meta text-ink-3">
+                You moved to page {page} — the teacher keeps explaining
+                page {explain.startPage}
+                {explain.pages.length > 1
+                  ? ` (reading pages ${explain.pages.join(', ')})`
+                  : ''}
+                . Nothing stopped.
+              </p>
+            )}
             {explain.state === 'running' && (
               <p role="status" className="text-meta text-ink-3">
                 {explain.stage || 'Reading the page…'}
