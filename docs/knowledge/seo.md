@@ -83,3 +83,36 @@ below — never one alone.
 4. URL Inspection → `https://jeeguru.dpdns.org/` → Request indexing.
 5. Repeat property for jeeguru.vercel.app only to watch it fold into
    the canonical; do not submit its sitemap.
+
+## AI discovery + free SEO tools (2026-12-11)
+
+- OpenSEO (every-app/open-seo, cloned `~/workspace/open-seo`):
+  prebuilt Docker/Cloudflare app + agent skills (seo-audit,
+  ai-visibility-audit), BUT its data needs a paid DataForSEO key
+  — not run, no spend (Suyash: no external paid). Its free
+  method was applied by hand: AI-crawler access check (robots
+  names/allows GPTBot, OAI-SearchBot, ChatGPT-User,
+  Google-Extended, PerplexityBot, ClaudeBot — see above) and
+  the page-that-should-be-cited check (home answers what JEE
+  Guru is, free, subjects, features, in readable noscript text
+  + llms.txt map).
+- Better free GitHub audit repos found, not run (downloaded code
+  needs Suyash go-ahead): MelnixDev/seo-crawl-audit (MIT,
+  local-first CLI, no API key), adityaarsharma/sitewalk (MIT,
+  self-host), wojcikdominik/openspider (Apache-2.0, Rust).
+  Run one on localhost after his yes for a scored crawl report.
+- Free-API lists searched (`public-apis` + `api-mega-list`
+  clones): key-free SEO finds are seodata.dev (keyword volume,
+  20 anonymous lookups/day — tested live 2026-12-11, works for
+  US terms, returned no data/404 for India JEE terms, so no
+  India volumes are claimed) and API Tool Calls (SEO checks,
+  no auth). Everything else SEO/SERP in the lists is apiKey/
+  paid (Serpstack, Serply, Meirra, Apify actors in mega-list).
+  Google PageSpeed Insights is listed apiKey; keyless quota
+  returned 429 on 2026-12-11 — rerun manual or with a free key.
+- IndexNow (free, Bing/Yandex/Seznam/Naver instant indexing):
+  key file `web/public/8b352400d85c4c89925b2d1ac9ade381.txt` (contents = the key).
+  After a production deploy, ping:
+  `https://api.indexnow.org/indexnow?url=https://jeeguru.dpdns.org/&key=8b352400d85c4c89925b2d1ac9ade381`
+  and the same for `/privacy`, `/llms.txt`. Google does not use
+  IndexNow; Google route stays Search Console sitemap submit.
