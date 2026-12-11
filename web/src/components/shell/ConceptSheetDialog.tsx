@@ -380,6 +380,22 @@ export function NoteCard({
   const nPatterns = hasPatterns ? ++sec : 0
   const nRemember = hasRemember ? ++sec : 0
   const nBonus = hasBonus ? ++sec : 0
+  // Retrieval practice (Dunlosky et al. 2013): recall with feedback
+  // beats rereading, so the sheet ends with cover-and-say checks
+  // built from its own first pattern, trap and formula.
+  // Spread across the sheet (start/middle/end), not only the first
+  // items — dummy loop 2 showed first-only recall tests the wrong
+  // things. Interleaving shapes/formulas/trap forces discrimination.
+  const spread = <T,>(arr: T[], max: number): T[] => {
+    if (arr.length <= max) return arr
+    const idx = [...new Set([0, Math.floor(arr.length / 2), arr.length - 1])]
+    return idx.slice(0, max).map((i) => arr[i])
+  }
+  const recallPatterns = spread(sheet.patterns ?? [], 3)
+  const recallFormulas = spread(sheet.formulas, 2)
+  const recallTrap = (sheet.remember ?? [])[0]
+  const hasRecall = Boolean(recallPatterns.length || recallTrap || recallFormulas.length)
+  const nRecall = hasRecall ? ++sec : 0
   const nPyqs = hasPyqs ? ++sec : 0
   const jumpTargets = [
     { id: 'cs-sec-concept', label: 'Concept' },
@@ -387,6 +403,7 @@ export function NoteCard({
     ...(hasPatterns ? [{ id: 'cs-sec-patterns', label: 'Patterns' }] : []),
     ...(hasRemember ? [{ id: 'cs-sec-remember', label: 'Remember' }] : []),
     ...(hasBonus ? [{ id: 'cs-sec-bonus', label: 'Bonus' }] : []),
+    ...(hasRecall ? [{ id: 'cs-sec-recall', label: 'Recall check' }] : []),
     ...(hasPyqs && (sheet.pyqs ?? []).length > 0 ? [{ id: 'cs-sec-pyqs', label: 'PYQs' }] : []),
   ]
   const jumpTo = (id: string) => {
@@ -428,6 +445,26 @@ export function NoteCard({
           <RichText text={sheet.title} />
         </p>
       )}
+
+      {/* Advance organiser + signalling (Mayer): the whole route in
+          one glance before the detail, so the brain files each part
+          under a step it already expects. */}
+      <ol
+        aria-label="How to read this sheet"
+        className="mt-4 grid grid-cols-2 gap-2 font-sans sm:grid-cols-4"
+      >
+        {[
+          ['1 · See the idea', `${coreItems.length} short ideas, one at a time`],
+          ['2 · Lock the formula', hasFormulas ? `${sheet.formulas.length} formulas with conditions` : 'No formula list here'],
+          ['3 · Learn the JEE move', hasPatterns ? `${(sheet.patterns ?? []).length} question shapes` : 'Moves inside the ideas'],
+          ['4 · Recall, then PYQs', 'Cover, say it, check, practise'],
+        ].map(([step, hint]) => (
+          <li key={step} className="rounded-xl border border-border bg-raised/60 px-3 py-2.5">
+            <span className="block text-ui font-semibold text-foreground">{step}</span>
+            <span className="mt-0.5 block text-meta text-ink-2">{hint}</span>
+          </li>
+        ))}
+      </ol>
 
       <nav
         aria-label="Sheet sections"
@@ -515,6 +552,17 @@ export function NoteCard({
                     : ''
                 }`}
               >
+                {/* Segmenting + signalling: one numbered idea, its
+                    key phrase as the cue heading the brain hooks on. */}
+                <p className="mb-1 font-sans text-[11px] font-semibold tracking-wide text-ink-2 uppercase">
+                  Idea {i + 1} of {coreItems.length}
+                  {c.marks?.[0] ? (
+                    <>
+                      {' · '}
+                      <RichText text={c.marks[0]} />
+                    </>
+                  ) : null}
+                </p>
                 <p>
                   <RichText text={c.text} marks={c.marks} />
                   {c.page != null && srcFor(c.notesSlug, c.page) && (
@@ -538,7 +586,7 @@ export function NoteCard({
                 {memoryFile && (
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans">
                     <span className="text-meta font-medium text-ink-2">
-                      Do you remember this?
+                      Cover it. Say it in your words — then mark:
                     </span>
                     <ConceptMemoryToggle
                       status={status}
@@ -691,6 +739,54 @@ export function NoteCard({
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {hasRecall && (
+        <section id="cs-sec-recall" className="mt-7 scroll-mt-24">
+          <HandHeading n={nRecall}>Recall Check — Cover and Say</HandHeading>
+          <p className="mt-2 font-serif text-[15.5px] leading-snug text-ink-2">
+            Do not reread. Say each answer out loud first, then open it and check.
+            Recalling is what makes it stay.
+          </p>
+          <div className="mt-2.5 space-y-2">
+            {recallPatterns.map((recallPattern, ri) => (
+              <details key={`p${ri}`} className="rounded-xl border border-border-strong bg-raised/60 px-4 py-2">
+                <summary className="flex min-h-11 cursor-pointer items-center font-serif text-[15.5px] font-semibold text-foreground">
+                  JEE shows this shape — what is your first move?{' '}
+                  <span className="font-normal">
+                    <RichText text={recallPattern.pattern} />
+                  </span>
+                </summary>
+                <p className="pb-2 font-serif text-[15.5px] leading-snug text-foreground/95">
+                  <RichText text={recallPattern.move} />
+                </p>
+              </details>
+            ))}
+            {recallFormulas.map((recallFormula, ri) => (
+              <details key={`f${ri}`} className="rounded-xl border border-border-strong bg-raised/60 px-4 py-2">
+                <summary className="flex min-h-11 cursor-pointer items-center font-serif text-[15.5px] font-semibold text-foreground">
+                  Write the formula from memory:{' '}
+                  <span className="font-normal">
+                    <RichText text={recallFormula.label} />
+                  </span>
+                </summary>
+                <div className="pb-2 text-center">
+                  <SheetTex tex={recallFormula.tex} display />
+                </div>
+              </details>
+            ))}
+            {recallTrap && (
+              <details className="rounded-xl border border-border-strong bg-raised/60 px-4 py-2">
+                <summary className="flex min-h-11 cursor-pointer items-center font-serif text-[15.5px] font-semibold text-foreground">
+                  What trap is waiting in this chapter?
+                </summary>
+                <p className="pb-2 font-serif text-[15.5px] leading-snug text-foreground/95">
+                  <RichText text={recallTrap} />
+                </p>
+              </details>
+            )}
           </div>
         </section>
       )}

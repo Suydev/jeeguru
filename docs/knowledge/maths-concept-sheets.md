@@ -193,3 +193,19 @@ Chemistry. Preview-first: no production deploy with this landing.
 
 ## Dummy-student loop 2026-12-11
 All 143 sheets dummy-tested sheet-only with all-sheet prerequisite access, 517 PYQs, answers before keys; 96 missing-concept additions merged (page null), retest rose every batch. Integration: Indefinite best, Definite needs toolkit/finishing chain (added). Physics mismatch/figure/key defects named in ~/workspace/jeeguru-dummy-loop/REPORT.md. Preview-first, no production deploy.
+
+## Sheet structure for memory — dummy loop 2 (2026-12-11)
+Psychology basis: retrieval practice beats rereading (Dunlosky et al.
+2013; Roediger & Karpicke 2006); segmenting + signalling + advance
+organiser cut extraneous load (Mayer multimedia principles; Sweller
+cognitive load). Sheet flow in `ConceptSheetDialog.tsx` NoteCard:
+(1) map strip first — See idea -> Lock formula -> JEE move ->
+Recall then PYQs, with counts; (2) each core idea numbered
+"Idea i of n" with its first mark as cue heading; (3) mark prompt
+is active recall ("Cover it. Say it in your words — then mark:");
+(4) Recall Check section before Linked PYQs — cover-and-say
+details/summary built from the sheet's own first pattern, formula
+and trap, answer revealed only on tap (feedback after recall).
+Content JSON unchanged; structure is render-layer, so every sheet
+(all subjects, topic sheets too) gets the flow. Public name in
+reports/links: https://jeeguru.dpdns.org. Preview-first.
