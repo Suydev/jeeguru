@@ -273,7 +273,7 @@ export function AppNavItems({
       ? [{ key: 'studio' as const, label: 'Guru Studio', icon: Sparkles, action: onOpenStudio }]
       : []),
     ...(onOpenScroll
-      ? [{ key: 'scroll' as const, label: 'Scroll', icon: GalleryVertical, action: onOpenScroll }]
+      ? [{ key: 'scroll' as const, label: 'Scroll Reels', icon: GalleryVertical, action: onOpenScroll }]
       : []),
   ]
 

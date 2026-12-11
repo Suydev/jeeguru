@@ -34,6 +34,8 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
   (design pages beside it).
 - `docs/knowledge/retrieval.md` — notes retrieval/ranking.
+- `docs/knowledge/scroll-reels.md` — Scroll Reels feed: signals
+  ranking, PYQ-weight chapter quota, diagram/poll/KaTeX anatomy.
 - `docs/knowledge/setup/README.md` — SETUP DOCS: how to use this
   knowledge base + recreate the whole system from zero (Supabase,
   Google, Vercel, Cloudflare, GitHub data, Hugging Face + Kaggle,

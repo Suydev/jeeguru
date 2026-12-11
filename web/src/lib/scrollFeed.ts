@@ -12,11 +12,76 @@ export interface ScrollCard {
   body: string
   formula?: string
   reveal?: string
+  diagram?: 'friction' | 'rolling' | 'lens' | 'equilibrium' | 'parabola' | 'vector' | 'cell'
+  poll?: { question: string; options: string[]; answer: number; why: string }
+  pyqWeight?: number
   voiceText: string
   nextTease?: string
 }
 
-type CardInput = Omit<ScrollCard, 'voiceText' | 'nextTease'>
+
+// Scroll Reels (2026-12-11): diagrams + polls + PYQ chapter weight.
+// Weight = rough JEE Main+Advanced question count for the chapter
+// (Maths counts measured 2020-2026; Physics/Chemistry seed estimates,
+// replace with measured counts when chapter evidence lands).
+export const CHAPTER_PYQ_WEIGHT: Record<string, number> = {
+  'Rotational Motion': 180, 'Electrostatics': 170, 'Current Electricity': 160,
+  'Laws of Motion': 150, 'Thermodynamics': 140, 'Ray Optics': 130, 'Oscillations': 110,
+  'Equilibrium': 190, 'Electrochemistry': 150, 'Chemical Bonding': 140,
+  'General Organic Chemistry': 160, 'Haloalkanes and Haloarenes': 120,
+  'Coordination Compounds': 130, 'Aldehydes, Ketones and Carboxylic Acids': 140,
+  'Some Basic Concepts of Chemistry': 110, 'The p-Block Elements': 120,
+  'Integral Calculus': 260, 'Matrices and Determinants': 290, 'Vector Algebra': 215,
+  'Three-Dimensional Geometry': 299, 'Probability': 175, 'Conic Sections': 340,
+  'Complex Numbers': 155, 'Sequences and Series': 234, 'Differential Equations': 200,
+  'Limits and Continuity': 202,
+}
+/** Reels a chapter earns in a generated feed, by PYQ weight. */
+export const reelQuotaForChapter = (chapter: string): number =>
+  Math.max(1, Math.min(6, Math.round((CHAPTER_PYQ_WEIGHT[chapter] ?? 60) / 55)))
+
+type ReelExtra = Pick<ScrollCard, 'diagram' | 'poll'>
+const REEL_EXTRAS: Record<string, ReelExtra> = {
+  'physics-friction-cycle': { diagram: 'friction', poll: { question: 'Cycle accelerating forward — friction on driven wheel?', options: ['Backward', 'Forward', 'Zero'], answer: 1, why: 'Tyre pushes road back, road pushes tyre forward.' } },
+  'physics-rolling-contact': { diagram: 'rolling', poll: { question: 'Pure rolling contact point acceleration?', options: ['Zero', 'Not zero', 'Only if centre accelerates'], answer: 1, why: 'Velocity zero for an instant, acceleration is not.' } },
+  'physics-lens-2f': { diagram: 'lens' },
+  'physics-terminal-voltage': { diagram: 'cell', poll: { question: 'Cell being charged: terminal voltage?', options: ['E - Ir', 'E + Ir', 'E'], answer: 1, why: 'Charging current enters positive terminal.' } },
+  'chemistry-kp-kc': { diagram: 'equilibrium', poll: { question: 'Delta n gas for N2 + 3H2 -> 2NH3?', options: ['+2', '-2', '0'], answer: 1, why: '2 - (1+3) = -2. Gas moles only.' } },
+  'maths-parabola-focus': { diagram: 'parabola', poll: { question: 'Focus of y^2 = 12x?', options: ['(12,0)', '(3,0)', '(6,0)'], answer: 1, why: '4a=12 so a=3.' } },
+  'maths-vector-dot': { diagram: 'vector' },
+  'chemistry-equilibrium-catalyst': { poll: { question: 'Catalyst changes equilibrium position?', options: ['Towards products', 'No change', 'Towards reactants'], answer: 1, why: 'Faster both ways, K unchanged.' } },
+  'maths-probability-independence': { poll: { question: 'Disjoint + both probable => independent?', options: ['Yes', 'Never', 'Sometimes'], answer: 1, why: 'P(A and B)=0 but P(A)P(B)>0.' } },
+}
+
+// --- Feed signals: the Shorts lesson, study edition -----------------
+// Fast swipe-away (<1.7s) is the strongest negative signal; finishing,
+// revealing, answering a poll and saving are positives. Scores are
+// per chapter + kind, stored on device only, and re-rank tomorrow's
+// feed. No dark patterns: calm end card stays, nothing autoplays on.
+const SIGNALS_KEY = 'jeeguru:scroll-reels-signals:v1'
+export type ReelSignal = 'skip' | 'finish' | 'reveal' | 'poll' | 'save' | 'hide'
+interface ReelSignals { chapter: Record<string, number>; kind: Record<string, number>; saved: string[]; hidden: string[] }
+const readSignals = (): ReelSignals => {
+  const empty: ReelSignals = { chapter: {}, kind: {}, saved: [], hidden: [] }
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SIGNALS_KEY) ?? 'null')
+    if (!parsed) return empty
+    return { chapter: parsed.chapter ?? {}, kind: parsed.kind ?? {}, saved: parsed.saved ?? [], hidden: parsed.hidden ?? [] }
+  } catch { return empty }
+}
+export function loadReelSignals(): ReelSignals { return readSignals() }
+export function recordReelSignal(card: ScrollCard, signal: ReelSignal): ReelSignals {
+  const s = readSignals()
+  const delta = { skip: -3, finish: 2, reveal: 2, poll: 3, save: 4, hide: -8 }[signal]
+  s.chapter[card.chapter] = Math.max(-12, Math.min(12, (s.chapter[card.chapter] ?? 0) + delta))
+  s.kind[card.kind] = Math.max(-8, Math.min(8, (s.kind[card.kind] ?? 0) + Math.sign(delta)))
+  if (signal === 'save' && !s.saved.includes(card.id)) s.saved.push(card.id)
+  if (signal === 'hide' && !s.hidden.includes(card.id)) s.hidden.push(card.id)
+  try { localStorage.setItem(SIGNALS_KEY, JSON.stringify(s)) } catch { /* device full: feed still works */ }
+  return s
+}
+
+type CardInput = Omit<ScrollCard, 'voiceText' | 'nextTease' | 'diagram' | 'poll' | 'pyqWeight'>
 
 const card = (input: CardInput): ScrollCard => {
   const mayReadReveal =
@@ -24,7 +89,8 @@ const card = (input: CardInput): ScrollCard => {
   const voiceText = [input.juicy, input.body, mayReadReveal ? input.reveal : undefined]
     .filter(Boolean)
     .join('\n')
-  return { ...input, voiceText }
+  const extra = REEL_EXTRAS[input.id] ?? {}
+  return { ...input, ...extra, pyqWeight: CHAPTER_PYQ_WEIGHT[input.chapter] ?? 60, voiceText }
 }
 
 export const SEED_CARDS: ScrollCard[] = [
@@ -460,6 +526,13 @@ export const SEED_CARDS: ScrollCard[] = [
     body:
       'Skew lines are non-parallel, non-intersecting and non-coplanar.\nChecking only direction ratios is not enough.\nYou must also test whether a common point can satisfy both line equations.',
   }),
+  card({ id: 'life-ncert-dropper', kind: 'gossip', subject: 'Chemistry', chapter: 'Equilibrium', topic: 'NCERT Last-Minute', title: 'Dropper Opens NCERT', juicy: 'Two months left and the dropper suddenly asks sir for a reference book. NCERT ratna era begins.', body: 'NCERT lines are where Main chemistry traps are born.\nEquilibrium: catalyst, Kp-Kc and Le Chatelier lines repeat as statements.\nRead the line, then do its PYQs the same day.', reveal: 'Gossip aside: statement PYQs punish skipped NCERT lines more than skipped modules.' }),
+  card({ id: 'life-modules-vs-pyq', kind: 'gossip', subject: 'Maths', chapter: 'Integral Calculus', topic: 'Modules vs PYQs', title: 'Modules Or PYQs?', juicy: 'Reddit war, every November: grind modules or switch to PYQs? Both camps are half right.', body: 'Modules teach you. PYQs test you.\nLearn the chapter, then its PYQs chapterwise, keep the newest year as a mock.\nAnalysis of mistakes is where marks actually come from.', reveal: 'Topper routine is boring: mock, analyse, fix weak area, repeat.' }),
+  card({ id: 'life-keypad-phone', kind: 'gossip', subject: 'Physics', chapter: 'Laws of Motion', topic: 'Focus', title: 'Keypad Phone Toppers', juicy: 'Kota toppers got garlands and a black keypad phone. The smartphone was the real syllabus leak.', body: 'Friction here is good: make distraction hard to start.\nPhone in another room during a mock beats willpower inside the mock.\nSame physics: oppose the slipping tendency, not the motion.', reveal: 'Your feed can wait. This reel ends, the next chapter does not start itself.' }),
+  card({ id: 'life-percentile-honesty', kind: 'gossip', subject: 'Maths', chapter: 'Probability', topic: 'Percentile', title: '0.57 Percentile AMA', juicy: 'A scorecard went viral for the wrong end of the list — and the honesty got more respect than toppers.', body: 'Percentile is rank in disguise: fraction of students below you.\nOne bad mock is one sample, not your distribution.\nAnalyse, fix one chapter, resample.', reveal: 'Confusing motivation with preparation is the real trap. Systems beat mood.' }),
+  card({ id: 'life-mock-analysis', kind: 'challenge', subject: 'Physics', chapter: 'Rotational Motion', topic: 'Mock Analysis', title: 'Mock Done. Now What?', juicy: 'Mock khatam, score dekha, phone uthaya. That is where the marks leaked, bhai.', body: 'After a mock: tag every loss — concept, calculation, time, or silly.\nRedo wrong questions after 2 days without seeing solutions.\nWeak chapter gets the next study block.', reveal: 'AIR routines are unglamorous: mock, analyse carefully, revise weak areas.' }),
+  card({ id: 'life-kota-loop', kind: 'cliffhanger', subject: 'Chemistry', chapter: 'General Organic Chemistry', topic: 'The Loop', title: 'Stuck In The Loop?', juicy: 'Kota Factory ending hits different after results. The loop breaks when you ask for help early.', body: 'A doubt kept for a week becomes a chapter kept for a month.\nAsk the teacher, a friend, or Guru — same day.\nResonance never teleports atoms; help never teleports either, you walk to it.' }),
+
 ]
 
 const PROGRESS_KEY = 'jeeguru:scroll-progress:v1'
@@ -510,6 +583,8 @@ const echoOf = (source: ScrollCard): ScrollCard => {
 // Injection is the seam for future Concept Sheet traps.
 // The UI contract stays unchanged when fetched cards replace these seeds.
 export function buildScrollFeed(cards: ScrollCard[] = SEED_CARDS): ScrollCard[] {
+  const signals = readSignals()
+  cards = cards.filter((c) => !signals.hidden.includes(c.id))
   if (!cards.length) return []
 
   const random = seededRandom(hashString(dayString()))
@@ -565,6 +640,9 @@ export function buildScrollFeed(cards: ScrollCard[] = SEED_CARDS): ScrollCard[] 
         let value = rank.get(item.id.replace(/-echo$/, '')) ?? 0
         if (candidate.echo) value -= 20 + (output.length - candidate.origin) / 10
         if (!candidate.echo && pendingEchoes.length < 4 && recallKind(item.kind)) value -= 4
+        value -= (signals.chapter[item.chapter] ?? 0) / 6
+        value -= (signals.kind[item.kind] ?? 0) / 8
+        value -= Math.min(2, (item.pyqWeight ?? 60) / 150)
         if (last?.kind === item.kind) value += 3
         if (last?.subject === item.subject) value += 1
         return value
