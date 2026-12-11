@@ -1,6 +1,8 @@
 // web/tests/tools_core_test.ts — run: node web/tests/tools_core_test.ts
 import {
-  convertUnit, detectFile, encodeQr, evaluateExpression, readExif, stripMetadata,
+  SOCIAL_LIMITS, SOCIAL_PRESETS, buildUtm, cleanUrl, convertUnit, detectFile,
+  encodeQr, evaluateExpression, extractHashtags, extractMentions, fancyText,
+  formatCaption, formatHashtags, readExif, splitThread, stripMetadata,
 } from '../src/lib/toolsCore.ts'
 
 let passed = 0
@@ -114,6 +116,29 @@ check('qr long text version grows', qrLong.version >= 9, `v${qrLong.version}`)
 threw = false
 try { encodeQr('x'.repeat(300)) } catch { threw = true }
 check('qr too long throws', threw)
+
+/* social tools */
+check('social presets exact yt', SOCIAL_PRESETS.find((x) => x.id === 'yt-thumb')?.width === 1280)
+check('social presets cover x ig og', ['x-post','ig-story','og','profile'].every((id) => SOCIAL_PRESETS.some((x) => x.id === id)))
+check('x limit 280', SOCIAL_LIMITS.find((x) => x.id === 'x')?.limit === 280)
+check('hashtags skip pure number', formatHashtags('jee 2027').join(' ') === '#Jee')
+check('hashtags camel dedupe', formatHashtags('jee JEE main2027 #physics').join(' ') === '#Jee #Main2027 #Physics', formatHashtags('jee JEE main2027 #physics').join(' '))
+check('extract tags', extractHashtags('hi #JEE #jee2027 @a.b @x').join(' ') === '#JEE #jee2027')
+check('extract mentions', extractMentions('hi @jeeguru @a.b').join(' ') === '@jeeguru @a.b')
+check('caption tidy', formatCaption('a  \r\n\r\n\r\n\r\nb ') === 'a\n\nb')
+const thread = splitThread('word '.repeat(120).trim(), 280)
+check('thread splits numbered', thread.length > 1 && thread[0].endsWith(`(1/${thread.length})`) && thread.every((t) => t.length <= 280), thread.map((t)=>t.length).join(','))
+check('thread short single', splitThread('hello jee').length === 1)
+check('clean url strips tracking keeps real', cleanUrl('https://jeeguru.dpdns.org/?utm_source=x&fbclid=1&chapter=vectors') === 'https://jeeguru.dpdns.org/?chapter=vectors')
+check('utm build', buildUtm('https://jeeguru.dpdns.org/', 'youtube', 'shorts', 'mock') === 'https://jeeguru.dpdns.org/?utm_source=youtube&utm_medium=shorts&utm_campaign=mock')
+check('fancy bold', fancyText('JEE 2027', 'bold') === '\u{1d409}\u{1d404}\u{1d404} \u{1d7d0}\u{1d7ce}\u{1d7d0}\u{1d7d5}', fancyText('JEE 2027','bold'))
+check('fancy script exception B', fancyText('B', 'script') === '\u212c')
+check('fancy double exception R', fancyText('R', 'doubleStruck') === '\u211d')
+check('fancy italic h', fancyText('h', 'italic') === '\u210e')
+check('fancy bubble', fancyText('a1', 'bubble') === 'ⓐ①')
+check('fancy small caps', fancyText('jee', 'smallCaps') === 'ᴊᴇᴇ')
+check('fancy upside', fancyText('jee', 'upsideDown') === 'ǝǝɾ')
+check('fancy strike keeps newline', fancyText('a\nb', 'strikethrough') === 'a\u0336\nb\u0336')
 
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

@@ -29,7 +29,21 @@ Notebook, solid content, glass stays on navigation.
    `npr(n,r)`, π, e, ans, live preview, history.
 4. **Converter** — length, mass, temperature, area, volume, speed,
    energy (incl. eV), pressure, angle, data, time; swap button.
-5. **QR maker** — own QR encoder, byte mode, error level M,
+5. **Social** (Jellykit social section lesson, 2026-12-11 — its
+   33 social tools grouped into three student-useful tools, own
+   code): post-image maker at exact platform pixels (Instagram
+   post/story, X post/header, YouTube thumbnail/banner, link
+   preview OG, LinkedIn post/banner, profile picture; photo
+   cover-fit or plain background, headline bar, PNG download);
+   caption tools (live character limits X/Threads/Instagram/
+   LinkedIn/TikTok/YouTube, clean line breaks, hashtag formatter
+   + extract hashtags/mentions, numbered X thread splitter,
+   fancy Unicode text bold/italic/script/monospace/double-struck/
+   small-caps/bubble/strikethrough/upside-down); link tools
+   (tracking-parameter cleaner, UTM campaign builder). Meme and
+   code-to-image shapes are covered by the headline image maker;
+   no separate sprawl.
+6. **QR maker** — own QR encoder, byte mode, error level M,
    versions 1–10 (about 213 bytes), mask chosen by penalty score,
    PNG download, JEE Guru link + Wi-Fi presets.
 
@@ -46,15 +60,16 @@ downloads until the student opens Tools.
   `UNIT_CATEGORIES` + `convertUnit`, `encodeQr` (GF(256)
   Reed–Solomon, format/version BCH, zigzag placement, 8 masks).
 - `web/src/components/tools/ToolsPage.tsx` — the page: drop zone
-  (drag/paste/pick), tool chips, photo/calculator/converter/QR
+  (drag/paste/pick), tool chips, photo/calculator/converter/QR/social
   sections, canvas compress + QR render, blob downloads.
 - Wiring: `AuthenticatedApp.tsx` (`toolsOpen`, lazy `ToolsPage`,
   one-page-at-a-time via `closeOtherPages('tools')`),
   `AppNavItems.tsx` (`onOpenTools`, `tools` nav key, Create group).
 - Tests: `web/tests/tools_core_test.ts` — `node
-  web/tests/tools_core_test.ts` (36 checks: detection, hand-built
+  web/tests/tools_core_test.ts` (56 checks: detection, hand-built
   EXIF JPEG read/strip, PNG strip, calculator incl. no-eval
-  escape, converter, QR structure). QR was additionally proven
+  escape, converter, QR structure, social presets/limits/hashtags/
+  thread/URL-clean/UTM/fancy-text). QR was additionally proven
   with an independent Python decoder (format BCH, unmask, zigzag,
   byte-mode parse, Reed–Solomon syndrome zero) for versions
   1, 2 and 7 during the build; report in the worker folder.
