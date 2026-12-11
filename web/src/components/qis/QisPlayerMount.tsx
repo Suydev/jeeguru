@@ -27,6 +27,8 @@ export function QisPlayerMount({
   className,
   onBackToAnswer,
   recordContext,
+  boardHero = true,
+  unvoicedNote = false,
 }: {
   walk: InteractiveSolutionWalkData
   clips?: QisClips
@@ -37,12 +39,25 @@ export function QisPlayerMount({
    *  in that chat can build on what happened in the walk. Absent on
    *  surfaces with nothing to remember for (the public fixture). */
   recordContext?: WalkRecordContext
+  /** Board-hero full-screen shell. Fixture surfaces pass false so
+   *  their page layout/screenshots keep meaning inline. */
+  boardHero?: boolean
+  /** Voice failed: note must ride INSIDE the full-screen overlay,
+   *  a sibling under it would be covered and invisible. */
+  unvoicedNote?: boolean
 }) {
   const frameRef = useRef<HTMLDivElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState(240)
-  const [fullscreen, setFullscreen] = useState(false)
-  const fullRef = useRef(false)
+  // Board-hero shell (Suyash, 2026-12-11: walk was trash vs Quizrr
+  // because it opened as a short inline card — question hero, board
+  // squeezed, shell CSS in vendor slice1.css only applies inside the
+  // lesson modal). The walk now opens full-screen from the first
+  // frame: board fills, question is a strip/rail, one header, one
+  // dock. Closing (player sends fullscreen request=false) returns to
+  // the answer through onBackToAnswer below, as before.
+  const [fullscreen, setFullscreen] = useState(boardHero)
+  const fullRef = useRef(boardHero)
   const backRef = useRef(onBackToAnswer)
   backRef.current = onBackToAnswer
   const [error, setError] = useState<string | null>(null)
@@ -62,6 +77,13 @@ export function QisPlayerMount({
   const recorder = recorderRef.current.recorder
   // MathJax only inside a walk (see lib/mathjax.ts).
   useEffect(() => { void loadMathJax() }, [])
+  // Full-screen board: page behind must not scroll under it.
+  useEffect(() => {
+    if (!fullscreen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [fullscreen])
   // While a walk is mounted, the page holds a media session: the
   // walk's voice is media playback, and naming the session is what
   // puts it on the phone's media controls — and keeps the tab
@@ -142,7 +164,7 @@ export function QisPlayerMount({
       bundle,
       content: {},
       theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
-      place: { left: 0, top: 0, width: frame.clientWidth || window.innerWidth, scale: 1, mode: 'inline' },
+      place: { left: 0, top: 0, width: frame.clientWidth || window.innerWidth, scale: 1, mode: fullRef.current ? 'window' as const : 'inline' as const },
       caps: ['closeFeedback', 'momentFeedback', 'layoutMode'],
       entry: 'walk',
     })
@@ -176,7 +198,10 @@ export function QisPlayerMount({
         requestAnimationFrame(() => window.dispatchEvent(new Event('gs-layout')))
         window.setTimeout(() => window.dispatchEvent(new Event('gs-layout')), 400)
         channel.port1.postMessage({ qis: 1, type: 'fullscreenState', on: next, supported: true })
-        if (!next && message.request === false) backRef.current?.()
+        // One exit path: any fullscreen-off in board-hero mode is
+        // "back to the answer" — never drop to the squeezed inline
+        // card. Without a back handler (fixture) it just inlines.
+        if (!next && boardHero) backRef.current?.()
       }
       if (message.type === 'needBundle') channel.port1.postMessage({ qis: 1, type: 'bundle', bundle })
       if (message.type === 'feedback' && message.key) {
@@ -241,7 +266,7 @@ export function QisPlayerMount({
       // abandoned walk instead. A no-op after a real close.
       recorder?.flushAbandoned()
     }
-  }, [bundle, question, walk.walkId, recorder, attempt])
+  }, [bundle, question, walk.walkId, recorder, attempt, boardHero])
 
   if (liveOpen) return <LiveTeacherPanel walk={walk} onClose={() => setLiveOpen(false)} />
   if (error) return <section className="rounded-xl border border-border bg-panel p-4" role="alert" data-qis-error>
@@ -274,6 +299,7 @@ export function QisPlayerMount({
       height: fullscreen ? '100dvh' : height,
     }}
     data-qis-player
+    data-qis-board-hero={fullscreen ? 'on' : 'off'}
   >
     <div
       ref={frameRef}
@@ -287,6 +313,11 @@ export function QisPlayerMount({
         </button>
       )}
       <div id="guided-root" ref={rootRef} />
+      {unvoicedNote && (
+        <p className="absolute inset-x-0 bottom-24 z-[6] text-center text-ui text-ink-2" role="note" data-walk-unvoiced>
+          Voice couldn&rsquo;t load this time — the walk plays with captions.
+        </p>
+      )}
       {!started && (
         <p className="absolute inset-x-0 top-6 text-center text-ui text-ink-2" role="status" data-qis-opening>
           Opening the walk…

@@ -193,6 +193,13 @@ def main() -> int:
                 "() => document.querySelector('[data-qis-player]').getBoundingClientRect().height")
             check("QIS-PLAYER-VISIBLE", height > 100,
                   f"player section height={height}px (0 = the walk is invisible)")
+            hero = page.evaluate(
+                "() => { const el = document.querySelector('[data-qis-player]');"
+                " return { marker: el?.dataset.qisBoardHero,"
+                " h: el?.getBoundingClientRect().height, vh: innerHeight } }")
+            check("QIS-BOARD-HERO",
+                  hero["marker"] == "on" and hero["h"] >= hero["vh"] * 0.95,
+                  f"board-hero marker={hero['marker']} height={hero['h']} viewport={hero['vh']}")
             check("QIS-ONE-WALK-FETCH", counts["walk"] == 1,
                   f"walk fetches={counts['walk']}")
 

@@ -129,12 +129,7 @@ function PlayerWithVoice({
     </Shell>
   }
   return <>
-    <QisPlayerMount walk={walk} clips={clips} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
-    {unvoiced && (
-      <p className="mt-2 text-ui text-ink-2" role="note" data-walk-unvoiced>
-        Voice couldn&rsquo;t load this time — the walk plays with captions.
-      </p>
-    )}
+    <QisPlayerMount walk={walk} clips={clips} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} unvoicedNote={unvoiced} />
   </>
 }
 

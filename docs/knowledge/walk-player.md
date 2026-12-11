@@ -77,3 +77,17 @@ return to the exact line. No notes/transcript artefact inside the walk.
   player already clocks pen/captions from clip currentTime
   (lesson5.js). Owed: real Neerja clip offset on a real phone
   after deploy (test browser cannot play clips).
+
+- Board-hero shell port (2026-12-11): the rebuild shell
+  (board hero, question strip/rail, gold detour, your-turn gate,
+  one header + one dock) lives in `web/src/vendor/qis/ui/slice1.css`
+  scoped to the lesson modal; the mount used to open short and
+  inline, so students met a cramped card, not that shell.
+  `QisPlayerMount.tsx` now opens full-screen (`fullscreen` initial
+  true, place mode `window`, `data-qis-board-hero` marker); closing
+  returns to the answer. Stroke pen is the vendor engine's own
+  handwriting (hand-moves/hershey, drawn stroke by stroke, never
+  pop-in) and Neerja sync is the clip-clock path above
+  (`walkVoice.ts` prefetch + player currentTime; `voiceSync.ts`
+  300ms budget) — neither was replaced by the dummy shell's timer.
+  Gate: `web/tests/check_walk_qis_player.py` QIS-BOARD-HERO.
