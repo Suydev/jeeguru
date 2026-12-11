@@ -86,6 +86,21 @@ def main():
         by = {p["name"]: p for p in plans}
         assert by["jeeguru-img-1"]["removed"] == 1
 
+        # --only limits the run to named shards (PNG bootstrap must
+        # never re-deploy the already-live data shard from stale
+        # local folders).
+        plans = sp.build_plans(sp.scan_site(site), "test", str(prev),
+                               False, only=["jeeguru-dia"])
+        assert [p["name"] for p in plans] == ["jeeguru-dia"]
+
+        # Empty/missing source shard is blocked, never deployed
+        # (deploying it would wipe the live shard) — even for the
+        # data shard and even with --allow-drop-png.
+        empty = {name: {} for name in sp.PROJECTS}
+        plans = sp.build_plans(empty, "test", str(prev), True)
+        assert all(p["blocked"] and p["source_files"] == 0
+                   for p in plans)
+
         # Streaming file hash equals one-shot hash (wrangler scheme).
         big = root / "big.bin"
         big.write_bytes(b"x" * 5_000_001)

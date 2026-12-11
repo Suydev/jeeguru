@@ -137,12 +137,19 @@ shards swap to it automatically, uploading only changed files.
   sync fails the job loudly.
 - **Bootstrap:** the first sync that can deploy dia/img needs the
   marker seeded with png entries: run once from the local shard
-  folders, `sync_pages.py --from-shards
-  ~/workspace/jeeguru-cloudflare/shards` (connector mode:
-  `JEEGURU_CF_CONNECTOR=1` + `JEEGURU_CF_ACCOUNT`), after rebuilding
-  shards from the current browser-data/. After that, CI carries png
-  forward forever. png/ now lives in `browser-data/png/` on
-  master, so new PNG diagrams land there like any other file.
+  folders in the jeeguru-cloudflare work dir (connector mode:
+  `JEEGURU_CF_CONNECTOR=1` + `JEEGURU_CF_ACCOUNT`), limited to the
+  three blocked shards with `--only jeeguru-dia --only
+  jeeguru-img-1 --only jeeguru-img-2` so the already-live
+  jeeguru-data shard is never re-deployed from stale local
+  folders. Before trusting local shards, prove their dia/ and
+  img/ files match the current `browser-data/` tree blob for
+  blob, and that the png/ files hash-match the shard manifest
+  and live samples. After that, CI carries png forward forever.
+  png/ now lives in `browser-data/png/` on master, so new PNG
+  diagrams land there like any other file. A shard whose source
+  folder is empty or missing is always blocked — deploying it
+  would wipe the live shard.
 - **Manual/dry:** `--dry-run` prints the plan (files, changed,
   removed, carried png per shard) with no token and no upload.
   Frontend shelf projects (app preview) are not covered — data

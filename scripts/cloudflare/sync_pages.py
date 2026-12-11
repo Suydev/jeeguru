@@ -16,10 +16,14 @@ hashes. The next run reads the live marker to (a) count changed /
 removed files, (b) skip unchanged shards, and (c) carry over `png/`
 diagram entries, which live only on Cloudflare (they are not on the
 data-site branch) — carried entries need no local file because their
-hashes are already uploaded. Safety guard: a dia/img shard with no
+hashes are already uploaded. Safety guards: a dia/img shard with no
 live marker and no local png/ files is NOT deployed (it would drop
 the PNG diagrams) unless --allow-drop-png is given; bootstrap once
-from the local shard folders with --from-shards.
+from the local shard folders with --from-shards. A shard whose
+source folder is empty/missing is never deployed either (it would
+wipe the live shard), and --only <shard> (repeatable) limits a run
+to named shards — the PNG bootstrap uses it so the already-live
+jeeguru-data shard is never re-deployed from stale local folders.
 
 Usage:
   # CI (token in env, never in chat / never committed):
@@ -172,9 +176,13 @@ def fetch_previous(name: str, previous_dir: str | None) -> dict | None:
         return None
 
 
-def build_plans(shards: dict, source: str, previous_dir, allow_drop_png):
+def build_plans(shards: dict, source: str, previous_dir, allow_drop_png,
+                only=None):
     plans = []
     for name in PROJECTS:
+        if only and name not in only:
+            continue
+        source_files = len(shards[name])
         entries = dict(shards[name])
         prev = fetch_previous(name, previous_dir)
         prev_entries = (prev or {}).get("entries", {})
@@ -195,8 +203,13 @@ def build_plans(shards: dict, source: str, previous_dir, allow_drop_png):
                               if p not in new_listing)
         plan["unchanged"] = bool(prev) and \
             prev.get("manifest_sha256") == plan["digest"]
-        plan["blocked"] = (name != "jeeguru-data" and not has_png
-                           and not allow_drop_png)
+        plan["source_files"] = source_files
+        # Empty source = missing folder / bad checkout: deploying it
+        # would wipe the live shard. Blocked even with
+        # --allow-drop-png; there is no safe empty deployment.
+        plan["blocked"] = (source_files == 0 or
+                           (name != "jeeguru-data" and not has_png
+                            and not allow_drop_png))
         plans.append(plan)
     return plans
 
@@ -352,6 +365,10 @@ def main() -> int:
                     help="warn and exit 0 if no token (CI before secret setup)")
     ap.add_argument("--allow-drop-png", action="store_true",
                     help="deploy dia/img even if png/ would be dropped")
+    ap.add_argument("--only", action="append", choices=PROJECTS,
+                    metavar="SHARD",
+                    help="limit the run to this shard (repeatable); "
+                         "other shards are not planned or deployed")
     ap.add_argument("--previous-dir",
                     help="read live markers from local dirs (tests)")
     ap.add_argument("--source", default=os.environ.get("GITHUB_SHA", "manual"))
@@ -361,9 +378,10 @@ def main() -> int:
     site = Path(args.site) if args.site else None
     shards = scan_site(site) if site else scan_shards(Path(args.from_shards))
     plans = build_plans(shards, args.source, args.previous_dir,
-                        args.allow_drop_png)
+                        args.allow_drop_png, only=args.only)
     for p in plans:
-        state = ("BLOCKED (png guard)" if p["blocked"] else
+        state = ("BLOCKED (empty source)" if p["source_files"] == 0 else
+                 "BLOCKED (png guard)" if p["blocked"] else
                  "unchanged, skip" if p["unchanged"] else "deploy")
         print(f"{p['name']}: {p['files']} files, {p['bytes']/1e6:.1f} MB, "
               f"changed {p['changed']}, removed {p['removed']}, "
@@ -372,14 +390,19 @@ def main() -> int:
         Path(args.summary).write_text(json.dumps(
             [{k: p[k] for k in ("name", "files", "bytes", "changed",
                                 "removed", "carried_png", "unchanged",
-                                "blocked", "digest")} for p in plans],
+                                "blocked", "source_files", "digest")}
+             for p in plans],
             indent=1))
     if args.dry_run:
         print("dry-run: nothing uploaded")
         return 0
     todo = [p for p in plans if not p["unchanged"] and not p["blocked"]]
     for p in plans:
-        if p["blocked"]:
+        if p["blocked"] and p["source_files"] == 0:
+            print(f"::warning::{p['name']} skipped: source folder is "
+                  "empty or missing — deploying it would wipe the "
+                  "live shard")
+        elif p["blocked"]:
             print(f"::warning::{p['name']} skipped: no live sync marker and "
                   "no local png/ — bootstrap once with --from-shards so "
                   "PNG diagrams are carried, not dropped")
