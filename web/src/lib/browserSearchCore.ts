@@ -418,6 +418,38 @@ export function candidateAFtsQuery(question: string): string {
     .join(' OR ')
 }
 
+// --- Similar-PYQ first search (measured 2026-12-11) --------------------
+//
+// find_similar_pyqs used plain query terms (formula symbols dropped,
+// filler kept) at bank weights 8/2/1/1/1. On the frozen 300-question
+// similar-PYQ set (gold = same topic, self excluded) the returned
+// gate@8 held gold for 247/300. Candidate A terms (formula symbols
+// and constants turned into words, filler dropped), exact-match
+// (no prefix — prefix was not in the measurement and widens the
+// bank scan), first 16 terms, with chapter/topic fields weighted 2
+// instead of 1 (the rich-name lever: name fields count more, like
+// rich sheet text), measured 258/300 (Physics 92, Chemistry 89,
+// Maths 77; pool@30 unchanged at 281/300, Maths +3). The 16-term
+// cap also bounds the FTS scan on the student's phone. Subject
+// guessing was measured and rejected here: a guessed-subject filter
+// dropped gate@8 to 250/300 and a reserve changed nothing, so no
+// subject handling ships. Notes/teacher pools were already at
+// 200/200 and 198/200 gold@30 (keyword list alone, same frozen
+// set), so the notes Candidate A path is untouched. Student bank
+// search and search_pyq_bank keep plain terms + 8/2/1/1/1 parity.
+
+export const SIMILAR_TERM_CAP = 16
+/** bm25 weights for questions_fts (stem, solution, subject, chapter, topic). */
+export const SIMILAR_BANK_WEIGHTS = '8, 2, 1, 2, 2'
+
+/** Similar-PYQ FTS query: Candidate A terms, exact, capped. */
+export function similarPyqFtsQuery(question: string): string {
+  return candidateATerms(question)
+    .slice(0, SIMILAR_TERM_CAP)
+    .map((t) => `"${t.replaceAll('"', '""')}"`)
+    .join(' OR ')
+}
+
 /**
  * Candidate A merge: RRF k=60 over the deep keyword list (weight 1)
  * and the deep LSA list (weight 0.5). The worker supplies both deep

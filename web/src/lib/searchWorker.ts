@@ -25,6 +25,8 @@ import {
   queryTerms,
   sanitizeQuery,
   semanticTokens,
+  similarPyqFtsQuery,
+  SIMILAR_BANK_WEIGHTS,
   TOPIC_GUESS_SCORE,
   type PassageHit,
 } from './browserSearchCore'
@@ -459,11 +461,20 @@ function bankSearch(
   k: number,
   operator: 'AND' | 'OR',
   filters: Record<string, string | number | undefined> = {},
+  similar = false,
 ): BankHit[] {
   const db = dbs.bank
   if (!db) throw new Error('bank index not loaded')
-  const match = sanitizeQuery(question, operator)
+  // Similar-PYQ first search (measured 2026-12-11, see
+  // browserSearchCore.ts): Candidate A exact terms capped at 16 and
+  // chapter/topic weighted 2. An all-filler question produces no
+  // Candidate A terms; fall back to the plain query so the surface
+  // never returns less than today. Every other bank surface keeps
+  // plain terms at weights 8/2/1/1/1 (server parity).
+  const similarMatch = similar ? similarPyqFtsQuery(question) : ''
+  const match = similarMatch || sanitizeQuery(question, operator)
   if (!match) return []
+  const weights = similarMatch ? SIMILAR_BANK_WEIGHTS : '8, 2, 1, 1, 1'
   const clauses: string[] = []
   const params: unknown[] = [match]
   for (const col of ['year', 'subject', 'exam', 'chapter', 'type'] as const) {
@@ -479,7 +490,7 @@ function bankSearch(
     `SELECT m.rowid AS rowid, m.qid, m.exam, m.year, m.subject, m.chapter,
             m.chapter_id, m.topic, m.topic_id, m.type, m.difficulty,
             m.marks, m.neg_marks, m.has_image, m.unscored,
-            bm25(questions_fts, 8, 2, 1, 1, 1) AS score,
+            bm25(questions_fts, ${weights}) AS score,
             questions_fts.stem_text AS stem_text,
             questions_fts.solution_text AS solution_text
        FROM questions_fts
@@ -528,6 +539,7 @@ self.onmessage = async (ev: MessageEvent<RpcMessage>) => {
           Number(args[1]),
           args[2] as 'AND' | 'OR',
           (args[3] as Record<string, string | number | undefined>) ?? {},
+          Boolean(args[4]),
         )
         break
       default:

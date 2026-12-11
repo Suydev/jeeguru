@@ -16,6 +16,9 @@ import {
   relatedGate,
   sanitizeQuery,
   seedForDate,
+  similarPyqFtsQuery,
+  SIMILAR_BANK_WEIGHTS,
+  SIMILAR_TERM_CAP,
   type DailyRow,
   type PassageHit,
 } from '../src/lib/browserSearchCore.ts'
@@ -92,6 +95,19 @@ assert.equal(candA[0].retrieval_strategy, 'candidate_a')
 assert.equal(candA[2].retrieval_source, 'semantic')
 assert.ok(Math.abs((candA[1].rrf_score ?? 0) - 1 / 61) < 1e-12)
 assert.ok(Math.abs((candA[2].rrf_score ?? 0) - 0.5 / 62) < 1e-12)
+
+// similar-PYQ first search (measured 2026-12-11): Candidate A terms,
+// exact match (no prefix), capped at 16, chapter/topic weighted 2.
+assert.equal(SIMILAR_TERM_CAP, 16)
+assert.equal(SIMILAR_BANK_WEIGHTS, '8, 2, 1, 2, 2')
+assert.ok(!similarPyqFtsQuery('gauss law flux through closed surface').includes('*'))
+assert.ok(similarPyqFtsQuery('flux \\oint E ds').includes('"integral"'))
+assert.ok(similarPyqFtsQuery('0.059 factor in nernst equation').includes('"nernst"'))
+assert.equal(
+  similarPyqFtsQuery(Array.from({ length: 30 }, (_, i) => `term${i}`).join(' ')).split(' OR ').length,
+  16,
+)
+assert.equal(similarPyqFtsQuery('what is it'), '')
 
 // related gate: overlap >= 2 for >=3 terms, tail cut at best*0.35
 const rows = [

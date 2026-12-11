@@ -13,6 +13,28 @@ a Web Worker via the official SQLite WASM build
   phrase anchors (span ≤ 4, budget 4).
 - Bank: bm25 weights 8/2/1/1/1; student box AND→OR-on-empty;
   teacher tools OR + related gate (overlap + 0.35 tail cut).
+- Similar-PYQ first search (2026-12-11, measured on the frozen
+  300-question similar set, gold = same topic, self excluded):
+  `find_similar_pyqs` (`browserRelatedPyq`) no longer uses plain
+  query terms. It uses Candidate A terms (formula symbols/constants
+  as words, filler dropped), exact match, first 16 terms
+  (`similarPyqFtsQuery` in `browserSearchCore.ts`), and bank bm25
+  weights 8/2/1/2/2 — chapter/topic name fields weighted 2, the
+  rich-name lever. Returned gate@8 gold rose 247/300 → 258/300
+  (Physics 88→92, Chemistry 87→89, Maths 72→77); pool@30 stayed
+  281/300 (Maths +3). All-filler questions fall back to the plain
+  query in `searchWorker.ts`. Student box and `search_pyq_bank`
+  are unchanged (parity). Subject guessing was measured and
+  rejected for this surface (guessed filter 250/300, reserve no
+  change); the sheet-topic job has no browser pool surface yet —
+  rich sheet text + true subject measured 284/300 there, guess
+  reserve 268/300, guess filter harmful (223/300, Maths 42/100),
+  so a future sheet search must use a known subject or a soft
+  reserve, never a guessed hard filter. Notes/teacher Candidate A
+  pools measured 200/200 and 198/200 gold@30 (keyword list alone)
+  on the same frozen set, so that path was left untouched. No new
+  download: the bank index already on device is queried with a
+  different query shape and weights only.
 - Daily Challenge: picked in browser from bank-meta (FNV-1a +
   mulberry32, quotas 7/7/6) — same qids as server for same date.
 

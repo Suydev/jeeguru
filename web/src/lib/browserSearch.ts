@@ -192,16 +192,22 @@ export interface BankSearchFilters {
   type?: string
 }
 
-/** PYQ bank search — bm25 weights 8/2/1/1/1, same as the server. */
+/**
+ * PYQ bank search — bm25 weights 8/2/1/1/1, same as the server.
+ * `similar` switches only find_similar_pyqs to the measured
+ * first-search shape (Candidate A terms capped at 16, chapter/topic
+ * weighted 2; see browserSearchCore.ts).
+ */
 export async function browserBankSearch(
   question: string,
   k = 10,
   operator: 'AND' | 'OR' = 'OR',
   filters: BankSearchFilters = {},
   signal?: AbortSignal,
+  similar = false,
 ): Promise<BankHit[]> {
   await ensureIndex('bank', signal)
-  return rpc<BankHit[]>('bank', [question, k, operator, filters])
+  return rpc<BankHit[]>('bank', [question, k, operator, filters, similar])
 }
 
 /** Student search box: AND first, OR only on empty (server parity). */
@@ -215,7 +221,10 @@ export async function browserBankSearchStudent(
   return rows
 }
 
-/** find_similar_pyqs: OR search + relevance gate + tail cut. */
+/**
+ * find_similar_pyqs: measured first search (Candidate A terms,
+ * rich chapter/topic weights) + relevance gate + tail cut.
+ */
 export async function browserRelatedPyq(
   question: string,
   k = 8,
@@ -227,6 +236,7 @@ export async function browserRelatedPyq(
     'OR',
     {},
     signal,
+    true,
   )
   return relatedGate(
     question,
