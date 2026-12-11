@@ -102,6 +102,22 @@ class StartTests(unittest.TestCase):
             hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
         self.assertEqual(captured["challenge"], expect)
 
+    def test_dpdns_origin_stays_on_dpdns(self):
+        # Regression 2026-12-11: dpdns missing from OAUTH_ORIGINS sent
+        # the callback to jeeguru.vercel.app, where the host-only
+        # verifier cookie set on dpdns was never sent -> failed.
+        captured = {}
+        req = auth.Request({}, {}, "1.2.3.4",
+                           origin="https://jeeguru.dpdns.org")
+        with mock.patch.object(supabase_auth, "configured", lambda: True), \
+             mock.patch.object(
+                 supabase_auth, "google_authorize_url",
+                 lambda r, c: captured.update(r=r) or "https://x"):
+            auth.google_start(req)
+        self.assertEqual(
+            captured["r"],
+            "https://jeeguru.dpdns.org/api/auth/google/callback")
+
     def test_spoofed_origin_falls_back(self):
         captured = {}
         req = auth.Request({}, {}, "1.2.3.4", origin="https://evil.example")
@@ -155,8 +171,16 @@ class CallbackTests(unittest.TestCase):
             _, headers, _ = auth.google_callback(
                 callback_req(query={"error": "access_denied"}))
             self.assertEqual(headers["Location"], "/login?google=cancelled")
+            # Code but no verifier cookie: restart once on this host
+            # (consent already given), then fail plainly if still lost.
             _, headers, _ = auth.google_callback(
                 auth.Request({}, {}, "1.2.3.4", query={"code": "x"}))
+            self.assertEqual(headers["Location"], "/api/auth/google")
+            self.assertIn(auth.OAUTH_RETRY_COOKIE,
+                          " ".join(headers["Set-Cookie"]))
+            _, headers, _ = auth.google_callback(auth.Request(
+                {}, {auth.OAUTH_RETRY_COOKIE: "1"}, "1.2.3.4",
+                query={"code": "x"}))
             self.assertEqual(headers["Location"], "/login?google=failed")
 
     def test_bad_exchange_is_failed_not_session(self):

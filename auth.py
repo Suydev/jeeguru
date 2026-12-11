@@ -643,7 +643,22 @@ OAUTH_PKCE_MAX_AGE = 600
 OAUTH_ORIGINS = {
     "https://jeeguru.vercel.app",
     "https://jeerag.vercel.app",
+    # Every public name the app is served from MUST be listed here.
+    # The PKCE verifier cookie is host-only: if sign-in starts on a
+    # name missing from this set, redirect_to falls back to
+    # APP_BASE_URL, the callback lands on a different host, the
+    # verifier cookie is not sent, and the exchange can never run
+    # (live failure 2026-12-11: started on jeeguru.dpdns.org,
+    # callback on jeeguru.vercel.app -> /login?google=failed).
+    # Each origin below is on the Supabase redirect allowlist and
+    # in the Google OAuth client (docs/knowledge/setup/google.md).
+    "https://jeeguru.dpdns.org",
+    "https://jeeguru.pages.dev",
+    "https://jeeguru-data.pages.dev",
+    "https://jeeguru-app-preview.pages.dev",
+    "https://jeeguru-preview.pages.dev",
 }
+OAUTH_RETRY_COOKIE = "jeeguru_oauth_retry"
 
 
 def _oauth_origin(req: Request) -> str:
@@ -658,6 +673,16 @@ def _pkce_cookie(verifier: str) -> str:
 
 def _clear_pkce_cookie() -> str:
     return (f"{OAUTH_PKCE_COOKIE}=; Path=/api/auth/google; HttpOnly; "
+            "Secure; SameSite=Lax; Max-Age=0")
+
+
+def _retry_cookie() -> str:
+    return (f"{OAUTH_RETRY_COOKIE}=1; Path=/api/auth/google; HttpOnly; "
+            f"Secure; SameSite=Lax; Max-Age={OAUTH_PKCE_MAX_AGE}")
+
+
+def _clear_retry_cookie() -> str:
+    return (f"{OAUTH_RETRY_COOKIE}=; Path=/api/auth/google; HttpOnly; "
             "Secure; SameSite=Lax; Max-Age=0")
 
 
@@ -684,7 +709,8 @@ def google_start(req: Request):
 
 
 def _google_fail(reason: str):
-    return _redirect(f"/login?google={reason}", [_clear_pkce_cookie()])
+    return _redirect(f"/login?google={reason}",
+                     [_clear_pkce_cookie(), _clear_retry_cookie()])
 
 
 def google_callback(req: Request):
@@ -696,7 +722,22 @@ def google_callback(req: Request):
         return _google_fail("cancelled")
     code = str(query.get("code") or "")
     verifier = str(req.cookies.get(OAUTH_PKCE_COOKIE) or "")
-    if not code or not verifier:
+    if code and not verifier:
+        # The verifier cookie did not reach this host (sign-in
+        # started on another app name, or the browser dropped it).
+        # The one-time code is useless without its verifier, so
+        # restart the flow once on THIS host: Google consent is
+        # already given, the second pass is normally silent, and
+        # the fresh verifier cookie is set where the callback
+        # lands. The retry cookie caps this at one restart.
+        if not req.cookies.get(OAUTH_RETRY_COOKIE):
+            print("google_callback: verifier cookie missing, "
+                  "restarting flow on callback host", flush=True)
+            return _redirect("/api/auth/google", [_retry_cookie()])
+        print("google_callback: verifier cookie missing after retry",
+              flush=True)
+        return _google_fail("failed")
+    if not code:
         return _google_fail("failed")
     if not supabase_auth.configured():
         return _google_fail("unavailable")
@@ -708,6 +749,12 @@ def google_callback(req: Request):
     auth_user_id = str(user.get("id") or "")
     email = _email_key(str(user.get("email") or ""))
     if status != 200 or not auth_user_id or not _valid_email(email):
+        # Server log only (never the student page, never the code,
+        # verifier or email): enough to tell a dead flow state from
+        # a verifier mismatch next time.
+        print(f"google_callback: exchange failed status={status} "
+              f"error_code={body.get('error_code') or body.get('code')} "
+              f"has_user={bool(auth_user_id)}", flush=True)
         return _google_fail("failed")
     with cloud_store.connect() as con:
         account = con.execute(
@@ -739,4 +786,5 @@ def google_callback(req: Request):
         con.execute(
             "INSERT INTO sessions (id, account_id, expires_at) "
             "VALUES (%s, %s, %s)", (sid, account["id"], expires_at))
-    return _redirect("/", [_cookie(sid, expires_at), _clear_pkce_cookie()])
+    return _redirect("/", [_cookie(sid, expires_at),
+                           _clear_pkce_cookie(), _clear_retry_cookie()])

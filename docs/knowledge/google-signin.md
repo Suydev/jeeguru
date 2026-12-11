@@ -1,6 +1,6 @@
 # Google sign-in — setup record
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 "Continue with Google" on log-in + sign-up. Server-side PKCE flow
 through Supabase Auth (no Supabase client or token in the browser):
@@ -37,3 +37,25 @@ under the normal signup throttle.
 4. Consent screen is still Testing: only listed test users can
    sign in with Google until published (needs homepage + privacy
    URLs, both exist now).
+
+## Failure 2026-12-11: consent ok, then /login?google=failed
+
+Root cause: `OAUTH_ORIGINS` in `auth.py` listed only the two
+vercel.app names. Sign-in starting on `jeeguru.dpdns.org` set the
+host-only PKCE verifier cookie on dpdns, but `redirect_to` fell
+back to `https://jeeguru.vercel.app/api/auth/google/callback`, so
+the callback host never received the verifier and the code
+exchange could not run. Proof: live start on dpdns returned a
+vercel.app redirect_to; Supabase had created/linked the Google
+identity and issued the auth code (`auth.flow_state` row left
+unconsumed, `last_sign_in_at` still null).
+
+Fix: every public app name is in `OAUTH_ORIGINS` (vercel.app x2,
+dpdns, pages.dev x2, both preview shelves); Supabase allow-list
+gained the two preview shelves (25 entries, Management API
+2026-12-11). Callback also self-heals once: code without verifier
+cookie restarts the flow on the callback host (retry cookie caps
+it at one restart). Exchange failures now log status + error_code
+server-side only. RULE: a new public domain needs three places —
+`OAUTH_ORIGINS`, Supabase allow-list, Google client origins —
+before traffic flips, or this exact failure returns.
