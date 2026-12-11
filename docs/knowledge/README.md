@@ -58,3 +58,6 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/walk-player.md` — QIS walk player.
 - `docs/knowledge/website-skills.md` — website skills folder
   `skills/website/` (spacing 5 rules + 9 laws, read before UI work).
+- `docs/knowledge/complete-pack.md` — COMPLETE PACK: every tool + link,
+  voice truth, video/reels analysis + build recipe, setup state,
+  model-switch continuity. Read after CLAUDE.md.

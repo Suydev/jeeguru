@@ -52,3 +52,9 @@ GitHub CI run on that exact commit, check every job passed
 job is red, read the failing step, fix the cause, push the
 fix and re-check until green. Never report work done, and
 never deploy to production, on a red or unchecked CI run.
+
+Complete pack (Suyash, 2026-12-11): `docs/knowledge/complete-pack.md`
+— every tool/link we use, voice truth, how reels/videos are analysed
+and built, setup state, and model-switch continuity. Read it after
+CLAUDE.md; update it in the same change whenever a tool, link, voice,
+reel rule or setup step changes.

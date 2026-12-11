@@ -1,0 +1,270 @@
+# Complete pack — tools, video/reels, setup, model-switch continuity
+
+Last updated: 2026-12-11. This page is the one place a new model/agent
+(or a human) reads to get the whole JEE Guru setup running exactly as
+it runs today, without Suyash re-explaining anything. It links every
+tool we use, records how reels/videos are analysed and built, and
+states the binding rules. Deeper pages: `CLAUDE.md` (architecture),
+`docs/knowledge/README.md` (index), `docs/knowledge/big-files.md`
+(big-file map), `docs/knowledge/setup/README.md` (recreate-from-zero
+settings). If this page and a deeper page disagree, the deeper page
+wins and this page must be fixed in the same change.
+
+## 1. Start here (new model / switched model)
+
+1. Read `AGENTS.md`, then `CLAUDE.md`, then this page, then the
+   `docs/knowledge/` page for the feature you will touch. Read
+   `docs/knowledge/setup/README.md` before touching any dashboard.
+2. Explain everything to Suyash in easy words; explain any technical
+   word in the same line. English only in main chat. Call him Suyash.
+3. Quality first, let it take time; never replace quality with cheap
+   work. Nothing is done on "should work" — hand-test as a real user,
+   seen working (localhost Obscura first, then production direct; no
+   Vercel preview). Dummy account only, never his real account.
+4. After every code/setup change: update the relevant knowledge
+   paragraph in the same change (rewrite, never log-append), run
+   `python3 scripts/check_knowledge_base.py`, land, then check the
+   GitHub CI run on that exact commit until every job is green.
+   Never deploy on red/unchecked CI. Production deploy only on
+   Suyash's word; keep latest + one rollback deployment.
+5. Secrets never go through chat, files, or this repo: passwords,
+   keys, tokens, cookies, codes. Suyash pastes them himself in the
+   target service (secure flow). Docs name env/secret names only.
+6. No changing numbers in docs/memory (counts, sizes, quotas, moving
+   hashes): point to the living file/manifest and check its date.
+7. Skip anything unreliable: research first (papers/examples), attempt
+   only if the method is proven; leaving it out is allowed and honest.
+8. Context-owner rule: design/caption/voice/teaching decisions take
+   suggestions from the agent who read/wrote that content first.
+9. Student screens: simple words, mechanism invisible, Apple design
+   in app theme, spacing + 9-laws check (`skills/website/README.md`).
+
+## 2. What is live / where things are
+
+- App (public name, use this everywhere): https://jeeguru.dpdns.org
+- Repo: https://github.com/Suydev/jeeguru (branch `master`; data on
+  `data-site` branch, synced to Cloudflare Pages shelves, GitHub
+  fallback). Pushes via the PAT helper only, blob-diff against
+  current master first, re-read master ref right before pushing,
+  verify landed blobs.
+- YouTube: https://www.youtube.com/@JEEGuruOfficial
+- GuruRank Tiny model: https://huggingface.co/Suyashprabhuu/gururank-tiny
+- Architecture: browser-first. Search index + GuruRank + agent harness
+  run in the student's browser; content fetched as needed from
+  Cloudflare/GitHub; Vercel is only the thin teacher-model doorway
+  (free limits apply there) + tiny admin. Sign-in/sync: Supabase
+  (JEE Guru's own project — never mix with the Isotope project).
+  Teacher lane: OpenRouter free Ember model (generous max_tokens;
+  tight caps return empty). App voice: Microsoft Edge Neerja only,
+  captions exactly the spoken words.
+- Email: Zoho = human inbox/replies (hello@, support@, admin@,
+  no-reply@ on jeeguru.dpdns.org); Brevo = sending only for app auth
+  mail (Supabase custom SMTP). Brevo has no own mailbox; its
+  Conversations inbox only mirrors another mailbox such as Zoho.
+- Bot protection: no bot page (breaks data fetches + students on
+  shared IPs). Chosen: Cloudflare Turnstile invisible check on
+  login/signup/reset only, secret pasted by Suyash into Supabase.
+- Cloudflare auto-sync: GitHub Actions workflow uploads only changed
+  files by fingerprint and checks the live manifest generation. It
+  needs repo Actions secrets named `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID` (values pasted by Suyash in GitHub, never
+  chat). If Actions still says "action required" after adding the
+  token, check BOTH secret names exist, then re-run the workflow;
+  PNG diagrams are carried forward by fingerprint and a bootstrap
+  run seeds the PNG list before diagram deploys are allowed.
+- SEO/agent discovery: title/canonical (dpdns)/share cards/structured
+  data, `robots.txt` allowing Google/ChatGPT/Claude/Perplexity/Bing
+  and other named crawlers (only `/api/` + `/pdfpage/` blocked),
+  `sitemap.xml`, `llms.txt` + `llm.txt` + `llms-full.txt`, IndexNow
+  key file. After deploy: IndexNow ping + Search Console sitemap.
+
+## 3. Tools we use (links + what for + licence/safety state)
+
+Rule for every downloaded tool/repo: safety-read as text first;
+nothing installed/run if its execution check fails without Suyash's
+explicit go-ahead; licence checked; ideas reimplemented in own code
+when the licence is non-commercial.
+
+### App / data / model
+- Tesseract OCR (local, classical): notes pages → text. Ember/agent
+  OCR stopped; Baidu out. Figures cut from page images, never redrawn.
+  https://github.com/tesseract-ocr/tesseract
+- GuruRank Tiny: own TinyBERT-L2 cross-encoder reranker, int8,
+  browser ONNX/WASM worker, sha-checked, idle download upfront with
+  visible progress (never first-search surprise), weak devices skip.
+  v6 is shipped; v7 (more data) did NOT beat v6 (sheet job up,
+  similar-PYQ down, test partly contaminated) so nothing shipped.
+  Next: clean shielded judge, rebalance, false-negative cleaning,
+  first-search recall (the bigger lever), research papers first.
+- Kaggle (batch GPU only, never live serving) for GuruRank training;
+  Hugging Face for publishing the model card + weights.
+- Obscura headless browser for localhost click/screenshot proof
+  (mandatory proxy flags on this VM; paint quirks are tool limits,
+  pair screenshots with DOM checks). Real-phone proof still owed for
+  mic/voice sync, GuruRank RAM, reels smoothness.
+- OpenSEO https://github.com/every-app/open-seo — method only; its
+  data needs a paid DataForSEO key (free $1 trial credit exists, no
+  card; key via secure flow only). Lighthouse
+  https://github.com/GoogleChrome/lighthouse — PageSpeed API quota
+  can 429; never invent scores.
+- Free-API lists, searched before building anything new, key-free
+  only, tested live before claiming:
+  https://github.com/public-apis/public-apis (use first) and
+  https://github.com/cporter202/API-mega-list (mostly paid/sponsored
+  leads, never trust its ranking).
+
+### Voice (what we actually use — straight answer)
+- App: Microsoft Edge Neerja (`en-IN-NeerjaNeural`) only. Settled.
+- Shorts v2 sound: calm Indian teacher voice, speed 108, impact/pop/
+  whoosh, loudnorm about -14 LUFS. Do not experiment without his word.
+- Two-voice explainer male: library voice `avocado_v2:miles`
+  ("Miles soothing", chosen by Suyash from A-D Hinglish auditions,
+  speed 96, warm) — generated locally, legal, NOT a clone.
+- NOT OpenVoice: https://github.com/myshell-ai/OpenVoice has no Hindi
+  and its base fails on this VM's Python — wrong tool, not used.
+- Future ElevenLabs alternative: Chatterbox Multilingual
+  https://github.com/resemble-ai/chatterbox (MIT, Hindi, needs GPU
+  batch + a consented reference; only Suyash's own recorded voice).
+- Never clone a real person's voice without licence/consent, even if
+  it sounds AI. Close own/library voice instead.
+
+### Video / reels research + editing sources
+- last30days (topic research before every Short; Reddit/YouTube/
+  Instagram/X/web, ranked by real engagement; X needs a key, cookies
+  refused): https://github.com/mvanhorn/last30days-skill
+- yt-dlp + ffmpeg + PIL: own renderer (frames → 1080x1920 video),
+  transcripts/frames for studying Shorts shot-by-shot.
+  https://github.com/yt-dlp/yt-dlp · https://ffmpeg.org
+- Animation slash-command skills (MIT, cloned read-only, install
+  script NOT run — safety check failed, needs Suyash go):
+  https://github.com/artemnovitckii/claude-animation-skills
+  (stick-figure, zach what-if, breakdown, graph, map-route, line-art;
+  style menu only).
+- Higgsfield Creative Agency (PolyForm Noncommercial, not run, needs
+  paid credits): brief-approve-before-spend gate only.
+  https://github.com/Vibha-Ramprakash/Higgsfield-Creative-Agency-Skill
+- Remotion Cinematic (PolyForm Noncommercial, not run): tour/promo
+  arc only. https://github.com/Vibha-Ramprakash/remotion-cinematic-skill
+- Claude Video Effects (licence conflict, stricter non-commercial
+  wins, not run): effect-window-on-spoken-word idea, own code only.
+  https://github.com/Vibha-Ramprakash/claude-video-effects
+- Charles skills (MIT; video kits need Bun/Chrome/ffmpeg + paid key,
+  not run): measured frame spec + frame budget only.
+  https://github.com/LemonFace0309/charles-skills
+- YouTube-mastery guides (MIT, read-only, not run — they want OAuth/
+  paid keys and auto-publish): vyralcontent/content-skills (VVSA
+  gate, hook rules; ignore its hidden paid-tool pitch),
+  darkzOGx/youtube-automation-agent (outlier radar, 24h/7d loop),
+  rushindrasinha/youtube-shorts-pipeline (anti-hallucination gate,
+  burned captions + SRT).
+- Kling (free credits only, no payment authorised): cinematic scene
+  clips we then edit; cover its AI badge/watermark with our logo
+  chips; disclose AI use on upload.
+- vidIQ: channel/keyword research, titles carry "JEE Main 2027".
+
+## 4. How reels/videos are analysed (every reference Short)
+
+1. Download/study frame-by-frame (frames every ~2-4s + transcript):
+   hook frame 0, shot table, pacing, bait, CTA, sound, captions,
+   what to steal for JEE Guru, what to never copy (fake urgency,
+   guaranteed rank, one-night claims, addiction hooks, cloned voice).
+2. Write one analysis file per Short; merge only the unique best
+   parts into the one editing system; cut duplicates. Archive clones
+   stay read-only.
+3. Analyses already done and merged: DevMonk Brain Gym (30 Shorts
+   shot-by-shot: unfair-fight hook, wrong-way counter then trick,
+   STEP labels, hard word = easy meaning same shot), Kelah Kay /
+   Mr Know Everything (paradox frame 0, one world, numbered steps,
+   bars, twist, collaboration audience borrowing), Hareesh Katta
+   (fear hook, split proof, change ~2s, comment CTA), phonk design
+   (3 lanes dragging syllabus ball, psychology hit, own beat — a
+   famous track risks a claim), 9-laws Short, spacing Short
+   (gaps are the design), Tarko promo (bait-for-goodwill only),
+   Cloudflare bot Short (Turnstile chosen, bot page rejected),
+   QIS/Quizrr (board hero, voice leads pen, your-turn gates, stuck
+   detour returns to exact line; their voice is a human teacher).
+
+## 5. How a reel is built (the one recipe)
+
+1. Topic: last30days first — hottest real student pain. Bait
+   title/opening allowed (trending curiosity 3-4s) to bring the
+   unserious student in, then real topic, then JEE Guru free.
+   Inside claims proven from our PYQ bank (count/year/marks written
+   beside the script); no assumed numbers, no safe-score/percentile
+   claims, no rank promises. Mass-clear and slow: one idea at a
+   time, student can visualise; serious PYQ-level trap inside.
+2. Brief gate: 6-10 hooks (visual + spoken + on-screen), pick one,
+   storyboard beats. No build before the brief is sane; no paid
+   generation without Suyash approval.
+3. Build: PIL frames → ffmpeg 1080x1920 own renderer; predone CC0
+   assets; diagram drawn/animated, formula typeset with real
+   sub/superscript; captions = voice word-for-word, karaoke, safe
+   zone (text inset 60px, headline y240-660, subject y650-1270,
+   captions y1320-1500, nothing readable under platform chrome);
+   move every 2-3s, still at most 3s, one subject + one change per
+   frame; music 8-9 dB under voice, SFX at most 6/min; script read
+   aloud, stiff AI lines rewritten plain. Effects are named windows
+   1.5-4s on the exact spoken word, middle frame still-checked,
+   never covering diagram/formula.
+4. Sound: v2 sound unchanged, or two-voice (v2 female + Miles male).
+   English default; Hinglish hook only with English exam words.
+5. Quality gate (forced, max 5 efficient loops): maker watches the
+   FULL video, contact sheet eye-checked frame by frame → 3 fresh
+   aspirant judges (Class 12 Jan/boards, dropper, Class 11 scroller,
+   real JEE/Reddit context) score watch/save → make 3 versions →
+   test → rebuild → 3 NEW fresh judges verify. Low score = rebuild,
+   never show as done. Tour videos: mobile + desktop/tablet side by
+   side, border-light animation, whole app tapping, real screens
+   (no loading/error/overlap frames), same quality loops.
+6. Publish pack: logo thumbnail, no person, JEE MAIN 2027 pill;
+   title carries JEE Main 2027; description first 125 chars search
+   words + https://jeeguru.dpdns.org + one comment hook; related
+   Short linked; tour mentioned at end/pinned comment; not made for
+   kids, Education, English (India), comments on. Show Suyash the
+   file in chat BEFORE upload; upload only on his explicit word.
+7. Learn: log VVSA + retention cliff at 24h/7d; after 14 days double
+   the best hook style, drop the weakest. Daily Short system and
+   rulebook live with the YouTube work; this page is the repo copy.
+
+## 6. How content quality is proven (sheets / dummy loops)
+
+- Whole-notes rule: workers read the WHOLE notes page 1 to end plus
+  diagrams, never a headings list. Before any "missing pages" claim
+  prove PDF pages = page pictures = OCR text = index, per chapter.
+- Concept Sheets: whole notes + all chapter PYQs 2019-2026 with
+  solutions; core/formulas-with-conditions/patterns/traps/NCERT
+  HOTS inside/bonus last; map strip first, numbered ideas, recall
+  check before PYQs; honest page references; cross-subject PYQ links
+  are dropped by guard (Maths PYQs never on Physics sheets).
+- Dummy-student loops: fresh agent, Concept Sheets only (no training
+  knowledge, no internet), 30 PYQs per chapter (10 tough / 10 medium
+  / 10 low; JEE Advanced all papers + Main 2025-26), detailed
+  solutions written before seeing keys; coordinator reviews with
+  internet/internal knowledge; misses split sheet-gap vs broken
+  bank/figure vs slip; only proven sheet gaps are added, clean
+  chapters unchanged; retest the stuck set. Loops 1-15 done this way.
+- Sheet teacher: small round play button, Neerja teaches segment by
+  segment ("see here", "see the highlighted part", page/figure
+  references), caption bar = her exact words, red pointer sweeps the
+  spoken line and circles figures, locked to the voice clock.
+- Walk (QIS): board is hero, handwriting live, voice leads pen,
+  your-turn gates with maths-rendered options, stuck detour returns
+  to the exact line, Speak doubt + photo pin. Harness/test-page
+  screenshots are never product proof; dummy drive on localhost,
+  then production, is.
+
+## 7. Continuity checklist (token/model switch)
+
+- This repo + `docs/knowledge/` + `skills/website/` are the pack.
+  Local-only work (YouTube folder, research reports, renders) is
+  summarised here and in the knowledge pages; if a summary and a
+  local report disagree, re-read the report before acting.
+- Before building: read the knowledge page, state assumptions, pick
+  the simplest thing that solves it, touch only what the task needs,
+  verify with a test/screenshot/measurement (Karpathy rules).
+- Feature loop: study → read evidence yourself → build one layer →
+  host localhost → screenshot → refine → separate tester → defects
+  back to same builder → loop until clean → land → CI green →
+  production on Suyash's word → live dummy verification.
+- Update this page in the same change whenever a tool, link, voice,
+  reel rule, or setup step changes. That is how the pack stays true.
