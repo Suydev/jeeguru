@@ -212,6 +212,17 @@ class NormaliseWalkTests(unittest.TestCase):
             walk.normalise_walk(None, 'q', PASSAGES, DIAGRAMS, 'w')
 
 
+class GoodFixtureContractTests(unittest.TestCase):
+    def test_good_fixture_has_no_violations(self):
+        """The stubbed good walk every generation test relies on must
+        itself pass the guarantee checker; when a new rule lands,
+        this names the exact violation instead of every generation
+        test failing with the plain student message."""
+        w = walk.normalise_walk(_good(), 'q', PASSAGES, DIAGRAMS, 'wid')
+        self.assertEqual(walk._violations(w, 'ans'), [],
+                         walk._violations(w, 'ans'))
+
+
 class LoadsTests(unittest.TestCase):
     def test_fenced_and_prose_wrapped_json(self):
         self.assertEqual(walk._loads(FENCE + 'json\n{"a": 1}\n' + FENCE), {'a': 1})
