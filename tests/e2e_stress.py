@@ -175,6 +175,43 @@ def build_synthetic(data_dir: Path):
         con.execute("INSERT INTO done(file,page) VALUES(?,?)", (f, 2))
         con.execute("INSERT INTO chunks(text,topic,subject,file,page) VALUES(?,?,?,?,?)",
                     (text, topic, "mixed", f, 2))
+    # Structured PYQ bank tables: /api/pyq searches these, never the
+    # notes chunks, so the synthetic index carries one bank question.
+    con.executescript("""
+    CREATE TABLE questions(
+        qid TEXT PRIMARY KEY, exam TEXT, year INTEGER, paper_key TEXT,
+        paper_title TEXT, shift TEXT, subject TEXT, chapter TEXT,
+        topic TEXT, unit TEXT, type TEXT, difficulty TEXT, marks REAL,
+        neg_marks REAL, stem_html TEXT, stem_text TEXT,
+        options_json TEXT NOT NULL, correct_json TEXT NOT NULL,
+        answer_text TEXT, answer_spec_json TEXT NOT NULL,
+        solution_html TEXT, solution_text TEXT, source_url TEXT,
+        has_image INTEGER NOT NULL DEFAULT 0,
+        lint_flags TEXT NOT NULL DEFAULT '[]',
+        answer_source TEXT NOT NULL DEFAULT 'studio', source_exam TEXT,
+        date TEXT, session INTEGER, paper INTEGER, number INTEGER,
+        chapter_id TEXT, topic_id TEXT,
+        image_refs TEXT NOT NULL DEFAULT '[]',
+        gap_flags TEXT NOT NULL DEFAULT '[]');
+    CREATE VIRTUAL TABLE questions_fts USING fts5(
+        stem_text, solution_text, subject, chapter, topic,
+        content='', tokenize='unicode61');
+    """)
+    stem = "A solid cylinder rolling down an inclined plane"
+    cur = con.execute(
+        "INSERT INTO questions(qid,exam,year,paper_key,subject,chapter,"
+        "topic,type,stem_html,stem_text,options_json,correct_json,"
+        "answer_spec_json,solution_html,solution_text)"
+        " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        ("synthetic-2024-1", "advanced", 2024, "2024-p1", "physics",
+         "rotational-motion", "rolling", "mcq", stem, stem,
+         '["1", "2"]', '["1"]', "{}", "rolling solution",
+         "rolling cylinder solution"))
+    con.execute(
+        "INSERT INTO questions_fts(rowid,stem_text,solution_text,"
+        "subject,chapter,topic) VALUES(?,?,?,?,?,?)",
+        (cur.lastrowid, stem, "rolling cylinder solution", "physics",
+         "rotational-motion", "rolling"))
     con.commit()
     con.close()
 
