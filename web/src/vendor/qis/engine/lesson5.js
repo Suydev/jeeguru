@@ -14415,7 +14415,11 @@ export default function (rt) {
       var on = this.helpHere() || !!this._intro,
         bt = this.$('.l5-raise'),
         wait = on && !this._intro && !this.helpDone();
-      bt.hidden = !on;
+      // Slice 1 dock (2026-12-11): the ? stuck button is a permanent dock
+      // control, so it is never hidden — dimmed by css while no help is
+      // ready (l5-wait / disabled), and its menu still offers this step
+      // again or one step back. `on` still drives the menu closing below.
+      bt.hidden = false;
       bt.classList.toggle('l5-wait', wait);
       bt.setAttribute('aria-hidden', wait ? 'true' : 'false');
       if (!on) this.closeMenu && this.$('.l5-menu') && !this.$('.l5-menu').hidden && this.closeMenu();

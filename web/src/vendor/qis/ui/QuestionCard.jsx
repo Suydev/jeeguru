@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { useStore } from './store';
 
 // The question beside the board. Its text and options are the question's own HTML. The engine owns the section's `fold` class and
@@ -5,10 +6,28 @@ import { useStore } from './store';
 // store: { seq, folded, answered, text, numeric, mineText, mineRight, correct, opts: [{ key, html, mine, right }] }
 const QuestionCard = ({ store, player, engine }) => {
   const q = useStore(store);
+  // Slice 1 sheet gesture (phone): tap the 64px peek strip, or drag it
+  // up/down, to open/close the question sheet. This rides the engine's
+  // own fold switch (player.qToggle), so reading highlights, the
+  // student's opened-it-stays-open rule and refold all keep working.
+  const dragY = useRef(null);
+  const sheetProps = {
+    onClick: (e) => {
+      if (q.folded && !e.target.closest('button')) player.qToggle();
+    },
+    onPointerDown: (e) => { dragY.current = e.clientY; },
+    onPointerUp: (e) => {
+      if (dragY.current == null) return;
+      const dy = e.clientY - dragY.current;
+      dragY.current = null;
+      if (q.folded && dy < -24) player.qToggle();
+      else if (!q.folded && dy > 48 && e.target.closest('.l5-q-top')) player.qToggle();
+    },
+  };
   const p = (key) => engine.t('player', key);
   const correct = engine.t('card', 'correct');
   return (
-    <section className="l5-q">
+    <section className="l5-q" {...sheetProps}>
       {q.seq > 0 && (
         <>
           <div key={`${q.seq}-top`} className="l5-q-top">

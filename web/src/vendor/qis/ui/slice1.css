@@ -1,0 +1,541 @@
+/* Slice 1 — player feel (2026-12-11, Suyash): shell, question strip/sheet,
+   dock, stages. Layered OVER the player's own styles (engine/styles.js):
+   every rule is scoped .qis-frame .l5 so it wins on specificity, and the
+   whole slice can be reviewed or removed as one file. Glass is for
+   navigation only (header, dock, sheet handle); content stays solid.
+   Motion 150ms; reduced-motion honoured at the end. */
+
+/* ---------- shell: desktop / tablet rail ---------- */
+.qis-frame .l5 {
+  gap: 12px;
+  padding: 12px;
+  border-radius: 20px;
+}
+@container qis-vp (min-width: 1024px) {
+  .qis-frame .l5-modal .l5:not([data-layout="phone"]) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+@container qis-vp (min-width: 641px) and (max-width: 1023px) {
+  .qis-frame .l5-modal .l5:not([data-layout="phone"]) {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+.qis-frame .l5-side {
+  gap: 12px;
+  padding-right: 2px;
+}
+.qis-frame .l5-q,
+.qis-frame .l5-paths {
+  border-radius: 16px;
+}
+.qis-frame .l5-stage {
+  border-radius: 16px;
+}
+
+/* header + dock: liquid glass navigation surfaces */
+.qis-frame .l5-modal .l5-head {
+  min-height: 48px;
+}
+.qis-frame .l5-modal .l5-foot {
+  border-radius: 20px;
+  padding: 8px 10px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--q3-surface-default) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, var(--q3-neutral-default) 18%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--q3-neutral-default) 14%, transparent),
+    0 14px 34px -18px rgba(0, 0, 0, 0.5);
+}
+.qis-frame .l5-x {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+}
+
+/* no clock, no Step x of y (stages replace them, layer 4) */
+.qis-frame .l5-time {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qis-frame .l5 *,
+  .qis-frame .l5 *::before,
+  .qis-frame .l5 *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- shell: phone — board fills, question strip under it ---------- */
+.qis-frame .l5-modal .l5[data-layout="phone"] {
+  height: 100%;
+  min-height: 0;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "head" "stage" "q" "foot";
+  align-content: stretch;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-stage {
+  aspect-ratio: auto;
+  height: auto;
+  min-height: 0;
+  border-radius: 16px;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-paths {
+  display: none; /* stuck help lives behind the ? dock button on phone */
+}
+
+/* ---------- layer 2: question card (rail) + strip/sheet (phone) ---------- */
+.qis-frame .l5-q {
+  background: var(--q3-surface-dim);
+  border: 1px solid var(--q3-stroke-light);
+  padding: 14px 16px;
+}
+.qis-frame .l5-q-opts li {
+  min-height: 48px;
+  align-items: center;
+  border-radius: 12px;
+}
+.qis-frame .l5-q-tog {
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}
+/* phone sheet: folded = 64px peek strip, open = reading sheet */
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-q {
+  border-radius: 20px 20px 16px 16px;
+  padding: 10px 14px 12px;
+  max-height: 52dvh;
+  overflow-y: auto;
+  transition: max-height 150ms ease;
+  touch-action: pan-y;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-q::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 8px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--q3-neutral-default) 35%, transparent);
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold {
+  height: 64px;
+  max-height: 64px;
+  overflow: hidden;
+  cursor: pointer;
+  padding-top: 6px;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold::before {
+  margin-bottom: 4px;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold .l5-q-top {
+  margin-bottom: 0;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold .l5-q-main {
+  max-height: 22px;
+  overflow: hidden;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold .l5-q-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold .l5-q-opts {
+  display: none;
+}
+
+/* ---------- layer 3: dock + header secondary cluster ---------- */
+.qis-frame .l5-modal .l5-dock {
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  min-height: 72px;
+}
+.qis-frame .l5-modal .l5-dock .l5-play {
+  order: 0;
+  flex: none;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.qis-frame .l5-modal .l5-dock-btn {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--q3-stroke-normal);
+  background: color-mix(in srgb, var(--q3-surface-default) 55%, transparent);
+  color: var(--q3-neutral-default);
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.qis-frame .l5-modal .l5-dock-btn:hover {
+  background: var(--q3-surface-dimmer);
+}
+.qis-frame .l5-modal .l5-dock-btn:active {
+  transform: scale(0.96);
+}
+.qis-frame .l5-modal .l5-dock-speak {
+  flex: 1 1 auto;
+  max-width: 240px;
+  margin-inline: auto;
+  height: 56px;
+  border: 0;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font: 650 16px "QIS Inter", sans-serif;
+  background: var(--q3-accent-normal);
+  color: var(--on-accent, #fff);
+  cursor: pointer;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--q3-accent-normal) 70%, transparent);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+.qis-frame .l5-modal .l5-dock-speak:hover {
+  filter: brightness(1.06);
+}
+.qis-frame .l5-modal .l5-dock-speak:active {
+  transform: scale(0.98);
+}
+/* ? stuck: the player's own raise-hand button, as a 48px gold ? circle */
+.qis-frame .l5-modal .l5-dock .l5-raise {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 9999px;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--l5-help, #e8b34b) 65%, transparent);
+  background: color-mix(in srgb, var(--l5-help, #e8b34b) 16%, transparent);
+  color: var(--l5-help, #e8b34b);
+  font: 800 20px "QIS Inter", sans-serif;
+}
+.qis-frame .l5-modal .l5-dock .l5-raise::after {
+  content: "?";
+}
+.qis-frame .l5-modal .l5-dock .l5-raise b,
+.qis-frame .l5-modal .l5-dock .l5-raise span {
+  display: none;
+}
+.qis-frame .l5-modal .l5-dock .l5-raise:disabled {
+  opacity: 0.45;
+}
+.qis-frame .l5-modal .l5-dock .l5-raise.l5-wait {
+  display: inline-flex;
+  visibility: hidden;
+}
+/* Question is phone-only: the rail already shows it on bigger screens */
+@container qis-vp (min-width: 641px) {
+  .qis-frame .l5-modal .l5-dock-question {
+    display: none;
+  }
+}
+.qis-frame .l5-modal .l5-dock-note {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(92%, 420px);
+  padding: 10px 14px;
+  border-radius: 14px;
+  font: 500 13.5px/1.45 "QIS Inter", sans-serif;
+  text-align: center;
+  color: var(--q3-neutral-default);
+  background: color-mix(in srgb, var(--q3-surface-default) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, var(--q3-neutral-default) 18%, transparent);
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.55);
+  z-index: 6;
+}
+/* captions float above the dock instead of squeezing it */
+.qis-frame .l5-modal .l5-dock .l5-cap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(100% + 8px);
+  pointer-events: none;
+}
+/* header secondary cluster */
+.qis-frame .l5-hd-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.qis-frame .l5-modal .l5-head .l5-langs {
+  height: 36px;
+}
+.qis-frame .l5-modal .l5-head .l5-restart {
+  height: 36px;
+  margin-left: 0;
+}
+.qis-frame .l5-modal .l5-head .l5-restart::before {
+  display: none;
+}
+.qis-frame .l5-modal .l5-head .l5-ctls {
+  margin-left: 0;
+}
+.qis-frame .l5-modal .l5-head .l5-set .l5-dd-menu {
+  top: calc(100% + 8px);
+  bottom: auto;
+  transform-origin: top right;
+}
+.qis-frame .l5-modal .l5-head .l5-set-btn,
+.qis-frame .l5-modal .l5-head .l5-full,
+.qis-frame .l5-modal .l5-head .l5-flag {
+  width: 44px;
+  height: 44px;
+}
+/* phone header: icon-only restart, short language names, title truncates */
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-head .l5-restart {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-head .l5-restart span {
+  display: none;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-head .l5-langs button[data-short]:not([data-short=""]) {
+  font-size: 0;
+  padding: 0 8px;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-head .l5-langs button[data-short]:not([data-short=""])::before {
+  content: attr(data-short);
+  font-size: 12px;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-dock .l5-play {
+  width: 48px;
+  padding: 0;
+  font-size: 0;
+  gap: 0;
+}
+
+/* dock ? is always present (dimmed until help is ready, never missing) */
+.qis-frame .l5-modal .l5-dock .l5-raise[hidden] {
+  display: inline-flex !important;
+  opacity: 0.45;
+}
+.qis-frame .l5-modal .l5-dock .l5-raise.l5-wait {
+  visibility: visible;
+  opacity: 0.45;
+}
+/* phone header: logo only on the left, controls own the row */
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-head {
+  flex-wrap: nowrap;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-who {
+  display: none;
+}
+.qis-frame .l5-modal .l5[data-layout="phone"] .l5-hd-end {
+  margin-left: auto;
+}
+.qis-frame .l5-modal .l5-head .l5-langs {
+  background: var(--q3-surface-dim);
+  border: 1px solid var(--q3-stroke-light);
+  border-radius: 9999px;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+}
+.qis-frame .l5-modal .l5-head .l5-langs button {
+  height: 30px;
+  border-radius: 9999px;
+}
+
+/* Colour bridge: the player speaks Quizrr tokens (--q3-*) that this app
+   never defined, so its accent surfaces rendered transparent. Map them
+   onto JEE Guru's own ladder; every theme family follows automatically. */
+.qis-frame {
+  --q3-surface-default: var(--bg-1);
+  --q3-surface-dim: var(--bg-2);
+  --q3-surface-dimmer: var(--bg-3);
+  --q3-stroke-light: var(--border);
+  --q3-stroke-normal: var(--border-strong);
+  --q3-neutral-default: var(--text-1);
+  --q3-neutral-light: var(--text-2);
+  --q3-neutral-default_inverted: var(--on-highlight);
+  --q3-accent-normal: var(--highlight);
+  --q3-accent-light: color-mix(in srgb, var(--highlight) 20%, transparent);
+  --q3-orange-normal: #e8b34b;
+  --q3-orange-light: color-mix(in srgb, #e8b34b 18%, transparent);
+}
+/* Speak is the one filled accent in the dock; Pause stays glass */
+.qis-frame .l5-modal .l5-dock .l5-play {
+  background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+  color: var(--text-1);
+  border: 1px solid var(--border-strong);
+}
+.qis-frame .l5-modal .l5-dock-speak {
+  background: var(--highlight);
+  color: var(--on-highlight);
+}
+.qis-frame .l5-modal .l5-dock-btn {
+  background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+.qis-frame .l5-modal .l5-dock .l5-raise {
+  align-items: center;
+  line-height: 1;
+}
+
+/* dock/header stay readable while the question is in focus */
+.qis-frame .l5-modal .l5[data-focus] .l5-head,
+.qis-frame .l5-modal .l5[data-focus] .l5-foot {
+  opacity: 1;
+}
+.qis-frame .l5-modal .l5-dock .l5-raise {
+  display: grid;
+  place-items: center;
+}
+@container qis-vp (min-width: 641px) {
+  .qis-frame .l5-modal .l5-dock-speak {
+    flex: 0 1 260px;
+    margin-inline: 0;
+  }
+  .qis-frame .l5-modal .l5-dock-photo {
+    margin-left: auto;
+  }
+  .qis-frame .l5-modal .l5-dock .l5-raise {
+    margin-right: auto;
+  }
+}
+
+/* ---------- layer 4: stages strip ---------- */
+.qis-frame .l5-modal .l5-stages {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg-1) 62%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, var(--text-1) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
+  font: 600 11.5px "QIS Inter", sans-serif;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.qis-frame .l5-modal .l5-stages span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.55;
+}
+.qis-frame .l5-modal .l5-stages i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+.qis-frame .l5-modal .l5-stages span.past {
+  opacity: 0.85;
+}
+.qis-frame .l5-modal .l5-stages span.past i {
+  background: currentColor;
+}
+.qis-frame .l5-modal .l5-stages span.on {
+  opacity: 1;
+  color: var(--highlight);
+}
+.qis-frame .l5-modal .l5-stages span.on i {
+  background: var(--highlight);
+  border-color: var(--highlight);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--highlight) 25%, transparent);
+}
+.qis-frame .l5-modal .l5-dock .l5-raise::after {
+  position: static;
+  color: var(--l5-help, #e8b34b);
+  line-height: 1;
+}
+
+/* Tablet/desktop rail even when the engine calls it the phone column
+   (portrait tablet): container width decides, per spec 300/360px rail. */
+@container qis-vp (min-width: 641px) {
+  .qis-frame .l5-modal .l5[data-layout="phone"] {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "head head" "stage side" "foot side";
+    padding: 12px;
+  }
+  .qis-frame .l5-modal .l5[data-layout="phone"] .l5-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .qis-frame .l5-modal .l5[data-layout="phone"] .l5-q {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    cursor: default;
+  }
+  .qis-frame .l5-modal .l5[data-layout="phone"] .l5-q::before {
+    display: none;
+  }
+  .qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold .l5-q-main {
+    max-height: none;
+  }
+  .qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold .l5-q-text {
+    white-space: normal;
+    font-size: inherit;
+  }
+  .qis-frame .l5-modal .l5[data-layout="phone"] .l5-q.fold .l5-q-opts {
+    display: flex;
+  }
+  .qis-frame .l5-modal .l5[data-layout="phone"] .l5-paths {
+    display: block;
+  }
+  .qis-frame .l5-modal .l5[data-layout="phone"] .l5-who {
+    display: block;
+  }
+}
+@container qis-vp (min-width: 1024px) {
+  .qis-frame .l5-modal .l5[data-layout="phone"] {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+.qis-frame .l5-modal .l5-head {
+  position: relative;
+  z-index: 30;
+}
+.qis-frame .l5-modal .l5-head .l5-set .l5-dd-menu {
+  z-index: 40;
+}
+.qis-frame .l5-modal .l5-head .l5-set .l5-dd-menu {
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--overlay-shadow);
+}
+.qis-frame .l5-modal .l5[data-focus] .l5-head > *,
+.qis-frame .l5-modal .l5[data-focus] .l5-foot > * {
+  opacity: 1;
+}

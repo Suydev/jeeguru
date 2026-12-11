@@ -165,6 +165,13 @@ export function QisPlayerMount({
         const next = message.request ?? message.on ?? false
         fullRef.current = next
         setFullscreen(next)
+        // The player decides phone-vs-laptop layout from the frame's size
+        // when it is built (inline, short) and re-asks only on a window
+        // resize or its gs-layout event. Going full screen changes the
+        // frame without either, so a desktop walk could stay in the phone
+        // column. Ask again once the new size has painted.
+        requestAnimationFrame(() => window.dispatchEvent(new Event('gs-layout')))
+        window.setTimeout(() => window.dispatchEvent(new Event('gs-layout')), 400)
         channel.port1.postMessage({ qis: 1, type: 'fullscreenState', on: next, supported: true })
         if (!next && message.request === false) backRef.current?.()
       }

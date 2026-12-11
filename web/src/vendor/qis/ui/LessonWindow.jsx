@@ -2,9 +2,10 @@ import { memo } from 'react';
 import Captions from './Captions';
 import { FullButton, TurnHint } from './Bits';
 import CheckIn from './CheckIn';
+import { DockNote, PhotoButton, QuestionButton, SpeakButton } from './Dock';
 import Coach from './Coach';
 import Detour, { HelpChip } from './Detour';
-import { HeadState, HeadTitle, Progress } from './Header';
+import { HeadState, HeadTitle, Stages } from './Header';
 import HelpList from './HelpList';
 import Icon from './Icon';
 import LineMenu from './LineMenu';
@@ -16,7 +17,8 @@ import SettingsMenu from './SettingsMenu';
 import { Status, Toast } from './Status';
 import Spots from './Spots';
 import Tray from './Tray';
-import { StepsBar, StepsTime } from './StepsBar';
+import { StepsBar } from './StepsBar';
+import './slice1.css';
 
 // The lesson window inside .l5-modal. Was engine/lesson5.js P.build's second template. Same markup and classes as before (css/lesson5.css,
 // the engine and the tools read them).
@@ -51,7 +53,54 @@ const LessonWindow = memo(({ engine, player, stores }) => {
         </div>
         <RouteTabs store={stores.routes} />
         <div className="l5-hd-end">
-          <Progress store={stores.head} />
+          {/* Slice 1: language, start over, feedback, settings and full
+              screen live in the header so the bottom dock holds exactly
+              Pause, photo, Speak, ? stuck, Question. Same buttons, same
+              classes the engine drives — only their home moved. */}
+          <div className="l5-langs" role="group" aria-label={p('language')}>
+            {engine.langs.map((l) => (
+              <button
+                key={l.code}
+                type="button"
+                data-lang={l.code}
+                aria-pressed={l.on}
+                className={l.on ? 'on' : undefined}
+                data-short={l.short}
+                onClick={() => player.switchLang(l.code)}
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
+          <button
+            className="l5-restart"
+            type="button"
+            title={p('restart')}
+            aria-label={p('restart')}
+            onClick={() => player.replay()}
+          >
+            {icon('restart', 15)}
+            <span>{p('restart')}</span>
+          </button>
+          <div className="l5-ctls">
+            <button
+              className="l5-flag"
+              type="button"
+              hidden
+              title={t('feedback', 'momentTip')}
+              aria-label={t('feedback', 'momentEntry')}
+              onClick={() => player.flagAt(null, false)}
+            >
+              {icon('momentFlag', 17)}
+              <span className="l5-flag-l">{t('feedback', 'momentShort')}</span>
+              <i className="l5-flag-dot" aria-hidden="true" />
+              <span className="l5-flag-tip" aria-hidden="true">
+                {t('feedback', 'momentNudge')}
+              </span>
+            </button>
+            <SettingsMenu store={stores.settings} player={player} engine={engine} />
+            <FullButton store={stores.full} player={player} />
+          </div>
           <button
             className="l5-x"
             title={p('closeTitle')}
@@ -63,6 +112,7 @@ const LessonWindow = memo(({ engine, player, stores }) => {
         </div>
       </header>
       <div className="l5-stage">
+        <Stages head={stores.head} steps={stores.steps} tray={stores.tray} ci={stores.ci} />
         <svg className="l5-board" xmlns="http://www.w3.org/2000/svg" />
         <button className="l5-follow" hidden onClick={() => player.followTeacher()}>
           {icon('follow', 14)}
@@ -107,72 +157,32 @@ const LessonWindow = memo(({ engine, player, stores }) => {
           <HelpList store={stores.paths} engine={engine} />
         </section>
       </aside>
-      {/* The bar (owner, 2026-11-12): what the student sets, left to right (language, start over, "Didn't get it?"), then speed, and
-          Play/Pause on the right, where the thumb is. The caption strip is still computed (P.caption) and shown with ?captions=1. */}
-      <footer className="l5-foot" role="group" aria-label={p('barLabel')}>
-        {/* the steps bar (S23): over the gap above the strip, never in the row, so neither the board nor the row changes size */}
+      {/* Slice 1 dock (2026-12-11): exactly Pause | photo | big Speak |
+          ? stuck | Question (phone). Pause is the player's own play/pause,
+          ? is its own raise-hand stuck menu, Question rides its fold
+          switch; photo/Speak are honest until the live teacher slices.
+          The steps seek rail stays above the dock; captions float above. */}
+      <footer className="l5-foot l5-dock" role="group" aria-label={p('barLabel')}>
         <StepsBar store={stores.steps} player={player} engine={engine} />
-        <div className="l5-langs" role="group" aria-label={p('language')}>
-          {engine.langs.map((l) => (
-            <button
-              key={l.code}
-              type="button"
-              data-lang={l.code}
-              aria-pressed={l.on}
-              className={l.on ? 'on' : undefined}
-              data-short={l.short}
-              onClick={() => player.switchLang(l.code)}
-            >
-              {l.label}
-            </button>
-          ))}
+        <DockNote />
+        <div className="l5-cap">
+          <Captions store={stores.say} />
         </div>
-        <button
-          className="l5-restart"
-          type="button"
-          title={p('restart')}
-          aria-label={p('restart')}
-          onClick={() => player.replay()}
-        >
-          {icon('restart', 15)}
-          <span>{p('restart')}</span>
-        </button>
+        <PlayButton store={stores.play} player={player} engine={engine} />
+        <PhotoButton />
+        <SpeakButton />
         <button
           ref={startDisabled}
           className="l5-raise"
           type="button"
           title={p('raiseTitle')}
+          aria-label={p('raise')}
           onClick={() => player.raiseHand()}
         >
           <b>{icon('hand', 15)}</b>
           <span>{p('raise')}</span>
         </button>
-        <div className="l5-cap">
-          <Captions store={stores.say} />
-        </div>
-        <StepsTime store={stores.steps} />
-        <div className="l5-ctls">
-          {/* "Feedback on this step" (ADR 0077): a quiet icon in the bar's own room, never shown by itself (P.flagOn) */}
-          <button
-            className="l5-flag"
-            type="button"
-            hidden
-            title={t('feedback', 'momentTip')}
-            aria-label={t('feedback', 'momentEntry')}
-            onClick={() => player.flagAt(null, false)}
-          >
-            {icon('momentFlag', 17)}
-            <span className="l5-flag-l">{t('feedback', 'momentShort')}</span>
-            <i className="l5-flag-dot" aria-hidden="true" />
-            <span className="l5-flag-tip" aria-hidden="true">
-              {t('feedback', 'momentNudge')}
-            </span>
-          </button>
-          <SettingsMenu store={stores.settings} player={player} engine={engine} />
-          {/* a phone's full screen: the last of the controls, beside Play, as a video player has it (ADR 0077) */}
-          <FullButton store={stores.full} player={player} />
-        </div>
-        <PlayButton store={stores.play} player={player} engine={engine} />
+        <QuestionButton player={player} />
       </footer>
       <TurnHint store={stores.turn} player={player} engine={engine} />
     </div>
