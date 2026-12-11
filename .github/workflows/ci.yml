@@ -68,7 +68,13 @@ jobs:
         run: python -m compileall -q jeeguru
 
       - name: Run retrieval smoke test
-        run: python tests/test_synthetic.py
+        run: |
+          python tests/test_synthetic.py 2>&1 | tee /tmp/backend-tests.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$code"
 
       - name: Run Interactive Solution walk tests
         # Surface failing test names as annotations so a red run is
@@ -82,19 +88,49 @@ jobs:
           exit "$code"
 
       - name: Run advanced retrieval tests
-        run: python -m unittest discover -s tests -p "test_advanced_retrieve.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_advanced_retrieve.py" -v 2>&1 | tee /tmp/backend-tests.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$code"
 
       - name: Run answer pipeline tests
-        run: python -m unittest discover -s tests -p "test_answer_pipeline.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_answer_pipeline.py" -v 2>&1 | tee /tmp/backend-tests.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$code"
 
       - name: Run MCP answer tests
-        run: python -m unittest discover -s tests -p "test_mcp_answer.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_mcp_answer.py" -v 2>&1 | tee /tmp/backend-tests.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$code"
 
       - name: Run HTTP route tests
-        run: python tests/test_webapp_routes.py
+        run: |
+          python tests/test_webapp_routes.py 2>&1 | tee /tmp/backend-tests.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$code"
 
       - name: Run HTTP stress test
-        run: python tests/e2e_stress.py 1
+        run: |
+          python tests/e2e_stress.py 1 2>&1 | tee /tmp/backend-tests.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$code"
 
   legacy-frontend:
     name: Legacy frontend transport
