@@ -223,6 +223,21 @@ class GoodFixtureContractTests(unittest.TestCase):
                          walk._violations(w, 'ans'))
 
 
+    def test_chunked_merge_of_good_fixture_has_no_violations(self):
+        """Generation tries the chunked strategy first, so a stub that
+        answers every call with the good walk produces a merged
+        part1+part2 walk; that merged shape must pass too."""
+        part1, part2 = _good(), _good()
+        merged = dict(part2)
+        merged['opening'] = part1.get('opening')
+        merged['reading'] = part1.get('reading')
+        merged['concepts'] = (part1.get('concepts') or []) + (part2.get('concepts') or [])
+        merged['steps'] = (part1.get('steps') or []) + (part2.get('steps') or [])
+        w = walk.normalise_walk(merged, 'q', PASSAGES, DIAGRAMS, 'wid')
+        self.assertEqual(walk._violations(w, 'ans'), [],
+                         walk._violations(w, 'ans'))
+
+
 class LoadsTests(unittest.TestCase):
     def test_fenced_and_prose_wrapped_json(self):
         self.assertEqual(walk._loads(FENCE + 'json\n{"a": 1}\n' + FENCE), {'a': 1})
