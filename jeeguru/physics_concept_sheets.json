@@ -295,7 +295,8 @@
    "Low $f$: series LCR looks capacitive; high $f$: inductive; $f\\to0$ current $\\to0$ if C present.",
    "Transformer works on AC only; step-up voltage = step-down current.",
    "Hot-wire meters read rms; moving-coil reads average (zero for pure AC).",
-   "LC energy swaps, total fixed: $q_0^2/2C=\\tfrac12Li_0^2$."
+   "LC energy swaps, total fixed: $q_0^2/2C=\\tfrac12Li_0^2$.",
+   "Inductor energy with AC: instantaneous ½Li^2, maximum ½LI0^2=LI_rms^2, average ½LI_rms^2 — check whether the question's stored energy means maximum or average before using I_rms."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -313,7 +314,8 @@
    "Parallel resonance: $X_L=X_C$, branch currents cancel, line current minimum (rejector circuit), impedance maximum — opposite of series resonance; notes sketch it (p.35) but PYQs test the contrast.",
    "Square/triangular wave rms is not peak$/\\sqrt2$: square wave $i_{rms}=i_0$, triangular $i_0/\\sqrt3$; always mean-square the actual waveform.",
    "Series LCR with source frequency swept: current peak at $f_0$, capacitor voltage peaks slightly below $f_0$ and inductor voltage slightly above (high-Q limit all coincide).",
-   "Wattless component of current is $I_{rms}\\sin\\phi$, active component $I_{rms}\\cos\\phi$; only the active part delivers power."
+   "Wattless component of current is $I_{rms}\\sin\\phi$, active component $I_{rms}\\cos\\phi$; only the active part delivers power.",
+   "Bonus — RC transient (partner of LR): charging q=CV(1-e^{-t/RC}), discharging q=q0e^{-t/RC}, time constant τ=RC; source work CV^2 on full charging, half stored (½CV^2), half heat."
   ],
   "pyqEvidence": {
    "asked2019_2026": 146,
@@ -984,7 +986,8 @@
    "Capacitor with dielectric liquid rising between vertical plates (Advanced PYQs): treat liquid-filled and air parts as parallel capacitors with height-dependent areas; equilibrium when electric pull balances liquid weight.",
    "Error propagation in series capacitors (Advanced): relative errors add weighted by voltage shares — differentiate $1/C_{eq}$ rather than guessing.",
    "Force on dielectric slab partly inserted: $F=\\tfrac12V^2\\,dC/dx$ at fixed $V$ (battery pays double, half becomes mechanical work, half extra stored energy).",
-   "Guard against image-only network PYQs: redraw nodes on paper; most errors are topology errors, not formula errors."
+   "Guard against image-only network PYQs: redraw nodes on paper; most errors are topology errors, not formula errors.",
+   "Liquid flowing between two chambers through a small hole (Advanced 2026): efflux speed v=√(2gΔh) for height difference Δh; with chamber base area S each and hole area a, d(Δh)/dt=−(2a/S)√(2gΔh), so √(Δh) falls linearly in time. Capacitance at each instant: each chamber is air/liquid layers in series, C=ε0S/((H−h)+h/K), chambers in parallel — add them."
   ],
   "pyqEvidence": {
    "asked2019_2026": 138,
@@ -3026,7 +3029,8 @@
    "Ammeter low shunt parallel, in series in circuit; voltmeter high resistance series, in parallel. Ideal: 0 and $\\infty$.",
    "Potentiometer at balance draws no current — that is why it measures emf, voltmeter measures terminal voltage.",
    "RC: $\\tau=RC$, 63% charged in one $\\tau$; charging heat $\\tfrac12CV^2$ whatever $R$ is.",
-   "Colour code tolerance: gold 5%, silver 10%, none 20%; multiplier is power of ten, not digit value."
+   "Colour code tolerance: gold 5%, silver 10%, none 20%; multiplier is power of ten, not digit value.",
+   "Absolute potential (voltage at a point) is not measurable — only potential difference between two points is; displacement current, though not charge flow, has a real magnetic effect and is measurable in that sense."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -4072,7 +4076,9 @@
    "Multi-pole generator frequency $f=N_{poles}\\times n_{rot}/2$; armature often stationary, poles rotate in large generators.",
    "Charged non-conducting ring/rod in changing B: induced E gives torque $\\tau=\\int r\\,dq\\,E$; angular impulse from total flux change when field is switched off.",
    "Flux conservation $\\Phi_{ext}+LI=$ const for a zero-resistance loop with no applied emf — basis of persistent currents.",
-   "Earth-field motional emf in aircraft wings/train axles: $Blv$ with vertical component of Earth's B; small but measurable."
+   "Earth-field motional emf in aircraft wings/train axles: $Blv$ with vertical component of Earth's B; small but measurable.",
+   "Bonus (PYQ): field on the axis of a circular loop radius R at distance z from centre is B(z)=μ0IR²/[2(R²+z²)^(3/2)] along the centre-field direction; a small coil there has flux linkage = (turns)×B×A_small×cos(angle between B and coil normal), and M = flux linkage/I by reciprocity — e.g. z=√3R gives B=μ0I/(16R).",
+   "Bonus (PYQ): field at the centre of a square loop of side L carrying current I is B=2√2μ0I/(πL) perpendicular to its plane; a small coplanar loop of area A at the centre has mutual inductance M=B·A/I by reciprocity — e.g. circular loop radius R inside square side L (L≫R) gives M=2√2μ0R²/L."
   ],
   "pyqEvidence": {
    "asked2019_2026": 112,
@@ -6788,7 +6794,8 @@
    "Lift reading depends on acceleration, not velocity: moving up at constant speed reads true weight.",
    "Pseudo force $-m\\vec a_{frame}$ has no reaction and acts on every body in that frame.",
    "Two-block check is mandatory: assume together, verify needed friction $\\le\\mu_sN$, else redo separate.",
-   "Notes gap: impulse-momentum theorem, rolling friction and banking are not covered here; $\\vec F=d\\vec p/dt$ (p.4-5) is the bridge to impulse $J=\\Delta p$."
+   "Notes gap: impulse-momentum theorem, rolling friction and banking are not covered here; $\\vec F=d\\vec p/dt$ (p.4-5) is the bridge to impulse $J=\\Delta p$.",
+   "Circular/pendulum motion: radial component of F=ma toward centre is mV^2/L, tangential component is mg sinθ for a pendulum at angle θ; tension satisfies T-mg cosθ=mV^2/L, not T=mg cosθ unless V=0."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -6806,7 +6813,9 @@
    "Rocket/variable mass: $m\\,dv/dt=-v_{rel}\\,dm/dt$ (plus external forces); thrust depends on exhaust speed and mass ejection rate.",
    "Rolling without slipping needs static friction at contact; direction depends on driving torque vs translation — not always backward.",
    "Banked road: $\\tan\\theta=v^2/(rg)$ frictionless ideal speed; friction extends safe range both above and below it.",
-   "Centre-of-mass law $\\vec F_{ext}=M\\vec a_{cm}$: internal tensions/frictions cancel for system acceleration, but not for individual bodies."
+   "Centre-of-mass law $\\vec F_{ext}=M\\vec a_{cm}$: internal tensions/frictions cancel for system acceleration, but not for individual bodies.",
+   "Torque equilibrium for extended bodies: static equilibrium needs sum F=0 AND sum of torques about any point =0 (torque = force x perpendicular distance). Ladder/scale load-sharing comes from torque balance; a block on an incline topples about its lower edge when tanθ exceeds (base width)/(height) [CM vertical through edge], compare with sliding tanθ=μs — whichever angle is smaller happens first.",
+   "Ball resting on a circular hole of radius r in a plank (ball radius R>r): contact circle radius r, centre sits sqrt(R^2-r^2) above plank; tilting plank, ball starts rolling out when sinθ=r/R."
   ],
   "pyqEvidence": {
    "asked2019_2026": 119,
@@ -7495,7 +7504,8 @@
    "Cyclotron: $B$ bends, alternating $E$ accelerates each half-turn; resonance $f=|q|B/2\\pi m$ independent of radius (non-relativistic).",
    "Magnetic bottle/mirror: converging $B$ reflects particles with large pitch angle; basis of Van Allen trapping.",
    "Dipole in non-uniform $B$ feels net force $\\nabla(\\vec\\mu\\cdot\\vec B)$ toward stronger field if aligned — why magnet attracts iron filings.",
-   "Relativistic $r=p/|q|B$ with $p=\\gamma mv$; period grows with $\\gamma$, breaking simple cyclotron resonance at high energy."
+   "Relativistic $r=p/|q|B$ with $p=\\gamma mv$; period grows with $\\gamma$, breaking simple cyclotron resonance at high energy.",
+   "Bonus — Hall voltage geometry: V_H=IB/(nqt) where t is the strip dimension PARALLEL to B, not the K-M separation across which V_H is measured; V_H is independent of the K-M separation (width) and of length. Doubling thickness along B halves V_H; doubling width changes nothing."
   ],
   "pyqEvidence": {
    "asked2019_2026": 194,
@@ -12914,7 +12924,9 @@
    "Bonus: pressure wave in sound: Δp_max=BkA=ρvωA; displacement and pressure are π/2 out of phase — pressure max where displacement is zero.",
    "Bonus: standing-wave link (superposition chapter): string fixed both ends f_n=nv/2L; open pipe f_n=nv/2L; closed pipe odd harmonics only f=(2n−1)v/4L.",
    "Bonus: beats and Doppler belong to superposition/Doppler chapters sharing this bank; travelling-wave equation alone does not give them.",
-   "Bonus: dispersion — if v depends on λ (water ripples, glass for light), pulse shape spreads; ideal string/sound model here is non-dispersive."
+   "Bonus: dispersion — if v depends on λ (water ripples, glass for light), pulse shape spreads; ideal string/sound model here is non-dispersive.",
+   "Bonus — Beats: two close frequencies f1,f2 sounded together give beat frequency |f1-f2| (intensity maxima per second); wax loading a fork lowers its frequency, raising tension raises string frequency f proportional sqrt(T) — use direction of beat change to decide which frequency was higher. Product cos(at)cos(bt) form: beat period = 2pi/|omega1-omega2| for the component waves.",
+   "Bonus — Doppler, observer moving toward stationary source: f' = f(1+v_obs_radial/v_sound); moving away f'=f(1-v_obs_radial/v_sound), radial component only. Beat frequency between two Doppler-shifted tones is difference of shifted frequencies."
   ],
   "pyqEvidence": {
    "asked2019_2026": 51,
@@ -13928,7 +13940,8 @@
    "Brewster: μ=tan ip, reflected and refracted rays perpendicular, reflected light plane polarised.",
    "Red shift means λ increases (source receding); blue shift λ decreases. Notes p7 line is wrong.",
    "Immersed YDSE β decreases by μ; frequency unchanged, wavelength in medium λ/μ.",
-   "Intensity ∝ amplitude²; amplitude ratio 4:3 gives Imax/Imin=49:1, not 16:9."
+   "Intensity ∝ amplitude²; amplitude ratio 4:3 gives Imax/Imin=49:1, not 16:9.",
+   "Critical angle (total internal reflection): light going from denser μ_d to rarer μ_r has sinθ_c=μ_r/μ_d; beyond θ_c it reflects totally, no refracted ray. Check which side is denser before writing the ratio."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -13946,7 +13959,8 @@
    "Bonus: coherence length/time — fringes wash out when path difference exceeds coherence length of source; white light shows few fringes.",
    "Bonus: Michelson interferometer fringe shift measures (μ−1)t or wavelength by mirror movement Δx=Nλ/2.",
    "Bonus: birefringence/Nicol prism and dichroism are other polarisation methods; LCD uses liquid-crystal rotation of polarisation (notes application p46).",
-   "Bonus: Fresnel zones / zone plate focus by diffraction; Poisson bright spot at centre of circular obstacle shadow confirms wave theory."
+   "Bonus: Fresnel zones / zone plate focus by diffraction; Poisson bright spot at centre of circular obstacle shadow confirms wave theory.",
+   "Bonus — Measurement error: for b=mλD/d type formulas relative errors add, Δb/b=ΔD/D+Δd/d (least count = absolute error in each reading); compute b first, then multiply by the summed relative error."
   ],
   "pyqEvidence": {
    "asked2019_2026": 141,

@@ -2604,7 +2604,9 @@
    "Bonus — Product smoothing and $|f|$: if $f$ is differentiable at $a$ with $f(a)=0$ and $g$ is merely continuous at $a$, then $fg$ is differentiable at $a$ with $(fg)'(a)=f'(a)g(a)$ — this is why $x\\cdot| x|$ and $(x-1)\\sin\\frac1{x-1}$-type products smooth out. The mirror trap: $g=|f|$ at a zero $c$ of a differentiable $f$ is differentiable there iff $f'(c)=0$; if $f'(c)\\ne0$ the graph corners with slopes $\\pm|f'(c)|$.",
    "Bonus — Symmetric derivative trap: $\\lim_{h\\to0}\\frac{f(a+h)-f(a-h)}{2h}$ can exist when $f'(a)$ does not (for $|x|$ at $0$ it is $0$, yet LHD $=-1$, RHD $=1$), and it can exist even if $f$ is discontinuous at $a$ since $f(a)$ never appears. A limit symmetric in $h$ never proves differentiability — split it into LHD and RHD, or rewrite it using a known $f'(a)$.",
    "Bonus — Darboux property: a derivative $f'$ need not be continuous, but it still has the intermediate value property — it cannot jump. So a function with a jump discontinuity can never be the derivative of anything, and sign changes of $f'$ still force a zero of $f'$ in between, even when $f'$ is not continuous. This kills options that propose a jumpy $f'$ for an everywhere-differentiable $f$.",
-   "Bonus — Growth hierarchy at infinity: $\\ln x$ grows slower than any positive power $x^p$, which grows slower than any exponential $a^x$ ($a>1$), which grows slower than $x!$ — so $\\frac{\\ln x}{x^p}\\to0$, $\\frac{x^p}{a^x}\\to0$ for every fixed $p$. In mixed $\\infty/\\infty$ limits, identify the fastest-growing piece top and bottom first; L'Hôpital repeated blindly on $x^p/a^x$ needs $p$ rounds, the hierarchy gives it in one line."
+   "Bonus — Growth hierarchy at infinity: $\\ln x$ grows slower than any positive power $x^p$, which grows slower than any exponential $a^x$ ($a>1$), which grows slower than $x!$ — so $\\frac{\\ln x}{x^p}\\to0$, $\\frac{x^p}{a^x}\\to0$ for every fixed $p$. In mixed $\\infty/\\infty$ limits, identify the fastest-growing piece top and bottom first; L'Hôpital repeated blindly on $x^p/a^x$ needs $p$ rounds, the hierarchy gives it in one line.",
+   "Bonus — Mean Value Theorem: if f is continuous on [a,b] and differentiable inside, some c in (a,b) has f'(c)=(f(b)-f(a))/(b-a); Rolle is the f(a)=f(b) case f'(c)=0. Bounded f on a long interval forces a small f' somewhere; combine with g=f^2+f'^2 (g'=2f'(f+f'')) and EVT to force f+f''=0 points.",
+   "Bonus — Integrals inside limits: expand the integrand in series and integrate term by term, ∫_0^x t^n dt=x^{n+1}/(n+1) (e.g. ∫_0^x dt/(1-t^2)=x+x^3/3+...); if 0≤φ≤M on [0,x] then 0≤∫_0^x φ≤Mx, and integral of a positive function is positive — bound first, then apply IVT."
   ],
   "callout": {
    "lines": [
@@ -3146,7 +3148,8 @@
    "At $x\\to-\\infty$, $\\sqrt{x^2}=|x|=-x$: forgetting the sign flips the answer in root-difference limits.",
    "For $f'(a)$ at a join, differentiate the pieces only if each piece's formula is valid up to the join and $f$ is continuous there; otherwise go back to LHD/RHD from the definition — and $f'$ existing everywhere does not make $f'$ continuous.",
    "Continuity on $[a,b]$ needs one-sided checks at the ends; IVT/EVT conclusions die if continuity fails at even one interior point or the interval is open.",
-   "In a finite-limit parameter question, the numerator-vanishing equation comes first; skipping it and L'Hôpital-ing blindly loses one condition and gives a wrong parameter."
+   "In a finite-limit parameter question, the numerator-vanishing equation comes first; skipping it and L'Hôpital-ing blindly loses one condition and gives a wrong parameter.",
+   "Log identities: log_b a=ln a/ln b, log_b(a^k)=k log_b a, a^{log_b c}=c^{log_b a}; in particular x^{1/log_b x}=b for x>0, x≠1 — take log_b of the whole expression first."
   ],
   "subject": "Mathematics",
   "title": "Check the join, then the corner",
@@ -5668,7 +5671,8 @@
    "Bonus — Extrema of an integral: if $F(x)=\\int_0^x f(t)dt$ then $F'=f$, so local extrema of $F$ are sign changes of $f$, and $F$'s extreme values need the integral evaluated — Advanced 2019's $(x-1)(x-2)(x-5)$ is the template.",
    "Bonus — Orthogonal trajectories in one line: families like $xy=a^2$ and $x^2-y^2=b^2$, or $y=ax$ and $x^2+y^2=c^2$, meet at right angles at every intersection (notes p.16) — prove by $m_1m_2=-1$ using the curve relation to eliminate $x,y$, never by picking a numeric point.",
    "Bonus — Tangent at origin by lowest degree: for any curve through origin, equating lowest-degree terms to zero gives the tangent(s) there — $x^3+y^3-3xy=0$ gives $xy=0$, so the axes are both tangent and normal at origin (notes p.5). Faster than implicit differentiation at a singular point.",
-   "discriminant equal-roots -> (f'/f)'=0 pattern (optional)"
+   "discriminant equal-roots -> (f'/f)'=0 pattern (optional)",
+   "Bonus — Product-limit by logs: for y_n=(1/n)[(n+1)(n+2)...(2n)]^{1/n} type limits, take logs first: ln y_n=(1/n)sum_{k=1}^n ln(1+k/n) -> integral_0^1 ln(1+x)dx; in general (1/n)sum_{k=1}^n phi(k/n) -> integral_0^1 phi(x)dx. Evaluate the integral, then exponentiate; floor/greatest-integer is read only at the end."
   ]
  },
  "Complex Numbers": {
@@ -6670,7 +6674,9 @@
    "Bonus — Integer roots are divisors: for $x^2+px+q=0$ with integers $p,q$, any integer root divides $q$, and the other root is then an integer too. Counting parameter values giving rational roots is usually $D$ a perfect square plus this divisor check at the ends.",
    "Bonus — Sum-of-squares sign proofs: an expression like $x^2+4y^2+9z^2-6yz-3zx-2xy$ is half a sum of three squares, hence never negative, and zero only when all three squares vanish together — check whether that system has a solution before claiming 'positive'.",
    "Bonus — General second degree $ax^2+2hxy+by^2+2gx+2fy+c$ splits into two straight lines exactly when $abc+2fgh-af^2-bg^2-ch^2=0$; factor the $x,y$ part first, add constants to each factor, and compare coefficients (notes PDF p.49).",
-   "Bonus — Log inequalities flip with the base: for base $>1$, $\\log_a x>\\log_a y\\iff x>y>0$; for $0<a<1$, $\\log_a x>\\log_a y\\iff 0<x<y$. Domain ($x>0$, base $>0$, base $\\ne1$) is checked before the flip, and a variable base needs both cases (notes PDF pp.72-76)."
+   "Bonus — Log inequalities flip with the base: for base $>1$, $\\log_a x>\\log_a y\\iff x>y>0$; for $0<a<1$, $\\log_a x>\\log_a y\\iff 0<x<y$. Domain ($x>0$, base $>0$, base $\\ne1$) is checked before the flip, and a variable base needs both cases (notes PDF pp.72-76).",
+   "Bonus — AM-GM for positive terms: (t1+...+tn)/n >= (t1...tn)^{1/n}, equality when all terms equal. Split a coefficient into repeated terms first (3a^{-3} is three terms a^{-3}); fixed product then gives minimum sum directly.",
+   "Bonus — Small-angle limit tan u / u -> 1 as u->0; so lim_{x->2} tan(x-2) F(x)/(x-2)^2 finite forces F(2)=0 and then equals F'(2)."
   ]
  },
  "Area Under The Curves": {
@@ -8839,7 +8845,8 @@
    "Bonus — Harmonic conjugates and Ptolemy (notes pp.5-6, 9): internal and external division of $AB$ in the same ratio $a:b$ give harmonic conjugates $P,Q$ (cross ratio $-1$); common tangents of two circles divide the centre-joining segment internally and externally in the ratio of radii. For a cyclic quadrilateral, Ptolemy: product of diagonals $=$ sum of products of opposite sides, and intersecting chords obey $EA\\cdot EB=EC\\cdot ED$.",
    "Bonus — Optics / shortest path (notes pp.68-69): $AP+PB$ with $P$ on a line is minimised by reflecting $A$ in the line and joining to $B$; with $P$ on one axis and $Q$ on the other, reflect in both axes and join. Angle of incidence equals angle of reflection is exactly this straight-line trick.",
    "Bonus — Pair extras (notes pp.85-86): product of perpendiculars from $(x_1,y_1)$ to $ax^2+2hxy+by^2=0$ is $\\left|\\frac{ax_1^2+2hx_1y_1+by_1^2}{\\sqrt{(a-b)^2+4h^2}}\\right|$; area of the triangle the pair makes with $lx+my+n=0$ is $\\left|\\frac{n^2\\sqrt{h^2-ab}}{am^2-2hlm+bl^2}\\right|$. Three lines $ax^3+bx^2y+cxy^2+dy^3=0$ with two perpendicular obey $a^2+ac+bd+d^2=0$ (notes p.81).",
-   "Bonus — Non-standard distance locus (notes p.23): with $d(P,Q)=|x_1-x_2|+|y_1-y_2|$ (taxicab distance), points equidistant from $O$ and $A(3,2)$ in the first quadrant form a finite segment plus an infinite ray, not a straight line — split by the signs inside the moduli, region by region. Same sign-splitting handles $|x-y|\\le2,|x+y|\\le2$ regions."
+   "Bonus — Non-standard distance locus (notes p.23): with $d(P,Q)=|x_1-x_2|+|y_1-y_2|$ (taxicab distance), points equidistant from $O$ and $A(3,2)$ in the first quadrant form a finite segment plus an infinite ray, not a straight line — split by the signs inside the moduli, region by region. Same sign-splitting handles $|x-y|\\le2,|x+y|\\le2$ regions.",
+   "Locus by eliminating a parameter can be a conic, not only a line/circle: e.g. (4x-3y)(4x+3y)=144 is hyperbola x^2/9-y^2/16=1; a tangent of slope m to x^2/a^2-y^2/b^2=1 is y=mx±c with c^2=a^2m^2-b^2 (needs |m|>b/a), intercepts p=-c/m, q=c. Circle-hyperbola intersections: solve simultaneously, expect a quadratic in x with paired ±y roots."
   ]
  },
  "Parabola": {

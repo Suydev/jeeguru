@@ -321,3 +321,34 @@ items are missing figures/passages or wrong keys in the bank,
 not sheet gaps — multi-correct keys stored as one option remain
 the biggest score distorter. Preview-first, no production
 deploy with this landing. Public name https://jeeguru.dpdns.org.
+
+## Dummy loops 16-45 (2026-12-11): 30 more chapters, same-agent retest
+
+30 chapters rotated across Physics/Chemistry/Maths, 30 PYQs each
+(10 tough / 10 medium / 10 low; JEE Advanced all years in bank +
+JEE Main 2025-26 only; loop 40 Alternating Current pool had only
+29 eligible, one labelled Main 2024 filler). Dummy solved
+sheet-only with detailed solutions, answers before keys, misses
+classified sheet-gap vs figure/bank defect vs slip. After each
+loop the SAME dummy re-read the updated sheet (sheet + proven
+additions) and re-solved the stuck set, YES/NO recorded, before
+the next loop. Clean sheets unchanged: Work/Power/Energy, Complex
+Numbers, Solutions, Sequences and Series, Periodic Table, Circle,
+Alkenes/Alkynes, 3D Geometry, Oscillations, Permutations and
+Combinations, Binomial Theorem needed no in-scope addition.
+41 addition lines landed only for proven gaps (border facts mostly:
+complex geometry + dipole/bond-length data, Hall geometry, beats/
+Doppler, capacitor efflux, axial/square loop fields, MVT/Rolle,
+critical angle, RC transient, amine qualitative tests, torque/
+toppling, mole-concept standards). Every proven sheet-gap
+question passed same-agent retest; remaining NO items are missing
+figures/passages, truncated multi-correct bank keys, blank keys,
+or bank chapter spillover — not sheet gaps. Generalised patterns
+across all subjects: condition-check before formula; sign/
+reference/direction first; count first; symmetry collapse;
+scaling/ratio laws; equality/limiting cases; sheets fail at
+chapter borders, not inside; memorised data orders cannot be
+derived; prove every multi-correct option because bank
+correct_json truncates to the first letter. Localhost preview
+first, production direct on Suyash's word. Public name
+https://jeeguru.dpdns.org.
