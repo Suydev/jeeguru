@@ -228,8 +228,9 @@ class ProsodyContractTests(unittest.TestCase):
 
 
 class SpokenVsCaptionTests(unittest.TestCase):
-    """Two layers (Suyash, 2026-12-11): voice explains with a spoken
-    script; captions keep the written form. JEE is never said "jee"."""
+    """Caption = what the voice says (Suyash, 2026-12-11): captions are
+    rewritten for voice reading. JEE is never said "jee"; ion charges
+    are never powers; English default, no Hindi."""
 
     def test_jee_spoken_as_letters(self):
         out = linearise("In JEE Main, this PYQ is from NCERT.")
@@ -239,23 +240,73 @@ class SpokenVsCaptionTests(unittest.TestCase):
         self.assertNotIn(" JEE ", f" {out} ")
 
     def test_reaction_spoken_naturally(self):
-        out = linearise("CaCO3 + 2HCl → CaCl2 + CO2. NH4+ is not one.")
+        out = linearise("CaCO3 + 2HCl \u2192 CaCl2 + CO2. NH4+ is not one.")
         self.assertIn("Ca C O 3 + 2 H C l gives Ca Cl 2 + C O 2", out)
         self.assertIn("N H 4 plus", out)
 
-    def test_caption_keeps_written_form(self):
+    def test_caption_is_exactly_what_voice_says(self):
         from jeeguru.speech import spoken_units
         units = spoken_units(
             "# How JEE asks it\nIn JEE Main, H2SO4 reacts. "
-            "CaCO3 + 2HCl → CaCl2.")
+            "CaCO3 + 2HCl \u2192 CaCl2.")
+        self.assertTrue(units)
+        for u in units:  # frame/signpost/body/checkin alike
+            self.assertEqual(u["caption"], u["text"], u)
         body = [u for u in units if u["kind"] == "body"]
-        self.assertIn("J E E", body[0]["text"])
-        self.assertIn("JEE", body[0]["caption"])
-        self.assertIn("H2SO4", body[0]["caption"])
-        self.assertIn("CaCO3 + 2HCl → CaCl2", body[1]["caption"])
-        signpost = [u for u in units if u["kind"] == "signpost"][0]
-        self.assertEqual(signpost["caption"], "How JEE asks it")
-        self.assertIn("J E E", signpost["text"])
+        self.assertIn("J E E", body[0]["caption"])
+        self.assertIn("H 2 S O 4", body[0]["caption"])
+
+    def test_ion_charges_never_powers(self):
+        from jeeguru.speech import tex_to_speech
+        cases = [
+            # plain, as concept notes write them
+            ("O2+", "O 2 plus"), ("O2-", "O 2 minus"),
+            ("Fe2+", "F e 2 plus"), ("Fe3+", "F e 3 plus"),
+            ("Ca2+", "C a 2 plus"), ("NH4+", "N H 4 plus"),
+            ("H3O+", "H 3 O plus"), ("OH-", "O H minus"),
+            ("SO42-", "S O 4 2 minus"), ("SO4 2-", "S O 4 2 minus"),
+            ("CO32-", "C O 3 2 minus"),
+            # bare scripts
+            ("O_2^+", "O 2 plus"), ("SO_4^{2-}", "S O 4 2 minus"),
+            ("Fe^2+", "F e 2 plus"),
+            # Unicode sub/superscripts
+            ("O\u2082\u207a", "O 2 plus"), ("Fe\u00b2\u207a", "F e 2 plus"),
+            ("SO\u2084\u00b2\u207b", "S O 4 2 minus"),
+            ("NH\u2084\u207a", "N H 4 plus"), ("H\u2082SO\u2084", "H 2 S O 4"),
+        ]
+        for written, spoken in cases:
+            self.assertEqual(linearise(written), spoken, written)
+        for tex, spoken in [(r"O_2^+", "O 2 plus"),
+                            (r"O^{2+}", "O 2 plus"),
+                            (r"Fe^{2+}", "F e 2 plus"),
+                            (r"SO_4^{2-}", "S O 4 2 minus"),
+                            (r"\ce{O2+}", "O 2 plus"),
+                            (r"\ce{SO4^2-}", "S O 4 2 minus"),
+                            (r"e^-", "e minus")]:
+            self.assertEqual(tex_to_speech(tex), spoken, tex)
+        # real powers stay powers
+        self.assertEqual(tex_to_speech(r"x^2"), "x squared")
+        self.assertEqual(linearise("10\u207b\u00b3"),
+                         "10 to the power minus 3")
+
+    def test_concept_note_rewritten_for_voice_english(self):
+        from jeeguru.speech import spoken_units
+        units = spoken_units(
+            "## Equilibrium\n"
+            "- O2+ forms when O2 loses one electron. "
+            "Fe2+ becomes Fe3+ on oxidation.\n"
+            "- Remember: SO4^2- carries two units of negative charge.\n")
+        for u in units:
+            self.assertEqual(u["caption"], u["text"], u)
+            self.assertNotIn("to the power", u["text"])
+            self.assertFalse(any("\u0900" <= c <= "\u097f"
+                                 for c in u["text"]), u)
+        joined = " ".join(u["text"] for u in units)
+        self.assertIn("Next, Equilibrium.", joined)
+        self.assertIn("O 2 plus forms when O 2 loses", joined)
+        self.assertIn("S O 4 2 minus", joined)
+        self.assertNotIn("Chalo", joined)      # no Hinglish by default
+        self.assertNotIn("Samajh", joined)
 
 
 if __name__ == "__main__":

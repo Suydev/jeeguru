@@ -657,6 +657,16 @@ class _Parser:
             body = "minus " + body[2:]
         if body == "dot":  # a radical's superscript dot: C^\bullet
             return f"{base} dot" if base else "dot"
+        charge = re.fullmatch(r"(?:(\d+)\s*)?([+-])", body)
+        if charge:
+            # A superscript charge is never a power (Suyash, 2026-12-11:
+            # O_2^+ was read "O 2 to the power +"). A teacher says
+            # "O 2 plus", Fe^{2+} "F e 2 plus", SO_4^{2-} "S O 4 2
+            # minus", e^- "e minus" — magnitude then plus/minus.
+            mag, sign = charge.group(1), charge.group(2)
+            word = "plus" if sign == "+" else "minus"
+            tail = f"{mag} {word}" if mag else word
+            return f"{base} {tail}" if base else tail
         if base in _UNIT_SPOKEN and body in ("2", "3", "minus 1"):
             # cm^2 is "square centimetres", cm^-1 is "per centimetre"
             singular, plural = _UNIT_SPOKEN[base]
@@ -1017,6 +1027,20 @@ class _Parser:
         their readable core."""
         raw = self._raw_group()
         raw = raw.replace("->", " gives ")
+        # charges first: \ce{SO4^2-} / \ce{O2+} are "S O 4 2 minus" /
+        # "O 2 plus", never a power and never a bare sign for the voice
+        raw = re.sub(r"\^\{?(\d*)([+-])\}?",
+                     lambda m: f" {m.group(1)} "
+                               f"{'plus' if m.group(2) == '+' else 'minus'} ",
+                     raw)
+        raw = re.sub(r"(\d)([+-])(?=$|\s)",
+                     lambda m: f"{m.group(1)} "
+                               f"{'plus' if m.group(2) == '+' else 'minus'}",
+                     raw)
+        raw = re.sub(r"([A-Za-z])([+-])(?=$|\s)",
+                     lambda m: f"{m.group(1)} "
+                               f"{'plus' if m.group(2) == '+' else 'minus'}",
+                     raw)
         raw = raw.replace("^", " ").replace("_", " ")
         raw = re.sub(r"([A-Za-z])(\d)", r"\1 \2", raw)
         raw = re.sub(r"(\d)([A-Za-z])", r"\1 \2", raw)
@@ -1288,6 +1312,38 @@ _UNICODE_WORDS = {
 _SUPER_DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
 
+_SUB_DIGITS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+
+def _unicode_ions(text: str) -> str:
+    """Unicode ions (O₂⁺, Fe²⁺, SO₄²⁻, NH₄⁺, OH⁻, e⁻): a teacher says
+    "O 2 plus", "F e 2 plus", "S O 4 2 minus" — the superscript charge
+    is never "squared" and never a power."""
+    def repl(m: re.Match) -> str:
+        formula, mag, sign = m.group(1), m.group(2), m.group(3)
+        parts: list[str] = []
+        for el, sub in re.findall(r"([A-Z][a-z]?|[a-z])([₀-₉]*)", formula):
+            parts.extend(list(el))
+            if sub:
+                parts.append(sub.translate(_SUB_DIGITS))
+        if mag:
+            parts.append(mag.translate(_SUPER_DIGITS))
+        parts.append("plus" if sign == "⁺" else "minus")
+        return " ".join(parts) + " "
+    return re.sub(
+        r"(?<![A-Za-z0-9])((?:[A-Z][a-z]?[₀-₉]*)+|[a-z])"
+        r"([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])", repl, text)
+
+
+def _unicode_formula_subscripts(text: str) -> str:
+    """H₂SO₄ typed with Unicode subscripts -> H2SO4, so the formula
+    pronunciation below can space it as "H 2 S O 4". Capital element
+    only: a maths subscript (x₂) keeps its "x two" reading."""
+    return re.sub(r"([A-Z][a-z]?)([₀-₉]+)",
+                  lambda m: m.group(1) + m.group(2).translate(_SUB_DIGITS),
+                  text)
+
+
 def _unicode_superscripts(text: str) -> str:
     """Superscript runs typed as Unicode (10⁻¹⁰, x²) in bank prose: spoken
     as powers, with ²/³ keeping their short names."""
@@ -1300,6 +1356,8 @@ def _unicode_superscripts(text: str) -> str:
         digits = run.translate(_SUPER_DIGITS)
         return (f"{base} to the power "
                 f"{'minus ' if sign == '⁻' else ''}{digits} ")
+    # ions first: Fe²⁺ is a charge, not "Fe squared" + a stray sign
+    text = _unicode_ions(text)
     # the superscript digits are not one Unicode block: ¹²³ live in
     # Latin-1 (U+00B9/B2/B3), the rest in U+2070–U+2079
     return re.sub(r"([A-Za-z0-9\)\]])(⁻|⁺)?([⁰¹²³⁴⁵⁶⁷⁸⁹]+)",
@@ -1322,6 +1380,32 @@ def _bare_scripts(text: str) -> str:
     "sqrt(2gh)"). Convert the common shapes to words; any ^ or _ left
     over is dropped by linearise's final sweep, so the readable core is
     spoken and the markup never is."""
+    # ion charges written bare (concept notes do this): O_2^+,
+    # SO_4^{2-}, Fe^{2+}, Fe^2+ — "O 2 plus", never "to the power +".
+    # Runs before the generic power rules below, which would otherwise
+    # read the charge as an exponent.
+    def _bare_ion(m: re.Match) -> str:
+        base = m.group(1).replace("_", " ").replace("{", " ") \
+            .replace("}", " ")
+        mag = m.group(2) or m.group(4) or ""
+        sign = m.group(3) or m.group(5)
+        parts: list[str] = []
+        for tok in base.split():
+            if re.fullmatch(r"(?:[A-Z][a-z]?)+", tok):
+                parts.extend(re.findall(r"[A-Z][a-z]?", tok))
+                # element letters are spaced for the voice (F e, C a)
+                parts = [c for part in parts for c in part] \
+                    if len(parts) == 1 and len(parts[0]) == 2 else parts
+            else:
+                parts.append(tok)
+        if mag:
+            parts.append(mag)
+        parts.append("plus" if sign == "+" else "minus")
+        return " ".join(parts)
+    text = re.sub(
+        r"([A-Za-z][A-Za-z0-9]*(?:_\{?\d+\}?)?)\s*"
+        r"(?:\^\{(\d*)([+-])\}|\^(\d*)([+-])(?![0-9A-Za-z]))",
+        _bare_ion, text)
     text = re.sub(r"\bsqrt\s*\(", "square root of (", text)
     text = text.replace(">=", " greater than or equal to ")
     text = text.replace("<=", " less than or equal to ")
@@ -1495,9 +1579,10 @@ def _tidy(text: str) -> str:
 
 
 # --- pronunciation layer (spoken script only, never captions) -------------
-# Two layers, kept apart (Suyash, 2026-12-11): the CAPTION is the written
-# form a student reads (JEE, PYQ, H2SO4, CaCO3 + 2HCl -> CaCl2); the SPOKEN
-# script is what a teacher says. Neerja reads "JEE" as the word "jee", so
+# Board/written layer vs spoken layer (Suyash, 2026-12-11): the board
+# keeps the written form (JEE, PYQ, H2SO4); the SPOKEN script is what a
+# teacher says, and the voice caption shows exactly those spoken words
+# (caption = what the voice says). Neerja reads "JEE" as the word "jee", so
 # letter-names are spaced for the voice only. Reactions are spoken the
 # natural way: formula letters/numbers spaced, arrow already "gives".
 _PRONOUNCE = {
@@ -1506,9 +1591,36 @@ _PRONOUNCE = {
     "MCQ": "M C Q", "MCQs": "M C Qs",
     "NaCl": "N a C l", "KCl": "K C l", "HCl": "H C l",
     "NaOH": "N a O H", "KOH": "K O H",
+    "O2": "O 2", "H2": "H 2", "N2": "N 2", "Cl2": "C l 2",
+    "Br2": "B r 2", "I2": "I 2", "F2": "F 2",
 }
 _FORMULA_RE = re.compile(
     r"\b(\d*)(?=[A-Za-z0-9]*\d)((?:[A-Z][a-z]?\d*){2,})([+-]?)(?![A-Za-z0-9])")
+# a plain ion: O2+, Fe2+, NH4+, OH-, Ca2+, SO42- (sulfate written
+# without a space: the last digit is the charge, "S O 4 2 minus")
+_ION_RE = re.compile(
+    r"(?<![A-Za-z0-9])(\d*)((?:[A-Z][a-z]?\d*)+)([+-])(?![A-Za-z0-9])")
+# a spaced charge: SO4 2-, Fe 2+
+_SPACED_ION_RE = re.compile(
+    r"(?<![A-Za-z0-9])(\d*)((?:[A-Z][a-z]?\d*)+)\s+(\d)([+-])"
+    r"(?![A-Za-z0-9])")
+
+
+def _ion_parts(tok: str, split_charge: bool) -> tuple[list[str], str]:
+    """Element letters spaced + subscript digits; returns (parts,
+    charge magnitude split off the last subscript, or '')."""
+    elements = re.findall(r"([A-Z][a-z]?)(\d*)", tok)
+    mag = ""
+    if split_charge and len(elements) > 1 and len(elements[-1][1]) >= 2:
+        el, digits = elements[-1]
+        elements[-1] = (el, digits[:-1])
+        mag = digits[-1]
+    parts: list[str] = []
+    for el, digits in elements:
+        parts.extend(list(el))
+        if digits:
+            parts.append(digits)
+    return parts, mag
 
 
 def _formula_spoken(m: re.Match) -> str:
@@ -1521,18 +1633,33 @@ def _formula_spoken(m: re.Match) -> str:
 def pronounce_for_voice(text: str) -> str:
     """Spoken-script pronunciation only. Captions/board text must never
     pass through here — they keep the written form (JEE, H2SO4)."""
-    out = str(text or "")
+    out = _unicode_ions(str(text or ""))
+    out = _unicode_formula_subscripts(out)
     for word, spoken in _PRONOUNCE.items():
         out = re.sub(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])",
                      spoken, out)
+    def _spaced_ion(m: re.Match) -> str:
+        parts, _ = _ion_parts(m.group(2), split_charge=False)
+        word = "plus" if m.group(4) == "+" else "minus"
+        head = [m.group(1)] if m.group(1) else []
+        return " ".join(head + parts + [m.group(3), word])
+    out = _SPACED_ION_RE.sub(_spaced_ion, out)
+
+    def _plain_ion(m: re.Match) -> str:
+        parts, mag = _ion_parts(m.group(2), split_charge=True)
+        word = "plus" if m.group(3) == "+" else "minus"
+        head = [m.group(1)] if m.group(1) else []
+        return " ".join(head + parts + ([mag] if mag else []) + [word])
+    out = _ION_RE.sub(_plain_ion, out)
     out = _FORMULA_RE.sub(_formula_spoken, out)
     out = re.sub(r"(\d)([A-Z] )", r"\1 \2", out)  # 2HCl -> 2 H C l
     return _tidy(out)
 
 
 def _caption_text(md: str) -> str:
-    """Written-form caption for a markdown chunk: markup stripped, but
-    JEE / PYQ / formulas / arrows stay exactly as written."""
+    """Written-form text for a markdown chunk (board/answer layer).
+    Voice captions no longer use this: Suyash, 2026-12-11 — captions
+    are rewritten for voice reading, caption = what the voice says."""
     text = _decode_entities(str(md or ""))
     text = re.sub(r"```[^\n]*\n.*?```", " ", text, flags=re.S)
     text = _CITE_RE.sub("", text)
@@ -1644,6 +1771,7 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
                   f"{ {'kΩ': 'kilo-ohm', 'MΩ': 'megaohm', 'mΩ': 'milliohm', 'Ω': 'ohm'}[m.group(2)]}",
         text)
     text = _unicode_superscripts(text)
+    text = _unicode_formula_subscripts(text)
     for sym, word in _UNICODE_WORDS.items():
         text = text.replace(sym, word)
     # sentence-friendly line joins
@@ -1735,11 +1863,13 @@ def speech_units(text: str, max_chars: int = MAX_SPEECH_CHARS) -> list[str]:
 # added latency at press time), mirroring the walk's design where every
 # line has its own narration:
 #
-# - a framing line opens a long answer ("Chalo, isko step by step
-#   samajhte hain.") — the empathy/orientation beat Quizrr's explainer
-#   starts with before any maths;
-# - markdown headings become spoken signposts ("Ab dekhte hain — …");
-# - a check-in closes each section ("Samajh aa gaya? Aage badhte hain.")
+# - a framing line opens a long answer ("Let us take this step by
+#   step.") — the empathy/orientation beat before any maths;
+# - markdown headings become spoken signposts ("Next, …");
+# - a check-in closes each section ("Clear so far? Let us move on.")
+# Language (Suyash, 2026-12-11): English by default; Hinglish only
+# when the student uses it; no Hindi. These built-in lines are
+# therefore plain English, never Hinglish.
 #   and one closes the whole answer;
 # - bold key terms are KEPT as markers (key_terms on the unit) instead of
 #   being stripped by linearise() the way they are today;
@@ -1756,10 +1886,10 @@ def speech_units(text: str, max_chars: int = MAX_SPEECH_CHARS) -> list[str]:
 # Short texts (a drill solution, a one-line card) get no frame and no
 # check-ins — a teacher doesn't open a two-line answer with a ceremony.
 
-FRAME_TEXT = "Chalo, isko step by step samajhte hain."
-CHECKIN_TEXT = "Samajh aa gaya? Aage badhte hain."
-CLOSING_TEXT = "Samajh aa gaya? Ye tha iska pura idea."
-_SIGNPOST_PREFIX = "Ab dekhte hain — "
+FRAME_TEXT = "Let us take this step by step."
+CHECKIN_TEXT = "Clear so far? Let us move on."
+CLOSING_TEXT = "Clear? That is the whole idea."
+_SIGNPOST_PREFIX = "Next, "
 _SCRIPT_MIN_UNITS = 4  # frame + check-ins only at/above this many units
 
 # kind -> edge-tts prosody for that unit (Q2). Frame stays neutral: the
@@ -1865,17 +1995,23 @@ def _sections(md: str) -> list[tuple[str, str]]:
 def spoken_units(md: str, max_chars: int = MAX_SPEECH_CHARS) -> list[dict]:
     """Build the spoken script for a Listen text: a list of units, each
     {text, caption, kind, key_terms, rate, pitch} with kind one of
-    frame / signpost / body / question / checkin. `text` is the SPOKEN
-    script (pronunciation layer applied: "J E E"); `caption` is the
-    WRITTEN form the student reads ("JEE", formulas as written) — the
-    voice explains, it does not read the caption aloud. Frame/check-in
-    units are voice-only, so their caption is empty. Deterministic."""
+    frame / signpost / body / question / checkin. Captions are
+    rewritten for voice reading (Suyash, 2026-12-11): `caption` is
+    exactly what the voice says (`caption == text` on every unit,
+    frame/check-in included), so the student reads the teacher's
+    spoken words — "O 2 plus", "J E E Main" — while the board/answer
+    layer keeps the written form. Concept notes go through the same
+    rewrite: headings become signposts, bullets become spoken
+    sentences, formulas/ions become teacher speech. English by
+    default; Hinglish only if the student uses it; no Hindi.
+    Deterministic."""
     script: list[dict] = []
 
     def add(text: str, kind: str, key_terms: list[str] | None = None,
             caption: str = ""):
         prosody = UNIT_PROSODY[kind]
-        script.append({"text": text, "caption": caption, "kind": kind,
+        # caption = what the voice says, always (see docstring)
+        script.append({"text": text, "caption": text, "kind": kind,
                        "key_terms": key_terms or [],
                        "rate": prosody["rate"], "pitch": prosody["pitch"]})
 
@@ -1885,18 +2021,17 @@ def spoken_units(md: str, max_chars: int = MAX_SPEECH_CHARS) -> list[dict]:
             h_text, h_terms = _unmark(linearise(heading))
             if h_text:
                 h_text = h_text.rstrip(".!?") + "."
-                content.append({"text": _SIGNPOST_PREFIX + h_text,
-                                "caption": _caption_text(heading),
+                spoken_heading = _SIGNPOST_PREFIX + h_text
+                content.append({"text": spoken_heading,
+                                "caption": spoken_heading,
                                 "kind": "signpost", "key_terms": h_terms})
         body_text, body_terms = _unmark(linearise(body_md))
-        captions = _sentence_units(_caption_text(body_md))
-        for i, sent in enumerate(_sentence_units(body_text)):
+        for sent in _sentence_units(body_text):
             # key terms were unmarked section-wide above; re-attach the
             # ones that land in this sentence.
             terms = [t for t in body_terms if t and t in sent]
             kind = "question" if sent.rstrip().endswith("?") else "body"
-            content.append({"text": sent,
-                            "caption": captions[i] if i < len(captions) else "",
+            content.append({"text": sent, "caption": sent,
                             "kind": kind, "key_terms": terms})
 
     # keep the whole script inside the spoken-length budget

@@ -7,7 +7,7 @@ the voice then READ that text aloud. Written and spoken are two
 different jobs, done by the same teacher, never merged.
 
 Also home of the deterministic spoken-layer check used by walk
-validation: a narration that copies the board/caption, or carries
+validation: a narration that copies the board, or carries
 written-only marks, is rejected and sent back for a rewrite.
 """
 from __future__ import annotations
@@ -17,14 +17,26 @@ import re
 AGENT_NOTES = """AGENT NOTES — read before teaching, every surface, no exceptions.
 
 TWO LAYERS, NEVER MERGED:
-1. WRITTEN (board, caption, answer text): what the student reads and
+1. WRITTEN (board, answer text): what the student reads and
    copies. Short, exact, symbols as symbols: JEE, PYQ, H2SO4,
    CH3-CH2-CH2Br, CaCO3 + 2HCl -> CaCl2. Formulas live here.
 2. SPOKEN (narration, say, voice script): what the teacher SAYS while
    pointing at the written layer. Fresh spoken sentences, written
-   for the ear, NEVER the written layer read aloud, never a copy of
-   the caption. If your spoken line could be pasted onto the board
-   unchanged, it is wrong — rewrite it as talking.
+   for the ear, NEVER the written layer read aloud. If your spoken
+   line could be pasted onto the board unchanged, it is wrong —
+   rewrite it as talking.
+   CAPTION = WHAT THE VOICE SAYS (Suyash, 2026-12-11): captions are
+   rewritten for voice reading, so the caption under the voice is
+   your spoken line word for word — never the written/board form.
+   Concept notes are rewritten the same way before speaking:
+   headings become signposts, bullets become spoken sentences.
+   LANGUAGE: English by default. Hinglish ONLY if the student
+   writes Hinglish first, and then mirror lightly. No Hindi, no
+   Devanagari, ever — not in speech, not in captions.
+   IONS ARE NEVER POWERS: written O2+, Fe2+, SO4 2-, NH4+, OH- are
+   spoken "O 2 plus", "F e 2 plus", "S O 4 2 minus", "N H 4 plus",
+   "O H minus" — charge magnitude, then plus/minus. Never "O to
+   the power plus", never "squared" for a charge.
    Letter-names are spaced for the voice: "J E E Main", "P Y Q",
    "N C E R T" (unspaced, the voice says "jee" as a word).
    Reactions are talked, not spelled: written "CaCO3 + 2HCl ->
@@ -88,6 +100,11 @@ _WRITTEN_ONLY = [
     (re.compile(r"\bNCERT\b"), "unspaced NCERT (write 'N C E R T')"),
     (re.compile(r"->|→|\\[a-zA-Z]+|\$"), "written-only mark (arrow/TeX/$) spoken aloud"),
     (re.compile(r"\.pdf\b", re.I), "file name spoken aloud"),
+    (re.compile(r"to the power (?:\d+ )?(?:plus|minus)\b", re.I),
+     "ion charge spoken as a power (say 'O 2 plus', 'F e 2 plus')"),
+    (re.compile(r"[\u0900-\u097F]"),
+     "Hindi/Devanagari spoken (English default; Hinglish only if "
+     "the student uses it; no Hindi)"),
 ]
 
 
@@ -100,7 +117,7 @@ def spoken_violations(narration: str, written: str = "") -> list[str]:
     """Why this spoken line breaks the two-layer rule (empty = clean).
 
     Deterministic, no model: catches the exact confusion Suyash
-    named — voice reading the caption — plus written-only marks
+    named — voice reading the board — plus written-only marks
     leaking into speech.
     """
     out: list[str] = []
@@ -108,8 +125,8 @@ def spoken_violations(narration: str, written: str = "") -> list[str]:
     if not narr:
         return out
     if written and _norm(narr) and _norm(narr) == _norm(written):
-        out.append("narration copies the written line — voice must "
-                   "explain while pointing, never read the caption")
+        out.append("narration copies the written/board line — voice "
+                   "must explain while pointing, never read the board")
     for pat, why in _WRITTEN_ONLY:
         if pat.search(narr):
             out.append(f"narration carries {why}")

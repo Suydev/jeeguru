@@ -38,6 +38,24 @@ class SpokenCheck(unittest.TestCase):
                     "see notes.pdf page 3"]:
             self.assertTrue(agent_notes.spoken_violations(say), say)
 
+    def test_caption_language_ion_rules_present(self):
+        n = agent_notes.agent_notes_block()
+        self.assertIn("CAPTION = WHAT THE VOICE SAYS", n)
+        self.assertIn("Hinglish ONLY if the student", n)
+        self.assertIn("No Hindi", n)
+        self.assertIn("IONS ARE NEVER POWERS", n)
+        self.assertIn("O 2 plus", n)
+
+    def test_charge_power_and_hindi_rejected(self):
+        self.assertTrue(agent_notes.spoken_violations(
+            "O to the power plus forms here"))
+        self.assertTrue(agent_notes.spoken_violations(
+            "F e to the power 2 plus"))
+        self.assertTrue(agent_notes.spoken_violations(
+            "\u0905\u092c \u0926\u0947\u0916\u0924\u0947 \u0939\u0948\u0902"))
+        self.assertEqual(agent_notes.spoken_violations(
+            "O 2 plus forms when O 2 loses one electron."), [])
+
     def test_teacher_talking_passes(self):
         say = ("See here, bromine sits on the first carbon. It leaves, "
                "the double bond forms, and bromine returns on the "

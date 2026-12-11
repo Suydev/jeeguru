@@ -4,8 +4,14 @@ Last updated: 2026-12-11. Parent: `CLAUDE.md`.
 
 Suyash's ruling (2026-12-11): the model explains in text, but the
 voice is a different job — a teacher talking easily while pointing
-at the written layer, never reading the caption aloud. Build agent
-notes so the model has no confusion, and strengthen the guardrails.
+at the written/board layer, never reading the board aloud. Captions
+are rewritten for voice reading: caption = what the voice says,
+word for word. Concept notes go through the same rewrite (headings
+become signposts, bullets become spoken sentences). English by
+default; Hinglish only if the student uses it; no Hindi. Ion
+charges are never powers: O2+ is "O 2 plus", Fe2+ "F e 2 plus",
+SO4 2- "S O 4 2 minus" (plain, TeX, bare-script and Unicode forms
+all handled in `jeeguru/speech.py`).
 
 - Single source: `jeeguru/agent_notes.py` — `AGENT_NOTES` (the
   standing notebook) + `agent_notes_block()` +
@@ -14,8 +20,12 @@ notes so the model has no confusion, and strengthen the guardrails.
   or carrying written-only marks (unspaced JEE/PYQ/NCERT, arrows,
   TeX, `$`, file names).
 - The notes teach: two layers never merged (written = board/
-  caption/answer, symbols exact; spoken = fresh talking for the
-  ear, letter-names spaced "J E E", reactions talked not spelled);
+  answer, symbols exact; spoken = fresh talking for the ear,
+  letter-names spaced "J E E", reactions talked not spelled;
+  caption under the voice = the spoken line exactly, set in
+  `speech.spoken_units()` where every unit has caption == text,
+  frame/signpost/check-in included, built-in frame lines plain
+  English);
   POINT, THEN NAME over a written sequence — organic example
   `CH3-CH2-CH2Br -> CH3-CH=CH2 -> CH3-CHBr-CH3` written, spoken as
   "bromine sits on the first carbon… it leaves… bromine comes back
@@ -44,8 +54,11 @@ notes so the model has no confusion, and strengthen the guardrails.
   anatomy syllabus) still pass — narrow patterns, person/photo
   required.
 - Tests: `tests/test_agent_notes.py` (notes on every surface,
-  organic example, spoken check copy/marks/teacher-talking,
-  guardrail new variants + study passes) and
-  `tests/test_guardrail.py`. Change the notes in
+  organic example, spoken check copy/marks/charge-power/Hindi/
+  teacher-talking, guardrail new variants + study passes),
+  `tests/test_guardrail.py`, and `tests/test_speech.py`
+  SpokenVsCaptionTests (caption == voice text, ion charges in
+  plain/TeX/bare/Unicode forms, concept-note rewrite in English).
+  Change the notes in
   `jeeguru/agent_notes.py` only — surfaces must never fork their
   own copy.
