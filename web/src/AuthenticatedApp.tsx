@@ -1659,6 +1659,7 @@ function Shell() {
 
   const newChat = () => {
     stopRunning()
+    closeOtherPages('chat')
     store.startNewChat(exchanges)
     setWalkExchangeId(null)
     autoWalkIds.current.clear()

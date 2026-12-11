@@ -506,6 +506,14 @@ def _strong_hit(hit, query_terms: set[str], min_bm25: float) -> bool:
     # Semantic-only evidence is allowed only when it still shares enough topic
     # language with the original query. Cosine alone overlaps between covered
     # and uncovered probes on the real index, so it is never sufficient.
+    # GuruRank Candidate-A rows carry score=None (deep OR + LSA pool,
+    # reranked on device): the model score is their provenance. A
+    # reranked row with real topical overlap is strong evidence —
+    # without this every such passage died at the floor and fresh
+    # answers cited 0 passages (preview fail, 2026-12-11).
+    if isinstance(hit.get("gururank_score"), (int, float)) and topical \
+            and overlap >= min(2, len(query_terms)):
+        return True
     if src == SEMANTIC_RETRIEVAL_SOURCE and overlap >= max(2, min(len(query_terms), 2)):
         sem = hit.get("semantic_score")
         return isinstance(sem, (int, float)) and sem >= 0.62

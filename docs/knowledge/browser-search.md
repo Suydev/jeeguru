@@ -92,3 +92,14 @@ evidence sanitiser in `jeeguru/webapp.py`.
 (pause/resume + evidence sanitiser).
 Tests: `web/tests/browser_search_test.ts`,
 `tests/check_browser_search.py`.
+
+## Preview-fail fixes (2026-12-11)
+GuruRank Candidate-A passages carry `score: null` + `gururank_score`;
+`retrieve._strong_hit` now treats a reranked row with topical overlap
+as strong evidence (before: fresh answers cited 0 passages). Empty
+model completions always send a plain-words delta, never an empty
+done. Data-host fetches time out per host at 8s so a hanging primary
+falls back instead of search loading forever. Client voice frame text
+must match `speech.py` FRAME_TEXT exactly or the first clip is
+discarded and the intro waits. New chat closes open pages (Stats
+overlay bug) via `closeOtherPages('chat')`.

@@ -3975,12 +3975,12 @@ class Handler(BaseHTTPRequestHandler):
                     # answer, so stop here.
                     break
             full = "".join(answer_parts)
-            if use_tools and tool_rounds > 0 and not full.strip():
+            if not full.strip():
                 # The model spent its tool rounds but produced no answer
                 # text (a marker-only final turn counts: streamed marker
                 # lines are not answer text). Say so plainly instead of
                 # ending the turn on an empty answer.
-                send("delta", {"t": "(tool results could not be turned into an answer by the model)\n"})
+                send("delta", {"t": "The teacher could not finish this answer. Please ask again — the sources below still show the right pages.\n"})
 
             clean, chosen = parse_pyq_choice(full, pyq)
             clean = enforce_generated_practice(

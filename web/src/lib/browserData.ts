@@ -132,7 +132,14 @@ async function fetchData(
     let lastError: unknown = null
     for (const candidate of dataUrls(path)) {
       try {
-        const res = await fetch(candidate, { signal: opts.signal })
+        // A hanging primary host must not hang search forever
+        // (preview fail: GuruRank/search stuck loading): each host
+        // gets 8s, then the fallback host answers.
+        const timeout = AbortSignal.timeout(8000)
+        const signal = opts.signal
+          ? AbortSignal.any([opts.signal, timeout])
+          : timeout
+        const res = await fetch(candidate, { signal })
         if (!res.ok) throw new Error(`browser data ${res.status}: ${path}`)
         void cachePut(url, res.clone())
         return res

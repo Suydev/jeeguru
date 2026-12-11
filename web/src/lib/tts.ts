@@ -464,7 +464,7 @@ async function getUnitAudio(unit: SpeechUnit, signal: AbortSignal): Promise<Blob
 // The scriptifier's framing line, mirrored from jeeguru/speech.py: a long
 // answer's first unit is always this exact line, so its audio can be
 // fired the moment Listen is pressed — before the units call returns.
-const FRAME_TEXT = 'Chalo, isko step by step samajhte hain.'
+const FRAME_TEXT = 'Let us take this step by step.' // must match speech.py exactly, else first clip is discarded and intro waits
 // The server adds the frame when the script reaches 4 units; a long text
 // is the reliable client-side proxy for that.
 const FRAME_MIN_CHARS = 600
