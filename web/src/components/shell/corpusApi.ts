@@ -22,6 +22,25 @@ export async function searchFigures(
   q: string,
   signal?: AbortSignal,
 ): Promise<FigureHit[]> {
+  // Browser-direct first (zero-Vercel CPU): notes search runs on the
+  // student device over Cloudflare/GitHub data pieces and returns the
+  // same diagrams with direct storage URLs. /api/diagrams is fallback.
+  try {
+    const { browserDataEnabled } = await import('@/lib/browserData')
+    if (browserDataEnabled()) {
+      const { browserNotesSearch } = await import('@/lib/browserSearch')
+      const out = await browserNotesSearch(q, 8, null, signal)
+      const hits = out.diagrams
+        .filter((d) => Boolean(d && d.url))
+        .map((d) => ({
+          path: d.path, file: d.file, page: d.page,
+          caption: d.topic ?? null, url: d.url,
+        }))
+      if (hits.length) return hits
+    }
+  } catch (err) {
+    if (signal?.aborted) throw err
+  }
   const params = new URLSearchParams({ q })
   const res = await fetch(`/api/diagrams?${params.toString()}`, { signal })
   if (!res.ok) throw new Error(`figures failed (${res.status})`)
@@ -37,6 +56,22 @@ export async function searchFigures(
 export async function fetchPyqYears(
   signal?: AbortSignal,
 ): Promise<{ year: number; count: number }[]> {
+  // Browser-direct first: count years from the bank-meta piece fetched
+  // straight from Cloudflare/GitHub storage. /api/pyq is fallback only.
+  try {
+    const { browserDataEnabled, loadBankMeta } = await import('@/lib/browserData')
+    if (browserDataEnabled()) {
+      const rows = await loadBankMeta(signal)
+      const counts = new Map<number, number>()
+      for (const r of rows) if (r.year) counts.set(r.year, (counts.get(r.year) ?? 0) + 1)
+      const years = [...counts.entries()]
+        .map(([year, count]) => ({ year, count }))
+        .sort((a, b) => b.year - a.year)
+      if (years.length) return years
+    }
+  } catch (err) {
+    if (signal?.aborted) throw err
+  }
   const res = await fetch('/api/pyq', { signal, headers: { accept: 'application/json' } })
   if (!res.ok) throw new Error(`pyq years failed (${res.status})`)
   const body = (await res.json()) as { years?: Record<string, number> }

@@ -90,3 +90,10 @@ answer, explain-page, walk, QIS, Studio), voice /api/tts (own lite
 function; browser-direct Edge clips are the next voice slice, CORS/
 protocol proof owed), sign-in/sync, free-limit/models, and content
 fallbacks only after browser-direct fails twice.
+
+Preview shelf live 2026-12-11: https://jeeguru-preview.pages.dev
+(Pages project jeeguru-preview, static dist). Figure search and
+PYQ year counts (components/shell/corpusApi.ts) now read
+browser-direct first; /api/diagrams and /api/pyq are fallback only.
+Dummy-student real-browser proof on the preview still owed
+(Obscura paints blank on production too). No domain switch.
