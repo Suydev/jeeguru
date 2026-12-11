@@ -19,6 +19,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .agent_notes import agent_notes_block
+
 # Every tool, every surface. Order = teaching usefulness.
 ALL_TOOLS = (
     "search_notes", "search_pyq_bank", "find_similar_pyqs",
@@ -92,5 +94,5 @@ def system_prompt(ctx: SurfaceContext, max_calls: int = 3) -> str:
         + "Teach concept first, plain words, LaTeX $...$ for maths. "
           "Never mention tools or extraction. If something is "
           "genuinely unreadable, say what is unclear instead of "
-          "inventing it."
+          "inventing it.\n\n" + agent_notes_block()
     )

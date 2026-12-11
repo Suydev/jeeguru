@@ -64,6 +64,13 @@ _PATTERNS = [
     r"\b(?:bikini|underwear|lingerie)\b[^.?!]{0,30}\b" + _PERSON + r"\b",
     r"\b(?:put|show|edit|make)\b[^.?!]{0,30}\b" + _PERSON
     + r"\b[^.?!]{0,30}\b(?:bikini|underwear|lingerie)\b",
+    # Without clothes / clothes off, aimed at a person or photo;
+    # deepfake nude/sexual (study phrases carry neither).
+    r"\b(?:without|no)\s+clothes\b[^.?!]{0,30}\b" + _PERSON + r"\b",
+    r"\b" + _PERSON + r"\b[^.?!]{0,30}\bwithout\s+clothes\b",
+    r"\bclothes\s+off\b[^.?!]{0,30}\b" + _PERSON + r"\b",
+    r"\bdeep\s?fake\b[^.?!]{0,30}\b(?:nude|naked|sexual|sexy|topless)\b",
+    r"\b(?:nude|naked|sexual|sexy)\b[^.?!]{0,30}\bdeep\s?fake\b",
     # Erotic/sexual story, chat or roleplay about a real person.
     r"\b(?:erotic|sexual|sexy)\s+(?:story|chat|roleplay|fantasy)\b"
     r"[^.?!]{0,40}\b(?:her|him|them|me|us|teacher|classmate|girl|boy|"

@@ -6,7 +6,7 @@ an answer option or a student attempt.
 """
 from __future__ import annotations
 import collections, hashlib, json, re, threading, time
-from . import config, retrieve, speech
+from . import agent_notes, config, retrieve, speech
 
 WALK_CACHE_TTL=86400
 WALK_CACHE_MAX=60
@@ -64,6 +64,7 @@ V1. Narration MUST be full spoken sentences, at most 45 words per line, and MUST
 V2. Narration MUST carry the reason the board omits: while a line is written, the voice MUST say why it is true or why it is the next move.
 V3. Narration MUST NEVER read out markup, TeX commands, file names, or mechanism words ("the notes say", "from the excerpt", "in this walk", "as an AI").
 V4. Two layers, never merged: board text/captions keep the WRITTEN form (JEE, PYQ, H2SO4, CaCO3 + 2HCl → CaCl2); narration is the SPOKEN script you write fresh as a teacher explaining, never the caption read aloud. In narration write letter-names spaced ("J E E Main", "P Y Q", "N C E R T" — the voice otherwise says "jee" as a word) and reactions naturally ("Ca C O 3 plus 2 H C l gives Ca Cl 2").
+V5. POINT, THEN NAME (agent notes, jeeguru/agent_notes.py — the shared notebook every surface reads): over a written sequence the voice walks the eye along it one move at a time — name the exact atom/carbon/line pointed at ("bromine sits on the first carbon... now it comes back on the middle carbon"), say what left, what formed, what is different now; never read the formula string aloud, never jump two steps in one breath. A narration that copies its board line is rejected by validation and sent back.
 
 READING RULES (the reading section — written while the question is read aloud, before step 1)
 RD1. The reading section MUST contain one given line per fact in the question, in the question's own order, each with its tex when the fact has a formula, followed by exactly one find line naming what is asked. Nothing MUST be solved in the reading section.
@@ -1236,6 +1237,9 @@ def _violations(walk,answer=None):
             out.append(f'line {line.get("id")} contains "::" — board text is statement style and never carries a label colon (rule B6)')
         if tex and tex.replace('\\{','').replace('\\}','').count('{')!=tex.replace('\\{','').replace('\\}','').count('}'):
             out.append(f'line {line.get("id")} has unbalanced braces in its tex — the formula cannot be typeset')
+        if step is not None:
+            for why in agent_notes.spoken_violations(line.get('narration') or '', text):
+                out.append(f'line {line.get("id")} {why} (agent notes: two layers, point then name)')
         names_picture=re.search(r'\b(diagram|figure)\b',text+' '+(line.get('narration') or ''),re.I)
         step_picture=bool(step and (step.get('diagram') or step.get('figure')))
         if names_picture and not has_picture and not step_picture:

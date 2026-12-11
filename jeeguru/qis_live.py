@@ -10,6 +10,8 @@ import json
 import os
 import re
 
+from . import agent_notes
+
 TOOLS = {"speak", "write_line", "draw", "highlight", "mark_option",
          "ask_gate", "open_detour", "close_detour", "pin_image",
          "fix", "finish"}
@@ -44,6 +46,8 @@ def _check_say(a, errors):
         errors.append("say must be spoken words only")
     if BANNED.search(say):
         errors.append("say contains banned name/link")
+    for why in agent_notes.spoken_violations(say, a.get("text") or ""):
+        errors.append(why)
 
 
 def validate_action(raw):
@@ -195,7 +199,8 @@ finish{say,answerTex,option?,keyPoint} (ends round).
 Every action except ask_gate carries say: spoken words only, max 240 chars, no TeX/symbols.
 Board lines are short. Concept first, then calculation. Never erase; fix strikes through.
 Ask a gate before the key step. Finish only when the answer is fully derived and checked.
-Never mention any notes author or video/channel."""
+Never mention any notes author or video/channel.
+""" + agent_notes.agent_notes_block()
 
 
 def build_messages(body, complaint=None):
