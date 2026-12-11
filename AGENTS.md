@@ -21,3 +21,17 @@ change (rewrite, never log-append), so docs always describe the
 code and settings as they are now. Setup pages in
 `docs/knowledge/setup/` must stay accurate enough to recreate
 the whole system from zero with account access alone.
+
+STRICT RULE — context-owner suggestions (Suyash, 2026-12-11
+12:16 IST): when a design, caption, speech/voice, wording or
+teaching decision depends on content, bring back the agent who
+read or wrote that content and take its suggestions before
+finalising — only that agent holds the context. His example:
+voice reading Chemistry wrong all over the app; the agents who
+read the notes and wrote the Chemistry Concept Notes know how
+each formula, ion and name should be spoken and captioned, so
+they design the captioning. Every agent who did any task returns
+suggestions with its report; the coordinator uses them or names
+why not. Original agent gone = read its report + knowledge page
+first, never restart blind. Full page:
+`docs/knowledge/agent-context-suggestions.md`.

@@ -6,6 +6,9 @@ Then the page for the feature you are changing. Strict rule
 paragraph here in the same change — never append a log. Run
 `scripts/check_knowledge_base.py` before landing.
 
+- `docs/knowledge/agent-context-suggestions.md` — context-owner
+  suggestions rule: agents who read/wrote content suggest its
+  design/caption/speech; every task agent returns suggestions.
 - `docs/knowledge/agent-notes.md` — agent notes: written vs
   spoken teacher voice, point-then-name, guardrails
   (`jeeguru/agent_notes.py`).

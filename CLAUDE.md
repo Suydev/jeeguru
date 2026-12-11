@@ -204,6 +204,20 @@ tool/model words, no raw ids in prose).
 - **Depth rule**: every Concept Sheet topic depth-checked against its
   own pages (mechanisms, contrasts, conditions, traps) — depth
   evidence, not counts alone.
+- **Context-owner suggestions rule (Suyash, 2026-12-11 12:16 IST)**:
+  when a design, caption, speech/voice, wording or teaching decision
+  depends on content, bring back the agent who read or wrote that
+  content and take its suggestions before finalising — only that agent
+  holds the context. Example: voice reading Chemistry wrong all over
+  the app (an ion spoken as a power) — the agents who read the notes
+  and wrote the Chemistry Concept Notes know how each formula, ion and
+  name should be spoken and captioned, so they design the captioning,
+  not a fresh agent guessing. Every agent who did any task returns
+  suggestions with its report (risks, next layer, design/caption/
+  speech calls); the coordinator reads them, uses them, or names why
+  not. If the original agent is gone, its report + knowledge page are
+  the context — read them first, never restart blind. Full page:
+  `docs/knowledge/agent-context-suggestions.md`.
 
 ## Push / deploy discipline
 
