@@ -5,7 +5,7 @@ degree pt. 3 #ai #claude", Nem Blagojevic (@nemblagojevic), 35s,
 uploaded 2026-12-10. On-screen title: "PART 3: RAG — search your own
 data, put a model on top". Studied 2026-12-11 on Suyash's order:
 full transcript (Whisper, no captions on the Short) + frames every 2s
-in `~/workspace/youtube/research/rag-short-f81lWUjfbgY/`.
+in the local youtube/research/rag-short-f81lWUjfbgY evidence folder.
 
 ## What the video actually teaches (easy words)
 
