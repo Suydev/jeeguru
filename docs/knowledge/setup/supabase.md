@@ -57,7 +57,7 @@ sole Owner, MFA off at last check 2026-12-10).
 
 Site URL: `https://jeeguru.vercel.app`
 
-Redirect allow-list (14 entries, all verified present):
+Redirect allow-list (19 entries, all verified present; dpdns five added + re-read via Management API 2026-12-11):
 - `https://jeeguru.vercel.app/reset-password`
 - `https://jeeguru.vercel.app/login`
 - `https://jeeguru.vercel.app/**`
@@ -72,10 +72,18 @@ Redirect allow-list (14 entries, all verified present):
 - `https://jeeguru.pages.dev`
 - `https://jeeguru.pages.dev/**`
 - `https://jeeguru.pages.dev/api/auth/google/callback`
+- `https://jeeguru.dpdns.org`
+- `https://jeeguru.dpdns.org/reset-password`
+- `https://jeeguru.dpdns.org/login`
+- `https://jeeguru.dpdns.org/**`
+- `https://jeeguru.dpdns.org/api/auth/google/callback`
 
 Cloudflare entries were added ahead of upload (Suyash's order) so
-sign-in works the moment Pages serves. When a custom domain
-arrives, add its three forms the same way BEFORE flipping DNS.
+sign-in works the moment Pages serves. Custom domain `jeeguru.dpdns.org` (DigitalPlat, Vercel-valid)
+added 2026-12-11 in the five forms above; Site URL stays
+`https://jeeguru.vercel.app` until Suyash flips primary.
+When another custom domain arrives, add its forms the same
+way BEFORE flipping DNS.
 
 ## Database as code
 
