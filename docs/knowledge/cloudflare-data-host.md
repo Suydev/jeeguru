@@ -179,12 +179,17 @@ branch tree in the migration report). Rules:
 - **`.vercelignore` carries `browser-data/`** so the payload never
   enters the Vercel function bundle.
 - **Branch deletion gate (do not delete `data-site` before all
-  four):** (1) a master `browser-data/` → Cloudflare sync run
-  succeeds with both secrets and the live shard markers match;
-  (2) live jeeguru-data.pages.dev/idx/manifest.json generation
-  equals `browser-data/idx/manifest.json`; (3) app fallback in
-  `web/src/lib/dataHost.ts` no longer points at
-  `suydev.github.io` (flip to Cloudflare-only / previous-deployment
-  fallback and deploy); (4) GitHub Pages source for the repo is
-  disabled. Until then `data-site` stays frozen as rollback and
-  nothing new lands there.
+  four):** (1) DONE 2026-12-11 — master `browser-data/` →
+  Cloudflare sync runs succeed with both secrets, PNG shards
+  bootstrapped, live markers match; (2) DONE 2026-12-11 — live
+  jeeguru-data.pages.dev/idx/manifest.json generation
+  g-57313b2e4c55 equals master `browser-data/`, bank.db sha256
+  verified live (21,949 questions); (3) CODE DONE 2026-12-11 —
+  app fallback in `web/src/lib/dataHost.ts` is Cloudflare-only,
+  no `suydev.github.io` anywhere in the data host config;
+  DEPLOY of this build is still owed before it counts;
+  (4) GitHub Pages source disabled — only after (3) is deployed
+  and dummy-proven live. Until then `data-site` stays frozen as
+  rollback and nothing new lands there. Delete order after
+  deploy proof: disable Pages, verify app data still loads,
+  then delete `data-site`.

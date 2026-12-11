@@ -3,21 +3,21 @@
  * 2026-12-10). Every index piece, sheet, question body and figure fetch
  * points through here — no hard-coded data host anywhere else.
  *
- * Today: GitHub Pages is primary. When the Cloudflare Pages copy is
- * proven, set VITE_DATA_BASE_URL to the Cloudflare address in
- * web/.env.production (one line) and GitHub becomes the automatic
- * fallback: fetches try primary first, then fallback, so a host outage
- * never breaks a surface.
+ * Today: Cloudflare Pages is primary and the only data house
+ * (2026-12-11, master-only data folder; GitHub Pages fallback retired
+ * so the old data-site branch can be deleted once this build is
+ * deployed and Pages is disabled). VITE_DATA_FALLBACK_URL may point
+ * at a second Cloudflare copy later; unset, fallback = primary and
+ * dataUrls dedupes to one URL.
  *
  * Optional split hosts exist because Cloudflare's free plan caps one
  * Pages site at 20,000 files and our figure sets alone pass that:
  * img/ and dia/ can each live on their own Pages project via
  * VITE_IMG_BASE_URL / VITE_DIA_BASE_URL. Unset = same host as data.
- * Fallback for a split area is the fallback data host (GitHub carries
- * the whole tree), so splitting never loses the safety net.
+ * Fallback for a split area is the fallback data host.
  */
 
-const GITHUB_DATA_BASE = 'https://suydev.github.io/jeeguru/'
+const CLOUDFLARE_DATA_BASE = 'https://jeeguru-data.pages.dev/'
 
 function cleanBase(value: string | undefined): string | null {
   const v = (value ?? '').trim()
@@ -42,12 +42,12 @@ function envBase(name: string): string | null {
   }
 }
 
-/** Primary data host (Cloudflare once flipped, GitHub until then). */
-export const DATA_BASE = envBase('VITE_DATA_BASE_URL') ?? GITHUB_DATA_BASE
+/** Primary data host: Cloudflare Pages. */
+export const DATA_BASE = envBase('VITE_DATA_BASE_URL') ?? CLOUDFLARE_DATA_BASE
 
-/** Fallback data host; GitHub Pages unless explicitly overridden. */
+/** Fallback data host; same Cloudflare house unless overridden. */
 export const DATA_FALLBACK_BASE =
-  envBase('VITE_DATA_FALLBACK_URL') ?? GITHUB_DATA_BASE
+  envBase('VITE_DATA_FALLBACK_URL') ?? DATA_BASE
 
 const IMG_BASE = envBase('VITE_IMG_BASE_URL')
 const DIA_BASE = envBase('VITE_DIA_BASE_URL')
@@ -98,7 +98,7 @@ export function fallbackDataUrl(url: string): string | null {
       if (alt) return alt
     }
   }
-  // Shard-2 img host, and any pages.dev/github.io data path.
+  // Shard-2 img host, and any pages.dev data path.
   const m = url.match(/^https:\/\/[^/]+\/((?:img|dia)\/.+)$/)
   if (m) {
     const alt = dataUrls(m[1]).find((u) => u !== url)
