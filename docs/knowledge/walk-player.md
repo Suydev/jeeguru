@@ -107,6 +107,6 @@ return to the exact line. No notes/transcript artefact inside the walk.
   clock, rect re-read every frame so it stays glued on scroll,
   reduced-motion shows the finished stroke. Geometry gate:
   `web/tests/human_pointer_test.ts`. Dummy localhost proof:
-  `~/workspace/jeeguru-walk-rebuild/human-pointer-dummy/`
+  ~/workspace/jeeguru-walk-rebuild/human-pointer-dummy/ (local dummy, not in repo)
   (shot-all.png eye-checked). Owed: real-phone Neerja offset +
   dummy drive on production after deploy.
