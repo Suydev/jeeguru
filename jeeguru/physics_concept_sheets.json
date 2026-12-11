@@ -656,7 +656,8 @@
    "Photon recoil: emitting atom recoils with $p=h/\\lambda$, losing $p^2/2M$; absorption/emission wavelengths differ slightly from level difference.",
    "Positronium and muonic atoms: replace $m$ by reduced mass $\\mu$ everywhere; muonic hydrogen radius shrinks by about $m_\\mu/m_e\\approx207$ (with reduced-mass care).",
    "Selection-rule reality: Bohr allows any $n_i\\to n_f$, real atoms restrict angular momentum change; JEE rarely tests it beyond line counting.",
-   "Rydberg constant depends on nuclear mass, $R_M=R_\\infty/(1+m/M)$ — the isotope shift behind deuterium discovery."
+   "Rydberg constant depends on nuclear mass, $R_M=R_\\infty/(1+m/M)$ — the isotope shift behind deuterium discovery.",
+   "Bonus — Molecular rotation (Bohr quantisation applied to a rotor): L=n h/2π gives E_n=L²/2I=n²h²/(8π²I), n=1,2,...; excitation 1→2 costs 3h²/(8π²I). For a diatomic, I=μr² with μ=m1m2/(m1+m2), so bond length r=√(I/μ)."
   ],
   "pyqEvidence": {
    "asked2019_2026": 108,
@@ -1339,7 +1340,10 @@
    "Centre-of-mass frame collision trick: in CM frame speeds just scale by $e$ and reverse along normal; transform back — fastest for oblique multi-body hits.",
    "Two identical spheres struck simultaneously by third (notes p.82): symmetry gives equal speeds, momentum along incident direction plus $e$ along each line of impact.",
    "Chain falling on table force $=3mg/2$ when half fallen (weight $mg/2$ + momentum flux $mg$); heap-forming chain differs.",
-   "Energy in CM frame with perpendicular velocities: $K'=\\tfrac12\\mu|\\vec v_1-\\vec v_2|^2$ works for any angle, not only head-on."
+   "Energy in CM frame with perpendicular velocities: $K'=\\tfrac12\\mu|\\vec v_1-\\vec v_2|^2$ works for any angle, not only head-on.",
+   "Bonus border facts (angular momentum): L = r x p and torque tau = r x F about a point; for horizontal motion at height h below the point, |L| = h x |p|. Internal forces (gravity between fragments) conserve total L about the CM/centroid.",
+   "Bonus border facts (linear restoring force): F = -k(x-x_eq) is SHM with omega = sqrt(k/m), x = x_eq + A cos(omega t + phi); elastic wall bounce reverses velocity without changing amplitude, so phase timing to equilibrium/maximum follows omega t = pi/3, pi/2, pi landmarks.",
+   "Bonus border facts: rolling without slipping KE = (1/2)Mv_cm^2 (1 + I/(MR^2)), so a solid disc has (3/4)Mv^2; collision KE loss retained as heat gives temperature rise Delta T = Delta K_loss/(M_total c)."
   ],
   "pyqEvidence": {
    "asked2019_2026": 108,
@@ -4418,7 +4422,8 @@
    "Bonus: skin depth / conductors absorb EM waves strongly; good conductor reflects radio waves, hence metal shielding/Faraday cage for EM signals.",
    "Bonus: polarisation — $E$ direction defines polarisation plane; only transverse waves polarise, proving EM wave transverse nature.",
    "Bonus: photon link $E_{ph}=hf=hc/\\lambda$ (notes p.8 of Communication pack): gamma MeV, X-ray keV, visible eV scale — spectrum energy rises with frequency.",
-   "Bonus: Earth satellites detect infrared from Earth/weather; ozone UV absorption and greenhouse IR absorption are spectrum-atmosphere applications in notes p.43."
+   "Bonus: Earth satellites detect infrared from Earth/weather; ozone UV absorption and greenhouse IR absorption are spectrum-atmosphere applications in notes p.43.",
+   "Bonus: radiation pressure inside a medium of refractive index n is nI/c for complete absorption (2nI/c for perfect reflection), since momentum flux is I/v = nI/c; vacuum values I/c and 2I/c are the n=1 case."
   ],
   "pyqEvidence": {
    "asked2019_2026": 129,
@@ -4736,7 +4741,8 @@
    "Meter bridge best balance near 50 cm (minimum error).",
    "Battery key first, galvanometer key second (post office box).",
    "Index error corrected separately for object and image distances.",
-   "Least count is the default $\\Delta$ for a reading."
+   "Least count is the default $\\Delta$ for a reading.",
+   "Elongation/difference from two vernier readings: exam convention takes maximum error in the difference as one least count (Δl=LC), not 2 LC, when the same instrument measures both positions (Searle extension questions)."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -5447,7 +5453,8 @@
    "Stokes terminal velocity and Poiseuille flow are viscous-flow results, not Bernoulli; 27 such PYQs excluded from count.",
    "Chimney/draught: hot gas density difference plus continuity/Bernoulli with adiabatic relation in Advanced question, filtered as thermo-flow bonus.",
    "Cavitation: pressure in fast throat can fall to vapour pressure, bubbles form and collapse, damaging propellers/pumps.",
-   "Coanda effect and real wing lift need circulation/Kutta condition beyond simple Bernoulli speed-difference model."
+   "Coanda effect and real wing lift need circulation/Kutta condition beyond simple Bernoulli speed-difference model.",
+   "Bonus (adiabatic compressible chimney flow): mass flow rho A v is constant, adiabatic rho proportional T^(1/(gamma-1)) and P proportional rho^gamma; energy per unit mass c_p T + v^2/2 + g h is constant with c_p = gamma R_specific/(gamma-1), R_specific = P/(rho T). Incompressible Bernoulli does not apply."
   ],
   "pyqEvidence": {
    "asked2019_2026": 28,
@@ -6472,7 +6479,8 @@
    "Graham effusion/diffusion rate $\\propto1/\\sqrt M$ at same $P,T$ — same root-mass law as molecular speeds; used to separate isotopes/enrich mixtures.",
    "Speed of sound in ideal gas $c=\\sqrt{\\gamma RT/M}=\\sqrt{\\gamma P/\\rho}$; ratio $c/v_{rms}=\\sqrt{\\gamma/3}$.",
    "Adiabatic relations $PV^\\gamma=$ const, $TV^{\\gamma-1}=$ const need $\\gamma$ from $f$; larger $f$ means $\\gamma$ closer to 1 and gentler adiabatic cooling.",
-   "Thermal conductivity/viscosity of a dilute gas are roughly pressure-independent because $\\lambda\\propto1/n$ cancels carrier density — a favourite conceptual extension."
+   "Thermal conductivity/viscosity of a dilute gas are roughly pressure-independent because $\\lambda\\propto1/n$ cancels carrier density — a favourite conceptual extension.",
+   "Bonus (adiabatic work): W_on = Delta U = (P2V2 - P1V1)/(gamma-1) with PV^gamma constant; for a small radial compression a << R of a bubble at pressure p0, work against the excess pressure is second order, W = 6 gamma pi p0 R a^2."
   ],
   "pyqEvidence": {
    "asked2019_2026": 162,
@@ -8515,7 +8523,8 @@
    "$\\tau=1/\\lambda\\approx1.44T_{1/2}$; $T_{1/2}=0.693/\\lambda$.",
    "Activity $A=\\lambda N$ in Bq needs $\\lambda$ in s$^{-1}$; 1 Ci $=3.7\\times10^{10}$ Bq.",
    "Equilibrium $\\lambda_1N_1=\\lambda_2N_2$; branching $\\lambda_{eff}=\\lambda_1+\\lambda_2$.",
-   "Fission $\\approx200$ MeV/nucleus, slow neutrons, $K=1$ steady; fusion needs $\\sim10^7$ K, Sun net 26.7 MeV per He."
+   "Fission $\\approx200$ MeV/nucleus, slow neutrons, $K=1$ steady; fusion needs $\\sim10^7$ K, Sun net 26.7 MeV per He.",
+   "Beta decay proceeds by the weak nuclear force (it changes a neutron into a proton or vice versa); alpha/gamma decay do not."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -8533,7 +8542,9 @@
    "Notes call ${}^{209}$Bi heaviest stable (p.7); it actually alpha-decays with $T_{1/2}\\sim10^{19}$ yr — effectively stable for JEE, and ${}^{62}$Ni marginally beats ${}^{56}$Fe in $B/A$.",
    "Geiger-Nuttall idea behind alpha PYQs: alpha decay probability is extremely sensitive to $Q$ (tunnelling), so small $Q$ change means huge half-life change.",
    "Mirror nuclei (same $A$, $Z$ and $N$ swapped) differ in mass mainly by Coulomb energy — a favourite Advanced-style estimate using $R=R_0A^{1/3}$.",
-   "Reactor numbers: 1 kg ${}^{235}$U fully fissioned $\\approx8.2\\times10^{13}$ J (p.40); always apply operating-time fraction before dividing power."
+   "Reactor numbers: 1 kg ${}^{235}$U fully fissioned $\\approx8.2\\times10^{13}$ J (p.40); always apply operating-time fraction before dividing power.",
+   "Bonus — Coulomb term in binding: proton pairs repel with total energy ∝ Z(Z-1)/R, R∝A^1/3, so E_b^p-E_b^n is negative and scales as Z(Z-1)A^-1/3; beta-plus decay (Z falls) raises proton binding. Constants: e²/(4πε0)=1.44 MeV·fm, k_B=1.38×10^-23 J/K for barrier estimates (Coulomb PE at separation r is 1.44/r(fm) MeV for two unit charges).",
+   "Bonus — Lawson criterion for fusion: promising design maximises density × confinement time (nτ); compare the product, not either factor alone."
   ],
   "pyqEvidence": {
    "asked2019_2026": 117,
@@ -9481,7 +9492,9 @@
    "Same KE: $\\lambda\\propto1/\\sqrt m$; same momentum: same $\\lambda$; same $V$: $1/\\sqrt{mq}$.",
    "Davisson-Germer: 54 V, $50^\\circ$ peak, Ni crystal, $\\lambda\\approx1.65$ angstrom.",
    "Compton $\\Delta\\lambda=(h/m_ec)(1-\\cos\\theta)$, max at $180^\\circ$, independent of $\\lambda$.",
-   "Notes typos: Einstein year printed 1805 (p.11, actually 1905); 'Celsius 1.9 eV' p.6 is caesium."
+   "Notes typos: Einstein year printed 1805 (p.11, actually 1905); 'Celsius 1.9 eV' p.6 is caesium.",
+   "Stopping potential sign: the retarding potential is the collector made negative relative to the emitter, magnitude V0=(hν-φ0)/e rising linearly with ν; exam wording 'negative potential suppresses emission' means this retarding collector potential.",
+   "Spectrum ranges for colour/range questions: visible ≈400-700 nm (violet shortest, then blue, green, yellow, red longest); X-rays ≈0.01-10 nm. If λ0 falls at the violet edge, pick the shortest-wavelength colour listed."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -10835,7 +10848,9 @@
    "Emitter heavily doped, base thin and lightly doped, collector moderately doped and larger.",
    "NAND and NOR are universal: any gate can be built from either alone.",
    "XOR output 1 only when inputs differ; XNOR output 1 only when inputs are same.",
-   "All 184 PYQs here are JEE Main — no Advanced questions in this bank chapter 2019-2026."
+   "All 184 PYQs here are JEE Main — no Advanced questions in this bank chapter 2019-2026.",
+   "Device construction facts: solar-cell junction area is large (collect more light), not narrow; LED junction is heavily doped for fast recombination. LED intensity rises with forward current only up to its rated maximum — 'continuous/unlimited increase' statements are false.",
+   "Depletion widths split inversely with doping: charge equality N_A x_p = N_D x_n, so depletion extends farther into the lightly doped side."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -11524,7 +11539,8 @@
    "Notes gap is real: harmonics/pipes/beats are bonus here but dominate PYQs — learn them.",
    "Overtone number is not harmonic number in a closed pipe.",
    "Joined string: tension and frequency common, wavelength and speed differ by part.",
-   "End correction adds about $0.6\\times$ radius to each open end when asked."
+   "End correction adds about $0.6\\times$ radius to each open end when asked.",
+   "End correction e is about 0.6 x radius = 0.3 x diameter per open end, NOT 0.6 x riameter; first resonance reading = lambda/4 - e. (Correction: replace e approx 0.6r in the formulas list with e approx 0.6r.)"
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -11542,7 +11558,8 @@
    "REQUIRED BONUS 2 — Organ pipes: open-open $f_n=nv/2L$ (all harmonics, antinodes at ends); closed-open $f_n=(2n-1)v/4L$ (odd only, node at closed, antinode at open); end correction $e\\approx0.6r$ per open end.",
    "REQUIRED BONUS 3 — Resonance tube/column: first resonance $l_1+e=\\lambda/4$, second $l_2+e=3\\lambda/4$, so $v=2f(l_2-l_1)$; jagged/old tube questions still use length difference.",
    "REQUIRED BONUS 4 — Beats: $f_{beat}=|f_1-f_2|$; wax on fork lowers its $f$, filing raises it; fork series with constant beat step is an arithmetic progression; beats from two wavelengths use $f=v/\\lambda$.",
-   "REQUIRED BONUS 5 — Sonometer and joined-wire resonance: $f\\propto\\sqrt T/(L\\sqrt\\mu)$; joint as node means each segment holds integer half-wavelengths at common frequency; Advanced four-string problems are pure ratio work in $1/(L\\sqrt\\mu)$."
+   "REQUIRED BONUS 5 — Sonometer and joined-wire resonance: $f\\propto\\sqrt T/(L\\sqrt\\mu)$; joint as node means each segment holds integer half-wavelengths at common frequency; Advanced four-string problems are pure ratio work in $1/(L\\sqrt\\mu)$.",
+   "Bonus (variable-tension rope): pulse speed is local, v(x) = sqrt(T(x)/mu); frequency stays fixed along the rope so wavelength follows local speed, lambda(x) = v(x)/f; travel time integral of dx/v(x) is the same in both directions."
   ],
   "pyqEvidence": {
    "asked2019_2026": 37,
@@ -11864,7 +11881,8 @@
    "Connected soap bubbles: air flows from smaller (higher pressure) to bigger.",
    "Soap/detergent lowers surface tension and contact angle; heating lowers $T$; salt raises it.",
    "Mass of water risen in capillary is proportional to radius, though height is inverse.",
-   "Floating/wetted bodies: surface tension force acts along tangent at contact perimeter, direction matters."
+   "Floating/wetted bodies: surface tension force acts along tangent at contact perimeter, direction matters.",
+   "Soap/detergent lowers the surface tension of water (surfactant molecules crowd the surface), so soap water has lower surface tension than fresh water; hot water also flows faster because liquid viscosity falls with temperature."
   ],
   "callout": {
    "title": "NCERT HOTS",

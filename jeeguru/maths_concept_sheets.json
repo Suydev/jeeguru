@@ -7193,7 +7193,9 @@
    "Bonus — Parametric area: astroid $x=a\\sin^3t$, $y=a\\cos^3t$ (i.e. $x^{2/3}+y^{2/3}=a^{2/3}$) encloses $\\frac{3\\pi a^2}{8}$ via $A=|\\int y\\,x'(t)dt|$ with symmetry; the sign only tells direction of travel, area is its modulus.",
    "Bonus — Loops: $ay^2=x^2(a-x)$ loops between $x=0$ and $x=a$ with area $\\frac{8a^2}{15}$ (double the upper branch); domain first — where the right side is negative there is no curve, and a repeated root at the origin means the loop is pinched there.",
    "Bonus — Finite area, infinite reach: cissoid $y^2(2a-x)=x^3$ runs to the asymptote $x=2a$ yet encloses $3\\pi a^2$ with it, and $xy^2=a^2(a-x)$ encloses $\\pi a^2$ with the $y$-axis. Substitute $x=2a\\sin^2\\theta$ type forms to tame the asymptote end.",
-   "Bonus — Equal areas determine the function: if a moving point $P$ on an unknown curve keeps two shaded areas equal for every position, differentiate the equality of integrals with respect to $P$'s coordinate — the notes' $y=x^2$ versus $y=2x$ set-up gives $f(x)=x^3-x^2$ without ever integrating fully."
+   "Bonus — Equal areas determine the function: if a moving point $P$ on an unknown curve keeps two shaded areas equal for every position, differentiate the equality of integrals with respect to $P$'s coordinate — the notes' $y=x^2$ versus $y=2x$ set-up gives $f(x)=x^3-x^2$ without ever integrating fully.",
+   "Bonus — symmetry (King): if f(a+b-x)=f(x) on [a,b], then ∫_a^b x f(x)dx = ((a+b)/2)∫_a^b f(x)dx — substitute u=a+b-x and add; the area R2 and the first moment R1 differ by the midpoint factor.",
+   "Bonus — sqrt((1+sinx)/cosx) and sqrt((1-sinx)/cosx) are half-angle ratios: with t=tan(x/2) they are sqrt((1+t)/(1-t)) and sqrt((1-t)/(1+t)), whose difference is 2t/sqrt(1-t^2); then dx=2dt/(1+t^2)."
   ]
  },
  "Functions": {
@@ -7707,7 +7709,8 @@
    "Bonus — Solving $f(x)=f^{-1}(x)$: for increasing $f$ every solution lies on $y=x$ (if $f(x)>x$ then $f^{-1}(x)<x$), so just solve $f(x)=x$ on the common domain. For decreasing $f$ this fails: off-line solutions occur in mirror pairs, and most wrong answers come from forgetting to restrict to where both $f$ and $f^{-1}$ are defined.",
    "Bonus — What the two halves of a composite prove: if $f\\circ g$ is one-one then $g$ is one-one, and if $f\\circ g$ is onto then $f$ is onto — but the reverse claims are false in general. On finite sets of equal size one-one and onto come together; between $\\mathbb{N}$ and $\\mathbb{Z}$ they split apart, which is exactly the Advanced trap (a $g$ with $g(f(x))=2^x$ forces $f$ one-one).",
    "Bonus — Multiplicative counting on a finite set: for $f(mn)=f(m)\\cdot f(n)$ whenever $mn$ stays in the set, values at primes (and at 1) are free and everything else is forced — but a number with two factorisations inside the set forces a consistency condition. Count the truly free choices, not the elements. Notes-only extra (PDF pp.70-72): homogeneous means $f(tx,ty)=t^n f(x,y)$; implicit means $y$ is not separated (e.g. $y^2=x$ is two functions $y=\\pm\\sqrt{x}$, not one).",
-   "Bonus — Regularity (a smoothness clue) decides functional equations on $\\mathbb{R}$: $f(x+y)=f(x)+f(y)$ plus continuity at one point, or monotonicity, or boundedness on any interval, forces $f(x)=cx$; with no such clue, wild solutions exist and JEE silently assumes the nice one. For $f(x+y)=f(x)f(y)$, settle $f(0)$ first: $f(0)=0$ forces $f\\equiv0$, otherwise $f(0)=1$ and values stay positive where the rule allows halving."
+   "Bonus — Regularity (a smoothness clue) decides functional equations on $\\mathbb{R}$: $f(x+y)=f(x)+f(y)$ plus continuity at one point, or monotonicity, or boundedness on any interval, forces $f(x)=cx$; with no such clue, wild solutions exist and JEE silently assumes the nice one. For $f(x+y)=f(x)f(y)$, settle $f(0)$ first: $f(0)=0$ forces $f\\equiv0$, otherwise $f(0)=1$ and values stay positive where the rule allows halving.",
+   "Bonus — Border facts: sin x < x for x > 0, so x - sin x is strictly increasing on R (odd, derivative 1 - cos x >= 0 with isolated zeros); a continuous function into a finite set is constant on each interval of its domain (hence locally constant and differentiable there); inverse-function derivative g'(x) = 1/f'(g(x)) for g = f^{-1} — evaluate f' at the input g(x), never at x."
   ]
  },
  "Circle": {
@@ -9393,7 +9396,8 @@
    "Bonus — $SP,ST,SQ$ in GP ($T$ = tangent intersection) plus $\\angle PSQ$ facts: tangent portion between directrix and curve subtends right angle at focus, so $PQ$ (tangent intercept) is diameter of circle through $S$.",
    "Bonus — Co-normal circle $x^2+y^2-(h+2a)x-\\frac{k}{2}y=0$ through vertex and three feet; two of three normals perpendicular gives locus $y^2+3a^2-ax=0$ from cubic roots ($m_1m_2=-1$, $m_1m_2m_3=-k/a$).",
    "Bonus — General conic test: $h^2=ab$ with $\\Delta\\ne0$ is parabola, $\\Delta=0$ degenerates to pair of lines (focus on directrix); $(PM)^2=(\\text{latus rectum})(PN)$ form builds equation from axis + tangent-at-vertex lines directly: $\\frac{(lx+my+n)^2}{l^2+m^2}=L\\cdot\\frac{l'x+m'y+n'}{\\sqrt{l'^2+m'^2}}$ with signs chosen by opening side.",
-   "Bonus — Diameter $y=2a/m$ and constant sub-normal $2a$: midpoints of chords of fixed slope lie on axis-parallel line, and normal's axis-intercept $N$ satisfies $SN=SP$ ($N=(2a+at^2,0)$) — isosceles-triangle angle chases in reflection problems."
+   "Bonus — Diameter $y=2a/m$ and constant sub-normal $2a$: midpoints of chords of fixed slope lie on axis-parallel line, and normal's axis-intercept $N$ satisfies $SN=SP$ ($N=(2a+at^2,0)$) — isosceles-triangle angle chases in reflection problems.",
+   "Bonus — shortest distance between two mirror-image curves (e.g. parabolas reflected in y=x): the closest pair are reflections of each other and the joining line is perpendicular to the mirror line, equivalently tangent at the closest point is parallel to the mirror line — set tangent slope equal to mirror slope, reflect the point."
   ]
  },
  "Statistics": {
@@ -11004,7 +11008,8 @@
    "Bonus — Incentre locus: incentre of triangle $PF_1F_2$ ($P$ on ellipse, $F_1,F_2$ foci) traces a smaller ellipse $x^2/(ae)^2+y^2/(be/(1+e))^2=1$-type with eccentricity $\\sqrt{2e/(1+e)}$ — derived from side-weighted incentre coordinates using $PF_1=a+ex$, $PF_2=a-ex$ (notes p.35).",
    "Bonus — Nested similar ellipses: if each next ellipse's foci are previous minor-axis ends and it touches at previous major-axis ends, constant eccentricity obeys $e^2+e-1=0$, so $e=(\\sqrt5-1)/2$ — golden-ratio ellipse (notes p.31).",
    "Bonus — Foot of perpendicular from centre on any tangent traces $a^2x^2+b^2y^2=(x^2+y^2)^2$; normals at corresponding ellipse/circle points $P,Q$ meet on $x^2+y^2=(a+b)^2$ (notes pp.44-45,51).",
-   "Parabola y^2=4kx latus rectum ends (k,±2k) (cross-chapter fact needed for common-latus-rectum questions)."
+   "Parabola y^2=4kx latus rectum ends (k,±2k) (cross-chapter fact needed for common-latus-rectum questions).",
+   "Bonus — normals at eccentric angles θ, θ+2π/3, θ+4π/3 (equilateral triangle on auxiliary circle, projected to ellipse) are concurrent: write the three normal equations ax secθ-by cosecθ=a^2-b^2 and use the 2π/3 spacing — the determinant vanishes, so two normals' intersection lies on the third."
   ]
  },
  "Inverse Trigonometric Functions": {
@@ -12542,7 +12547,8 @@
    "Bonus — Leibniz rule for the $n$th derivative of a product: $(uv)^{(n)}=\\sum_{k=0}^n\\binom nk u^{(k)}v^{(n-k)}$. With $u=x^2$ or $\\sin x$ most terms die, giving $n$th derivatives of $x^2e^x$, $x\\sin x$ in three terms.",
    "Bonus — Even/odd flip: derivative of an even differentiable function is odd, of an odd function is even (notes pp.59–60); so an even $f$ has $f'(0)=0$, and all odd-order derivatives of an even $f$ vanish at $0$ — free values in successive-differentiation questions.",
    "Bonus — Homogeneous shortcut: if $F(x,y)=0$ with $F$ homogeneous (every term same total degree), then $dy/dx$ depends only on $y/x$; put $y=vx$ to see it. Notes p.52: a homogeneous equation of degree $n$ is $n$ lines through the origin, so $y'$ is constant along each line.",
-   "Bonus — Derivative as a limit in reverse: $\\lim_{h\\to0}\\frac{f(a+h)-f(a-h)}{2h}=f'(a)$ if $f'(a)$ exists, but this symmetric limit can exist when $f'(a)$ does not ($f=|x|$ at $0$ gives $0$). L'Hospital-flavoured limits $\\lim [2f(x)-3f(2x)+f(4x)]/x^2$ (notes p.65) need $f''(0)$ and careful chain factors $2,4$ squared."
+   "Bonus — Derivative as a limit in reverse: $\\lim_{h\\to0}\\frac{f(a+h)-f(a-h)}{2h}=f'(a)$ if $f'(a)$ exists, but this symmetric limit can exist when $f'(a)$ does not ($f=|x|$ at $0$ gives $0$). L'Hospital-flavoured limits $\\lim [2f(x)-3f(2x)+f(4x)]/x^2$ (notes p.65) need $f''(0)$ and careful chain factors $2,4$ squared.",
+   "Bonus — Integral border (FTC): d/dx of integral_0^{u(x)} f(t) dt is f(u(x))·u'(x); substitute first if the integrand has sqrt(t) (t = s^2 turns integral_0^{x^2} f(sqrt t) dt into integral_0^x 2s f(s) ds, derivative 2x f(x)). Differentiating F(x^2) = x^2(1+x) gives 2x f(x^2) = 2x + 3x^2 directly."
   ]
  },
  "Indefinite Integrals": {
@@ -13059,7 +13065,9 @@
    "Bonus — Chebyshev's binomial test: $\\int x^m(a+bx^n)^p dx$ is elementary only if $p$, $\\frac{m+1}{n}$, or $\\frac{m+1}{n}+p$ is an integer; checking this first tells you which substitution (ratio, $a+bx^n=t^k$, or $ax^{-n}+b=t^k$) will work — it explains the $(x-a)^p(x-b)^q$ PYQs.",
    "Bonus — Euler substitutions for $\\int R(x,\\sqrt{ax^2+bx+c})dx$: $\\sqrt{ax^2+bx+c}=t-\\sqrt a\\,x$ ($a>0$) rationalises the root in one move when completing the square stalls.",
    "Bonus — Weierstrass $t=\\tan\\frac x2$ is undefined at $x=\\pi+2k\\pi$, so its antiderivative can jump there; on an interval crossing that point the constant $C$ may differ on each side — domain first, formula second.",
-   "Bonus — Not everything integrates in elementary terms: $\\int e^{x^2}dx$, $\\int\\frac{\\sin x}{x}dx$, $\\int\\frac{dx}{\\ln x}$ have no closed form in standard functions; if a JEE-style integrand looks like these, you have misread it — look again for the hidden derivative."
+   "Bonus — Not everything integrates in elementary terms: $\\int e^{x^2}dx$, $\\int\\frac{\\sin x}{x}dx$, $\\int\\frac{dx}{\\ln x}$ have no closed form in standard functions; if a JEE-style integrand looks like these, you have misread it — look again for the hidden derivative.",
+   "Bonus — inverse-trig conversions before parts: sin^-1(t/sqrt(t^2+a^2))=tan^-1(t/a), cos^-1(t/sqrt(t^2+a^2))=tan^-1(a/t) (t>0), tan^-1(2x/(1-x^2))=2tan^-1x (|x|<1) — a root-quadratic inside sin^-1/cos^-1 is a tan^-1 in disguise; convert, then parts with 1.",
+   "Bonus — border fact (Definite): d/dx ∫_{a(x)}^{b(x)} f(t)dt = f(b(x))b'(x)-f(a(x))a'(x); a variable limit inside an indefinite-looking question is differentiated, never integrated."
   ]
  },
  "Trigonometric Ratio and Identites": {
@@ -14594,7 +14602,10 @@
    "Bonus — Excentral triangle (joining the three excentres $I_1I_2I_3$): $ABC$ is its pedal triangle and $I$ its orthocentre; sides $I_2I_3=4R\\cos(A/2)$ etc., angles $(\\pi-A)/2$ etc., and $II_1=4R\\sin(A/2)$ (notes pp.52–53).",
    "Bonus — Nine-point circle: centre is the midpoint of $OH$, radius $R/2$, through side-midpoints, altitude feet and midpoints of $AH,BH,CH$; it is the circumcircle of both the medial and pedal triangles (notes p.58).",
    "Bonus — Identity bank: $a\\cos A+b\\cos B+c\\cos C=4R\\sin A\\sin B\\sin C$ form via $\\sin2A$ sum; $(b^2-c^2)\\cot A+(c^2-a^2)\\cot B+(a^2-b^2)\\cot C=0$; $a^2,b^2,c^2$ in AP iff $\\tan A,\\tan B,\\tan C$ in HP (notes pp.8–9, 15, 20).",
-   "Bonus — Inequalities: $\\Delta\\le\\dfrac{\\sqrt3}{4}\\cdot\\dfrac{a^2+b^2+c^2}{3}$-type bounds and $\\Delta^2\\le\\dfrac{(a+b+c)abc}{16}$ with equality iff $a=b=c$ (notes p.38); also $\\cos A+\\cos B+\\cos C\\le\\tfrac32$ and $\\cos2A+\\cos2B+\\cos2C\\ge-\\tfrac32$, both extremal at equilateral — the 2023 PYQ on least $\\cos2A+\\cos2B+\\cos2C$ is this in disguise."
+   "Bonus — Inequalities: $\\Delta\\le\\dfrac{\\sqrt3}{4}\\cdot\\dfrac{a^2+b^2+c^2}{3}$-type bounds and $\\Delta^2\\le\\dfrac{(a+b+c)abc}{16}$ with equality iff $a=b=c$ (notes p.38); also $\\cos A+\\cos B+\\cos C\\le\\tfrac32$ and $\\cos2A+\\cos2B+\\cos2C\\ge-\\tfrac32$, both extremal at equilateral — the 2023 PYQ on least $\\cos2A+\\cos2B+\\cos2C$ is this in disguise.",
+   "Bonus — heights and distances: angle of elevation/depression is measured from the horizontal, tan(angle)=vertical height/horizontal distance; depression from the top equals elevation from the bottom (alternate angles). Two positions: distance covered = h(cot θ1 - cot θ2), so time ratios come from cot differences, never angle differences.",
+   "Bonus — cloud/lake reflection: image is as far below the lake as cloud is above it; with observer p above lake, (H+p)/(H-p)=tan(depression)/tan(elevation). Direction points (due north/west/south) form right triangles on the ground: combine ground distances by Pythagoras before using tan.",
+   "Bonus — equal elevation from all corners of a triangle means pole foot is the circumcentre (distance R from each corner, height=R tan θ); a subtended part's angle is the difference of the two elevation angles, tan(A-B) form."
   ]
  },
  "Logarithm": {

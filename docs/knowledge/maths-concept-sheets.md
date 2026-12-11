@@ -352,3 +352,25 @@ derived; prove every multi-correct option because bank
 correct_json truncates to the first letter. Localhost preview
 first, production direct on Suyash's word. Public name
 https://jeeguru.dpdns.org.
+
+## Dummy loops 46-75 (2026-12-11): 30 remaining chapters, same-agent retest
+
+30 more chapters (Centre of Mass to Heights and Distances), 30 PYQs
+each (10 tough / 10 medium / 10 low; JEE Advanced all years in bank +
+JEE Main 2025-26; short pools labelled fillers: Statistics 26,
+Heights and Distances 0 eligible, Polymers/Surface/EM Waves/Centre
+of Mass partial). Sheet-only detailed answers before keys, misses
+classified sheet-gap vs figure/bank defect vs slip, SAME dummy
+re-read updated sheet and re-solved stuck set YES/NO before next
+loop. 39 addition lines landed only for proven gaps; clean sheets
+unchanged (Redox, s-Block, Salt Analysis, Alcohols/Phenols/Ethers,
+Carboxylic Acids, Trigonometric, Inverse Trigonometric,
+Determinants, Statistics). End-correction formula corrected
+e approx 0.6r not 0.6d. Every proven gap passed retest; remaining
+NO = missing figures/passages (organic Chemistry, Semiconductor
+circuits), truncated multi-correct/blank keys, chapter spillover.
+Generalised patterns: sheets fail at chapter borders not inside;
+condition-to-product pairs trap; modern-physics chapters bleed;
+figure loss is chapter-shaped; pool size checked before promising
+30 eligible. Localhost preview first, production direct on word.
+Public name https://jeeguru.dpdns.org.
