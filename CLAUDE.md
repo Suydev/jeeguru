@@ -1,8 +1,10 @@
 # CLAUDE.md — JEE Guru knowledge base for agents
 
 Last updated: 2026-12-11. Read this first; it should answer most
-"where/what/how" questions without reading the whole repo. Deeper pages:
-`docs/knowledge/`. Future ideas (idea only, not researched or promised):
+"where/what/how" questions without reading the whole repo. Deeper pages: `docs/knowledge/` (index
+`docs/knowledge/README.md`; big-file map
+`docs/knowledge/big-files.md` — read it before changing any big
+file/feature). Future ideas (idea only, not researched or promised):
 `FUTURE-PLAN.md` at repo root. No changing numbers live here — counts/sizes point to
 living files (see "Where living numbers live").
 
@@ -227,6 +229,16 @@ figures (official first) → publish data-site → update exam-date config
 dates honestly). Notes flow is automatic (`docs/NOTES-FLOW.md`): new
 PDF on master → index workflow → app. OCR: local Tesseract for typed
 notes; figures cut from pages, indexed with chapter/page ties.
+
+## Knowledge base rule (Suyash, 2026-12-11 — strict, never forget)
+
+Detailed docs for big files/features live in `docs/knowledge/`
+(map: `docs/knowledge/big-files.md`): what is written in which
+file, how it is built, where to change it. After EVERY code update,
+update the relevant paragraph/sentence in the same change — rewrite
+what became untrue, never append a log. Read the relevant knowledge
+page before changing a feature instead of re-reading whole big
+files.
 
 ## Freshness
 

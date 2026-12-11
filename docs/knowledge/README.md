@@ -1,0 +1,23 @@
+# Knowledge base index
+
+Read `CLAUDE.md` first (architecture, module map, binding rules).
+Then the page for the feature you are changing. Strict rule
+(Suyash, 2026-12-11): after every code update, rewrite the relevant
+paragraph here in the same change — never append a log. Run
+`scripts/check_knowledge_base.py` before landing.
+
+- `docs/knowledge/big-files.md` — every big file/feature: what is
+  written where, dependencies, how built, where to change.
+- `docs/knowledge/browser-search.md` — browser search + GuruRank.
+- `docs/knowledge/cloudflare-data-host.md` — Cloudflare data hosting,
+  shards, code map.
+- `docs/knowledge/drive-sync.md` — student Drive sync + export/import.
+- `docs/knowledge/figure-kit.md` — figure drawing kit.
+- `docs/knowledge/free-limit-openrouter.md` — free limit + BYO lane.
+- `docs/knowledge/google-signin.md` — Google sign-in wiring.
+- `docs/knowledge/max-github-min-vercel.md` — hosting split route table.
+- `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
+  (design pages beside it).
+- `docs/knowledge/retrieval.md` — notes retrieval/ranking.
+- `docs/knowledge/studio-harness.md` — Guru Studio agent harness.
+- `docs/knowledge/walk-player.md` — QIS walk player.
