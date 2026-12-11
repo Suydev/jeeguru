@@ -1274,10 +1274,12 @@ def _violations(walk,answer=None):
     # rolling body or an incline must carry the drawn figure for it —
     # a notes-page image in the reading section is not the pen-drawn
     # apparatus, and words alone left the friction walk pictureless.
+    # Step lines only: the reading section restates the question, so
+    # naming the apparatus there is not working it on the board.
     apparatus=' '.join(
         [str(step.get('title') or '') for step in steps]
         +[str(line.get('text') or '')+' '+str(line.get('narration') or '')
-          for _step,line in all_lines])
+          for step in steps for line in step.get('lines',[])])
     drawn=bool((walk.get('reading') or {}).get('figure')
                or any(step.get('figure') for step in steps))
     if not drawn and re.search(r'\b(rolling|rolls|inclined plane|incline|slope angle|on the slope|down the slope|up the slope)\b',apparatus,re.I):
