@@ -150,3 +150,7 @@ unit-circle signs. Page chips are index pages, honest strong matches
 only (Trig Ratio chips fewer: its main notes slug carries no printed
 page numbers, so unmatched items stay null). Preview-first, no
 production deploy with this landing.
+
+
+## Whole-notes redo 2026-12-11
+Maths 29 + Chemistry 41 Concept Sheets rebuilt whole-notes style: one worker per chapter read ALL stored OCR notes pages page 1-end + all diagrams, then ALL chapter PYQs Main+Advanced 2019-2026 with solutions, then wrote sheet (core/formulas/patterns/traps/NCERT HOTS inside/bonus last, honest page chips). Stored OCR corpus proof: Maths PDF 2286 = pictures 2286 = OCR text 2286; Chemistry 2856 = 2856 = 2856. Physics OCR still running; Physics sheets queue after OCR with page-1 proof each. Packs/proof: ~/workspace/jeeguru-whole-notes-redo/ (packs/, out/, corpus-proof.json). Preview-first, no production deploy in this landing.
