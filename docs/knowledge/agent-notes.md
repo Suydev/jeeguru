@@ -94,3 +94,26 @@ writers, voice/caption task agent and physics/maths writers agreed:
   lines, highlight follows the voice clock; checker rejects
   caption-copying, written-only marks, charge-as-power and Hindi;
   English default, Hinglish only if the student uses it.
+
+- **Caption shape detail (voice task agent):** 6-10 words per
+  caption, at most 2 lines / about 38 chars a line on phone, visible
+  1.5-4s, break at natural pauses, never split formula+charge,
+  number+unit or value+power; caption box never jumps or covers
+  board/choices/buttons; highlight word (bold+underline, not colour
+  alone) or steady 3-5 word groups, within about 0.25s of voice;
+  tap caption to replay; size Small/Medium/Large, Medium default.
+  Checker rejects: caption != spoken words, TeX/symbols in caption,
+  joined formulas (Br2/NH3/O2+), >2 lines, >12 words, Hindi,
+  Hinglish in English mode, split formula/unit/power, repeated word.
+- **Name vs letters (chemistry writers):** full name when the
+  student must recognise the substance (ammonia, sulphuric acid,
+  sodium hydroxide; element names in trend sentences); letters+
+  numbers when counting/balancing or general formula; short letters
+  for N B S, P C C, S N 1, p K a with full name once first;
+  shorthand expanded (Ph phenyl, Et ethyl, Me methyl, Ac acetyl).
+  Arrows spoken by meaning: gives / is in equilibrium with / same
+  thing drawn another way / electrons move from X to Y; conditions
+  "with heat", "with light" (never h nu); complex ions never
+  "bracket" — "cobalt with six ammonia groups attached, overall
+  charge 3 plus"; C=O "carbon double bond oxygen", sp2 "s p 2",
+  3-degree "tertiary", alpha-H "alpha hydrogen".
