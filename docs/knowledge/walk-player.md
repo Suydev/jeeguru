@@ -1,6 +1,6 @@
 # Walk player (QIS) — knowledge page
 
-Last updated: 2026-12-10. Parent: `CLAUDE.md`.
+Last updated: 2026-12-11. Parent: `CLAUDE.md`.
 
 The walk is the Interactive Solution: the solution hand-written on a
 digital whiteboard as it goes — board never clears, voice (Neerja)
@@ -28,3 +28,11 @@ return to the exact line. No notes/transcript artefact inside the walk.
 - Studio QIS artefacts (lecture series) reuse this player and must
   self-check: screenshot the rendered board, inspect figures, fix,
   re-render, then deliver.
+
+- Live teacher slices 2-6 modules live in
+  `web/src/components/qis/live/` (engine, gates, speak, draw,
+  figureCheck, photo, session; tests `web/tests/qis-live/`).
+  They are pure logic behind today's walk — player/server stream
+  wiring, real-phone mic, Ember vision test, photo picking/OCR and
+  server counting are the owed next layers. See
+  `docs/knowledge/qis-live-teacher/SPEC.md`.

@@ -17,12 +17,13 @@ Infinall note: Fable 5.2 + Opus 5.5 at MAX were attempted first (2026-12-11 ~08:
 10. Counting: 1 live lesson = 1 of 10 daily walks; doubts/reconnects inside free. Resume exact line after leave/drop. Plain-words failure states, board never blanks.
 
 ## Build plan (merged slices, each seen-working before next)
-1. Player feel only behind today's walk (pen+voice sync, outer layout) — zero-risk, proves feel.
-2. Live engine: tool stream protocol + rounds + reading ritual + plan hiding.
-3. Gates + Speak doubts + detour return-to-line.
-4. Drawing primitives + on-device figure checks + vision check (after Ember vision test).
-5. Photo attach → explain on board.
-6. Limits, resume/reconnect hardening, replay script caching, weak-phone fallbacks.
+1. Player feel only behind today's walk — LANDED slice 1 (dock, question sheet, stages), live.
+2. Live engine — module LANDED `web/src/components/qis/live/live.ts`: 11 board tools, rounds ≤6, reading ritual, plan hiding, answer guard. Player/server stream wiring is the next layer.
+3. Gates + Speak — modules LANDED `live/gates.ts`, `live/speak.ts`: your-turn states, barge-in, gold doubt box, return-to-exact-line. Real-phone mic proof owed at wiring.
+4. Drawing + figure check — modules LANDED `live/draw.ts`, `live/figureCheck.ts`, `live/pvDiagram.ts`: primitives, on-device geometry checks, honest vision-unavailable fallback (Ember vision still untested).
+5. Photo explain — module LANDED `live/photo.ts`: attach validation, pin/arrow rules, vision + text-reading explain payloads. File picking/canvas shrink/OCR wiring owed.
+6. Limits/resume/replay — module LANDED `live/session.ts`: 40 rounds/25 min/6 doubts, exact-line resume, reconnect backoff, replay cache, weak-phone modes. Server counting hook must do the real increment.
+Tests: `web/tests/qis-live/` (node --test, 118 checks). Barrel: `live/index.ts` (namespaced).
 Acceptance example throughout: P-V diagram question from reference screenshot (answer 13/3, option C).
 
 ## Decisions for Suyash (not silently picked)
