@@ -37,18 +37,21 @@ server search unchanged. Kill switch:
 `localStorage 'jeeguru:browser-data' = 'off'`.
 
 ## First-load size line (measured, never hard-coded)
-The first-load screen downloads ONLY the study map (`catalog` +
+The first-load screen downloads the study map (`catalog` +
 `bank-meta` manifest pieces; ~2.3 MB at generation `g-010a0f3c3daf`:
-1,167,696 + 1,234,579 bytes). That number is measured live from the
-manifest piece bytes in `preloadBrowserData`
-(`web/src/lib/browserData.ts`), not written in code — it changes when
-the publish changes. It is NOT the whole browser data: the notes
-index (18,694,144 B) + PYQ bank index (25,280,512 B) load on first
-search, GuruRank pieces (~20 MB) download in idle time after the
-first notes search, and chapter/sheet bodies fetch one at a time.
-The screen says so in plain words with the measured search-pack size
-(`FirstLoadData.tsx` size line, fixed 2026-12-11 after the bare
-"2.3 MB" read as the total).
+1,167,696 + 1,234,579 bytes) TOGETHER WITH the GuruRank pieces
+(model + tokenizer + WASM engine, ~20 MB) on able devices —
+upfront with visible progress, never silently during the first
+search, where the wait read as a stuck app (Suyash, 2026-12-11).
+Weak/data-saver/2G devices skip the model (hybrid search). Sizes
+are measured live from the manifest piece bytes in
+`preloadBrowserData` (`web/src/lib/browserData.ts`), not written in
+code. It is NOT the whole browser data: the notes index
+(18,694,144 B) + PYQ bank index (25,280,512 B) load on first
+search, and chapter/sheet bodies fetch one at a time. A model-piece
+failure never fails the gate; `scheduleGuruRank` retries in idle
+time after a search. After the gate, `startGuruRankNow()` warms
+the worker from cache so the first search never waits on it.
 
 ## Surfaces moved
 `searchNotes`, `searchPyqBank`, `fetchDailyChallenge` in
@@ -83,9 +86,10 @@ search (gold in pool 45/100 Maths; v1 leads that job 174 vs 172),
 English only. Also published at
 https://huggingface.co/Suyashprabhuu/gururank-tiny. First search is
 the next lever, not another retrain.
-- Lazy: pieces (`gururank-model`, `gururank-tokenizer`,
-  `gururank-ort-wasm` ~14.8 MB raw engine) download in idle time
-  after the first successful notes search, through the resumable
+- Upfront: pieces (`gururank-model`, `gururank-tokenizer`,
+  `gururank-ort-wasm` ~14.8 MB raw engine) download with the
+  first-load study map, progress visible (see above), through the
+  resumable
   sha256-checked downloader, Cache Storage pinned, content-addressed
   `idx/gururank/<sha16>/` outside the generation folder. Separate
   worker, onnxruntime-web pinned exact, WASM single-thread, lazy

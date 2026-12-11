@@ -1,5 +1,7 @@
 /**
- * GuruRank client: lazy download + on-device rerank of the
+ * GuruRank client: upfront download (with the first-load study
+ * map, progress visible — see preloadBrowserData) + on-device
+ * rerank of the
  * Candidate A notes pool (see gururankCore.ts for the measured shape).
  *
  * The one rule that shapes everything here: search NEVER waits for
@@ -162,13 +164,25 @@ async function loadAndWarm(): Promise<void> {
 }
 
 /**
- * Start the lazy download in idle time. Call after the first
- * successful browser notes search (proof the student uses search,
- * and the index pieces are already down) — never on first paint,
- * never blocking anything. Safe to call on every search; it acts
- * once per session. Students on data-saver / 2G / very weak devices
- * never download; the gate is re-checked on the next search, so a
- * student who moves to Wi-Fi gets it later in the same session.
+ * Start loading + warming NOW, no idle delay. Called by the
+ * first-load gate right after the upfront download (pieces already
+ * on device, so this is cache reads + worker warm-up), and on
+ * later loads where everything is cached — the model is ready
+ * before the student's first search, never downloading during it.
+ * Weak/data-saver devices skip; safe to call repeatedly.
+ */
+export function startGuruRankNow(): void {
+  if (state !== 'idle' || !guruRankEnabled()) return
+  if (!deviceAllowsDownload()) return
+  state = 'loading'
+  loadAndWarm().catch(() => failSession())
+}
+
+/**
+ * Fallback retry in idle time, called after a successful browser
+ * notes search: covers the upfront download having failed, or a
+ * student who was on data-saver/2G at first load and moved to
+ * Wi-Fi. Acts once per session; never blocks search.
  */
 export function scheduleGuruRank(): void {
   if (state !== 'idle' || !guruRankEnabled()) return

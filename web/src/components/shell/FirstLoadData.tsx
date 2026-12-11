@@ -2,12 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 
 import { LoadingData } from '@/components/shell/LoadingData'
 import { preloadBrowserData, type PreloadSizes } from '@/lib/browserData'
+import { startGuruRankNow } from '@/lib/gururank'
 import { recordAppError } from '@/lib/errorLog'
 
 /**
  * First-load gate: downloads the study-data map (catalogue + drill
- * metadata) from GitHub with real progress, once. When the map is
- * already on the device this renders nothing. On failure: plain words
+ * metadata) AND the GuruRank smart-search model + WASM engine with
+ * real progress, once — upfront and visible, never silently during
+ * the first search. Weak/data-saver devices skip the model. When
+ * everything is already on the device this renders nothing (the
+ * model still warms in the background). On failure: plain words
  * + Try again, with a quiet way through (server fallback still works).
  */
 function fmtMB(bytes: number): string {
@@ -33,6 +37,9 @@ export function FirstLoadData() {
       setPhase((p) => (p === 'checking' || p === 'error' ? 'loading' : p))
     })
       .then((result) => {
+        // Pieces are on device (just downloaded or already cached):
+        // warm the model now so the first search never waits on it.
+        startGuruRankNow()
         if (!live) return
         setPhase(result === 'cached' ? 'gone' : 'done')
       })
@@ -67,13 +74,19 @@ export function FirstLoadData() {
     <>
       <LoadingData
         state={phase === 'error' ? 'error' : phase === 'done' ? 'done' : 'loading'}
-        message="This happens once. This first download is only the study map — search packs load when you search."
+        message={
+          sizes && sizes.modelBytes > 0
+            ? 'This happens once. Downloading the study map and the smart-search model together, so search is ready when you are.'
+            : 'This happens once. This first download is only the study map — search packs load when you search.'
+        }
         doneBytes={bytes.done}
         totalBytes={bytes.total}
         showSize={bytes.total > 0}
         sizeText={
           sizes && bytes.total > 0
-            ? `Study map ${fmtMB(bytes.done)} of ${fmtMB(sizes.mapBytes)} · search packs (${fmtMB(sizes.searchBytes)}) load when you search`
+            ? sizes.modelBytes > 0
+              ? `Study map + smart search ${fmtMB(bytes.done)} of ${fmtMB(sizes.mapBytes + sizes.modelBytes)} · search packs (${fmtMB(sizes.searchBytes)}) load when you search`
+              : `Study map ${fmtMB(bytes.done)} of ${fmtMB(sizes.mapBytes)} · search packs (${fmtMB(sizes.searchBytes)}) load when you search`
             : undefined
         }
         progress={bytes.total > 0 ? bytes.done / bytes.total : 0}

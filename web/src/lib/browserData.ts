@@ -13,6 +13,7 @@
  */
 
 import { DATA_BASE, dataUrl, dataUrls } from './dataHost'
+import { deviceLooksAble } from './gururankCore'
 
 export { DATA_BASE }
 
@@ -740,8 +741,14 @@ export async function fetchPieceBytesResumable(
 }
 
 /**
- * First-load preload of the map (catalogue + bank-meta) with REAL byte
- * progress for the LoadingData screen. Resumable: finished pieces are
+ * First-load preload of the map (catalogue + bank-meta) PLUS the
+ * GuruRank model/tokenizer/WASM pieces on able devices, with REAL
+ * byte progress for the LoadingData screen. The model downloads
+ * upfront, visibly, with the study map — never silently on first
+ * search, where the student would read the wait as a stuck app
+ * (Suyash, 2026-12-11). Weak/data-saver devices skip the model
+ * entirely; a model-piece failure never fails the gate (search
+ * retries later via scheduleGuruRank, hybrid order meanwhile). Resumable: finished pieces are
  * kept and checksum-verified, a half piece continues from its saved
  * bytes, progress counts everything already on the device so it never
  * goes backwards across a reopen. Returns 'cached' when the map is
@@ -753,8 +760,40 @@ export async function fetchPieceBytesResumable(
 export interface PreloadSizes {
   /** First-load study map only (catalogue + bank-meta). */
   mapBytes: number
+  /** GuruRank model + tokenizer + WASM engine, downloaded WITH the
+   *  map on able devices (0 = weak/data-saver device or kill switch:
+   *  model skipped, search stays hybrid). */
+  modelBytes: number
   /** Search packs that load later, when the student first searches. */
   searchBytes: number
+}
+
+/** GuruRank pieces that ride the first-load download. */
+const GURURANK_PIECE_IDS = [
+  'gururank-model',
+  'gururank-tokenizer',
+  'gururank-ort-wasm',
+]
+
+/** Same weak-device gate as gururank.ts (deviceLooksAble is pure, so
+ *  no import cycle): data-saver / 2G / <2 GB RAM / single core never
+ *  download the ~20 MB model, upfront or later. */
+function guruRankDownloadAllowed(): boolean {
+  try {
+    if (localStorage.getItem('jeeguru:gururank') === 'off') return false
+  } catch {
+    // storage blocked: fall through to the device check
+  }
+  const nav = navigator as Navigator & {
+    deviceMemory?: number
+    connection?: { saveData?: boolean; effectiveType?: string }
+  }
+  return deviceLooksAble({
+    hardwareConcurrency: nav.hardwareConcurrency,
+    deviceMemoryGb: nav.deviceMemory ?? null,
+    saveData: nav.connection?.saveData,
+    effectiveType: nav.connection?.effectiveType ?? null,
+  })
 }
 
 export async function preloadBrowserData(
@@ -779,18 +818,32 @@ export async function preloadBrowserData(
   const catalogPiece = manifest.pieces.find((p) => p.id === 'catalog')
   const metaPiece = manifest.pieces.find((p) => p.id === 'bank-meta')
   if (!catalogPiece || !metaPiece) return 'cached' // pre-Slice-2 payload
-  const targets = [catalogPiece, metaPiece]
+  const mapTargets = [catalogPiece, metaPiece]
+  // Model pieces only when ALL THREE are published (a manifest
+  // without them is the publish-side kill switch) and this device
+  // is allowed to download them.
+  const guruPieces = GURURANK_PIECE_IDS.map((id) =>
+    manifest.pieces.find((p) => p.id === id),
+  )
+  const guruTargets: Piece[] =
+    guruRankDownloadAllowed() && guruPieces.every((p) => p)
+      ? (guruPieces as Piece[])
+      : []
+  const targets = [...mapTargets, ...guruTargets]
   const total = targets.reduce((sum, p) => sum + p.bytes, 0)
-  // Real measured sizes from this same live manifest (never hard-coded):
-  // the first-load screen must say its ~2.3 MB is the study MAP only.
-  // The notes + PYQ search packs are far bigger and load on first search.
+  // Real measured sizes from this same live manifest (never hard-coded).
+  // The notes + PYQ search packs load on first search; the model
+  // pieces are part of THIS download so first search never waits on
+  // a silent ~20 MB model fetch.
   const sizes: PreloadSizes = {
-    mapBytes: total,
+    mapBytes: mapTargets.reduce((sum, p) => sum + p.bytes, 0),
+    modelBytes: guruTargets.reduce((sum, p) => sum + p.bytes, 0),
     searchBytes: manifest.pieces
       .filter((p) => p.id === 'notes-index' || p.id === 'bank-index')
       .reduce((sum, p) => sum + p.bytes, 0),
   }
   const missing: Piece[] = []
+  const partialBytes = new Map<string, number>()
   let alreadyDone = 0
   for (const piece of targets) {
     if (await verifiedCached(piece)) {
@@ -798,7 +851,11 @@ export async function preloadBrowserData(
     } else {
       missing.push(piece)
       const partial = await partialGet(`${piece.id}:${piece.sha256}`)
-      if (partial) alreadyDone += Math.min(partial.size, piece.bytes)
+      if (partial) {
+        const kept = Math.min(partial.size, piece.bytes)
+        partialBytes.set(piece.id, kept)
+        alreadyDone += kept
+      }
     }
   }
   if (missing.length === 0) {
@@ -815,25 +872,54 @@ export async function preloadBrowserData(
     onProgress(Math.min(done, total), total, sizes)
   }
   for (const piece of targets) {
-    perPiece.set(piece.id, missing.includes(piece) ? 0 : piece.bytes)
+    perPiece.set(
+      piece.id,
+      missing.includes(piece) ? (partialBytes.get(piece.id) ?? 0) : piece.bytes,
+    )
   }
   const downloaded = new Map<string, Blob>()
-  await Promise.all(
-    missing.map(async (piece) => {
+  // Model pieces: sequential chain (one resumable download at a
+  // time, kinder to a weak connection), running beside the map.
+  // Failure is swallowed on purpose — the gate is for the study
+  // map; a missing model only means hybrid search until the
+  // on-search retry (scheduleGuruRank) lands it.
+  const guruDownload = (async () => {
+    for (const piece of guruTargets) {
+      if (!missing.includes(piece)) continue
       try {
-        downloaded.set(piece.id, await downloadPieceResumable(piece, (pieceDone) => {
+        await downloadPieceResumable(piece, (pieceDone) => {
           perPiece.set(piece.id, Math.min(pieceDone, piece.bytes))
           reportProgress()
-        }))
-      } catch (err) {
-        throw new Error(
-          `data map step "download ${piece.id}" failed: ${err instanceof Error ? err.message : String(err)}`,
-        )
+        })
+      } catch {
+        // counted complete for the bar; retry happens on search
       }
       perPiece.set(piece.id, piece.bytes)
       reportProgress()
-    }),
-  )
+    }
+  })()
+  await Promise.all([
+    guruDownload,
+    ...missing
+      .filter((piece) => mapTargets.includes(piece))
+      .map(async (piece) => {
+        try {
+          downloaded.set(
+            piece.id,
+            await downloadPieceResumable(piece, (pieceDone) => {
+              perPiece.set(piece.id, Math.min(pieceDone, piece.bytes))
+              reportProgress()
+            }),
+          )
+        } catch (err) {
+          throw new Error(
+            `data map step "download ${piece.id}" failed: ${err instanceof Error ? err.message : String(err)}`,
+          )
+        }
+        perPiece.set(piece.id, piece.bytes)
+        reportProgress()
+      }),
+  ])
   // Check each piece from the bytes already on device — the old flow
   // re-downloaded the catalogue here (loadCatalog is network-first)
   // and any hiccup in that second pass failed the whole gate.
