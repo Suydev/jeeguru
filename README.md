@@ -1,146 +1,103 @@
-# jeeguru — RAG for scanned JEE notes
+# JEE Guru
 
-[![CI](https://github.com/suydev/jeeguru/actions/workflows/ci.yml/badge.svg)](https://github.com/suydev/jeeguru/actions/workflows/ci.yml)
+[![CI](https://github.com/Suydev/jeeguru/actions/workflows/ci.yml/badge.svg)](https://github.com/Suydev/jeeguru/actions/workflows/ci.yml)
 
-Ask questions over 73 scanned PDFs of **Ambarish Sir**'s IIT-JEE physics &
-maths notes (2,279 pages). Works fully offline for retrieval; answers stream
-from any OpenAI-compatible endpoint you configure.
+**Free AI study workspace for JEE Main + Advanced 2027 — Physics, Chemistry, Maths.**
 
-```
-┌────────────┐   MCP tools    ┌──────────────┐
-│ any agent  │◄──────────────►│ jeeguru.index │  SQLite FTS5 + diagram crops
-└────────────┘                └──────┬───────┘
-┌────────────┐   SSE + LaTeX        │
-│ web chat   │◄─────────────────────►│
-└────────────┘   http://127.0.0.1:8613
-```
+**Use it free: https://jeeguru.dpdns.org**
+YouTube: https://www.youtube.com/@JEEGuruOfficial
 
-## What it does
+No paid plans. Built browser-first so it stays free to run: search, ranking
+and study data run on the student's own device, content is served from free
+file shelves (Cloudflare Pages, GitHub fallback), and the server is only a
+thin doorway for the teacher model, sign-in and sync.
 
-- **Indexing** (`python -m jeeguru.index`) — reads each PDF's existing OCR text
-  layer (falls back to tesseract for blank pages), tags every chunk with
-  file/chapter/topic/subject/page, and extracts **only real diagrams**:
-  scanner background tiles, blank crops and text strips are rejected
-  (word-count check via tesseract).
-- **Retrieval** — SQLite FTS5 BM25, topic-name fallback, diagram lookup per hit.
-- **Web chat UI** — localhost page with KaTeX-rendered math, Markdown tables,
-  inline diagram images, source citations, streaming answers, settings panel
-  for your LLM endpoint. Zero-build modular frontend under `jeeguru/static/`
-  (HTML + CSS design system + ES modules), fully offline — all libraries
-  (KaTeX, marked, DOMPurify, fonts) are vendored in `static/vendor/`.
-  Extras: ⌘K command palette, dark/light theme with accent colours, chat
-  history persistence, citation chips that open the scanned page, a
-  notes/figures/formulas search drawer, SM-2 flashcard review, and a
-  study-stats dashboard.
-- **MCP server** — 17 tools for any MCP-capable agent: `search_notes`,
-  `search_notes_advanced` (agentic loop), `search_pyq`, `search_diagrams`,
-  `get_page`, `get_page_context`, `get_diagram`, `harvest_formulas`,
-  `list_topics`, `index_stats`, `add_study_card` / `delete_study_card`,
-  `study_stats`, `recent_queries`, `evaluate_answer` (RAGAS-style grading),
-  `rag_answer` (one-shot retrieve + LLM), `llm_health` (see `AGENTS.md`).
+## What students get
 
-### HTTP API
+- **Agent teacher** — asks, searches the notes, finds similar PYQs, builds
+  practice sets and twin questions, and teaches concept-first with cited
+  note passages and diagrams. It never dead-ends at "not covered": if the
+  notes miss something, it says so and still finishes with something useful.
+  Web search, when needed, runs from the student's browser.
+- **Concept Sheets** — 112 chapter sheets (Physics 42, Chemistry 41,
+  Maths 29), each built by reading the **whole notes page 1 to end** plus
+  every chapter PYQ from 2019–2026 with solutions. Core ideas, formulas
+  with conditions, JEE move patterns, remember-traps, NCERT HOTS points
+  inside the sheet, and bonus concepts last. Map-first structure, numbered
+  ideas and a cover-and-say recall check, based on retrieval-practice
+  research. Mark concepts remembered / not yet into **Saved Concepts**.
+- **Sheet teacher voice** — tap play and the teacher (Microsoft Edge
+  Neerja voice) teaches the sheet segment by segment; captions are exactly
+  her words, and a red pointer sweeps the spoken line and circles figures.
+- **PYQ drills** — chapter-wise practice from a 21,949-question bank
+  (282 papers), not tests: live timer, attempt, submit, solution shows
+  immediately, time per question recorded. Wrong ones feed the Doubt Deck.
+- **Interactive Solution (whiteboard walk)** — the solution is written by
+  hand on a digital board as the voice leads the pen, with "your turn"
+  choice gates; if you get stuck, a detour returns to the exact line.
+- **Scroll Reels** — slow-story revision reels inside the app: hook, one
+  idea per tap, think-poll, reveal, loop-back line. No fake numbers.
+- **Guru Studio** — an agent workspace for study artefacts: custom PDFs,
+  tests, PYQ selection with reasons, written explanations and explainer
+  lecture series, with a visible plan and background steps.
+- **Universal search** — PYQs, sheets, notes, diagrams, deck, cards and
+  chats, grouped by source, from a liquid-glass sidebar (Apple-design
+  theme, phone-first PWA, auto-updates with data preserved).
 
-`GET /api/stats` · `/api/topics?kind=` · `/api/search?q=&kind=` · `/api/pyq?q=&k=` ·
-`/api/diagrams?q=` · `/api/formulas?q=&k=` · `/api/page?file=&page=` ·
-`/api/cards` · `/api/tracker?days=` · `/api/recent?limit=` ·
-`/api/config` · `/api/providers` (LLM endpoint health) · `/api/health`
-(liveness + index + LLM state) · `/pdfpage/<file>/<n>.png` · `/diagrams/<path>`
+## GuruRank Tiny — our own ranking model
 
-`POST /api/chat` (SSE stream; `status` events report retrieval progress and the
-`context` event carries `{passages, diagrams, pyq, method, loops, mode, kind,
-query_variants, trace, evidence, elapsed_ms}` — `pyq` is the related
-past-year-question / official-answer-key enrichment) · `/api/answer`
-(one-shot JSON, same pipeline) · `/api/config` (settings; also accepts
-`llm_temperature`, `llm_top_p`, `llm_max_tokens`, `llm_system_prompt`,
-`llm_provider`, `llm_providers`) · `/api/cards` (add/grade/delete) ·
-`DELETE /api/cards?id=`
+Search ranking runs **in the browser** with GuruRank Tiny, a 5.2 MB model
+we fine-tuned ourselves on JEE notes/PYQ pairs (TinyBERT-L2 cross-encoder,
+int8). Current shipped version **v6** scores **792/1000** on a fresh
+held-out set across four jobs: notes search, teacher passages, similar
+PYQs and Concept Sheet picking. Weak or data-saver devices skip the model
+and fall back to keyword search.
 
-### Choose how deeply to search
+Model card: https://huggingface.co/Suyashprabhuu/gururank-tiny
 
-The chat composer offers three retrieval modes, plus **Auto / Notes only / PYQ
-only** source scope. Your selection is remembered on this device.
+Honest limits: a later v7 trained on more data did **not** beat v6
+(787 vs 791 in the same run — sheet job up, similar-PYQ job down), so v6
+stays shipped. First-stage search recall, not a bigger model, is the next
+lever. No score is claimed without a measured run.
 
-| Mode | Retrieval behavior |
-| --- | --- |
-| **Quick** | Local BM25 + domain synonyms; no LLM calls during retrieval. |
-| **Adaptive** (default) | Chooses HyDE or multi-query fusion and checks relevance when an LLM is available. |
-| **Deep research** | Expands and decomposes complex questions, searches complementary phrasings, fuses results with RRF, then reranks the combined pool. Checks the top passages against the original question and retries weak/empty searches, up to two rounds. |
+## How quality is checked — dummy-student loops
 
-Deep research reranks at most 24 candidates per round and checks up to five
-passages. It makes more calls to your configured endpoint, so expect additional
-latency and token usage. Without an endpoint, it falls back to domain expansion
-and keyword reranking; evidence is explicitly **Not assessed**, not verified.
-Quick mode still uses your LLM to write an answer if one is configured.
+Concept Sheets are tested the way a student meets them: fresh dummy
+students with **only the Concept Sheets** (no outside knowledge) solve
+30 PYQs per chapter — 10 tough / 10 medium / 10 low, JEE Advanced all
+papers + JEE Main 2025–26 — writing detailed solutions before seeing keys.
+Where a dummy gets stuck because the sheet is missing a concept, that
+concept is added from the PYQ solutions and the chapter is retested.
+Loops 1–15 are done; clean chapters are left unchanged. Recent samples:
+Maths Definite Integration 29/30, Chemistry Ionic Equilibrium 29/30,
+Physics Rotation 22/30 before its angular-momentum additions.
 
-Each response includes an expandable **retrieval evidence** panel: queries
-explored, elapsed retrieval time, relevance checks, and source excerpts that
-open the scanned page. These are search diagnostics, **not model reasoning or
-confidence scores**. A relevant passage does not guarantee a correct or complete
-answer. The answer prompt uses the same selected passages shown in the UI (with
-bounded, sentence-order-preserving context distillation), not a second search.
+Notes themselves are OCR'd locally (Tesseract) and page-proofed:
+PDF pages = page pictures = stored text = index, chapter by chapter
+(Maths 2,286 · Chemistry 2,856 · Physics 1,941 pages).
 
-Both answer endpoints accept the same controls:
+## For AI agents and search engines
 
-```json
-{"question": "Compare SHM and general oscillations", "mode": "deep", "kind": "notes"}
-```
+- `llms.txt` / `llm.txt` / `llms-full.txt` — a curated map of JEE Guru
+  for AI models; public pages may be read and cited.
+- `robots.txt` explicitly allows Google, ChatGPT, Claude, Perplexity,
+  Bing, DuckDuckGo, Apple and other named search/AI crawlers.
+- `sitemap.xml`, canonical https://jeeguru.dpdns.org, share cards and
+  structured data (free educational app).
 
-`mode` is `quick`, `auto`, or `deep`; `kind` is `notes`, `pyq`, or `null` (automatic
-routing with related-PYQ enrichment). Explicit scopes are retained on retries.
-SSE `status` events have `{stage, message}`; clients may ignore them. `context`
-arrives before answer tokens, including when no LLM is configured. A failed
-advanced search returns keyword matches with a `warning` rather than silently
-claiming that evidence was checked.
+## Repo guide
 
-### Past-year questions (PYQ) & official answer keys
+- `docs/knowledge/` — detailed docs per feature and setup: what is in
+  which file, how it was built, where to change it. Read the page before
+  changing a feature; update it in the same change.
+- `skills/website/` — our website skill book: spacing system and the
+  nine app laws every screen is checked against.
+- `AGENTS.md` / `CLAUDE.md` — rules for AI agents working in this repo.
+- Data (notes index, PYQ bank, diagrams, model pieces) is published to
+  the `data-site` branch and synced to Cloudflare shelves; only changed
+  files upload, checked by fingerprint.
 
-`papers/` holds the PYQ corpus; official question papers and answer keys are
-indexed with `kind='pyq'` so they appear in the PYQ search tab, `/api/pyq`,
-and chat answers (the model gets a dedicated `PAST-YEAR QUESTIONS AND
-OFFICIAL ANSWER KEYS` context section).
-
-`jeeguru/pyq_sources.py` is the fetcher for **official** sources only
-(jeeadv.ac.in, jeemain.nta.nic.in) — coaching-institute "solutions" are
-copyrighted and deliberately not included:
-
-```bash
-python -m jeeguru.pyq_sources --list --check     # registry + live/Wayback probe
-python -m jeeguru.pyq_sources --fetch-verified   # everything verified right now
-python -m jeeguru.pyq_sources --fetch adv-2026-final-key-1
-python -m jeeguru.pyq_sources --index papers/    # index fetched PDFs (kind=pyq)
-```
-
-Dead URLs fall back to the Internet Archive automatically, so keys for past
-years (e.g. `--fetch adv-2022-final-keys`) are still recoverable. Official
-JEE Advanced key PDFs embed `Answer Q8: ABC` lines which are parsed into
-`<pdf>.answers.json` sidecars.
-
-## Web UI layout
-
-```
-jeeguru/static/
-├── index.html          markup only
-├── css/                tokens (themes/accents) · base · components · chat · panels
-├── js/                 ui · store · api · markdown · chat · panels · palette · toasts · theme · main
-└── vendor/             KaTeX + marked + DOMPurify + fonts (served locally)
-```
-
-Shortcuts: `Enter` send · `Shift+Enter` newline · `Ctrl/⌘K` command palette ·
-`Ctrl/⌘/` focus composer · `Esc` close topmost panel.
-
-## Install
-
-```bash
-pip install jeeguru           # or: python3 install.py (venv + deps + index)
-jeeguru web                   # → open http://127.0.0.1:8613
-jeeguru ask "cone of static friction"
-jeeguru index                 # first run indexes ~73 PDFs (resumable)
-```
-
-CLI subcommands: `index` `ask` `web` `mcp` `review` `formulas` `caption` `eval`.
-
-From source (this repo):
+## Run locally (developers)
 
 ```bash
 python3 install.py           # venv + deps + index
@@ -148,54 +105,14 @@ python3 -m jeeguru.webapp     # → open http://127.0.0.1:8613
 python3 ask.py "cone of static friction"
 ```
 
-Requires Python 3.12+, and `tesseract` on PATH (only used for blank-page OCR
-fallback and diagram text-strip rejection).
+Requires Python 3.12+ and `tesseract` on PATH for OCR fallback. The web
+app lives under `web/`; the teacher model endpoint is configured by
+environment variables (see `docs/knowledge/setup/`).
 
-## LLM endpoint
+## Principles
 
-Open the web UI → ⚙ Settings, or edit `config.json`:
-
-```json
-{"llm_base_url": "http://127.0.0.1:8787/v1", "llm_model": "some-model", "llm_api_key": "..."}
-```
-
-Any OpenAI-compatible `/v1/chat/completions` works (local proxies, Groq,
-OpenAI, Gemini bridges…). With no endpoint set, the UI still shows the top
-passages and diagrams — retrieval-only mode.
-
-## MCP registration
-
-```json
-{"mcpServers": {"jeeguru": {
-  "command": ".venv/bin/python",
-  "args": ["-m", "jeeguru.mcp_server"],
-  "cwd": "/path/to/jeeguru"}}}
-```
-
-## Uninstall
-
-```bash
-python3 uninstall.py          # keeps your index
-python3 uninstall.py --purge  # deletes index + diagrams too
-```
-
-## Notes on quality
-
-The PDFs carry a machine-OCR text layer of handwritten notes: formulas often
-arrive garbled (`dy do` → dy/dx). The pipeline therefore pairs every answer
-with the page diagram crops and citations `(file, p.N)` so you can always
-verify against the original scan.
-
-## Documentation
-
-- `docs/ARCHITECTURE.md` — schema, the diagram-filter story, SSE/MCP design, tradeoffs
-- `docs/OPERATIONS.md` — runbook, device hazards, verification suite, incident log
-- `docs/IDEAS.md` — ranked roadmap: vision captions, on-demand LaTeX re-OCR, study tools
-- `AGENTS.md` — how an AI agent should drive this system (MCP tools + answer policy)
-- `HANDOFF.md` — current session state for whoever picks this up next
-
-## Credit
-
-All note content is by **Ambarish Sir** — youtube.com/@ambarishphysics and
-youtube.com/@thephysicsshelter. This tool indexes his public notes for
-personal study; it is not affiliated with him.
+- Free for students; cost means free-tier headroom, never cutting quality.
+- Every claim proven: hand-tested as a real user before anything is
+  called done; "should work" is banned.
+- Student screens use simple words; mechanism stays invisible.
+- No fake numbers, no guaranteed-rank claims, anywhere.
