@@ -97,6 +97,9 @@ interface NavRow {
   badge?: number
   badgeLabel?: string
   hint?: string
+  /** Apple-style NEW tag (Suyash, 2026-12-11): depth-rebuilt
+   *  Concept Sheets carry it in the Library list. */
+  newTag?: boolean
 }
 
 const THEME_MODES: { value: ThemeValue; label: string }[] = [
@@ -129,6 +132,23 @@ function CountBadge({ count, label }: { count: number; label: string }) {
       className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-highlight px-1.5 font-mono text-[10px] font-semibold text-on-highlight tabular-nums"
     >
       {count}
+    </span>
+  )
+}
+
+/**
+ * Apple-style NEW tag: a small tinted pill, not glass-on-glass —
+ * the More menu already wears the Liquid Glass material, so the
+ * tag is a solid accent pill (Apple Store
+ * "New" treatment, in the app accent). Text, not colour alone.
+ */
+function NewTag() {
+  return (
+    <span
+      aria-label="New"
+      className="flex h-5 shrink-0 items-center justify-center rounded-full bg-highlight px-2 text-[10px] font-bold tracking-[0.08em] text-on-highlight uppercase"
+    >
+      New
     </span>
   )
 }
@@ -205,7 +225,7 @@ export function AppNavItems({
     { key: 'past', label: 'Past chats', icon: History, action: onOpenPastChats },
     { key: 'pyq', label: 'PYQ Practice', icon: BookOpenCheck, action: onOpenPyqPractice },
     { key: 'daily', label: 'Daily Challenge', icon: CalendarDays, action: onOpenDailyChallenge },
-    { key: 'concepts', label: 'Concept sheet', icon: BookMarked, action: onOpenConceptSheet },
+    { key: 'concepts', label: 'Concept Sheets', icon: BookMarked, action: onOpenConceptSheet, newTag: true },
     {
       key: 'missed',
       label: 'Missed Concepts',
@@ -249,9 +269,9 @@ export function AppNavItems({
     .map(byKey)
     .filter((r): r is NavRow => !!r)
   const menuGroups: { label: string; rows: NavRow[] }[] = [
-    { label: 'Study', rows: ['scroll', 'daily', 'concepts', 'missed', 'deck'] },
+    { label: 'Study', rows: ['scroll', 'daily', 'missed', 'deck'] },
     { label: 'Create', rows: ['studio'] },
-    { label: 'Library', rows: ['notebook', 'past', 'stats'] },
+    { label: 'Library', rows: ['concepts', 'notebook', 'past', 'stats'] },
   ].map((sec) => ({
     label: sec.label,
     rows: sec.rows.map((k) => byKey(k as AppNavKey)).filter((r): r is NavRow => !!r),
@@ -313,6 +333,7 @@ export function AppNavItems({
         ) : null}
         <Icon className={iconClass} />
         <span className="min-w-0 flex-1 truncate">{row.label}</span>
+        {row.newTag ? <NewTag /> : null}
         {row.badge ? (
           <CountBadge count={row.badge} label={row.badgeLabel ?? ''} />
         ) : null}
@@ -347,6 +368,7 @@ export function AppNavItems({
           className={cn('size-5 shrink-0', isActive ? 'text-highlight' : 'text-ink-3')}
         />
         <span className="min-w-0 flex-1 truncate">{row.label}</span>
+        {row.newTag ? <NewTag /> : null}
         {row.badge ? (
           <CountBadge count={row.badge} label={row.badgeLabel ?? ''} />
         ) : null}

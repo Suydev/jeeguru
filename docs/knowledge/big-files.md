@@ -141,7 +141,14 @@ Notebook, Concept Sheets, Scroll, drawer, Exchange, walk, drill),
 starters, last-chat restore, scope handling, the `Shell` layout.
 Change here when: navigation, page mounting, or shell layout changes.
 Sidebar items: `web/src/components/shell/AppNavItems.tsx`; composer:
-`web/src/components/shell/Composer.tsx`.
+`web/src/components/shell/Composer.tsx`. Nav shape (2026-12-11):
+only New chat / Search / PYQ Practice stay visible; the rest live
+in the triple-dot More menu grouped Study / Create / Library.
+Concept Sheets sits first in Library wearing the Apple-style
+`NewTag` pill (depth-rebuilt sheets, Suyash 2026-12-11) — the
+`newTag` flag on its `NavRow` in `AppNavItems.tsx` is the one
+place to add/remove such tags; the pill is a solid accent tint,
+never glass-on-glass, because the menu already wears Liquid Glass.
 
 ### `web/src/components/shell/Panels.tsx` — search + settings pages
 What: command palette/universal search (`CommandPalette`,
