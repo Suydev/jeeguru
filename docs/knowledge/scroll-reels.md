@@ -53,7 +53,7 @@ in scrollFeed.ts. Preview-first; production is Suyash's call.
 Reel cards are editable without an app deploy: the card list lives
 in `browser-data/reels/cards.json` on master; pushing that file
 triggers cloudflare-sync, which publishes it to the jeeguru-data
-Cloudflare shelf (`reels/cards.json`). On open, ScrollFeed fetches
+Cloudflare shelf (reels/cards.json on the shelf). On open, ScrollFeed fetches
 it (`loadReelCards` in scrollFeed.ts, no-cache revalidate),
 validates every card (kind/subject/diagram/poll shape, unique ids,
 at least 10 valid cards or the whole file is rejected), caches the
