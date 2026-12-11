@@ -50,3 +50,12 @@ return to the exact line. No notes/transcript artefact inside the walk.
   maps by caption length. Never run captions/board text through the
   pronunciation layer. Tests: `tests/test_speech.py`
   SpokenVsCaptionTests.
+
+- Live teacher wiring (2026-12-11): slices 2-6 wired into
+  `LiveTeacherPanel.tsx` (Quizrr-look board) from
+  `QisPlayerMount.tsx` only with client flag `?qis-live=1` /
+  localStorage `jeeguru:qis-live=on`; server
+  `POST /api/qis-live/round` (`jeeguru/qis_live.py`, SSE) only
+  with env `JEEGURU_QIS_LIVE=1`. Flag off = today's walk untouched.
+  Owed: real-phone mic/voice sync, Ember vision, photo OCR,
+  server daily counting, Quizrr live login study.

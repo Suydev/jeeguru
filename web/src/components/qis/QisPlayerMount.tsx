@@ -4,6 +4,7 @@ import type { InteractiveSolutionWalkData } from '@/components/solution/types'
 import { loadMathJax } from '@/lib/mathjax'
 import { WalkRecorder, type WalkRecordContext } from '@/lib/walkRecord'
 import { JEEGURU_QIS_LESSON_KEY, QIS_PLAYER_VERSION, toQisBundle, toQisQuestion, type QisClips } from './lessonAdapter'
+import { LiveTeacherPanel, qisLiveEnabled } from './LiveTeacherPanel'
 
 interface QisRuntime {
   destroy(): void
@@ -45,6 +46,8 @@ export function QisPlayerMount({
   const backRef = useRef(onBackToAnswer)
   backRef.current = onBackToAnswer
   const [error, setError] = useState<string | null>(null)
+  const [liveOpen, setLiveOpen] = useState(false)
+  const liveFlag = qisLiveEnabled()
   const [attempt, setAttempt] = useState(0)
   // One recorder per walk, created with the FIRST context it is given
   // (the chat the walk was launched from — later renders of the same
@@ -240,6 +243,7 @@ export function QisPlayerMount({
     }
   }, [bundle, question, walk.walkId, recorder, attempt])
 
+  if (liveOpen) return <LiveTeacherPanel walk={walk} onClose={() => setLiveOpen(false)} />
   if (error) return <section className="rounded-xl border border-border bg-panel p-4" role="alert" data-qis-error>
     <p className="font-serif text-body">The guided walk could not open.</p>
     <p className="mt-1 text-ui text-ink-2">{error}</p>
@@ -276,6 +280,12 @@ export function QisPlayerMount({
       className="qis-frame relative w-full"
       style={{ minHeight: fullscreen ? '100dvh' : height, height: fullscreen ? '100dvh' : height }}
     >
+      {liveFlag && (
+        <button type="button" onClick={() => setLiveOpen(true)}
+          style={{ position: 'absolute', right: 12, top: 12, zIndex: 5, minHeight: 44, padding: '0 18px', borderRadius: 999, border: 0, background: '#b9c6ff', color: '#141a2e', fontWeight: 800 }}>
+          Live teacher
+        </button>
+      )}
       <div id="guided-root" ref={rootRef} />
       {!started && (
         <p className="absolute inset-x-0 top-6 text-center text-ui text-ink-2" role="status" data-qis-opening>

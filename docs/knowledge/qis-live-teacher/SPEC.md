@@ -18,7 +18,7 @@ Infinall note: Fable 5.2 + Opus 5.5 at MAX were attempted first (2026-12-11 ~08:
 
 ## Build plan (merged slices, each seen-working before next)
 1. Player feel only behind today's walk — LANDED slice 1 (dock, question sheet, stages), live.
-2. Live engine — module LANDED `web/src/components/qis/live/live.ts`: 11 board tools, rounds ≤6, reading ritual, plan hiding, answer guard. Player/server stream wiring is the next layer.
+2. Live engine — module LANDED `web/src/components/qis/live/live.ts`: 11 board tools, rounds ≤6, reading ritual, plan hiding, answer guard. Wired 2026-12-11 behind flags: LiveTeacherPanel + POST /api/qis-live/round.
 3. Gates + Speak — modules LANDED `live/gates.ts`, `live/speak.ts`: your-turn states, barge-in, gold doubt box, return-to-exact-line. Real-phone mic proof owed at wiring.
 4. Drawing + figure check — modules LANDED `live/draw.ts`, `live/figureCheck.ts`, `live/pvDiagram.ts`: primitives, on-device geometry checks, honest vision-unavailable fallback (Ember vision still untested).
 5. Photo explain — module LANDED `live/photo.ts`: attach validation, pin/arrow rules, vision + text-reading explain payloads. File picking/canvas shrink/OCR wiring owed.

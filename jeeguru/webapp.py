@@ -1852,7 +1852,7 @@ SECURITY_HEADERS = (
 # cloud-configured (hosted) server every one requires a live session;
 # see Handler._session_gate.
 _SESSION_POST_ROUTES = frozenset({
-    "/api/chat", "/api/answer", "/api/tts", "/api/solution-walk",
+    "/api/chat", "/api/answer", "/api/tts", "/api/solution-walk", "/api/qis-live/round",
     "/api/chats/brief",
     "/api/pyq/concept-card", "/api/models", "/api/contextualize_index",
     "/api/explain-page", "/api/pyq/concept-card/promote",
@@ -1881,7 +1881,7 @@ _RATE_ROUTES = {
     "/api/explain-page": "teacher", "/api/chats/brief": "teacher",
     "/api/pyq/concept-card": "teacher",
     "/api/pyq/concept-card/promote": "write",
-    "/api/solution-walk": "walk", "/api/studio/run": "studio",
+    "/api/solution-walk": "walk", "/api/qis-live/round": "walk", "/api/studio/run": "studio",
     "/api/tts": "tts", "/api/models": "models",
     "/api/contextualize_index": "heavy",
     "/api/admin/export-chats": "admin",
@@ -1894,13 +1894,13 @@ _RATE_ROUTES = {
 }
 _LANE_ROUTES = frozenset({
     "/api/chat", "/api/answer", "/api/explain-page", "/api/chats/brief",
-    "/api/pyq/concept-card", "/api/solution-walk", "/api/studio/run"})
+    "/api/pyq/concept-card", "/api/solution-walk", "/api/qis-live/round", "/api/studio/run"})
 _LANE_MAX_CONCURRENT = 6
 _BODY_CAPS = {
     "/api/chat": 6_500_000, "/api/answer": 6_500_000,
     "/api/explain-page": 2_000_000, "/api/chats/brief": 2_000_000,
     "/api/sync/import": 16_000_000,
-    "/api/tts": 262_144, "/api/error-logs": 262_144,
+    "/api/qis-live/round": 1_000_000, "/api/tts": 262_144, "/api/error-logs": 262_144,
     "/api/cards": 262_144, "/api/config": 262_144,
     "/api/models": 65_536, "/api/pyq/drill": 65_536,
     "/api/admin/export-chats": 65_536,
@@ -2883,6 +2883,8 @@ class Handler(BaseHTTPRequestHandler):
             self.tts_route(body)
         elif u.path == "/api/solution-walk":
             self.solution_walk_route(body)
+        elif u.path == "/api/qis-live/round":
+            self.qis_live_route(body)
         elif u.path == "/api/studio/run":
             self.studio_run_route(body)
         elif u.path == "/api/pyq/concept-card":
@@ -3098,7 +3100,63 @@ class Handler(BaseHTTPRequestHandler):
             _hb_stop.set()
         send("done", {})
 
+    def qis_live_route(self, body):
+        """POST /api/qis-live/round — one live-teacher round (flagged).
+        SSE status -> round -> done. Flag JEEGURU_QIS_LIVE off = 501
+        plain words; today's walk untouched. BYO merge mirrors
+        solution_walk_route."""
+        from . import qis_live
+        cfg = config.load()
+        if not qis_live.enabled(cfg):
+            self._json({"error": "The live teacher is not switched on yet."}, 501)
+            return
+        byo_cfg = None
+        try:
+            from jeeguru.llm import byo
+            byo_cfg = byo.parse(body.get("provider") or body.get("providerConfig"))
+        except Exception as e:
+            self._json({"error": f"Provider config error: {e}"}, 400)
+            return
+        if byo_cfg:
+            cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
+                   "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        cfg = _apply_effort(cfg, body)
+        if not str(body.get("question") or "").strip():
+            self._json({"error": "question is required"}, 400)
+            return
+        if not byo_cfg:
+            from . import llm as _llm
+            if not _llm.configured(cfg):
+                self._json({"error": "No teacher is configured."}, 501)
+                return
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        lock = threading.Lock(); stop = threading.Event(); gone = threading.Event()
+        def send(ev, data):
+            if gone.is_set(): return
+            try:
+                with lock:
+                    self.wfile.write(sse(ev, data)); self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError, OSError):
+                gone.set()
+        threading.Thread(target=_sse_heartbeat,
+                         args=(self.wfile, lock, stop), daemon=True).start()
+        try:
+            result = qis_live.generate_round(
+                body, cfg, on_stage=lambda st, m: send("status", {"stage": st, "message": m}))
+            send("round", result)
+        except ValueError as e:
+            send("error", {"message": str(e)})
+        except Exception:
+            send("error", {"message": "The live teacher could not write this round. Your board is still there — try again."})
+        finally:
+            stop.set()
+        send("done", {})
+
     def _studio_account_id(self):
+
         """Account a Studio job binds to, resolved the memory/recall
         way: session -> account via _silent_account_id; a local
         install (no cloud) is the single owner "local". Signed out
