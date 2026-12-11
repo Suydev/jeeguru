@@ -19,7 +19,7 @@
   "topic": "Integrated Rate Law Equations",
   "topicId": "integrated-rate-law-equations",
   "concept": "Integrated Rate Law Equations",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 0.0,
@@ -43,9 +43,11 @@
    }
   ],
   "correct": [
-   "A"
+   "A",
+   "B",
+   "D"
   ],
-  "answer": null,
+  "answer": "A, B, D",
   "answerSpec": null,
   "solution": "<p>The given chemical equation represents a first-order reaction: </p>\n\n<p>$2N_2O_5 (g) \\to 4NO_2 (g) + O_2 (g)$</p>\n\n<p>In first-order reactions, the rate of reaction is directly proportional to the concentration of the reactant. The rate law can be expressed as:</p>\n\n<p>$ Rate = k[N_2O_5]$</p>\n\n<p>where <i>k</i> is the rate constant.</p>\n\n<p>The integrated rate equation for a first-order reaction is:</p>\n\n<p>$\\ln [N_2O_5] = -kt + \\ln [N_2O_5]_0$</p>\n\n<p>where <i>[$N_2O_5$]_0</i> is the initial concentration and <i>[$N_2O_5$]</i> is the concentration at time <i>t</i>.</p>\n\n<p>Rearranging gives:</p>\n\n<p>$[N_2O_5] = [N_2O_5]_0 e^{-kt}$</p>\n\n<p>Now, let's analyze each option:</p>\n\n<p><b>Option A:</b> \"the concentration of the reactant decreases exponentially with time\".</p>\n\n<p>This matches the expression $[N_2O_5] = [N_2O_5]_0 e^{-kt}$ which shows an exponential decline in the concentration of the reactant. Therefore, option A is <b>correct</b>.</p>\n\n<p><b>Option B:</b> \"the half-life of the reaction decreases with increasing temperature\".</p>\n\n<p>In first-order reactions, the half-life is determined by the equation $t_{1/2} = \\frac{0.693}{k}.$ Increases in temperature typically increase the rate constant <i>k</i>, thus decreasing the half-life. However, it is not directly related to the half-life itself but rather to the rate constant via the Arrhenius equation. Nonetheless, the essence of the statement is <b>correct</b> as increasing temperature generally decreases the half-life.</p>\n\n<p><b>Option C:</b> \"the half-life of the reaction depends on the initial concentration of the reactant\".</p>\n\n<p>The half-life for a first-order reaction given by $t_{1/2} = \\frac{0.693}{k}$ is independent of the initial concentration [$N_2O_5$]_0. Therefore, option C is <b>incorrect</b>.</p>\n\n<p><b>Option D:</b> \"the reaction proceeds to 99.6% completion in eight half-life durations\".</p>\n\n<p>Completion to a certain level can be found using the formula for decay over multiple half-lives, given as $[N_2O_5] = [N_2O_5]_0 \\times \\left(\\frac{1}{2}\\right)^n$ where <i>n</i> is the number of half-lives. For eight half-lives, we have:</p>\n\n<p>$ Final\\, Concentration = [N_2O_5]_0 \\times \\left(\\frac{1}{2}\\right)^8 = [N_2O_5]_0 \\times \\frac{1}{256}$</p>\n\n<p>The reaction proceeds to $\\frac{255}{256} \\approx 99.6\\%$ completion. Thus, option D is <b>correct</b>.</p>\n\n<p>In summary, options A, B, and D are correct, while option C is incorrect.</p>",
   "images": [],

@@ -772,7 +772,7 @@
   "topic": "Differentiation of Composite Function",
   "topicId": "differentiation-of-composite-function",
   "concept": "Differentiation of Composite Function",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 2.0,
@@ -796,9 +796,10 @@
    }
   ],
   "correct": [
-   "B"
+   "B",
+   "C"
   ],
-  "answer": null,
+  "answer": "B, C",
   "answerSpec": null,
   "solution": "<b>Option (A)</b>: It is given that $f: \\mathbb{R} \\rightarrow \\mathbb{R}, g: \\mathbb{R} \\rightarrow \\mathbb{R}$ and $h: \\mathbb{R} \\rightarrow \\mathbb{R}$ are differentiable functions.<br/><br/> Now, $\\quad f(x)=x^3+3 x+2$<br/><br/> Differentiating w.r.t. to $x$, we get<br/><br/> $f^{\\prime}(x)=3 x^2+3$<br/><br/> Also, $g(f(x))=x$<br/><br/> Now,<br/><br/> $\\begin{aligned} & g^{\\prime}(f(x)) \\cdot f^{\\prime}(x)=1 \\\\\\\\ & f(x)=2 \\Rightarrow x^3+3 x+2=2 \\\\\\\\ & \\Rightarrow x^3+3 x=0 \\Rightarrow x\\left(x^2+3\\right)=0 \\\\\\\\ & \\Rightarrow x=0 \\end{aligned}$ Now,<br/><br/> $g^{\\prime}(f(0))=\\frac{1}{f^{\\prime}(0)} \\Rightarrow g^{\\prime}(2)=\\frac{1}{3}$<br/><br/> Hence, option (A) is incorrect.<br/><br/>\n<b>Option (B)</b>: For all $x \\in \\mathbb{R}$ :<br/><br/> $\\begin{aligned} & h(g(g(f(x)))=x \\\\\\\\ & h(g(g(x)))=x \\\\\\\\ & \\text { Now, } \\quad x \\rightarrow f(x) \\Rightarrow h(g(g(f(x)))=f(x) \\\\\\\\ & \\Rightarrow \\quad h(g(x))=f(x) \\\\\\\\ & \\Rightarrow \\quad h^{\\prime}(g(x)) \\cdot g^{\\prime}(x)=f^{\\prime}(x)=3 x^2+3~~...(1) \\end{aligned}$<br/><br/> For all $x \\in \\mathbb{R}: g(f(x))=x$<br/><br/> Now, $\\quad x=1 \\Rightarrow g(f(1))=1 \\Rightarrow g(6)=1 \\quad[\\because f(1)=6]$<br/><br/> Substituting $x=6$ in Eq. (1), we get<br/><br/> $h^{\\prime}(g(6)) \\cdot g^{\\prime}(6)=3\\left(6^2\\right)+3=111$<br/><br/> Therefore,<br/><br/> $h^{\\prime}(1)=\\frac{111}{g^{\\prime}(6)} \\quad\\left(g^{\\prime}(6)=\\frac{1}{f^{\\prime}(1)}\\right)$<br/><br/> That is, $h^{\\prime}(1)=111 \\cdot f^{\\prime}(x)=111 \\times(3+3)=666$<br/><br/> Hence, option (B) is correct.<br/><br/>\n<b>Option (C)</b>: $h(g(g(x)))=x$.<br/><br/> For $g(g(x))=0$, we have<br/><br/> $\\begin{array}{ll}  & g(x)=g^{-1}(0)=2 \\\\\\\\ \\Rightarrow & x=g^{-1}(2)=f(2)=16 \\\\\\\\ \\Rightarrow & h(0)=16 \\end{array}$<br/><br/> Hence, option (C) is correct.<br/><br/>\n<b>Option (D)</b>: Here, $g(g(x))=g(3)$ which implies that<br/><br/> $g(x)=3 \\Rightarrow x=g^{-1}(3)=f(3)=38$<br/><br/> Hence, option (D) is incorrect.",
   "images": [],

@@ -591,7 +591,7 @@
   "topic": "Area Bounded Between The Curves",
   "topicId": "area-bounded-between-the-curves",
   "concept": "Area Bounded Between The Curves",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
   "marks": 4.0,
   "negMarks": 2.0,
@@ -615,9 +615,10 @@
    }
   ],
   "correct": [
-   "B"
+   "B",
+   "C"
   ],
-  "answer": null,
+  "answer": "B, C",
   "answerSpec": null,
   "solution": "We have, $f(x) = 1 - 2x + \\int_0^x {{e^{x - t}}f(t)dt}$<br><br>On multiplying $e^{-x}$ both sides, we get<br><br>${e^{ - x}}f(x) = {e^{ - x}} - 2x{e^{ - x}} + \\int_0^x {{e^{x - t}}f(t)dt}$<br><br>On differentiating both side w.r.t. x, we get<br><br>${e^{ - x}}f'(x) - {e^{ - x}}f(x) =  - {e^{ - x}} - 2{e^{ - x}} + 2{e^{ - x}} + {e^{ - x}}f(x)$<br><br>$\\Rightarrow$ f'(x) $-$ 2f (x) = 2x $-$ 3<br><br>[dividing both sides by $e^{-x}$]<br><br>Let f(x) = y<br><br>$\\Rightarrow$ $f'(x) = {{dy} \\over {dx}}$<br><br>$\\therefore$ ${{dy} \\over {dx}} - 2y = 2x - 3$<br><br>which is linear differential equation of the form ${{dy} \\over {dx}} + Py = Q$. Here, P = $-$2 and Q = 2x $-$ 3<br><br>Now, $IF = {e^{\\int {P\\,dx} }} = {e^{\\int { - 2\\,dx} }} = {e^{ - 2x}}$<br><br>$\\therefore$ Solution of the given differential equation is <br><br>$y.{e^{ - 2x}} = \\int {(2x - 3){e^{ - 2x}}} dx + C$<br><br>$y.{e^{ - 2x}} = {{ - (2x - 3).{e^{ - 2x}}} \\over 2} + 2\\int {{{{e^{ - 2x}}} \\over 2}dx + C}$<br><br>[by using integration by parts]<br><br>$\\Rightarrow$ $y.{e^{ - 2x}} = {{ - (2x - 3)\\,{e^{ - 2x}}} \\over 2} - {{{e^{ - 2x}}} \\over 2} + C$<br><br>$\\Rightarrow$ y = (1 $-$ x) + $Ce^{2x}$<br><br>On putting x = 0 and y = 1, we get<br><br>1 = 1 + C $\\Rightarrow$ C = 0<br><br>$\\therefore$ y = 1 $-$ x<br><br>y = 1 $-$ x passes through (2, $-$ 1)<br><br>Now, area of region bounded by curve y = $\\sqrt {1 - {x^2}}$ and y = 1 $-$ x is shows as<br><br> <img src=\"img/c170c833610be8a9f507.webp\"> <br><br>$\\therefore$ Area of shaded region<br><br> = Area of 1st quadrant of a circle $-$ Area of $\\Delta $OAB<br><br>= ${\\pi  \\over 4}{(1)^2} - {1 \\over 2} \\times 1 \\times 1$<br><br>$= {\\pi  \\over 4} - {1 \\over 2} = {{\\pi  - 2} \\over 4}$<br><br>Hence, options b and c are correct.",
   "images": [],

@@ -182,7 +182,7 @@
   "topic": "Argument of Complex Numbers",
   "topicId": "argument-of-complex-numbers",
   "concept": "Argument of Complex Numbers",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
   "marks": 3.0,
   "negMarks": 1.0,
@@ -206,9 +206,11 @@
    }
   ],
   "correct": [
+   "A",
+   "C",
    "D"
   ],
-  "answer": null,
+  "answer": "A, C, D",
   "answerSpec": null,
   "solution": "<p>Given, $z = {{(1 - t){z_1} + t\\,{z_2}} \\over {(1 - t) + t}}$</p>\n<p><img src=\"img/49954a5f04d4280a207b.webp\"></p>\n<p>Clearly, z divides $z_{1}$ and $z_{2}$ in the ratio of t : (1 $-$ t), 0 < t < 1</p>\n<p>$\\Rightarrow$ AP + BP = AB</p>\n<p>i.e., $|z - {z_1}| + |z - {z_2}| = |{z_1} - {z_2}|$</p>\n<p>$\\Rightarrow$ Option (a) is true.</p>\n<p>and $\\arg (z - {z_1}) = \\arg ({z_2} - z) = \\arg ({z_2} - {z_1})$</p>\n<p>$\\Rightarrow$ (b) is false and (d) is true.</p>\n<p>Also, $\\arg (z - {z_1}) = \\arg ({z_2} - {z_1})$</p>\n<p>$\\Rightarrow \\arg \\left( {{{z - {z_1}} \\over {{z_2} - {z_1}}}} \\right) = 0$</p>\n<p>$\\therefore$ ${{z - {z_1}} \\over {{z_2} - {z_1}}}$ is purely real.</p>\n<p>$\\Rightarrow {{z - {z_1}} \\over {{z_2} - {z_1}}} = {{\\overline z  - {{\\overline z }_1}} \\over {{{\\overline z }_2} - {{\\overline z }_1}}}$</p>\n<p>or, $\\left| {\\matrix{    {z - {z_1}} & {\\overline z  - {{\\overline z }_1}}  \\cr     {{z_2} - {z_1}} & {{{\\overline z }_2} - {{\\overline z }_1}}  \\cr   } } \\right| = 0$</p>\n<p>$\\therefore$ Option (c) is correct.</p>\n<p>Hence, (a, c, d) is the correct option.</p>",
   "images": [],

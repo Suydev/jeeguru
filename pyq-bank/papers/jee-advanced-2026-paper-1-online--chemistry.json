@@ -439,7 +439,7 @@
   "topic": "Quantum Numbers and Orbitals",
   "topicId": "quantum-numbers-and-orbitals",
   "concept": "Quantum Numbers and Orbitals",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
@@ -463,9 +463,11 @@
    }
   ],
   "correct": [
-   "A"
+   "A",
+   "B",
+   "D"
   ],
-  "answer": null,
+  "answer": "A, B, D",
   "answerSpec": null,
   "solution": "<p>To compare orbital energies, we analyze hydrogen (single-electron system) and lithium (multi-electron system) separately.</p>\n<p><strong>(i) Hydrogen atom (single-electron system):</strong><br> In hydrogen-like species, the energy of an orbital depends only on the principal quantum number $ n $, not on $ l $. Therefore, all orbitals having the same $ n $ possess equal energy.</p>\n<p>Hence, for hydrogen:</p>\n<p>$ E_{2s}(H) = E_{2p}(H) $</p>\n<p>So, <strong>Option B is correct</strong>.</p>\n<p><strong>(ii) Lithium atom (multi-electron system):</strong><br> In multi-electron atoms, orbital energies depend on the $ (n + l) $ rule. The orbital with lower $ (n + l) $ value has lower energy. If two orbitals have the same $ n + l $, the one with lower $ n $ is lower in energy.</p>\n<p>For lithium:</p>\n<ul>\n\n<li>For $ 2s $: $ n = 2, \\, l = 0 \\Rightarrow n + l = 2 $</li>\n\n<li>For $ 2p $: $ n = 2, \\, l = 1 \\Rightarrow n + l = 3 $</li>\n\n</ul>\n<p>Since $ (n + l)_{2s} < (n + l)_{2p} $, we get:</p>\n<p>$ E_{2s}(Li) < E_{2p}(Li) $</p>\n<p>This is further supported by the fact that the $ 2s $ orbital penetrates closer to the nucleus and experiences higher effective nuclear charge, making it more stable (lower energy).</p>\n<p>Thus, <strong>Option A is correct</strong>.</p>\n<p><strong>(iii) Comparison between hydrogen and lithium:</strong><br> Energy of an orbital is given by:</p>\n<p>$ E \\propto -\\frac{Z_{\\text{eff}}^2}{n^2} $</p>\n<p>In lithium, even after shielding by two inner $ 1s $ electrons, the effective nuclear charge experienced by the $ 2s $ electron is greater than that in hydrogen. As a result, the $ 2s $ electron in lithium is more strongly attracted and has lower (more negative) energy.</p>\n<p>Therefore:</p>\n<p>$ E_{2s}(Li) < E_{2s}(H) $</p>\n<p>So, <strong>Option D is also correct</strong>.</p>\n<p><strong>(iv) Checking Option C:</strong><br> Since $ E_{2p}(H) = E_{2s}(H) $ and $ E_{2s}(Li) $ is lower than $ E_{2s}(H) $, we have:</p>\n<p>$ E_{2p}(H) > E_{2s}(Li) $</p>\n<p>Thus, Option C is incorrect.</p>\n<p><strong>Final Answer:</strong> A, B and D</p>",
   "images": [],

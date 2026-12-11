@@ -725,7 +725,7 @@
   "topic": "Thermodynamics Process",
   "topicId": "thermodynamics-process",
   "concept": "Thermodynamics Process",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
   "marks": 4.0,
   "negMarks": 2.0,
@@ -749,9 +749,11 @@
    }
   ],
   "correct": [
-   "B"
+   "A",
+   "B",
+   "C"
   ],
-  "answer": null,
+  "answer": "A, B, C",
   "answerSpec": null,
   "solution": "<p>Initially both the compartments has same pressure as they are in equilibrium.</p>\n<p><img src=\"img/7790ddacc1ab65018787.webp\"></p>\n<p>Suppose spring is compressed by x on heating the gas.</p>\n<p>Let A be the area of cross-section of piston. As gas is ideal monoatomic, so</p>\n<p>${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}{V_2}} \\over {{T_2}}}$ ...... (i)</p>\n<p>Force on spring by gas = kx</p>\n<p>$\\therefore$ ${P_2} = {P_1} + {{kx} \\over A}$ ...... (ii)</p>\n<p>Case I : When ${V_2} = 2{V_1}$, ${T_2} = 3{T_1}$</p>\n<p>From Eqn. (i)</p>\n<p>${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}(2{V_1})} \\over {3{T_1}}} \\Rightarrow {P_2} = {3 \\over 2}{P_1}$</p>\n<p>Putting this value in eqn. (ii) we get</p>\n<p>${3 \\over 2}{P_1} = {P_1} + {{kx} \\over A} \\Rightarrow kx = {{{P_1}A} \\over 2}$</p>\n<p>$x = {{{V_2} - {V_1}} \\over A} = {{2{V_1} - {V_1}} \\over A} = {{{V_1}} \\over A}$</p>\n<p>Energy stored in the spring</p>\n<p>$= {1 \\over 2}k{x^2} = {1 \\over 2}(kx)(x) = {{{P_1}{V_1}} \\over 4}$</p>\n<p>So, option (a) is correct.</p>\n<p>Change in internal energy,</p>\n<p>$\\Delta U = {f \\over 2}({P_2}{V_2} - {P_1}{V_1}) = {3 \\over 2}\\left( {{3 \\over 2}{P_1} \\times 2{V_1} - {P_1}{V_1}} \\right) = 3{P_1}{V_1}$</p>\n<p>So, option (b) is correct.</p>\n<p>Case II : When ${V_2} = 3{V_1}$ and ${T_2} = 4{T_1}$</p>\n<p>From Eqn. (i),</p>\n<p>${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}(3{V_1})} \\over {4{T_1}}} \\Rightarrow {P_2} = {4 \\over 3}{P_1}$</p>\n<p>$x = {{{V_2} - {V_1}} \\over A} = {{2{V_1}} \\over A}$</p>\n<p>From eqn. (ii),</p>\n<p>${4 \\over 3}{P_1} = {P_1} + {{kx} \\over A} \\Rightarrow kx = {{{P_1}A} \\over 3}$</p>\n<p>Gas is heated very slowly so pressure on the other compartment remains same.</p>\n<p>Work done by gas = Work done by gas on atmosphere + Energy stored in spring.</p>\n<p>${W_g} = {P_1}Ax + {1 \\over 2}k{x^2} = {P_1}(2{V_1}) + {1 \\over 2}\\left( {{{{P_1}A} \\over 3}} \\right)\\left( {{{2{V_1}} \\over A}} \\right)$</p>\n<p>$= 2{P_1}{V_1} + {1 \\over 3}{P_1}{V_1} = {7 \\over 3}{P_1}{V_1}$</p>\n<p>So, option (c) is correct.</p>\n<p>Heat supplied to the gas,</p>\n<p>$\\Delta Q = {W_g} + \\Delta U$</p>\n<p>$= {7 \\over 3}{P_1}{V_1} + {3 \\over 2}({P_2}{V_2} - {P_1}{V_1})$</p>\n<p>$= {7 \\over 3}{P_1}{V_1} + {3 \\over 2}\\left( {{4 \\over 3}{P_1} \\times 3{V_1} - {P_1}{V_1}} \\right)$</p>\n<p>$= {7 \\over 3}{P_1}{V_1} + {9 \\over 2}{P_1}{V_1} = {{41} \\over 6}{P_1}{V_1}$</p>\n<p>So, option (d) is incorrect.</p>",
   "images": [],

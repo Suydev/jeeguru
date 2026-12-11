@@ -517,7 +517,7 @@
   "topic": "Inverse of a Matrix",
   "topicId": "inverse-of-a-matrix",
   "concept": "Inverse of a Matrix",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 2.0,
@@ -541,9 +541,11 @@
    }
   ],
   "correct": [
-   "A"
+   "A",
+   "B",
+   "C"
   ],
-  "answer": null,
+  "answer": "A, B, C",
   "answerSpec": null,
   "solution": "$\\because$ I $-$ EF = $G^{-1}$ $\\Rightarrow$ G $-$ GEF = I ..... (i)<br/><br/>and G $-$ EFG = I ..... (ii)<br/><br/>Clearly, GEF = EFG $\\to$ option (c) is correct.<br/><br/>Also, (I $-$ FE) (I + FGE)<br/><br/>= I $-$ FE + FGE $-$ FEFGE<br/><br/>= I $-$ FE + FGE $-$ F(G $-$ I) E<br/><br/>= I $-$ FE + FGE $-$ FGE + FE<br/><br/>= I $\\to$ option (b) is correct but option (d) is incorrect.<br/><br/>$\\because$ (I $-$ FE) (I $-$ FGE) = I $-$ FE $-$ FGE + F(G $-$ I) E<br/><br/>= I $-$ 2FE<br/><br/>Now, (I $-$ FE) ($-$ FGE) = $-$ FE<br/><br/>$\\Rightarrow$ | I $-$ FE | | FGE | = | FE |<br/><br/>$\\to$ option (a) is correct.",
   "images": [],

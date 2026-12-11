@@ -113,8 +113,23 @@ stem similarity, drill payload shaping. Truth on disk:
 `pyq-bank/papers/` per-paper JSON plus `pyq-bank/meta.json`,
 `pyq-bank/topic_taxonomy.json`, `pyq-bank/topic_tags.json`.
 Change here when: question shape, sanitising, or ingest changes.
-Never hand-edit served payloads; fix ingest and rebuild. Unique set:
+Never hand-edit served payloads; fix the source records in
+`pyq-bank/papers/` (or ingest) and rebuild. Unique set:
 `jeeguru/derived_unique.json`. Drills logic: `jeeguru/pyq_drill.py`.
+Bank-defect audit 2026-12-11 (dummy loops 1-45): most Advanced
+multi-correct questions are still typed mcq with a single-letter key
+(only a small mcqm set carries full keys), so a key is restored to
+type mcqm with the full letter set only where the record's own stored
+solution explicitly proves it (summary sentence or all-four-option
+verdicts, old letter a subset); statement-combo Main questions,
+all-four extractions and key/solution conflicts stay untouched.
+Blank keys are mostly old subjective records with no options, already
+served unscored via gap flags. Figure refs in served shards all
+resolve to files under browser-data/img; image-only options are
+readable in the app, not missing. Chapter spillover that is provable
+from the stem gets a second home in `jeeguru/extra_chapters.json`
+(dual membership; home chapter unchanged), never a silent move.
+Regression guard: `tests/test_bank_key_fixes.py`.
 
 ### `jeeguru/agent_teacher.py` + `jeeguru/tools.py` — teacher agent
 What: planning, tool-step running, satisfaction/overlap floors,

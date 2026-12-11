@@ -221,7 +221,7 @@
   "topic": "Plane in Space",
   "topicId": "plane-in-space",
   "concept": "Plane in Space",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
   "marks": 4.0,
   "negMarks": 1.0,
@@ -245,9 +245,10 @@
    }
   ],
   "correct": [
-   "A"
+   "A",
+   "D"
   ],
-  "answer": null,
+  "answer": "A, D",
   "answerSpec": null,
   "solution": "<p>The plane <b>P</b> contains the line</p>\n<p>$\\mathrm{L}: \\frac{\\mathrm{x}-1}{2}=\\frac{\\mathrm{y}-3}{3}=\\frac{\\mathrm{z}+2}{1}$</p>\n<p>and is also perpendicular to the plane $x + 2y + 3z = 4.$</p>\n\n<p>The direction ratios of line $L$ are $2, 3, 1.$<br> The normal vector of the given plane $x + 2y + 3z = 4$ is $1, 2, 3.$</p>\n<p>Since plane $P$ is perpendicular to this plane, its normal vector $\\vec{n}$ must be perpendicular to $(1, 2, 3)$ and also perpendicular to the line’s direction $(2, 3, 1).$</p>\n<p>Thus, $\\vec{n}$ is given by the cross product:</p>\n<p>$\\vec{n}=\\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 3 & 1 \\\\ 1 & 2 & 3 \\end{vmatrix}$</p>\n<p>On simplifying,</p>\n<p>$\\vec{n}=7\\hat{i}-5\\hat{j}+\\hat{k}$</p>\n\n<p>The line passes through the point $(1, 3, -2)$, and since this point lies on the plane $P$, we use the point-normal form:</p>\n<p>$7(x-1) - 5(y-3) + (z+2) = 0$</p>\n<p>On simplifying,</p>\n<p>$7x - 5y + z + (-7 + 15 + 2) = 0 \\Rightarrow 7x - 5y + z = -10$</p>\n<p>Hence, equation of plane $P$ is:</p>\n<p>$7x - 5y + z = -10$</p>\n<p><b>Option A is correct.</b></p>\n\n<p>Plane $P_1$ is parallel to $P$. Hence it will have the same normal vector, so the general equation is:</p>\n<p>$7x - 5y + z = d$</p>\n<p>Since $P_1$ passes through the point $(4, 2, 2)$, substitute these coordinates:</p>\n<p>$7(4) - 5(2) + 2 = d$</p>\n<p>$28 - 10 + 2 = d \\Rightarrow d = 20$</p>\n<p>Therefore, equation of $P_1$ is</p>\n<p>$7x - 5y + z = 20$</p>\n\n<p>The distance between two parallel planes $A x + B y + C z + D_1 = 0$ and $A x + B y + C z + D_2 = 0$ is:</p>\n<p>$\\frac{|D_1 - D_2|}{\\sqrt{A^2 + B^2 + C^2}}$</p>\n<p>Here, $D_1 = -10$, $D_2 = -20$ (taking standard form). So,</p>\n<p>$\\text{Distance} = \\frac{|-10 - 20|}{\\sqrt{7^2 + (-5)^2 + 1^2}} = \\frac{30}{\\sqrt{75}}$</p>\n<p><b>Option B is incorrect.</b></p>\n\n<p>The formula for the perpendicular distance from point $(x_1, y_1, z_1)$ to plane $A x + B y + C z + D = 0$ is:</p>\n<p>$\\frac{|A x_1 + B y_1 + C z_1 + D|}{\\sqrt{A^2 + B^2 + C^2}}$</p>\n<p>For origin $(0, 0, 0)$:</p>\n<p>$\\text{Distance} = \\frac{|0 + 0 + 0 - 10|}{\\sqrt{75}} = \\frac{10}{\\sqrt{75}} = \\frac{2}{\\sqrt{3}} = \\frac{2\\sqrt{3}}{3}$</p>\n<p><b>Option C is incorrect.</b></p>\n<p><b>Acute angle between planes P and $2x + 2y + z = 3$</b></p>\n<p>Let the normal vectors be:</p>\n<p>$\\vec{n}_1 = (7, -5, 1)$ and $\\vec{n}_2 = (2, 2, 1)$.</p>\n<p>The cosine of the angle between two planes is given by:</p>\n<p>$\\cos\\theta = \\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1| |\\vec{n}_2|}$</p>\n<p>Substitute the values:</p>\n<p>$\\cos\\theta = \\frac{|7(2) + (-5)(2) + 1(1)|}{\\sqrt{75} \\times 3} = \\frac{1}{3\\sqrt{3}}$</p>\n<p>Hence,</p>\n<p>$\\theta = \\cos^{-1}\\left(\\frac{1}{3\\sqrt{3}}\\right)$</p>\n<p><b>Option D is correct.</b></p>",
   "images": [],
@@ -423,7 +424,7 @@
   "topic": "Inverse of a Matrix",
   "topicId": "inverse-of-a-matrix",
   "concept": "Inverse of a Matrix",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
   "marks": 4.0,
   "negMarks": 1.0,
@@ -447,9 +448,11 @@
    }
   ],
   "correct": [
-   "A"
+   "A",
+   "C",
+   "D"
   ],
-  "answer": null,
+  "answer": "A, C, D",
   "answerSpec": null,
   "solution": "<p>We can write the matrix as</p>\n<p>$M = \\begin{bmatrix}2 & -1 \\\\ 1 & 0\\end{bmatrix} = \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} + \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$</p>\n<p>So, let $ B = \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} $. Then $ M = B + I $.</p>\n<p><b>Find $ B^2 $</b></p>\n<p>$B^2 = \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} = \\begin{bmatrix}0 & 0 \\\\ 0 & 0\\end{bmatrix}$</p>\n<p>This means $ B $ is a nilpotent matrix, i.e., its square is a zero matrix.</p>\n<p><b>Expand $ M^{26} $ using the Binomial Theorem</b></p>\n<p>$M^{26} = (B + I)^{26} = {^{26}C_0} I + {^{26}C_1} B + {^{26}C_2} B^2 + \\ldots + {^{26}C_{26}} B^{26}$</p>\n<p>As $ B^2 = 0 $, all higher powers of $ B $ are zero. So,</p>\n<p>$M^{26} = I + 26B$</p>\n<p><b>Substitute the values</b></p>\n<p>$M^{26} = \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix} + 26 \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} = \\begin{bmatrix}27 & -26 \\\\ 26 & -25\\end{bmatrix}$</p>\n<p>So, $ p = 27, \\, q = -26, \\, r = 26, \\, s = -25. $</p>\n<p><b>Find the sum $ D = \\sum_{k=1}^{26} M^k $</b></p>\n<p>$D = M + M^2 + M^3 + \\ldots + M^{26}$</p>\n<p>Substitute $ M = B + I $:</p>\n<p>$D = (B + I) + (B + I)^2 + (B + I)^3 + \\ldots + (B + I)^{26}$</p>\n<p>Since $ (B + I)^k = I + kB $, we have</p>\n<p>$D = (I + B) + (I + 2B) + (I + 3B) + \\ldots + (I + 26B)$</p>\n<p>Combine like terms:</p>\n<p>$D = 26I + B(1 + 2 + 3 + \\ldots + 26)$</p>\n<p>The sum $ 1 + 2 + 3 + \\ldots + 26 = 351 $, so</p>\n<p>$D = 26I + 351B$</p>\n<p>Substitute the matrices:</p>\n<p>$\\sum_{k=1}^{26} M^k = \\begin{bmatrix}377 & -351 \\\\ 351 & -325\\end{bmatrix} = \\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$</p>\n<p>Hence, $ a = 377, \\, b = -351, \\, c = 351, \\, d = -325. $</p>\n<p>So, option (B) is incorrect.</p>\n<p><b>Check option (C)</b></p>\n<p>Given system of equations:</p>\n<p>$27x - 26y = m$</p>\n<p>$26x - 25y = n$</p>\n<p>Determinant of coefficients:</p>\n<p>$\\left|\\begin{array}{rr} 27 & -26 \\\\ 26 & -25 \\end{array}\\right| \\neq 0$</p>\n<p>Since the determinant is non-zero, a unique solution exists.</p>\n<p>On solving, we get:</p>\n<p>$x = -24n - 25m, \\quad y = -23n - 26m$</p>\n<p>Both $ x $ and $ y $ are integers. Hence, option (C) is correct.</p>\n<p><b>Check option (D)</b></p>\n<p>We have:</p>\n<p>$\\left|\\begin{array}{cc} a + t & b \\\\ c & d + t \\end{array}\\right| = ad + at + dt + t^2 - bc$</p>\n<p>Substitute $ a = 377, b = -351, c = 351, d = -325 $:</p>\n<p>$= (377)(-325) + t(52) + t^2 + (351)(351) = t^2 + 52t + 676 = (t + 26)^2$</p>\n<p>Since $ (t + 26)^2 \\neq 0 $ for all $ t > 0 $, the determinant is non-zero, so a unique solution exists. Option (D) is correct.</p>\n<p><b>Check option (A)</b></p>\n<p>Let $ N = \\begin{bmatrix}j & k \\\\ l & m\\end{bmatrix} $.</p>\n<p>Compute $ MN $:</p>\n<p>$ MN = \\begin{bmatrix}2 & -1 \\\\ 1 & 0\\end{bmatrix} \\begin{bmatrix}j & k \\\\ l & m\\end{bmatrix} = \\begin{bmatrix}2j - l & 2k - m \\\\ j & k\\end{bmatrix}$</p>\n<p>Compute $ N\\begin{bmatrix}1 & 1 \\\\ 0 & 1\\end{bmatrix} $:</p>\n<p>$N\\begin{bmatrix}1 & 1 \\\\ 0 & 1\\end{bmatrix} = \\begin{bmatrix}j & j + k \\\\ l & l + m\\end{bmatrix}$</p>\n<p>Comparing both, we get $ j = l $ and $ 2k - m = j + k $ ⟹ $ m - k = j $.</p>\n<p>Determinant of $ N $:</p>\n<p>$|N| = jm - lk = j(m - k)$</p>\n<p>This is not always zero if $ j \\neq 0 $ and $ m \\neq k $, which means $ N $ can be invertible. Hence, option (A) is correct.</p>",
   "images": [],

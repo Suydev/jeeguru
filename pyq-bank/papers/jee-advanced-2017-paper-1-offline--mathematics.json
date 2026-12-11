@@ -184,7 +184,7 @@
   "topic": "Continuity",
   "topicId": "continuity",
   "concept": "Continuity",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 2.0,
@@ -208,9 +208,10 @@
    }
   ],
   "correct": [
-   "C"
+   "C",
+   "D"
   ],
-  "answer": null,
+  "answer": "C, D",
   "answerSpec": null,
   "solution": "(a) $\\because$ ${e^x} \\in (1,e)$ in (0, 1) and $\\int_0^x {f(t)\\sin t\\,dt \\in }$ (0, 1) in (0, 1)<br><br>$\\therefore$ ${e^x} - \\int_0^x {f(t)\\sin t\\,dt}$ cannot be zero.<br><br>So, option (a) is incorrect.<br><br>(b) $f(x) + \\int_0^{{\\pi  \\over 2}} {f(t)\\sin t\\,dt}$ always positive<br><br>$\\therefore$ Option (b) is incorrect.<br><br>(c) Let $h(x) = x - \\int_0^{{\\pi  \\over 2} - x} {f(t)\\cos t\\,dt}$,<br><br>$h(0) =  - \\int_0^{{\\pi  \\over 2}} {f(t)\\cos t\\,dt}  < 0$<br><br>$h(1) = 1 - \\int_0^{{\\pi  \\over 2} - 1} {f(t)\\cos t\\,dt}  > 0$<br><br>$\\therefore$ Option (c) is correct.<br><br>(d) Let $g(x) = {x^9} - f(x)$<br><br>$g(0) =  - f(0) < 0$, $g(1) = 1 - f(1) > 0$<br><br>$\\therefore$ Option (d) is correct.",
   "images": [],
