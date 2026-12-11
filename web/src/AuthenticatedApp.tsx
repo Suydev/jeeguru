@@ -98,6 +98,30 @@ const StudioPage = lazyWithReload(async () => {
   return { default: m.default }
 })
 
+// Settings, Stats, Doubt Deck, Notebook and Concept Sheets are
+// pages in the main area too (Suyash, 2026-12-11) — no floating
+// windows for important features. Sidebar stays; chat steps aside.
+const SettingsPage = lazyWithReload(async () => {
+  const m = await import('@/components/shell/Panels')
+  return { default: m.SettingsDialog }
+})
+const StatsPage = lazyWithReload(async () => {
+  const m = await import('@/components/shell/Panels')
+  return { default: m.StatsDialog }
+})
+const DeckPage = lazyWithReload(async () => {
+  const m = await import('@/components/deck/DeckPanel')
+  return { default: m.default }
+})
+const NotebookPage = lazyWithReload(async () => {
+  const m = await import('@/components/notebook/NotebookPanel')
+  return { default: m.NotebookPanel }
+})
+const ConceptSheetPage = lazyWithReload(async () => {
+  const m = await import('@/components/shell/ConceptSheetDialog')
+  return { default: m.ConceptSheetDialog }
+})
+
 const ScrollFeed = lazyWithReload(async () => {
   const m = await import('@/components/scroll/ScrollFeed')
   return { default: m.ScrollFeed }
@@ -296,18 +320,36 @@ function Shell() {
       setPanelsMounted(true)
       set(true)
     }
+  // One page at a time in the main area: opening a page closes the
+  // others (dialogs used to stack; pages replace each other).
+  const closeOtherPages = (keep: string) => {
+    if (keep !== 'studio') setStudioOpen(false)
+    if (keep !== 'settings') setSettingsOpen(false)
+    if (keep !== 'stats') setStatsOpen(false)
+    if (keep !== 'deck') setDeckOpen(false)
+    if (keep !== 'notebook') setNotebookOpen(false)
+    if (keep !== 'concepts') setConceptSheetOpen(false)
+  }
+  const pageChange =
+    (keep: string, set: (open: boolean) => void) =>
+    (open: boolean) => {
+      if (open) closeOtherPages(keep)
+      set(open)
+    }
   const openPalette = opener(setPaletteOpen)
   const openPastChats = opener(setPastChatsOpen)
   const openPyqPractice = opener(setPyqPracticeOpen)
   const openDailyChallenge = opener(setDailyChallengeOpen)
   const openConceptSheet = () => {
     setConceptSheetTarget(null)
+    closeOtherPages('concepts')
     opener(setConceptSheetOpen)()
   }
   /** Another surface (a missed-concept card, PYQ browse, the palette)
    *  asks the concept sheets to open at one chapter's notes. */
   const openConceptSheetFor = (target: ConceptSheetTarget) => {
     setPanelsMounted(true)
+    closeOtherPages('concepts')
     setConceptSheetTarget(target)
     setConceptSheetOpen(true)
   }
@@ -335,18 +377,19 @@ function Shell() {
     setAttemptSession(null)
     openConceptSheetFor({ bankChapter, bankSubject, topicHint })
   }
-  const openStats = opener(setStatsOpen)
-  const openStudio = opener(setStudioOpen)
+  const openStats = () => { closeOtherPages('stats'); opener(setStatsOpen)() }
+  const openStudio = () => { closeOtherPages('studio'); opener(setStudioOpen)() }
   const openScroll = () => setScrollOpen(true)
-  const openDeck = opener(setDeckOpen)
-  const openNotebook = opener(setNotebookOpen)
+  const openDeck = () => { closeOtherPages('deck'); opener(setDeckOpen)() }
+  const openNotebook = () => { closeOtherPages('notebook'); opener(setNotebookOpen)() }
   const openMissed = opener(setMissedOpen)
   const openConceptSheetAt = (chapter: string) => {
     setConceptSheetChapter(chapter)
     setPanelsMounted(true)
+    closeOtherPages('concepts')
     setConceptSheetOpen(true)
   }
-  const openSettings = opener(setSettingsOpen)
+  const openSettings = () => { closeOtherPages('settings'); opener(setSettingsOpen)() }
   const deckDue = useDeckDue()
   const notebookCount = useNotebookCount()
 
@@ -1665,6 +1708,9 @@ function Shell() {
     active: activeNav,
   }
 
+  const pageOpen =
+    studioOpen || settingsOpen || statsOpen || deckOpen || notebookOpen || conceptSheetOpen
+
   return (
     <div
       className="flex h-dvh bg-background text-foreground"
@@ -1695,15 +1741,55 @@ function Shell() {
         onScroll={onThreadScroll}
         className="flex-1 overflow-y-auto"
       >
-        {studioOpen ? (
+        {pageOpen ? (
           <Suspense fallback={null}>
-            <StudioPage
-              open={studioOpen}
-              onOpenChange={setStudioOpen}
-              accountId={pinAccountId}
-              onAttemptPyq={openAttempt}
-              onOpenConceptSheetAt={openConceptSheetAt}
-            />
+            {studioOpen && (
+              <StudioPage
+                open={studioOpen}
+                onOpenChange={setStudioOpen}
+                accountId={pinAccountId}
+                onAttemptPyq={openAttempt}
+                onOpenConceptSheetAt={openConceptSheetAt}
+              />
+            )}
+            {settingsOpen && (
+              <SettingsPage open={settingsOpen} onOpenChange={setSettingsOpen} />
+            )}
+            {statsOpen && (
+              <StatsPage open={statsOpen} onOpenChange={setStatsOpen} />
+            )}
+            {deckOpen && (
+              <DeckPage open={deckOpen} onOpenChange={setDeckOpen} />
+            )}
+            {notebookOpen && (
+              <NotebookPage
+                open={notebookOpen}
+                onOpenChange={setNotebookOpen}
+                onOpenQuestion={(qid) => openAttempt([qid], 0, 'From your Notebook')}
+                onPracticeQuestions={(qids, startIndex, title, autoStartTimer) =>
+                  openAttempt(qids, startIndex, title, { autoStartTimer })
+                }
+                onOpenPage={(file, page, excerpt) => openPageFor(-1, file, page, excerpt)}
+                onOpenConceptSheet={(chapter) => openConceptSheetAt(chapter)}
+              />
+            )}
+            {conceptSheetOpen && (
+              <ConceptSheetPage
+                open={conceptSheetOpen}
+                onOpenChange={(open) => {
+                  setConceptSheetOpen(open)
+                  if (!open) setConceptSheetTarget(null)
+                }}
+                chapterRequest={conceptSheetChapter}
+                onChapterRequestConsumed={() => setConceptSheetChapter(null)}
+                target={conceptSheetTarget}
+                onOpenPage={(file, page) => openPageFor(-1, file, page)}
+                onPracticeChapter={(bankChapter, bankSubject) =>
+                  void practiceChapter(bankChapter, bankSubject)
+                }
+                onAttemptPyq={openAttempt}
+              />
+            )}
           </Suspense>
         ) : (
         <div className="mx-auto w-full max-w-[860px] px-4 pt-10 pb-12 sm:px-6">
@@ -1832,7 +1918,7 @@ function Shell() {
         </Suspense>
       )}
 
-      {!studioOpen && showLatestPill && exchanges.length > 0 && (
+      {!pageOpen && showLatestPill && exchanges.length > 0 && (
         <div className="relative h-0 flex-none">
           <button
             type="button"
@@ -1855,7 +1941,7 @@ function Shell() {
       )}
 
 
-      {!studioOpen && (
+      {!pageOpen && (
       <div ref={composerBoxRef} className="flex-none">
         <Composer
           value={draft}
@@ -1918,6 +2004,7 @@ function Shell() {
             }}
             conceptSheetOpen={conceptSheetOpen}
             onConceptSheetChange={(open) => {
+              if (open) closeOtherPages('concepts')
               setConceptSheetOpen(open)
               if (!open) setConceptSheetTarget(null)
             }}
@@ -1932,14 +2019,14 @@ function Shell() {
             onAttemptPyq={openAttempt}
             onPastChatsChange={setPastChatsOpen}
             statsOpen={statsOpen}
-            onStatsChange={setStatsOpen}
+            onStatsChange={pageChange('stats', setStatsOpen)}
             studioOpen={studioOpen}
-            onStudioChange={setStudioOpen}
+            onStudioChange={pageChange('studio', setStudioOpen)}
             accountId={pinAccountId}
             deckOpen={deckOpen}
-            onDeckChange={setDeckOpen}
+            onDeckChange={pageChange('deck', setDeckOpen)}
             notebookOpen={notebookOpen}
-            onNotebookChange={setNotebookOpen}
+            onNotebookChange={pageChange('notebook', setNotebookOpen)}
             missedConceptsOpen={missedOpen}
             onMissedConceptsChange={setMissedOpen}
             onOpenConceptSheetAt={openConceptSheetAt}
@@ -1949,7 +2036,7 @@ function Shell() {
               openPageFor(-1, file, page, excerpt)
             }
             settingsOpen={settingsOpen}
-            onSettingsChange={setSettingsOpen}
+            onSettingsChange={pageChange('settings', setSettingsOpen)}
             sourcesOpen={sourcesOpen}
             onSourcesChange={setSourcesOpen}
             sourcesCtx={sourcesExchange?.ctx ?? null}

@@ -1,14 +1,7 @@
-import DeckPanel from '@/components/deck/DeckPanel'
 import { MissedConceptsPanel } from '@/components/missed/MissedConceptsPanel'
 import { DailyChallengeDialog } from '@/components/daily/DailyChallengeDialog'
-import { NotebookPanel } from '@/components/notebook/NotebookPanel'
-import { ConceptSheetDialog, type ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
-import {
-  CommandPalette,
-  PyqPracticeDialog,
-  SettingsDialog,
-  StatsDialog,
-} from '@/components/shell/Panels'
+import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
+import { CommandPalette, PyqPracticeDialog } from '@/components/shell/Panels'
 import { PastChatsSheet } from '@/components/shell/PastChatsSheet'
 import { ActivityDot } from '@/components/studio/ActivityDot'
 import { SourcesPanel } from '@/components/shell/SourcesPanel'
@@ -92,8 +85,10 @@ export interface PanelsMountProps {
 }
 
 /**
- * All overlay surfaces in one lazy chunk: dialogs, palette, Past Chats and
- * Sources are on-demand UI, so none of this rides in the first shell chunk.
+ * Remaining overlay surfaces in one lazy chunk: palette, PYQ practice,
+ * daily challenge, Past Chats, Missed Concepts and Sources. Settings,
+ * Stats, Doubt Deck, Notebook, Concept Sheets and Studio are pages in
+ * the main area now (AuthenticatedApp), not floating windows.
  */
 export default function PanelsMount(props: PanelsMountProps) {
   return (
@@ -140,16 +135,6 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenChange={props.onDailyChallengeChange}
       />
 
-      <ConceptSheetDialog
-        open={props.conceptSheetOpen}
-        onOpenChange={props.onConceptSheetChange}
-        chapterRequest={props.conceptSheetChapter ?? null}
-        onChapterRequestConsumed={props.onConceptSheetChapterConsumed}
-        target={props.conceptSheetTarget}
-        onOpenPage={props.onOpenSheetPage}
-        onPracticeChapter={props.onPracticeChapter}
-        onAttemptPyq={props.onAttemptPyq}
-      />
 
       <PastChatsSheet
         open={props.pastChatsOpen}
@@ -164,7 +149,6 @@ export default function PanelsMount(props: PanelsMountProps) {
         onClearAll={props.onClearChats}
       />
 
-      <StatsDialog open={props.statsOpen} onOpenChange={props.onStatsChange} />
 
       {/* Background activity dot: shows a Studio job working even
           while the panel is closed; tap for the live feed. */}
@@ -174,18 +158,7 @@ export default function PanelsMount(props: PanelsMountProps) {
       />
 
 
-      <DeckPanel open={props.deckOpen} onOpenChange={props.onDeckChange} />
 
-      <NotebookPanel
-        open={props.notebookOpen}
-        onOpenChange={props.onNotebookChange}
-        onOpenQuestion={(qid) => props.onAttemptPyq?.([qid], 0, 'From your Notebook')}
-        onPracticeQuestions={(qids, startIndex, title, autoStartTimer) =>
-          props.onAttemptPyq?.(qids, startIndex, title, { autoStartTimer })
-        }
-        onOpenPage={props.onOpenNotebookPage ?? props.onOpenPage}
-        onOpenConceptSheet={(chapter) => props.onOpenConceptSheetAt?.(chapter)}
-      />
 
       <MissedConceptsPanel
         open={props.missedConceptsOpen}
@@ -195,10 +168,6 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenPractice={() => props.onPyqPracticeChange(true)}
       />
 
-      <SettingsDialog
-        open={props.settingsOpen}
-        onOpenChange={props.onSettingsChange}
-      />
 
       <SourcesPanel
         open={props.sourcesOpen}

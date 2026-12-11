@@ -34,6 +34,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
+import { PageShell } from '@/components/shell/PageShell'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
@@ -1083,16 +1084,16 @@ export function StatsDialog({
   const asked = tracker?.queries ?? 0
   const nothingRecorded = !loading && !error && asked === 0 && !deck?.stats.total
 
+  if (!open) return null
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>Study stats</DialogTitle>
-          <DialogDescription>
-            Accuracy, marks, timing and sittings from checked PYQ drill
-            answers on this device.
-          </DialogDescription>
-        </DialogHeader>
+    <PageShell
+      eyebrow="Progress"
+      title="Study stats"
+      description="Accuracy, marks, timing and sittings from checked PYQ drill answers on this device."
+      onClose={() => onOpenChange(false)}
+      closeLabel="Close study stats"
+    >
+      <div className="grid gap-4">
 
         <PyqDrillStatsSection active={open} />
 
@@ -1201,8 +1202,8 @@ export function StatsDialog({
           </>
         ) : null}
 
-      </DialogContent>
-    </Dialog>
+      </div>
+    </PageShell>
   )
 }
 
@@ -1837,15 +1838,16 @@ export function SettingsDialog({
     document.documentElement.toggleAttribute('data-reduce-motion', reduceMotion)
   }, [reduceMotion])
 
+  if (!open) return null
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg lg:max-w-3xl">
-        <DialogHeader>
-          <DialogTitle>Settings</DialogTitle>
-          <DialogDescription>
-            Preferences live on this device.
-          </DialogDescription>
-        </DialogHeader>
+    <PageShell
+      eyebrow="Preferences"
+      title="Settings"
+      description="Preferences live on this device."
+      onClose={() => onOpenChange(false)}
+      closeLabel="Close settings"
+      wide
+    >
 
         <Tabs
           value={settingsTab}
@@ -1854,13 +1856,15 @@ export function SettingsDialog({
             patchSessionRestore({ settingsTab: v })
           }}
         >
-          <TabsList>
-            <TabsTrigger value="general">General</TabsTrigger>
-            <TabsTrigger value="voice">Voice</TabsTrigger>
-            <TabsTrigger value="model">Model</TabsTrigger>
-            <TabsTrigger value="account">Account</TabsTrigger>
-            <TabsTrigger value="data">Your data</TabsTrigger>
-          </TabsList>
+          <div className="sticky top-2 z-10 flex justify-start overflow-x-auto pb-1">
+            <TabsList className="glass-surface h-auto shrink-0 rounded-[999px] border border-border bg-panel/70 p-1 backdrop-blur-xl">
+              <TabsTrigger value="general" className="min-h-11 rounded-[999px] px-4">General</TabsTrigger>
+              <TabsTrigger value="voice" className="min-h-11 rounded-[999px] px-4">Voice</TabsTrigger>
+              <TabsTrigger value="model" className="min-h-11 rounded-[999px] px-4">Model</TabsTrigger>
+              <TabsTrigger value="account" className="min-h-11 rounded-[999px] px-4">Account</TabsTrigger>
+              <TabsTrigger value="data" className="min-h-11 rounded-[999px] px-4">Your data</TabsTrigger>
+            </TabsList>
+          </div>
 
           <TabsContent value="general" className="space-y-5 pt-4">
             <div className="flex items-center justify-between gap-4">
@@ -1987,7 +1991,6 @@ export function SettingsDialog({
             <YourDataSection />
           </TabsContent>
         </Tabs>
-      </DialogContent>
-    </Dialog>
+    </PageShell>
   )
 }

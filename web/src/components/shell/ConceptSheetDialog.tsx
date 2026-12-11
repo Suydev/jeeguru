@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ChevronDown, ChevronRight, Expand, ExternalLink, Minimize2, Search, X } from 'lucide-react'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -792,22 +791,6 @@ export function ConceptSheetDialog({
     if (!document.fullscreenElement) restoreScroll()
   }, [fullscreen, restoreScroll])
 
-  // While reading full screen, Escape leaves full screen first — it
-  // never closes the dialog out from under the reader. (Some browsers
-  // deliver the key to the page even in native full screen.)
-  const handleOpenChange = (next: boolean, details?: { reason?: string }) => {
-    if (!next && fullscreen && details?.reason === 'escape-key') {
-      savedScrollTop.current = contentRef.current?.scrollTop ?? 0
-      if (document.fullscreenElement === contentRef.current) {
-        void document.exitFullscreen?.().catch(() => undefined)
-      }
-      setFallbackFullscreen(false)
-      setFullscreen(false)
-      return
-    }
-    onOpenChange(next)
-  }
-
   // In the fallback (no Fullscreen API), Escape leaves full screen
   // instead of closing the dialog — the same two-step exit the real
   // API gives (first Escape exits full screen, the next closes).
@@ -1149,33 +1132,28 @@ export function ConceptSheetDialog({
       : null
   const inTopics = !topicSheet && topicSummaries.length > 0
 
+  if (!open) return null
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent
-        ref={contentRef}
-        // No shared close X: it is absolutely positioned inside this
-        // scrolling popup, so it scrolls away with the sheet and a
-        // scrolled reader has no visible way out (touch has no Escape).
-        // The close lives in the sticky bars instead — the reader
-        // toolbar and the library search row — which never scroll away.
-        // (PageViewer does the same for its scrolled viewer.)
-        showCloseButton={false}
-        data-concept-fullscreen={fullscreen ? 'true' : 'false'}
-        className={`cs-dots max-h-[92dvh] overflow-y-auto border-border-strong bg-overlay shadow-overlay sm:max-w-3xl ${
-          fullscreen
-            ? '!top-0 !left-0 !h-dvh !max-h-dvh !w-screen !max-w-none !translate-x-0 !translate-y-0 !rounded-none'
-            : ''
-        }`}
-      >
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <BookMarked className="size-4 text-highlight" />
-            Concept sheets
-          </DialogTitle>
-          <DialogDescription>
-            Every chapter's deep core, read from your own notes.
-          </DialogDescription>
-        </DialogHeader>
+    <div
+      ref={contentRef}
+      data-concept-fullscreen={fullscreen ? 'true' : 'false'}
+      className={`bg-background ${
+        fullscreen
+          ? 'fixed inset-0 z-50 overflow-y-auto'
+          : 'mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-150 motion-reduce:animate-none sm:px-6'
+      }`}
+    >
+      <header className={fullscreen ? 'mx-auto w-full max-w-3xl px-4 pt-6 sm:px-6' : ''}>
+        <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">Study</p>
+        <h2 className="mt-1 flex items-center gap-2 font-serif text-display font-semibold tracking-[-0.02em]">
+          <BookMarked className="size-5 text-highlight" aria-hidden />
+          Concept sheets
+        </h2>
+        <p className="mt-1 max-w-[62ch] text-ui text-ink-2">
+          Every chapter's deep core, read from your own notes.
+        </p>
+      </header>
+      <div className={fullscreen ? 'px-4 pb-16 sm:px-6' : 'mt-6'}>
 
         {inReader ? (
           <div className={fullscreen ? 'mx-auto w-full max-w-3xl space-y-3' : 'space-y-3'}>
@@ -1185,7 +1163,7 @@ export function ConceptSheetDialog({
                 button lives here too: the dialog's own X scrolls away
                 with the sheet, so this sticky row is the one close
                 control that is always visible, in every view. */}
-            <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-overlay/95 px-4 pt-4 pb-2 backdrop-blur-sm">
+            <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-background/95 px-4 pt-4 pb-2 backdrop-blur-sm">
               <button
                 type="button"
                 onClick={topicSheet ? backToTopics : backToLibrary}
@@ -1361,7 +1339,7 @@ export function ConceptSheetDialog({
             {/* Sticky like the reader toolbar, for the same reason: the
                 library is a long scroll, and this row carries the one
                 close control that must never scroll away. */}
-            <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-overlay/95 px-4 pt-4 pb-2 backdrop-blur-sm">
+            <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-background/95 px-4 pt-4 pb-2 backdrop-blur-sm">
               <label className="relative min-w-0 flex-1 basis-56">
                 <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" />
                 <input
@@ -1566,7 +1544,7 @@ export function ConceptSheetDialog({
             )}
           </div>
         )}
-      </DialogContent>
-    </Dialog>
+      </div>
+    </div>
   )
 }

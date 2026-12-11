@@ -1071,7 +1071,7 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
       ref={pageRef}
       aria-label="Doubt Deck"
       tabIndex={-1}
-      className="fixed inset-0 z-50 flex flex-col bg-background text-foreground outline-none"
+      className="relative flex h-full min-h-0 flex-col bg-background text-foreground outline-none"
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={reduceMotion ? { duration: 0 } : { duration: 0.22, ease: EASE_SHEET }}
