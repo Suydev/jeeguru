@@ -135,6 +135,10 @@ const ConceptsPage = lazyWithReload(async () => {
   const m = await import('@/components/concepts/ConceptsPage')
   return { default: m.ConceptsPage }
 })
+const ToolsPage = lazyWithReload(async () => {
+  const m = await import('@/components/tools/ToolsPage')
+  return { default: m.ToolsPage }
+})
 
 const ScrollFeed = lazyWithReload(async () => {
   const m = await import('@/components/scroll/ScrollFeed')
@@ -302,6 +306,7 @@ function Shell() {
   const [dailyChallengeOpen, setDailyChallengeOpen] = useState(false)
   const [conceptSheetOpen, setConceptSheetOpen] = useState(false)
   const [conceptsOpen, setConceptsOpen] = useState(false)
+  const [toolsOpen, setToolsOpen] = useState(false)
   const [conceptSheetTarget, setConceptSheetTarget] = useState<ConceptSheetTarget | null>(null)
   /** Notebook reopen: the concept-sheet chapter to land on, if any. */
   const [conceptSheetChapter, setConceptSheetChapter] = useState<string | null>(null)
@@ -373,6 +378,7 @@ function Shell() {
     if (keep !== 'notebook') setNotebookOpen(false)
     if (keep !== 'concepts') setConceptSheetOpen(false)
     if (keep !== 'saved-concepts') setConceptsOpen(false)
+    if (keep !== 'tools') setToolsOpen(false)
   }
   const pageChange =
     (keep: string, set: (open: boolean) => void) =>
@@ -503,6 +509,7 @@ function Shell() {
   const openStats = () => { closeOtherPages('stats'); opener(setStatsOpen)() }
   const openStudio = () => { closeOtherPages('studio'); opener(setStudioOpen)() }
   const openScroll = () => setScrollOpen(true)
+  const openTools = () => { closeOtherPages('tools'); opener(setToolsOpen)() }
   const openDeck = () => { closeOtherPages('deck'); opener(setDeckOpen)() }
   const openNotebook = () => { closeOtherPages('notebook'); opener(setNotebookOpen)() }
   const openMissed = opener(setMissedOpen)
@@ -1843,7 +1850,9 @@ function Shell() {
                     ? 'stats'
                   : settingsOpen
                     ? 'settings'
-                    : 'new'
+                    : toolsOpen
+                      ? 'tools'
+                      : 'new'
   const navProps = {
     onNewChat: newChat,
     onOpenPalette: openPalette,
@@ -1861,6 +1870,7 @@ function Shell() {
     onOpenStats: openStats,
     onOpenStudio: openStudio,
     onOpenScroll: openScroll,
+    onOpenTools: openTools,
     onOpenSettings: openSettings,
     chats: store.chats,
     pinnedIds,
@@ -1871,7 +1881,7 @@ function Shell() {
   }
 
   const pageOpen =
-    studioOpen || settingsOpen || statsOpen || deckOpen || notebookOpen || conceptSheetOpen || conceptsOpen
+    studioOpen || settingsOpen || statsOpen || deckOpen || notebookOpen || conceptSheetOpen || conceptsOpen || toolsOpen
 
   return (
     <div
@@ -1934,6 +1944,9 @@ function Shell() {
                 onOpenPage={(file, page, excerpt) => openPageFor(-1, file, page, excerpt)}
                 onOpenConceptSheet={(chapter) => openConceptSheetAt(chapter)}
               />
+            )}
+            {toolsOpen && (
+              <ToolsPage open={toolsOpen} onOpenChange={setToolsOpen} />
             )}
             {conceptsOpen && (
               <ConceptsPage

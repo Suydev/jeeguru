@@ -17,6 +17,7 @@ import {
   GalleryVertical,
   Settings,
   Sparkles,
+  Wrench,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useRef, useState, type ComponentType, type CSSProperties } from 'react'
@@ -61,6 +62,8 @@ export interface AppNavProps {
   notebookCount?: number
   onOpenStats: () => void
   onOpenStudio?: () => void
+  /** Study Tools page: browser-only drop/photo/calc/converter/QR. */
+  onOpenTools?: () => void
   onOpenScroll?: () => void
   onOpenSettings: () => void
   /**
@@ -93,6 +96,7 @@ export type AppNavKey =
   | 'studio'
   | 'scroll'
   | 'settings'
+  | 'tools'
 
 type ThemeValue = 'dark' | 'light' | 'scenery'
 
@@ -206,6 +210,7 @@ export function AppNavItems({
   notebookCount,
   onOpenStats,
   onOpenStudio,
+  onOpenTools,
   onOpenScroll,
   onOpenSettings,
   chats,
@@ -281,6 +286,9 @@ export function AppNavItems({
     ...(onOpenScroll
       ? [{ key: 'scroll' as const, label: 'Scroll Reels', icon: GalleryVertical, action: onOpenScroll }]
       : []),
+    ...(onOpenTools
+      ? [{ key: 'tools' as const, label: 'Tools', icon: Wrench, action: onOpenTools, newTag: true }]
+      : []),
   ]
 
   // Calm sidebar (Suyash, 2026-12-11): only the four most-used
@@ -294,7 +302,7 @@ export function AppNavItems({
     .filter((r): r is NavRow => !!r)
   const menuGroups: { label: string; rows: NavRow[] }[] = [
     { label: 'Study', rows: ['scroll', 'daily', 'missed', 'deck'] },
-    { label: 'Create', rows: ['studio'] },
+    { label: 'Create', rows: ['studio', 'tools'] },
     { label: 'Library', rows: ['concepts', 'saved-concepts', 'notebook', 'past', 'stats'] },
   ].map((sec) => ({
     label: sec.label,
