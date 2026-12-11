@@ -38,6 +38,14 @@ not-remembered mark per concept, and the saved section gets a NEW
   "X of Y concepts remembered" once anything is marked.
   `ConceptSheetTarget` gained `topic` + `conceptId` for the jump
   (topic-split chapters open the topic sheet, then scroll).
+  `NoteCard` also takes `nav` (prev/next topic or chapter): the
+  Previous/Next buttons live INSIDE the note — under the section
+  jump bar and again at the note's end — never outside below it.
+  The Linked PYQs section stays in the note flow but shows only
+  the first 8 questions with a "Show all N PYQs" tap (reset per
+  sheet), so a 60+ question list cannot bury the end of the note
+  or the prev/next buttons (Suyash, 2026-12-11). Chapter-topics
+  and legacy sheets keep their outside prev/next row.
 - `web/src/components/shell/AppNavItems.tsx` — Library group gains
   "Concepts" (Brain icon, NEW tag, badge = not-yet count) after
   Concept Sheets. `AuthenticatedApp.tsx` owns `conceptsOpen` as a

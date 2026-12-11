@@ -226,6 +226,58 @@ function typeLabel(type: string): string {
   return type ? type.charAt(0).toUpperCase() + type.slice(1) : ''
 }
 
+export type NoteCardNav = {
+  prevLabel?: string | null
+  nextLabel?: string | null
+  onPrev?: () => void
+  onNext?: () => void
+}
+
+/** Prev/next inside the concept note itself (top and end), so the
+ *  student never has to scroll past the whole Linked PYQs list to
+ *  find where to go next. */
+function NoteNav({ nav, className = '' }: { nav: NoteCardNav; className?: string }) {
+  if (!nav.prevLabel && !nav.nextLabel) return null
+  return (
+    <div className={`flex items-stretch gap-2 ${className}`} aria-label="Previous and next">
+      {nav.prevLabel ? (
+        <button
+          type="button"
+          onClick={nav.onPrev}
+          className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-1.5 rounded-lg border border-border-interactive px-3 py-1.5 text-left text-ui text-foreground transition-colors duration-state hover:bg-raised"
+        >
+          <ArrowLeft className="size-4 shrink-0" />
+          <span className="min-w-0">
+            <span className="block text-[11px] font-semibold tracking-wide text-ink-2 uppercase">
+              Previous
+            </span>
+            <span className="block truncate">{nav.prevLabel}</span>
+          </span>
+        </button>
+      ) : (
+        <span className="flex-1" />
+      )}
+      {nav.nextLabel ? (
+        <button
+          type="button"
+          onClick={nav.onNext}
+          className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-end gap-1.5 rounded-lg border border-border-interactive px-3 py-1.5 text-right text-ui text-foreground transition-colors duration-state hover:bg-raised"
+        >
+          <span className="min-w-0">
+            <span className="block text-[11px] font-semibold tracking-wide text-ink-2 uppercase">
+              Next
+            </span>
+            <span className="block truncate">{nav.nextLabel}</span>
+          </span>
+          <ArrowRight className="size-4 shrink-0" />
+        </button>
+      ) : (
+        <span className="flex-1" />
+      )}
+    </div>
+  )
+}
+
 export function NoteCard({
   sheet,
   onOpenPage,
@@ -233,6 +285,7 @@ export function NoteCard({
   onOpenPyq,
   memoryFile,
   focusConceptId,
+  nav,
 }: {
   sheet: ConceptSheet
   onOpenPage?: (file: string, page: number) => void
@@ -244,7 +297,16 @@ export function NoteCard({
   memoryFile?: string | null
   /** A marked concept to land on (jump from the Concepts page). */
   focusConceptId?: string | null
+  /** Prev/next topic or chapter, shown inside the note (top + end). */
+  nav?: NoteCardNav | null
 }) {
+  // Linked PYQs: a topic can carry 60+ questions. Show the first few
+  // in the note flow; the rest open on tap, so the list never buries
+  // the end of the note or the prev/next buttons.
+  const [showAllPyqs, setShowAllPyqs] = useState(false)
+  useEffect(() => {
+    setShowAllPyqs(false)
+  }, [sheet])
   const marks = useConceptMarks()
   const markById = new Map(marks.map((m) => [m.id, m]))
   const memoryTopic = sheet.isTopicSheet ? (sheet.topic ?? null) : null
@@ -382,6 +444,8 @@ export function NoteCard({
           ))}
         </div>
       </nav>
+
+      {nav && <NoteNav nav={nav} className="mt-3" />}
 
       {memoryFile && coreItems.length > 0 && (
         <div className="mt-4 rounded-xl border border-border bg-raised/60 px-4 py-3">
@@ -640,9 +704,10 @@ export function NoteCard({
             <>
               <p className="mt-2 text-meta font-sans text-ink-2">
                 {sheet.pyqs!.length} past-paper questions on this topic — tap one to practise it.
+                {!showAllPyqs && sheet.pyqs!.length > 8 ? ' Showing the first 8.' : ''}
               </p>
               <ul className="mt-2.5 divide-y divide-border overflow-hidden rounded-xl border border-border-strong">
-                {sheet.pyqs!.map((q, i) => (
+                {(showAllPyqs ? sheet.pyqs! : sheet.pyqs!.slice(0, 8)).map((q, i) => (
                   <li key={q.qid}>
                     <button
                       type="button"
@@ -666,6 +731,19 @@ export function NoteCard({
                   </li>
                 ))}
               </ul>
+              {sheet.pyqs!.length > 8 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllPyqs((v) => !v)}
+                  aria-expanded={showAllPyqs}
+                  className="mt-2.5 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui font-medium text-foreground transition-colors duration-state hover:bg-raised"
+                >
+                  {showAllPyqs ? 'Show fewer PYQs' : `Show all ${sheet.pyqs!.length} PYQs`}
+                  <ChevronDown
+                    className={`size-4 transition-transform duration-state ${showAllPyqs ? 'rotate-180' : ''}`}
+                  />
+                </button>
+              )}
             </>
           )}
         </section>
@@ -678,6 +756,7 @@ export function NoteCard({
         </p>
         {sheet.gap && <p className="mt-1.5 text-meta font-sans text-ink-2 italic">{sheet.gap}</p>}
       </footer>
+      {nav && <NoteNav nav={nav} className="mt-4 border-t border-border pt-4" />}
     </article>
   )
 }
@@ -1422,35 +1501,13 @@ export function ConceptSheetDialog({
                       : null
                   }
                   onOpenPyq={onAttemptPyq ? openPyq : undefined}
+                  nav={{
+                    prevLabel: prevTopic?.name ?? null,
+                    nextLabel: nextTopic?.name ?? null,
+                    onPrev: prevTopic ? () => void openTopic(prevTopic.name) : undefined,
+                    onNext: nextTopic ? () => void openTopic(nextTopic.name) : undefined,
+                  }}
                 />
-                {(prevTopic || nextTopic) && (
-                  <div className="flex items-center gap-2 pt-1">
-                    {prevTopic ? (
-                      <button
-                        type="button"
-                        onClick={() => void openTopic(prevTopic.name)}
-                        className="inline-flex min-h-11 flex-1 items-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
-                      >
-                        <ArrowLeft className="size-4 shrink-0" />
-                        <span className="truncate">{prevTopic.name}</span>
-                      </button>
-                    ) : (
-                      <span className="flex-1" />
-                    )}
-                    {nextTopic ? (
-                      <button
-                        type="button"
-                        onClick={() => void openTopic(nextTopic.name)}
-                        className="inline-flex min-h-11 flex-1 items-center justify-end gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
-                      >
-                        <span className="truncate">{nextTopic.name}</span>
-                        <ArrowRight className="size-4 shrink-0" />
-                      </button>
-                    ) : (
-                      <span className="flex-1" />
-                    )}
-                  </div>
-                )}
               </>
             )}
             {!topicSheet && sheet && sheet.covered && (
@@ -1472,11 +1529,18 @@ export function ConceptSheetDialog({
                         ? { syllabus: currentRow.syllabus, topIdeas: currentRow.topIdeas }
                         : null
                     }
+                    nav={{
+                      prevLabel: prevRow?.chapter ?? null,
+                      nextLabel: nextRow?.chapter ?? null,
+                      onPrev: prevRow ? () => void openRow(prevRow) : undefined,
+                      onNext: nextRow ? () => void openRow(nextRow) : undefined,
+                    }}
                   />
                 ) : (
                   <LegacySheet sheet={sheet} />
                 )}
-                {(prevRow || nextRow) && (
+                {(prevRow || nextRow) &&
+                  (topicSummaries.length > 0 || (sheet.core ?? []).length === 0) && (
                   <div className="flex items-center gap-2 pt-1">
                     {prevRow ? (
                       <button
