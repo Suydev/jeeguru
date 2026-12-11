@@ -165,6 +165,18 @@ payloads. Change here when: sheet look or topic layout changes.
 Depth/content rules live server-side in `jeeguru/concept_sheet.py`
 and the sheet payloads; figures cut from pages, never redrawn.
 
+### `web/src/components/shell/PageViewer.tsx` — scanned-page viewer
+What: the full scanned-page dialog every citation pill (p.3 chips),
+Sources row, palette note hit and figure opens — zoom/pan stage,
+cited-pages strip, excerpt box, Explain-this-page panel, floating
+paging/bookmark toolbar and zoom cluster. Change here when: page
+viewing, zoom, paging or explain behaviour changes. The floating
+toolbar and zoom cluster are solid tinted kit glass
+(`bg-[#171717] text-white`) on a solid dark backing plate, never
+clear material: clear glass bends the page behind the dialog into
+the pill, so Concept Sheet text showed through the toolbar over
+the scan (Suyash 2026-12-11).
+
 ### `web/src/components/notebook/NotebookPanel.tsx` — Notebook page
 What: notebook home, chapter view with pager, stats ring, question
 and saved-item rows, item actions. State in

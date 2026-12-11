@@ -324,13 +324,19 @@ function ZoomStage({
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-        className="absolute top-3 right-3"
+        style={{ borderRadius: 999 }} className="absolute top-3 right-3 bg-[#171717] shadow-lg"
       >
         {/* The zoom cluster is one body of kit glass (GlassButtonGroup):
-            the items are plain, the group swells/presses as one. Items
+            the items are plain, the group swells/presses as one. Solid
+            tinted glass on a solid backing plate, never clear
+            material: clear glass bends the page behind the dialog
+            into the pill, so sheet text bled through the toolbar
+            over the scan (Suyash 2026-12-11); the solid plate keeps
+            that impossible even if the glass canvas fails to paint.
+            Items
             carry an inline 44px floor — the kit's lg item is 40px and
             jeeguru's target rule is ≥44px. */}
-        <GlassButtonGroup aria-label="Zoom" size="lg" material="clear" tint={0.5}>
+        <GlassButtonGroup aria-label="Zoom" size="lg" className="bg-[#171717] text-white">
           <GlassButtonGroupItem
             aria-label="Zoom out"
             disabled={!zoomed}
@@ -698,16 +704,18 @@ function ViewerBody({
           initial={{ opacity: 0, x: '-50%', y: 12 }}
           animate={{ opacity: 1, x: '-50%', y: 0 }}
           transition={{ duration: 0.24, ease: EASE_SHEET }}
-          className="absolute bottom-3 left-1/2 z-10"
+          style={{ borderRadius: 999 }} className="absolute bottom-3 left-1/2 z-10 bg-[#171717] shadow-lg"
         >
-          {/* One toolbar, two bodies of kit glass (GlassButtonGroup's
-              group-of-groups pattern): paging + fullscreen travel
+          {/* One toolbar, two bodies of solid tinted kit glass
+              (GlassButtonGroup's group-of-groups pattern; solid, never
+              clear — clear glass showed the sheet behind the dialog
+              through the pill): paging + fullscreen travel
               together, the Notebook bookmark sits apart in the seat
               the close (X) button used to hold — the X moved to the
               header's top-right. The page count is the group's own
               text item, so it rides the same glass. */}
           <GlassButtonGroup aria-label="Page viewer controls" size="lg">
-            <GlassButtonGroup aria-label="Paging" size="lg" material="clear" tint={0.5}>
+            <GlassButtonGroup aria-label="Paging" size="lg" className="bg-[#171717] text-white">
               <GlassButtonGroupItem
                 aria-label="Previous page"
                 disabled={page <= 1}
@@ -735,7 +743,7 @@ function ViewerBody({
                 {fullscreen ? <Minimize2 /> : <Expand />}
               </GlassButtonGroupItem>
             </GlassButtonGroup>
-            <GlassButtonGroup aria-label="Save" size="lg" material="clear" tint={0.5}>
+            <GlassButtonGroup aria-label="Save" size="lg" className="bg-[#171717] text-white">
               <PageBookmarkButton
                 file={target.file}
                 page={page}
