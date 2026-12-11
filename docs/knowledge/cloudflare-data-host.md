@@ -1,4 +1,4 @@
-# Cloudflare data host — 4 shards built, upload token-blocked (2026-12-11)
+# Cloudflare data host — LIVE, 4 shards uploaded + flipped (2026-12-11)
 
 Suyash's order: study data comes from Cloudflare Pages (free hosting,
 unlimited bandwidth for static files), GitHub stays fallback. Split
@@ -55,25 +55,42 @@ Exact file counts/sizes: shards-manifest.json in the work dir
 (public study files) + year-long immutable cache, 5-minute
 revalidate for the catalogue.
 
-## State 2026-12-11
+## State 2026-12-11 (live)
 
-- Shards built locally + SHA-verified (data-site git SHA, PNG
-  sha256); see manifest. Nothing uploaded yet.
-- **Blocked: token scope.** Token is active but sees no account
-  (`GET /accounts` empty, Pages 403, `jeeguru-data.pages.dev` 522).
-  Fix (Suyash, dashboard): edit token → Account permissions Pages
-  Edit, Workers Scripts Edit, KV Edit, D1 Edit, R2 Edit, Account
-  Settings Read; **Account Resources: Include the account** (the
-  missing piece); Zone Resources: All zones; reconnect via secure
-  flow. Then run `scripts/cloudflare/do_cloudflare.py`.
-- Google OAuth + Supabase redirect lists already carry
-  `jeeguru-data.pages.dev` and `jeeguru.pages.dev` (added
-  2026-12-11, verified) so sign-in works the moment Pages serves.
-  Data shards themselves need no auth entries.
-- Flip only after live hash proof from each `pages.dev` address;
-  deploy on Suyash's word; GitHub remains automatic fallback.
+- **Uploaded + live:** all 4 shards deployed to Cloudflare Pages
+  (jeeguru-data / jeeguru-dia / jeeguru-img-1 / jeeguru-img-2
+  `.pages.dev`), 45,734 files total. Live proof: sampled files from
+  every shard fetched from the public address, sha256 matched the
+  local shard bytes, CORS `*` present. Root of dia/img shards 404s
+  (no index file — expected, they serve file paths only).
+- **Flipped:** `web/.env.production` sets the three VITE_*_BASE_URL
+  lines (img uses `{shard}`); GitHub Pages stays automatic fallback
+  via dataHost.ts. Takes effect on the next manual deploy (deploy
+  is Suyash's word; auto-deploy stays OFF). Rollback = comment the
+  three lines, redeploy.
+- Token fix that unblocked it: the token had only a Zone policy
+  (All zones); Suyash added an **Account policy** including the
+  account with Developer Platform permissions in the dashboard.
+  Cloudflare sign-in from the AI browser is blocked (bot
+  detection) — dashboard changes are Suyash's phone route.
+- Upload lessons baked into do_cloudflare.py: parallel asset
+  batches (sequential = ~100 files/batch, hours), retry on
+  dropped connections, blake3 needed in /tmp/pylibs
+  (`pip install --target /tmp/pylibs blake3`). check-missing
+  reports already-uploaded assets as missing until upsert-hashes
+  runs, so a resumed run re-uploads harmlessly.
+- png/notes diagrams live in the img shards split by file-name
+  hash; dataHost.ts routes only img/ and dia/ today, so png/
+  paths are not app-wired yet — add routing there before using
+  them in the app.
+- Google OAuth + Supabase redirect lists carry
+  `jeeguru-data.pages.dev` and `jeeguru.pages.dev` (verified
+  2026-12-11). Data shards need no auth entries.
 - R2 (bulk storage, zero egress) needs a payment method on file —
   Suyash's call, not added. D1 not used; stay Supabase (sign-in,
   Google, row security).
 - Custom domain later (optional, paid): add to the Pages project,
   app config changes one line again.
+- Refreshing data later: rebuild shards, rerun do_cloudflare.py —
+  check-missing uploads only changed assets, new deployment
+  replaces the old.

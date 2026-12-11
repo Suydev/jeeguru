@@ -9,11 +9,11 @@ each shard via Pages API (surrogate token, never printed) ->
 hash-verify live files vs GitHub -> print the .env.production flip
 lines. Upload protocol follows wrangler's direct-upload flow
 (upload-token JWT, blake3 asset hashes, check-missing, upload,
-upsert-hashes, deployment manifest). UNTESTED end-to-end until the
-token scope is fixed; every step checks its HTTP status and stops
-loudly instead of guessing.
+upsert-hashes, deployment manifest). Proven end-to-end 2026-12-11 (all 4 shards live,
+hash-verified). Needs blake3 in /tmp/pylibs. Every step checks
+its HTTP status and stops loudly instead of guessing.
 """
-import base64, hashlib, json, mimetypes, os, subprocess, sys, urllib.request, urllib.error, uuid
+import base64, concurrent.futures, hashlib, json, mimetypes, os, subprocess, sys, urllib.request, urllib.error, uuid
 from pathlib import Path
 
 sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
@@ -66,11 +66,10 @@ def upload_project(name: str) -> None:
         assert status == 200, (name, "check-missing", status, body)
         missing += body["result"]
     print(f"{name}: {len(files)} files, {len(missing)} to upload")
-    batch, size = [], 0
-    def flush(batch):
-        if not batch: return
-        status, body = call("POST", f"{API}/pages/assets/upload", batch, jwt=jwt)
-        assert status == 200, (name, "upload", status, body)
+    # Parallel batches (proven 2026-12-11: sequential 100-file
+    # batches take hours for a shard; 8 workers ~2,000 files/min).
+    # Retry dropped connections, not just bad statuses.
+    batches, batch, size = [], [], 0
     for h in missing:
         p = by_hash[h]
         item = {"key": h, "value": base64.b64encode(p.read_bytes()).decode(),
@@ -78,8 +77,23 @@ def upload_project(name: str) -> None:
                 "base64": True}
         batch.append(item); size += len(item["value"])
         if size > 30_000_000 or len(batch) >= 100:
-            flush(batch); batch, size = [], 0
-    flush(batch)
+            batches.append(batch); batch, size = [], 0
+    if batch: batches.append(batch)
+    done = [0]
+    def flush(b):
+        for attempt in range(6):
+            try:
+                status, body = call("POST", f"{API}/pages/assets/upload", b, jwt=jwt)
+            except Exception as e:  # RemoteDisconnected etc.
+                status, body = 0, str(e)
+            if status == 200:
+                done[0] += len(b)
+                if done[0] % 2000 < 100:
+                    print(f"{name}: uploaded {done[0]}/{len(missing)}", flush=True)
+                return
+        raise RuntimeError((name, "upload", status, body))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        list(ex.map(flush, batches))
     for i in range(0, len(hashes), 2000):
         status, body = call("POST", f"{API}/pages/assets/upsert-hashes",
                             {"hashes": hashes[i:i+2000]}, jwt=jwt)
