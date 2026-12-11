@@ -67,3 +67,18 @@ topic, honest PYQ links, named gaps). **NCERT rule (Suyash,
 2026-12-11): there are no separate NCERT concept notes — NCERT
 extra points live only as an "NCERT HOTS" section inside the
 existing Concept Sheets.**
+
+**Milestone 2026-12-11 ~12:23 IST:** Maths OCR finished
+(41/41 chapters, all pages prepared and verified chapter by
+chapter) and the index was rebuilt in parallel — Maths headings,
+boxes, inbuilt questions and cut figures are tagged units ready
+for search and for Concept Sheet page chips (the next Maths-sheet
+layer; no page number is ever invented, chips come from this
+index). The same 3-worker driver rolled straight into Physics
+without stopping; Physics chapters index the same way as each
+finishes. Suggestion recorded from the OCR/index agents:
+Chemistry pages are indexed and searchable, but Chemistry units
+(headings/boxes/questions/figures) are not yet in the units table
+the way Maths/Physics units are — build those units from the
+Chemistry structure files in the next index round so all three
+subjects break and arrange identically.
