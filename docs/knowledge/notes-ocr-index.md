@@ -46,6 +46,17 @@ topic (nearest heading at or before the page). Only chapters with
 prepared files are indexed; rerun the builder after each OCR round
 and read `fullrun/notes-index.json` for the indexed counts.
 
+
+**Parallel indexing (Suyash, 2026-12-11): do not wait for a whole
+subject to finish.** As Maths chapters complete OCR while the
+driver keeps building the rest, rerun `build_index.py` so finished
+chapters are broken and arranged at once — headings tree, boxes,
+inbuilt questions and cut figures as tagged units (subject,
+chapter, PDF page, printed page when offset known, topic).
+Partial chapters index only their prepared pages and complete on
+the next rerun; the living counts are `fullrun/notes-index.json`
+(check its `built_at`), never a number copied into docs.
+
 ## Concept Sheets from the new notes
 
 Sheets are built per chapter only after that chapter is OCR-complete
