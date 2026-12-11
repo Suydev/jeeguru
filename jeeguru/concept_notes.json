@@ -163,7 +163,12 @@
    "Horizontal scaling works in reverse: $y = f(cx)$ compresses the graph horizontally by factor $c$, not stretches it.",
    "For natural $n$ the binomial series ends only because a factor $(n-n)$ makes every later term zero."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "fractional/maximum error propagation",
+   "single-slit a sin(theta)=lambda",
+   "dimensions of sqrt(mu0/epsilon0) and unit conversion"
+  ]
  },
  "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf": {
   "chapter": "Constraint Relations and Springs",
@@ -331,6 +336,16 @@
     "move": "A spring with masses at both ends cannot contract suddenly, so its force is unchanged at the first instant; only the forces that actually vanished change a body's acceleration (triangle of balls: top ball gets 3g, the other two stay at zero acceleration).",
     "page": 25,
     "pattern": "A string or spring is cut; find accelerations immediately after"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Linear drag F=-c v: horizontal m dvx/dt=-c vx, so vx=v0x exp(-ct/m) and x=(m v0x/c)(1-exp(-ct/m)); gravity does not enter horizontal motion. E.g. m=0.2,c=0.1,v0x=135,t=2: x=270(1-1/e)=170 m with e=2.7.",
+    "page": null
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Incline sliding: a=g(sin theta - mu cos theta) rough, g sin theta smooth; same distance s=(1/2)a t^2 so t proportional 1/sqrt(a). Time ratio 2 at 45 deg gives a_smooth/a_rough=4, 1/(1-mu)=4, mu=3/4. Falling with F=-kv: v=(mg/k)(1-exp(-kt/m)), rises concave-down to terminal mg/k.",
+    "page": null
    }
   ],
   "remember": [
@@ -685,7 +700,10 @@
    "Angle between total acceleration and velocity obtuse means slowing down; acute means speeding up.",
    "If $\\theta + \\phi_s \\ge 90^\\circ$ on a banked road, there is no upper bound on the speed — $v_{max}$ goes to infinity."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Rotating-liquid tube: end force = M omega^2 L and pressure-offset caveat for closed filled tube"
+  ]
  },
  "13 WORK POWER AND ENERGY T25J1-min.pdf": {
   "chapter": "Work Power And Energy",
@@ -1565,7 +1583,11 @@
    "Do not use energy conservation when links stop suddenly — in the pulled-back chain, 50% of the work done is lost as heat.",
    "In gravity-free space the rocket's final speed is independent of the mass flow rate; with gravity, burn as fast as possible — open all nozzles together."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "add s_nth=u+a(2n-1)/2, v=u+at, p=mv",
+   "add KE=1/2 M v_cm^2+KE rel CM"
+  ]
  },
  "18 ROTATIONAL STATICS T25J1-min.pdf": {
   "chapter": "Rotational Statics",
@@ -1908,7 +1930,10 @@
    "Parallel-axis theorem always involves the centroidal axis: I_A is not I_B + m r_AB^2 for two arbitrary axes.",
    "Only the component of torque along the axis does work in fixed-axis rotation: P = plus or minus tau omega, sign by whether tau and omega are parallel or anti-parallel."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Solid cylinder moment of inertia: own axis 1/2 mR^2; transverse through centre mL^2/12+mR^2/4 (then parallel-axis shifts)."
+  ]
  },
  "2 DIFFERENTIATION NOTES T25J1-min.pdf": {
   "chapter": "Differentiation",
@@ -2261,7 +2286,12 @@
    "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative.",
    "The bottommost point is not automatically the instantaneous axis: for a ring with a welded bead on a smooth surface it is not, and the ring's centre is not the system's CM."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "disc/cylinder moments of inertia + parallel axis",
+   "work-energy with v=omega R",
+   "L=r x p axial-vector parity"
+  ]
  },
  "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf": {
   "chapter": "Angular Momentum and 3D Rotation",
@@ -2322,6 +2352,11 @@
      "unknown impulses have no moment"
     ],
     "page": 17
+   },
+   {
+    "text": "Flywheel/disc about central axis: I=(1/2)MR^2, rotational KE=(1/2)I omega^2, string no-slip v=R omega. Energy: mgh=(1/2)mv^2+(1/2)I(v/R)^2; wheel share = mgh x [M/(2m+M)] for disc. E.g. M=m=3 kg,h=3,g=10: wheel KE=90/3=30 J.",
+    "marks": [],
+    "page": null
    }
   ],
   "callout": {
@@ -2781,7 +2816,10 @@
    "A siphon fails by cavitation once $H + h \\ge P_0/\\rho g$ — about $10.31$ m for water; no ground pump can pull water from deeper than this.",
    "Bernoulli needs steady, non-viscous, incompressible, streamlined flow with no shaft work and negligible heat transfer; viscosity or a turbine means adding head loss or head gain."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Q3: restore truncated options B/C and state same-liquid / contact-angle assumption; capillary h=2Tcos(theta)/(r rho g)"
+  ]
  },
  "24 MECHANICAL PROPERTIES OF SOLIDS T25J1-min.pdf": {
   "chapter": "Mechanical Properties of Solids",
@@ -3750,7 +3788,11 @@
    "Phase lag runs $0 \\to \\pi/2 \\to \\pi$ as $\\omega$ runs low $\\to \\omega_0 \\to$ high; NCERT writes the solution as $A\\cos(\\omega t + \\phi)$, so its $\\tan\\phi$ carries a negative sign.",
    "Under Coulomb damping the block stops off-centre — the final spring potential energy is not zero, and the amplitude falls in AP, not GP."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "add weight m(g+a), a=-w^2(y-y0)",
+   "add PE max at extremes, first T/4"
+  ]
  },
  "29 ERROR ANALYSIS NOTES T24J1-min.pdf": {
   "chapter": "Error Analysis",
@@ -3910,6 +3952,16 @@
     "move": "Error is $\\pm 1$ in the last significant place, so $\\Delta A/A = 1/162 + 1/101 = 1.61\\%$; report $A = 164 \\pm 3\\ \\mathrm{cm}^2$, rounded so the units digit itself is the uncertain one.",
     "page": 23,
     "pattern": "Area from sides quoted in significant figures, $l = 16.2$ cm, $b = 10.1$ cm"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Single-slit first minimum: a sin(theta)=lambda (a=slit width, theta=angle of first minimum from central maximum). Fractional error Delta lambda/lambda = Delta a/a + cot(theta)*Delta theta, with Delta theta in radians. Example a=0.016+-0.002 mm, theta=2deg+-40' : 0.125 + cot(2deg)*(40/60)*(pi/180) approx 0.125+0.333=0.46. Trap: convert arcminutes to radians, do not use Delta theta/theta.",
+    "page": null
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Stokes terminal velocity: sphere radius r, density sigma, liquid density rho, viscosity eta: v0=2r^2(sigma-rho)g/(9 eta), so eta=2r^2(sigma-rho)g/(9v0). With sigma,rho,g exact, max fractional error Delta eta/eta = 2 Delta r/r + Delta v0/v0. Trap: errors add even though v0 is in denominator; coefficient of Delta r/r is 2, not 2 for both terms.",
+    "page": null
    }
   ],
   "remember": [
@@ -4094,7 +4146,12 @@
    "In related rates and Taylor estimates, always convert angles to radians before differentiating.",
    "Linear approximation is only as good as $\\Delta x$ is small — if $\\Delta x$ is large, the error in the estimate increases."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Single-slit first minimum a sin(theta)=lambda; fractional error dLambda/Lambda = da/a + cot(theta) dTheta, dTheta in radians.",
+   "Dimensions of sqrt(mu0/epsilon0)=M L^2 T^-3 I^-2 and new-unit conversion rule (number scales as product of unit-size ratios to minus the exponents).",
+   "Stokes terminal velocity v0=2r^2(sigma-rho)g/(9 eta), so eta proportional r^2/v0; maximum fractional error adds: 2 dr/r + dv0/v0."
+  ]
  },
  "30 UNITS AND DIMENSIONS T24J1-min.pdf": {
   "chapter": "Units and Dimensions",
@@ -4284,6 +4341,16 @@
     "move": "Assume the dependence, match dimensions to get the powers, then take the ratio — the unknown constant cancels: E₂/E₁ = 2⁵ × (1/2)² = 8",
     "page": 15,
     "pattern": "A quantity is said to depend on a few others and a ratio is asked when one of them doubles (explosion, droplet, helicopter, drag)"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Maximum fractional error: for y = a^m b^n, (Delta y/y)max = |m|Delta a/a + |n|Delta b/b (add magnitudes, never subtract). Single-slit first minimum a sin theta = lambda, so Delta lambda/lambda = Delta a/a + cot theta Delta theta with Delta theta in radians; e.g. 0.002/0.016 + cot2deg x (40/60 x pi/180) = 0.125+0.333=0.458. Trap: angle error must be radians.",
+    "page": null
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Terminal velocity error pattern: Stokes balance gives eta proportional to r^2/v0 (densities/g fixed), so maximum fractional error in eta = 2Delta r/r + Delta v0/v0. Trap: exponent 2 doubles radius term and minus sign in eta vs v0 becomes plus for maximum error.",
+    "page": null
    }
   ],
   "remember": [
@@ -4441,7 +4508,10 @@
    "A retrograde vernier (VSD longer than MSD) breaks the standard principle yet can still be used satisfactorily.",
    "Quote the final length as reading ± least count; never to more precision than the least count allows."
   ],
-  "thin": true
+  "thin": true,
+  "bonus": [
+   "dimensions/unit conversion"
+  ]
  },
  "32 SCREW GAUGE MICROMETER NOTES T24J1-min.pdf": {
   "chapter": "Screw Gauge Micrometer",
@@ -4493,6 +4563,11 @@
      "keeping the pitch in main-scale divisions"
     ],
     "page": 5
+   },
+   {
+    "text": "Dimensions: sqrt(mu0/eps0) is impedance, [M L^2 T^-3 I^-2]. If new mass/length/time/current units are each 5x SI, one new impedance unit =5^(1+2-3-2)=1/25 SI unit, so 1 SI unit =25 new units. General: value scales inverse to unit size to its dimension powers.",
+    "marks": [],
+    "page": null
    }
   ],
   "callout": {
@@ -4607,6 +4682,16 @@
     "move": "Compute both least counts symbolically (vernier: MSD − VSD; screw gauge: pitch/N, with pitch in main scale divisions) and test each statement.",
     "page": 5,
     "pattern": "Statements comparing a vernier callipers and a screw gauge through their least counts"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Single-slit first minimum: a sin theta=lambda. Fractional error d lambda/lambda = da/a + cot(theta) d theta (d theta in radians) approx da/a + d theta/theta for small theta. E.g. 0.002/0.016 + 40'/120' = 0.125+0.333=0.46.",
+    "page": null
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Stokes terminal velocity: v0=2r^2(sigma-rho)g/(9 eta), so eta proportional r^2/v0 (sigma,rho,g exact). Maximum relative error d eta/eta = 2 dr/r + dv0/v0; errors add, never subtract, for maximum error.",
+    "page": null
    }
   ],
   "remember": [
@@ -4991,7 +5076,10 @@
    "Water equivalent can be added to the water mass only if the water does not freeze or vaporise — the calorimeter itself never changes phase.",
    "For water $V_f < V_i$ on melting, so raising the pressure lowers the melting point — the sign in Clausius–Clapeyron flips versus most substances."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "All questions off-chapter (thermodynamics/KTG/surface tension): reassign or cross-link phys-thermodynamics-first-law, phys-kinetic-theory-of-gases, phys-surface-tension"
+  ]
  },
  "35 THERMAL EXPANSION NOTES T24J1-min.pdf": {
   "chapter": "Thermal Expansion",
@@ -5948,7 +6036,11 @@
    "Inside a spherical shell the temperature varies hyperbolically, not linearly: at mid-thickness it lies closer to the outer surface's temperature, because the inner half has the larger resistance.",
    "Only a lagged bar keeps a constant dT/dx; an unlagged bar loses heat from its curved surface, so Q̇ and |dT/dx| both decrease along its length."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "add TV^(g-1), Cv=3R/2, dU=nCv dT; embed diagram",
+   "add dP=4T/r, PV const isothermal"
+  ]
  },
  "4 INTEGRATION NOTES T25J1-min.pdf": {
   "chapter": "Integration",
@@ -6333,7 +6425,13 @@
    "Even for a non-uniformly charged ring the axial field is unchanged; only the radial field changes, and it runs through the centre of charge, $\\vec{E}_r = -kQ\\,\\vec{r}_{CO}/(x^2+a^2)^{3/2}$.",
    "Ring field is maximum at $x = \\pm a/\\sqrt{2}$, zero at the centre, and for $x \\ll a$ it is linear in $x$ — that linearity is what makes SHM near a ring's centre work."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Potential V=kQ/r and |V1|=|V2| Apollonius-circle locus method.",
+   "Work by field W=q integral E.dr (state sign convention vs external work -q delta V).",
+   "Electrostatic energy U=sum q_i V_ext(r_i)+k q1 q2/r12; for E=A/r^2, V_ext=A/r (V(infinity)=0).",
+   "Pair potential energies U_e=kQ^2/r, U_g=-G m^2/r with energy conservation for approaching spheres (touching = centre separation 2R, momentary rest)."
+  ]
  },
  "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf": {
   "chapter": "Electric Potential",
@@ -6513,6 +6611,11 @@
     "move": "Combine angular momentum conservation ($mvb = mVx$ at closest approach) with energy conservation; the impulse along the bisector of initial and final directions gives $\\tan(\\theta/2) = kQq/2Tb$",
     "page": 9,
     "pattern": "Rutherford scattering: deviation angle $\\theta$ or distance of closest approach for impact parameter $b$ and kinetic energy $T$"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Two charged spheres moving toward each other, just touch: energy conservation with KE=(1/2)mv^2 each, electrostatic PE=kQ^2/separation, gravitational PE=-Gm^2/separation. Centres go 4R to 2R at touch, final KE zero for minimum u: mu^2 = kQ^2/(4R)-Gm^2/(4R), u=sqrt(kQ^2/(4mR)(1-Gm^2/kQ^2)). Trap: touch separation is 2R not R, and gravity sign is negative.",
+    "page": null
    }
   ],
   "remember": [
@@ -6520,9 +6623,13 @@
    "Minimum initial KE is governed by the maximum potential energy to be overcome on the way, not just the difference of final and initial PE.",
    "The $\\vec\\nabla \\times \\vec E = 0$ test needs the field continuous and differentiable everywhere: $(y\\hat i - x\\hat j)/(x^2+y^2)$ passes the cross-derivative check yet does $-2\\pi$ work around the origin — it is non-conservative.",
    "For an infinite sheet or line charge, never take zero potential at infinity — every potential becomes infinite (or a log undefined); fix zero at a finite reference point.",
-   "The potential at the point where charge $q$ is being placed excludes the contribution of $q$ itself."
+   "The potential at the point where charge $q$ is being placed excludes the contribution of $q$ itself.",
+   "Work sign convention trap: work done BY field = q integral E.dr = -qDeltaV; work by external agent = +qDeltaV. For E=2x i+3y^2 j+4k, V=-(x^2+y^3+4z), moving 3C from (0,-2,-5) to (5,1,2): DeltaV=-62, external work -186 J, field work +186 J. Read which work the question/key asks; magnitude 186."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "k = 1/(4pi epsilon0) = 9x10^9 SI. Total electrostatic energy with external field = sum over charges q_i V_ext(r_i) + sum over pairs kq_iq_j/r_ij, each pair once. For E=A/r^2 r-hat, V_ext=A/r (zero at infinity). E.g. 7uC and -2uC both at r=0.09m, A=9x10^5: external part (5x10^-6)(9x10^5/0.09)=50J, pair part 9x10^9(7x10^-6)(-2x10^-6)/0.18=-0.7J, total 49.3J."
+  ]
  },
  "42 ELECTRIC DIPOLE NOTES T24J1-min.pdf": {
   "chapter": "Electric Dipole",
@@ -6710,7 +6817,12 @@
    "In a non-uniform field the forces are not a couple: torque depends on the point taken and gains the extra term r × (p·∇)E.",
    "If the net dipole moment is zero, the standard dipole result cannot be used — go to the binomial / quadrupole term."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "point-charge V=kq/r, Apollonius locus",
+   "pair energy kq1q2/r + qV_ext",
+   "energy conservation (kQ^2-Gm^2)/r"
+  ]
  },
  "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf": {
   "chapter": "Gauss Law",
@@ -6765,6 +6877,11 @@
      "extra tenth"
     ],
     "page": 41
+   },
+   {
+    "text": "Potential/work: V=kQ/r for point charge, E=-grad V, work by field W_field=q integral E.dr = -q dV; external work is opposite. Trap in JEE wording: 'work done in moving charge' keys often use W=q integral E.dr. E.g. E=2x i+3y^2 j+4k, (0,-2,-5)->(5,1,2): integral E.dr = [x^2+y^3+4z]=34-(-28)=62, q=3 gives 186 J.",
+    "marks": [],
+    "page": null
    }
   ],
   "callout": {
@@ -6891,6 +7008,11 @@
     "move": "Complete the sphere with a mirror hemisphere and invoke the shell theorem (field inside a full shell is zero), then argue by symmetry and halve the completed result.",
     "page": 27,
     "pattern": "Hemispherical shell: potentials on its flat face, or force between two hemispherical shells"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Energy in external field: U=sum q_i V_ext(r_i)+sum pairs k q_i q_j/r_ij. For E=A/r^2 r-hat, V_ext=A/r (zero at infinity). Spheres/charges approaching: pair U_e=kQ^2/r, U_g=-Gm^2/r with r=centre separation; just-touch r=2R, minimum speed has final KE zero by symmetry.",
+    "page": null
    }
   ],
   "remember": [
@@ -7256,7 +7378,10 @@
    "Inside a shell the field is zero, but the potential is not: it is constant at $-GM/R$ everywhere inside.",
    "In a system's potential energy, count each pairwise interaction only once."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Binary mass-transfer model: derivation/assumption giving (1/r)dr/dt=-3gamma/(2m2) — missing in every sheet; L-conservation from sheets gives +2gamma/m2 (option B magnitude, opposite sign)"
+  ]
  },
  "46 STRING WAVES NOTES T24J1-min.pdf": {
   "chapter": "String Waves",
@@ -8226,7 +8351,10 @@
    "Cross product is not commutative: $\\vec A \\times \\vec B = -\\vec B \\times \\vec A$ — swapping the order flips the vector.",
    "In the cross-product determinant, the $\\hat j$ term carries a negative sign."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "add acceleration from velocity field"
+  ]
  },
  "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf": {
   "chapter": "Current Electricity",
@@ -8424,7 +8552,10 @@
    "Maximum power ($R_L = R_{Th}$) is not maximum efficiency — efficiency keeps rising as $R_L \\to \\infty$.",
    "A balanced Wheatstone bridge makes the middle branch redundant only for anything except a battery connected between the equipotential points."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Electron mobility mu = v_d/E (drift velocity per unit electric field), units m^2/(V s). With E=V/L and v_d=I/(neA): mu=IL/(neAV). Also mu=e*tau/m from v_d=Ee*tau/m. Trap: E is V/L across the conductor, not V alone; A in m^2."
+  ]
  },
  "51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf": {
   "chapter": "Electrical Measuring Instruments",
@@ -8632,7 +8763,12 @@
    "A voltmeter across a resistor in an Ohm's-law set-up steals current, so the measured resistance comes out low — what you get is the parallel combination $RR_V/(R + R_V)$.",
    "In a post office box $R$ changes in discrete 1 $\\Omega$ steps, so you find each digit by watching the galvanometer deflection reverse as $P/Q$ is stepped down by factors of 10."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Drift velocity I=n e A v_d; n=(density/molar mass) N_A for 1 electron/atom; R=L/(sigma A); I=EMF/(R+r).",
+   "Mobility mu=v_d/E=I L/(n e A V).",
+   "Load power P=E^2 R/(R+r)^2, maximum at R=r."
+  ]
  },
  "52 RC CIRCUITS NOTES T24J1-min.pdf": {
   "chapter": "RC Circuits",
@@ -9012,7 +9148,11 @@
    "Sign of the charge flips the sense of rotation: right-hand thumb rule along B gives the electron's sense; a positive charge rotates oppositely.",
    "A closed loop in uniform B feels zero net force, and any wire's force depends only on its end points, not its shape."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "B long wire mu0I/(2pi r) + turning point",
+   "Ampere B inside cylindrical conductor"
+  ]
  },
  "54 MAGNETIC FIELD NOTES T24J1-min.pdf": {
   "chapter": "Magnetic Field",
@@ -9079,6 +9219,11 @@
      "classical ampere"
     ],
     "page": 16
+   },
+   {
+    "text": "Lorentz force on moving charge: F=q(v x B), magnitude qvB sin(angle); magnetic force does no work, speed constant. E.g. v=(1,-2,3),B=(2,3,-5): v x B=(1,11,7), |F|=sqrt(171) x10^-6 N for q=1 microC.",
+    "marks": [],
+    "page": null
    }
   ],
   "callout": {
@@ -9202,6 +9347,11 @@
     "move": "Use reciprocity: swap the roles — send the same current down an infinite wire on that path and read the integral as the circulation around the loop, so Ampere's law gives $\\mu_0 I$ directly, for any such threading path",
     "page": 30,
     "pattern": "$\\int \\vec{B} \\cdot d\\vec{l}$ asked along an awkward open path, e.g. the full axis of a current loop from $-\\infty$ to $+\\infty$"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Charge near long wire (B=mu0 I/2pi r): conserved canonical momentum along wire, m v_parallel + (q mu0 I/2pi) ln r = const (sign by geometry). Released parallel v0 at r=a, turns round at closest r=x with v_parallel=-v0 (speed unchanged, radial v=0): ln(x/a)=-4pi m v0/(q mu0 I), x=a exp(-4pi m v0/(q mu0 I)).",
+    "page": null
    }
   ],
   "remember": [
@@ -9605,7 +9755,10 @@
    "Charge flown depends only on the total flux change, never on how fast it happens; a $180^{\\circ}$ flip changes flux by $2NBA$, not zero.",
    "In time-varying fields a voltmeter reads $iR$, not potential difference — the three quantities $iR$, $iR \\pm \\varepsilon$ and $\\varepsilon$ must never be confused."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "All questions off-chapter (magnetic force/field): reassign or cross-link phys-magnetic-force-and-torque and phys-magnetic-field"
+  ]
  },
  "57 INDUCTANCE NOTES T24J1-min.pdf": {
   "chapter": "Inductance",
@@ -9867,6 +10020,11 @@
      "keep peak and rms values in separate columns"
     ],
     "page": 14
+   },
+   {
+    "text": "Electron mobility mu = v_d/E (drift velocity per unit electric field), with v_d = I/(neA) and E = V/L for a uniform conductor, so mu = IL/(neAV).",
+    "marks": [],
+    "page": null
    }
   ],
   "callout": {
@@ -10539,7 +10697,13 @@
    "If the mirror itself moves, solve the image velocity in the mirror's frame first, then convert to the ground frame.",
    "Splitting a mirror changes nothing about image position or size — each piece acts as the full mirror; the images are only dimmer, and separated pieces give separated images."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "add lensmaker in medium; embed plots",
+   "add 1/f prop (n_lens/n_med-1)",
+   "add lens f + mirror f, effective power",
+   "add n=2cos(A/2) for dm=A; fix options"
+  ]
  },
  "61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf": {
   "chapter": "Geometrical Optics: Slabs, Prisms and Dispersion",
@@ -10933,7 +11097,11 @@
    "Cutting off or blackening part of a lens (cut parallel to the principal axis) does not change the image's size or position — only its brightness drops; complete the lens mentally to locate the principal axis before solving.",
    "A thin film of any material on a surface does not move or resize the image; imagining such films is how silvered and liquid-filled systems are split into solvable pieces."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Immersed-lens power plot shape: P=(n_glass/n_L-1)(1/R1-1/R2) in dioptres (R in metres), falling hyperbola in n_L, zero at n_L=n_glass, negative beyond.",
+   "Prism minimum deviation n=sin((A+delta_m)/2)/sin(A/2); delta_m=A gives n=2cos(A/2), sqrt2<n<2."
+  ]
  },
  "63 WAVE OPTICS NOTES T24J1-min.pdf": {
   "chapter": "Wave Optics",
@@ -11313,7 +11481,10 @@
    "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed.",
    "Brewster's law and the critical angle both use the relative index of the pair of media, not the absolute index of one side."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "silvered lens effective power"
+  ]
  },
  "65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf": {
   "chapter": "Optical Instruments",
@@ -11498,6 +11669,11 @@
     "move": "Recompute the eyepiece focal length in the new medium with the lens maker's formula using relative $\\mu$ ($f_e$ becomes $4f_e$), then use the fixed tube length to get the new $f_o$ and $M' = f_o'/f_e' = 3$.",
     "page": 20,
     "pattern": "Telescope submerged in water, tube length unchanged, objective replaced (Irodov)"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Silvered lens = lens + mirror + lens: effective power P_eq=2P_lens+P_mirror, behaves as concave mirror F=1/P_eq; image coincides with object at centre of curvature, distance 2F. Lensmaker 1/f=(mu-1)(1/R1-1/R2); silvered surface mirror f_m=R/2. E.g. mu=1.5,R=20 cm: f_lens=20 cm, P_eq=2/0.20+1/0.10=20 D, F=5 cm, object at 10 cm. Prism: n=sin((A+delta_m)/2)/sin(A/2); delta_m=A gives n=2cos(A/2)<2.",
+    "page": null
    }
   ],
   "remember": [
@@ -11879,7 +12055,10 @@
    "Blunder alert: for a muon or positronium atom, use the reduced mass μ — do not simply swap in the particle's own mass (positronium: μ = m/2, ground radius 1.06 Å, first excitation 5.1 eV).",
    "λ₀ = 911 Å is the ∞ → 1 transition (13.6 eV), not the first Lyman line — that is 2 → 1 at about 1215 Å."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Add de Broglie lambda=2 pi r_n/n check for option-B style traps"
+  ]
  },
  "68 X RAYS NOTES T24J1-min.pdf": {
   "chapter": "X Rays",
@@ -12787,7 +12966,12 @@
    "NAND is 0 only when all inputs are 1; NOR is 1 only when all inputs are 0 — do not swap them.",
    "Choosing the Q point at the middle of the load line is only a design thumb rule, not a hard rule — in a problem it can sit away from the midpoint."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "add Imax=P/Vz, R=(Vs-Vz)/I",
+   "add minority-carrier reverse current, breakdown",
+   "add Na wp=Nd wn, wider lightly doped"
+  ]
  },
  "72 COMMUNICATION SYSTEMS T24J1-min.pdf": {
   "chapter": "Communication Systems",
@@ -13174,7 +13358,12 @@
    "A diode showing low resistance in both directions is short-circuited; very high resistance in both directions means the junction is open — either way it is not in working order.",
    "Never touch the metal ends of the multimeter leads while measuring resistance: your body resistance sits in parallel with the component and corrupts the reading; zero-adjust the meter first."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "Single-slit first minimum a sin(theta)=lambda; fractional error dLambda/Lambda = da/a + cot(theta) dTheta, dTheta in radians.",
+   "Dimensions of sqrt(mu0/epsilon0)=M L^2 T^-3 I^-2 and new-unit conversion rule (number scales as product of unit-size ratios to minus the exponents).",
+   "Stokes terminal velocity v0=2r^2(sigma-rho)g/(9 eta), so eta proportional r^2/v0; maximum fractional error adds: 2 dr/r + dv0/v0."
+  ]
  },
  "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf": {
   "chapter": "Kinematics Relative Motion",
@@ -13531,7 +13720,11 @@
    "Coriolis force is always perpendicular to v_rot, so it does no work and cannot change kinetic energy; it vanishes for a particle at rest in the rotating frame.",
    "At the bottom of a rotating ring the particle sits on the rotation axis: distance from the axis is zero, so there is no centrifugal force there — only Coriolis from its sideways motion."
   ],
-  "thin": false
+  "thin": false,
+  "bonus": [
+   "drag exponential integration",
+   "terminal v=(mg/k)(1-exp(-kt/m))"
+  ]
  },
  "74 CHEMISTRY ALCOHOLS NOTES BEST1-min.pdf": {
   "chapter": "Alcohols",
@@ -14893,7 +15086,8 @@
    "Bonus (PYQ): polyacetylene film used as battery electrode; Pd/BaSO4 is Lindlar catalyst; BHC from benzene + Cl2/UV addition; alc KOH is beta-elimination reagent — match-list favourites.",
    "Bonus (PYQ): sigma/pi counting — hex-1-en-4-yne sigma 13 pi 3; hex-1,3-dien-5-yne sigma 11 pi 4; allene CH2=C=CH-CH3 carbons sp2,sp,sp2,sp3.",
    "Bonus (PYQ): cis/trans physical properties — cis higher bp and dipole, lower mp; trans lower bp, dipole ~zero for but-2-ene, higher mp, more stable, slower Br2 addition.",
-   "Bonus (PYQ): combustion/eudiometry and H2-uptake integers — set CxHy + (x+y/4)O2, KOH absorbs CO2, residual O2 gives x,y; H2 moles per hydrocarbon = pi bonds reduced."
+   "Bonus (PYQ): combustion/eudiometry and H2-uptake integers — set CxHy + (x+y/4)O2, KOH absorbs CO2, residual O2 gives x,y; H2 moles per hydrocarbon = pi bonds reduced.",
+   "Friedel-Crafts fails on strongly deactivated rings: nitrobenzene (-NO2 m-directing, strongly deactivating) undergoes no Friedel-Crafts acylation/alkylation."
   ],
   "pyqEvidence": {
    "advanced": 11,
@@ -15738,6 +15932,11 @@
     ],
     "page": 15,
     "text": "Enzymes are globular-protein biocatalysts: lower activation energy, highly specific, names often end -ase (maltase: maltose→glucose; oxidoreductases oxidise one substrate/reduce another). Vitamins: fat-soluble A,D,E,K stored in liver/adipose; water-soluble B-complex + C excreted in urine, except $B_{12}$ which is stored/not easily excreted — stored count from A,$B_1$,$B_6$,$B_{12}$,C,D,E,K is 5."
+   },
+   {
+    "text": "Sugars: strong HNO3 oxidises glucose at both ends (-CHO and -CH2OH) to saccharic (glucaric) acid; gluconic acid (only -CHO oxidised) also gives saccharic acid, so 'glucose is not' is false. Fructose in alkaline Fehling reagent tautomerises/isomerises to D-glucose and D-mannose (aldohexoses), hence positive Fehling test. Sucrose hydrolysis gives equimolar D-glucose + D-fructose = invert sugar; specific rotations +52.5 and -92.5 deg average to about -20 deg, not -40 deg. Trap: invert sign comes from fructose dominating.",
+    "marks": [],
+    "page": null
    }
   ],
   "formulas": [
@@ -19059,7 +19258,8 @@
    "Bonus (PYQ spillover): enzymes — zymase yeast, diastase malt, urease soyabean, pepsin stomach; K+ activates enzymes, glucose oxidation to ATP, with Na+ transmits nerve signals.",
    "Bonus (PYQ spillover): green chemistry/dry cleaning — liquefied CO2 green; CCl4 and tetrachloroethene dry-cleaning solvents (polluting/carcinogenic), H2O2 bleach not dry-cleaning; CCl4 fire extinguisher, freons/CFC refrigerants, DDT non-biodegradable insecticide, methylene chloride paint remover.",
    "Bonus (notes gap): notes give no structures/formulas for most drugs beyond pictures and no dose/side-effect detail; structure-count PYQs (penicillin chiral centres, aspartame sp2 C, bithionol Cl) need the pictured structures, flagged here honestly.",
-   "Bonus: salol = phenyl salicylate, functional groups -OH and -COOR; amoxycillin is semi-synthetic penicillin; chloramine-T, methylene blue, gentian violet are antiseptic dyes; invert soap = trimethyl stearyl ammonium bromide (cationic)."
+   "Bonus: salol = phenyl salicylate, functional groups -OH and -COOR; amoxycillin is semi-synthetic penicillin; chloramine-T, methylene blue, gentian violet are antiseptic dyes; invert soap = trimethyl stearyl ammonium bromide (cationic).",
+   "Sweetener tests: ninhydrin blue-violet = amino-acid/peptide (aspartame, alitame); Lassaigne AgNO3+ (and Fe4[Fe(CN)6]3- negative) = Cl present, N absent (sucralose only); sodium nitroprusside+ = S present (saccharin, alitame); alitame contains S."
   ],
   "pyqEvidence": {
    "advanced": 1,
@@ -19213,6 +19413,11 @@
     ],
     "page": 108,
     "text": "EAN/18-electron rule: EAN = atomic number - oxidation state + 2 per donor pair; target next noble gas 36 (3d), 54 (4d), 86 (5d). $K_4[Fe(CN)_6]$ 36 follows, $K_3[Fe(CN)_6]$ 35 does not; carbonyls $Cr(CO)_6,Fe(CO)_5,Ni(CO)_4$; EAN 35 dimerises ($Mn(CO)_5\\to Mn_2(CO)_{10}$, Co-Co/Fe-Fe bond adds 1 e each). Isomerism: structural — ionisation (counter ion swaps, $[Co(NH_3)_5Br]SO_4$ vs $[Co(NH_3)_5SO_4]Br$ distinguished by $BaCl_2/Ag^+$), hydrate/solvate ($[Cr(H_2O)_6]Cl_3$, $[Cr(H_2O)_5Cl]Cl_2.H_2O$, $[Cr(H_2O)_4Cl_2]Cl.2H_2O$: AgCl 3/2/1 mol, conductivity and conc. $H_2SO_4$ weight loss reverse), linkage (ambidentate), coordination (ligands swap between complex cation/anion of different metals), ligand, coordination-position, polymerisation (same empirical, different molecular formula). Stereoisomerism counting: tetrahedral no geometrical, optical only if all four different ($Mabcd$, $M(AB)cd$); square planar no optical, geometrical $Ma_2b_2/Ma_2bc$ 2, $Mabcd$ 3, $Ma_3b/Ma_4$ 0, bidentate always cis. Octahedral $Ma_4b_2/Ma_4bc$ cis/trans 2 (both inactive), $Ma_3b_3$ fac/mer 2, $M(AA)_2b_2$ cis (optically active pair) + trans (inactive) = 3 stereoisomers, $M(AA)_3$/$[Co(en)_3]^{3+}$ optically active pair, cis-$[Cr(ox)_2Cl_2]^{3-}$ active but trans inactive, $M(AA)_2bc$ cis pair + trans = 3. Homoleptic monodentate $Ma_6$ no stereoisomerism; cis-platin is Pt, not Pd. Applications: chlorophyll Mg, haemoglobin Fe, vitamin $B_{12}$ Co, carbonic anhydrase Zn, Wilkinson $[Rh(PPh_3)_3Cl]$ alkene hydrogenation, cisplatin anticancer, Ca-EDTA lead poisoning, EDTA hardness, $CN^-$ Au/Ag extraction, Mond $Ni(CO)_4$, nitroprusside sulphide test purple, brown ring nitrate test, Fischer salt $K_3[Co(NO_2)_6]$ yellow ppt for $K^+$."
+   },
+   {
+    "text": "3d ion d-counts needed before spin/magnetism: Sc3+ d0, Ti3+ d1, Ti2+/V3+ d2, Cr3+ d3, Cr2+/Mn3+ d4, Mn2+/Fe3+ d5, Fe2+/Co3+ d6, Co2+ d7, Ni2+ d8, Cu2+ d9, Zn2+ d10. High-spin octahedral unpaired n: d2=2 (mu 2.83), d6=4 (4.90), d7=3 (3.87), d8=2. Trap: mu>3.0 BM means n>=3, so Fe2+ and Co2+ qualify, V3+/Ti2+/Ni2+ do not; sum=4+3=7.",
+    "marks": [],
+    "page": null
    }
   ],
   "formulas": [
@@ -20080,6 +20285,11 @@
     "move": "Add/subtract strong electrolytes to isolate target ions ($BaSO_4=BaCl_2+H_2SO_4-2HCl$). Strong: linear $\\Lambda_m$ vs $\\sqrt{c}$; weak: steep curve. Titration: track $H^+/OH^-$ replacement by slower ions.",
     "page": 57,
     "pattern": "Kohlrausch combination / graph / titration curve"
+   },
+   {
+    "pattern": "PYQ gap found by dummy-student loop",
+    "move": "Quinhydrone electrode: Q+2H+ +2e- -> QH2, E0 approx 0.70 V, E=0.70-0.059 pH (0.06 pH with given constant). In cell QH2,Q|NH4X||Ag+|Ag, Ecell=0.8-E_anode; Ecell=0.4 gives E_anode=0.4, so pH=5. Salt of weak base + strong acid (NH4X, conc C): pH=7-(1/2)pKb-(1/2)log C; C=0.01 gives pH=8-pKb/2, hence pKb=6. Trap: use hydrolysis, not pH of NH4+ as weak acid Ka alone without Kw link.",
+    "page": null
    }
   ],
   "remember": [
@@ -20266,6 +20476,11 @@
     ],
     "page": 20,
     "text": "Soil pollution: pesticides/insecticides (DDT, BHC, aldrin, dieldrin, malathion — chlorinated hydrocarbons non-biodegradable, food-chain transfer, pest resistance, DDT banned in India), herbicides ($NaClO_3$, sodium arsenate, triazines — toxic to mammals). Industrial waste: biodegradable (paper/cotton/food/textile) vs non-biodegradable (fly ash thermal, slag steel, mud/tailings Al/Zn/Cu, gypsum fertiliser); fly ash + slag used in cement, plastic-waste fuel lead-free high octane. Waste control: recycling, sewage treatment (screen→sludge→microbial decomposition→polishing), incineration (air pollution, PCB→dioxins risk), anaerobic digestion to $CO_2+CH_4$ fuel, segregation compost vs recycle."
+   },
+   {
+    "text": "Industrial global-warming responsibility: cement manufacture (limestone calcination + fuel), thermal power generation (fossil-fuel CO2) and steel manufacture are major CO2 sources; industrial urea production is the least responsible of these because CO2 is consumed as a feedstock in urea synthesis (CO2 + 2NH3 -> urea + H2O), so a 'least responsible for global warming' option set containing urea is answered urea.",
+    "marks": [],
+    "page": null
    }
   ],
   "formulas": [
@@ -20801,7 +21016,8 @@
    "Alkoxide stability order PYQ link: p-nitrophenoxide (-M NO2) > phenoxide (resonance) > alkoxide; phenol acidity vs alcohol explains phenoxide as Williamson partner and anisole cleavage phenol product.",
    "Butylated hydroxyanisole (BHA) antioxidant: added to butter, reacts with O2 preferentially, shelf life months to years — everyday-chemistry PYQ.",
    "Intramolecular Williamson trap: halo-alcohol with base cyclises fast (lone pair attack within molecule) to cyclic ether/epoxide — rate faster than intermolecular analogue; halohydrin + base → epoxide with inversion.",
-   "Bank honesty: shared chapter Alcohols/Phenols/Ethers 138 total, only 19 ethers-topic (Main 18 + Advanced 1, 2019-2026); many image-only stems and 9/19 empty solutions in bank, so patterns weighted to notes cleavage/Williamson cases p8-21 plus 6 related other-topic PYQs read."
+   "Bank honesty: shared chapter Alcohols/Phenols/Ethers 138 total, only 19 ethers-topic (Main 18 + Advanced 1, 2019-2026); many image-only stems and 9/19 empty solutions in bank, so patterns weighted to notes cleavage/Williamson cases p8-21 plus 6 related other-topic PYQs read.",
+   "Q3-Q4 are phenols off-chapter: cross-link chem-phenols"
   ],
   "pyqEvidence": {
    "advanced": 1,
@@ -22185,7 +22401,8 @@
    "Fuel numbers swapped in options: liquid H2 142 kJ/g, LPG 50 kJ/g; storage alloy NaNi5; largest H2 use = ammonia, highest consumption element = nitrogen.",
    "Ortho:para at room temperature 75:25; para lower energy, increases on cooling, higher thermal conductivity, lower mp.",
    "D2O: higher bp/mp/density/viscosity than H2O but LOWER dielectric constant; moderator + mechanism exchange; exhaustive electrolysis.",
-   "Volume strength: 11.2 vol = 1M = 3.4%; H2O2 stored dark in plastic/wax-lined glass with urea stabiliser, dust/metal/alkali/light decompose it."
+   "Volume strength: 11.2 vol = 1M = 3.4%; H2O2 stored dark in plastic/wax-lined glass with urea stabiliser, dust/metal/alkali/light decompose it.",
+   "Convenient preparation of deuterated hydrogen peroxide D2O2 is from potassium peroxodisulphate: K2S2O8 + 2D2O -> 2KDSO4 + D2O2 (hydrolysis of peroxodisulphate in heavy water). Trap: BaO2 is the ordinary H2O2 laboratory route (BaO2 + dil. H2SO4 -> H2O2); do not pick BaO2/BaO/2-ethylanthraquinol for the D2O2 convenient-preparation PYQ."
   ],
   "callout": {
    "lines": [
@@ -23258,7 +23475,9 @@
    "Steel extras in notes: annealing slow-cool softens, quenching sudden-cool hardens/brittles, tempering reheats quenched steel ~200°C to cut brittleness; Mn high tensile strength, P/S brittle, Cr/Ni stainless protective oxide.",
    "Chromatography refining: mobile vs stationary (Al2O3) phase separation by differential adsorption — for elements with very similar chemistry (lanthanide-type separations).",
    "Electroplating Au/Ag uses [Au(CN)2]-/[Ag(CN)2]- electrolytes: tiny free-ion concentration gives slow, uniform deposit.",
-   "Iron pyrites FeS2 is avoided for iron extraction despite being an iron mineral — sulphur pollution (SO2) on roasting; haematite is the commercial ore."
+   "Iron pyrites FeS2 is avoided for iron extraction despite being an iron mineral — sulphur pollution (SO2) on roasting; haematite is the commercial ore.",
+   "Cyanide MacArthur-Forrest process treats argentite ore/native Ag (Ag2S) with Zn precipitation; it is NOT purification of impure silver (statement D false). Silica flux removes FeO as FeSiO3 in copper extraction (statement C true).",
+   "Define sublimation in refining list: solid->vapour->solid on heating/cooling."
   ],
   "pyqEvidence": {
    "advanced": 8,
@@ -23613,7 +23832,9 @@
    "Dicarboxylic mnemonic Oh My Such Good Apple Pie Sugar: oxalic, malonic, succinic, glutaric, adipic, pimelic, suberic (0-6 CH2 between COOH groups).",
    "Epoxy naming (1,2-epoxyethane, 2,3-epoxybutane) is the notes' route for epoxides; modern oxirane naming also appears in advanced texts.",
    "Retained aromatic parents beyond notes list: styrene = phenylethene, acetophenone = 1-phenylethanone, benzophenone = diphenylmethanone, anisole = methoxybenzene, phenetole = ethoxybenzene.",
-   "Alpha/beta Greek locants in common names (β-bromobutyraldehyde = 3-bromobutanal) count from functional carbon as alpha = C-2."
+   "Alpha/beta Greek locants in common names (β-bromobutyraldehyde = 3-bromobutanal) count from functional carbon as alpha = C-2.",
+   "Carius halogen estimation: all halogen in sample precipitates as AgX, so moles Cl = moles AgCl; mass Cl = mass AgCl x 35.5/143.5, %Cl = 100 x mass Cl/sample mass. E.g. 143.5 mg AgCl from 180 mg sample gives 35.5 mg Cl, 19.7% ~ 20%. Trap: use Cl/AgCl mass ratio, not AgCl mass itself.",
+   "Monochlorination of methylcyclohexane isomer count: chlorinate methyl C (1, achiral), ring C1 bearing methyl (1, achiral), C2 cis/trans each as enantiomer pair (4), C3 cis/trans each as enantiomer pair (4), C4 cis/trans achiral by plane through C1-C4 (2); total 12. Trap: C2/C3 products are chiral so cis and trans each double; C4 cis/trans do not."
   ],
   "pyqEvidence": {
    "advanced": 1,
@@ -23974,7 +24195,8 @@
    "Tooth enamel fluorapatite [3Ca3(PO4)2·CaF2] contains Ca2+, P(+5), F- — P(+3) absent trap; excess F- bends bones, sulphate laxative in match PYQs.",
    "Se photoconductivity (photocopying), S vulcanisation of rubber/antiseptic/matches (not alloying), I2 tincture antiseptic, AgI photographic film.",
    "ClF3 strong fluorinator used toward UF6 for 235U enrichment; Cl2 sterilises drinking water; NCl3 pyramidal explosive, weaker Lewis base than NH3.",
-   "Same-kind covalent bond count trap: N2O, N2O4 (N-N), H2S2O3 (S-S), H2S2O8 (O-O peroxy) have homonuclear bonds; H2S2O7 has S-O-S, N2O5 has N-O-N."
+   "Same-kind covalent bond count trap: N2O, N2O4 (N-N), H2S2O3 (S-S), H2S2O8 (O-O peroxy) have homonuclear bonds; H2S2O7 has S-O-S, N2O5 has N-O-N.",
+   "borax bead Cu metaborate oxidation states (+2 non-luminous, +1 luminous)"
   ],
   "pyqEvidence": {
    "advanced": 17,
@@ -24146,6 +24368,11 @@
     ],
     "page": 69,
     "text": "Lattice energy (released forming 1 mol ionic solid from gaseous ions; sign flips if defined as breaking it) grows with ion charges and shrinks with ion sizes, charge dominating: $LE\\propto q^+q^-/(r^++r^-)$ — $LiF>NaF>KF$, $NaF<MgO<AlN$, $MgO>CaO>SrO>BaO$. Hydration energy also grows with charge and shrinks with size, so small $Li^+$ hydrates most, is largest hydrated, least mobile. An ionic solid dissolves when hydration beats lattice cost. Born-Haber cycles (Hess's law) add sublimation + ionisation + bond dissociation + electron gain + lattice steps to the formation enthalpy, letting one unknown be solved. Valency caps the chapter: vs H it rises then falls ($NaH, MgH_2, AlH_3, SiH_4, PH_3, H_2S, HCl$), vs O it rises 1 to 7 ($Na_2O$ to $Cl_2O_7$) — maximum oxidation state = group valence electrons for main-group elements."
+   },
+   {
+    "text": "Electron-gain-enthalpy magnitudes across groups: |dHeg| Cl (349) > Br (325) > S (200) > O (141) kJ/mol approx; halogens beat chalcogens of nearby periods, and period-2 O is anomalously low. Trap: magnitude order reverses sign order of dHeg.",
+    "marks": [],
+    "page": null
    }
   ],
   "formulas": [
@@ -24323,7 +24550,8 @@
    "EN is not fixed: rises with oxidation state, %s-character and EN neighbours. O is +2 in OF2; F is -1 in every compound; Cs most electropositive, F most electronegative, He highest IE1.",
    "Oxides: neutral = CO, NO, N2O only (NO2 acidic). Amphoteric: BeO, Al2O3, ZnO, Ga2O3, SnO2, PbO2, Cr2O3. Acidic strength rises with oxidation state: Cl2O7>SO3>P2O5>SiO2.",
    "Inert pair: Tl+ > Tl3+, Pb2+ > Pb4+, Bi3+ > Bi5+ in stability; Pb4+/Bi5+ are strong oxidisers. Sn is the crossover: Sn4+ > Sn2+.",
-   "Hydrated Li+ is biggest and least mobile despite bare Li+ being smallest. Lattice energy: charge beats size (NaF<MgO<AlN). 11 gases + 2 liquids (Hg metal, Br non-metal) at room temperature."
+   "Hydrated Li+ is biggest and least mobile despite bare Li+ being smallest. Lattice energy: charge beats size (NaF<MgO<AlN). 11 gases + 2 liquids (Hg metal, Br non-metal) at room temperature.",
+   "IUPAC systematic element names: digit roots nil=0, un=1, bi=2, tri=3, quad=4, pent=5, hex=6, sept=7, oct=8, enn=9, suffix -ium; read digits in order, e.g. Unununnium = 1-1-1 = Z 111, group = 18+111-118 = 11."
   ],
   "callout": {
    "lines": [
@@ -26459,7 +26687,8 @@
    "Anhydrous CaCl2 dries gases but NOT NH3 or alcohol (forms CaCl2·8NH3, CaCl2·4EtOH).",
    "Concentrated alkali-metal/NH3 = bronze diamagnetic, dilute = blue paramagnetic conducting.",
    "Gypsum 2H2O, plaster 0.5H2O, dead burnt 0; washing soda 10H2O, soda ash 0 — water-count integers repeat.",
-   "Cement gypsum SLOWS setting (notes Q67 wording 'decreases setting time' contradicts p41 — trust p41/NCERT: retards)."
+   "Cement gypsum SLOWS setting (notes Q67 wording 'decreases setting time' contradicts p41 — trust p41/NCERT: retards).",
+   "Gypsum (CaSO4.2H2O) is used for making fireproof wall boards: it is fire-resistant, does not support combustion and does not emit toxic fumes in fire. Trap (assertion-reason PYQ): 'gypsum is unstable at high temperatures' is also correct (it dehydrates to plaster/dead-burnt CaSO4 on heating) but is NOT the correct explanation of the fireproof-board use, so answer is both correct, R not explanation."
   ],
   "callout": {
    "lines": [
@@ -27172,7 +27401,8 @@
    "Water Kb 0.52 Kf 1.86; benzene Kb 2.53 Kf 5.12 — across solvents compare i·m·K.",
    "% w/v is per 100 mL solution, not 90 mL water; 10% w/v = 100 g/L.",
    "Isotonic means iC equal, not C equal; hypertonic = higher π, water leaves cell/grape.",
-   "Notes slips: Q25/Q64 arithmetic labels flawed, steam-distillation ΔP/Ps form is n ratio only via p° ratio — use w ratio formula."
+   "Notes slips: Q25/Q64 arithmetic labels flawed, steam-distillation ΔP/Ps form is n ratio only via p° ratio — use w ratio formula.",
+   "Molar masses for colligative comparisons: acetic acid 60, benzoic acid 122, glucose 180 g/mol. For equal solute mass in equal solvent mass compare DeltaTf=i*Kf*(w/M)/W_kg directly: 180 g acetic acid in benzene i=0.5 (dimer), Kf=5.12 gives 0.5*5.12*3=7.68; in water i approx 1, Kf=1.86 gives 5.58; benzoic acid/benzene 0.5*5.12*(180/122)=3.78; glucose/water 1.86. Trap: benzene Kf and dimer i must both be included; acetic acid in benzene is highest, not in water."
   ],
   "callout": {
    "lines": [
@@ -27546,7 +27776,9 @@
    "Shape-selective catalysis by zeolites (old NCERT favourite): pore size of zeolite (e.g. ZSM-5, conversion of alcohols to petrol) selects reactants/products by molecular size and shape.",
    "Emulsions: oil-in-water (milk, vanishing cream) vs water-in-oil (butter, cold cream), stabilised by emulsifier; demulsification by heating, freezing, centrifuging or destroying emulsifier.",
    "Protective colloid order by gold number (mg to protect 10 mL gold sol from 1 mL 10% NaCl): gelatin 0.005–0.01 < haemoglobin ~0.03 < gum arabic ~0.15 < starch ~25 — lower is stronger; egg white protects red ink.",
-   "Colour of gold sol depends on particle size (finest red → purple → blue → golden; Purple of Cassius is colloidal gold) because scattered wavelength changes with size; blue sky and artificial rain by electrified sand are Tyndall/coagulation in daily life."
+   "Colour of gold sol depends on particle size (finest red → purple → blue → golden; Purple of Cassius is colloidal gold) because scattered wavelength changes with size; blue sky and artificial rain by electrified sand are Tyndall/coagulation in daily life.",
+   "Surface tension: surface molecules have unbalanced forces, bulk net force zero; bulk and surface molecules exchange; surface molecules escape to vapour (vapour pressure in closed system).",
+   "Coagulating value time scaling: value (2 h) = mmol/L observed x (2/t_hours)."
   ],
   "pyqEvidence": {
    "advanced": 4,

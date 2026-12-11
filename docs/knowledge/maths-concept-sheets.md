@@ -189,3 +189,7 @@ counts and topic sheets still come from that layer, chapter sheets
 from `concept_notes.json`. Core text is newly written, so
 Remembered / Not yet marks keyed by old concept text may reset for
 Chemistry. Preview-first: no production deploy with this landing.
+
+
+## Dummy-student loop 2026-12-11
+All 143 sheets dummy-tested sheet-only with all-sheet prerequisite access, 517 PYQs, answers before keys; 96 missing-concept additions merged (page null), retest rose every batch. Integration: Indefinite best, Definite needs toolkit/finishing chain (added). Physics mismatch/figure/key defects named in ~/workspace/jeeguru-dummy-loop/REPORT.md. Preview-first, no production deploy.
