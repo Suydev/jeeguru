@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { InteractiveSolutionWalkData } from '@/components/solution/types'
 import { loadMathJax } from '@/lib/mathjax'
 import { WalkRecorder, type WalkRecordContext } from '@/lib/walkRecord'
+import { HumanPointerCanvas, type PointerRect } from '@/lib/humanPointer'
 import { JEEGURU_QIS_LESSON_KEY, QIS_PLAYER_VERSION, toQisBundle, toQisQuestion, type QisClips } from './lessonAdapter'
 import { LiveTeacherPanel, qisLiveEnabled } from './LiveTeacherPanel'
 
@@ -75,6 +76,64 @@ export function QisPlayerMount({
     }
   }
   const recorder = recorderRef.current.recorder
+  const pointerCanvasRef = useRef<HTMLCanvasElement | null>(null)
+  // Human red pointer on the real QIS board (Suyash, 2026-12-11):
+  // the teacher circles the figure / underlines the spoken concept
+  // like a hand on a tablet — wobbly, overshoot, then it vanishes
+  // (lib/humanPointer.ts, shared with the sheet teacher). A new
+  // caption line is the voice starting that line; the gesture reveal
+  // is driven by the playing Neerja clip's own clock
+  // (currentTime/duration), timed fallback only if no clip is found.
+  useEffect(() => {
+    const root = rootRef.current
+    const canvas = pointerCanvasRef.current
+    if (!root || !canvas) return
+    const pointer = new HumanPointerCanvas(canvas)
+    let lastCaption = ''
+    let gesture: { setProgress: (f: number) => void; finish: () => void } | undefined
+    let raf = 0
+    const localRect = (el: Element): PointerRect => {
+      const frame = frameRef.current?.getBoundingClientRect()
+      const r = el.getBoundingClientRect()
+      return { left: r.left - (frame?.left ?? 0), top: r.top - (frame?.top ?? 0), width: r.width, height: r.height }
+    }
+    const pickTarget = (): { el: Element; kind: 'circle' | 'underline' } | null => {
+      const figures = root.querySelectorAll('svg, img')
+      for (let i = figures.length - 1; i >= 0; i--) {
+        const r = figures[i].getBoundingClientRect()
+        if (r.width > 80 && r.height > 60) return { el: figures[i], kind: 'circle' }
+      }
+      const now = root.querySelector('.l5-say .now') ?? root.querySelector('.l5-say')
+      return now ? { el: now, kind: 'underline' } : null
+    }
+    const driveFromVoice = () => {
+      const audio = [...document.querySelectorAll('audio')]
+        .find((a) => !a.paused && a.duration > 0 && Number.isFinite(a.duration))
+      if (audio && gesture) {
+        gesture.setProgress(audio.currentTime / audio.duration)
+        if (audio.ended) gesture.finish()
+      }
+      raf = requestAnimationFrame(driveFromVoice)
+    }
+    raf = requestAnimationFrame(driveFromVoice)
+    const observer = new MutationObserver(() => {
+      const caption = root.querySelector('.l5-say')?.textContent?.trim() ?? ''
+      if (!caption || caption === lastCaption) return
+      lastCaption = caption
+      const target = pickTarget()
+      if (!target) return
+      gesture?.finish()
+      gesture = pointer.gesture(target.kind, () => {
+        const picked = pickTarget()
+        return picked ? localRect(picked.el) : null
+      }, { voiceDriven: true, hold: 1500 })
+      // Voice-failure fallback: if no clip ever drives it, the hand
+      // still completes and vanishes instead of freezing mid-stroke.
+      window.setTimeout(() => { gesture?.setProgress(1); gesture?.finish() }, 4000)
+    })
+    observer.observe(root, { subtree: true, childList: true, characterData: true })
+    return () => { observer.disconnect(); cancelAnimationFrame(raf); pointer.destroy() }
+  }, [attempt])
   // MathJax only inside a walk (see lib/mathjax.ts).
   useEffect(() => { void loadMathJax() }, [])
   // Full-screen board: page behind must not scroll under it.
@@ -313,6 +372,8 @@ export function QisPlayerMount({
         </button>
       )}
       <div id="guided-root" ref={rootRef} />
+      <canvas ref={pointerCanvasRef} aria-hidden data-qis-human-pointer
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 4 }} />
       {unvoicedNote && (
         <p className="absolute inset-x-0 bottom-24 z-[6] text-center text-ui text-ink-2" role="note" data-walk-unvoiced>
           Voice couldn&rsquo;t load this time — the walk plays with captions.

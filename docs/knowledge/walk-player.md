@@ -91,3 +91,22 @@ return to the exact line. No notes/transcript artefact inside the walk.
   (`walkVoice.ts` prefetch + player currentTime; `voiceSync.ts`
   300ms budget) — neither was replaced by the dummy shell's timer.
   Gate: `web/tests/check_walk_qis_player.py` QIS-BOARD-HERO.
+
+- Human red pointer (2026-12-11): one shared hand, not geometry —
+  `web/src/lib/humanPointer.ts` (wobbly ellipse never a perfect
+  circle, wavy underline with flick tail, variable pen width like
+  hand pressure, overshoot past the close, glowing tip while
+  drawing, hold then VANISH/fade). QIS board
+  (`QisPlayerMount.tsx` overlay canvas): new caption line starts
+  the gesture (circle the figure, else underline the spoken
+  concept), reveal driven by the playing Neerja clip's own clock
+  (currentTime/duration), timed fallback only on voice failure.
+  Concept Sheet teacher (`SheetTeacherPlay.tsx`): same hand
+  replaces the old perfect box+dot; figure = circle, line =
+  underline the spoken row, reveal from `onUnitProgress` audio
+  clock, rect re-read every frame so it stays glued on scroll,
+  reduced-motion shows the finished stroke. Geometry gate:
+  `web/tests/human_pointer_test.ts`. Dummy localhost proof:
+  `~/workspace/jeeguru-walk-rebuild/human-pointer-dummy/`
+  (shot-all.png eye-checked). Owed: real-phone Neerja offset +
+  dummy drive on production after deploy.
