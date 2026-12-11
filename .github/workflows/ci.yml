@@ -72,7 +72,7 @@ jobs:
           python tests/test_synthetic.py 2>&1 | tee /tmp/backend-tests.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error|Traceback' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
           fi
           exit "$code"
 
@@ -83,7 +83,7 @@ jobs:
           python -m unittest tests.test_walk -v 2>&1 | tee /tmp/walk-tests.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/walk-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error|Traceback' /tmp/walk-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
           fi
           exit "$code"
 
@@ -92,7 +92,7 @@ jobs:
           python -m unittest discover -s tests -p "test_advanced_retrieve.py" -v 2>&1 | tee /tmp/backend-tests.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error|Traceback' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
           fi
           exit "$code"
 
@@ -101,7 +101,7 @@ jobs:
           python -m unittest discover -s tests -p "test_answer_pipeline.py" -v 2>&1 | tee /tmp/backend-tests.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error|Traceback' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
           fi
           exit "$code"
 
@@ -110,7 +110,7 @@ jobs:
           python -m unittest discover -s tests -p "test_mcp_answer.py" -v 2>&1 | tee /tmp/backend-tests.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error|Traceback' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
           fi
           exit "$code"
 
@@ -119,7 +119,7 @@ jobs:
           python tests/test_webapp_routes.py 2>&1 | tee /tmp/backend-tests.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error|Traceback' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
           fi
           exit "$code"
 
@@ -128,7 +128,7 @@ jobs:
           python tests/e2e_stress.py 1 2>&1 | tee /tmp/backend-tests.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error|Traceback' /tmp/backend-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
           fi
           exit "$code"
 
