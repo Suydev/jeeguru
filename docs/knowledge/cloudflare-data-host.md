@@ -141,7 +141,7 @@ shards swap to it automatically, uploading only changed files.
   ~/workspace/jeeguru-cloudflare/shards` (connector mode:
   `JEEGURU_CF_CONNECTOR=1` + `JEEGURU_CF_ACCOUNT`), after rebuilding
   shards from the current browser-data/. After that, CI carries png
-  forward forever. `png/` now lives in `browser-data/png/` on
+  forward forever. png/ now lives in `browser-data/png/` on
   master, so new PNG diagrams land there like any other file.
 - **Manual/dry:** `--dry-run` prints the plan (files, changed,
   removed, carried png per shard) with no token and no upload.
@@ -174,7 +174,7 @@ branch tree in the migration report). Rules:
 - **Branch deletion gate (do not delete `data-site` before all
   four):** (1) a master `browser-data/` → Cloudflare sync run
   succeeds with both secrets and the live shard markers match;
-  (2) live `jeeguru-data.pages.dev/idx/manifest.json` generation
+  (2) live jeeguru-data.pages.dev/idx/manifest.json generation
   equals `browser-data/idx/manifest.json`; (3) app fallback in
   `web/src/lib/dataHost.ts` no longer points at
   `suydev.github.io` (flip to Cloudflare-only / previous-deployment
