@@ -101,11 +101,11 @@ return to the exact line. No notes/transcript artefact inside the walk.
   the gesture (circle the figure, else underline the spoken
   concept), reveal driven by the playing Neerja clip's own clock
   (currentTime/duration), timed fallback only on voice failure.
-  Concept Sheet teacher (`SheetTeacherPlay.tsx`): same hand
-  replaces the old perfect box+dot; figure = circle, line =
-  underline the spoken row, reveal from `onUnitProgress` audio
-  clock, rect re-read every frame so it stays glued on scroll,
-  reduced-motion shows the finished stroke. Geometry gate:
+  Concept Sheet teacher (`SheetTeacherPlay.tsx`): NO pointer
+  (Suyash, 2026-12-12 — red pointer in concept notes is slop);
+  the block being taught gets a brief soft highlight (about
+  1.6s) and she never says "see the highlighted part" aloud.
+  The hand stays QIS-board only. Geometry gate:
   `web/tests/human_pointer_test.ts`. Dummy localhost proof:
   ~/workspace/jeeguru-walk-rebuild/human-pointer-dummy/ (local dummy, not in repo)
   (shot-all.png eye-checked). Owed: real-phone Neerja offset +

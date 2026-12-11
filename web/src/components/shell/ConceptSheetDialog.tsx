@@ -215,31 +215,31 @@ function conceptSheetPlainText(sheet: ConceptSheet): string {
 }
 
 /** Teacher-voice script for a sheet: Neerja points as she teaches —
- *  highlighted part, page to refer to, figure to see. Caption = voice. */
+ *  brief highlight on the block, page to refer to. Caption = voice.
+ *  Never say "see the highlighted part" aloud (Suyash, 2026-12-12). */
 function sheetTeacherSegments(sheet: ConceptSheet): TeacherSegment[] {
   const segs: TeacherSegment[] = []
   const name = sheet.topic || sheet.chapter || sheet.title || 'this concept'
-  segs.push({ speech: `See here. We are dealing with ${name}. Follow the red pointer, line by line.`, targetId: 'cs-teacher-core-0', kind: 'line' })
+  segs.push({ speech: `We are dealing with ${name}.`, targetId: 'cs-teacher-core-0' })
   ;(sheet.core ?? []).forEach((c, i) => {
-    const lead = c.marks?.length ? 'See the highlighted part. ' : 'See here. '
     const page = c.page != null ? ` You can refer to page ${c.page} for this.` : ''
-    segs.push({ speech: `${lead}${c.text}${page}`, targetId: `cs-teacher-core-${i}`, kind: 'line' })
+    segs.push({ speech: `${c.text}${page}`, targetId: `cs-teacher-core-${i}` })
     ;(c.figures ?? []).forEach((fig, j) => {
       const fp = fig.page != null ? ` It is from page ${fig.page} of your notes.` : ''
-      segs.push({ speech: `See the figure also.${fp} Look at what changes, and what stays the same.`, targetId: `cs-teacher-fig-${i}-${j}`, kind: 'figure' })
+      segs.push({ speech: `Look at what changes, and what stays the same.${fp}`, targetId: `cs-teacher-fig-${i}-${j}` })
     })
   })
   sheet.formulas.forEach((f, i) => {
     const src = sheet.sources.find((x) => x.n === f.source)
     const page = src ? ` You can refer to page ${src.page} for this.` : ''
-    segs.push({ speech: `See the highlighted formula. ${f.label}: $${f.tex}$.${page}`, targetId: `cs-teacher-formula-${i}`, kind: 'line' })
+    segs.push({ speech: `${f.label}: $${f.tex}$.${page}`, targetId: `cs-teacher-formula-${i}` })
   })
   ;(sheet.patterns ?? []).forEach((pat, i) => {
     const page = pat.page != null ? ` You can refer to page ${pat.page} for this.` : ''
-    segs.push({ speech: `How JEE asks it. See here: ${pat.pattern}. Your move: ${pat.move}.${page}`, targetId: `cs-teacher-pattern-${i}`, kind: 'line' })
+    segs.push({ speech: `How JEE asks it. ${pat.pattern}. Your move: ${pat.move}.${page}`, targetId: `cs-teacher-pattern-${i}` })
   })
-  ;(sheet.remember ?? []).forEach((r, i) => segs.push({ speech: `Remember this. ${r}`, targetId: `cs-teacher-remember-${i}`, kind: 'line' }))
-  ;(sheet.bonus ?? []).forEach((b, i) => segs.push({ speech: `Bonus concept. ${b}`, targetId: `cs-teacher-bonus-${i}`, kind: 'line' }))
+  ;(sheet.remember ?? []).forEach((r, i) => segs.push({ speech: `Remember this. ${r}`, targetId: `cs-teacher-remember-${i}` }))
+  ;(sheet.bonus ?? []).forEach((b, i) => segs.push({ speech: `Bonus concept. ${b}`, targetId: `cs-teacher-bonus-${i}` }))
   return segs
 }
 

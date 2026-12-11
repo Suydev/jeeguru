@@ -104,11 +104,11 @@ upright on the text line. Caption/voice: caption = spoken words
 exactly (agent-notes.md). Sheet teacher play
 (`web/src/components/voice/SheetTeacherPlay.tsx`, segments built in
 `ConceptSheetDialog.tsx`): small round play button instead of Listen
-on the sheet; Neerja teaches segment by segment ('see here', 'see
-the highlighted part', 'you can refer to page N', 'see the figure
-also'), caption bar shows exactly her words, and a red pointer ring
-sweeps the spoken line / circles the figure locked to the audio
-clock. Targets are `cs-teacher-*` ids on core/formula/pattern/
+on the sheet; Neerja teaches segment by segment in plain words
+(never 'see the highlighted part' aloud, Suyash 2026-12-12),
+caption bar shows exactly her words, and the block being taught
+gets a brief soft highlight for about 1.6s — no red pointer in
+concept notes. Targets are `cs-teacher-*` ids on core/formula/pattern/
 remember/bonus blocks and figure wrappers; Maths symbols spoken by meaning first time
 (vector, delta = change, squared), never read as raw TeX. Swizzr
 notes ruling stands: concept-first deep, revise patterns not adapted

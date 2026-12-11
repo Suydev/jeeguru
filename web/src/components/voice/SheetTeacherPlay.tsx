@@ -2,27 +2,21 @@ import { useEffect, useRef, useState } from 'react'
 import { Play, Square } from 'lucide-react'
 import { toast } from '@/components/ui/sonner'
 import { speakText, useVoiceEnabled } from '@/lib/tts'
-import { HumanPointerCanvas, type PointerRect } from '@/lib/humanPointer'
 
 export interface TeacherSegment {
   /** Exact words Neerja speaks; the caption shows the same words. */
   speech: string
-  /** Element the red pointer follows while this segment is spoken. */
+  /** Element briefly highlighted while this segment starts. */
   targetId: string
-  /** figure = pointer circles the picture; line = pointer sweeps the text. */
-  kind: 'line' | 'figure'
 }
 
 
 /**
- * Concept Sheet teacher play (Suyash, 2026-12-11): a small play button
- * instead of Listen. Neerja teaches segment by segment — "see here",
- * "see the highlighted part", "you can refer to page 6", "see the
- * figure also" — the caption is exactly what she says, and a HUMAN
- * red pointer (lib/humanPointer.ts: wobbly hand circle, wavy
- * underline, pressure width, overshoot, then it vanishes) circles
- * the figure / underlines the line being spoken, its reveal locked
- * to the Neerja audio clock (onUnitProgress), never a timer.
+ * Concept Sheet teacher play: a small play button instead of Listen.
+ * Neerja teaches segment by segment and the caption is exactly what
+ * she says. The block being taught gets a brief soft highlight for
+ * a moment only (Suyash, 2026-12-12: no red pointer in concept
+ * notes, and never say "see the highlighted part" aloud).
  */
 export function SheetTeacherPlay({ segments, label }: { segments: TeacherSegment[]; label: string }) {
   const voiceOn = useVoiceEnabled()
@@ -30,13 +24,13 @@ export function SheetTeacherPlay({ segments, label }: { segments: TeacherSegment
   const [caption, setCaption] = useState('')
   const [step, setStep] = useState(0)
   const ctrl = useRef<AbortController | null>(null)
-  const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const pointerRef = useRef<HumanPointerCanvas | null>(null)
+  const highlightTimer = useRef<number | null>(null)
 
   const stop = () => {
     ctrl.current?.abort()
     ctrl.current = null
-    pointerRef.current?.clear()
+    if (highlightTimer.current) window.clearTimeout(highlightTimer.current)
+    highlightTimer.current = null
     setPlaying(false)
     setCaption('')
     document.querySelectorAll('.sheet-teacher-active').forEach((e) => e.classList.remove('sheet-teacher-active'))
@@ -44,20 +38,6 @@ export function SheetTeacherPlay({ segments, label }: { segments: TeacherSegment
   useEffect(() => () => stop(), []) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!voiceOn || !segments.length) return null
-
-  /** Canvas-local rect of the segment target. For a text line the
-   *  hand underlines the row being spoken (rows estimated from the
-   *  block height, row chosen by the voice fraction). */
-  const targetRect = (seg: TeacherSegment, fraction: number): PointerRect | null => {
-    const el = document.getElementById(seg.targetId) ?? document.querySelector<HTMLElement>(`[data-teacher-target="${seg.targetId}"]`)
-    if (!el) return null
-    const r = el.getBoundingClientRect()
-    if (seg.kind === 'figure') return { left: r.left, top: r.top, width: r.width, height: r.height }
-    const rows = Math.max(1, Math.round(r.height / 28))
-    const row = Math.min(rows - 1, Math.floor(fraction * rows))
-    const rowH = r.height / rows
-    return { left: r.left, top: r.top + row * rowH, width: r.width, height: rowH }
-  }
 
   const play = async () => {
     if (playing) return stop()
@@ -74,24 +54,13 @@ export function SheetTeacherPlay({ segments, label }: { segments: TeacherSegment
         document.querySelectorAll('.sheet-teacher-active').forEach((e) => e.classList.remove('sheet-teacher-active'))
         el?.classList.add('sheet-teacher-active')
         el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
-        // Let the scroll settle so the hand lands on the real place.
-        await new Promise((r) => setTimeout(r, reduce ? 60 : 420))
-        if (c.signal.aborted) return
-        if (canvasRef.current && !pointerRef.current) pointerRef.current = new HumanPointerCanvas(canvasRef.current)
-        let lastFraction = 0
-        // Human gesture, voice-driven: circle the figure, underline
-        // the spoken line. Rect re-read every frame (scroll glue).
-        const gesture = pointerRef.current?.gesture(
-          seg.kind === 'figure' ? 'circle' : 'underline',
-          () => targetRect(seg, lastFraction),
-          { voiceDriven: true, hold: 1500 },
-        )
+        // Brief highlight only: it fades while she keeps teaching.
+        if (highlightTimer.current) window.clearTimeout(highlightTimer.current)
+        highlightTimer.current = window.setTimeout(
+          () => el?.classList.remove('sheet-teacher-active'), 1600)
         await speakText(seg.speech, c.signal, {
           onUnit: () => setCaption(seg.speech.replace(/\$[^$]+\$/g, 'the formula')),
-          onUnitProgress: (_u, fraction) => { lastFraction = fraction; gesture?.setProgress(fraction) },
         })
-        gesture?.setProgress(1)
-        gesture?.finish() // hold, then vanish like a teacher lifting the pen
       }
       setCaption('That is the sheet. Now cover it and say it in your words.')
     } catch (err) {
@@ -103,7 +72,7 @@ export function SheetTeacherPlay({ segments, label }: { segments: TeacherSegment
 
   return (
     <>
-      <style>{`.sheet-teacher-active{outline:2px solid rgb(239 68 68/.55);outline-offset:6px;border-radius:12px}`}</style>
+      <style>{`.sheet-teacher-active{background:rgb(245 197 66/.16);outline:1px solid rgb(245 197 66/.45);outline-offset:4px;border-radius:12px;transition:background .35s ease,outline-color .35s ease}`}</style>
       <button
         type="button"
         onClick={() => void play()}
@@ -115,10 +84,6 @@ export function SheetTeacherPlay({ segments, label }: { segments: TeacherSegment
       >
         {playing ? <Square className="size-4 text-red-500" aria-hidden /> : <Play className="ml-0.5 size-4" aria-hidden />}
       </button>
-      {playing && (
-        <canvas ref={canvasRef} aria-hidden data-testid="sheet-teacher-pointer"
-          className="pointer-events-none fixed inset-0 z-[70] h-full w-full" />
-      )}
       {playing && caption && (
         <div role="status" aria-live="polite" data-testid="sheet-teacher-caption"
           className="fixed inset-x-3 bottom-3 z-[72] mx-auto max-w-xl rounded-2xl border border-border-strong bg-panel/95 px-4 py-3 shadow-overlay backdrop-blur-sm">
