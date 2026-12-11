@@ -35,6 +35,9 @@ server. Own domain is not free anywhere; `*.pages.dev` is.
   chat, never committed. Upload half untested until token scope fixed.
 - `scripts/cloudflare_pages_prep.py` — earlier audit/headers helper
   (`audit --site <dir>` checks caps before upload).
+- `scripts/cloudflare/sync_pages.py` + `.github/workflows/
+  cloudflare-sync.yml` — auto-sync (below). Dry tests:
+  `tests/test_cloudflare_sync.py`.
 
 ## Shard split (why 4)
 
@@ -94,3 +97,52 @@ revalidate for the catalogue.
 - Refreshing data later: rebuild shards, rerun do_cloudflare.py —
   check-missing uploads only changed assets, new deployment
   replaces the old.
+
+## Auto-sync: push to GitHub, Cloudflare follows (2026-12-11)
+
+Suyash's order: whatever new lands on GitHub, the Cloudflare Pages
+shards swap to it automatically, uploading only changed files.
+
+- **How only-changed works:** Pages direct upload is
+  content-addressed. `sync_pages.py` lists every shard file
+  (path → blake3 asset hash), asks Cloudflare which hashes it lacks
+  (check-missing), uploads only those, then creates a deployment
+  pointing at the full list. A shard identical to live gets no
+  deployment. After deploying it polls the live
+  `/_sync-manifest.json` marker in each shard until it matches, and
+  checks the live `idx/manifest.json` generation + catalog sha256
+  against the data-site copy.
+- **Marker + png carry-over:** each shard serves
+  `/_sync-manifest.json` (its file-hash list). The next run reads it
+  to count changed/removed files and to carry over `png/` entries,
+  which exist only on Cloudflare, not on data-site — carried hashes
+  are already uploaded, so no local file is needed. Guard: a
+  dia/img shard with no live marker and no local `png/` is skipped
+  with a warning instead of dropping the PNG diagrams.
+  `--allow-drop-png` overrides, deliberately.
+- **Triggers:** (1) `index.yml` runs the sync right after publishing
+  browser data to data-site (bot pushes never trigger other
+  workflows, so it must live in that job); (2)
+  `cloudflare-sync.yml` on direct pushes to `data-site` (the same
+  workflow file also sits on the data-site branch, since GitHub runs
+  the workflow from the pushed branch), manual dispatch (dry-run
+  option), repository_dispatch, and a daily drift catch.
+- **One-time setup (Suyash, secrets never in chat):** GitHub repo
+  Settings → Secrets and variables → Actions → add
+  `CLOUDFLARE_API_TOKEN` (Cloudflare dashboard token with Account →
+  Cloudflare Pages → Edit, account included) and
+  `CLOUDFLARE_ACCOUNT_ID`. Until both exist, sync steps warn and
+  skip — publishing to GitHub is unaffected. With them, a failed
+  sync fails the job loudly.
+- **Bootstrap:** the first sync that can deploy dia/img needs the
+  marker seeded with png entries: run once from the local shard
+  folders, `sync_pages.py --from-shards
+  ~/workspace/jeeguru-cloudflare/shards` (connector mode:
+  `JEEGURU_CF_CONNECTOR=1` + `JEEGURU_CF_ACCOUNT`), after rebuilding
+  shards from the current data-site. After that, CI carries png
+  forward forever. New PNG diagrams still enter via a local shard
+  rebuild + bootstrap-style run until png/ moves onto data-site.
+- **Manual/dry:** `--dry-run` prints the plan (files, changed,
+  removed, carried png per shard) with no token and no upload.
+  Frontend shelf projects (app preview) are not covered — data
+  shards only.

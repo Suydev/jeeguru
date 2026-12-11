@@ -40,7 +40,11 @@ Maximum work in the student's browser, minimum on Vercel (free tiers):
   jeeguru-data/dia/img-1/img-2; GitHub fallback): code map, shard
   split, token-block state in `docs/knowledge/cloudflare-data-host.md`;
   app address config `web/src/lib/dataHost.ts`, build/upload scripts
-  `scripts/cloudflare/build_shards.py` + `scripts/cloudflare/do_cloudflare.py`.
+  `scripts/cloudflare/build_shards.py` + `scripts/cloudflare/do_cloudflare.py`;
+  auto-sync on GitHub push (only changed hashes upload, live manifest
+  verified): `scripts/cloudflare/sync_pages.py` +
+  `.github/workflows/cloudflare-sync.yml`, needs the two GitHub
+  secrets named in the knowledge page.
 - **Supabase** (slim): auth, chats (full text, never summaries), Doubt
   Deck, error logs. PYQ data never in Supabase. JEE Guru has its OWN
   Supabase project — never mix with Isotope's.
