@@ -105,9 +105,19 @@ export default defineConfig({
           },
         ],
         navigateFallback: '/index.html',
-        // The privacy page is a real static file (Google's consent
-        // screen links to it); never let the app shell swallow it.
-        navigateFallbackDenylist: [/^\/privacy(\.html)?$/],
+        // Never let the app shell swallow server routes. The Google
+        // callback is a top-level navigation to /api/auth/google/
+        // callback?code=... — with only /privacy denied, the service
+        // worker served the cached shell for it, the one-time code
+        // was never exchanged, and the student landed signed-out on
+        // the landing page (live failure 2026-12-11). Same for the
+        // sign-in start, pdfpage and diagrams.
+        navigateFallbackDenylist: [
+          /^\/privacy(\.html)?$/,
+          /^\/api\//,
+          /^\/pdfpage\//,
+          /^\/diagrams\//,
+        ],
       },
     }),
   ],

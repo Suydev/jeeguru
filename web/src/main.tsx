@@ -109,4 +109,30 @@ async function bootstrap(): Promise<void> {
   )
 }
 
-void bootstrap()
+// Google sign-in rescue: if a one-time OAuth code lands on a page
+// the shell rendered (service worker served the cached shell for
+// the callback navigation, or Supabase fell back to the site URL),
+// exchange it through the callback route with fetch — a fetch is
+// not a navigation, so the shell cannot swallow it — then reload
+// signed-in. Once per code, so a dead code cannot loop.
+function forwardOAuthCode(): boolean {
+  if (typeof window === 'undefined') return false
+  const params = new URLSearchParams(window.location.search)
+  const code = params.get('code')
+  if (!code) return false
+  const path = window.location.pathname
+  if (path !== '/' && path !== '/api/auth/google/callback') return false
+  const guard = 'jeeguru:oauth-code-forwarded'
+  try {
+    if (sessionStorage.getItem(guard) === code) return false
+    sessionStorage.setItem(guard, code)
+  } catch { /* storage blocked: still try once */ }
+  void fetch(`/api/auth/google/callback?code=${encodeURIComponent(code)}`, {
+    credentials: 'same-origin',
+  })
+    .catch(() => undefined)
+    .finally(() => window.location.replace('/'))
+  return true
+}
+
+if (!forwardOAuthCode()) void bootstrap()

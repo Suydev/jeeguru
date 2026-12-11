@@ -59,3 +59,15 @@ it at one restart). Exchange failures now log status + error_code
 server-side only. RULE: a new public domain needs three places —
 `OAUTH_ORIGINS`, Supabase allow-list, Google client origins —
 before traffic flips, or this exact failure returns.
+
+Second live failure same day: callback URL with code rendered the
+landing page, Log in shown, code never exchanged. Cause: Workbox
+`navigateFallback` denylist held only `/privacy`, so the service
+worker served the cached shell for the callback navigation.
+Fix: denylist `/api/`, `/pdfpage/`, `/diagrams/` in
+`web/vite.config.ts`; shell rescue in `web/src/main.tsx` exchanges
+a stray `?code=` via fetch (not a navigation, shell cannot swallow
+it) once per code; shelf worker's `X-Forwarded-Host` now sets the
+OAuth origin in `jeeguru/webapp.py` so preview-shelf sign-in keeps
+its verifier cookie host. Server callback route itself was proven
+healthy by direct request (302) on every domain.

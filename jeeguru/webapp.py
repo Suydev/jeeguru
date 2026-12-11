@@ -2052,6 +2052,18 @@ class Handler(BaseHTTPRequestHandler):
         fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
         ip = fwd or (self.client_address[0] if self.client_address else "0.0.0.0")
         host = (self.headers.get("Host") or "").strip().lower()
+        # Cloudflare shelf worker proxies /api/* to this doorway and
+        # forwards the shelf host it served the student from. OAuth
+        # redirect_to must be that host, not the doorway host: the
+        # PKCE verifier cookie is host-only on the shelf, so a
+        # callback sent to the doorway host arrives cookieless and
+        # the exchange fails. auth.py still validates the origin
+        # against OAUTH_ORIGINS, so a spoofed header cannot become
+        # an open redirect.
+        fwd_host = (self.headers.get("X-Forwarded-Host") or "")
+        fwd_host = fwd_host.split(",")[0].strip().lower()
+        if fwd_host:
+            host = fwd_host
         origin = f"https://{host}" if host else ""
         query = {k: v[0] for k, v in
                  parse_qs(urlparse(self.path).query).items()}
