@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { LoadingData } from '@/components/shell/LoadingData'
-import { preloadBrowserData } from '@/lib/browserData'
+import { preloadBrowserData, type PreloadSizes } from '@/lib/browserData'
 import { recordAppError } from '@/lib/errorLog'
 
 /**
@@ -10,9 +10,15 @@ import { recordAppError } from '@/lib/errorLog'
  * already on the device this renders nothing. On failure: plain words
  * + Try again, with a quiet way through (server fallback still works).
  */
+function fmtMB(bytes: number): string {
+  const mb = bytes / (1024 * 1024)
+  return (mb >= 10 ? Math.round(mb).toString() : mb.toFixed(1)) + ' MB'
+}
+
 export function FirstLoadData() {
   const [phase, setPhase] = useState<'checking' | 'loading' | 'done' | 'error' | 'gone'>('checking')
   const [bytes, setBytes] = useState({ done: 0, total: 0 })
+  const [sizes, setSizes] = useState<PreloadSizes | null>(null)
   const [attempt, setAttempt] = useState(0)
   const started = useRef(false)
 
@@ -20,9 +26,10 @@ export function FirstLoadData() {
     if (started.current && attempt === 0) return
     started.current = true
     let live = true
-    preloadBrowserData((done, total) => {
+    preloadBrowserData((done, total, measured) => {
       if (!live) return
       setBytes({ done, total })
+      setSizes(measured)
       setPhase((p) => (p === 'checking' || p === 'error' ? 'loading' : p))
     })
       .then((result) => {
@@ -60,9 +67,15 @@ export function FirstLoadData() {
     <>
       <LoadingData
         state={phase === 'error' ? 'error' : phase === 'done' ? 'done' : 'loading'}
+        message="This happens once. This first download is only the study map — search packs load when you search."
         doneBytes={bytes.done}
         totalBytes={bytes.total}
         showSize={bytes.total > 0}
+        sizeText={
+          sizes && bytes.total > 0
+            ? `Study map ${fmtMB(bytes.done)} of ${fmtMB(sizes.mapBytes)} · search packs (${fmtMB(sizes.searchBytes)}) load when you search`
+            : undefined
+        }
         progress={bytes.total > 0 ? bytes.done / bytes.total : 0}
         onRetry={() => {
           setPhase('loading')

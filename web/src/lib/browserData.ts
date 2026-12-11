@@ -750,8 +750,15 @@ export async function fetchPieceBytesResumable(
  * retry resumes, never restarts); the app itself still works through
  * the server fallback.
  */
+export interface PreloadSizes {
+  /** First-load study map only (catalogue + bank-meta). */
+  mapBytes: number
+  /** Search packs that load later, when the student first searches. */
+  searchBytes: number
+}
+
 export async function preloadBrowserData(
-  onProgress: (doneBytes: number, totalBytes: number) => void,
+  onProgress: (doneBytes: number, totalBytes: number, sizes: PreloadSizes) => void,
 ): Promise<'cached' | 'loaded'> {
   if (!browserDataEnabled()) return 'cached'
   // 2026-12-10 fresh-login defect: manifest/catalog/bank-meta all
@@ -774,6 +781,15 @@ export async function preloadBrowserData(
   if (!catalogPiece || !metaPiece) return 'cached' // pre-Slice-2 payload
   const targets = [catalogPiece, metaPiece]
   const total = targets.reduce((sum, p) => sum + p.bytes, 0)
+  // Real measured sizes from this same live manifest (never hard-coded):
+  // the first-load screen must say its ~2.3 MB is the study MAP only.
+  // The notes + PYQ search packs are far bigger and load on first search.
+  const sizes: PreloadSizes = {
+    mapBytes: total,
+    searchBytes: manifest.pieces
+      .filter((p) => p.id === 'notes-index' || p.id === 'bank-index')
+      .reduce((sum, p) => sum + p.bytes, 0),
+  }
   const missing: Piece[] = []
   let alreadyDone = 0
   for (const piece of targets) {
@@ -792,11 +808,11 @@ export async function preloadBrowserData(
     await Promise.allSettled([loadCatalog(), loadBankMeta()])
     return 'cached'
   }
-  onProgress(Math.min(alreadyDone, total), total)
+  onProgress(Math.min(alreadyDone, total), total, sizes)
   const perPiece = new Map<string, number>()
   const reportProgress = () => {
     const done = [...perPiece.values()].reduce((a, b) => a + b, 0)
-    onProgress(Math.min(done, total), total)
+    onProgress(Math.min(done, total), total, sizes)
   }
   for (const piece of targets) {
     perPiece.set(piece.id, missing.includes(piece) ? 0 : piece.bytes)
@@ -869,7 +885,7 @@ export async function preloadBrowserData(
       )
     }
   }
-  onProgress(total, total)
+  onProgress(total, total, sizes)
   return 'loaded'
 }
 

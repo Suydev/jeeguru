@@ -36,6 +36,20 @@ only together in `browserSearch.ts` (producer), the sanitiser
 server search unchanged. Kill switch:
 `localStorage 'jeeguru:browser-data' = 'off'`.
 
+## First-load size line (measured, never hard-coded)
+The first-load screen downloads ONLY the study map (`catalog` +
+`bank-meta` manifest pieces; ~2.3 MB at generation `g-010a0f3c3daf`:
+1,167,696 + 1,234,579 bytes). That number is measured live from the
+manifest piece bytes in `preloadBrowserData`
+(`web/src/lib/browserData.ts`), not written in code — it changes when
+the publish changes. It is NOT the whole browser data: the notes
+index (18,694,144 B) + PYQ bank index (25,280,512 B) load on first
+search, GuruRank pieces (~20 MB) download in idle time after the
+first notes search, and chapter/sheet bodies fetch one at a time.
+The screen says so in plain words with the measured search-pack size
+(`FirstLoadData.tsx` size line, fixed 2026-12-11 after the bare
+"2.3 MB" read as the total).
+
 ## Surfaces moved
 `searchNotes`, `searchPyqBank`, `fetchDailyChallenge` in
 `web/src/lib/api.ts` are browser-first with server fallback. Question bodies
