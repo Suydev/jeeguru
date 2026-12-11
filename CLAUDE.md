@@ -31,6 +31,11 @@ Maximum work in the student's browser, minimum on Vercel (free tiers):
   https://suydev.github.io/jeeguru/ — keep under the Pages size limit.
 - **Vercel** (thin): sign-in, model pass-through (key hidden), cloud sync
   copy. Store nothing new on Vercel. Auto-deploy OFF (see Deploy).
+- **Cloudflare** (free Pages hosting for study data, 4 shards
+  jeeguru-data/dia/img-1/img-2; GitHub fallback): code map, shard
+  split, token-block state in `docs/knowledge/cloudflare-data-host.md`;
+  app address config `web/src/lib/dataHost.ts`, build/upload scripts
+  `scripts/cloudflare/build_shards.py` + `scripts/cloudflare/do_cloudflare.py`.
 - **Supabase** (slim): auth, chats (full text, never summaries), Doubt
   Deck, error logs. PYQ data never in Supabase. JEE Guru has its OWN
   Supabase project — never mix with Isotope's.

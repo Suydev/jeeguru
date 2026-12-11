@@ -1,85 +1,79 @@
-# Cloudflare data host — migration prep (2026-12-10)
+# Cloudflare data host — 4 shards built, upload token-blocked (2026-12-11)
 
-Suyash's order: data comes from Cloudflare (unlimited free bandwidth
-for static files), GitHub stays fallback. Account not connected yet;
-everything below is ready so the flip is one config line.
+Suyash's order: study data comes from Cloudflare Pages (free hosting,
+unlimited bandwidth for static files), GitHub stays fallback. Split
+into 4 Pages projects ("shards") because one free site caps at
+20,000 files. Server work stays on Vercel (thin), accounts/chats on
+Supabase — Cloudflare Workers free CPU is too small for the teacher
+server. Own domain is not free anywhere; `*.pages.dev` is.
 
-## What changed in the app
+## Code map (exact files)
 
-- `web/src/lib/dataHost.ts` is the ONE config for the data address.
+- `web/src/lib/dataHost.ts` — the ONE config for the data address.
   Every index piece, sheet, question body and figure fetch points
-  through it. No hard-coded data host anywhere else.
-- Fetches try primary first, fallback second. Today primary =
-  GitHub Pages, behaviour unchanged. After the Cloudflare copy is
-  proven, set `VITE_DATA_BASE_URL` in `web/.env.production` to the
-  Cloudflare address; GitHub becomes automatic fallback.
-- `img/` and `dia/` can live on their own Pages projects
-  (`VITE_IMG_BASE_URL`, `VITE_DIA_BASE_URL`) because of the file cap
-  below. `VITE_IMG_BASE_URL` may contain `{shard}` (replaced by 1/2
-  from the figure name's first hex digit) to split figures across
-  two projects.
+  through it (`dataUrl` / `dataUrls`, primary first, GitHub fallback
+  second). No hard-coded data host anywhere else. Flip = set
+  `VITE_DATA_BASE_URL`, `VITE_DIA_BASE_URL`, `VITE_IMG_BASE_URL`
+  (may contain `{shard}` → 1/2 by figure name's first hex digit) in
+  `web/.env.production`. Rollback = remove the lines.
+- `scripts/cloudflare/build_shards.py` — builds the 4 shards into
+  `$JEEGURU_CF_WORK/shards/` (default `~/workspace/jeeguru-cloudflare`).
+  Data-site files verified against git blob SHA-1 from the branch
+  tree; `--from-dir <extracted data-site tarball>` is the fast path,
+  otherwise resume-safe download from GitHub Pages. PNG diagrams
+  (`$JEEGURU_PNG_DIR`, default `~/workspace/jeeguru-diagram-png/png`)
+  verified by sha256. Writes `_headers` per shard + caps assert +
+  `shards-manifest.json` (counts, sizes, PNG hashes — living numbers
+  live there, not in this page).
+- `scripts/cloudflare/do_cloudflare.py` — ONE command after the token
+  fix: verify token sees account → rebuild shards → create missing
+  Pages projects → direct-upload each shard (wrangler protocol:
+  upload-token, blake3 asset hashes, check-missing, upload,
+  upsert-hashes, deployment manifest) → hash-verify live samples →
+  print flip lines. Account id from `$JEEGURU_CF_ACCOUNT` env, token
+  via the `custom.cloudflare-api` connector surrogate — never in
+  chat, never committed. Upload half untested until token scope fixed.
+- `scripts/cloudflare_pages_prep.py` — earlier audit/headers helper
+  (`audit --site <dir>` checks caps before upload).
 
-## Cloudflare Pages free limits (official docs, checked 2026-12-10)
+## Shard split (why 4)
 
-Source: developers.cloudflare.com/pages/platform/limits and
-/pages/get-started/direct-upload; static-asset requests and bandwidth
-are free and unlimited on every plan (Pages pricing docs).
+Free Pages caps (official docs, checked 2026-12-10/11):
+20,000 files/site, 25 MiB/file, static bandwidth free + unlimited,
+100 projects/account, drag-and-drop upload caps at 1,000 files
+(never use it — direct upload carries the full 20,000).
 
-- 20,000 files per site (free), 100,000 paid.
-- 25 MiB maximum single file.
-- 500 builds/month (Git integration); direct upload via wrangler
-  does not spend builds the same way — we use direct upload.
-- 100 projects per account, 100 custom domains per project.
-- `_headers`: max 100 rules. Pages already sends
-  `Access-Control-Allow-Origin: *`; our `_headers` states it anyway
-  plus year-long cache for content-hashed pieces, 5-minute
-  revalidate for manifest/catalogue.
-- Drag-and-drop upload caps at 1,000 files — never use it; wrangler
-  direct upload carries the full 20,000.
+- `jeeguru-data` — everything except `img/` `dia/` (idx, bank,
+  sheets, text). Largest file `idx/.../bank.db` sits just under the
+  25 MiB cap; watch it as the bank grows.
+- `jeeguru-dia` — `dia/` diagrams + `png/pyq/` dark-board PNGs.
+- `jeeguru-img-1` / `jeeguru-img-2` — `img/` figures split by first
+  hex digit 0-7 / 8-f, plus `png/notes/` PNGs split the same way.
 
-## Our data site against those limits (measured 2026-12-10)
+Exact file counts/sizes: `shards-manifest.json` in the work dir
+(regenerated every build). `_headers` per shard: CORS open
+(public study files) + year-long immutable cache, 5-minute
+revalidate for the catalogue.
 
-Data-site branch: 30,388 files, ~601 MB. One Pages project does NOT
-fit the free file cap. Split plan (script:
-`scripts/cloudflare_pages_prep.py audit --site <data-site-dir>`):
+## State 2026-12-11
 
-- `jeeguru-data`: everything except img/ and dia/ (~470 files:
-  idx, bank, sheets, text) — fits easily.
-- `jeeguru-dia`: dia/ diagrams, 6,036 files — fits.
-- `jeeguru-img-1` + `jeeguru-img-2`: img/ figures, 23,878 files,
-  sharded by first hex digit (~11,900 each) — fits.
-- Largest single file: idx bank.db ~25.3 MB decimal = ~24.1 MiB,
-  under the 25 MiB cap but close. Watch it as the bank grows;
-  splitting bank.db or shrinking it is the fix when it nears cap.
-- Two index generations are kept on the site (current + previous);
-  that doubles idx size. On Cloudflare the same rule can stay —
-  file count, not size, is the binding limit.
-
-## Publish pipeline (after account connect)
-
-1. Existing pipeline keeps publishing to the GitHub data-site branch
-   (source of truth + fallback, unchanged).
-2. `scripts/cloudflare_pages_prep.py headers --out <dir>` writes
-   `_headers` into each project dir; audit checks caps before upload.
-3. Direct upload per project (token + account id from environment,
-   never chat, never committed):
-   `npx wrangler pages deploy <dir> --project-name=jeeguru-data --branch=main`
-   (same for jeeguru-dia, jeeguru-img-1, jeeguru-img-2).
-4. Prove: fetch manifest + a figure from each pages.dev address,
-   compare hashes with GitHub copies.
-5. Flip: set the three `VITE_*_BASE_URL` lines in
-   `web/.env.production`, deploy on Suyash's word, live-check.
-   GitHub remains fallback in code; rollback = remove the lines.
-
-## Connect guide for Suyash (easy words)
-
-1. Create a free Cloudflare account (cloudflare.com → Sign up).
-   No card needed for Pages free.
-2. Connect it here when Muse sends the connect link — approve
-   access; never paste a token or password in chat.
-3. Muse creates the four Pages projects above and uploads the data.
-4. We prove the Cloudflare copies match GitHub, then flip the app
-   config and deploy on your word.
-5. Custom domain later (optional): buy/own a domain, add it to the
-   Pages project in Cloudflare dashboard, DNS records as shown.
-   The app config changes one line again; students see no break.
+- Shards built locally + SHA-verified (data-site git SHA, PNG
+  sha256); see manifest. Nothing uploaded yet.
+- **Blocked: token scope.** Token is active but sees no account
+  (`GET /accounts` empty, Pages 403, `jeeguru-data.pages.dev` 522).
+  Fix (Suyash, dashboard): edit token → Account permissions Pages
+  Edit, Workers Scripts Edit, KV Edit, D1 Edit, R2 Edit, Account
+  Settings Read; **Account Resources: Include the account** (the
+  missing piece); Zone Resources: All zones; reconnect via secure
+  flow. Then run `scripts/cloudflare/do_cloudflare.py`.
+- Google OAuth + Supabase redirect lists already carry
+  `jeeguru-data.pages.dev` and `jeeguru.pages.dev` (added
+  2026-12-11, verified) so sign-in works the moment Pages serves.
+  Data shards themselves need no auth entries.
+- Flip only after live hash proof from each `pages.dev` address;
+  deploy on Suyash's word; GitHub remains automatic fallback.
+- R2 (bulk storage, zero egress) needs a payment method on file —
+  Suyash's call, not added. D1 not used; stay Supabase (sign-in,
+  Google, row security).
+- Custom domain later (optional, paid): add to the Pages project,
+  app config changes one line again.
