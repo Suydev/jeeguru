@@ -50,3 +50,26 @@ existing notes sheets; new items anchor to the nearest same-topic
 page already in the sheet. To rebuild a chapter: recount its bank
 topics 2019–2026, read samples+solutions, reweight, keep the shape,
 validate marks-as-substrings and counts before landing.
+
+## Deepened with solutions (2026-12-11)
+
+Maths concept sheets (`jeeguru/maths_concept_sheets.json`, 29 chapters keyed by
+PYQ-bank chapter) are built PYQ-first from all 4,123 JEE Main Maths questions
+2020-2026 **with solutions**: per chapter, topic counts, MCQ/integer split,
+solution coverage (4,118/4,123 non-empty; 5 empty named in each sheet's
+pyqEvidence), keyword-detected solution moves and first moves are scripted
+(mine.py in the build folder) and stored in each sheet's `pyqEvidence` block,
+which concept_sheet.py passes through untouched. Legacy chapters Mathematical
+Reasoning (82, last asked 2023) and Height and Distance (22, last asked 2023)
+are folded into Sets and Relations and Properties of Triangle respectively,
+labelled legacy inside those sheets, so 29 sheets cover all 4,123. Each sheet:
+core ideas with marks, formulas with conditions in labels, 12 patterns
+(question shape + first move, new ones carrying counted evidence), remember
+traps, and an NCERT HOTS callout containing a worked micro-example (never a
+separate NCERT sheet). Item `page` stays null: Maths notes headings are noisy
+and Vector Algebra, Parabola, ITF, Hyperbola, Differentiation, Indefinite
+Integrals and Logarithm have no notes chapter in the index, so no page chip
+renders until verified pages exist; an integer page would also build a broken
+`maths:<chapter>` source URL in _shape_payload. To change a sheet: edit the
+authored additions, re-run build + validate (29 chapters, counts sum 4,123,
+marks are substrings, JSON valid), then land; do not hand-edit counts.

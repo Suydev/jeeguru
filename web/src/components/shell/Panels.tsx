@@ -3,6 +3,7 @@ import { useTheme } from 'next-themes'
 import {
   BarChart3,
   BookMarked,
+  Brain,
   Check,
   ChevronDown,
   History,
@@ -85,6 +86,11 @@ import {
   type PyqMeta,
 } from '@/lib/api'
 import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
+import {
+  listConceptMarks,
+  type ConceptMemoryMark,
+} from '@/lib/conceptMemoryStore'
+import { plainConceptText } from '@/components/concepts/ConceptMemoryToggle'
 import type { MoreLikeThisQueue, QueuedQuestion } from '@/lib/moreLikeThis'
 import {
   fetchPyqYears,
@@ -249,6 +255,8 @@ export function CommandPalette({
   onOpenPage,
   onOpenConceptSheetFor,
   onOpenChat,
+  onOpenConcepts,
+  onOpenConceptFromSaved,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -272,6 +280,9 @@ export function CommandPalette({
   onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
   /** Open one past chat (universal-search Chats results). */
   onOpenChat?: (id: string) => void
+  /** Open the saved Concepts page / jump to a marked concept. */
+  onOpenConcepts?: () => void
+  onOpenConceptFromSaved?: (mark: ConceptMemoryMark) => void
 }) {
   // Concept-note chapters matching the query (the sheet library index,
   // fetched once when the palette first opens).
@@ -328,6 +339,8 @@ export function CommandPalette({
           onOpenPage={onOpenPage}
           onOpenConceptSheetFor={onOpenConceptSheetFor}
           onOpenChat={onOpenChat}
+          onOpenConcepts={onOpenConcepts}
+          onOpenConceptFromSaved={onOpenConceptFromSaved}
         />
       </DialogContent>
     </Dialog>
@@ -360,6 +373,8 @@ function PaletteSearch({
   onOpenPage,
   onOpenConceptSheetFor,
   onOpenChat,
+  onOpenConcepts,
+  onOpenConceptFromSaved,
 }: {
   seed: string
   sheetIndex: ConceptSheetIndexRow[] | null
@@ -377,6 +392,8 @@ function PaletteSearch({
   onOpenPage?: (file: string, page: number, excerpt: string) => void
   onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
   onOpenChat?: (id: string) => void
+  onOpenConcepts?: () => void
+  onOpenConceptFromSaved?: (mark: ConceptMemoryMark) => void
 }) {
   const [query, setQuery] = useState('')
   const [searchError, setSearchError] = useState<string | null>(null)
@@ -448,6 +465,9 @@ function PaletteSearch({
       : []),
     { value: 'stats', label: 'Study stats', icon: <BarChart3 /> },
     { value: 'concept-sheet', label: 'Concept sheet', icon: <BookMarked /> },
+    ...(onOpenConcepts
+      ? [{ value: 'concepts', label: 'Concepts — remembered / not yet', icon: <Brain /> } as GlassSearchItem]
+      : []),
     { value: 'settings', label: 'Settings', icon: <Settings /> },
     ...(onOpenPyqPractice
       ? [{ value: 'pyq', label: 'PYQ Practice', icon: <BookOpenCheck /> } as GlassSearchItem]
@@ -486,6 +506,7 @@ function PaletteSearch({
       case 'notebook': if (onOpenNotebook) run(onOpenNotebook); break
       case 'stats': run(onOpenStats); break
       case 'concept-sheet': run(onOpenConceptSheet); break
+      case 'concepts': if (onOpenConcepts) run(onOpenConcepts); break
       case 'settings': run(onOpenSettings); break
       case 'pyq': if (onOpenPyqPractice) run(onOpenPyqPractice); break
       case 'theme':
@@ -543,6 +564,29 @@ function PaletteSearch({
             label: row.title || row.chapter,
             description: `${row.subject} · ${row.chapter} · ${row.counts.formulas} formulas`,
             icon: <BookMarked />,
+          }))
+      },
+    },
+    {
+      value: 'concepts',
+      label: 'Concepts',
+      icon: <Brain />,
+      search: async (q) => {
+        const query = effective(q)
+        if (query.length < 2 || !onOpenConceptFromSaved) return []
+        const lq = query.toLowerCase()
+        return listConceptMarks()
+          .filter((m) =>
+            `${m.subject} ${m.chapter} ${m.topic ?? ''} ${m.text} ${m.status === 'remembered' ? 'remembered' : 'not yet'}`
+              .toLowerCase()
+              .includes(lq),
+          )
+          .slice(0, 4)
+          .map((m) => ({
+            value: m.id,
+            label: plainConceptText(m.text).slice(0, 90),
+            description: `${m.subject} · ${m.chapter}${m.topic ? ` · ${m.topic}` : ''} · ${m.status === 'remembered' ? 'Remembered' : 'Not yet'}`,
+            icon: <Brain />,
           }))
       },
     },
@@ -707,6 +751,9 @@ function PaletteSearch({
           } else if (layer.value === 'figures') openFigure(item.value)
           else if (layer.value === 'sheets') {
             run(() => onOpenConceptSheetFor?.({ file: item.value }))
+          } else if (layer.value === 'concepts') {
+            const mark = listConceptMarks().find((m) => m.id === item.value)
+            if (mark) run(() => onOpenConceptFromSaved?.(mark))
           }
         }}
         empty={emptyMessage}

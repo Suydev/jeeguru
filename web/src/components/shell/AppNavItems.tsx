@@ -4,6 +4,7 @@ import {
   BookCopy,
   BookMarked,
   BookOpenCheck,
+  Brain,
   CalendarDays,
   History,
   Layers,
@@ -47,6 +48,9 @@ export interface AppNavProps {
   onOpenPyqPractice: () => void
   onOpenDailyChallenge: () => void
   onOpenConceptSheet: () => void
+  /** Saved Concepts page (Library): marked Remembered / Not yet. */
+  onOpenConcepts?: () => void
+  conceptsNotYet?: number
   onOpenMissedConcepts: () => void
   missedCount?: number
   onOpenDeck: () => void
@@ -78,6 +82,7 @@ export type AppNavKey =
   | 'pyq'
   | 'daily'
   | 'concepts'
+  | 'saved-concepts'
   | 'missed'
   | 'deck'
   | 'notebook'
@@ -188,6 +193,8 @@ export function AppNavItems({
   onOpenPyqPractice,
   onOpenDailyChallenge,
   onOpenConceptSheet,
+  onOpenConcepts,
+  conceptsNotYet,
   onOpenMissedConcepts,
   missedCount,
   onOpenDeck,
@@ -226,6 +233,17 @@ export function AppNavItems({
     { key: 'pyq', label: 'PYQ Practice', icon: BookOpenCheck, action: onOpenPyqPractice },
     { key: 'daily', label: 'Daily Challenge', icon: CalendarDays, action: onOpenDailyChallenge },
     { key: 'concepts', label: 'Concept Sheets', icon: BookMarked, action: onOpenConceptSheet, newTag: true },
+    ...(onOpenConcepts
+      ? [{
+          key: 'saved-concepts' as const,
+          label: 'Concepts',
+          icon: Brain,
+          action: onOpenConcepts,
+          newTag: true,
+          badge: conceptsNotYet || undefined,
+          badgeLabel: conceptsNotYet ? `${conceptsNotYet} concepts not yet remembered` : undefined,
+        }]
+      : []),
     {
       key: 'missed',
       label: 'Missed Concepts',
@@ -271,7 +289,7 @@ export function AppNavItems({
   const menuGroups: { label: string; rows: NavRow[] }[] = [
     { label: 'Study', rows: ['scroll', 'daily', 'missed', 'deck'] },
     { label: 'Create', rows: ['studio'] },
-    { label: 'Library', rows: ['concepts', 'notebook', 'past', 'stats'] },
+    { label: 'Library', rows: ['concepts', 'saved-concepts', 'notebook', 'past', 'stats'] },
   ].map((sec) => ({
     label: sec.label,
     rows: sec.rows.map((k) => byKey(k as AppNavKey)).filter((r): r is NavRow => !!r),

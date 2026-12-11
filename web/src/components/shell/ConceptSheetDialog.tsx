@@ -27,6 +27,16 @@ import {
   type SavedConceptSheet,
 } from '@/lib/conceptSheetStore'
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
+import {
+  conceptAnchorId,
+  conceptMemoryId,
+  conceptProgress,
+  pullConceptMemory,
+  setConceptMark,
+  useConceptMarks,
+  type ConceptMemoryStatus,
+} from '@/lib/conceptMemoryStore'
+import { ConceptMemoryToggle } from '@/components/concepts/ConceptMemoryToggle'
 import { DiagramFigure } from './DiagramFigure'
 
 /**
@@ -196,10 +206,6 @@ function conceptSheetPlainText(sheet: ConceptSheet): string {
     lines.push('', 'Remember:')
     for (const r of sheet.remember) lines.push(`- ${r}`)
   }
-  if (sheet.bonus?.length) {
-    lines.push('', 'Bonus concepts:')
-    for (const b of sheet.bonus) lines.push(`- ${b}`)
-  }
   return lines.join('\n')
 }
 
@@ -221,13 +227,65 @@ export function NoteCard({
   onOpenPage,
   links,
   onOpenPyq,
+  memoryFile,
+  focusConceptId,
 }: {
   sheet: ConceptSheet
   onOpenPage?: (file: string, page: number) => void
   links?: NoteLinks | null
   /** Topic sheets only: practise the linked PYQs, opened at the tap. */
   onOpenPyq?: (qids: string[], startIndex: number, title: string) => void
+  /** Notes file this sheet came from — enables the Remembered / Not yet
+   *  mark under each core concept (absent in previews/fixtures). */
+  memoryFile?: string | null
+  /** A marked concept to land on (jump from the Concepts page). */
+  focusConceptId?: string | null
 }) {
+  const marks = useConceptMarks()
+  const markById = new Map(marks.map((m) => [m.id, m]))
+  const memoryTopic = sheet.isTopicSheet ? (sheet.topic ?? null) : null
+  const coreItems = sheet.core ?? []
+  const rememberedHere = memoryFile
+    ? coreItems.filter(
+        (c) =>
+          markById.get(conceptMemoryId(memoryFile, memoryTopic, c.text))
+            ?.status === 'remembered',
+      ).length
+    : 0
+  const markedHere = memoryFile
+    ? coreItems.filter((c) =>
+        markById.has(conceptMemoryId(memoryFile, memoryTopic, c.text)),
+      ).length
+    : 0
+  // Jump from the Concepts page: scroll the exact concept into view
+  // once the sheet has painted, and ring it briefly.
+  useEffect(() => {
+    if (!focusConceptId) return
+    const el = document.getElementById(conceptAnchorId(focusConceptId))
+    if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const t = window.setTimeout(() => {
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+    }, 60)
+    return () => window.clearTimeout(t)
+  }, [focusConceptId, sheet])
+  const changeMark = (
+    index: number,
+    text: string,
+    status: ConceptMemoryStatus | null,
+  ) => {
+    if (!memoryFile) return
+    setConceptMark({
+      id: conceptMemoryId(memoryFile, memoryTopic, text),
+      file: memoryFile,
+      subject: sheet.subject ?? 'Notes',
+      chapter: sheet.chapter,
+      topic: memoryTopic,
+      index,
+      text,
+      status,
+    })
+  }
   const pageSource = new Map(sheet.sources.map((s) => [s.page, s]))
   // Every figure attached to this sheet's core points, in reading
   // order — the gallery the shared viewer swipes through.
@@ -246,21 +304,18 @@ export function NoteCard({
   const hasFormulas = sheet.formulas.length > 0
   const hasPatterns = (sheet.patterns ?? []).length > 0
   const hasRemember = (sheet.remember ?? []).length > 0
-  const hasBonus = (sheet.bonus ?? []).length > 0
   const hasPyqs = sheet.pyqs !== undefined
   let sec = 0
   const nConcept = ++sec
   const nFormulas = hasFormulas ? ++sec : 0
   const nPatterns = hasPatterns ? ++sec : 0
   const nRemember = hasRemember ? ++sec : 0
-  const nBonus = hasBonus ? ++sec : 0
   const nPyqs = hasPyqs ? ++sec : 0
   const jumpTargets = [
     { id: 'cs-sec-concept', label: 'Concept' },
     ...(hasFormulas ? [{ id: 'cs-sec-formulas', label: 'Formulas' }] : []),
     ...(hasPatterns ? [{ id: 'cs-sec-patterns', label: 'Patterns' }] : []),
     ...(hasRemember ? [{ id: 'cs-sec-remember', label: 'Remember' }] : []),
-    ...(hasBonus ? [{ id: 'cs-sec-bonus', label: 'Bonus' }] : []),
     ...(hasPyqs && (sheet.pyqs ?? []).length > 0 ? [{ id: 'cs-sec-pyqs', label: 'PYQs' }] : []),
   ]
   const jumpTo = (id: string) => {
@@ -321,6 +376,34 @@ export function NoteCard({
         </div>
       </nav>
 
+      {memoryFile && coreItems.length > 0 && (
+        <div className="mt-4 rounded-xl border border-border bg-raised/60 px-4 py-3">
+          <p className="text-ui text-foreground">
+            <strong className="font-semibold">
+              {rememberedHere} of {coreItems.length} remembered
+            </strong>
+            <span className="text-ink-2">
+              {markedHere === 0
+                ? ' — mark each concept below as you read. Your marks collect in Library → Concepts.'
+                : ` · ${markedHere - rememberedHere} not yet · ${coreItems.length - markedHere} unmarked`}
+            </span>
+          </p>
+          <div
+            className="mt-2 h-2 overflow-hidden rounded-full bg-panel"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={coreItems.length}
+            aria-valuenow={rememberedHere}
+            aria-label={`${rememberedHere} of ${coreItems.length} concepts in this sheet remembered`}
+          >
+            <div
+              className="h-full rounded-full bg-highlight transition-[width] duration-300 motion-reduce:transition-none"
+              style={{ width: `${(rememberedHere / coreItems.length) * 100}%` }}
+            />
+          </div>
+        </div>
+      )}
+
       <section id="cs-sec-concept" className="mt-5 scroll-mt-24">
         <HandHeading n={nConcept}>The Concept</HandHeading>
         <div className="mt-2 font-serif text-[17px] leading-relaxed text-foreground/95">
@@ -342,8 +425,23 @@ export function NoteCard({
             </aside>
           )}
           <div className="space-y-3">
-            {(sheet.core ?? []).map((c, i) => (
-              <div key={i}>
+            {(sheet.core ?? []).map((c, i) => {
+              const markId = memoryFile
+                ? conceptMemoryId(memoryFile, memoryTopic, c.text)
+                : null
+              const status = markId
+                ? (markById.get(markId)?.status ?? null)
+                : null
+              return (
+              <div
+                key={i}
+                id={markId ? conceptAnchorId(markId) : undefined}
+                className={`scroll-mt-28 rounded-xl ${
+                  markId && markId === focusConceptId
+                    ? 'ring-2 ring-highlight ring-offset-2 ring-offset-panel'
+                    : ''
+                }`}
+              >
                 <p>
                   <RichText text={c.text} marks={c.marks} />
                   {c.page != null && pageSource.get(c.page) && (
@@ -364,6 +462,18 @@ export function NoteCard({
                     className="mt-3 max-w-sm font-sans"
                   />
                 ))}
+                {memoryFile && (
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans">
+                    <span className="text-meta font-medium text-ink-2">
+                      Do you remember this?
+                    </span>
+                    <ConceptMemoryToggle
+                      status={status}
+                      label={`${sheet.chapter} concept ${i + 1}`}
+                      onChange={(next) => changeMark(i, c.text, next)}
+                    />
+                  </div>
+                )}
                 {i === 0 && sheet.callout && (
                   <aside className="mt-3 rounded-xl border border-border-strong bg-raised p-3.5 sm:hidden">
                     <p
@@ -382,7 +492,8 @@ export function NoteCard({
                   </aside>
                 )}
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -485,24 +596,6 @@ export function NoteCard({
                   <Check className="mt-1 size-4 shrink-0 text-highlight" />
                   <span>
                     <RichText text={r} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {hasBonus && (
-        <section id="cs-sec-bonus" className="mt-7 scroll-mt-24">
-          <HandHeading n={nBonus}>Bonus Concepts</HandHeading>
-          <div className="mt-2.5 rounded-xl border border-border-strong bg-raised/60 p-4">
-            <ul className="space-y-2 font-serif text-[15.5px] leading-snug text-foreground/95">
-              {(sheet.bonus ?? []).map((b, i) => (
-                <li key={i} className="flex gap-2.5">
-                  <Check className="mt-1 size-4 shrink-0 text-highlight" />
-                  <span>
-                    <RichText text={b} />
                   </span>
                 </li>
               ))}
@@ -621,10 +714,13 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
 function ChapterTopics({
   sheet,
   onOpenTopic,
+  memoryFile,
 }: {
   sheet: ConceptSheet
   onOpenTopic: (name: string) => void
+  memoryFile?: string | null
 }) {
+  useConceptMarks() // re-render progress when a mark changes
   const crumb = [sheet.subject, sheet.topic].filter(Boolean).join(' · ')
   return (
     <article
@@ -668,6 +764,13 @@ function ChapterTopics({
                   {t.counts.formulas} formulas · {t.counts.patterns} patterns ·{' '}
                   {t.counts.remember} traps
                   {t.pyqCount > 0 ? ` · ${t.pyqCount} PYQs` : ''}
+                  {memoryFile &&
+                    (() => {
+                      const prog = conceptProgress(memoryFile, t.name)
+                      return prog.marked > 0
+                        ? ` · ${prog.remembered} of ${t.counts.core} concepts remembered`
+                        : ''
+                    })()}
                 </span>
               </span>
               <ChevronRight className="mt-1 size-4 shrink-0 text-ink-3" />
@@ -690,6 +793,10 @@ function ChapterTopics({
 export interface ConceptSheetTarget {
   /** Open this notes file's sheet directly (command palette). */
   file?: string
+  /** Inside a topic-split chapter, open this topic's sheet. */
+  topic?: string
+  /** Land on this marked concept (jump from the Concepts page). */
+  conceptId?: string
   /** Show the notes mapped to this PYQ bank chapter (drill card, PYQ browse). */
   bankChapter?: string
   bankSubject?: string
@@ -750,6 +857,7 @@ export function ConceptSheetDialog({
   const [topicSheet, setTopicSheet] = useState<ConceptSheet | null>(null)
   const [topicBusy, setTopicBusy] = useState(false)
   const [savedList, setSavedList] = useState<SavedConceptSheet[]>([])
+  useConceptMarks() // library rows show chapter progress live
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const consumedTarget = useRef<ConceptSheetTarget | null>(null)
@@ -876,6 +984,7 @@ export function ConceptSheetDialog({
   useEffect(() => {
     if (!open) return
     setSavedList(listSavedConceptSheets())
+    void pullConceptMemory()
     let live = true
     void pullConceptSheets().then((changed) => {
       if (live && changed) setSavedList(listSavedConceptSheets())
@@ -940,13 +1049,14 @@ export function ConceptSheetDialog({
     setSheetFile(entryFile(entry))
   }
 
-  const openTopic = async (name: string) => {
-    if (!sheetFile) return
+  const openTopic = async (name: string, fileOverride?: string) => {
+    const file = fileOverride ?? sheetFile
+    if (!file) return
     const seq = ++topicSeq.current
     setError('')
     setTopicBusy(true)
     try {
-      const payload = await fetchConceptSheet(sheetFile, name)
+      const payload = await fetchConceptSheet(file, name)
       if (seq !== topicSeq.current) return
       if (payload.covered) setTopicSheet(payload)
       else setError(payload.gap || 'That topic sheet could not be opened.')
@@ -980,7 +1090,12 @@ export function ConceptSheetDialog({
     consumedTarget.current = target
     if (target.file) {
       const row = index.find((r) => r.file === target.file)
-      if (row) void openRow(row)
+      if (row) {
+        void (async () => {
+          await openRow(row)
+          if (target.topic) await openTopic(target.topic, row.file)
+        })()
+      }
       return
     }
     if (target.bankChapter) {
@@ -1273,6 +1388,8 @@ export function ConceptSheetDialog({
               <>
                 <NoteCard
                   sheet={topicSheet}
+                  memoryFile={sheetFile}
+                  focusConceptId={target?.conceptId ?? null}
                   onOpenPage={onOpenPage}
                   links={
                     currentRow
@@ -1314,10 +1431,16 @@ export function ConceptSheetDialog({
             {!topicSheet && sheet && sheet.covered && (
               <>
                 {topicSummaries.length > 0 ? (
-                  <ChapterTopics sheet={sheet} onOpenTopic={(name) => void openTopic(name)} />
+                  <ChapterTopics
+                    sheet={sheet}
+                    memoryFile={sheetFile}
+                    onOpenTopic={(name) => void openTopic(name)}
+                  />
                 ) : (sheet.core ?? []).length > 0 ? (
                   <NoteCard
                     sheet={sheet}
+                    memoryFile={sheetFile}
+                    focusConceptId={target?.conceptId ?? null}
                     onOpenPage={onOpenPage}
                     links={
                       currentRow
@@ -1535,6 +1658,13 @@ export function ConceptSheetDialog({
                                   }${row.counts.formulas} formulas · ${row.counts.patterns} patterns · ${row.counts.remember} traps`
                                 : 'Concept note not authored yet'}
                               {row.thin ? ' · mostly worked examples' : ''}
+                              {row.covered &&
+                                (() => {
+                                  const prog = conceptProgress(row.file)
+                                  return prog.marked > 0
+                                    ? ` · ${prog.remembered} of ${row.counts.core} concepts remembered`
+                                    : ''
+                                })()}
                             </span>
                           </span>
                           <span className="flex shrink-0 flex-col items-end gap-1">

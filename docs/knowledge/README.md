@@ -12,6 +12,8 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/big-files.md` — every big file/feature: what is
   written where, dependencies, how built, where to change.
 - `docs/knowledge/browser-search.md` — browser search + GuruRank.
+- `docs/knowledge/concept-memory.md` — Remembered / Not yet marks
+  per core concept + saved Concepts page (Library), store/sync map.
 - `docs/knowledge/cloudflare-data-host.md` — Cloudflare data hosting,
   shards, code map.
 - `docs/knowledge/drive-sync.md` — student Drive sync + export/import.
@@ -20,13 +22,9 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/google-signin.md` — Google sign-in wiring.
 - `docs/knowledge/one-harness.md` — ONE teacher agent, all tools,
   every surface; moving never kills it (`jeeguru/harness.py`).
-- `docs/knowledge/maths-concept-sheets.md` — Maths + Chemistry
-  sheets, per-chapter swarm PYQ-first (Main+Advanced 2019-2026,
-  solutions first), bonus concepts last, NCERT HOTS inside.
+- `docs/knowledge/maths-concept-sheets.md` — Maths sheets built
+  PYQ-first (2020-2026), NCERT HOTS inside, where/how to rebuild.
 - `docs/knowledge/max-github-min-vercel.md` — hosting split route table.
-- `docs/knowledge/nav-persistence.md` — back restores the exact
-  place (drill -> concept -> back = same drill), return stack
-  (`web/src/lib/navReturn.ts`).
 - `docs/knowledge/notes-ocr-index.md` — new-notes OCR (Tesseract),
   tagged index database, Concept Sheets + NCERT HOTS rule.
 - `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
@@ -38,7 +36,4 @@ paragraph here in the same change — never append a log. Run
   APIs/env, verify).
   Read before touching any dashboard/setting.
 - `docs/knowledge/studio-harness.md` — Guru Studio agent harness.
-- `docs/knowledge/swizzr-notes.md` — Swizzr study notes (own name,
-  patterns only): their revise-only language vs our concept-first
-  deep teaching; do NOT adapt revise patterns, concepts only.
 - `docs/knowledge/walk-player.md` — QIS walk player.

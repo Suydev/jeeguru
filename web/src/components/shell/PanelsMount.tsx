@@ -56,6 +56,11 @@ export interface PanelsMountProps {
   onPracticeChapter?: (bankChapter: string, bankSubject: string) => void
   /** Palette / PYQ browse asked for a chapter's concept notes. */
   onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
+  /** Palette: open the saved Concepts page / jump to a marked concept. */
+  onOpenConcepts?: () => void
+  onOpenConceptFromSaved?: (
+    mark: import('@/lib/conceptMemoryStore').ConceptMemoryMark,
+  ) => void
   settingsOpen: boolean
   onSettingsChange: (open: boolean) => void
   sourcesOpen: boolean
@@ -109,6 +114,8 @@ export default function PanelsMount(props: PanelsMountProps) {
         initialQuery={props.paletteQuery}
         onOpenPage={props.onOpenPageFromPalette}
         onOpenConceptSheetFor={props.onOpenConceptSheetFor}
+        onOpenConcepts={props.onOpenConcepts}
+        onOpenConceptFromSaved={props.onOpenConceptFromSaved}
         onOpenChat={props.onOpenChat}
       />
 
