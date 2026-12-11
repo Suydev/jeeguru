@@ -265,3 +265,27 @@ edit `physics_concept_sheets.json`, keep counts/shape, run
 `tests/check_concept_sheet_index.py`, land preview-first.
 Preview-first: no production deploy with this landing; public
 name https://jeeguru.dpdns.org.
+
+## Dummy loop 3 (2026-12-11): 30 PYQs per chapter
+
+Method: 3 sampled chapters x 30 PYQs (10 tough / 10 medium / 10
+low), pool = JEE Advanced all papers + JEE Main 2025-26 only.
+Dummy solved in detail from Concept Sheets only (no internet, no
+training knowledge), answers before keys; coordinator reviewed
+with internal knowledge and separated bank defects from sheet
+gaps. Scores: Maths Definite Integration 29/30 printed key
+(30/30 defensible, one key wrong), Chemistry Ionic Equilibrium
+28/30 stored key (29/30 fair, one multi-correct stored as one
+option; one figure-data miss), Physics Fixed Axis Rotation
+22/30 with 7 STUCK-MISSING (tough band). Additions landed from
+the stuck set: Physics Rigid Body Dynamics + old Fixed Axis
+sheet bonus — angular momentum $L=I\omega$, $\tau=dL/dt$,
+conservation $I_1\omega_1=I_2\omega_2$ with KE not conserved,
+radius of gyration $I=Mk^2$ with standard-$I$ table, rotating
+fluid $dp/dr=\rho\omega^2r$; Chemistry Ionic Equilibrium bonus
+— very weak acid $[H^+]^2=K_aC+K_w$, weak/weak salt $K_a$ vs
+$K_b$ comparison, half-neutralisation $pH=pK_a$ / $pOH=pK_b$
+figure reading. Maths needed no new concept, prerequisite
+cross-links only. Preview-first, no production deploy with this
+landing; fresh dummy retest on the updated sheets follows the
+landing. Public name https://jeeguru.dpdns.org.

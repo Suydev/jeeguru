@@ -1932,7 +1932,10 @@
   ],
   "thin": false,
   "bonus": [
-   "Solid cylinder moment of inertia: own axis 1/2 mR^2; transverse through centre mL^2/12+mR^2/4 (then parallel-axis shifts)."
+   "Solid cylinder moment of inertia: own axis 1/2 mR^2; transverse through centre mL^2/12+mR^2/4 (then parallel-axis shifts).",
+   "Dummy-loop-3 addition: Angular momentum (fixed axis) $L=I\\omega$, torque $\\tau=dL/dt$; if external torque is zero, $L$ is conserved: $I_1\\omega_1=I_2\\omega_2$. Person pulling masses in or a disc dropped on a disc: use $L$ conservation, kinetic energy is NOT conserved.",
+   "Dummy-loop-3 addition: Radius of gyration $k$: $I=Mk^2$, $k=\\sqrt{I/M}$; compare bodies about the same axis by $k$. Standard $I$: ring $MR^2$, disc $\\tfrac12MR^2$, solid sphere $\\tfrac25MR^2$, hollow sphere $\\tfrac23MR^2$, rod about centre $\\tfrac1{12}ML^2$, rod about end $\\tfrac13ML^2$; diameter axes via the perpendicular-axis theorem, shifted axes via parallel-axis theorem.",
+   "Dummy-loop-3 addition: Rotating fluid pressure rises outward: $dp/dr=\\rho\\omega^2 r$; integrate from centre to rim for the pressure rise, $\\Delta p=\\tfrac12\\rho\\omega^2R^2$."
   ]
  },
  "2 DIFFERENTIATION NOTES T25J1-min.pdf": {
@@ -22776,7 +22779,10 @@
    "Conductometric HCl+CH3COOH vs NaOH: HCl neutralised first (strong), then acetic acid; permanganate titration not in HCl because Cl- is oxidised to Cl2, use H2SO4.",
    "Chromate-dichromate: Cr2O7^2- favoured in acid, CrO4^2- in base, equilibrium shifts right in basic medium; blood buffer H2CO3/HCO3- pH 7.35-7.45.",
    "Soft-drink CO2 pH: Henry-type proportion gives dissolved CO2/H2CO3 concentration, then weak-acid sqrt(Ka1 C) with Ka1 only; Ca(OH)2 pH numerics count 2 OH- per formula and Ksp=4s^3 caps dissolved amount.",
-   "Ksp order recall from salt analysis: HgS < PbS < AgBr < Ca(OH)2; AgNO3+KI leaves both Ag+ and I- very small (AgI precipitates), K+/NO3- remain."
+   "Ksp order recall from salt analysis: HgS < PbS < AgBr < Ca(OH)2; AgNO3+KI leaves both Ag+ and I- very small (AgI precipitates), K+/NO3- remain.",
+   "Dummy-loop-3 addition: Very weak acid with water not negligible: $[H^+]^2=K_aC+K_w$ (use when $K_aC$ is comparable to $K_w$).",
+   "Dummy-loop-3 addition: Weak-acid/weak-base salt: acidic if $K_a>K_b$, basic if $K_b>K_a$, neutral if equal — compare the given values, do not guess.",
+   "Dummy-loop-3 addition: Titration graph reading: at half-neutralisation $pH=pK_a$ (weak acid) or $pOH=pK_b$ (weak base); read the figure values first, then apply."
   ],
   "pyqEvidence": {
    "advanced": 7,
