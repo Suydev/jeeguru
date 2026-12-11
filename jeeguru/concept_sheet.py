@@ -84,9 +84,10 @@ def _load_maths() -> dict[str, dict[str, Any]]:
     alone sit below PYQ level, so each sheet is weighted by every JEE
     Main Maths question 2020-2026 in that chapter, with the notes
     headings as coverage check and an NCERT HOTS callout inside the
-    sheet (never a separate NCERT sheet). No page is invented: items
-    carry page None until the new Maths notes are indexed with
-    verified pages, so no page chip renders for them yet."""
+    sheet (never a separate NCERT sheet). Bonus concepts felt via
+    PYQs sit last in each sheet. Page chips are real: an item carries
+    a page only on a strong match against the finished Maths OCR
+    index (notesSlug + page); unmatched items stay page None."""
     global _MATHS
     if _MATHS is None:
         path = Path(__file__).with_name("maths_concept_sheets.json")
@@ -314,18 +315,28 @@ def _shape_payload(entry: dict[str, Any], file: str, *, chapter: str,
     """The NoteCard payload for one authored entry (a whole chapter's
     note, or one topic's sheet) — identical shaping for both, so a topic
     sheet renders exactly like the chapter sheets students know."""
-    cited: list[int] = []
+    # A cited page is (notes slug, page): Maths sheets span several
+    # notes chapters, so page alone would collide. Maths notes PDFs
+    # are not published yet, so their source url stays empty and the
+    # chip renders as a real-page label, never a broken link.
+    cited: list[tuple[str, int]] = []
     for group in (entry.get("core", []), entry.get("formulas", []), entry.get("patterns", [])):
         for item in group:
             page = item.get("page")
-            if isinstance(page, int) and page not in cited:
-                cited.append(page)
+            key = (str(item.get("notesSlug") or file), page)
+            if isinstance(page, int) and key not in cited:
+                cited.append(key)
     cited.sort()
-    sources = [{"n": i + 1, "file": file, "page": p,
-                "url": f"/pdfpage/{quote(file, safe='')}/{p}.png"}
-               for i, p in enumerate(cited)]
-    source_n = {p: i + 1 for i, p in enumerate(cited)}
-    formulas = [{"tex": f["tex"], "label": f.get("label", ""), "source": source_n.get(f.get("page"), 1)}
+    sources = [{"n": i + 1, "file": f, "page": p,
+                "url": ("" if f != file or file.startswith("maths:")
+                        else f"/pdfpage/{quote(file, safe='')}/{p}.png")}
+               for i, (f, p) in enumerate(cited)]
+    source_n = {key: i + 1 for i, key in enumerate(cited)}
+
+    def _src(item: dict[str, Any]) -> int:
+        return source_n.get((str(item.get("notesSlug") or file),
+                             item.get("page")), 1)
+    formulas = [{"tex": f["tex"], "label": f.get("label", ""), "source": _src(f)}
                 for f in entry.get("formulas", [])]
     symbols: dict[str, str] = {}
     for f in entry.get("formulas", []):
@@ -333,18 +344,20 @@ def _shape_payload(entry: dict[str, Any], file: str, *, chapter: str,
             symbols.setdefault(k, v)
     core = []
     for c in entry.get("core", []):
-        shaped = {"text": c["text"], "marks": c.get("marks", []), "page": c.get("page")}
+        shaped = {"text": c["text"], "marks": c.get("marks", []), "page": c.get("page"),
+                  "notesSlug": c.get("notesSlug")}
         figs = _core_figures(c, file, topic or title or chapter)
         if figs:
             shaped["figures"] = figs
         core.append(shaped)
-    concepts = [{"text": c["text"], "source": source_n.get(c.get("page"), 1)} for c in entry.get("core", [])]
+    concepts = [{"text": c["text"], "source": _src(c)} for c in entry.get("core", [])]
     return {"chapter": chapter, "covered": True, "given": given, "find": find,
             "sources": sources, "formulas": formulas,
             "symbols": [{"symbol": k, "meaning": v} for k, v in symbols.items()],
             "concepts": concepts, "core": core,
             "callout": entry.get("callout"),
-            "patterns": [{"pattern": p["pattern"], "move": p["move"], "page": p.get("page")}
+            "patterns": [{"pattern": p["pattern"], "move": p["move"], "page": p.get("page"),
+                          "notesSlug": p.get("notesSlug")}
                          for p in entry.get("patterns", [])],
             "remember": list(entry.get("remember", [])),
             "bonus": list(entry.get("bonus", [])),
@@ -397,9 +410,9 @@ def build(chapter: str, topic: str | None = None) -> dict:
             find=note.get("title", ""),
             subject="Mathematics", topic=note.get("topic", ""),
             title=note.get("title", ""), thin=False,
-            gap=("Built from every JEE Main and Advanced Maths question in this chapter "
-                 "(2019-2026, with solutions) plus the notes headings; page chips arrive "
-                 "when the new Maths notes finish indexing."))
+            gap=("Built PYQ-first from this chapter's JEE Main and Advanced questions "
+                 "with solutions, then the finished Maths notes index; a page chip "
+                 "appears only where the concept matched a real notes page."))
         payload["pyqEvidence"] = note.get("pyqEvidence")
         return payload
     row = _find_row(chapter)

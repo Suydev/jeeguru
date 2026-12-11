@@ -158,14 +158,14 @@ function PageChip({
 }) {
   const cls =
     'ml-1.5 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-full border border-citation/40 px-1.5 py-px align-middle text-[11px] font-sans text-citation'
-  if (onOpenPage) {
+  const safe = safeExternalUrl(url)
+  if (onOpenPage && safe) {
     return (
       <button type="button" className={cls} onClick={() => onOpenPage(file, page)}>
         p.{page}
       </button>
     )
   }
-  const safe = safeExternalUrl(url)
   if (!safe) return <span className={cls}>p.{page}</span>
   return (
     <a href={safe} target="_blank" rel="noreferrer" className={cls}>
@@ -352,7 +352,9 @@ export function NoteCard({
       status,
     })
   }
-  const pageSource = new Map(sheet.sources.map((s) => [s.page, s]))
+  const pageSource = new Map(sheet.sources.map((s) => [`${s.file}:${s.page}`, s]))
+  const srcFor = (slug: string | null | undefined, page: number | null | undefined) =>
+    page == null ? undefined : pageSource.get(`${slug ?? ''}:${page}`) ?? [...pageSource.values()].find((s) => s.page === page)
   // Every figure attached to this sheet's core points, in reading
   // order — the gallery the shared viewer swipes through.
   const sheetFigures = (sheet.core ?? []).flatMap((c) => c.figures ?? [])
@@ -515,11 +517,11 @@ export function NoteCard({
               >
                 <p>
                   <RichText text={c.text} marks={c.marks} />
-                  {c.page != null && pageSource.get(c.page) && (
+                  {c.page != null && srcFor(c.notesSlug, c.page) && (
                     <PageChip
-                      file={pageSource.get(c.page)!.file}
+                      file={srcFor(c.notesSlug, c.page)!.file}
                       page={c.page}
-                      url={pageSource.get(c.page)!.url}
+                      url={srcFor(c.notesSlug, c.page)!.url}
                       onOpenPage={onOpenPage}
                     />
                   )}
@@ -621,11 +623,11 @@ export function NoteCard({
                     </td>
                     <td className="px-3.5 py-2.5 align-top text-foreground/95 [overflow-wrap:anywhere] max-sm:block">
                       <RichText text={p.move} />
-                      {p.page != null && pageSource.get(p.page) && (
+                      {p.page != null && srcFor(p.notesSlug, p.page) && (
                         <PageChip
-                          file={pageSource.get(p.page)!.file}
+                          file={srcFor(p.notesSlug, p.page)!.file}
                           page={p.page}
-                          url={pageSource.get(p.page)!.url}
+                          url={srcFor(p.notesSlug, p.page)!.url}
                           onOpenPage={onOpenPage}
                         />
                       )}

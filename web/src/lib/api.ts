@@ -700,11 +700,12 @@ export interface ConceptSheet {
     text: string
     marks: string[]
     page: number | null
+    notesSlug?: string | null
     /** Notes figures verified onto this core point (absent when none). */
     figures?: { src: string; alt: string; title?: string; page: number | null }[]
   }[]
   callout?: { title: string; lines: string[] } | null
-  patterns?: { pattern: string; move: string; page: number | null }[]
+  patterns?: { pattern: string; move: string; page: number | null; notesSlug?: string | null }[]
   remember?: string[]
   bonus?: string[]
   thin?: boolean

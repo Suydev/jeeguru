@@ -73,3 +73,37 @@ renders until verified pages exist; an integer page would also build a broken
 `maths:<chapter>` source URL in _shape_payload. To change a sheet: edit the
 authored additions, re-run build + validate (29 chapters, counts sum 4,123,
 marks are substrings, JSON valid), then land; do not hand-edit counts.
+
+## Best Maths notes pass (2026-12-11 12:25 IST, Suyash)
+
+Special pattern restated and applied: read the chapter's PYQs
+(Advanced + Main 2019–2026, with solutions) chapterwise first, then
+the finished Maths OCR index notes (41/41 chapters, 2,286 pages;
+headings/boxes/questions/figures tagged chapter/page/topic);
+combined sheet, most relevancy earns its place, bonus concepts felt
+through PYQs last in the same chapter, NCERT HOTS inside only (no
+separate sheet), traps + patterns (cue → first move) + formulas with
+conditions in labels. Maths `bonus` (4–5 per chapter, writer agents
+per chapter group) now fills the Bonus section that already renders
+last; core text is unchanged, so Remembered / Not yet marks (keyed by
+concept text under `maths:<chapter>`) keep mapping exactly.
+
+Page chips are real, never invented: each core/formula/pattern item
+was matched against its mapped notes chapters in the finished index
+(`notesSlugs` per sheet; Vector/Parabola/ITF/Hyperbola/
+Differentiation/Indefinite/Logarithm now mapped too) and carries
+`page` + `notesSlug` only on a strong distinctive-word match with a
+clear margin; unmatched items stay `page: null`. `_shape_payload`
+keys sources by (notesSlug, page) so pages from different notes
+chapters never collide. Maths notes PDFs are not published in
+`notes/` yet, so a Maths chip is a real-page label (empty source url,
+label-only chip in `ConceptSheetDialog.tsx`), never a broken
+`/pdfpage/maths:...` link; publishing the Maths PDFs and filling the
+url is the next layer. Floating-LaTeX rule stands: sheet maths sits
+upright on the text line. Caption/voice: caption = spoken words
+exactly (agent-notes.md); Maths symbols spoken by meaning first time
+(vector, delta = change, squared), never read as raw TeX. Swizzr
+notes ruling stands: concept-first deep, revise patterns not adapted
+beyond small touches. To rebuild: re-run the page matcher after each
+index rebuild, keep bonus last, validate counts/marks/pages before
+landing; do not hand-edit counts.
