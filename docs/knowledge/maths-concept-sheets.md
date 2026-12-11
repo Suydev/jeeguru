@@ -107,3 +107,30 @@ notes ruling stands: concept-first deep, revise patterns not adapted
 beyond small touches. To rebuild: re-run the page matcher after each
 index rebuild, keep bonus last, validate counts/marks/pages before
 landing; do not hand-edit counts.
+
+## Per-chapter proper redo (2026-12-11 12:33 IST, Suyash)
+
+Suyash called the fast pass suspect and ordered it done properly:
+each chapter a different worker, analysing ALL of that chapter's
+PYQs with solutions plus its notes, then writing the sheet — repeated
+chapter by chapter, no reuse shortcut. Done that way: 29 workers, one
+per chapter, each given a pack with every PYQ of its chapter
+(Main + Advanced 2019–2026, stem + solution; 4,847 in packs) and its
+notes-index units with real pages. Each worker script-counted all its
+rows (topics/years/types/moves), read 30–70 full questions with
+solutions spread across topics/years (small chapters read all), read
+its notes units, and wrote the sheet fresh: core 13–14, formulas
+15–16 with conditions, patterns 12 with evidence counts, remember 12,
+NCERT HOTS inside only, bonus 5 last. Totals: core 385, formulas 439,
+patterns 348, remember 348, bonus 145; page chips 636/824 items
+(strong notes-heading match only, else null, never invented).
+Per-chapter audit notes (evidence, moves, read counts, gaps) live with
+the build packs. Honest gaps named in sheets: 24 bank rows under
+alternate chapter names (Application of Integration 12, Trigonometric
+Functions & Equations 9, Mathematical Induction and Binomial Theorem
+3) sit outside the 29 packs; some notes chapters start mid-book in
+the index (Functions p.52+, Complex p.71+) so early-theory items carry
+page null; a few bank solutions are empty or wrong and were flagged,
+not used. Core text is newly written, so Remembered / Not yet marks
+keyed by old concept text may reset for Maths. Preview-first: Obscura
++ preview deploy + dummy-account test before production.
