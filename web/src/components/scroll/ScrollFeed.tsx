@@ -22,6 +22,8 @@ import { ListenButton } from '@/components/voice/ListenButton'
 import { cn } from '@/lib/utils'
 import {
   buildScrollFeed,
+  loadReelCards,
+  SEED_CARDS,
   loadReelSignals,
   loadScrollProgress,
   recordCardSeen,
@@ -385,7 +387,8 @@ function EndCard({ count, streakDays, onAgain, onClose }: { count: number; strea
 export function ScrollFeed({ open, onClose }: { open: boolean; onClose: () => void }) {
   const reduced = Boolean(useReducedMotion())
   const [feedSeed, setFeedSeed] = useState(0)
-  const allCards = useMemo(() => buildScrollFeed(), [feedSeed])
+  const [sourceCards, setSourceCards] = useState<ScrollCard[]>(SEED_CARDS)
+  const allCards = useMemo(() => buildScrollFeed(sourceCards), [feedSeed, sourceCards])
   const [filter, setFilter] = useState<SubjectFilter>('All')
   const [activeIndex, setActiveIndex] = useState(0)
   const [progress, setProgress] = useState(safeProgress)
@@ -409,6 +412,15 @@ export function ScrollFeed({ open, onClose }: { open: boolean; onClose: () => vo
     },
     [cards.length, reduced],
   )
+
+  useEffect(() => {
+    if (!open) return
+    // Cloudflare shelf copy wins; baked cards show instantly meanwhile
+    // and stay if the shelf is unreachable (offline-safe).
+    let live = true
+    loadReelCards().then((cards) => { if (live) setSourceCards(cards) }).catch(() => {})
+    return () => { live = false }
+  }, [open])
 
   useEffect(() => {
     if (!open) return

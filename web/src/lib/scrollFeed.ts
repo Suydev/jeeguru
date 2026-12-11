@@ -1,3 +1,5 @@
+import { dataUrls } from './dataHost'
+
 export type ScrollSubject = 'Physics' | 'Chemistry' | 'Maths'
 export type ScrollCardKind = 'hook' | 'trap' | 'formula' | 'gossip' | 'challenge' | 'cliffhanger'
 
@@ -537,6 +539,75 @@ export const SEED_CARDS: ScrollCard[] = [
   card({ id: 'life-syllabus-panic', kind: 'trap', subject: 'Physics', chapter: 'Ray Optics', topic: 'Syllabus Panic', title: 'Deleted Topic, Still Asked?', juicy: 'A video said topics are deleted. Then an old PYQ on the same topic smiled at you.', body: 'Deleted from syllabus is not deleted from old papers.\nCheck the current syllabus list before dropping a topic.\nIf it is out, skip it calmly and spend the hour on a live chapter.', reveal: 'Panic is not a syllabus. The official list is.' }),
 
 ]
+
+// --- Cloudflare-editable cards (2026-12-12, Suyash's order) ----------
+// Cards live as plain JSON on the Cloudflare data shelf
+// (browser-data/reels/cards.json on master -> cloudflare-sync ->
+// jeeguru-data.pages.dev/reels/cards.json) so a reel can be edited
+// or added by pushing that one file - no app deploy. The baked
+// SEED_CARDS below stay as the offline/failure fallback, and the
+// last good shelf copy is cached on device. A shelf file that is
+// broken, tiny or malformed never replaces the fallback.
+export const REELS_CARDS_PATH = 'reels/cards.json'
+const REELS_CACHE_KEY = 'jeeguru:scroll-reels-cards:v1'
+const KINDS = new Set(['hook','trap','formula','gossip','challenge','cliffhanger'])
+const SUBJECTS = new Set(['Physics','Chemistry','Maths'])
+const DIAGRAMS = new Set(['friction','rolling','lens','equilibrium','parabola','vector','cell'])
+const str = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0
+
+export function parseReelCards(raw: unknown): ScrollCard[] | null {
+  const list = Array.isArray(raw) ? raw
+    : (raw as { cards?: unknown })?.cards
+  if (!Array.isArray(list)) return null
+  const seen = new Set<string>(); const out: ScrollCard[] = []
+  for (const item of list) {
+    const c = item as Partial<ScrollCard>
+    if (!str(c.id) || seen.has(c.id) || !KINDS.has(c.kind ?? '') ||
+        !SUBJECTS.has(c.subject ?? '') || !str(c.chapter) || !str(c.topic) ||
+        !str(c.title) || !str(c.juicy) || !str(c.body)) continue
+    seen.add(c.id)
+    const poll = c.poll && str(c.poll.question) && Array.isArray(c.poll.options) &&
+      c.poll.options.length >= 2 && c.poll.options.every(str) &&
+      Number.isInteger(c.poll.answer) && c.poll.answer >= 0 &&
+      c.poll.answer < c.poll.options.length && str(c.poll.why)
+      ? c.poll : undefined
+    const mayReadReveal = c.kind === 'hook' || c.kind === 'formula' || c.kind === 'gossip'
+    out.push({
+      id: c.id, kind: c.kind as ScrollCardKind, subject: c.subject as ScrollSubject,
+      chapter: c.chapter, topic: c.topic, title: c.title, juicy: c.juicy, body: c.body,
+      formula: str(c.formula) ? c.formula : undefined,
+      reveal: str(c.reveal) ? c.reveal : undefined,
+      diagram: DIAGRAMS.has(c.diagram ?? '') ? c.diagram : undefined,
+      poll,
+      pyqWeight: typeof c.pyqWeight === 'number' && c.pyqWeight > 0
+        ? c.pyqWeight : CHAPTER_PYQ_WEIGHT[c.chapter] ?? 60,
+      voiceText: str(c.voiceText) ? c.voiceText
+        : [c.juicy, c.body, mayReadReveal ? c.reveal : undefined].filter(Boolean).join('\n'),
+    })
+  }
+  // Guard against an accidental near-empty publish wiping the feed.
+  return out.length >= 10 ? out : null
+}
+
+export async function loadReelCards(
+  fetchImpl: typeof fetch = fetch,
+): Promise<ScrollCard[]> {
+  for (const url of dataUrls(REELS_CARDS_PATH)) {
+    try {
+      const res = await fetchImpl(url, { cache: 'no-cache' })
+      if (!res.ok) continue
+      const cards = parseReelCards(await res.json())
+      if (!cards) continue
+      try { localStorage.setItem(REELS_CACHE_KEY, JSON.stringify(cards)) } catch { /* full */ }
+      return cards
+    } catch { /* offline: cache, then baked fallback */ }
+  }
+  try {
+    const cached = parseReelCards(JSON.parse(localStorage.getItem(REELS_CACHE_KEY) ?? 'null'))
+    if (cached) return cached
+  } catch { /* no cache */ }
+  return SEED_CARDS
+}
 
 const PROGRESS_KEY = 'jeeguru:scroll-progress:v1'
 const recallKind = (kind: ScrollCardKind) => kind === 'trap' || kind === 'challenge'
