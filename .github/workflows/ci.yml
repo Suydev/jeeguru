@@ -64,7 +64,15 @@ jobs:
         run: python tests/test_synthetic.py
 
       - name: Run Interactive Solution walk tests
-        run: python -m unittest tests.test_walk -v
+        # Surface failing test names as annotations so a red run is
+        # diagnosable from the API without downloading the full log.
+        run: |
+          python -m unittest tests.test_walk -v 2>&1 | tee /tmp/walk-tests.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E '^(FAIL|ERROR): |AssertionError|^[A-Za-z_.]*Error' /tmp/walk-tests.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$code"
 
       - name: Run advanced retrieval tests
         run: python -m unittest discover -s tests -p "test_advanced_retrieve.py" -v
