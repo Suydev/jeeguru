@@ -20,8 +20,9 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/google-signin.md` — Google sign-in wiring.
 - `docs/knowledge/one-harness.md` — ONE teacher agent, all tools,
   every surface; moving never kills it (`jeeguru/harness.py`).
-- `docs/knowledge/maths-concept-sheets.md` — Maths sheets built
-  PYQ-first (2020-2026), NCERT HOTS inside, where/how to rebuild.
+- `docs/knowledge/maths-concept-sheets.md` — Maths + Chemistry
+  sheets, per-chapter swarm PYQ-first (Main+Advanced 2019-2026,
+  solutions first), bonus concepts last, NCERT HOTS inside.
 - `docs/knowledge/max-github-min-vercel.md` — hosting split route table.
 - `docs/knowledge/nav-persistence.md` — back restores the exact
   place (drill -> concept -> back = same drill), return stack

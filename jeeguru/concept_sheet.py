@@ -283,7 +283,7 @@ def _gap(chapter: str, reason: str) -> dict:
     return {"chapter": chapter, "covered": False, "given": chapter,
             "find": "A notes-grounded concept note",
             "sources": [], "formulas": [], "symbols": [], "concepts": [],
-            "core": [], "callout": None, "patterns": [], "remember": [],
+            "core": [], "callout": None, "patterns": [], "remember": [], "bonus": [],
             "subject": "", "topic": "", "title": "", "thin": False,
             "gap": reason, "cached": False}
 
@@ -347,6 +347,7 @@ def _shape_payload(entry: dict[str, Any], file: str, *, chapter: str,
             "patterns": [{"pattern": p["pattern"], "move": p["move"], "page": p.get("page")}
                          for p in entry.get("patterns", [])],
             "remember": list(entry.get("remember", [])),
+            "bonus": list(entry.get("bonus", [])),
             "subject": subject, "topic": topic, "title": title,
             "thin": thin, "gap": gap, "cached": False}
 
@@ -396,8 +397,8 @@ def build(chapter: str, topic: str | None = None) -> dict:
             find=note.get("title", ""),
             subject="Mathematics", topic=note.get("topic", ""),
             title=note.get("title", ""), thin=False,
-            gap=("Built from every JEE Main Maths question in this chapter "
-                 "(2020-2026) plus the notes headings; page chips arrive "
+            gap=("Built from every JEE Main and Advanced Maths question in this chapter "
+                 "(2019-2026, with solutions) plus the notes headings; page chips arrive "
                  "when the new Maths notes finish indexing."))
         payload["pyqEvidence"] = note.get("pyqEvidence")
         return payload

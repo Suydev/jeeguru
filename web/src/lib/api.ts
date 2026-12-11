@@ -706,6 +706,7 @@ export interface ConceptSheet {
   callout?: { title: string; lines: string[] } | null
   patterns?: { pattern: string; move: string; page: number | null }[]
   remember?: string[]
+  bonus?: string[]
   thin?: boolean
   /** Topic-split chapters: the chapter payload lists its topic sheets;
    * the reader opens into the topic list instead of one long sheet. */

@@ -1,47 +1,52 @@
-# Maths Concept Sheets — PYQ-first
+# Concept Sheets — per-chapter PYQ-first swarm (Maths + Chemistry)
 
-Suyash's order (2026-12-11 11:22 IST): the Maths notes alone sit
-below PYQ level, so Maths sheets are built the other way round from
-Physics/Chemistry — analyse every JEE Main Maths question per chapter
-(2020–2026), combine with the notes, and write the most relevant deep
-sheet. Imagination allowed (11:23 IST): add/delete by best judgement.
+Suyash's orders (2026-12-11 11:22–11:38 IST): Maths notes alone sit
+below PYQ level; redo Maths and do Chemistry the same way — one
+chapter, one worker; analyse JEE Advanced + Main PYQs 2019–2026 with
+solutions for that chapter first, then the notes; bonus concepts felt
+via PYQs go last in the same chapter; imagination allowed, add/delete
+by best judgement. NCERT extra points live inside the sheet as the
+**NCERT HOTS** callout, never a separate NCERT sheet (11:07 IST).
 
 ## Where things live
 
-- `jeeguru/maths_concept_sheets.json` — the 29 sheets, keyed by
-  PYQ-bank chapter name. Same entry shape as `concept_notes.json`
-  (`core` with highlight `marks`, `formulas`, `patterns`, `remember`
-  traps, `callout`) plus `pyqEvidence`
-  (`asked2020_2026`, `topTopics`). The callout is always titled
-  **NCERT HOTS** — NCERT extra points live inside the sheet, never as
-  a separate NCERT sheet (Suyash, 2026-12-11 11:07 IST).
-- `jeeguru/concept_sheet.py` — `_load_maths()` reads the file;
-  `index()` appends Mathematics rows after the notes rows, ordered by
-  PYQ weight (chapterNo 1000+), `file` = `maths:<chapter>`,
-  bank-linked (`bankChapter` = chapter, `bankSubject` =
-  `mathematics`) so drills/search join as usual. `build(chapter)`
-  answers a Maths chapter name directly from the sheet.
-- `tests/check_concept_sheet_index.py` — index length is now
-  notes + maths; `maths:` rows validate against the maths file.
+- `jeeguru/maths_concept_sheets.json` — 29 Maths sheets keyed by
+  PYQ-bank chapter name.
+- `jeeguru/concept_notes.json` — Physics (73) + Chemistry (41)
+  sheets keyed by notes file; Chemistry entries carry the swarm
+  shape below, Physics untouched by this pass.
+- Entry shape: `core` (highlight `marks` are exact substrings),
+  `formulas` (conditions in labels), `patterns` (recognition cue →
+  first move), `remember` traps, `callout` titled NCERT HOTS,
+  `bonus` (3–5 PYQ-felt bonus concepts, rendered last), and
+  `pyqEvidence` (`asked2019_2026`, `main`, `advanced`, `topTopics`,
+  plus `sharedBankNote` where one bank chapter feeds several notes
+  sheets, e.g. Hydrocarbons → Alkanes/Alkenes/Benzene).
+- `jeeguru/concept_sheet.py` — `_shape_payload()` passes `bonus`
+  through for every surface; `build()` answers Maths chapters
+  directly, Chemistry via notes rows.
+- `web/src/lib/api.ts` — `ConceptSheet.bonus?: string[]`.
+- `web/src/components/shell/ConceptSheetDialog.tsx` — Bonus
+  Concepts section after Remember (jump-bar entry, numbered with the
+  other sections), included in Listen plain text.
 
 ## How they were built (evidence)
 
-All 4,123 JEE Main Maths questions 2020–2026 in the bank were counted
-per chapter and topic; each sheet's core/patterns are weighted by
-those topic counts (e.g. Definite Integration properties 206/260 lead
-that sheet; 3D Geometry lines 142/299 lead that one). New-notes
-headings (notes-index, OCR) were the coverage check. Deleted-syllabus
-chapters were dropped by judgement: Mathematical Reasoning and Height
-and Distance have no sheet; Logarithm (11 PYQs) kept, deep. Each
-sheet: 10–11 core, 12–14 formulas with conditions, 8 PYQ patterns
-(recognition cue → first move), 8–10 traps, 5 NCERT HOTS lines.
+70 chapter packs were built from the bank (Main + Advanced
+2019–2026 counts, topic split, 48 diverse sample stems+solutions per
+chapter; bank stem/solution text is zlib-compressed bytes — decompress
+before reading) plus the existing sheet. Each chapter worker rewrote
+only its chapter: core 10–12, formulas 12–14, patterns 8, remember
+8–10, NCERT HOTS callout, bonus 3–5. Sheet weight follows topic
+counts (e.g. Coordination Compounds CFT leads; Definite Integration
+properties lead). Shared-bank chapters state their true subset in
+`sharedBankNote` instead of claiming the whole bank chapter.
 
-## Honest limits / next layer
+## Honest limits / rebuild
 
-No page numbers are invented: every item carries `page: null`, so no
-page chip renders yet. When the new Maths notes finish OCR/indexing
-with verified pages, fill `page` per item and chips light up with no
-code change. Sample stems in the bank export were garbled, so
-weighting used topic counts, not stem text. To rebuild: recount
-topics from the bank, reweight, keep the same shape; validate marks
-are exact substrings of their core text and TeX `$` balances.
+Maths page numbers stay `page: null` (none invented) until new Maths
+notes finish OCR/indexing. Chemistry page refs come only from the
+existing notes sheets; new items anchor to the nearest same-topic
+page already in the sheet. To rebuild a chapter: recount its bank
+topics 2019–2026, read samples+solutions, reweight, keep the shape,
+validate marks-as-substrings and counts before landing.
