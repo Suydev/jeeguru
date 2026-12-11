@@ -67,9 +67,14 @@ def main() -> int:
             fail("index is not a list")
         notes = json.loads((ROOT / "jeeguru" / "concept_notes.json").read_text(encoding="utf-8"))
         maths = json.loads((ROOT / "jeeguru" / "maths_concept_sheets.json").read_text(encoding="utf-8"))
-        if len(rows) != len(notes) + len(maths):
-            fail(f"index has {len(rows)} rows, concept_notes.json has {len(notes)}"
-                 f" and maths_concept_sheets.json has {len(maths)}")
+        physics = json.loads((ROOT / "jeeguru" / "physics_concept_sheets.json").read_text(encoding="utf-8"))
+        # Library = Chemistry notes rows + Maths sheets + 42 Physics
+        # whole-notes sheets; the older 73 split Physics notes sheets
+        # stay in concept_notes.json for topic fallback, unlisted.
+        chem = sum(1 for v in notes.values() if v.get("subject") == "Chemistry")
+        if len(rows) != chem + len(maths) + len(physics):
+            fail(f"index has {len(rows)} rows, expected Chemistry {chem}"
+                 f" + maths {len(maths)} + physics {len(physics)}")
         numbers = [r["chapterNo"] for r in rows]
         if numbers != sorted(numbers) or len(set(numbers)) != len(numbers):
             fail("rows are not in unique chapter-number order")
@@ -87,6 +92,8 @@ def main() -> int:
         for row in rows:
             note = (maths.get(row["file"][len("maths:"):])
                     if row["file"].startswith("maths:")
+                    else physics.get(row["file"][len("physics:"):])
+                    if row["file"].startswith("physics:")
                     else notes.get(row["file"]))
             if note is None:
                 fail(f"index row for unknown notes file: {row['file']}")

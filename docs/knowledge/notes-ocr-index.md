@@ -94,3 +94,8 @@ Alkynes PDF copy exists beside the manifest source (both 108
 pages, not byte-identical — manifest copy used, extra copy not
 indexed separately, better-scan choice still open). The rebuilt
 index reaches students only with an authorised data landing.
+**Physics whole-notes proof (2026-12-11):** 42/42 chapters
+PDF = pictures = text = index = 1,941 pages from page 1,
+0 mismatches; the 42 sheets built from them landed in
+`jeeguru/physics_concept_sheets.json` (see maths-concept-sheets.md
+Physics section), preview-first, no production deploy.

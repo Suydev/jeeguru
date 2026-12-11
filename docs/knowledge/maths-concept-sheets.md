@@ -236,3 +236,32 @@ the topic payload's `bankTopic` is nulled with it.
 `tests/test_concept_links_subject.py` pins all three rules. To change
 a link: edit `concept_links.json` + the topic `bankTopic` together,
 same subject only, run that test, land preview-first.
+
+## Physics whole-notes redo landed (2026-12-11)
+
+42 Physics Concept Sheets in `jeeguru/physics_concept_sheets.json`,
+keyed by chapter, served by `concept_sheet.py` `_load_physics()`
+exactly like the Maths sheets: library rows `physics:<chapter>`
+(chapterNo 2000+), `build()` exact-chapter lookup before the old
+split-notes fallback, `pyqEvidence` + `bankChapter`/`bankSubject`
+in the payload. Each sheet: core 14, formulas 16, patterns 12,
+remember 12, NCERT HOTS callout, bonus 5 last; totals core 588,
+formulas 672, patterns 504, remember 504, bonus 210. Whole-notes
+proof: 42/42 chapters PDF = page pictures = stored text = index
+= 1,941 pages from page 1, 0 mismatches; packs held 4,408 unique
+Physics PYQs 2019-2026 (shared bank chapters topic-filtered per
+sheet, sums in each `pyqEvidence.sharedBankNote`). The library now
+lists these 42 for Physics; the older 73 split Physics sheets stay
+in `concept_notes.json` for topic/teacher fallback and no longer
+list as duplicate chapters. Page chips are real best-notes pages
+rendered as labels (those PDFs are not published yet, so no page
+link is invented). Mathematical Tools carries **no PYQ link**:
+bank vector questions are Mathematics, not Physics (Suyash,
+2026-12-11) — its `pyqEvidence` is zeroed with the reason inside.
+Highlight marks that were not exact substrings of their core text
+were trimmed to exact substrings or dropped at landing (42 fixed,
+57 dropped), never left as dead highlights. To change a sheet:
+edit `physics_concept_sheets.json`, keep counts/shape, run
+`tests/check_concept_sheet_index.py`, land preview-first.
+Preview-first: no production deploy with this landing; public
+name https://jeeguru.dpdns.org.

@@ -21,6 +21,7 @@ _LINKS: dict[str, dict[str, Any]] | None = None
 _TOPICS: dict[str, dict[str, Any]] | None = None
 _INDEX: list[dict[str, Any]] | None = None
 _MATHS: dict[str, dict[str, Any]] | None = None
+_PHYSICS: dict[str, dict[str, Any]] | None = None
 
 # The files table stores subjects lowercase ("maths"); the library's
 # display subjects are the authored notes' ("Mathematics"). A chapter
@@ -121,6 +122,29 @@ def _load_maths() -> dict[str, dict[str, Any]]:
         _MATHS = {str(k): v for k, v in raw.items() if isinstance(v, dict)}
     return _MATHS
 
+def _load_physics() -> dict[str, dict[str, Any]]:
+    """Physics whole-notes sheets (``physics_concept_sheets.json``),
+    keyed by chapter. Built 2026-12-11: one worker per chapter read
+    ALL stored OCR notes pages page 1 to end (42 chapters, 1,941
+    pages, PDF = pictures = text = index) plus all chapter PYQs
+    Main+Advanced 2019-2026 with solutions; bonus last, NCERT HOTS
+    inside. These 42 consolidated chapters are the Physics library;
+    the older 73 split notes sheets stay in ``concept_notes.json``
+    for topic/teacher fallback but no longer list as duplicates.
+    Page chips are real best-notes pages; those PDFs are not
+    published yet, so chips render as page labels, never links.
+    Mathematical Tools carries no PYQ link: bank vector questions
+    are Mathematics, not Physics (Suyash, 2026-12-11)."""
+    global _PHYSICS
+    if _PHYSICS is None:
+        path = Path(__file__).with_name("physics_concept_sheets.json")
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        _PHYSICS = {str(k): v for k, v in raw.items() if isinstance(v, dict)}
+    return _PHYSICS
+
 
 def _entry_counts(entry: dict[str, Any]) -> dict[str, int]:
     return {"core": len(entry.get("core", [])),
@@ -201,9 +225,14 @@ def index() -> list[dict[str, Any]]:
     notes = _load()
     links = _load_links()
     rows: list[dict[str, Any]] = []
+    physics = _load_physics()
     for row in retrieve.topics(kind="notes"):
         file = str(row.get("file", ""))
         note = notes.get(file)
+        if physics and note and note.get("subject") == "Physics":
+            # Superseded in the library by the 42 whole-notes sheets
+            # below; kept in concept_notes.json for topic fallback.
+            continue
         link = _link_for(file, note)
         label = str(row.get("topic") or "").replace(" NOTES", "").strip().title()
         hay = [label, str(row.get("topic", ""))]
@@ -274,6 +303,32 @@ def index() -> list[dict[str, Any]]:
             "topIdeas": [],
             "bankChapter": chapter,
             "bankSubject": "mathematics",
+            "topicCount": 0,
+            "topics": [],
+            "searchText": " ".join(hay).lower(),
+        })
+    for i, (chapter, note) in enumerate(sorted(
+            physics.items(),
+            key=lambda kv: -int((kv[1].get("pyqEvidence") or {})
+                                .get("asked2019_2026") or 0))):
+        counts = _entry_counts(note)
+        hay = [chapter, str(note.get("title", "")), str(note.get("topic", ""))]
+        hay += [str(f.get("label", "")) for f in note.get("formulas", [])]
+        hay += [str(p.get("pattern", "")) for p in note.get("patterns", [])]
+        rows.append({
+            "file": f"physics:{chapter}",
+            "chapterNo": 2000 + i,
+            "chapter": chapter,
+            "topic": note.get("topic", ""),
+            "title": note.get("title", ""),
+            "subject": "Physics",
+            "thin": False,
+            "covered": True,
+            "counts": counts,
+            "syllabus": [],
+            "topIdeas": [],
+            "bankChapter": note.get("bankChapter"),
+            "bankSubject": note.get("bankSubject"),
             "topicCount": 0,
             "topics": [],
             "searchText": " ".join(hay).lower(),
@@ -351,7 +406,7 @@ def _shape_payload(entry: dict[str, Any], file: str, *, chapter: str,
                 cited.append(key)
     cited.sort()
     sources = [{"n": i + 1, "file": f, "page": p,
-                "url": ("" if f != file or file.startswith("maths:")
+                "url": ("" if f != file or file.startswith(("maths:", "physics:"))
                         else f"/pdfpage/{quote(file, safe='')}/{p}.png")}
                for i, (f, p) in enumerate(cited)]
     source_n = {key: i + 1 for i, key in enumerate(cited)}
@@ -437,6 +492,24 @@ def build(chapter: str, topic: str | None = None) -> dict:
                  "with solutions, then the finished Maths notes index; a page chip "
                  "appears only where the concept matched a real notes page."))
         payload["pyqEvidence"] = note.get("pyqEvidence")
+        return payload
+    physics = _load_physics()
+    physics_key = next((k for k in physics if _norm(k) == wanted), None)
+    if physics_key is not None and not topic:
+        note = physics[physics_key]
+        payload = _shape_payload(
+            note, f"physics:{physics_key}",
+            chapter=physics_key,
+            given=f"Physics \u00b7 {physics_key}",
+            find=note.get("title", ""),
+            subject="Physics", topic=note.get("topic", ""),
+            title=note.get("title", ""), thin=False,
+            gap=("Built from the whole chapter notes read page 1 to end, "
+                 "then every JEE Main and Advanced question 2019-2026 "
+                 "for this chapter; page chips are real notes pages."))
+        payload["pyqEvidence"] = note.get("pyqEvidence")
+        payload["bankChapter"] = note.get("bankChapter")
+        payload["bankSubject"] = note.get("bankSubject")
         return payload
     row = _find_row(chapter)
     if not row:
