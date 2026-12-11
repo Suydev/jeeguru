@@ -227,5 +227,36 @@ class ProsodyContractTests(unittest.TestCase):
                 self.assertTrue(u["pitch"].endswith("Hz"), u)
 
 
+class SpokenVsCaptionTests(unittest.TestCase):
+    """Two layers (Suyash, 2026-12-11): voice explains with a spoken
+    script; captions keep the written form. JEE is never said "jee"."""
+
+    def test_jee_spoken_as_letters(self):
+        out = linearise("In JEE Main, this PYQ is from NCERT.")
+        self.assertIn("J E E Main", out)
+        self.assertIn("P Y Q", out)
+        self.assertIn("N C E R T", out)
+        self.assertNotIn(" JEE ", f" {out} ")
+
+    def test_reaction_spoken_naturally(self):
+        out = linearise("CaCO3 + 2HCl → CaCl2 + CO2. NH4+ is not one.")
+        self.assertIn("Ca C O 3 + 2 H C l gives Ca Cl 2 + C O 2", out)
+        self.assertIn("N H 4 plus", out)
+
+    def test_caption_keeps_written_form(self):
+        from jeeguru.speech import spoken_units
+        units = spoken_units(
+            "# How JEE asks it\nIn JEE Main, H2SO4 reacts. "
+            "CaCO3 + 2HCl → CaCl2.")
+        body = [u for u in units if u["kind"] == "body"]
+        self.assertIn("J E E", body[0]["text"])
+        self.assertIn("JEE", body[0]["caption"])
+        self.assertIn("H2SO4", body[0]["caption"])
+        self.assertIn("CaCO3 + 2HCl → CaCl2", body[1]["caption"])
+        signpost = [u for u in units if u["kind"] == "signpost"][0]
+        self.assertEqual(signpost["caption"], "How JEE asks it")
+        self.assertIn("J E E", signpost["text"])
+
+
 if __name__ == "__main__":
     unittest.main()

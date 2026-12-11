@@ -6,7 +6,7 @@ an answer option or a student attempt.
 """
 from __future__ import annotations
 import collections, hashlib, json, re, threading, time
-from . import config, retrieve
+from . import config, retrieve, speech
 
 WALK_CACHE_TTL=86400
 WALK_CACHE_MAX=60
@@ -63,6 +63,7 @@ VOICE RULES (narration — what the teacher says while the line is written; a di
 V1. Narration MUST be full spoken sentences, at most 45 words per line, and MUST spell every symbol as spoken words ("mu zero", "epsilon zero", "d phi E by dt", "the closed integral of B dot d l").
 V2. Narration MUST carry the reason the board omits: while a line is written, the voice MUST say why it is true or why it is the next move.
 V3. Narration MUST NEVER read out markup, TeX commands, file names, or mechanism words ("the notes say", "from the excerpt", "in this walk", "as an AI").
+V4. Two layers, never merged: board text/captions keep the WRITTEN form (JEE, PYQ, H2SO4, CaCO3 + 2HCl → CaCl2); narration is the SPOKEN script you write fresh as a teacher explaining, never the caption read aloud. In narration write letter-names spaced ("J E E Main", "P Y Q", "N C E R T" — the voice otherwise says "jee" as a word) and reactions naturally ("Ca C O 3 plus 2 H C l gives Ca Cl 2").
 
 READING RULES (the reading section — written while the question is read aloud, before step 1)
 RD1. The reading section MUST contain one given line per fact in the question, in the question's own order, each with its tex when the fact has a formula, followed by exactly one find line naming what is asked. Nothing MUST be solved in the reading section.
@@ -1357,6 +1358,8 @@ def _strip_walk_citations(w):
         for field in ('text','textHi','narration','narrationHi'):
             if isinstance(line.get(field),str):
                 val=_strip_cites(line[field])
+                if val and field in ('narration','narrationHi'):
+                    val=speech.pronounce_for_voice(val)
                 if val: line[field]=val
                 else: line.pop(field,None)
     def strip_gate(gate):
@@ -1364,6 +1367,8 @@ def _strip_walk_citations(w):
         for field in ('prompt','promptHi','hint','hintHi','wrongExplanation','wrongExplanationHi','correctExplanation','correctExplanationHi'):
             if isinstance(gate.get(field),str):
                 val=_strip_cites(gate[field])
+                if val and field in ('hint','hintHi','wrongExplanation','wrongExplanationHi','correctExplanation','correctExplanationHi'):
+                    val=speech.pronounce_for_voice(val)
                 if val: gate[field]=val
                 else: gate.pop(field,None)
         for field in ('options','optionsHi'):

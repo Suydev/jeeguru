@@ -143,7 +143,11 @@ function gapAfter(unitSeconds: number): number {
 // --- units -------------------------------------------------------------------
 
 export interface SpeechUnit {
+  /** SPOKEN script the voice says (pronunciation layer: "J E E"). */
   text: string
+  /** WRITTEN caption the student reads ("JEE", formulas as written);
+   *  empty for voice-only frame/check-in units. Never spoken. */
+  caption: string
   /** frame | signpost | body | question | checkin (older servers: body) */
   kind: string
   keyTerms: string[]
@@ -154,7 +158,7 @@ export interface SpeechUnit {
 }
 
 function plainUnit(text: string): SpeechUnit {
-  return { text, kind: 'body', keyTerms: [], rate: '+0%', pitch: '+0%', key: null }
+  return { text, caption: text, kind: 'body', keyTerms: [], rate: '+0%', pitch: '+0%', key: null }
 }
 
 // --- unit splitting (client mirror of jeeguru.speech.speech_units) ----------
@@ -378,6 +382,7 @@ async function fetchUnits(text: string, signal: AbortSignal): Promise<SpeechUnit
           const o = (u ?? {}) as Record<string, unknown>
           return {
             text: String(o.text ?? ''),
+            caption: typeof o.caption === 'string' ? o.caption : String(o.text ?? ''),
             kind: String(o.kind ?? 'body'),
             keyTerms: Array.isArray(o.key_terms) ? (o.key_terms as string[]) : [],
             rate: String(o.rate ?? '+0%'),
@@ -694,7 +699,7 @@ export async function speakText(
   const units = await fetchUnits(text, sig)
   if (!units.length) throw new Error('Nothing speakable in this answer')
   const follow = opts?.followAlong
-    ? startFollowAlong(opts.followAlong, units.map((u) => u.text))
+    ? startFollowAlong(opts.followAlong, units.map((u) => u.caption || u.text))
     : null
   try {
     const pending = new Map<number, Promise<Blob>>()

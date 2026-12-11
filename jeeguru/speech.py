@@ -29,6 +29,7 @@ from __future__ import annotations
 import re
 
 __all__ = ["linearise", "tex_to_speech", "speech_units", "spoken_units",
+           "pronounce_for_voice",
            "unit_key", "UNIT_PROSODY", "MAX_SPEECH_CHARS"]
 
 MAX_SPEECH_CHARS = 4000
@@ -1493,6 +1494,60 @@ def _tidy(text: str) -> str:
     return text.strip(" ")
 
 
+# --- pronunciation layer (spoken script only, never captions) -------------
+# Two layers, kept apart (Suyash, 2026-12-11): the CAPTION is the written
+# form a student reads (JEE, PYQ, H2SO4, CaCO3 + 2HCl -> CaCl2); the SPOKEN
+# script is what a teacher says. Neerja reads "JEE" as the word "jee", so
+# letter-names are spaced for the voice only. Reactions are spoken the
+# natural way: formula letters/numbers spaced, arrow already "gives".
+_PRONOUNCE = {
+    "JEE": "J E E", "PYQ": "P Y Q", "PYQs": "P Y Qs",
+    "NCERT": "N C E R T", "IIT": "I I T", "AIEEE": "A I E E E",
+    "MCQ": "M C Q", "MCQs": "M C Qs",
+    "NaCl": "N a C l", "KCl": "K C l", "HCl": "H C l",
+    "NaOH": "N a O H", "KOH": "K O H",
+}
+_FORMULA_RE = re.compile(
+    r"\b(\d*)(?=[A-Za-z0-9]*\d)((?:[A-Z][a-z]?\d*){2,})([+-]?)(?![A-Za-z0-9])")
+
+
+def _formula_spoken(m: re.Match) -> str:
+    coeff, tok, sign_ch = m.group(1), m.group(2), m.group(3)
+    sign = {"+": " plus", "-": " minus"}.get(sign_ch, "")
+    parts = re.findall(r"[A-Z][a-z]?|\d+", tok)
+    return " ".join(([coeff] if coeff else []) + parts) + sign
+
+
+def pronounce_for_voice(text: str) -> str:
+    """Spoken-script pronunciation only. Captions/board text must never
+    pass through here — they keep the written form (JEE, H2SO4)."""
+    out = str(text or "")
+    for word, spoken in _PRONOUNCE.items():
+        out = re.sub(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])",
+                     spoken, out)
+    out = _FORMULA_RE.sub(_formula_spoken, out)
+    out = re.sub(r"(\d)([A-Z] )", r"\1 \2", out)  # 2HCl -> 2 H C l
+    return _tidy(out)
+
+
+def _caption_text(md: str) -> str:
+    """Written-form caption for a markdown chunk: markup stripped, but
+    JEE / PYQ / formulas / arrows stay exactly as written."""
+    text = _decode_entities(str(md or ""))
+    text = re.sub(r"```[^\n]*\n.*?```", " ", text, flags=re.S)
+    text = _CITE_RE.sub("", text)
+    text = re.sub(r"\$\$?([^$]+)\$\$?", r"\1", text)
+    text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"`([^`]*)`", r"\1", text)
+    text = re.sub(r"^\s{0,3}#{1,6}\s*", "", text, flags=re.M)
+    text = re.sub(r"(\*\*|__)(.*?)\1", r"\2", text)
+    text = re.sub(r"(\*|_)(.*?)\1", r"\2", text)
+    text = re.sub(r"^\s*[-*+]\s+", "", text, flags=re.M)
+    text = text.replace("\x01", "").replace("\x02", "")
+    return _tidy(text.replace("\n", " "))
+
+
 def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     """Full pipeline: answer markdown → speakable plain English."""
     text = _decode_entities(str(md or ""))
@@ -1611,7 +1666,7 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     text = re.sub(r"(\d)\s*%", r"\1 percent", text)
     if "%" in text:
         text = _tidy(text.replace("%", " percent "))
-    text = _tidy(text)
+    text = pronounce_for_voice(text)
     if len(text) > max_chars:
         cut = text[:max_chars]
         end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
@@ -1809,13 +1864,18 @@ def _sections(md: str) -> list[tuple[str, str]]:
 
 def spoken_units(md: str, max_chars: int = MAX_SPEECH_CHARS) -> list[dict]:
     """Build the spoken script for a Listen text: a list of units, each
-    {text, kind, key_terms, rate, pitch} with kind one of frame /
-    signpost / body / question / checkin. Deterministic; no I/O."""
+    {text, caption, kind, key_terms, rate, pitch} with kind one of
+    frame / signpost / body / question / checkin. `text` is the SPOKEN
+    script (pronunciation layer applied: "J E E"); `caption` is the
+    WRITTEN form the student reads ("JEE", formulas as written) — the
+    voice explains, it does not read the caption aloud. Frame/check-in
+    units are voice-only, so their caption is empty. Deterministic."""
     script: list[dict] = []
 
-    def add(text: str, kind: str, key_terms: list[str] | None = None):
+    def add(text: str, kind: str, key_terms: list[str] | None = None,
+            caption: str = ""):
         prosody = UNIT_PROSODY[kind]
-        script.append({"text": text, "kind": kind,
+        script.append({"text": text, "caption": caption, "kind": kind,
                        "key_terms": key_terms or [],
                        "rate": prosody["rate"], "pitch": prosody["pitch"]})
 
@@ -1826,14 +1886,18 @@ def spoken_units(md: str, max_chars: int = MAX_SPEECH_CHARS) -> list[dict]:
             if h_text:
                 h_text = h_text.rstrip(".!?") + "."
                 content.append({"text": _SIGNPOST_PREFIX + h_text,
+                                "caption": _caption_text(heading),
                                 "kind": "signpost", "key_terms": h_terms})
         body_text, body_terms = _unmark(linearise(body_md))
-        for sent in _sentence_units(body_text):
+        captions = _sentence_units(_caption_text(body_md))
+        for i, sent in enumerate(_sentence_units(body_text)):
             # key terms were unmarked section-wide above; re-attach the
             # ones that land in this sentence.
             terms = [t for t in body_terms if t and t in sent]
             kind = "question" if sent.rstrip().endswith("?") else "body"
-            content.append({"text": sent, "kind": kind, "key_terms": terms})
+            content.append({"text": sent,
+                            "caption": captions[i] if i < len(captions) else "",
+                            "kind": kind, "key_terms": terms})
 
     # keep the whole script inside the spoken-length budget
     total, kept = 0, []
@@ -1853,7 +1917,8 @@ def spoken_units(md: str, max_chars: int = MAX_SPEECH_CHARS) -> list[dict]:
             if long_form and seen_signpost:
                 add(CHECKIN_TEXT, "checkin")
             seen_signpost = True
-        add(unit["text"], unit["kind"], unit["key_terms"])
+        add(unit["text"], unit["kind"], unit["key_terms"],
+            unit.get("caption", ""))
     if long_form:
         add(CLOSING_TEXT, "checkin")
     return script

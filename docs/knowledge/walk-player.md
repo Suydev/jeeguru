@@ -36,3 +36,17 @@ return to the exact line. No notes/transcript artefact inside the walk.
   wiring, real-phone mic, Ember vision test, photo picking/OCR and
   server counting are the owed next layers. See
   `docs/knowledge/qis-live-teacher/SPEC.md`.
+
+- Voice layers (2026-12-11): spoken script ≠ caption. The model writes
+  narration fresh (walk.py VOICE RULE V4) as a teacher explaining;
+  board text/captions keep the written form (JEE, PYQ, H2SO4, reaction
+  arrows). Pronunciation lives in `jeeguru/speech.py`
+  `pronounce_for_voice` (JEE→"J E E", PYQ→"P Y Q", NCERT→"N C E R T",
+  formulas spaced, arrow "gives") and is applied to narration/hints/
+  explanations at serve time in `_strip_walk_citations`, and to every
+  Listen unit in `linearise`. `spoken_units` returns both `text`
+  (spoken) and `caption` (written, empty for voice-only frame/
+  check-ins); `web/src/lib/tts.ts` carries `caption` and follow-along
+  maps by caption length. Never run captions/board text through the
+  pronunciation layer. Tests: `tests/test_speech.py`
+  SpokenVsCaptionTests.
