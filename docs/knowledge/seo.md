@@ -61,10 +61,10 @@ below — never one alone.
 
 ## Tools (cloned 2026-12-11, read-only reference)
 
-- `~/workspace/open-seo` (every-app/open-seo): keyword/rank/backlink
+- ~/workspace/open-seo (outside repo) (every-app/open-seo): keyword/rank/backlink
   workflows, but data needs a paid DataForSEO API key — not run, no
   key, no spend. Use its method only until Suyash decides on a key.
-- `~/workspace/lighthouse` (GoogleChrome/lighthouse): speed/accessibility/
+- ~/workspace/lighthouse (outside repo) (GoogleChrome/lighthouse): speed/accessibility/
   SEO audit method. No Chrome run on this VM yet — first real run is
   PageSpeed Insights on the live name after deploy, or Lighthouse in
   Suyash's Chrome (DevTools → Lighthouse). Known good already:
@@ -86,7 +86,7 @@ below — never one alone.
 
 ## AI discovery + free SEO tools (2026-12-11)
 
-- OpenSEO (every-app/open-seo, cloned `~/workspace/open-seo`):
+- OpenSEO (every-app/open-seo, cloned ~/workspace/open-seo (outside repo)):
   prebuilt Docker/Cloudflare app + agent skills (seo-audit,
   ai-visibility-audit), BUT its data needs a paid DataForSEO key
   — not run, no spend (Suyash: no external paid). Its free

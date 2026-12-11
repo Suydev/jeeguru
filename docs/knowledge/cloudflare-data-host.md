@@ -110,14 +110,14 @@ shards swap to it automatically, uploading only changed files.
   pointing at the full list. A shard identical to live gets no
   deployment. After deploying it polls the live
   `/_sync-manifest.json` marker in each shard until it matches, and
-  checks the live `idx/manifest.json` generation + catalog sha256
+  checks the live idx/manifest.json (data-site branch) generation + catalog sha256
   against the data-site copy.
 - **Marker + png carry-over:** each shard serves
   `/_sync-manifest.json` (its file-hash list). The next run reads it
-  to count changed/removed files and to carry over `png/` entries,
+  to count changed/removed files and to carry over png/ entries (data-site branch),
   which exist only on Cloudflare, not on data-site — carried hashes
   are already uploaded, so no local file is needed. Guard: a
-  dia/img shard with no live marker and no local `png/` is skipped
+  dia/img shard with no live marker and no local png/ folder is skipped
   with a warning instead of dropping the PNG diagrams.
   `--allow-drop-png` overrides, deliberately.
 - **Triggers:** (1) `index.yml` runs the sync right after publishing

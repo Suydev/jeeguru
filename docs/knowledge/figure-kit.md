@@ -31,9 +31,9 @@ The checker refuses undrawable specs rather than faking them.
   (exact-name files, cross-checked against the public studio route)
   and published to the data-site tree as `img/<name>.webp` plus
   white-ink transparent `png/pyq/<name>.png` copies; living counts
-  and the manifest live in `~/workspace/jeeguru-missing-figs/`
+  and the manifest live in ~/workspace/jeeguru-missing-figs/ (outside repo)
   (REPORT.md). Any future missing ref follows the same route:
   recover the exact file, publish both forms, verify live URLs —
-  never guess a figure. Same audit's option A stored `mg/s` for
-  `mg/8`; the exact whole-span shape is repaired in
+  never guess a figure. Same audit's option A stored mg/s for
+   mg/8; the exact whole-span shape is repaired in
   `bankTextNormalise.ts`.

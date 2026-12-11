@@ -204,7 +204,7 @@ Player engine itself is vendored (below); do not fork it casually.
 
 ### `web/src/index.css` — global style ladder
 What: colour tokens (dark default, light, scenery/Premium),
-Devanagari subsets, KaTeX treatment (chat `.md` 1.08em, concept
+Devanagari subsets, `web/src/lib/mathjax.ts` lazily loads MathJax only when a walk mounts (board glyph outlines; answers render with KaTeX), so landing/login/chat first view never pays for it. KaTeX treatment (chat markdown 1.08em, concept
 sheet `[data-testid='concept-sheet']` 1.02em so inline chemistry
 sits on the serif line instead of KaTeX's 1.21em default, display
 1.21em; sheet letters upright via `.mathnormal` override so
@@ -257,10 +257,10 @@ Change seed content here; keep gossip hook + exam-true concept,
 calm end, no dark patterns.
 
 ### `web/src/lib/pdfDownload.ts` — direct PDF download (no print dialog)
-What: "Download PDF" for chats (`components/shell/ChatPrintView.tsx`,
-name from `components/shell/chatPdf.ts`) and Studio creations
-(`components/studio/StudioPrintView.tsx`, button in
-`components/studio/DocView.tsx`) re-renders with the app's own
+What: "Download PDF" for chats (`web/src/components/shell/ChatPrintView.tsx`,
+name from `web/src/components/shell/chatPdf.ts`) and Studio creations
+(`web/src/components/studio/StudioPrintView.tsx`, button in
+`web/src/components/studio/DocView.tsx`) re-renders with the app's own
 components into a sheet root; `index.css` lays it out off-screen at
 A4 width under `body.pdf-exporting` with the paper token ladder, and
 this module rasterises it (html-to-image), slices it into A4 pages

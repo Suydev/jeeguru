@@ -80,7 +80,7 @@ writers, voice/caption task agent and physics/maths writers agreed:
   "gives"; point-then-name for organic sequences, exact atom named,
   formula string never read aloud. Implemented in `jeeguru/speech.py`
   (`_PRONOUNCE`, radical naming in `_attach`), tested in
-  `tests/test_speech.py::test_chemistry_writers_caption_design`.
+  `tests/test_speech.py` (test_chemistry_writers_caption_design).
 - **Physics/maths ear rules:** "vector v" (never bare v), "v cap"
   for unit vector, "delta x means change in x" first time, powers
   "x squared/cubed/to the power n" (never "x two"), fractions

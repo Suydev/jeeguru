@@ -44,3 +44,11 @@ to 8, group-close proximity, bigger text = more padding) and
 `skills/website/nine-laws.md` (9 laws, every screen + reel).
 New website skill = new file in `skills/website/` + README line
 + `docs/knowledge/website-skills.md` line, same change.
+
+STRICT RULE — check CI after every push (Suyash, 2026-12-11
+21:01 IST): a push is not done when it lands. Wait for the
+GitHub CI run on that exact commit, check every job passed
+(Backend, React PWA, Legacy frontend transport), and if any
+job is red, read the failing step, fix the cause, push the
+fix and re-check until green. Never report work done, and
+never deploy to production, on a red or unchecked CI run.
