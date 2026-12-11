@@ -26,8 +26,10 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/one-harness.md` — ONE teacher agent, all tools,
   every surface; moving never kills it (`jeeguru/harness.py`).
 - `docs/knowledge/maths-concept-sheets.md` — Maths + Chemistry
-  sheets, per-chapter swarm PYQ-first (Main+Advanced 2019-2026,
-  solutions first), bonus concepts last, NCERT HOTS inside.
+  sheets, per-chapter PYQ-first (Main+Advanced 2019-2026,
+  solutions first), bonus concepts last, NCERT HOTS inside;
+  Chemistry is the whole-notes redo (41 sheets, 2,856 notes pages,
+  4,468 unique PYQs) in `jeeguru/concept_notes.json`.
 - `docs/knowledge/max-github-min-vercel.md` — hosting split route table.
 - `docs/knowledge/nav-persistence.md` — back restores the exact
   place (drill -> concept -> back = same drill), return stack

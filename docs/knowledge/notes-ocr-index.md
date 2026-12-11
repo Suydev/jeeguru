@@ -76,9 +76,21 @@ for search and for Concept Sheet page chips (the next Maths-sheet
 layer; no page number is ever invented, chips come from this
 index). The same 3-worker driver rolled straight into Physics
 without stopping; Physics chapters index the same way as each
-finishes. Suggestion recorded from the OCR/index agents:
-Chemistry pages are indexed and searchable, but Chemistry units
-(headings/boxes/questions/figures) are not yet in the units table
-the way Maths/Physics units are — build those units from the
-Chemistry structure files in the next index round so all three
-subjects break and arrange identically.
+finishes. **Chemistry whole-notes proof (2026-12-11):** no Chemistry page was
+lost — PDF pages = page pictures = prepared text = index pages =
+2,856 across 41 chapters, 0 mismatches, 0 sequence gaps, 0 empty
+pages. The real fault was that no Chemistry chapter had a
+headings/boxes/questions/figures list at all, so the index held
+0 Chemistry units while the pages were searchable as plain text.
+That list is now built page 1 to end for all 41 chapters and the
+index rebuilt: 13,627 Chemistry units (3,867 headings + 2,666
+boxes + 2,681 inbuilt questions + 4,413 figures), so all three
+subjects break and arrange identically. Known exact limits:
+Boron and Carbon Family printed pages break at PDF p.68 (printed
+= PDF - 1 for pp.68-72; the index holds one offset, -2, so those
+5 printed-page citations sit 1 low); 6 chapters print no page
+number (offset stays empty, never guessed); a second Alkenes and
+Alkynes PDF copy exists beside the manifest source (both 108
+pages, not byte-identical — manifest copy used, extra copy not
+indexed separately, better-scan choice still open). The rebuilt
+index reaches students only with an authorised data landing.

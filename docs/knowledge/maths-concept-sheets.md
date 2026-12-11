@@ -154,3 +154,38 @@ production deploy with this landing.
 
 ## Whole-notes redo 2026-12-11
 Maths 29 + Chemistry 41 Concept Sheets rebuilt whole-notes style: one worker per chapter read ALL stored OCR notes pages page 1-end + all diagrams, then ALL chapter PYQs Main+Advanced 2019-2026 with solutions, then wrote sheet (core/formulas/patterns/traps/NCERT HOTS inside/bonus last, honest page chips). Stored OCR corpus proof: Maths PDF 2286 = pictures 2286 = OCR text 2286; Chemistry 2856 = 2856 = 2856. Physics OCR still running; Physics sheets queue after OCR with page-1 proof each. Packs/proof: ~/workspace/jeeguru-whole-notes-redo/ (packs/, out/, corpus-proof.json). Preview-first, no production deploy in this landing.
+
+## Chemistry whole-notes redo (2026-12-11)
+
+Chemistry sheets in `jeeguru/concept_notes.json` (41 entries, same
+notes-file keys 74-114, Physics untouched) are now the whole-notes
+redo, replacing the fast swarm pass above: each chapter worker read
+the chapter's whole notes page 1 to end (2,856 pages in all; proof
+PDF = pictures = prepared text = index = 2,856, and 13,627
+headings/boxes/questions/figures units built where the index held
+0 — see `docs/knowledge/notes-ocr-index.md`) plus every JEE Main +
+Advanced PYQ 2019-2026 for the chapter with solutions (4,468 unique
+Chemistry PYQs: 4,227 Main + 241 Advanced; 6 shared bank chapters
+mean pack rows total 6,136 — never add pack totals as unique).
+Each sheet: core 14 (marks are exact substrings, 1,700 marks),
+formulas 16, patterns 12, remember 12, NCERT HOTS callout, bonus 5
+last; totals core 574, formulas 656, patterns 492, remember 492,
+bonus 205. Page chips are real notes pages inside the chapter's
+page range; 57 core/formula items carry `page: null` (PYQ-only or
+bonus points with no honest notes page — no chip renders, no page
+invented). `pyqEvidence.asked2019_2026` is the chapter's own
+topic-filtered share of a shared bank chapter (sums to 4,431; the
+37-question difference is Basics of Organic Chemistry rows none of
+General Organic Chemistry / Isomerism / Nomenclature claimed).
+Honest bank gaps stay named in the sheets: 539 of 4,468 PYQs have
+an empty bank solution (505 Main + 34 Advanced; stem/options/answer
+present), many organic stems are image-only in the pack so some
+pattern counts are approximate, and notes gaps are named per sheet
+(e.g. Electrochemistry batteries/fuel cells/corrosion, Carbohydrates
+tests, Chemistry in Everyday Life drug structures). The deeper
+topic-split layer in `jeeguru/concept_topics.json` (41 Chemistry
+chapters, 1,554 topics) is unchanged by this landing — library
+counts and topic sheets still come from that layer, chapter sheets
+from `concept_notes.json`. Core text is newly written, so
+Remembered / Not yet marks keyed by old concept text may reset for
+Chemistry. Preview-first: no production deploy with this landing.
