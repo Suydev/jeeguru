@@ -17,13 +17,13 @@ server. Own domain is not free anywhere; `*.pages.dev` is.
   (may contain `{shard}` → 1/2 by figure name's first hex digit) in
   `web/.env.production`. Rollback = remove the lines.
 - `scripts/cloudflare/build_shards.py` — builds the 4 shards into
-  `$JEEGURU_CF_WORK/shards/` (default `~/workspace/jeeguru-cloudflare`).
+  $JEEGURU_CF_WORK/shards/ (default ~/workspace/jeeguru-cloudflare).
   Data-site files verified against git blob SHA-1 from the branch
   tree; `--from-dir <extracted data-site tarball>` is the fast path,
   otherwise resume-safe download from GitHub Pages. PNG diagrams
-  (`$JEEGURU_PNG_DIR`, default `~/workspace/jeeguru-diagram-png/png`)
+  ($JEEGURU_PNG_DIR, default ~/workspace/jeeguru-diagram-png/png)
   verified by sha256. Writes `_headers` per shard + caps assert +
-  `shards-manifest.json` (counts, sizes, PNG hashes — living numbers
+  shards-manifest.json (counts, sizes, PNG hashes — living numbers
   live there, not in this page).
 - `scripts/cloudflare/do_cloudflare.py` — ONE command after the token
   fix: verify token sees account → rebuild shards → create missing
@@ -44,13 +44,13 @@ Free Pages caps (official docs, checked 2026-12-10/11):
 (never use it — direct upload carries the full 20,000).
 
 - `jeeguru-data` — everything except `img/` `dia/` (idx, bank,
-  sheets, text). Largest file `idx/.../bank.db` sits just under the
+  sheets, text). Largest file the idx bank.db sits just under the
   25 MiB cap; watch it as the bank grows.
-- `jeeguru-dia` — `dia/` diagrams + `png/pyq/` dark-board PNGs.
+- `jeeguru-dia` — `dia/` diagrams + png/pyq/ dark-board PNGs.
 - `jeeguru-img-1` / `jeeguru-img-2` — `img/` figures split by first
-  hex digit 0-7 / 8-f, plus `png/notes/` PNGs split the same way.
+  hex digit 0-7 / 8-f, plus png/notes/ PNGs split the same way.
 
-Exact file counts/sizes: `shards-manifest.json` in the work dir
+Exact file counts/sizes: shards-manifest.json in the work dir
 (regenerated every build). `_headers` per shard: CORS open
 (public study files) + year-long immutable cache, 5-minute
 revalidate for the catalogue.
