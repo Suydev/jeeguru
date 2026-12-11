@@ -631,9 +631,24 @@ async function downloadPieceResumable(
     let fetchError: unknown = null
     for (const candidate of dataUrls(piece.url)) {
       try {
-        const attempt = await fetch(candidate, {
-          headers: have > 0 ? { Range: `bytes=${have}-` } : undefined,
-        })
+        // A fetch whose headers never arrive must fail like a stalled
+        // body does (STALL_MS below): without this, one hanging model
+        // piece held the first-load gate at a fixed percent forever,
+        // with no error and no way through (localhost dummy proof
+        // 2026-12-11, stuck at 6.6 of 21 MB for 4+ minutes). The
+        // timer clears once headers land, so a slow-but-moving body
+        // is governed only by the per-read stall guard.
+        const ctrl = new AbortController()
+        const headerTimer = setTimeout(() => ctrl.abort(), STALL_MS)
+        let attempt: Response
+        try {
+          attempt = await fetch(candidate, {
+            headers: have > 0 ? { Range: `bytes=${have}-` } : undefined,
+            signal: ctrl.signal,
+          })
+        } finally {
+          clearTimeout(headerTimer)
+        }
         if (attempt.ok || attempt.status === 416) { res = attempt; break }
         fetchError = new Error(`browser data ${attempt.status}`)
       } catch (err) {

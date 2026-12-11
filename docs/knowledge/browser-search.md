@@ -72,7 +72,11 @@ code. It is NOT the whole browser data: the notes index
 (18,694,144 B) + PYQ bank index (25,280,512 B) load on first
 search, and chapter/sheet bodies fetch one at a time. A model-piece
 failure never fails the gate; `scheduleGuruRank` retries in idle
-time after a search. After the gate, `startGuruRankNow()` warms
+time after a search. A piece fetch whose headers never arrive
+fails on the same stall limit as a stalled body
+(`downloadPieceResumable` in the same file), so a hanging model
+piece becomes that swallowed failure instead of holding the
+first-load screen at a fixed percent with no way through. After the gate, `startGuruRankNow()` warms
 the worker from cache so the first search never waits on it.
 
 ## Surfaces moved
