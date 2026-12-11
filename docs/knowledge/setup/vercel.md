@@ -25,11 +25,14 @@ does not belong here either; browser-first is the rule
   production branch `master`, python preset, Node 26.x.
 - Region `bom1` (Mumbai) — set in `vercel.json`.
 - Live: https://jeeguru.vercel.app (primary),
+  https://jeeguru.dpdns.org (custom domain, DigitalPlat DNS:
+  A @ + TXT _vercel verify record added 2026-12-11, Valid),
   https://jeerag.vercel.app alongside,
   https://jeerag-staging.vercel.app (same project; real DB —
   throwaway accounts only for tests).
 - Domains on project (verified 2026-12-11): jeeguru.vercel.app,
-  jeerag.vercel.app, jeerag-staging.vercel.app — all Valid;
+  jeeguru.dpdns.org, jeerag.vercel.app,
+  jeerag-staging.vercel.app — all Valid;
   `jeerag.work.gd` present but Verification Required (needs TXT
   `_vercel` record at its DNS host + A record; not usable yet).
   `*.pages.dev` addresses can NEVER be added to Vercel (no DNS
