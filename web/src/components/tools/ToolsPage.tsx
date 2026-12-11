@@ -4,23 +4,24 @@
 // adopted idea is "everything runs in your browser, files never
 // leave this device" — universal drop that figures out what a
 // file is, photo EXIF view + lossless metadata removal, image
-// compress/convert, scientific calculator, unit converter and QR
-// maker. All logic is our own code in lib/toolsCore; nothing is
+// compress/convert, scientific calculator, unit converter, QR
+// maker, and extra AI references saved in browser storage.
+// Social/post branding tools are NOT here (Suyash 2026-12-12):
+// they live in the YouTube editing/branding folder, not the app. All logic is our own code in lib/toolsCore; nothing is
 // uploaded anywhere, downloads are made on the device.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Calculator, Download, Image as ImageIcon, QrCode, Repeat,
-  Share2, ShieldCheck, Upload, Wrench, X,
+  BookmarkPlus, ShieldCheck, Trash2, Upload, Wrench, X,
 } from 'lucide-react'
 import {
-  FANCY_STYLES, SOCIAL_LIMITS, SOCIAL_PRESETS, UNIT_CATEGORIES, buildUtm,
-  cleanUrl, convertUnit, detectFile, encodeQr, evaluateExpression,
-  extractHashtags, extractMentions, fancyText, formatBytes, formatCaption,
-  formatHashtags, readExif, splitThread, stripMetadata, textStats,
-  type AngleMode, type DetectedFile, type ExifResult,
+  EXTRA_REFERENCES_KEY, UNIT_CATEGORIES, convertUnit, detectFile, encodeQr,
+  evaluateExpression, extraReferencesForAi, formatBytes, makeExtraReference,
+  mergeExtraReference, parseExtraReferences, readExif, stripMetadata, textStats,
+  type AngleMode, type DetectedFile, type ExifResult, type ExtraReference,
 } from '@/lib/toolsCore'
 
-type ToolId = 'drop' | 'photo' | 'calculator' | 'converter' | 'qr' | 'social'
+type ToolId = 'drop' | 'photo' | 'calculator' | 'converter' | 'qr'
 
 const TOOLS: { id: ToolId; label: string; icon: typeof Upload }[] = [
   { id: 'drop', label: 'Drop anything', icon: Upload },
@@ -28,7 +29,6 @@ const TOOLS: { id: ToolId; label: string; icon: typeof Upload }[] = [
   { id: 'calculator', label: 'Calculator', icon: Calculator },
   { id: 'converter', label: 'Converter', icon: Repeat },
   { id: 'qr', label: 'QR maker', icon: QrCode },
-  { id: 'social', label: 'Social', icon: Share2 },
 ]
 
 interface LoadedFile {
@@ -163,7 +163,6 @@ export function ToolsPage({
         {tool === 'calculator' && <CalculatorTool />}
         {tool === 'converter' && <ConverterTool />}
         {tool === 'qr' && <QrTool />}
-        {tool === 'social' && <SocialTool file={file} pick={() => inputRef.current?.click()} />}
       </div>
     </div>
   )
@@ -182,6 +181,13 @@ function DropTool({
   goTool: (t: ToolId) => void
 }) {
   const [hash, setHash] = useState<string | null>(null)
+  const [refs, setRefs] = useState<ExtraReference[]>(() =>
+    parseExtraReferences(typeof localStorage !== 'undefined' ? localStorage.getItem(EXTRA_REFERENCES_KEY) : null))
+  const [savedNote, setSavedNote] = useState<string | null>(null)
+  const saveRefs = (next: ExtraReference[]) => {
+    setRefs(next)
+    try { localStorage.setItem(EXTRA_REFERENCES_KEY, JSON.stringify(next)) } catch { /* storage full: list still shows this session */ }
+  }
   useEffect(() => {
     setHash(null)
     if (!file) return
@@ -252,6 +258,15 @@ function DropTool({
                 <button type="button" className={ghostBtn} onClick={() => goTool('calculator')}>
                   <Calculator className="size-4" aria-hidden /> Calculator
                 </button>
+                {text && (
+                  <button type="button" className={primaryBtn} onClick={() => {
+                    const ref = makeExtraReference(file.name, text)
+                    saveRefs(mergeExtraReference(refs, ref))
+                    setSavedNote(`Saved “${ref.name}” as an extra AI reference on this device.`)
+                  }}>
+                    <BookmarkPlus className="size-4" aria-hidden /> Save as AI reference
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -260,6 +275,39 @@ function DropTool({
               {text.slice(0, 4000)}
             </pre>
           )}
+        </section>
+      )}
+
+      {savedNote && <p role="status" className="text-ui text-ink-2">{savedNote}</p>}
+
+      {refs.length > 0 && (
+        <section className={card} aria-label="Saved AI references">
+          <p className="font-serif text-lg font-semibold text-foreground">Extra AI references</p>
+          <p className="mt-1 text-ui text-ink-2">
+            Saved only in this browser, on this device — never uploaded. The AI can use
+            these as extra reference material. Delete any you no longer want kept.
+          </p>
+          <ul className="mt-3 space-y-2">
+            {refs.map((r) => (
+              <li key={r.id} className="flex items-center gap-3 rounded-lg bg-raised px-3 py-2">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-ui font-medium text-foreground">{r.name}</span>
+                  <span className="block text-meta text-ink-3">
+                    {r.text.length.toLocaleString()} characters · {new Date(r.addedAt).toLocaleDateString()}
+                  </span>
+                </span>
+                <button type="button" aria-label={`Delete reference ${r.name}`}
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-interactive text-foreground hover:bg-panel"
+                  onClick={() => saveRefs(refs.filter((x) => x.id !== r.id))}>
+                  <Trash2 className="size-4" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className={`${ghostBtn} mt-3`}
+            onClick={() => download(extraReferencesForAi(refs), 'jee-guru-extra-references.txt', 'text/plain')}>
+            <Download className="size-4" aria-hidden /> Download reference pack
+          </button>
         </section>
       )}
     </div>
@@ -639,268 +687,6 @@ function QrTool() {
             </button>
           </div>
         </div>
-      )}
-    </section>
-  )
-}
-
-/* ---------------- social: image sizes, captions, links ---------- */
-
-function SocialTool({ file, pick }: { file: LoadedFile | null; pick: () => void }) {
-  const [tab, setTab] = useState<'image' | 'text' | 'link'>('image')
-  return (
-    <div className="space-y-4">
-      <div role="group" aria-label="Social tool" className="flex gap-2 overflow-x-auto pb-1">
-        {([['image', 'Post image'], ['text', 'Caption & thread'], ['link', 'Link tools']] as const).map(([id, label]) => (
-          <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)} className={chip(tab === id)}>
-            {label}
-          </button>
-        ))}
-      </div>
-      {tab === 'image' && <SocialImageTool file={file} pick={pick} />}
-      {tab === 'text' && <SocialTextTool />}
-      {tab === 'link' && <SocialLinkTool />}
-    </div>
-  )
-}
-
-function SocialImageTool({ file, pick }: { file: LoadedFile | null; pick: () => void }) {
-  const [presetId, setPresetId] = useState('yt-thumb')
-  const preset = SOCIAL_PRESETS.find((x) => x.id === presetId)!
-  const [headline, setHeadline] = useState('')
-  const [bg, setBg] = useState('#17130a')
-  const [fg, setFg] = useState('#ffffff')
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-
-  const draw = useCallback(async (canvas: HTMLCanvasElement) => {
-    canvas.width = preset.width
-    canvas.height = preset.height
-    const ctx = canvas.getContext('2d')!
-    ctx.fillStyle = bg
-    ctx.fillRect(0, 0, preset.width, preset.height)
-    if (file?.detected.isImage) {
-      try {
-        const bitmap = await createImageBitmap(new Blob([file.bytes as BlobPart]))
-        const scale = Math.max(preset.width / bitmap.width, preset.height / bitmap.height)
-        const w = bitmap.width * scale
-        const h = bitmap.height * scale
-        ctx.drawImage(bitmap, (preset.width - w) / 2, (preset.height - h) / 2, w, h)
-      } catch { /* plain background still works */ }
-    }
-    const words = headline.trim().split(/\s+/).filter(Boolean)
-    if (words.length) {
-      const size = Math.round(Math.min(preset.width, preset.height) * 0.11)
-      ctx.font = `700 ${size}px system-ui, sans-serif`
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      const lines: string[] = []
-      let line = ''
-      for (const w of words) {
-        const trial = line ? `${line} ${w}` : w
-        if (ctx.measureText(trial).width > preset.width * 0.88 && line) { lines.push(line); line = w }
-        else line = trial
-      }
-      if (line) lines.push(line)
-      const lh = size * 1.18
-      const blockH = lines.length * lh
-      ctx.fillStyle = 'rgba(0,0,0,0.55)'
-      ctx.fillRect(0, preset.height / 2 - blockH / 2 - size * 0.35, preset.width, blockH + size * 0.7)
-      ctx.fillStyle = fg
-      lines.forEach((l, i) =>
-        ctx.fillText(l, preset.width / 2, preset.height / 2 - blockH / 2 + lh * (i + 0.5)))
-    }
-  }, [preset, headline, bg, fg, file])
-
-  useEffect(() => {
-    if (canvasRef.current) void draw(canvasRef.current)
-  }, [draw])
-
-  const save = async () => {
-    const canvas = document.createElement('canvas')
-    await draw(canvas)
-    canvas.toBlob((blob) => {
-      if (blob) download(blob, `jeeguru-${preset.id}-${preset.width}x${preset.height}.png`, 'image/png')
-    }, 'image/png')
-  }
-
-  return (
-    <section className={card} aria-label="Social post image maker">
-      <p className="font-serif text-lg font-semibold text-foreground">Post image, exact size</p>
-      <p className="mt-1 text-ui text-ink-2">
-        Pick a platform size, drop a photo in Drop anything (or use a plain background),
-        add a headline. Made on this device at the exact pixels.
-      </p>
-      <div role="group" aria-label="Platform size" className="mt-4 flex gap-2 overflow-x-auto pb-1">
-        {SOCIAL_PRESETS.map((x) => (
-          <button key={x.id} type="button" aria-pressed={presetId === x.id}
-            onClick={() => setPresetId(x.id)} className={chip(presetId === x.id)}>
-            {x.label} {x.width}×{x.height}
-          </button>
-        ))}
-      </div>
-      <p className="mt-2 text-ui text-ink-2">{preset.note}.</p>
-      <label className="mt-4 block">
-        <span className="text-meta font-medium text-ink-2">Headline (optional)</span>
-        <input value={headline} onChange={(e) => setHeadline(e.target.value)} className={`${inputCls} mt-1`}
-          placeholder="Mock marks stuck? Fix the wrong list" />
-      </label>
-      <div className="mt-4 flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-2 text-ui text-ink-2">
-          Background
-          <input type="color" value={bg} onChange={(e) => setBg(e.target.value)}
-            className="h-11 w-14 cursor-pointer rounded-lg border border-border bg-raised" aria-label="Background colour" />
-        </label>
-        <label className="flex items-center gap-2 text-ui text-ink-2">
-          Text
-          <input type="color" value={fg} onChange={(e) => setFg(e.target.value)}
-            className="h-11 w-14 cursor-pointer rounded-lg border border-border bg-raised" aria-label="Text colour" />
-        </label>
-        <button type="button" className={ghostBtn} onClick={pick}>
-          <Upload className="size-4" aria-hidden /> {file?.detected.isImage ? 'Change photo' : 'Add photo'}
-        </button>
-      </div>
-      <canvas ref={canvasRef} aria-label={`${preset.label} preview`}
-        style={{ aspectRatio: `${preset.width} / ${preset.height}` }}
-        className="mx-auto mt-4 block max-h-80 w-auto max-w-full rounded-lg border border-border bg-raised" />
-      <button type="button" className={`${primaryBtn} mt-4`} onClick={() => void save()}>
-        <Download className="size-4" aria-hidden /> Download {preset.width}×{preset.height} PNG
-      </button>
-    </section>
-  )
-}
-
-function SocialTextTool() {
-  const [text, setText] = useState('')
-  const [tagInput, setTagInput] = useState('jee main 2027 physics')
-  const [style, setStyle] = useState<string>('bold')
-  const [copied, setCopied] = useState<string | null>(null)
-  const caption = formatCaption(text)
-  const thread = splitThread(text, 280)
-  const tags = formatHashtags(tagInput)
-  const foundTags = extractHashtags(text)
-  const foundMentions = extractMentions(text)
-  const copy = async (label: string, value: string) => {
-    try { await navigator.clipboard.writeText(value); setCopied(label) }
-    catch { setCopied(null) }
-  }
-  return (
-    <div className="space-y-4">
-      <section className={card} aria-label="Caption and thread">
-        <p className="font-serif text-lg font-semibold text-foreground">Caption, limits & thread</p>
-        <label className="mt-4 block">
-          <span className="sr-only">Post text</span>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={6}
-            className="w-full rounded-lg border border-input bg-raised px-3 py-2 text-ui text-foreground outline-none placeholder:text-ink-3 focus:border-highlight focus:ring-2 focus:ring-highlight/20"
-            placeholder="Write your post or caption here…" />
-        </label>
-        <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-4">
-          {SOCIAL_LIMITS.map((l) => (
-            <li key={l.id} className={`text-meta ${caption.length > l.limit ? 'font-semibold text-foreground' : 'text-ink-2'}`}>
-              {l.label}: {caption.length}/{l.limit}{caption.length > l.limit ? ' over' : ''}
-            </li>
-          ))}
-        </ul>
-        {(foundTags.length > 0 || foundMentions.length > 0) && (
-          <p className="mt-3 text-ui text-ink-2">
-            {foundTags.length > 0 && <>Hashtags: {foundTags.join(' ')} </>}
-            {foundMentions.length > 0 && <>Mentions: {foundMentions.join(' ')}</>}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" className={ghostBtn} disabled={!caption}
-            onClick={() => void copy('caption', caption)}>Copy clean caption</button>
-          <button type="button" className={ghostBtn} disabled={!thread.length}
-            onClick={() => void copy('thread', thread.join('\n\n'))}>Copy X thread ({thread.length})</button>
-          {copied && <span className="inline-flex items-center text-ui text-ink-2" role="status">Copied {copied}.</span>}
-        </div>
-        {thread.length > 1 && (
-          <ol className="mt-4 space-y-2">
-            {thread.map((post, i) => (
-              <li key={i} className="rounded-lg bg-raised p-3 text-ui whitespace-pre-wrap text-foreground">{post}</li>
-            ))}
-          </ol>
-        )}
-      </section>
-
-      <section className={card} aria-label="Hashtag formatter">
-        <p className="font-serif text-lg font-semibold text-foreground">Hashtags</p>
-        <label className="mt-4 block">
-          <span className="sr-only">Words to turn into hashtags</span>
-          <input value={tagInput} onChange={(e) => setTagInput(e.target.value)} className={inputCls}
-            placeholder="jee main 2027 physics" />
-        </label>
-        <p className="mt-3 text-ui break-words text-foreground">{tags.join(' ') || '—'}</p>
-        <button type="button" className={`${ghostBtn} mt-3`} disabled={!tags.length}
-          onClick={() => void copy('hashtags', tags.join(' '))}>Copy hashtags</button>
-      </section>
-
-      <section className={card} aria-label="Fancy text">
-        <p className="font-serif text-lg font-semibold text-foreground">Fancy text</p>
-        <div role="group" aria-label="Text style" className="mt-4 flex gap-2 overflow-x-auto pb-1">
-          {FANCY_STYLES.map((s) => (
-            <button key={s.id} type="button" aria-pressed={style === s.id}
-              onClick={() => setStyle(s.id)} className={chip(style === s.id)}>{s.label}</button>
-          ))}
-        </div>
-        <p className="mt-3 text-lg break-words text-foreground">
-          {fancyText(caption.split('\n')[0] || 'JEE Guru 2027', style)}
-        </p>
-        <button type="button" className={`${ghostBtn} mt-3`}
-          onClick={() => void copy('fancy text', fancyText(caption || 'JEE Guru 2027', style))}>
-          Copy styled text
-        </button>
-      </section>
-    </div>
-  )
-}
-
-function SocialLinkTool() {
-  const [url, setUrl] = useState('https://jeeguru.dpdns.org/?utm_source=instagram&utm_medium=social&utm_campaign=january')
-  const [source, setSource] = useState('youtube')
-  const [medium, setMedium] = useState('shorts')
-  const [campaign, setCampaign] = useState('mock-stuck')
-  const [copied, setCopied] = useState(false)
-  let cleaned = ''
-  let built = ''
-  let error: string | null = null
-  try { cleaned = cleanUrl(url) } catch { error = 'That does not look like a full link (start with https://).' }
-  try { built = buildUtm(cleaned || url, source, medium, campaign) } catch { /* shown above */ }
-  const copy = async (value: string) => {
-    try { await navigator.clipboard.writeText(value); setCopied(true) } catch { setCopied(false) }
-  }
-  return (
-    <section className={card} aria-label="Link cleaner and campaign builder">
-      <p className="font-serif text-lg font-semibold text-foreground">Clean link & campaign link</p>
-      <p className="mt-1 text-ui text-ink-2">
-        Strip tracking junk (utm, fbclid, gclid…) before sharing, or build a campaign
-        link so you can see which post brought students in.
-      </p>
-      <label className="mt-4 block">
-        <span className="text-meta font-medium text-ink-2">Link</span>
-        <input value={url} onChange={(e) => { setUrl(e.target.value); setCopied(false) }}
-          className={`${inputCls} mt-1`} inputMode="url" />
-      </label>
-      {error ? (
-        <p className="mt-3 text-ui text-ink-2" role="status">{error}</p>
-      ) : (
-        <>
-          <p className="mt-3 text-ui break-all text-foreground">Clean: {cleaned}</p>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {([['Source', source, setSource], ['Medium', medium, setMedium], ['Campaign', campaign, setCampaign]] as const).map(
-              ([label, value, set]) => (
-                <label key={label} className="block">
-                  <span className="text-meta font-medium text-ink-2">{label}</span>
-                  <input value={value} onChange={(e) => set(e.target.value)} className={`${inputCls} mt-1`} />
-                </label>
-              ))}
-          </div>
-          <p className="mt-3 text-ui break-all text-foreground">Campaign: {built}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" className={ghostBtn} onClick={() => void copy(cleaned)}>Copy clean link</button>
-            <button type="button" className={primaryBtn} onClick={() => void copy(built)}>Copy campaign link</button>
-            {copied && <span className="inline-flex items-center text-ui text-ink-2" role="status">Copied.</span>}
-          </div>
-        </>
       )}
     </section>
   )

@@ -673,157 +673,56 @@ export function encodeQr(text: string): QrCode {
   return { version, size, modules: best! }
 }
 
-/* ---------------- social tools (Jellykit social lesson, own code) ---- */
+/* ---------------- extra AI references (browser storage) ---------- */
+// Suyash 2026-12-12: social/post branding tools moved out of the
+// student app (they live in the YouTube editing/branding folder).
+// Study Tools keeps only study-relevant tools. A dropped text file
+// can be saved on this device as an extra reference the AI can use;
+// storage is browser-only (localStorage), nothing is uploaded and
+// nothing syncs to Supabase, so it costs no server quota.
 
-export interface SocialPreset { id: string; label: string; width: number; height: number; note: string }
-export const SOCIAL_PRESETS: SocialPreset[] = [
-  { id: 'ig-post', label: 'Instagram post', width: 1080, height: 1080, note: 'Square feed post' },
-  { id: 'ig-story', label: 'Instagram story / reel cover', width: 1080, height: 1920, note: 'Keep text away from top and bottom edges' },
-  { id: 'x-post', label: 'X post image', width: 1600, height: 900, note: 'In-feed, no crop surprise' },
-  { id: 'x-header', label: 'X header', width: 1500, height: 500, note: 'Profile picture covers bottom-left' },
-  { id: 'yt-thumb', label: 'YouTube thumbnail', width: 1280, height: 720, note: 'Big readable words, few of them' },
-  { id: 'yt-banner', label: 'YouTube banner', width: 2560, height: 1440, note: 'Safe centre is about 1235x338' },
-  { id: 'og', label: 'Link preview (OG)', width: 1200, height: 630, note: 'WhatsApp / X / LinkedIn link card' },
-  { id: 'linkedin-post', label: 'LinkedIn post', width: 1200, height: 627, note: 'Feed image' },
-  { id: 'linkedin-banner', label: 'LinkedIn banner', width: 1584, height: 396, note: 'Profile background' },
-  { id: 'profile', label: 'Profile picture', width: 800, height: 800, note: 'Square, shown round most places' },
-]
+export const EXTRA_REFERENCES_KEY = 'jeeguru:extra-references:v1'
+export const EXTRA_REFERENCE_MAX_CHARS = 20000
+export const EXTRA_REFERENCES_MAX = 20
 
-export const SOCIAL_LIMITS: { id: string; label: string; limit: number }[] = [
-  { id: 'x', label: 'X post', limit: 280 },
-  { id: 'threads', label: 'Threads post', limit: 500 },
-  { id: 'ig-caption', label: 'Instagram caption', limit: 2200 },
-  { id: 'ig-bio', label: 'Instagram bio', limit: 150 },
-  { id: 'linkedin', label: 'LinkedIn post', limit: 3000 },
-  { id: 'tiktok', label: 'TikTok caption', limit: 2200 },
-  { id: 'yt-title', label: 'YouTube title', limit: 100 },
-  { id: 'yt-desc', label: 'YouTube description', limit: 5000 },
-]
-
-/** Words -> clean unique #CamelCase hashtags. */
-export function formatHashtags(input: string): string[] {
-  const seen = new Set<string>()
-  const out: string[] = []
-  for (const raw of input.split(/[\s,]+/)) {
-    const clean = raw.replace(/^#+/, '').replace(/[^A-Za-z0-9_]/g, '')
-    if (!clean || /^\d/.test(clean)) continue // hashtags cannot start with a number
-    const tag = '#' + clean.charAt(0).toUpperCase() + clean.slice(1)
-    const key = tag.toLowerCase()
-    if (!seen.has(key)) { seen.add(key); out.push(tag) }
-  }
-  return out
+export interface ExtraReference {
+  id: string
+  name: string
+  text: string
+  addedAt: number
 }
 
-export function extractHashtags(text: string): string[] {
-  return [...new Set(text.match(/#[A-Za-z0-9_]+/g) ?? [])]
-}
-export function extractMentions(text: string): string[] {
-  return [...new Set(text.match(/@[A-Za-z0-9_.]+/g) ?? [])]
-}
-
-/** Caption with safe line breaks: blank lines kept, trailing spaces gone. */
-export function formatCaption(text: string): string {
-  return text.replace(/\r\n?/g, '\n').split('\n')
-    .map((l) => l.replace(/[ \t]+$/g, ''))
-    .join('\n').replace(/\n{3,}/g, '\n\n').trim()
+export function makeExtraReference(name: string, text: string, now = Date.now()): ExtraReference {
+  const clean = text.replace(/\r\n?/g, '\n').trim().slice(0, EXTRA_REFERENCE_MAX_CHARS)
+  let h = 0
+  const seed = `${name}\n${clean}`
+  for (let i = 0; i < seed.length; i++) h = ((h << 5) - h + seed.charCodeAt(i)) | 0
+  return { id: `ref-${(h >>> 0).toString(36)}`, name: name.trim() || 'Reference', text: clean, addedAt: now }
 }
 
-/** Split long text into numbered posts that each fit the limit. */
-export function splitThread(text: string, limit = 280): string[] {
-  const words = formatCaption(text).split(/\s+/).filter(Boolean)
-  if (!words.length) return []
-  const chunks: string[] = []
-  let cur = ''
-  for (const w of words) {
-    // reserve room for " (12/12)" suffix
-    const trial = cur ? `${cur} ${w}` : w
-    if (trial.length + 8 <= limit || !cur) cur = trial
-    else { chunks.push(cur); cur = w }
-  }
-  if (cur) chunks.push(cur)
-  if (chunks.length === 1) return chunks
-  return chunks.map((c, i) => `${c} (${i + 1}/${chunks.length})`)
+/** Newest first, same file saved twice replaces itself, capped list. */
+export function mergeExtraReference(list: ExtraReference[], ref: ExtraReference): ExtraReference[] {
+  if (!ref.text) return list
+  return [ref, ...list.filter((r) => r.id !== ref.id)].slice(0, EXTRA_REFERENCES_MAX)
 }
 
-const TRACKING_PARAMS = /^(utm_|fbclid$|gclid$|dclid$|msclkid$|mc_cid$|mc_eid$|igshid$|si$|feature$|ref$|ref_src$|_hsenc$|_hsmi$|vero_|oly_|__s$|yclid$|twclid$|ttclid$)/
-/** Strip tracking parameters from a link; keep the real ones. */
-export function cleanUrl(input: string): string {
-  const url = new URL(input.trim())
-  for (const key of [...url.searchParams.keys()]) {
-    if (TRACKING_PARAMS.test(key)) url.searchParams.delete(key)
-  }
-  return url.toString()
+export function parseExtraReferences(raw: string | null): ExtraReference[] {
+  if (!raw) return []
+  try {
+    const data = JSON.parse(raw) as unknown
+    if (!Array.isArray(data)) return []
+    return data.filter(
+      (r): r is ExtraReference =>
+        !!r && typeof r === 'object' &&
+        typeof (r as ExtraReference).id === 'string' &&
+        typeof (r as ExtraReference).name === 'string' &&
+        typeof (r as ExtraReference).text === 'string' &&
+        typeof (r as ExtraReference).addedAt === 'number',
+    ).slice(0, EXTRA_REFERENCES_MAX)
+  } catch { return [] }
 }
 
-export function buildUtm(base: string, source: string, medium: string, campaign: string): string {
-  const url = new URL(base.trim())
-  if (source.trim()) url.searchParams.set('utm_source', source.trim())
-  if (medium.trim()) url.searchParams.set('utm_medium', medium.trim())
-  if (campaign.trim()) url.searchParams.set('utm_campaign', campaign.trim())
-  return url.toString()
-}
-
-/* Unicode fancy text: maps A-Z a-z 0-9 into styled alphabets. */
-const FANCY: Record<string, { upper: number; lower: number; digit?: number }> = {
-  bold: { upper: 0x1d400, lower: 0x1d41a, digit: 0x1d7ce },
-  italic: { upper: 0x1d434, lower: 0x1d44e },
-  boldItalic: { upper: 0x1d468, lower: 0x1d482 },
-  script: { upper: 0x1d49c, lower: 0x1d4b6 },
-  monospace: { upper: 0x1d670, lower: 0x1d68a, digit: 0x1d7f6 },
-  doubleStruck: { upper: 0x1d538, lower: 0x1d552, digit: 0x1d7d8 },
-}
-const FANCY_EXCEPTIONS: Record<string, string> = {
-  // script capitals that live in Letterlike Symbols instead
-  B: '\u212c', E: '\u2130', F: '\u2131', H: '\u210b', I: '\u2110',
-  L: '\u2112', M: '\u2133', R: '\u211b', e: '\u212f', g: '\u210a', o: '\u2134',
-  h: '\u210e', // italic h is Planck constant
-}
-export const FANCY_STYLES = [
-  { id: 'bold', label: 'Bold' }, { id: 'italic', label: 'Italic' },
-  { id: 'boldItalic', label: 'Bold italic' }, { id: 'script', label: 'Script' },
-  { id: 'monospace', label: 'Monospace' }, { id: 'doubleStruck', label: 'Double-struck' },
-  { id: 'smallCaps', label: 'Small caps' }, { id: 'bubble', label: 'Bubble' },
-  { id: 'strikethrough', label: 'Strikethrough' }, { id: 'upsideDown', label: 'Upside down' },
-] as const
-
-const DOUBLE_EXCEPTIONS: Record<string, string> = {
-  C: '\u2102', H: '\u210d', N: '\u2115', P: '\u2119', Q: '\u211a', R: '\u211d', Z: '\u2124',
-}
-const SMALL_CAPS = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ'
-const UPSIDE = 'ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz'
-export function fancyText(text: string, style: string): string {
-  if (style === 'smallCaps') {
-    return [...text].map((c) => {
-      const i = c.toLowerCase().charCodeAt(0) - 97
-      return i >= 0 && i < 26 && /[a-z]/i.test(c) ? SMALL_CAPS[i] : c
-    }).join('')
-  }
-  if (style === 'bubble') {
-    return [...text].map((c) => {
-      if (/[a-z]/i.test(c)) return String.fromCodePoint(0x24d0 + c.toLowerCase().charCodeAt(0) - 97)
-      if (c >= '1' && c <= '9') return String.fromCodePoint(0x2460 + c.charCodeAt(0) - 49)
-      if (c === '0') return '⓪'
-      return c
-    }).join('')
-  }
-  if (style === 'strikethrough') return [...text].map((c) => (c === '\n' ? c : c + '\u0336')).join('')
-  if (style === 'upsideDown') {
-    return [...text].reverse().map((c) => {
-      const i = c.toLowerCase().charCodeAt(0) - 97
-      if (i >= 0 && i < 26 && /[a-z]/i.test(c)) return UPSIDE[i]
-      if (c >= '0' && c <= '9') return '0ƖᄅƐㄣϛ9ㄥ86'[c.charCodeAt(0) - 48]
-      return c
-    }).join('')
-  }
-  const map = FANCY[style]
-  if (!map) return text
-  return [...text].map((c) => {
-    if (style === 'script' && FANCY_EXCEPTIONS[c]) return FANCY_EXCEPTIONS[c]
-    if (style === 'doubleStruck' && DOUBLE_EXCEPTIONS[c]) return DOUBLE_EXCEPTIONS[c]
-    if (style === 'italic' && c === 'h') return FANCY_EXCEPTIONS.h
-    if (c >= 'A' && c <= 'Z') return String.fromCodePoint(map.upper + c.charCodeAt(0) - 65)
-    if (c >= 'a' && c <= 'z') return String.fromCodePoint(map.lower + c.charCodeAt(0) - 97)
-    if (map.digit && c >= '0' && c <= '9') return String.fromCodePoint(map.digit + c.charCodeAt(0) - 48)
-    return c
-  }).join('')
+/** Plain block the teacher/AI can read as extra reference material. */
+export function extraReferencesForAi(list: ExtraReference[]): string {
+  return list.map((r) => `## Extra reference: ${r.name}\n${r.text}`).join('\n\n')
 }
