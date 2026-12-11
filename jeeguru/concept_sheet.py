@@ -20,6 +20,7 @@ _DATA: dict[str, dict[str, Any]] | None = None
 _LINKS: dict[str, dict[str, Any]] | None = None
 _TOPICS: dict[str, dict[str, Any]] | None = None
 _INDEX: list[dict[str, Any]] | None = None
+_MATHS: dict[str, dict[str, Any]] | None = None
 
 # The files table stores subjects lowercase ("maths"); the library's
 # display subjects are the authored notes' ("Mathematics"). A chapter
@@ -75,6 +76,26 @@ def _load_topics() -> dict[str, dict[str, Any]]:
         _TOPICS = {str(k): v for k, v in raw.items()
                    if isinstance(v, dict) and isinstance(v.get("topics"), list)}
     return _TOPICS
+
+
+def _load_maths() -> dict[str, dict[str, Any]]:
+    """Maths sheets (``maths_concept_sheets.json``), keyed by PYQ-bank
+    chapter. Built PYQ-first (Suyash, 2026-12-11): the Maths notes
+    alone sit below PYQ level, so each sheet is weighted by every JEE
+    Main Maths question 2020-2026 in that chapter, with the notes
+    headings as coverage check and an NCERT HOTS callout inside the
+    sheet (never a separate NCERT sheet). No page is invented: items
+    carry page None until the new Maths notes are indexed with
+    verified pages, so no page chip renders for them yet."""
+    global _MATHS
+    if _MATHS is None:
+        path = Path(__file__).with_name("maths_concept_sheets.json")
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        _MATHS = {str(k): v for k, v in raw.items() if isinstance(v, dict)}
+    return _MATHS
 
 
 def _entry_counts(entry: dict[str, Any]) -> dict[str, int]:
@@ -207,6 +228,32 @@ def index() -> list[dict[str, Any]]:
             "topics": summaries or [],
             "searchText": " ".join(hay).lower(),
         })
+    for i, (chapter, note) in enumerate(sorted(
+            _load_maths().items(),
+            key=lambda kv: -int((kv[1].get("pyqEvidence") or {})
+                                .get("asked2020_2026") or 0))):
+        counts = _entry_counts(note)
+        hay = [chapter, str(note.get("title", "")), str(note.get("topic", ""))]
+        hay += [str(f.get("label", "")) for f in note.get("formulas", [])]
+        hay += [str(p.get("pattern", "")) for p in note.get("patterns", [])]
+        rows.append({
+            "file": f"maths:{chapter}",
+            "chapterNo": 1000 + i,
+            "chapter": chapter,
+            "topic": note.get("topic", ""),
+            "title": note.get("title", ""),
+            "subject": "Mathematics",
+            "thin": False,
+            "covered": True,
+            "counts": counts,
+            "syllabus": [],
+            "topIdeas": [],
+            "bankChapter": chapter,
+            "bankSubject": "mathematics",
+            "topicCount": 0,
+            "topics": [],
+            "searchText": " ".join(hay).lower(),
+        })
     rows.sort(key=lambda r: r["chapterNo"])
     _INDEX = rows
     return rows
@@ -337,6 +384,23 @@ def build(chapter: str, topic: str | None = None) -> dict:
     chapter = str(chapter or "").strip()
     if not chapter:
         return _gap("", "Choose a chapter to open its concept sheet.")
+    maths = _load_maths()
+    wanted = _norm(chapter)
+    maths_key = next((k for k in maths if _norm(k) == wanted), None)
+    if maths_key is not None and not topic:
+        note = maths[maths_key]
+        payload = _shape_payload(
+            note, f"maths:{maths_key}",
+            chapter=maths_key,
+            given=f"Mathematics · {maths_key}",
+            find=note.get("title", ""),
+            subject="Mathematics", topic=note.get("topic", ""),
+            title=note.get("title", ""), thin=False,
+            gap=("Built from every JEE Main Maths question in this chapter "
+                 "(2020-2026) plus the notes headings; page chips arrive "
+                 "when the new Maths notes finish indexing."))
+        payload["pyqEvidence"] = note.get("pyqEvidence")
+        return payload
     row = _find_row(chapter)
     if not row:
         return _gap(chapter, f"These notes do not cover {chapter}. No concept note was added from outside the notes.")

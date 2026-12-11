@@ -66,8 +66,10 @@ def main() -> int:
         if not isinstance(rows, list):
             fail("index is not a list")
         notes = json.loads((ROOT / "jeeguru" / "concept_notes.json").read_text(encoding="utf-8"))
-        if len(rows) != len(notes):
-            fail(f"index has {len(rows)} rows, concept_notes.json has {len(notes)}")
+        maths = json.loads((ROOT / "jeeguru" / "maths_concept_sheets.json").read_text(encoding="utf-8"))
+        if len(rows) != len(notes) + len(maths):
+            fail(f"index has {len(rows)} rows, concept_notes.json has {len(notes)}"
+                 f" and maths_concept_sheets.json has {len(maths)}")
         numbers = [r["chapterNo"] for r in rows]
         if numbers != sorted(numbers) or len(set(numbers)) != len(numbers):
             fail("rows are not in unique chapter-number order")
@@ -83,7 +85,9 @@ def main() -> int:
         bank_linked = 0
         syllabus_linked = 0
         for row in rows:
-            note = notes.get(row["file"])
+            note = (maths.get(row["file"][len("maths:"):])
+                    if row["file"].startswith("maths:")
+                    else notes.get(row["file"]))
             if note is None:
                 fail(f"index row for unknown notes file: {row['file']}")
             if not row["covered"]:

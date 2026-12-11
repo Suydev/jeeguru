@@ -20,6 +20,8 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/google-signin.md` — Google sign-in wiring.
 - `docs/knowledge/one-harness.md` — ONE teacher agent, all tools,
   every surface; moving never kills it (`jeeguru/harness.py`).
+- `docs/knowledge/maths-concept-sheets.md` — Maths sheets built
+  PYQ-first (2020-2026), NCERT HOTS inside, where/how to rebuild.
 - `docs/knowledge/max-github-min-vercel.md` — hosting split route table.
 - `docs/knowledge/notes-ocr-index.md` — new-notes OCR (Tesseract),
   tagged index database, Concept Sheets + NCERT HOTS rule.
