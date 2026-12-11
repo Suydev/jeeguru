@@ -12,6 +12,9 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/agent-notes.md` — agent notes: written vs
   spoken teacher voice, point-then-name, guardrails
   (`jeeguru/agent_notes.py`).
+- `docs/knowledge/auth-settings.md` — auth pages (magic link,
+  invite, change email, reauthentication, reset, delete account)
+  + Settings Account group.
 - `docs/knowledge/big-files.md` — every big file/feature: what is
   written where, dependencies, how built, where to change.
 - `docs/knowledge/browser-search.md` — browser search + GuruRank.

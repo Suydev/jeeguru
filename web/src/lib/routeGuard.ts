@@ -1,7 +1,7 @@
 import type { AuthStatus } from '@/lib/auth'
 
 export type RouteClass = 'public' | 'auth-only' | 'app'
-export type RouteId = 'walk-fixture' | 'qis-fixture' | 'drill-fixture' | 'fixture' | 'login' | 'signup' | 'forgot-password' | 'reset-password' | 'claim' | 'app'
+export type RouteId = 'walk-fixture' | 'qis-fixture' | 'drill-fixture' | 'fixture' | 'login' | 'signup' | 'forgot-password' | 'reset-password' | 'claim' | 'magic-link' | 'invite' | 'auth-callback' | 'app'
 
 type RouteMatch =
   | { hash: string }
@@ -32,6 +32,10 @@ export const ROUTE_TABLE: readonly RouteDefinition[] = [
   // The reset page must render whoever opens the email link — signed in
   // or not — so it is public, unlike the other auth pages.
   { id: 'reset-password', class: 'public', match: { pathname: '/reset-password' } },
+  { id: 'magic-link', class: 'auth-only', match: { pathname: '/magic-link' } },
+  // Email-link landings render whoever opens the mail, signed in or not.
+  { id: 'invite', class: 'public', match: { pathname: '/invite' } },
+  { id: 'auth-callback', class: 'public', match: { pathname: '/auth/callback' } },
   { id: 'app', class: 'app', match: { default: true } },
 ]
 

@@ -57,6 +57,8 @@ RECOVER_WINDOW_SECONDS = 60 * 60
 APP_BASE_URL = os.environ.get("JEEGURU_APP_URL",
                               "https://jeeguru.vercel.app").rstrip("/")
 RESET_PAGE_URL = APP_BASE_URL + "/reset-password"
+MAGIC_PAGE_URL = APP_BASE_URL + "/magic-link"
+INVITE_PAGE_URL = APP_BASE_URL + "/invite"
 
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -544,6 +546,211 @@ def reset_password(req: Request):
                         (account["id"],))
     return _response(200, {"ok": True, "message":
                            "Your password has been set. Log in with it now."})
+
+
+
+def _verified_account(req: Request, password: str):
+    """Logged-in account + password re-check. Returns (account, token,
+    error_response); exactly one of account/error is set."""
+    with cloud_store.connect() as con:
+        account = current_account(con, req.cookies)
+    if not account:
+        return None, None, _response(401, {"message": "Log in first."})
+    if not account.get("auth_user_id") or not account.get("email"):
+        return None, None, _response(409, {
+            "message": "This account still uses its old password. "
+                       "Finish the one-time email setup first."})
+    try:
+        status, body = supabase_auth.sign_in(account["email"], password)
+    except supabase_auth.SupabaseAuthUnavailable:
+        return None, None, _response(503, {
+            "message": "Accounts are unavailable right now. Try again shortly."})
+    if status != 200:
+        return None, None, _response(401, {
+            "message": "Password is incorrect."})
+    return account, body.get("access_token"), None
+
+
+def magic_link(req: Request):
+    """POST /api/auth/magic-link — email a one-time sign-in link.
+    Same generic answer whether or not the email has an account."""
+    email = _email_key(str(req.json.get("email") or ""))
+    generic = {"ok": True, "message":
+               "If that email has a JEE Guru account, a sign-in link "
+               "is on its way."}
+    if not _valid_email(email) or not supabase_auth.configured():
+        return _response(200, generic)
+    key = f"recover:{email}|{req.ip or '0.0.0.0'}"
+    with cloud_store.connect() as con:
+        row = con.execute(
+            "SELECT key, failures, window_start FROM login_attempts "
+            "WHERE key = %s", (key,)).fetchone()
+        if _retry_after(row, limit=RECOVER_MAX_PER_WINDOW,
+                        window=RECOVER_WINDOW_SECONDS):
+            return _response(200, generic)
+        account = con.execute(
+            "SELECT id FROM accounts WHERE lower(email) = %s "
+            "AND auth_user_id IS NOT NULL", (email,)).fetchone()
+        if account:
+            try:
+                supabase_auth.magic_link(email, MAGIC_PAGE_URL)
+                _bump_attempt(con, key, RECOVER_WINDOW_SECONDS)
+            except supabase_auth.SupabaseAuthUnavailable:
+                pass
+    return _response(200, generic)
+
+
+def token_session(req: Request):
+    """POST /api/auth/token-session — a magic/invite/confirm email link
+    lands with a short-lived access token; exchange it for the app
+    session cookie. Creates the link row for invited students."""
+    token = str(req.json.get("accessToken") or "")
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
+    if not token:
+        return _response(401, {"message":
+                               "That link is missing its code. Request a new one."})
+    try:
+        status, user = supabase_auth.user_for_token(token)
+    except supabase_auth.SupabaseAuthUnavailable:
+        return _response(503, {"message":
+                               "Accounts are unavailable right now. Try again shortly."})
+    if status != 200 or not user.get("id") or not user.get("email"):
+        return _response(401, {"message":
+                               "That link has expired or was already used. Request a new one."})
+    email = _email_key(user["email"])
+    with cloud_store.connect() as con:
+        account = con.execute(
+            "SELECT id, name FROM accounts WHERE auth_user_id = %s",
+            (user["id"],)).fetchone()
+        if not account:
+            account = con.execute(
+                "SELECT id, name FROM accounts WHERE lower(email) = %s",
+                (email,)).fetchone()
+            if account:
+                con.execute(
+                    "UPDATE accounts SET auth_user_id = %s WHERE id = %s",
+                    (user["id"], account["id"]))
+            else:
+                account = _insert_account(con, email, user["id"])
+        return _new_session(con, account)
+
+
+def invite(req: Request):
+    """POST /api/auth/invite — logged-in only: invite a friend by email.
+    Supabase sends the invite template; no account exists until they
+    open the link and set a password."""
+    email = _email_key(str(req.json.get("email") or ""))
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
+    if not _valid_email(email):
+        return _response(400, {"message": "Enter a valid email address."})
+    with cloud_store.connect() as con:
+        if not current_account(con, req.cookies):
+            return _response(401, {"message": "Log in first."})
+        existing = con.execute(
+            "SELECT id FROM accounts WHERE lower(email) = %s",
+            (email,)).fetchone()
+    if existing:
+        return _response(409, {"message":
+                               "That email already has a JEE Guru account."})
+    try:
+        status, _body = supabase_auth.invite_user(email, INVITE_PAGE_URL)
+    except supabase_auth.SupabaseAuthUnavailable:
+        return _response(503, {"message":
+                               "Accounts are unavailable right now. Try again shortly."})
+    if status not in (200, 201):
+        return _response(502, {"message":
+                               "Could not send the invite. Try again."})
+    return _response(200, {"ok": True, "message": "Invite sent."})
+
+
+def change_email(req: Request):
+    """POST /api/auth/change-email — logged-in + password check, then
+    Supabase emails confirmation links; the address moves only after
+    the student confirms from the mail."""
+    new_email = _email_key(str(req.json.get("email") or ""))
+    password = str(req.json.get("password") or "")
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
+    if not _valid_email(new_email):
+        return _response(400, {"message": "Enter a valid email address."})
+    account, token, error = _verified_account(req, password)
+    if error:
+        return error
+    if new_email == _email_key(account["email"]):
+        return _response(400, {"message": "That is already your email."})
+    with cloud_store.connect() as con:
+        taken = con.execute(
+            "SELECT id FROM accounts WHERE lower(email) = %s AND id <> %s",
+            (new_email, account["id"])).fetchone()
+    if taken:
+        return _response(409, {"message":
+                               "An account with this email already exists."})
+    if not token:
+        return _response(502, {"message":
+                               "Could not start the email change. Try again."})
+    try:
+        status, _body = supabase_auth.update_email(token, new_email)
+    except supabase_auth.SupabaseAuthUnavailable:
+        return _response(503, {"message":
+                               "Accounts are unavailable right now. Try again shortly."})
+    if status != 200:
+        return _response(502, {"message":
+                               "Could not start the email change. Try again."})
+    return _response(200, {"ok": True, "message":
+                           "Check your mail and confirm the new email. "
+                           "Your login email changes only after you confirm."})
+
+
+def reauthenticate(req: Request):
+    """POST /api/auth/reauthenticate — password check, then Supabase
+    emails a fresh security code (reauthentication template)."""
+    password = str(req.json.get("password") or "")
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
+    _account, token, error = _verified_account(req, password)
+    if error:
+        return error
+    if token:
+        try:
+            supabase_auth.reauthenticate(token)
+        except supabase_auth.SupabaseAuthUnavailable:
+            pass
+    return _response(200, {"ok": True, "message":
+                           "Password confirmed. A security code is on "
+                           "its way to your email."})
+
+
+def delete_account(req: Request):
+    """POST /api/auth/delete-account — logged-in + password check, then
+    delete the Supabase user and the account row. Every student-data
+    table references accounts(id) ON DELETE CASCADE (settings,
+    sessions, chats, exchanges, deck, runs, attempts, walks, error
+    logs, usage), so one delete removes the student's data with it."""
+    password = str(req.json.get("password") or "")
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
+    account, _token, error = _verified_account(req, password)
+    if error:
+        return error
+    try:
+        status, _body = supabase_auth.admin_delete_user(account["auth_user_id"])
+    except supabase_auth.SupabaseAuthUnavailable:
+        return _response(503, {"message":
+                               "Accounts are unavailable right now. Try again shortly."})
+    if status not in (200, 204, 404):
+        return _response(502, {"message":
+                               "Could not delete the account. Try again."})
+    with cloud_store.connect() as con:
+        con.execute("DELETE FROM accounts WHERE id = %s", (account["id"],))
+    return _response(200, {"ok": True, "message": "Your account is deleted."},
+                     {"Set-Cookie": _clear_cookie()})
 
 
 def change_password(req: Request):

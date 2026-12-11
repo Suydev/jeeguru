@@ -97,6 +97,12 @@ const AUTH_OP_LABEL: Record<string, string> = {
   '/api/auth/forgot-password': 'Forgot password',
   '/api/auth/reset-password': 'Password reset',
   '/api/auth/change-password': 'Change password',
+  '/api/auth/magic-link': 'Sign-in link',
+  '/api/auth/token-session': 'Email link',
+  '/api/auth/invite': 'Invite',
+  '/api/auth/change-email': 'Change email',
+  '/api/auth/reauthenticate': 'Security check',
+  '/api/auth/delete-account': 'Delete account',
 }
 
 async function postCredentials(
@@ -268,6 +274,46 @@ class BrowserAuthStore {
       currentPassword,
       newPassword,
     })
+  }
+
+  async magicLink(email: string): Promise<SimpleResult> {
+    return postSimple('/api/auth/magic-link', { email })
+  }
+
+  async tokenSession(accessToken: string): Promise<AuthResult> {
+    try {
+      const res = await postBounded('/api/auth/token-session', { accessToken })
+      const body = await readJson<SessionResponse>(res)
+      const session = validSession(body)
+      if (res.ok && session) {
+        this.set({ status: 'signed-in', session, error: null })
+        return { ok: true, session }
+      }
+      return { ok: false, session: null, message: body?.message }
+    } catch {
+      return { ok: false, session: null, message: 'Could not reach the server. Try again.' }
+    }
+  }
+
+  async invite(email: string): Promise<SimpleResult> {
+    return postSimple('/api/auth/invite', { email })
+  }
+
+  async changeEmail(email: string, password: string): Promise<SimpleResult> {
+    return postSimple('/api/auth/change-email', { email, password })
+  }
+
+  async reauthenticate(password: string): Promise<SimpleResult> {
+    return postSimple('/api/auth/reauthenticate', { password })
+  }
+
+  async deleteAccount(password: string): Promise<SimpleResult> {
+    const result = await postSimple('/api/auth/delete-account', { password })
+    if (result.ok) {
+      void clearAudioCache()
+      this.set({ status: 'signed-out', session: null, error: null })
+    }
+    return result
   }
 
   async logout(): Promise<void> {

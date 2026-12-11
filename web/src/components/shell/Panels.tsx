@@ -1630,6 +1630,122 @@ function ChangePasswordSection() {
   )
 }
 
+
+function AccountGroupSection() {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [inviteEmail, setInviteEmail] = useState('')
+  const [pending, setPending] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [askDelete, setAskDelete] = useState(false)
+  const [deletePassword, setDeletePassword] = useState('')
+
+  async function run(kind: string, fn: () => Promise<{ ok: boolean; message?: string }>, okMsg: string) {
+    setPending(kind); setError(null)
+    try {
+      const r = await fn()
+      if (r.ok) toast(r.message ?? okMsg)
+      else setError(r.message ?? 'That did not work. Try again.')
+      return r.ok
+    } finally { setPending(null) }
+  }
+
+  return (
+    <div className="space-y-6">
+      <ChangePasswordSection />
+
+      <section className="space-y-3" aria-labelledby="change-email-heading">
+        <div>
+          <Label id="change-email-heading">Change email</Label>
+          <p className="text-meta text-ink-3">
+            We email a confirmation link. Your login email changes only
+            after you confirm from your mail.
+          </p>
+        </div>
+        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+          placeholder="New email" autoComplete="email" autoCapitalize="none"
+          spellCheck={false} disabled={pending !== null} className="h-11" aria-label="New email" />
+        <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+          placeholder="Your password" autoComplete="current-password"
+          disabled={pending !== null} className="h-11" aria-label="Your password" />
+        <Button className="h-11" disabled={pending !== null}
+          onClick={() => void run('email', () => authClient.changeEmail(email.trim(), password), 'Confirmation mail sent')}>
+          {pending === 'email' ? 'Sending…' : 'Send confirmation mail'}
+        </Button>
+      </section>
+
+      <section className="space-y-3" aria-labelledby="invite-heading">
+        <div>
+          <Label id="invite-heading">Invite a friend</Label>
+          <p className="text-meta text-ink-3">
+            We email them an invite. They pick a password and start studying.
+          </p>
+        </div>
+        <Input type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)}
+          placeholder="Friend's email" autoComplete="email" autoCapitalize="none"
+          spellCheck={false} disabled={pending !== null} className="h-11" aria-label="Friend's email" />
+        <Button className="h-11" disabled={pending !== null}
+          onClick={() => void run('invite', () => authClient.invite(inviteEmail.trim()), 'Invite sent')}>
+          {pending === 'invite' ? 'Sending…' : 'Send invite'}
+        </Button>
+      </section>
+
+      <section className="space-y-3" aria-labelledby="security-heading">
+        <div>
+          <Label id="security-heading">Security check</Label>
+          <p className="text-meta text-ink-3">
+            Confirm your password and we email a fresh security code.
+          </p>
+        </div>
+        <Button variant="outline" className="h-11" disabled={pending !== null || !password}
+          onClick={() => void run('reauth', () => authClient.reauthenticate(password), 'Security code sent')}>
+          {pending === 'reauth' ? 'Checking…' : 'Email me a security code'}
+        </Button>
+        {!password ? <p className="text-meta text-ink-3">Type your password in Change email above first.</p> : null}
+      </section>
+
+      <section className="space-y-3 rounded-xl border border-destructive/40 bg-panel p-4" aria-labelledby="delete-heading">
+        <div>
+          <Label id="delete-heading">Delete account</Label>
+          <p className="text-meta text-ink-3">
+            Deletes your account, chats, Doubt Deck and settings. This
+            cannot be undone.
+          </p>
+        </div>
+        {!askDelete ? (
+          <Button variant="destructive" className="h-11" onClick={() => setAskDelete(true)}>
+            Delete my account
+          </Button>
+        ) : (
+          <div className="space-y-3">
+            <p role="alert" className="text-ui font-medium text-ink-1">
+              Do you really want to delete your account?
+            </p>
+            <Input type="password" value={deletePassword}
+              onChange={(e) => setDeletePassword(e.target.value)}
+              placeholder="Type your password to confirm"
+              autoComplete="current-password" disabled={pending !== null}
+              className="h-11" aria-label="Password to confirm deletion" />
+            <div className="flex flex-wrap gap-2">
+              <Button variant="destructive" className="h-11" disabled={pending !== null || !deletePassword}
+                onClick={() => void run('delete', () => authClient.deleteAccount(deletePassword), 'Account deleted')
+                  .then((ok) => { if (ok) window.location.assign('/login') })}>
+                {pending === 'delete' ? 'Deleting…' : 'Yes, delete my account'}
+              </Button>
+              <Button variant="ghost" className="h-11" disabled={pending !== null}
+                onClick={() => { setAskDelete(false); setDeletePassword('') }}>
+                Keep my account
+              </Button>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {error ? <p role="alert" className="text-ui text-error">{error}</p> : null}
+    </div>
+  )
+}
+
 /**
  * Premium's wallpaper picker (Settings → General, shown only while
  * Premium is the theme). Bundled photographs plus the student's own
@@ -2031,7 +2147,7 @@ export function SettingsDialog({
           </TabsContent>
 
           <TabsContent value="account" className="pt-4">
-            <ChangePasswordSection />
+            <AccountGroupSection />
           </TabsContent>
 
           <TabsContent value="data" className="pt-4">

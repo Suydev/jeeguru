@@ -136,6 +136,35 @@ def sign_in(email: str, password: str) -> tuple[int, dict[str, Any]]:
                  {"email": email, "password": password})
 
 
+def magic_link(email: str, redirect_to: str) -> tuple[int, dict[str, Any]]:
+    """Email a one-time sign-in link (Supabase OTP, magic-link template).
+    create_user=False: only existing accounts get a link."""
+    return _call("POST", "/auth/v1/otp", {
+        "email": email, "create_user": False,
+        "options": {"email_redirect_to": redirect_to}})
+
+
+def invite_user(email: str, redirect_to: str) -> tuple[int, dict[str, Any]]:
+    """Admin invite: Supabase emails the invite template; the link lands
+    on the app invite page where the student sets a password."""
+    return _call("POST", "/auth/v1/invite", {
+        "email": email, "options": {"redirect_to": redirect_to}})
+
+
+def update_email(access_token: str, email: str) -> tuple[int, dict[str, Any]]:
+    """Change-email as the signed-in user: Supabase emails confirmation
+    links (change-email template) before the address moves."""
+    return _call("PUT", "/auth/v1/user", {"email": email},
+                 access_token=access_token)
+
+
+def reauthenticate(access_token: str) -> tuple[int, dict[str, Any]]:
+    """Ask Supabase to email a fresh security code (reauthentication
+    template) for sensitive account changes."""
+    return _call("GET", "/auth/v1/reauthenticate",
+                 access_token=access_token)
+
+
 def recover(email: str, redirect_to: str) -> tuple[int, dict[str, Any]]:
     """Ask Supabase to email the recovery link. The link lands on the
     app's reset page (redirect_to must be on the project's allowlist)."""

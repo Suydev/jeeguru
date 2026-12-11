@@ -51,6 +51,12 @@ export function LoginPage({ onSignedIn }: LoginPageProps) {
         </a>
         <a
           className="text-citation underline-offset-4 hover:underline"
+          href="/magic-link"
+        >
+          Email me a sign-in link instead
+        </a>
+        <a
+          className="text-citation underline-offset-4 hover:underline"
           href="/claim"
         >
           Old account with a name login? Set up email login

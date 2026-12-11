@@ -69,6 +69,21 @@ const ResetPasswordPage = lazy(async () => {
   return { default: m.ResetPasswordPage }
 })
 
+const MagicLinkPage = lazy(async () => {
+  const m = await import('@/pages/auth')
+  return { default: m.MagicLinkPage }
+})
+
+const InvitePage = lazy(async () => {
+  const m = await import('@/pages/auth')
+  return { default: m.InvitePage }
+})
+
+const AuthCallbackPage = lazy(async () => {
+  const m = await import('@/pages/auth')
+  return { default: m.AuthCallbackPage }
+})
+
 const ClaimPage = lazy(async () => {
   const m = await import('@/pages/auth')
   return { default: m.ClaimPage }
@@ -198,6 +213,24 @@ export default function App() {
       return (
         <Suspense fallback={null}>
           <ResetPasswordPage />
+        </Suspense>
+      )
+    case 'magic-link':
+      return (
+        <Suspense fallback={null}>
+          <MagicLinkPage />
+        </Suspense>
+      )
+    case 'invite':
+      return (
+        <Suspense fallback={null}>
+          <InvitePage />
+        </Suspense>
+      )
+    case 'auth-callback':
+      return (
+        <Suspense fallback={null}>
+          <AuthCallbackPage />
         </Suspense>
       )
     case 'claim':

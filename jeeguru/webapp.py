@@ -2836,6 +2836,12 @@ class Handler(BaseHTTPRequestHandler):
                         "/api/auth/logout", "/api/auth/claim",
                         "/api/auth/forgot-password",
                         "/api/auth/reset-password",
+                        "/api/auth/magic-link",
+                        "/api/auth/token-session",
+                        "/api/auth/invite",
+                        "/api/auth/change-email",
+                        "/api/auth/reauthenticate",
+                        "/api/auth/delete-account",
                         "/api/auth/change-password"):
             mods = self._cloud_guard()
             if mods:
@@ -2845,6 +2851,12 @@ class Handler(BaseHTTPRequestHandler):
                            "/api/auth/claim": mods[0].claim,
                            "/api/auth/forgot-password": mods[0].forgot_password,
                            "/api/auth/reset-password": mods[0].reset_password,
+                           "/api/auth/magic-link": mods[0].magic_link,
+                           "/api/auth/token-session": mods[0].token_session,
+                           "/api/auth/invite": mods[0].invite,
+                           "/api/auth/change-email": mods[0].change_email,
+                           "/api/auth/reauthenticate": mods[0].reauthenticate,
+                           "/api/auth/delete-account": mods[0].delete_account,
                            "/api/auth/change-password": mods[0].change_password}[u.path]
                 try:
                     self._cloud_send(handler(self._cloud_request(body)))
