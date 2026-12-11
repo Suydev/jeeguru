@@ -32,21 +32,33 @@ import {
 } from './browserSearch'
 
 /**
- * Slice 2 (browser-first): sheets + drills read GitHub data-site pieces
- * first; any failure falls back to the server route below, unchanged.
- * Aborts are never swallowed.
+ * Browser-direct first (Suyash ruling 2026-12-11): diagrams, figures,
+ * search, GuruRank and notes data go browser -> Cloudflare/GitHub
+ * storage directly, zero Vercel middleman. A transient storage-host
+ * failure gets one retry before any Vercel fallback route is touched,
+ * so a single blip never wakes the rented computer. Aborts are never
+ * swallowed. The model doorway stays on Vercel by ruling (free limits
+ * for students); only content routes use this helper.
  */
 async function tryBrowser<T>(
   signal: AbortSignal | undefined,
   run: () => Promise<T>,
 ): Promise<T | null> {
   if (!browserDataEnabled()) return null
-  try {
-    return await run()
-  } catch (err) {
-    if (signal?.aborted) throw err
-    return null
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return await run()
+    } catch (err) {
+      if (signal?.aborted) throw err
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 400))
+        if (signal?.aborted) throw err
+        continue
+      }
+      return null
+    }
   }
+  return null
 }
 
 export interface Passage {

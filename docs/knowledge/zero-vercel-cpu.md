@@ -61,3 +61,32 @@ Supabase database/auth storage, BYO model lane (browser-direct).
 - Shared-key model doorway (key secrecy) — moves to Workers, not gone.
 - Supabase service-role jobs (export, admin) — server-only by design,
   tiny traffic, can ride Workers cron later.
+
+## Ruling + CPU cut execution (2026-12-11 evening)
+
+Suyash ruling: the **model doorway stays on Vercel only** (free limits
+for students) — do not move it to Workers. Frontend becomes static PWA
+files on **Cloudflare Pages = file shelf, no server CPU**; the server
+exists only for the model doorway + tiny admin. If a CPU-light server
+language is ever needed for the doorway, evaluate then; Python stays
+while it fits free limits.
+
+Content path law: diagrams, figures, search, GuruRank and notes data
+go **browser -> Cloudflare/GitHub storage direct, zero Vercel
+middleman** (`web/src/lib/dataHost.ts` Cloudflare primary, GitHub
+fallback; browser search/GuruRank on the student phone). Content
+routes in `web/src/lib/api.ts` are browser-first with one retry on a
+transient storage failure before any Vercel fallback route is touched
+(`tryBrowser`), so a single blip never wakes Vercel.
+
+Shelf config landed: `web/public/_redirects` (only `/api/*` and
+`/pdfpage/*` proxy to the Vercel doorway; everything else is the
+static shell) and `web/public/_headers` (same security/cache rules as
+`vercel_app.py _serve_dist`). Preview-first: no domain switch without
+Suyash word; Vercel stays rollback.
+
+Remaining Vercel calls after this cut: model doorway (/api/chat,
+answer, explain-page, walk, QIS, Studio), voice /api/tts (own lite
+function; browser-direct Edge clips are the next voice slice, CORS/
+protocol proof owed), sign-in/sync, free-limit/models, and content
+fallbacks only after browser-direct fails twice.
