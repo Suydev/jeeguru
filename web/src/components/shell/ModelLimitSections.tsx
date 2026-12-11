@@ -35,10 +35,13 @@ function LimitRow({
 }: {
   label: string
   used: number
-  limit: number
-  remaining: number
+  limit: number | null
+  remaining: number | null
 }) {
-  const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 100
+  const pct =
+    limit !== null && limit > 0
+      ? Math.min(100, Math.round((used / limit) * 100))
+      : 100
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
@@ -53,7 +56,7 @@ function LimitRow({
         aria-label={label}
         aria-valuenow={used}
         aria-valuemin={0}
-        aria-valuemax={limit}
+        aria-valuemax={limit ?? undefined}
       >
         <div
           className="h-full rounded-full bg-highlight"
@@ -83,6 +86,22 @@ export function FreeLimitSection() {
 
   if (!loaded) return null
   if (!status || !status.applies) return null
+
+  if (status.unlimited) {
+    return (
+      <section className="space-y-3" aria-labelledby="free-limit-heading">
+        <div>
+          <h3 id="free-limit-heading" className="text-sm font-medium text-ink-1">
+            Your free limit
+          </h3>
+          <p className="mt-1 text-meta text-ink-3">
+            Unlimited — teacher answers and step-by-step walks on the
+            JEE Guru free model have no daily limit on your account.
+          </p>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className="space-y-3" aria-labelledby="free-limit-heading">

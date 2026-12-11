@@ -77,6 +77,11 @@ class _FakeCon:
         self.store = store
 
     def execute(self, sql, params):
+        if "FROM accounts" in sql:
+            emails = self.store.get("__emails__", {})
+            email = emails.get(params[0])
+            self._row = {"email": email} if email else None
+            return self
         account, day = params[0], params[1]
         row = self.store.setdefault((account, str(day)),
                                     {"answers": 0, "walks": 0})
@@ -136,6 +141,42 @@ def test_check_and_count_caps_and_fails_open(monkeypatch=None):
     assert free_limit.check_and_count(None, "answers")["allowed"]
 
 
+def test_unlimited_owner_exemption():
+    # Owner email (any case) never caps; env list adds more;
+    # everyone else still caps. Email comes from the accounts
+    # table server-side, never from the client.
+    store = {"__emails__": {
+        "owner": "Elixir.SuyashPrabhu@Gmail.com",
+        "friend": "friend@example.com",
+        "student": "student@example.com"}}
+    _install_fake_cloud(store)
+    os.environ["JEEGURU_FREE_ANSWERS_PER_DAY"] = "1"
+    os.environ["JEEGURU_FREE_WALKS_PER_DAY"] = "1"
+    os.environ["JEEGURU_UNLIMITED_EMAILS"] = "friend@example.com"
+    try:
+        for _ in range(5):
+            r = free_limit.check_and_count("owner", "answers")
+            assert r["allowed"] and r["unlimited"]
+            assert r["answers"]["limit"] is None
+            assert free_limit.check_and_count("owner", "walks")["allowed"]
+        assert free_limit.check_and_count("friend", "answers")["allowed"]
+        assert free_limit.check_and_count("friend", "answers")["allowed"]
+        st = free_limit.status("owner")
+        assert st["unlimited"] and st["applies"]
+        assert st["walks"]["remaining"] is None
+        assert free_limit.peek("owner", "answers") is True
+        # A normal student still caps at 1.
+        assert free_limit.check_and_count("student", "answers")["allowed"]
+        assert not free_limit.check_and_count("student", "answers")["allowed"]
+        assert not free_limit.status("student").get("unlimited")
+    finally:
+        for k in ("JEEGURU_FREE_ANSWERS_PER_DAY",
+                  "JEEGURU_FREE_WALKS_PER_DAY",
+                  "JEEGURU_UNLIMITED_EMAILS"):
+            os.environ.pop(k, None)
+        sys.modules.pop("cloud_store", None)
+
+
 if __name__ == "__main__":
     test_ranking_free_only_and_tools_first()
     test_ranking_no_hardcoded_names_needed()
@@ -143,4 +184,5 @@ if __name__ == "__main__":
     test_ist_day_and_reset()
     test_reached_message_plain()
     test_check_and_count_caps_and_fails_open()
-    print("free-limit tests: 6/6 pass")
+    test_unlimited_owner_exemption()
+    print("free-limit tests: 7/7 pass")

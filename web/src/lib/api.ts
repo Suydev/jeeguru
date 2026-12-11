@@ -310,10 +310,12 @@ export async function fetchProviderModels(
 }
 
 /** Shared-lane daily free limit (Settings → Model). */
-export interface FreeLimitKind { used: number; limit: number; remaining: number }
+export interface FreeLimitKind { used: number; limit: number | null; remaining: number | null }
 export interface FreeLimitStatus {
   applies: boolean
   unavailable?: boolean
+  /** Owner account: no daily cap (server-decided, 2026-12-11). */
+  unlimited?: boolean
   day: string
   resets_at: string
   answers: FreeLimitKind

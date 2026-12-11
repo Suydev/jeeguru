@@ -18,6 +18,12 @@ Rules:
   the machine's owner.
 - Limits are env-tunable without a code change:
   JEEGURU_FREE_ANSWERS_PER_DAY / JEEGURU_FREE_WALKS_PER_DAY.
+- Owner exemption (Suyash, 2026-12-11): accounts whose email is on
+  the unlimited list never hit the cap and Settings shows
+  "Unlimited". The email is read server-side from the accounts
+  table by account id — never trusted from the client. The list is
+  the owner default below plus JEEGURU_UNLIMITED_EMAILS
+  (comma-separated) when set.
 """
 from __future__ import annotations
 
@@ -33,6 +39,36 @@ DEFAULT_ANSWERS_PER_DAY = 60
 DEFAULT_WALKS_PER_DAY = 10
 
 _KINDS = ("answers", "walks")
+
+# The owner's own account is never capped (Suyash, 2026-12-11).
+# JEEGURU_UNLIMITED_EMAILS adds more, comma-separated.
+_DEFAULT_UNLIMITED_EMAILS = frozenset({"elixir.suyashprabhu@gmail.com"})
+
+
+def _unlimited_emails() -> frozenset:
+    extra = os.environ.get("JEEGURU_UNLIMITED_EMAILS", "")
+    return _DEFAULT_UNLIMITED_EMAILS | {
+        e.strip().lower() for e in extra.split(",") if e.strip()}
+
+
+def _is_unlimited(con, account_id: str) -> bool:
+    """Server-side truth: the account's own email from the database,
+    matched case-insensitively against the unlimited list."""
+    row = con.execute(
+        "SELECT email FROM accounts WHERE id = %s",
+        [account_id]).fetchone()
+    email = (row or {}).get("email") or ""
+    return email.strip().lower() in _unlimited_emails()
+
+
+def _unlimited_shape(day, reset, answers_used=0, walks_used=0) -> dict:
+    return {"day": str(day), "resets_at": reset,
+            "timezone": "Asia/Kolkata", "applies": True,
+            "unlimited": True,
+            "answers": {"used": int(answers_used or 0),
+                        "limit": None, "remaining": None},
+            "walks": {"used": int(walks_used or 0),
+                      "limit": None, "remaining": None}}
 
 
 def _limit(kind: str) -> int:
@@ -76,6 +112,8 @@ def status(account_id: str | None) -> dict:
         if not cloud_store.configured():
             return {**_shape(day, reset, 0, 0), "applies": False}
         with cloud_store.connect() as con:
+            if _is_unlimited(con, account_id):
+                return _unlimited_shape(day, reset)
             row = con.execute(
                 "SELECT answers, walks FROM usage_days "
                 "WHERE account_id = %s AND day = %s",
@@ -112,6 +150,11 @@ def check_and_count(account_id: str | None, kind: str) -> dict:
                     "applies": False}
         col = kind  # whitelisted above, safe as an identifier
         with cloud_store.connect() as con:
+            if _is_unlimited(con, account_id):
+                # Owner exemption: always allowed, never counted
+                # against any cap.
+                return {"allowed": True,
+                        **_unlimited_shape(day, reset)}
             row = con.execute(
                 f"INSERT INTO usage_days (account_id, day, {col}) "
                 f"VALUES (%s, %s, 1) "
@@ -148,7 +191,8 @@ def peek(account_id: str | None, kind: str) -> bool:
     Used by walks, where a cached walk must still serve at the cap
     and only a fresh generation counts."""
     st = status(account_id)
-    if not st.get("applies") or st.get("unavailable"):
+    if not st.get("applies") or st.get("unavailable") \
+            or st.get("unlimited"):
         return True
     return st[kind]["remaining"] > 0
 
