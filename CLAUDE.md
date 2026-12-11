@@ -4,7 +4,10 @@ Last updated: 2026-12-11. Read this first; it should answer most
 "where/what/how" questions without reading the whole repo. Deeper pages: `docs/knowledge/` (index
 `docs/knowledge/README.md`; big-file map
 `docs/knowledge/big-files.md` — read it before changing any big
-file/feature). Future ideas (idea only, not researched or promised):
+file/feature; setup docs `docs/knowledge/setup/README.md` —
+exact Supabase/Google/Vercel/Cloudflare/GitHub settings, env
+names, recreate-from-zero + verify; read before touching any
+dashboard/setting). Future ideas (idea only, not researched or promised):
 `FUTURE-PLAN.md` at repo root. No changing numbers live here — counts/sizes point to
 living files (see "Where living numbers live").
 
@@ -234,11 +237,17 @@ notes; figures cut from pages, indexed with chapter/page ties.
 
 Detailed docs for big files/features live in `docs/knowledge/`
 (map: `docs/knowledge/big-files.md`): what is written in which
-file, how it is built, where to change it. After EVERY code update,
-update the relevant paragraph/sentence in the same change — rewrite
-what became untrue, never append a log. Read the relevant knowledge
-page before changing a feature instead of re-reading whole big
-files.
+file, how it is built, where to change it. Setup/settings docs
+live in `docs/knowledge/setup/` (index
+`docs/knowledge/setup/README.md`): exact Supabase, Google,
+Vercel, Cloudflare, GitHub-data settings, env names (never
+values), APIs, recreate-from-zero steps and verify checks — an
+agent with account access must be able to rebuild everything
+from them without asking Suyash. After EVERY code or setup
+update, update the relevant paragraph/sentence in the same
+change — rewrite what became untrue, never append a log. Read
+the relevant knowledge page before changing a feature or a
+dashboard setting instead of re-reading whole big files.
 
 ## Freshness
 
