@@ -101,7 +101,15 @@ label-only chip in `ConceptSheetDialog.tsx`), never a broken
 `/pdfpage/maths:...` link; publishing the Maths PDFs and filling the
 url is the next layer. Floating-LaTeX rule stands: sheet maths sits
 upright on the text line. Caption/voice: caption = spoken words
-exactly (agent-notes.md); Maths symbols spoken by meaning first time
+exactly (agent-notes.md). Sheet teacher play
+(`web/src/components/voice/SheetTeacherPlay.tsx`, segments built in
+`ConceptSheetDialog.tsx`): small round play button instead of Listen
+on the sheet; Neerja teaches segment by segment ('see here', 'see
+the highlighted part', 'you can refer to page N', 'see the figure
+also'), caption bar shows exactly her words, and a red pointer ring
+sweeps the spoken line / circles the figure locked to the audio
+clock. Targets are `cs-teacher-*` ids on core/formula/pattern/
+remember/bonus blocks and figure wrappers; Maths symbols spoken by meaning first time
 (vector, delta = change, squared), never read as raw TeX. Swizzr
 notes ruling stands: concept-first deep, revise patterns not adapted
 beyond small touches. To rebuild: re-run the page matcher after each

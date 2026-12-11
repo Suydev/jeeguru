@@ -11,6 +11,7 @@ import { Tex } from '@/lib/math'
 import { safeExternalUrl } from '@/lib/safeUrl'
 import { sheetSegments } from '@/lib/sheetText'
 import { ListenButton } from '@/components/voice/ListenButton'
+import { SheetTeacherPlay, type TeacherSegment } from '@/components/voice/SheetTeacherPlay'
 import {
   fetchConceptSheet,
   fetchConceptSheetIndex,
@@ -211,6 +212,35 @@ function conceptSheetPlainText(sheet: ConceptSheet): string {
     for (const b of sheet.bonus) lines.push(`- ${b}`)
   }
   return lines.join('\n')
+}
+
+/** Teacher-voice script for a sheet: Neerja points as she teaches —
+ *  highlighted part, page to refer to, figure to see. Caption = voice. */
+function sheetTeacherSegments(sheet: ConceptSheet): TeacherSegment[] {
+  const segs: TeacherSegment[] = []
+  const name = sheet.topic || sheet.chapter || sheet.title || 'this concept'
+  segs.push({ speech: `See here. We are dealing with ${name}. Follow the red pointer, line by line.`, targetId: 'cs-teacher-core-0', kind: 'line' })
+  ;(sheet.core ?? []).forEach((c, i) => {
+    const lead = c.marks?.length ? 'See the highlighted part. ' : 'See here. '
+    const page = c.page != null ? ` You can refer to page ${c.page} for this.` : ''
+    segs.push({ speech: `${lead}${c.text}${page}`, targetId: `cs-teacher-core-${i}`, kind: 'line' })
+    ;(c.figures ?? []).forEach((fig, j) => {
+      const fp = fig.page != null ? ` It is from page ${fig.page} of your notes.` : ''
+      segs.push({ speech: `See the figure also.${fp} Look at what changes, and what stays the same.`, targetId: `cs-teacher-fig-${i}-${j}`, kind: 'figure' })
+    })
+  })
+  sheet.formulas.forEach((f, i) => {
+    const src = sheet.sources.find((x) => x.n === f.source)
+    const page = src ? ` You can refer to page ${src.page} for this.` : ''
+    segs.push({ speech: `See the highlighted formula. ${f.label}: $${f.tex}$.${page}`, targetId: `cs-teacher-formula-${i}`, kind: 'line' })
+  })
+  ;(sheet.patterns ?? []).forEach((pat, i) => {
+    const page = pat.page != null ? ` You can refer to page ${pat.page} for this.` : ''
+    segs.push({ speech: `How JEE asks it. See here: ${pat.pattern}. Your move: ${pat.move}.${page}`, targetId: `cs-teacher-pattern-${i}`, kind: 'line' })
+  })
+  ;(sheet.remember ?? []).forEach((r, i) => segs.push({ speech: `Remember this. ${r}`, targetId: `cs-teacher-remember-${i}`, kind: 'line' }))
+  ;(sheet.bonus ?? []).forEach((b, i) => segs.push({ speech: `Bonus concept. ${b}`, targetId: `cs-teacher-bonus-${i}`, kind: 'line' }))
+  return segs
 }
 
 const EXAM_LABELS: Record<string, string> = {
@@ -435,7 +465,7 @@ export function NoteCard({
           <span className="text-[11px] font-sans text-ink-2 italic">mostly worked examples</span>
         )}
         <span className="ml-auto">
-          <ListenButton text={() => conceptSheetPlainText(sheet)} />
+          <SheetTeacherPlay segments={sheetTeacherSegments(sheet)} label={heading ?? 'Concept sheet'} />
         </span>
       </div>
       {crumb && <p className="mt-3 text-meta font-sans text-ink-2">{crumb}</p>}
@@ -545,7 +575,8 @@ export function NoteCard({
               return (
               <div
                 key={i}
-                id={markId ? conceptAnchorId(markId) : undefined}
+                id={markId ? conceptAnchorId(markId) : `cs-teacher-core-${i}`}
+                data-teacher-target={`cs-teacher-core-${i}`}
                 className={`scroll-mt-28 rounded-xl ${
                   markId && markId === focusConceptId
                     ? 'ring-2 ring-highlight ring-offset-2 ring-offset-panel'
@@ -574,7 +605,8 @@ export function NoteCard({
                     />
                   )}
                 </p>
-                {(c.figures ?? []).map((fig) => (
+                {(c.figures ?? []).map((fig, figIndex) => (
+                  <div key={fig.src} id={`cs-teacher-fig-${i}-${figIndex}`}>
                   <DiagramFigure
                     key={fig.src}
                     slide={fig}
@@ -582,6 +614,7 @@ export function NoteCard({
                     caption={fig.page != null ? `From your notes · p.${fig.page}` : undefined}
                     className="mt-3 max-w-sm font-sans"
                   />
+                  </div>
                 ))}
                 {memoryFile && (
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans">
@@ -623,11 +656,12 @@ export function NoteCard({
         <section id="cs-sec-formulas" className="mt-7 clear-both scroll-mt-24">
           <HandHeading n={nFormulas}>Formulas</HandHeading>
           <div className="mt-3 grid items-start gap-2.5 sm:grid-cols-2">
-            {sheet.formulas.map((f) => {
+            {sheet.formulas.map((f, formulaIndex) => {
               const src = sheet.sources.find((s) => s.n === f.source)
               return (
                 <div
                   key={f.tex}
+                  id={`cs-teacher-formula-${formulaIndex}`}
                   className="max-w-full min-w-0 overflow-x-auto rounded-xl border-2 border-highlight/45 bg-raised px-4 py-3 text-center"
                 >
                   <SheetTex tex={f.tex} display />
@@ -665,7 +699,7 @@ export function NoteCard({
             <table className="cs-table w-full border-collapse text-left font-serif text-[15.5px] leading-snug max-sm:block sm:table-fixed">
               <tbody className="max-sm:block">
                 {(sheet.patterns ?? []).map((p, i) => (
-                  <tr key={i} className="border-b border-border last:border-0 max-sm:block">
+                  <tr key={i} id={`cs-teacher-pattern-${i}`} className="border-b border-border last:border-0 max-sm:block">
                     <td className="cs-pat px-3.5 py-2.5 align-top font-semibold [overflow-wrap:anywhere] max-sm:block sm:w-[38%]">
                       <RichText text={p.pattern} />
                     </td>
@@ -713,7 +747,7 @@ export function NoteCard({
           <div className="mt-2.5 rounded-xl border border-border-strong bg-raised/60 p-4">
             <ul className="space-y-2 font-serif text-[15.5px] leading-snug text-foreground/95">
               {(sheet.remember ?? []).map((r, i) => (
-                <li key={i} className="flex gap-2.5">
+                <li key={i} id={`cs-teacher-remember-${i}`} className="flex gap-2.5">
                   <Check className="mt-1 size-4 shrink-0 text-highlight" />
                   <span>
                     <RichText text={r} />
@@ -731,7 +765,7 @@ export function NoteCard({
           <div className="mt-2.5 rounded-xl border border-border-strong bg-raised/60 p-4">
             <ul className="space-y-2 font-serif text-[15.5px] leading-snug text-foreground/95">
               {(sheet.bonus ?? []).map((b, i) => (
-                <li key={i} className="flex gap-2.5">
+                <li key={i} id={`cs-teacher-bonus-${i}`} className="flex gap-2.5">
                   <Check className="mt-1 size-4 shrink-0 text-highlight" />
                   <span>
                     <RichText text={b} />
