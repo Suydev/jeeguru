@@ -115,10 +115,27 @@ export function LiveTeacherPanel({ walk, onClose }: {
     requestAnimationFrame(() => boardEndRef.current?.scrollIntoView({ behavior: 'smooth' }))
   }, [session])
 
-  const say = useCallback(async (text: string, signal: AbortSignal) => {
-    setStatus(text)
-    try { await Promise.race([speakText(text, signal), new Promise((r) => setTimeout(r, Math.min(6000, 1200 + text.length * 35)))]) }
-    catch { await new Promise((r) => setTimeout(r, Math.min(4200, 900 + text.length * 42))) }
+  // Neerja sync (2026-12-11): latency is allowed, drift is not. The
+  // board line and caption reveal when the voice actually starts
+  // (speakText onUnit = the clip's `playing` event), and the next
+  // board action waits for the voice to finish — no timer races the
+  // teacher, so pen, caption and voice cannot overlap or drift.
+  // Only a voice failure falls back to a reading-time pause.
+  const say = useCallback(async (text: string, signal: AbortSignal, onVoiceStart?: () => void) => {
+    let revealed = false
+    const reveal = () => {
+      if (revealed) return
+      revealed = true
+      onVoiceStart?.()
+      setStatus(text)
+    }
+    try {
+      await speakText(text, signal, { onUnit: reveal })
+      reveal()
+    } catch {
+      reveal()
+      await new Promise((r) => setTimeout(r, Math.min(4200, 900 + text.length * 42)))
+    }
   }, [])
 
   const playRound = useCallback(async (actions: LiveAction[], signal: AbortSignal) => {
@@ -128,14 +145,15 @@ export function LiveTeacherPanel({ walk, onClose }: {
       if (signal.aborted) return
       const entry = session.playNext()
       if (!entry) break
-      sync()
       const a = entry.action
+      const hasSay = 'say' in a && Boolean(a.say)
+      if (!hasSay) sync()
       if (a.tool === 'draw') {
         const prims = toDrawPrims(a)
         const verdict = await checkFigure({ diagramId: entry.id, primitives: prims, intent: a.say })
         if (verdict.status === 'fix') setStatus('Teacher is fixing the figure…')
       }
-      if ('say' in a && a.say) await say(a.say, signal)
+      if ('say' in a && a.say) await say(a.say, signal, sync)
       if (a.tool === 'ask_gate') { setStatus(a.prompt); return }
       if (a.tool === 'finish') { setStatus('Done. ' + a.keyPoint); return }
     }

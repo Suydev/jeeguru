@@ -59,3 +59,21 @@ return to the exact line. No notes/transcript artefact inside the walk.
   with env `JEEGURU_QIS_LIVE=1`. Flag off = today's walk untouched.
   Owed: real-phone mic/voice sync, Ember vision, photo OCR,
   server daily counting, Quizrr live login study.
+
+- Neerja sync (2026-12-11): Microsoft free Neerja only; latency is
+  allowed, drift is not. Pure logic `web/src/lib/voiceSync.ts`
+  (budget `SYNC_BUDGET_MS` 300, `makeSyncSample`,
+  `progressFraction`, `captionGroupAt`; tests
+  `web/tests/voice_sync_test.ts`). In `web/src/lib/tts.ts`
+  `speakText` reveal (onUnit + follow-along highlight) fires from
+  the clip's own `playing` event — never at request time, so
+  synthesis/buffering latency moves nothing on screen;
+  `onUnitProgress` reports audio-clock progress
+  (currentTime/duration, animation frames) for pen/caption lock;
+  `onSync` reports measured latency vs offset per unit. Live
+  teacher (`LiveTeacherPanel.tsx`): board line + caption reveal on
+  voice start, next action waits for the voice to finish (no timer
+  race); reading-time pause only on voice failure. The vendor QIS
+  player already clocks pen/captions from clip currentTime
+  (lesson5.js). Owed: real Neerja clip offset on a real phone
+  after deploy (test browser cannot play clips).

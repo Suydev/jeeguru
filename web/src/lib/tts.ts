@@ -49,10 +49,22 @@
  *   built, the voice still plays, unhighlighted; there is no fake
  *   highlight.
  *
+ * - Sync (2026-12-11): latency is allowed, drift is not. Caption,
+ *   highlight and pen reveal fire from the clip's own `playing`
+ *   event — never when the unit is requested — and progress inside a
+ *   unit reads the audio clock (currentTime/duration) on animation
+ *   frames. Every unit reports a measured VoiceSyncSample (latency
+ *   vs offset; offset budget 300 ms) via opts.onSync. Pure logic in
+ *   voiceSync.ts.
+ *
  * The voice on/off preference is remembered in localStorage
  * ('jeeguru.voice') and broadcast on VOICE_EVENT, as before.
  */
 import { useEffect, useState } from 'react'
+import { makeSyncSample, progressFraction, type VoiceSyncSample } from './voiceSync'
+
+export type { VoiceSyncSample } from './voiceSync'
+export { SYNC_BUDGET_MS } from './voiceSync'
 
 export const VOICE_KEY = 'jeeguru.voice'
 export const VOICE_EVENT = 'jeeguru-voice-change'
@@ -571,7 +583,15 @@ export function prefetchSpeech(text: string): void {
 
 // --- playback ------------------------------------------------------------------
 
-function playAudio(blob: Blob, signal: AbortSignal): Promise<number> {
+interface PlayHooks {
+  /** Fired once, from the audio element's own `playing` event — the
+   *  first moment sound exists. Caption/highlight/pen reveal here. */
+  onStart?: (playingAt: number, durationMs: number) => void
+  /** Animation-frame progress from the audio clock itself. */
+  onProgress?: (fraction: number, currentMs: number, durationMs: number) => void
+}
+
+function playAudio(blob: Blob, signal: AbortSignal, hooks?: PlayHooks): Promise<number> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(blob)
     const audio = new Audio(url)
@@ -579,11 +599,36 @@ function playAudio(blob: Blob, signal: AbortSignal): Promise<number> {
     // faster read stays the same voice, just quicker.
     audio.playbackRate = listenSpeed()
     audio.preservesPitch = true
-    const started = performance.now()
-    const cleanup = () => URL.revokeObjectURL(url)
+    let startedAt: number | null = null
+    let raf = 0
+    let settled = false
+    const durationMs = () =>
+      Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 : 0
+    const tick = () => {
+      if (settled) return
+      const currentMs = (audio.currentTime || 0) * 1000
+      hooks?.onProgress?.(progressFraction(currentMs, durationMs()), currentMs, durationMs())
+      raf = requestAnimationFrame(tick)
+    }
+    const begin = () => {
+      if (startedAt != null) return
+      startedAt = performance.now()
+      hooks?.onStart?.(startedAt, durationMs())
+      if (hooks?.onProgress) raf = requestAnimationFrame(tick)
+    }
+    const cleanup = () => {
+      settled = true
+      cancelAnimationFrame(raf)
+      URL.revokeObjectURL(url)
+    }
+    // Reveal locks to first sound, not to the request: synthesis and
+    // buffering latency moves nothing on screen.
+    audio.addEventListener('playing', begin)
     audio.onended = () => {
+      begin() // a clip too short for `playing` still reveals, measured
+      const seconds = startedAt == null ? 0 : (performance.now() - startedAt) / 1000
       cleanup()
-      resolve((performance.now() - started) / 1000)
+      resolve(seconds)
     }
     audio.onerror = () => {
       cleanup()
@@ -673,8 +718,16 @@ function startFollowAlong(container: HTMLElement, units: string[]): FollowAlong 
 // --- the public entry point -------------------------------------------------------
 
 export interface SpeakOptions {
-  /** Called as each unit starts — the hook follow-along is built on. */
+  /** Called when each unit's voice actually starts (the clip's
+   *  `playing` event) — never during synthesis latency. Caption,
+   *  highlight and pen reveal belong here. */
   onUnit?: (index: number, unit: string) => void
+  /** Audio-clock progress inside the current unit, per animation
+   *  frame: pen/caption position locks to this, not a timer. */
+  onUnitProgress?: (index: number, fraction: number, currentMs: number, durationMs: number) => void
+  /** Measured latency vs offset for every unit (offset budget
+   *  SYNC_BUDGET_MS). Proof, not assumption. */
+  onSync?: (sample: VoiceSyncSample) => void
   /** Rendered container whose blocks are highlighted as they are spoken. */
   followAlong?: HTMLElement | null
 }
@@ -723,12 +776,24 @@ export async function speakText(
     for (let i = 0; i < units.length; i++) {
       if (sig.aborted) return
       const unit = units[i]
-      opts?.onUnit?.(i, unit.text)
-      follow?.set(i)
       let seconds: number
       try {
+        const requestedAt = performance.now()
         const blob = await ensureAudio(i)
-        seconds = await playAudio(blob, sig)
+        seconds = await playAudio(blob, sig, {
+          onStart: (playingAt, durationMs) => {
+            // One tick: voice, caption, highlight and pen together.
+            opts?.onUnit?.(i, unit.text)
+            follow?.set(i)
+            opts?.onSync?.(makeSyncSample({
+              unitIndex: i, requestedAt, playingAt,
+              revealedAt: performance.now(), durationMs,
+            }))
+          },
+          onProgress: opts?.onUnitProgress
+            ? (fraction, currentMs, durationMs) => opts.onUnitProgress?.(i, fraction, currentMs, durationMs)
+            : undefined,
+        })
       } catch {
         if (sig.aborted) return
         // The one voice could not produce or play this unit's clip:
