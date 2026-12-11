@@ -91,6 +91,13 @@ const PanelsMount = lazyWithReload(async () => {
   return { default: m.default }
 })
 
+// Guru Studio is a page in the main area, not a floating window
+// (Suyash, 2026-12-11): sidebar stays, chat + composer step aside.
+const StudioPage = lazyWithReload(async () => {
+  const m = await import('@/components/studio/StudioPanel')
+  return { default: m.default }
+})
+
 const ScrollFeed = lazyWithReload(async () => {
   const m = await import('@/components/scroll/ScrollFeed')
   return { default: m.ScrollFeed }
@@ -1688,6 +1695,17 @@ function Shell() {
         onScroll={onThreadScroll}
         className="flex-1 overflow-y-auto"
       >
+        {studioOpen ? (
+          <Suspense fallback={null}>
+            <StudioPage
+              open={studioOpen}
+              onOpenChange={setStudioOpen}
+              accountId={pinAccountId}
+              onAttemptPyq={openAttempt}
+              onOpenConceptSheetAt={openConceptSheetAt}
+            />
+          </Suspense>
+        ) : (
         <div className="mx-auto w-full max-w-[860px] px-4 pt-10 pb-12 sm:px-6">
           {exchanges.length === 0 && (
             <>
@@ -1764,6 +1782,7 @@ function Shell() {
             ))}
           </Suspense>
         </div>
+        )}
       </main>
 
       {activeDrillChapter && (
@@ -1813,7 +1832,7 @@ function Shell() {
         </Suspense>
       )}
 
-      {showLatestPill && exchanges.length > 0 && (
+      {!studioOpen && showLatestPill && exchanges.length > 0 && (
         <div className="relative h-0 flex-none">
           <button
             type="button"
@@ -1836,6 +1855,7 @@ function Shell() {
       )}
 
 
+      {!studioOpen && (
       <div ref={composerBoxRef} className="flex-none">
         <Composer
           value={draft}
@@ -1863,6 +1883,7 @@ function Shell() {
           }
         />
       </div>
+      )}
       </div>
 
       {scrollOpen && (

@@ -1,16 +1,14 @@
 // web/src/components/studio/StudioPanel.tsx
-import { ArrowLeft, Brain, ChevronRight, Sparkles, Trash2, Trophy, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ChevronRight, Trash2, Trophy } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import { GlassLayer } from '@/components/liquid-glass/glass-layer'
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
+  JG_BLUR,
+  JG_OPTICS_PILL,
+  JG_TINT,
+} from '@/components/liquid-glass-jeeguru/preset'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import {
@@ -84,10 +82,11 @@ export default function StudioPanel({
   const [renaming, setRenaming] = useState(false)
   const [renameText, setRenameText] = useState('')
   const [job, setJob] = useState<JobUi | null>(null)
-  const [showMemory, setShowMemory] = useState(() => loadSessionRestore().studioShowMemory)
+  const [tab, setTab] = useState<'make' | 'creations' | 'memory'>(() => loadSessionRestore().studioShowMemory ? 'memory' : 'make')
+  const [showAllExamples, setShowAllExamples] = useState(false)
   useEffect(() => {
-    patchSessionRestore({ studioSelectedId: selectedId, studioShowMemory: showMemory })
-  }, [selectedId, showMemory])
+    patchSessionRestore({ studioSelectedId: selectedId, studioShowMemory: tab === 'memory' })
+  }, [selectedId, tab])
   useEffect(() => {
     const t = window.setTimeout(() => {
       try {
@@ -98,8 +97,8 @@ export default function StudioPanel({
     return () => window.clearTimeout(t)
   }, [prompt])
   useEffect(() => {
-    patchSessionRestore({ studioSelectedId: selectedId, studioShowMemory: showMemory })
-  }, [selectedId, showMemory])
+    patchSessionRestore({ studioSelectedId: selectedId, studioShowMemory: tab === 'memory' })
+  }, [selectedId, tab])
   useEffect(() => {
     const t = window.setTimeout(() => {
       try {
@@ -495,14 +494,14 @@ export default function StudioPanel({
     if (!goal || jobRunning) return
     setPrompt('')
     setSelectedId(null)
-    setShowMemory(false)
+    setTab('make')
     startJob(goal)
   }
 
   const startChallenge = (track: 'main' | 'advanced') => {
     if (jobRunning) return
     setSelectedId(null)
-    setShowMemory(false)
+    setTab('make')
     startJob(
       track === 'advanced'
         ? 'Build my 99 percentile challenge for JEE Advanced'
@@ -546,51 +545,61 @@ export default function StudioPanel({
     saveStudioJob(accountRef.current, null)
   }
 
+  if (!open) return null
+  const tabs = [
+    { id: 'make' as const, label: 'Make' },
+    { id: 'creations' as const, label: items.length ? `Creations ${items.length}` : 'Creations' },
+    { id: 'memory' as const, label: 'Memory' },
+  ]
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className="max-h-[92dvh] overflow-x-hidden overflow-y-auto sm:max-w-2xl"
-        showCloseButton={false}
-      >
-        {/* Own Close, scoped to Studio: the shared dialog close is
-            28/32px, under the 44px tap-target floor. */}
-        <DialogClose
-          render={
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="absolute top-2 right-2 size-11 min-h-11 min-w-11"
-              aria-label="Close"
-            />
-          }
-        >
-          <X aria-hidden />
-        </DialogClose>
-        <DialogHeader className="pr-12">
-          <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="size-5 text-highlight" aria-hidden />
-            Guru Studio
-          </DialogTitle>
-          <DialogDescription>
-            Your space. Tell Guru what to make — a test, a PDF, a lecture
-            series, an explanation — watch it being made, and keep it
-            here.
-          </DialogDescription>
-        </DialogHeader>
+    <section
+      aria-label="Guru Studio"
+      className="mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-150 motion-reduce:animate-none sm:px-6"
+    >
+      <header>
+        <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">Create</p>
+        <h2 className="mt-1 font-serif text-display font-semibold tracking-[-0.02em]">Guru Studio</h2>
+        <p className="mt-1 max-w-[62ch] text-ui text-ink-2">
+          Tell Guru what to make — a test, a PDF, a lecture series, an
+          explanation — watch it being made, and keep it here.
+        </p>
+      </header>
 
-        {showMemory ? (
-          <div className="flex min-w-0 flex-col gap-3">
+      <div className="sticky top-2 z-10 mt-5 flex justify-start">
+        <div
+          role="tablist"
+          aria-label="Studio sections"
+          data-glass-host=""
+          className="glass-surface relative inline-flex overflow-hidden rounded-[999px] border border-border bg-panel/70 p-1 backdrop-blur-xl"
+        >
+          <GlassLayer optics={JG_OPTICS_PILL} tint={JG_TINT} blur={JG_BLUR} swell={false} pull={false} />
+          {tabs.map((t) => (
             <button
+              key={t.id}
               type="button"
-              onClick={() => setShowMemory(false)}
-              className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full px-2 text-ui font-medium whitespace-nowrap text-ink-2 hover:text-foreground"
+              role="tab"
+              aria-selected={!selected && tab === t.id}
+              onClick={() => { setSelectedId(null); setTab(t.id) }}
+              className={
+                'relative z-[1] inline-flex min-h-11 items-center justify-center rounded-[999px] px-4 text-ui font-medium whitespace-nowrap transition-colors duration-state ' +
+                (!selected && tab === t.id
+                  ? 'bg-highlight text-on-highlight'
+                  : 'text-ink-2 hover:text-foreground')
+              }
             >
-              <ArrowLeft className="size-4" aria-hidden /> Back to Studio
+              {t.label}
             </button>
+          ))}
+        </div>
+      </div>
+
+      <div key={selected ? 'detail' : tab} className="mt-6 animate-in fade-in duration-150 motion-reduce:animate-none">
+        {!selected && tab === 'memory' ? (
+          <div className="flex min-w-0 flex-col gap-3">
             <h3 className="text-title font-semibold">
               What Guru remembers about you
             </h3>
+            <p className="text-ui text-ink-2">Private to your account — read it, edit it, delete it.</p>
             <MemoryView />
           </div>
         ) : selected ? (
@@ -598,7 +607,7 @@ export default function StudioPanel({
             <button
               type="button"
               onClick={() => setSelectedId(null)}
-              className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full px-2 text-ui font-medium whitespace-nowrap text-ink-2 hover:text-foreground"
+              className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-[999px] px-2 text-ui font-medium whitespace-nowrap text-ink-2 hover:text-foreground"
             >
               <ArrowLeft className="size-4" aria-hidden /> All my creations
             </button>
@@ -688,6 +697,71 @@ export default function StudioPanel({
               </Button>
             </div>
           </div>
+        ) : tab === 'creations' ? (
+          <div className="flex min-w-0 flex-col gap-6">
+            {items.length === 0 && !job ? (
+              <div className="rounded-2xl border border-border bg-panel px-5 py-8 text-center">
+                <p className="text-body font-medium">Nothing here yet</p>
+                <p className="mx-auto mt-1 max-w-[42ch] text-ui text-ink-2">
+                  Your tests, PDFs and lecture series will live here.
+                </p>
+                <Button className="mt-4 min-h-11" onClick={() => setTab('make')}>
+                  Make your first one
+                </Button>
+              </div>
+            ) : (
+              [...STUDIO_KIND_ORDER, 'more'].map((kind) => {
+                const group =
+                  kind === 'more'
+                    ? items.filter(
+                        (i) =>
+                          !STUDIO_KIND_ORDER.includes(
+                            i.kind as (typeof STUDIO_KIND_ORDER)[number],
+                          ),
+                      )
+                    : items.filter((i) => i.kind === kind)
+                if (group.length === 0) return null
+                const def = kindDef(kind)
+                const Icon = def.icon
+                return (
+                  <section key={kind} aria-label={def.label}>
+                    <h3 className="mb-2 text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+                      {def.label}
+                    </h3>
+                    <ul className="flex flex-col gap-2">
+                      {group.map((item) => (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedId(item.id)}
+                            className={cn(
+                              'flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border bg-panel px-4 py-3 text-left transition-colors hover:border-border-strong hover:bg-raised',
+                            )}
+                          >
+                            <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-highlight/12 text-highlight">
+                              <Icon className="size-5" aria-hidden />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-body font-medium">
+                                {item.title}
+                              </span>
+                              <span className="block text-meta text-ink-3">
+                                {kindDef(item.kind).meta(item)}
+                              </span>
+                            </span>
+                            <ChevronRight
+                              className="size-4 flex-none text-ink-3"
+                              aria-hidden
+                            />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )
+              })
+            )}
+          </div>
         ) : (
           <div className="flex min-w-0 flex-col gap-4">
             {(() => {
@@ -715,7 +789,7 @@ export default function StudioPanel({
                       {challenge.examLabel ?? 'your exam'}
                     </span>
                     <span
-                      className="mt-3 block h-2.5 overflow-hidden rounded-full bg-panel"
+                      className="mt-3 block h-2.5 overflow-hidden rounded-[999px] bg-panel"
                       role="progressbar"
                       aria-valuenow={pct}
                       aria-valuemin={0}
@@ -723,7 +797,7 @@ export default function StudioPanel({
                       aria-label="Challenge tasks finished"
                     >
                       <span
-                        className="block h-full rounded-full bg-highlight"
+                        className="block h-full rounded-[999px] bg-highlight"
                         style={{ width: `${pct}%` }}
                       />
                     </span>
@@ -802,7 +876,7 @@ export default function StudioPanel({
               <Textarea
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder="Make me… e.g. a 15-question test on thermodynamics"
+                placeholder="Make me… e.g. a thermodynamics test"
                 aria-label="What should Guru make?"
                 rows={2}
                 className="min-h-11 resize-none"
@@ -829,18 +903,34 @@ export default function StudioPanel({
               </div>
             </form>
             {!jobRunning ? (
-              <div className="flex flex-wrap gap-2">
-                {EXAMPLES.map((ex) => (
+              <section aria-label="Start from an example">
+                <h3 className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+                  Start from
+                </h3>
+                <ul className="mt-2 divide-y divide-border rounded-2xl border border-border bg-panel">
+                  {(showAllExamples ? EXAMPLES : EXAMPLES.slice(0, 4)).map((ex) => (
+                    <li key={ex}>
+                      <button
+                        type="button"
+                        onClick={() => submitGoal(ex)}
+                        className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left text-ui text-ink-2 transition-colors duration-state hover:bg-raised hover:text-foreground"
+                      >
+                        <span className="min-w-0 flex-1 break-words">{ex}</span>
+                        <ArrowUpRight className="size-4 flex-none text-ink-3" aria-hidden />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {EXAMPLES.length > 4 ? (
                   <button
-                    key={ex}
                     type="button"
-                    onClick={() => submitGoal(ex)}
-                    className="min-h-11 rounded-full border border-border bg-panel px-3.5 text-left text-ui text-ink-2 transition-colors hover:border-border-strong hover:text-foreground"
+                    onClick={() => setShowAllExamples((v) => !v)}
+                    className="mt-1 inline-flex min-h-11 items-center px-2 text-ui font-medium text-ink-2 hover:text-foreground"
                   >
-                    {ex}
+                    {showAllExamples ? 'Show fewer' : `Show ${EXAMPLES.length - 4} more`}
                   </button>
-                ))}
-              </div>
+                ) : null}
+              </section>
             ) : null}
             {error ? (
               <p role="alert" className="text-ui text-error">
@@ -866,85 +956,9 @@ export default function StudioPanel({
               />
             ) : null}
 
-            {items.length === 0 && !job ? (
-              <p className="py-4 text-center text-ui text-ink-3">
-                Nothing here yet. Ask Guru to make your first test, PDF
-                or lecture series.
-              </p>
-            ) : (
-              [...STUDIO_KIND_ORDER, 'more'].map((kind) => {
-                const group =
-                  kind === 'more'
-                    ? items.filter(
-                        (i) =>
-                          !STUDIO_KIND_ORDER.includes(
-                            i.kind as (typeof STUDIO_KIND_ORDER)[number],
-                          ),
-                      )
-                    : items.filter((i) => i.kind === kind)
-                if (group.length === 0) return null
-                const def = kindDef(kind)
-                const Icon = def.icon
-                return (
-                  <section key={kind} aria-label={def.label}>
-                    <h3 className="mb-2 text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
-                      {def.label}
-                    </h3>
-                    <ul className="flex flex-col gap-2">
-                      {group.map((item) => (
-                        <li key={item.id}>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedId(item.id)}
-                            className={cn(
-                              'flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border bg-panel px-4 py-3 text-left transition-colors hover:border-border-strong hover:bg-raised',
-                            )}
-                          >
-                            <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-highlight/12 text-highlight">
-                              <Icon className="size-5" aria-hidden />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block truncate text-body font-medium">
-                                {item.title}
-                              </span>
-                              <span className="block text-meta text-ink-3">
-                                {kindDef(item.kind).meta(item)}
-                              </span>
-                            </span>
-                            <ChevronRight
-                              className="size-4 flex-none text-ink-3"
-                              aria-hidden
-                            />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )
-              })
-            )}
-
-            <button
-              type="button"
-              onClick={() => setShowMemory(true)}
-              className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border bg-panel px-4 py-3 text-left transition-colors hover:border-border-strong hover:bg-raised"
-            >
-              <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-citation/10 text-citation">
-                <Brain className="size-5" aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-body font-medium">
-                  What Guru remembers about you
-                </span>
-                <span className="block text-meta text-ink-3">
-                  Private to your account — read it, edit it, delete it
-                </span>
-              </span>
-              <ChevronRight className="size-4 flex-none text-ink-3" aria-hidden />
-            </button>
           </div>
         )}
-      </DialogContent>
-    </Dialog>
+      </div>
+    </section>
   )
 }

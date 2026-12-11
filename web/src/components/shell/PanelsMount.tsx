@@ -10,7 +10,6 @@ import {
   StatsDialog,
 } from '@/components/shell/Panels'
 import { PastChatsSheet } from '@/components/shell/PastChatsSheet'
-import StudioPanel from '@/components/studio/StudioPanel'
 import { ActivityDot } from '@/components/studio/ActivityDot'
 import { SourcesPanel } from '@/components/shell/SourcesPanel'
 import type { ChatContext } from '@/lib/api'
@@ -174,13 +173,6 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenStudio={() => props.onStudioChange(true)}
       />
 
-      <StudioPanel
-        open={props.studioOpen}
-        onOpenChange={props.onStudioChange}
-        accountId={props.accountId}
-        onAttemptPyq={props.onAttemptPyq}
-        onOpenConceptSheetAt={props.onOpenConceptSheetAt}
-      />
 
       <DeckPanel open={props.deckOpen} onOpenChange={props.onDeckChange} />
 
