@@ -60,6 +60,29 @@ def _load_links() -> dict[str, dict[str, Any]]:
     return _LINKS
 
 
+_SUBJECT_ALIASES = {"maths": "mathematics", "math": "mathematics"}
+
+
+def _link_for(file: str, note: dict[str, Any] | None) -> dict[str, Any]:
+    """The note's syllabus/bank link, dropped whole when its bank
+    subject differs from the note's own subject. The Physics
+    basic-maths tool chapters (Pre Calculus, Differentiation,
+    Application of Derivatives, Integration, Vectors) must never
+    surface Mathematics PYQs, syllabus chips or top ideas — those
+    questions belong to Maths, not Physics (Suyash, 2026-12-11).
+    A link with no bank subject (syllabus-only) is kept only when it
+    is not one of those cross-subject joins, which the data no
+    longer carries; the guard here is the bank-subject mismatch."""
+    link = _load_links().get(file, {})
+    bank_subject = str(link.get("bankSubject") or "").strip().lower()
+    if not bank_subject or not note:
+        return link
+    note_subject = str(note.get("subject") or "").strip().lower()
+    bank_subject = _SUBJECT_ALIASES.get(bank_subject, bank_subject)
+    note_subject = _SUBJECT_ALIASES.get(note_subject, note_subject)
+    return link if bank_subject == note_subject else {}
+
+
 def _load_topics() -> dict[str, dict[str, Any]]:
     """Topic-level sheets (``concept_topics.json``): a chapter's sheet
     broken into its own topics, each authored from the same notes pages
@@ -181,7 +204,7 @@ def index() -> list[dict[str, Any]]:
     for row in retrieve.topics(kind="notes"):
         file = str(row.get("file", ""))
         note = notes.get(file)
-        link = links.get(file, {})
+        link = _link_for(file, note)
         label = str(row.get("topic") or "").replace(" NOTES", "").strip().title()
         hay = [label, str(row.get("topic", ""))]
         counts = {"core": 0, "formulas": 0, "patterns": 0, "remember": 0}
@@ -375,7 +398,7 @@ def _topic_payload(note: dict[str, Any], file: str, topic_name: str) -> dict:
     if entry is None:
         return _gap(chapter, f"These notes do not split {chapter} into a topic "
                              f"called {topic_name}.")
-    link = _load_links().get(file, {})
+    link = _link_for(file, note)
     payload = _shape_payload(
         entry, file,
         chapter=chapter,
@@ -389,7 +412,7 @@ def _topic_payload(note: dict[str, Any], file: str, topic_name: str) -> dict:
              if note.get("thin") else ""))
     payload["isTopicSheet"] = True
     payload["chapterFile"] = file
-    payload["bankTopic"] = entry.get("bankTopic")
+    payload["bankTopic"] = entry.get("bankTopic") if link else None
     payload["pyqs"] = _topic_pyqs(link, entry)
     return payload
 
@@ -435,7 +458,7 @@ def build(chapter: str, topic: str | None = None) -> dict:
         find=note.get("title", ""),
         subject=note.get("subject", ""), topic=note.get("topic", ""),
         title=note.get("title", ""), thin=bool(note.get("thin")), gap=gap)
-    summaries = _topic_summaries(file, _load_links().get(file, {}))
+    summaries = _topic_summaries(file, _link_for(file, note))
     if summaries:
         # The chapter opens into its topics; the chapter-level fields
         # stay populated for the surfaces that still read them.

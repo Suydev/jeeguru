@@ -209,3 +209,22 @@ and trap, answer revealed only on tap (feedback after recall).
 Content JSON unchanged; structure is render-layer, so every sheet
 (all subjects, topic sheets too) gets the flow. Public name in
 reports/links: https://jeeguru.dpdns.org. Preview-first.
+
+## Cross-subject PYQ links removed (2026-12-11, Suyash)
+
+The Physics basic-maths tool chapters — Pre Calculus, Differentiation,
+Application of Derivatives, Integration and Vectors — are Physics
+notes, so they carry **no PYQ link at all**: no `bankChapter` /
+`bankSubject` / syllabus chip / top-idea in
+`jeeguru/concept_links.json`, and every topic `bankTopic` is `null`
+in `jeeguru/concept_topics.json` (18 topic tags cleared). The
+Mathematics Vector Algebra / Differentiation / Application of
+Derivatives / Definite Integration PYQs they once showed belong to
+the Maths sheets, not Physics. Audit of all 114 topic chapters found
+no other cross-subject bank link and no orphan `bankTopic`.
+`concept_sheet.py` `_link_for()` is the guard: a bank link whose
+subject differs from the note's own subject is dropped whole, and
+the topic payload's `bankTopic` is nulled with it.
+`tests/test_concept_links_subject.py` pins all three rules. To change
+a link: edit `concept_links.json` + the topic `bankTopic` together,
+same subject only, run that test, land preview-first.

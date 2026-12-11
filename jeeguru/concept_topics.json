@@ -6230,7 +6230,7 @@
    {
     "name": "Slope of the Curve and the Rules of Differentiation",
     "title": "Secant becomes tangent; then five rules do all the routine work",
-    "bankTopic": "Methods of Differentiation",
+    "bankTopic": null,
     "core": [
      {
       "text": "Geometrically, average rate is the slope of a secant, $\\frac{\\Delta y}{\\Delta x} = \\tan\\theta$; as the second point slides into the first, the secant becomes the tangent, so $\\frac{dy}{dx}$ is the slope of the curve at that point. The derivative at a point and the tangent's angle there are the same information in two languages.",
@@ -6333,7 +6333,7 @@
    {
     "name": "Successive Differentiation",
     "title": "Differentiate the derivative: acceleration first, then the nth-derivative pattern",
-    "bankTopic": "Successive Differentiation",
+    "bankTopic": null,
     "core": [
      {
       "text": "The derivative of the derivative is called the second derivative, written $\\frac{d^2y}{dx^2}$, $y''$ or $f''(x)$; carrying out the differentiation process successively $n$ times gives the $n$th derivative. The prime notation $y'$, $y''$ is convenient for small orders, while the $\\frac{d^n y}{dx^n}$ form keeps the variable and the order explicit.",
@@ -6390,7 +6390,7 @@
    {
     "name": "Chain Rule and Composite Functions",
     "title": "Work on 'something': outside first, then keep going inwards",
-    "bankTopic": "Differentiation of Composite Function",
+    "bankTopic": null,
     "core": [
      {
       "text": "A function of a function, $y = f(g(x))$, matches no standard table entry directly, but substituting $u = g(x)$ splits it into two standard steps. In Leibniz form the chain rule reads $\\frac{dy}{dx} = \\frac{dy}{du} \\times \\frac{du}{dx}$: differentiate the outer function with respect to its whole argument, then multiply by the derivative of the argument itself.",
@@ -6463,7 +6463,7 @@
    {
     "name": "Logarithmic Differentiation",
     "title": "Take ln first: products become sums, and x^x becomes possible",
-    "bankTopic": "Differentiation of Logarithmic Function",
+    "bankTopic": null,
     "core": [
      {
       "text": "Sometimes it becomes easier to take logarithm before differentiation, because logarithm converts multiplications and divisions into sums and differences, and powers into multiples. Differentiate the logged equation term by term, then multiply back by $y$ to recover $\\frac{dy}{dx}$ from $\\frac{1}{y}\\frac{dy}{dx}$.",
@@ -6528,7 +6528,7 @@
    {
     "name": "Implicit Differentiation",
     "title": "Differentiate the equation as it stands — every y-term carries its own y'",
-    "bankTopic": "Differentiation of Implicit Function",
+    "bankTopic": null,
     "core": [
      {
       "text": "When we differentiate an equation in $x$ and $y$ without clearly expressing $y$ in terms of $x$, we call it implicit differentiation. The equation is differentiated as it stands, and because $y$ is secretly a function of $x$, every $y$-term differentiated with respect to $x$ must carry its own $y'$ factor.",
@@ -6585,7 +6585,7 @@
    {
     "name": "Parametric Differentiation and Differentiating With Respect to Another Variable",
     "title": "Both x and y ride on a third variable — divide their two rates",
-    "bankTopic": "Differentiation of Parametric Function",
+    "bankTopic": null,
     "core": [
      {
       "text": "Sometimes $y$ is not given as a function of $x$, but both $y$ and $x$ are given as functions of a third variable $t$. Then $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$: differentiate each with respect to the parameter and divide, the parameter cancelling between the two rates.",
@@ -12766,7 +12766,7 @@
    {
     "name": "Maxima and Minima",
     "title": "Set the derivative to zero, then let the second derivative judge",
-    "bankTopic": "Maxima and Minima",
+    "bankTopic": null,
     "core": [
      {
       "text": "Local means no greater (or smaller) value of $f$ nearby; absolute means none anywhere in the domain. At a smooth peak or valley the tangent is parallel to the $x$-axis, so extrema are located by setting the derivative to zero. Physics mostly meets the smooth kind — no sudden change of slope — and the maxima and minima together are called extrema.",
@@ -12878,7 +12878,7 @@
    {
     "name": "Monotonicity, Concavity and Points of Inflection",
     "title": "f' tells steepness and direction; f'' tells how the tangent is turning",
-    "bankTopic": "Monotonicity",
+    "bankTopic": null,
     "core": [
      {
       "text": "The first derivative gives steepness: $f'(x)>0$ means monotonically increasing, $f'(x)<0$ decreasing — monotonically means it keeps increasing without ever decreasing on the interval. The intervals are found by solving $f'(x) = 0$ and testing the sign of $f'$ between the roots, since $f'$ can only change the function's nature where it passes through zero.",
@@ -12956,7 +12956,7 @@
    {
     "name": "Applied Optimisation",
     "title": "One quantity, one variable, one constraint — then set the derivative to zero",
-    "bankTopic": "Maxima and Minima",
+    "bankTopic": null,
     "core": [
      {
       "text": "Every applied optimisation follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point. The constraint is what removes the second variable — capacity fixes the can's height once its radius is chosen, the sheet's size fixes the box's base once the cut $x$ is chosen.",
@@ -13069,7 +13069,7 @@
    {
     "name": "Related Rates",
     "title": "Write the geometric relation first — then differentiate both sides with respect to time",
-    "bankTopic": "Rate of Change of Quantity",
+    "bankTopic": null,
     "core": [
      {
       "text": "Related rates are one differentiation away: write the geometric relation between the quantities, then differentiate both sides with respect to time — as with the balloon, $V=\\frac{4}{3}\\pi r^3$ gives $\\dot r = \\frac{1}{4\\pi r^2}\\dot V$. The rates are related because the quantities are; the chain rule is what carries the time dependence through the geometry.",
@@ -18851,7 +18851,7 @@
    {
     "name": "The Definite Integral and Its Properties",
     "title": "F(b) − F(a): an antiderivative evaluated, and a signed area",
-    "bankTopic": "Properties of Definite Integration",
+    "bankTopic": null,
     "core": [
      {
       "text": "A definite integral is evaluated from an antiderivative, $\\int_a^b f(x)\\,dx = F(b) - F(a)$, and geometrically is signed area under the curve: positive above the $x$-axis, negative below it. By area under the graph we mean the area enclosed between the curve and the $x$-axis, taken with that sign convention.",
@@ -19052,7 +19052,7 @@
    {
     "name": "Definite Integrals over Symmetric Intervals",
     "title": "Even doubles, odd vanishes — check f(−x) before integrating anything",
-    "bankTopic": "Properties of Definite Integration",
+    "bankTopic": null,
     "core": [
      {
       "text": "For an even function over a symmetric interval, $\\int_{-a}^{a} f(x)\\,dx = 2\\int_0^a f(x)\\,dx$; for an odd function the same integral is $0$. This can be clearly inferred from the figure: the even function's two halves contribute equally, the odd function's two halves cancel — a property of the definite integral that costs one check of $f(-x)$ and can halve or kill the whole computation.",
@@ -25502,7 +25502,7 @@
    {
     "name": "Vector Addition, Subtraction and the Resultant",
     "title": "Head-to-tail for the picture, tail-to-tail for the angle",
-    "bankTopic": "Algebra and Modulus of Vectors",
+    "bankTopic": null,
     "core": [
      {
       "text": "A vector carries magnitude and direction and must obey the vector addition rule; a scalar needs only one number, while a vector in space generally requires three, and quantities needing a $3 \\times 3$ matrix — stress and strain — are tensors. Two vectors are equal if their magnitudes and directions match, wherever they are drawn — yet equal vectors need not produce the same physical effect, as equal forces at different distances from a door hinge rotate it differently.",
@@ -25614,7 +25614,7 @@
    {
     "name": "Components and Cartesian Form",
     "title": "Resolve first, and vector geometry becomes ordinary algebra",
-    "bankTopic": "Algebra and Modulus of Vectors",
+    "bankTopic": null,
     "core": [
      {
       "text": "A vector can be resolved into components in infinitely many ways — as many parallelograms have it as diagonal — but in Physics we are generally interested in rectangular components, the pair at right angles. To get the rectangular component of a force in any direction, multiply its magnitude by $\\cos\\theta$ where $\\theta$ is the angle between the force and that direction; the other component takes $\\sin\\theta$.",
@@ -25711,7 +25711,7 @@
    {
     "name": "Vectors in Three Dimensions: Direction Cosines and Position Vectors",
     "title": "A cuboid instead of a rectangle — and coordinates become a vector",
-    "bankTopic": "Algebra and Modulus of Vectors",
+    "bankTopic": null,
     "core": [
      {
       "text": "A third unit vector $\\hat k$, coming out of the plane of the page, extends Cartesian form to space: resolve first along $z$ and then resolve the in-plane remainder along $x$ and $y$ by successive application of the parallelogram law. Just as in 2D we enclosed the vector in a rectangle, for a 3D vector we imagine enclosing it in a cuboid whose sides are the three components and whose body diagonal is the vector.",
@@ -25830,7 +25830,7 @@
    {
     "name": "Dot Product and Its Applications",
     "title": "The dot product keeps only the parallel part — and returns a number",
-    "bankTopic": "Scalar or Dot Product of Two Vectors and Its Applications",
+    "bankTopic": null,
     "core": [
      {
       "text": "The dot product keeps the parallel part of one vector along another and returns a scalar, $\\vec A \\cdot \\vec B = AB\\cos\\theta$, with $\\theta$ always the non-reflex angle between the vectors joined tail-to-tail. It is commutative and distributive, and scaling either vector scales the product by the same factor.",
@@ -25934,7 +25934,7 @@
    {
     "name": "Cross Product and Its Applications",
     "title": "A new vector, perpendicular to both, sized by the sine — order matters",
-    "bankTopic": "Vector or Cross Product of Two Vectors and Its Applications",
+    "bankTopic": null,
     "core": [
      {
       "text": "The cross product builds a new vector perpendicular to both, of size $AB\\sin\\theta$: $\\vec A \\times \\vec B$ has magnitude $AB\\sin\\theta$ and direction given by the right-hand thumb rule — curl the fingers of the right hand from the first vector toward the second through the non-reflex angle, and the thumb points along the product.",
@@ -26020,7 +26020,7 @@
    {
     "name": "Triple Products, Area and the Section Formula",
     "title": "Volume from three vectors, area from two — and dividing a line in a given ratio",
-    "bankTopic": "Scalar and Vector Triple Product",
+    "bankTopic": null,
     "core": [
      {
       "text": "Two vectors are parallel exactly when one can be expressed as some numerical multiple of the other, $\\vec B = a\\vec A$ for some real number $a$: for parallel vectors the coefficients should be in the same ratio, $B_x/A_x = B_y/A_y = B_z/A_z$. If $a$ is negative the vectors are considered antiparallel, a type of parallel.",
