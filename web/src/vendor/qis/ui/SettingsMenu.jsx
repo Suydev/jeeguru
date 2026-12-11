@@ -3,6 +3,7 @@ import Icon from './Icon';
 import { useStore } from './store';
 
 const SPEEDS = [
+  ['0.75', '0.75×'],
   ['0.9', '0.9×'],
   ['1', '1×'],
   ['1.25', '1.25×'],

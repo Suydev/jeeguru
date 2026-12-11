@@ -110,3 +110,18 @@ return to the exact line. No notes/transcript artefact inside the walk.
   ~/workspace/jeeguru-walk-rebuild/human-pointer-dummy/ (local dummy, not in repo)
   (shot-all.png eye-checked). Owed: real-phone Neerja offset +
   dummy drive on production after deploy.
+
+- QIS whiteboard space parity (2026-12-11): the space lesson
+  (camera follows the pen, spotlight, red pointer underline,
+  gate on the board with hint + wrong pick written on board,
+  check-in, feedback chips, confidence ending, rating, steps
+  seek, speed, ENG/HIN, stuck detour banner, question fold)
+  is the same-to-same feature bar. The real player already
+  carries these through the vendor engine/UI (board camera +
+  spotlight in `board.js`, CheckIn/Detour/Feedback/StepsBar/
+  QuestionCard, gate hint in `lessonAdapter.ts`, confidence
+  prompt in the ending); the one missing space control was
+  0.75x speed, added to `SettingsMenu.jsx` SPEEDS. Phone
+  lesson from the space recording: question panel must fold
+  so the board is hero and the camera must stay wide enough
+  that board lines are never cropped at the right edge.
