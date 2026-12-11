@@ -201,6 +201,11 @@ tool/model words, no raw ids in prose).
   colour/type discipline; phone-first, touch targets ≥44px, no sideways
   scroll; all visuals literal live pen drawing, no pop-in; organic
   structures drawn real, never name/formula boxes; voice↔writing sync.
+  Website skills live in `skills/website/` (read its README before any
+  UI work): `spacing.md` 5 spacing rules (3 sizes/screen, scale
+  4/8/12/16/24/32, snap to 8, group close, pad big text) +
+  `nine-laws.md` 9-laws check for every screen/reel. Knowledge:
+  `docs/knowledge/website-skills.md`.
 - **Quality**: premium standard; optimisation never means cuts; cost =
   free-tier headroom, reported beside quality proof; zero-doubt testing
   (hand-tested, seen working, "should" banned from done claims);

@@ -1,0 +1,68 @@
+# Website skills — JEE Guru
+
+One folder for every website/app design skill an agent must read
+before touching a JEE Guru screen. Suyash's order (2026-12-11):
+website skills live here, in the repo, detailed with examples —
+not scattered in chats. `AGENTS.md` and `CLAUDE.md` point here.
+
+## Read order (before ANY UI work)
+
+1. `spacing.md` — the 5 spacing rules (this folder, detailed).
+2. `nine-laws.md` — 9 laws every screen + reel is checked against.
+3. The standing design system (outside repo, coordinator machine):
+   Awwwards skill (scoring + budgets), Charles colour skill
+   (measured colour/type), UI/UX Pro Max, Apple design skill
+   (shipped iOS Liquid Glass). JEE Guru is a study app:
+   usability + budgets lead, creativity sparing, app theme only.
+4. Form-heavy screens: form-design skill (visible labels, error
+   next to the field).
+5. The feature's knowledge page in `docs/knowledge/`.
+
+## Priority order when rules fight
+
+Accessibility → touch & interaction (targets ≥44px, spacing ≥8px
+between targets) → performance → style consistency → layout &
+responsive (real screen space, no sideways scroll, mobile
+designed not shrunk) → typography & colour → animation →
+forms & feedback → navigation.
+
+Budgets: LCP < 1.5s, CLS < 0.05, INP < 100ms, first view < 3 MB,
+60fps mid-range phone, reduced-motion honoured, keyboard works.
+Quality wins over a budget number — never cut a feature, UI
+quality or teacher power to hit a number; manage the number
+another way (caching, splitting, loading order).
+
+## Standing JEE Guru design rules (summary)
+
+- Apple design, shipped iOS Liquid Glass. True Liquid Glass
+  everywhere glass appears — flat frosted glassmorphism is banned.
+  Neutral glass tint, darkened edge, brighter speculars.
+- Gold `#9a7b1e` is the kept brand accent in light theme;
+  default light accent is Apple system blue.
+- ≤5 type sizes per screen. One spacing scale (`spacing.md`).
+- Motion 100–150ms, never `ease-in`, never `transition: all`.
+- OKLCH neutrals, surface chroma ≤0.02, no dark-mode shadows,
+  accent covers 1–8% of a screen. "Dark + neon = premium" is a
+  slop sign.
+- Ready-made library components (shadcn/21st.dev ecosystem)
+  themed hard to JEE Guru tokens — never hand-built when a
+  library equivalent exists, never default-themed (template smell).
+- Native unstyled controls are defects. Proper pages with
+  sidebar tabs for important features — no floating windows.
+  Liquid-glass navigation only; content solid.
+- Student screens: simple words only, no mechanism words
+  (no WebGL/FPS/GPU/renderer/token/compaction language).
+- One element leads, one breaks the pattern. Delete before
+  designing.
+- Zero-doubt: every screen change is seen working (Obscura
+  first, preview, then production; dummy account only).
+
+## Files in this folder
+
+- `spacing.md` — 5 spacing rules, tokens, JEE Guru examples,
+  audit method. Source Short studied 2026-12-11.
+- `nine-laws.md` — 9-laws checklist for screens and reels.
+
+Add new website skills as new files here + one line above +
+one line in `docs/knowledge/website-skills.md`. Rewrite, never
+log-append.

@@ -35,3 +35,12 @@ suggestions with its report; the coordinator uses them or names
 why not. Original agent gone = read its report + knowledge page
 first, never restart blind. Full page:
 `docs/knowledge/agent-context-suggestions.md`.
+
+STRICT RULE — website skills (Suyash, 2026-12-11): before ANY
+UI/website work read `skills/website/README.md` (the one folder
+for website skills), then `skills/website/spacing.md` (5 spacing
+rules: 3 gap sizes/screen max, one scale 4/8/12/16/24/32, snap
+to 8, group-close proximity, bigger text = more padding) and
+`skills/website/nine-laws.md` (9 laws, every screen + reel).
+New website skill = new file in `skills/website/` + README line
++ `docs/knowledge/website-skills.md` line, same change.

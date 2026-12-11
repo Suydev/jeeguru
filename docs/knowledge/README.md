@@ -56,3 +56,5 @@ paragraph here in the same change — never append a log. Run
   patterns only): their revise-only language vs our concept-first
   deep teaching; do NOT adapt revise patterns, concepts only.
 - `docs/knowledge/walk-player.md` — QIS walk player.
+- `docs/knowledge/website-skills.md` — website skills folder
+  `skills/website/` (spacing 5 rules + 9 laws, read before UI work).
