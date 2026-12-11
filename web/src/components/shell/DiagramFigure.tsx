@@ -1,10 +1,12 @@
-import { Maximize2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ImageOff, Maximize2, RotateCcw } from 'lucide-react'
 
 import {
   useDiagramViewer,
   useHasDiagramViewer,
   type DiagramSlide,
 } from '@/lib/diagramViewer'
+import { fallbackDataUrl } from '@/lib/dataHost'
 import { cn } from '@/lib/utils'
 
 /**
@@ -43,12 +45,58 @@ export function DiagramFigure({
     0,
   )
 
+  /* A figure file can be missing on one data house (617 bank refs were
+     missing from the published tree on 2026-12-11). Try the other house
+     before giving up, and never show a broken-image strip: the student
+     gets a plain message with a retry instead. */
+  const [src, setSrc] = useState(slide.src)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    setSrc(slide.src)
+    setFailed(false)
+  }, [slide.src])
+
+  const onError = () => {
+    const alt = fallbackDataUrl(src)
+    if (alt && alt !== src) setSrc(alt)
+    else setFailed(true)
+  }
+  const retry = () => {
+    setFailed(false)
+    setSrc(slide.src + (slide.src.includes('?') ? '&' : '?') + 'retry=' + Date.now())
+  }
+  const effectiveSlides = slides.map((s) =>
+    s.src === slide.src ? { ...s, src } : s,
+  )
+
+  if (failed) {
+    return (
+      <figure className={cn('min-w-0', className)}>
+        <button
+          type="button"
+          onClick={retry}
+          className="flex min-h-24 w-full flex-col items-center justify-center gap-2 rounded-lg border border-border bg-panel px-4 py-6 text-center text-ui text-ink-2 transition-colors duration-state hover:border-border-strong focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          <ImageOff className="size-5" aria-hidden="true" />
+          <span>This figure could not load.</span>
+          <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+            <RotateCcw className="size-3.5" aria-hidden="true" /> Tap to try again
+          </span>
+        </button>
+        {caption && (
+          <figcaption className="mt-1.5 text-meta text-ink-2">{caption}</figcaption>
+        )}
+      </figure>
+    )
+  }
+
   const image = (
     <img
-      src={slide.src}
+      src={src}
       alt={slide.alt}
       loading="lazy"
       decoding="async"
+      onError={onError}
       className={cn('w-full', imgClassName)}
     />
   )
@@ -60,7 +108,7 @@ export function DiagramFigure({
           type="button"
           data-diagram-trigger=""
           aria-label={`Open ${slide.alt} full screen`}
-          onClick={() => openDiagrams(slides, index)}
+          onClick={() => openDiagrams(effectiveSlides, index)}
           className={cn(
             'group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border',
             'transition-colors duration-state hover:border-border-strong',

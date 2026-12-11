@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ImageOff, RotateCcw, X } from 'lucide-react'
 import Lightbox from 'yet-another-react-lightbox'
 import Captions from 'yet-another-react-lightbox/plugins/captions'
 import Zoom from 'yet-another-react-lightbox/plugins/zoom'
@@ -15,6 +15,7 @@ import {
   JG_TINT_CLEAR,
 } from '@/components/liquid-glass-jeeguru/preset'
 import type { DiagramSlide } from '@/lib/diagramViewer'
+import { fallbackDataUrl } from '@/lib/dataHost'
 
 /**
  * The full-screen scan viewer. Lazy-chunked: this module, the lightbox
@@ -92,6 +93,48 @@ function ClearControl({
   )
 }
 
+/** One slide with house fallback: a missing figure must never show the
+ *  library's red broken-image icon (Suyash screenshot 2026-12-11). */
+function SlideImage({ slide }: { slide: DiagramSlide }) {
+  const [src, setSrc] = useState(slide.src)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    setSrc(slide.src)
+    setFailed(false)
+  }, [slide.src])
+  if (failed) {
+    return (
+      <div className="flex max-w-sm flex-col items-center gap-3 px-6 text-center text-ui text-ink-2">
+        <ImageOff className="size-8" aria-hidden="true" />
+        <p>This figure could not load.</p>
+        <button
+          type="button"
+          onClick={() => {
+            setFailed(false)
+            setSrc(slide.src + (slide.src.includes('?') ? '&' : '?') + 'retry=' + Date.now())
+          }}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong bg-panel px-4 font-medium text-foreground"
+        >
+          <RotateCcw className="size-4" aria-hidden="true" /> Try again
+        </button>
+      </div>
+    )
+  }
+  return (
+    <img
+      src={src}
+      alt={slide.alt}
+      draggable={false}
+      onError={() => {
+        const alt = fallbackDataUrl(src)
+        if (alt && alt !== src) setSrc(alt)
+        else setFailed(true)
+      }}
+      className="yarl__slide_image max-h-full max-w-full object-contain"
+    />
+  )
+}
+
 export default function DiagramLightbox({
   open,
   slides,
@@ -129,6 +172,7 @@ export default function DiagramLightbox({
          their clicks drive the same index/close state YARL's own
          buttons would. */
       render={{
+        slide: ({ slide }) => <SlideImage slide={slide as DiagramSlide} />,
         buttonPrev: single
           ? () => null
           : () => (

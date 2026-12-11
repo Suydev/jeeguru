@@ -687,6 +687,10 @@ export function recoverRenderedMathjax(text: string): string {
  */
 export function normaliseBankText(text: string): string {
   if (!text) return text
+  // JEE Main 2026-01-21 rod-tension option A: the bank misread 8 as s,
+  // storing $\\mathrm{mg} / \\mathrm{s}$ for mg/8 (options mg/4, mg, mg/2
+  // beside it). Exact whole-span shape only; m/s units are untouched.
+  text = text.replace(/\$\\mathrm\{mg\} \/ \\mathrm\{s\}\$/g, '$mg/8$')
   let base = recoverRenderedMathjax(text)
     // Embedded stylesheet blocks (encoded or raw) are not question content;
     // left in, their CSS prints as prose and breaks maths extraction.

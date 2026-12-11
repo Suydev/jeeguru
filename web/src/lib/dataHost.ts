@@ -84,3 +84,26 @@ export function dataUrls(path: string): string[] {
   const urls = [areaBase(clean) + clean, DATA_FALLBACK_BASE + clean]
   return [...new Set(urls)]
 }
+
+/** Alternate-house URL for an already-built data URL, or null. */
+export function fallbackDataUrl(url: string): string | null {
+  const bases = [DATA_BASE, DATA_FALLBACK_BASE, IMG_BASE, DIA_BASE].filter(
+    (b): b is string => Boolean(b),
+  )
+  for (const base of bases) {
+    const cleanBase = base.replace('{shard}', '1')
+    if (url.startsWith(cleanBase)) {
+      const path = url.slice(cleanBase.length)
+      const alt = dataUrls(path).find((u) => u !== url)
+      if (alt) return alt
+    }
+  }
+  // Shard-2 img host, and any pages.dev/github.io data path.
+  const m = url.match(/^https:\/\/[^/]+\/((?:img|dia)\/.+)$/)
+  if (m) {
+    const alt = dataUrls(m[1]).find((u) => u !== url)
+    if (alt) return alt
+    return DATA_FALLBACK_BASE + m[1] === url ? null : DATA_FALLBACK_BASE + m[1]
+  }
+  return null
+}
