@@ -497,7 +497,7 @@ PART1 = {
         {'id': 'r-l1', 'role': 'given', 'text': 'A block rests on a plane.',
          'narration': 'Read it.'},
         {'id': 'r-l2', 'role': 'find', 'text': 'Find the friction.',
-         'narration': 'Find the friction.'}]},
+         'narration': 'We need the friction force here.'}]},
     'steps': [
         {'id': 's1', 'title': 'Given',
          'lines': [{'id': 's1-l1', 'role': 'given', 'text': 'Draw the FBD.',
@@ -506,14 +506,14 @@ PART1 = {
                   'options': ['mg', 'zero'], 'correctIndex': 0}},
         {'id': 's2', 'title': 'Resolve',
          'lines': [{'id': 's2-l1', 'role': 'derivation', 'text': 'Resolve.',
-                    'narration': 'Resolve.'}]}],
+                    'narration': 'Now split the forces along the plane.'}]}],
     'plan': ['Finish'],
 }
 PART2 = {
     'steps': [
         {'id': 's3', 'title': 'Finish',
          'lines': [{'id': 's3-l1', 'role': 'correct', 'text': 'Done.',
-                    'narration': 'Done.'}],
+                    'narration': 'That lands the final answer.'}],
          'gate': {'id': 'g3', 'type': 'your-turn', 'prompt': 'Final value?',
                   'options': ['5', '9'], 'correctIndex': 0}}],
     'keyPoints': ['Draw the FBD.'],
