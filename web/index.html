@@ -11,8 +11,12 @@
       content="JEE Guru — your evidence-first JEE study workspace. Answers grounded in your own notes."
     />
     <title>JEE Guru</title>
-    <script>window.MathJax = { startup: { typeset: false }, tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, chtml: { fontURL: '/qis/047a2d8ff504/assets/vendor/fonts/files' } }</script>
-        <script async src="/vendor/mathjax-3.2.2-tex-mml-chtml.js"></script>
+    <!-- MathJax (~265 KB wire) loads lazily when a walk opens
+         (lib/mathjax.ts); answers use KaTeX, so the landing, login
+         and chat first views never pay for it. -->
+    <!-- Data pieces (notes/bank/sheets) come from the data host;
+         warm the connection before the first fetch needs it. -->
+    <link rel="preconnect" href="https://suydev.github.io" crossorigin />
     <script>
       // Liquid Glass refraction gate. Only Chromium engines actually
       // draw SVG filters inside backdrop-filter; Safari and Firefox

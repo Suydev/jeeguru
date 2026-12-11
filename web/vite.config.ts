@@ -77,6 +77,27 @@ export default defineConfig({
           '**/*gururank*',
           '**/ort.*',
           '**/ort-*',
+          // Same lazy-only rule: the QIS walk runtime (~1.1 MB) and
+          // the browser-search worker only matter inside a walk /
+          // on first search. Precaching them taxed every first
+          // visit's background download; runtime caching below
+          // keeps them on-device once actually fetched.
+          '**/runtime-*.js',
+          '**/searchWorker-*.js',
+          '**/sqlite3-*.js',
+        ],
+        runtimeCaching: [
+          {
+            // Hashed build assets are immutable: cache-first once
+            // fetched (walk runtime, search worker, lazy panels),
+            // so repeat opens are instant and offline-safe.
+            urlPattern: /\/assets\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'jeeguru-assets',
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 90 },
+            },
+          },
         ],
         navigateFallback: '/index.html',
         // The privacy page is a real static file (Google's consent

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import type { InteractiveSolutionWalkData } from '@/components/solution/types'
+import { loadMathJax } from '@/lib/mathjax'
 import { WalkRecorder, type WalkRecordContext } from '@/lib/walkRecord'
 import { JEEGURU_QIS_LESSON_KEY, QIS_PLAYER_VERSION, toQisBundle, toQisQuestion, type QisClips } from './lessonAdapter'
 
@@ -56,6 +57,8 @@ export function QisPlayerMount({
     }
   }
   const recorder = recorderRef.current.recorder
+  // MathJax only inside a walk (see lib/mathjax.ts).
+  useEffect(() => { void loadMathJax() }, [])
   // While a walk is mounted, the page holds a media session: the
   // walk's voice is media playback, and naming the session is what
   // puts it on the phone's media controls — and keeps the tab
