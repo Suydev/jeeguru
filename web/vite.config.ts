@@ -43,7 +43,7 @@ export default defineConfig({
         name: 'JEE Guru',
         short_name: 'JEE Guru',
         description:
-          'Your evidence-first study workspace — answers grounded in your own notes.',
+          'Free JEE Main and Advanced study workspace: doubts, chapter-wise PYQ practice and concept sheets.',
         theme_color: '#1b2126',
         background_color: '#1b2126',
         display: 'standalone',
