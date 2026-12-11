@@ -110,23 +110,24 @@ shards swap to it automatically, uploading only changed files.
   pointing at the full list. A shard identical to live gets no
   deployment. After deploying it polls the live
   `/_sync-manifest.json` marker in each shard until it matches, and
-  checks the live idx/manifest.json (data-site branch) generation + catalog sha256
-  against the data-site copy.
+  checks the live idx/manifest.json generation + catalog sha256
+  against the browser-data/ copy on master.
 - **Marker + png carry-over:** each shard serves
   `/_sync-manifest.json` (its file-hash list). The next run reads it
-  to count changed/removed files and to carry over png/ entries (data-site branch),
-  which exist only on Cloudflare, not on data-site — carried hashes
+  to count changed/removed files and to carry over png/ entries
+  when a sync source lacks them — carried hashes
   are already uploaded, so no local file is needed. Guard: a
   dia/img shard with no live marker and no local png/ folder is skipped
   with a warning instead of dropping the PNG diagrams.
   `--allow-drop-png` overrides, deliberately.
 - **Triggers:** (1) `index.yml` runs the sync right after publishing
-  browser data to data-site (bot pushes never trigger other
-  workflows, so it must live in that job); (2)
-  `cloudflare-sync.yml` on direct pushes to `data-site` (the same
-  workflow file also sits on the data-site branch, since GitHub runs
-  the workflow from the pushed branch), manual dispatch (dry-run
-  option), repository_dispatch, and a daily drift catch.
+  browser data into `browser-data/` on master (bot pushes never
+  trigger other workflows, so it must live in that job); (2)
+  `cloudflare-sync.yml` on direct master pushes touching
+  `browser-data/**` only, manual dispatch (dry-run option),
+  repository_dispatch, and a daily drift catch. That job
+  sparse-checks-out `browser-data/` + `scripts/cloudflare` only —
+  the data folder, never the whole repo.
 - **One-time setup (Suyash, secrets never in chat):** GitHub repo
   Settings → Secrets and variables → Actions → add
   `CLOUDFLARE_API_TOKEN` (Cloudflare dashboard token with Account →
@@ -139,10 +140,44 @@ shards swap to it automatically, uploading only changed files.
   folders, `sync_pages.py --from-shards
   ~/workspace/jeeguru-cloudflare/shards` (connector mode:
   `JEEGURU_CF_CONNECTOR=1` + `JEEGURU_CF_ACCOUNT`), after rebuilding
-  shards from the current data-site. After that, CI carries png
-  forward forever. New PNG diagrams still enter via a local shard
-  rebuild + bootstrap-style run until png/ moves onto data-site.
+  shards from the current browser-data/. After that, CI carries png
+  forward forever. `png/` now lives in `browser-data/png/` on
+  master, so new PNG diagrams land there like any other file.
 - **Manual/dry:** `--dry-run` prints the plan (files, changed,
   removed, carried png per shard) with no token and no upload.
   Frontend shelf projects (app preview) are not covered — data
   shards only.
+
+## Master-only data folder (2026-12-11, Suyash's order)
+
+No separate data branch, no GitHub Pages: everything lives on
+`master`, and the published payload is the `browser-data/` folder
+(`idx/ text/ bank/ sheets/ dia/ img/ png/ proof/ config.json`),
+migrated from the old `data-site` branch by reusing its exact file
+blobs (nothing re-uploaded; counts/sizes verified against the
+branch tree in the migration report). Rules:
+
+- **Data folder only sync:** Cloudflare sync reads `browser-data/`
+  (sparse checkout), never the whole repo. `index.yml` publishes
+  the generated payload into `browser-data/` on master
+  (`publish_browser_data.py sync`: new/changed copy in,
+  deleted/orphaned pieces removed, unchanged untouched;
+  `img/ png/ proof/` preserved), commits `[skip ci]`, then syncs
+  Cloudflare in the same job.
+- **Both-ways incremental to Cloudflare:** `sync_pages.py` uploads
+  only hashes Cloudflare lacks (new / changed / missing), deleted
+  files drop out of the deployment manifest, unchanged files are
+  never re-uploaded, and an unchanged shard gets no deployment.
+  Never re-upload everything.
+- **`.vercelignore` carries `browser-data/`** so the payload never
+  enters the Vercel function bundle.
+- **Branch deletion gate (do not delete `data-site` before all
+  four):** (1) a master `browser-data/` → Cloudflare sync run
+  succeeds with both secrets and the live shard markers match;
+  (2) live `jeeguru-data.pages.dev/idx/manifest.json` generation
+  equals `browser-data/idx/manifest.json`; (3) app fallback in
+  `web/src/lib/dataHost.ts` no longer points at
+  `suydev.github.io` (flip to Cloudflare-only / previous-deployment
+  fallback and deploy); (4) GitHub Pages source for the repo is
+  disabled. Until then `data-site` stays frozen as rollback and
+  nothing new lands there.

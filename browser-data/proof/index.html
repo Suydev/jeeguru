@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<title>jeerag — search that lives in your browser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%232f4bd7'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%232f4bd7' stroke-width='2' transform='rotate(-24 16 16)'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:oklch(0.982 0.005 95);
+    --surface:oklch(1 0 0);
+    --ink:oklch(0.235 0.012 265);
+    --muted:oklch(0.47 0.012 265);
+    --line:oklch(0.895 0.006 265);
+    --accent:oklch(0.50 0.16 262);
+    --accent-soft:oklch(0.95 0.025 262);
+    --box-bg:oklch(0.965 0.02 262);
+    --mark:oklch(0.90 0.09 95);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:oklch(0.165 0.008 265);
+      --surface:oklch(0.21 0.01 265);
+      --ink:oklch(0.93 0.006 265);
+      --muted:oklch(0.68 0.01 265);
+      --line:oklch(0.31 0.01 265);
+      --accent:oklch(0.74 0.12 262);
+      --accent-soft:oklch(0.27 0.04 262);
+      --box-bg:oklch(0.25 0.035 262);
+      --mark:oklch(0.42 0.09 95);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font:400 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding:0 16px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  header{padding:28px 0 4px}
+  .wordmark{
+    font:600 30px/1.1 Georgia,"Iowan Old Style","Times New Roman",serif;
+    letter-spacing:-0.01em;
+  }
+  .wordmark .dot{color:var(--accent)}
+  .tagline{color:var(--muted);font-size:14px;margin-top:6px;max-width:46ch}
+  /* ——— the proof strip: the signature moment ——— */
+  .proof{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 4px;
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:10px 8px 8px;text-align:center;min-width:0;
+  }
+  .stat b{display:block;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stat span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .stat.zero b{color:var(--accent)}
+  /* ——— search ——— */
+  .searchbox{margin-top:16px}
+  .field{
+    display:flex;align-items:center;gap:10px;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:20px;padding:0 16px;height:56px;
+    transition:border-color 120ms ease-out;
+  }
+  .field:focus-within{border-color:var(--accent)}
+  .field svg{flex:none;color:var(--muted)}
+  .field input{
+    border:0;outline:0;background:transparent;color:var(--ink);
+    font:400 17px/1.2 inherit;width:100%;min-width:0;
+  }
+  .field input::placeholder{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    font:400 14px/1 inherit;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:36px;
+    transition:border-color 120ms ease-out, background 120ms ease-out;
+  }
+  .chip:active{background:var(--accent-soft);border-color:var(--accent)}
+  .status{font-size:14px;color:var(--muted);margin:16px 2px 0;min-height:22px}
+  .status .err{color:#c0362c}
+  /* ——— results ——— */
+  .results{margin-top:8px;display:flex;flex-direction:column;gap:10px}
+  .card{
+    appearance:none;text-align:left;width:100%;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;color:var(--ink);font:inherit;
+    transition:border-color 120ms ease-out, transform 120ms ease-out;
+  }
+  .card:active{transform:scale(0.995);border-color:var(--accent)}
+  .card .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .subj{
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;
+    padding:2px 8px;font-weight:600;letter-spacing:0.02em;
+  }
+  .card h3{font-size:16px;font-weight:600;line-height:1.35;margin-top:6px}
+  .card p{font-size:14px;color:var(--muted);line-height:1.5;margin-top:4px}
+  .card mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+  .empty{
+    border:1px dashed var(--line);border-radius:var(--radius);padding:20px 16px;
+    color:var(--muted);font-size:14px;text-align:center;
+  }
+  /* ——— reader ——— */
+  .reader-head{margin-top:20px}
+  .back{
+    appearance:none;border:0;background:transparent;color:var(--accent);cursor:pointer;
+    font:600 15px/1 inherit;padding:10px 4px;min-height:44px;
+  }
+  .reader-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:22px 20px 26px;margin-top:6px;
+  }
+  .reader-card .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .reader-card h2{
+    font:600 20px/1.3 Georgia,"Iowan Old Style","Times New Roman",serif;margin:8px 0 14px;
+  }
+  .reader-card h4{font-size:16px;font-weight:650;margin:20px 0 6px}
+  .reader-card p{margin:0 0 12px;line-height:1.65}
+  .reader-card .math{font-family:Georgia,"Times New Roman",serif;font-style:italic;white-space:nowrap}
+  .box{
+    background:var(--box-bg);border-left:3px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:0 0 14px;
+  }
+  .box .boxlabel{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .box p{margin:0 0 8px}
+  .box p:last-child{margin:0}
+  footer{
+    margin-top:36px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12px;line-height:1.6;
+  }
+  .view{animation:in 160ms ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.view{animation:none}.card,.field,.chip{transition:none}}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="wordmark">jeerag<span class="dot">.</span></div>
+    <p class="tagline">Search that lives in your browser. The index is downloaded once,
+    every search runs on this device, and each notes page is fetched from GitHub only when you open it.</p>
+  </header>
+
+  <section class="proof" aria-label="Live download counters">
+    <div class="stat"><b id="st-index">—</b><span>index, once</span></div>
+    <div class="stat"><b id="st-engine">—</b><span>search engine</span></div>
+    <div class="stat"><b id="st-piece">—</b><span>last page opened</span></div>
+    <div class="stat zero"><b id="st-external">0</b><span>calls outside GitHub</span></div>
+  </section>
+
+  <main id="view-search" class="view">
+    <div class="searchbox">
+      <label class="field">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off"
+               placeholder="Try &quot;Gauss law&quot; or &quot;Lucas test&quot;" aria-label="Search the notes">
+      </label>
+      <div class="chips">
+        <button class="chip" data-q="Gauss law">Gauss law</button>
+        <button class="chip" data-q="electric flux">electric flux</button>
+        <button class="chip" data-q="Lucas test">Lucas test</button>
+        <button class="chip" data-q="Grignard reagent">Grignard reagent</button>
+        <button class="chip" data-q="alcohols">alcohols</button>
+      </div>
+    </div>
+    <p class="status" id="status">The search engine loads the first time you tap the box — nothing is fetched before that.</p>
+    <div class="results" id="results"></div>
+  </main>
+
+  <main id="view-reader" class="view" hidden>
+    <div class="reader-head">
+      <button class="back" id="back">← Back to results</button>
+    </div>
+    <article class="reader-card" id="reader-card"></article>
+  </main>
+
+  <footer>
+    <p><b>What this proves.</b> This page, its search engine, its index and every notes page are
+    all served by GitHub Pages. Searching happens inside your browser (SQLite, running as
+    WebAssembly — the same database the server uses). Opening a result fetches just that one
+    page from GitHub. No call is made to Vercel or any other server for data — the counters
+    above are measured live by this page, not typed in.</p>
+    <p style="margin-top:8px"><b>Proof index:</b> 2 chapters of jeerag's real notes — Gauss Law
+    (Physics, 51 pages) and Alcohols (Chemistry, 46 pages) — 97 pages. The full build covers
+    the whole library the same way.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ————— byte accounting: every number on this page is measured here ————— */
+const tally = { engine: 0, index: 0, piece: 0, pieceTotal: 0 };
+let externalCalls = 0;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n >= 1048576 ? (n / 1048576).toFixed(2) + " MB"
+               : n >= 1024 ? Math.round(n / 1024) + " KB" : n + " B";
+function paintStats() {
+  if (tally.engine) $("st-engine").textContent = fmt(tally.engine);
+  if (tally.index) $("st-index").textContent = fmt(tally.index);
+  if (tally.piece) $("st-piece").textContent = fmt(tally.piece);
+  $("st-external").textContent = String(externalCalls);
+}
+if ("PerformanceObserver" in window) {
+  new PerformanceObserver((list) => {
+    for (const e of list.getEntries()) {
+      try {
+        const u = new URL(e.name);
+        if ((u.protocol === "http:" || u.protocol === "https:") && u.origin !== location.origin) {
+          externalCalls++; paintStats();
+        }
+      } catch (_) { /* blob:/data: entries are this page's own machinery */ }
+    }
+  }).observe({ type: "resource", buffered: true });
+}
+async function fetchBytes(url, kind) {
+  const u = new URL(url, location.href);
+  if (u.origin !== location.origin) { externalCalls++; paintStats(); }
+  const res = await fetch(u.href);
+  if (!res.ok) throw new Error("fetch failed: " + url);
+  const buf = await res.arrayBuffer();
+  if (kind) { tally[kind] += buf.byteLength; if (kind === "piece") { tally.piece = buf.byteLength; } paintStats(); }
+  return buf;
+}
+
+/* ————— SQLite (sqlite.org WASM build), lazy-loaded on first use ————— */
+let db = null, bootPromise = null, indexMeta = null;
+function setStatus(html) { $("status").innerHTML = html; }
+async function boot() {
+  if (db) return db;
+  if (bootPromise) return bootPromise;
+  bootPromise = (async () => {
+    const t0 = performance.now();
+    setStatus("Loading the search engine (SQLite as WebAssembly)…");
+    await new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "sqlite3.js"; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    /* Count the engine script's true size by measuring its bytes; it is
+       served from the same GitHub origin and cached, so this measures the
+       file, not a second download. (Performance resource entries are not
+       reported by every browser, so the page measures bytes itself.) */
+    fetchBytes("sqlite3.js", "engine").catch(() => {});
+    const wasmBuf = await fetchBytes("sqlite3.wasm", "engine");
+    const sqlite3 = await self.sqlite3InitModule({ wasmBinary: wasmBuf });
+    setStatus("Downloading the index — once…");
+    const dbBuf = await fetchBytes("proof.db", "index");
+    const bytes = new Uint8Array(dbBuf);
+    const capi = sqlite3.capi;
+    const d = new sqlite3.oo1.DB();
+    const pBuf = sqlite3.wasm.allocFromTypedArray(bytes);
+    const rc = capi.sqlite3_deserialize(d.pointer, "main", pBuf, bytes.length, bytes.length,
+      (capi.SQLITE_DESERIALIZE_FREEONCLOSE || 1) | (capi.SQLITE_DESERIALIZE_RESIZEABLE || 2));
+    if (rc !== 0) throw new Error("index open failed (rc " + rc + ")");
+    db = d;
+    const meta = {};
+    db.exec({ sql: "SELECT key, value FROM meta", rowMode: "object",
+              callback: (r) => { meta[r.key] = r.value; } });
+    indexMeta = meta;
+    const ms = Math.round(performance.now() - t0);
+    setStatus("Index ready — <b>" + meta.pages + " pages</b> from <b>" + meta.chapters +
+      " chapters</b>, searched on this device in " + ms + " ms of loading. Nothing else was downloaded.");
+    return db;
+  })().catch((err) => {
+    bootPromise = null;
+    setStatus('<span class="err">The search engine could not load (' + ((err && err.message) || err) + "). Check the connection and tap the box to retry.</span>");
+    throw err;
+  });
+  return bootPromise;
+}
+
+/* ————— search ————— */
+function ftsQuery(raw, orMode) {
+  const words = raw.toLowerCase().replace(/[^a-z0-9\s']/g, " ").split(/\s+/).filter(Boolean).slice(0, 6);
+  if (!words.length) return null;
+  return words.map((w) => '"' + w.replace(/"/g, "") + '"*').join(orMode ? " OR " : " AND ");
+}
+async function search(raw) {
+  const box = $("results");
+  if (!raw.trim()) { box.innerHTML = ""; return; }
+  await boot();
+  const run = (orMode) => {
+    const q = ftsQuery(raw, orMode);
+    if (!q) return [];
+    const rows = [];
+    db.exec({
+      sql: "SELECT m.chapter, m.subject, m.page, m.heading, m.piece, " +
+           "snippet(pages_fts, 2, '«', '»', '…', 26) AS snip " +
+           "FROM pages_fts f JOIN pages_meta m ON m.id = f.rowid " +
+           "WHERE pages_fts MATCH ? ORDER BY bm25(pages_fts, 10.0, 4.0, 1.0) LIMIT 20",
+      bind: [q], rowMode: "object", callback: (r) => rows.push(r),
+    });
+    return rows;
+  };
+  let rows = run(false);
+  if (!rows.length) rows = run(true);
+  if (!rows.length) {
+    box.innerHTML = '<div class="empty">No page in the proof index matches that yet. ' +
+      'The proof holds 2 chapters — try one of the chips above.</div>';
+    return;
+  }
+  box.innerHTML = "";
+  for (const r of rows) {
+    const card = document.createElement("button");
+    card.className = "card";
+    const snip = document.createElement("p");
+    snip.innerHTML = markSnippet(r.snip || "");
+    card.innerHTML =
+      '<div class="meta"><span class="subj"></span><span class="where"></span></div><h3></h3>';
+    card.querySelector(".subj").textContent = r.subject;
+    card.querySelector(".where").textContent = r.chapter + " · page " + r.page;
+    card.querySelector("h3").textContent = r.heading;
+    card.appendChild(snip);
+    card.addEventListener("click", () => openPiece(r));
+    box.appendChild(card);
+  }
+}
+function plainMath(tex) {
+  return tex
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
+    .replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, "$1")
+    .replace(/\\([a-zA-Z]+)/g, (m, n) =>
+      Object.prototype.hasOwnProperty.call(SYMBOLS, n) ? SYMBOLS[n] : n)
+    .replace(/[_^]\{([^{}]+)\}/g, "$1")
+    .replace(/[_^]([A-Za-z0-9+\-])/g, "$1")
+    .replace(/\\[,;:!]/g, " ").replace(/[{}\\]/g, "");
+}
+function markSnippet(s) {
+  let plain = s.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g,
+    (m, a, b) => plainMath(a || b));
+  /* A snippet window can cut a formula in half, leaving one lone $:
+     clean the dangling fragment too instead of showing raw TeX. */
+  plain = plain.replace(/\$([^$]+)$/, (m, a) => plainMath(a));
+  plain = plain.replace(/^([^$]{1,120})\$(\s)/, (m, a, b) =>
+    /\\|\^|_/.test(a) ? plainMath(a) + b : m);
+  const esc = plain.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return esc.replace(/«([^»]+)»/g, "<mark>$1</mark>");
+}
+
+/* ————— reader ————— */
+const SYMBOLS = {
+  rightarrow: "→", leftarrow: "←", equiv: "≡", times: "×", cdot: "·", div: "÷",
+  alpha: "α", beta: "β", gamma: "γ", delta: "δ", Delta: "Δ", theta: "θ", lambda: "λ",
+  mu: "μ", pi: "π", rho: "ρ", sigma: "σ", phi: "φ", omega: "ω", infty: "∞",
+  int: "∫", sum: "∑", partial: "∂", nabla: "∇", le: "≤", ge: "≥", neq: "≠",
+  approx: "≈", propto: "∝", perp: "⊥", degree: "°", pm: "±", mp: "∓", to: "→",
+};
+function mathText(tex) {
+  let s = tex;
+  s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
+  s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, "$1");
+  s = s.replace(/\\([a-zA-Z]+)/g, (m, name) =>
+    Object.prototype.hasOwnProperty.call(SYMBOLS, name) ? SYMBOLS[name] : name);
+  s = s.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>").replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
+  s = s.replace(/_([A-Za-z0-9])/g, "<sub>$1</sub>").replace(/\^([A-Za-z0-9+\-])/g, "<sup>$1</sup>");
+  s = s.replace(/\\[,;:!]/g, " ").replace(/[{}\\]/g, "");
+  return s;
+}
+function inlineRender(text) {
+  const esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return esc.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (m, a, b) =>
+    '<span class="math">' + mathText(a || b) + "</span>");
+}
+function renderPiece(data) {
+  const card = $("reader-card");
+  card.innerHTML = "";
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.innerHTML = '<span class="subj"></span><span></span>';
+  meta.querySelector(".subj").textContent = data.subject;
+  meta.lastElementChild.textContent = data.chapter + " · page " + data.page + " · fetched alone from GitHub (" + fmt(tally.piece) + ")";
+  const h = document.createElement("h2");
+  h.textContent = data.heading;
+  card.appendChild(meta); card.appendChild(h);
+
+  const blocks = data.text.split(/(\[BOX\][\s\S]*?\[\/BOX\])/g).filter((b) => b.trim());
+  for (const block of blocks) {
+    if (block.startsWith("[BOX]")) {
+      const box = document.createElement("div");
+      box.className = "box";
+      const label = document.createElement("div");
+      label.className = "boxlabel"; label.textContent = "Boxed result";
+      box.appendChild(label);
+      for (const para of block.replace(/\[BOX\]|\[\/BOX\]/g, "").split(/\n{2,}/)) {
+        const p = document.createElement("p");
+        p.innerHTML = inlineRender(joinLines(para));
+        box.appendChild(p);
+      }
+      card.appendChild(box);
+      continue;
+    }
+    for (const para of block.split(/\n{2,}/)) {
+      const lines = para.split("\n");
+      let buf = [];
+      const flush = () => {
+        if (!buf.length) return;
+        const p = document.createElement("p");
+        p.innerHTML = inlineRender(buf.join(" "));
+        card.appendChild(p); buf = [];
+      };
+      for (const line of lines) {
+        const hm = line.match(/^#\s+(.+)/);
+        if (hm) {
+          flush();
+          const h4 = document.createElement("h4");
+          h4.innerHTML = inlineRender(hm[1].trim());
+          card.appendChild(h4);
+        } else if (line.trim()) {
+          buf.push(line.trim());
+        }
+      }
+      flush();
+    }
+  }
+}
+function joinLines(para) {
+  return para.split("\n").map((l) => l.trim()).filter(Boolean).join(" ");
+}
+async function openPiece(r) {
+  const buf = await fetchBytes(r.piece, "piece");
+  const data = JSON.parse(new TextDecoder().decode(buf));
+  renderPiece(data);
+  $("view-search").hidden = true;
+  $("view-reader").hidden = false;
+  window.scrollTo(0, 0);
+  history.replaceState(null, "", "?q=" + encodeURIComponent($("q").value) + "&open=" + encodeURIComponent(r.piece));
+}
+$("back").addEventListener("click", () => {
+  $("view-reader").hidden = true;
+  $("view-search").hidden = false;
+  history.replaceState(null, "", "?q=" + encodeURIComponent($("q").value));
+});
+
+/* ————— wiring ————— */
+let debounce = null;
+const qInput = $("q");
+qInput.addEventListener("focus", () => { boot().catch(() => {}); }, { once: true });
+qInput.addEventListener("input", () => {
+  clearTimeout(debounce);
+  debounce = setTimeout(() => search(qInput.value).catch(() => {}), 160);
+});
+qInput.addEventListener("search", () => search(qInput.value).catch(() => {}));
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    qInput.value = chip.dataset.q;
+    search(chip.dataset.q).catch(() => {});
+    qInput.focus();
+  });
+});
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const q0 = params.get("q");
+  if (q0) {
+    qInput.value = q0;
+    await search(q0).catch(() => {});
+    const open = params.get("open");
+    if (open) {
+      const buf = await fetchBytes(open, "piece").catch(() => null);
+      if (buf) {
+        renderPiece(JSON.parse(new TextDecoder().decode(buf)));
+        $("view-search").hidden = true;
+        $("view-reader").hidden = false;
+      }
+    }
+  }
+  paintStats();
+})();
+</script>
+</body>
+</html>

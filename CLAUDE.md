@@ -29,11 +29,19 @@ Maximum work in the student's browser, minimum on Vercel (free tiers):
 - **Browser** (`web/` React PWA): UI, agent harness + tools by default,
   searchable index only on device, content fetched as needed and cached
   (no bulk filling — never ship whole notes/bank to the browser).
-- **GitHub** (`Suydev/jeeguru`): code + study content. `master` = app +
-  notes PDFs (`notes/`, `papers/`) + bank (`pyq-bank/`). `data-site`
-  branch = GitHub Pages payload (figures `img/`, diagrams `dia/`, index
-  pieces `idx/`, `bank/`, `text/`, sheets) at
-  https://suydev.github.io/jeeguru/ — keep under the Pages size limit.
+- **GitHub** (`Suydev/jeeguru`): code + study content, **master only**
+  (Suyash, 2026-12-11: no separate data branch, no GitHub Pages).
+  `master` = app + notes PDFs (`notes/`, `papers/`) + bank
+  (`pyq-bank/`) + the published browser payload in `browser-data/`
+  (figures `img/`, diagrams `dia/`, `png/`, index pieces `idx/`,
+  `bank/`, `text/`, `sheets/`). Cloudflare sync sparse-checks-out
+  `browser-data/` only, never the whole repo, and syncs both ways
+  incrementally: new/changed/missing upload, deleted drop out,
+  unchanged never re-upload. The old `data-site` branch is frozen
+  rollback only — delete it only after a master `browser-data/` →
+  Cloudflare sync is proven live and the app fallback no longer
+  points at GitHub Pages (proof list in
+  `docs/knowledge/cloudflare-data-host.md`).
 - **Vercel** (thin): sign-in, model pass-through (key hidden), cloud sync
   copy. Store nothing new on Vercel. Auto-deploy OFF (see Deploy).
 - **Cloudflare** (free Pages hosting for study data, 4 shards
@@ -137,7 +145,7 @@ Data + docs: `pyq-bank/papers/` per-paper JSON = bank truth,
 `migrations/` versioned DB schema (ledger `_jeerag_migrations` kept by
 design); `contracts/` payload contracts + examples; `tests/` checks
 (run relevant ones; spec change → update test to assert NEW behaviour);
-`scripts/publish_browser_data.py` data-site publisher,
+`scripts/publish_browser_data.py` browser-data/ publisher,
 `scripts/export_jeeguru_cloud_backup.py`,
 `scripts/rebuild_jeeguru_cloud_db.py`; `docs/SETUP.md` setup-as-code +
 deploy + rename sequence, `docs/NOTES-FLOW.md`, `docs/ARCHITECTURE.md`,
@@ -243,14 +251,14 @@ tool/model words, no raw ids in prose).
 
 Bank size/audit → `pyq-bank/meta.json` + audit reports; unique count →
 `jeeguru/derived_unique.json`; sheet depth/traps → sheet payloads +
-scoreboard reports; data-site size → branch tree; quotas → provider
+scoreboard reports; browser-data size → master tree; quotas → provider
 dashboards. This KB intentionally carries none of them.
 
 ## Yearly update pipeline
 
 New Main (Jan, Apr) + Advanced (May) papers each year: ingest official
 papers → audit vs official PDFs → topic tags → unique refine → clean
-figures (official first) → publish data-site → update exam-date config
+figures (official first) → publish browser-data/ → update exam-date config
 (99 Percentile Challenge tracks Main/Advanced dates; label expected
 dates honestly). Notes flow is automatic (`docs/NOTES-FLOW.md`): new
 PDF on master → index workflow → app. OCR: local Tesseract for typed

@@ -129,14 +129,13 @@ jobs:
           print(retrieve.stats())
           "
 
-      - name: Checkout the data-site branch
-        uses: actions/checkout@v4
-        with:
-          ref: data-site
-          path: site
-          fetch-depth: 1
-
-      - name: Publish browser-data payload to the data-site branch
+      # Master-only data (Suyash, 2026-12-11): the payload is
+      # published into browser-data/ on master itself. No data-site
+      # branch, no GitHub Pages. The publish script syncs both ways
+      # inside the payload areas: new/changed files copy in, deleted
+      # or orphaned pieces are removed, unchanged files untouched.
+      # img/ png/ proof/ already in browser-data/ are left as they are.
+      - name: Publish browser-data payload into master browser-data/
         id: publish
         env:
           PUBLISH_MESSAGE: ${{ github.event.head_commit.message }}
@@ -145,40 +144,46 @@ jobs:
           EXTRA=""
           if [ "$ALLOW_DROP" = "true" ]; then EXTRA="--allow-count-drop"; fi
           python scripts/publish_browser_data.py sync \
-            --payload browser-payload --site site \
+            --payload browser-payload --site browser-data \
             --message "$PUBLISH_MESSAGE" \
             --summary publish-summary.json $EXTRA
           GEN=$(python -c "import json;print(json.load(open('publish-summary.json'))['generation'])")
           UNCH=$(python -c "import json;print(str(json.load(open('publish-summary.json'))['unchanged']).lower())")
           echo "generation=$GEN" >> "$GITHUB_OUTPUT"
           echo "unchanged=$UNCH" >> "$GITHUB_OUTPUT"
-          cd site
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           for d in idx text bank sheets dia; do
-            if [ -e "$d" ]; then git add -A -- "$d"; fi
+            if [ -e "browser-data/$d" ]; then git add -A -- "browser-data/$d"; fi
           done
           if git diff --cached --quiet; then
-            echo "data-site already carries this generation - nothing to push"
-            exit 0
+            echo "browser-data already carries this generation - nothing to push"
+          else
+            # [skip ci]: browser-data is not an index.yml input path,
+            # and the Cloudflare sync runs in this same job below.
+            git commit -m "Publish browser data $GEN (built from ${{ github.sha }}) [skip ci]"
+            # Master moves during landing bursts: rebase + retry. A
+            # conflict means a fresher publish landed; yield to it.
+            for attempt in 1 2 3; do
+              if git push origin HEAD:master; then break; fi
+              echo "push rejected (attempt $attempt) - fetching and rebasing"
+              git fetch origin master
+              if ! git rebase origin/master; then
+                git rebase --abort
+                echo "::warning::browser-data publish yielded to a fresher master"
+                break
+              fi
+            done
           fi
-          git commit -m "Publish browser data $GEN (built from ${{ github.sha }})"
-          # The data-site branch also moves (other jobs land there):
-          # rebase the publish commit onto the fresh head and retry.
-          for attempt in 1 2 3; do
-            if git push origin HEAD:data-site; then break; fi
-            echo "push rejected (attempt $attempt) - fetching and rebasing"
-            git fetch --unshallow origin data-site || git fetch origin data-site
-            git rebase origin/data-site
-          done
-          git push origin HEAD:data-site
 
-      # Cloudflare shards follow GitHub automatically: only changed
-      # file hashes upload, unchanged shards get no deployment, live
+      # Cloudflare shards follow master automatically: only
+      # new/changed/missing hashes upload, deleted files drop out of
+      # the deployment, unchanged shards get no deployment, live
       # manifest verified. Bot pushes do not trigger other workflows,
-      # so the sync runs here; direct data-site pushes are covered by
-      # cloudflare-sync.yml. Until Suyash adds the two GitHub secrets
-      # this warns and skips (docs/knowledge/cloudflare-data-host.md).
+      # so the sync runs here on the browser-data/ folder only;
+      # direct browser-data pushes are covered by
+      # cloudflare-sync.yml. Until both GitHub secrets exist this
+      # warns and skips (docs/knowledge/cloudflare-data-host.md).
       - name: Sync changed files to Cloudflare Pages shards
         if: steps.publish.outputs.unchanged != 'true'
         env:
@@ -187,17 +192,9 @@ jobs:
         run: |
           pip install blake3
           python scripts/cloudflare/sync_pages.py \
-            --site site --source "${{ github.sha }}" \
+            --site browser-data --source "${{ github.sha }}" \
             --summary cloudflare-sync-summary.json --allow-missing-token
           cat cloudflare-sync-summary.json >> "$GITHUB_STEP_SUMMARY" || true
-
-      - name: Request a GitHub Pages build
-        if: steps.publish.outputs.unchanged != 'true'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
 
       # The master commit runs after the publish on purpose: the
       # browser-data publish is this pipeline's critical output, and it
@@ -230,8 +227,8 @@ jobs:
             git push || echo "::warning::index commit could not land in this run; the next run retries"
           fi
 
-      # Live check, last: Pages builds of this branch are slow (the
-      # branch carries ~2.5 GB), so this polls up to 20 minutes. It
+      # Live check, last: against the Cloudflare data shard (the
+      # student-facing copy; GitHub Pages is gone). It
       # accepts this run's generation, or a NEWER one that already
       # replaced it (another run published meanwhile) provided no
       # count went backwards — either way it verifies the served
@@ -244,7 +241,7 @@ jobs:
           python - <<'PY'
           import hashlib, json, os, sys, time, urllib.request
 
-          BASE = "https://suydev.github.io/jeeguru/"
+          BASE = "https://jeeguru-data.pages.dev/"
           GEN = os.environ["EXPECTED_GEN"]
           BUST = "v=" + os.environ.get("GITHUB_RUN_ID", "x")
           expected = json.load(open("browser-payload/idx/manifest.json"))
@@ -260,7 +257,7 @@ jobs:
               return all((c.get(k) or 0) >= (exp_counts.get(k) or 0)
                          for k in exp_counts)
 
-          deadline = time.time() + 1200
+          deadline = time.time() + 600
           manifest = None
           while time.time() < deadline:
               try:
@@ -275,7 +272,7 @@ jobs:
                   print("manifest fetch:", e)
               time.sleep(20)
           if manifest is None:
-              sys.exit(f"FAIL: generation {GEN} (or a newer one) not served after 20 minutes")
+              sys.exit(f"FAIL: generation {GEN} (or a newer one) not served after 10 minutes")
           served_gen = manifest["generation"]
           print("manifest live:", served_gen, manifest["counts"])
 
@@ -290,7 +287,7 @@ jobs:
           print("Range check OK:", headers["Content-Range"])
           dia = json.loads(fetch(f"{BASE}idx/{served_gen}/dia-index.json?{BUST}")[2])
           first = next(iter(dia["entries"].values()))
-          _, _, img = fetch(BASE + first["url"])
+          _, _, img = fetch("https://jeeguru-dia.pages.dev/" + first["url"])
           assert hashlib.sha256(img).hexdigest() == first["sha256"], "dia hash"
           text_piece = next(p for p in manifest["pieces"] if p["id"].startswith("text:"))
           _, _, tb = fetch(BASE + text_piece["url"])
