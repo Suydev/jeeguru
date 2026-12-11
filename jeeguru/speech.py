@@ -655,8 +655,14 @@ class _Parser:
             return f"{base} {body}" if base else body
         if body.startswith("- "):
             body = "minus " + body[2:]
-        if body == "dot":  # a radical's superscript dot: C^\bullet
-            return f"{base} dot" if base else "dot"
+        if body == "dot":  # a radical's superscript dot: Br^\bullet
+            # A teacher names it, never "B r dot" (chemistry writers'
+            # caption design, Suyash 2026-12-11).
+            named = {"B r": "bromine radical", "C l": "chlorine radical",
+                     "H": "hydrogen radical", "O H": "hydroxyl radical"}
+            if base in named:
+                return named[base]
+            return f"{base} radical" if base else "radical"
         charge = re.fullmatch(r"(?:(\d+)\s*)?([+-])", body)
         if charge:
             # A superscript charge is never a power (Suyash, 2026-12-11:
@@ -1593,6 +1599,10 @@ _PRONOUNCE = {
     "NaOH": "N a O H", "KOH": "K O H",
     "O2": "O 2", "H2": "H 2", "N2": "N 2", "Cl2": "C l 2",
     "Br2": "B r 2", "I2": "I 2", "F2": "F 2",
+    # Reagents/acids with no digit for the formula rule to catch:
+    # letter-spaced, never read as a word ("nibs", "herb").
+    "NBS": "N B S", "HBr": "H B r", "HF": "H F", "HI": "H I",
+    "PCC": "P C C", "DIBAL": "D I B A L", "LDA": "L D A",
 }
 _FORMULA_RE = re.compile(
     r"\b(\d*)(?=[A-Za-z0-9]*\d)((?:[A-Z][a-z]?\d*){2,})([+-]?)(?![A-Za-z0-9])")

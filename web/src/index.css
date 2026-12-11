@@ -417,6 +417,15 @@ html.scenery {
   font-size: 1.02em;
   line-height: 1.2;
 }
+/* Concept-sheet letters stand upright like the printed notes: KaTeX
+   sets Br2/NH3 in maths italic (variables), which read as floating
+   slanted characters beside the serif prose (Suyash, 2026-12-11).
+   Chemistry symbols are never variables; sheet maths keeps the same
+   upright printed-note voice. Chat/question maths keeps italic. */
+[data-testid='concept-sheet'] .katex .mathnormal {
+  font-family: KaTeX_Main, Georgia, serif;
+  font-style: normal;
+}
 .katex-display {
   margin: 0.75em 0;
   padding: 0.25em 0;

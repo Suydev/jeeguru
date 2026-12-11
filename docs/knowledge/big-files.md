@@ -207,7 +207,15 @@ What: colour tokens (dark default, light, scenery/Premium),
 Devanagari subsets, KaTeX treatment (chat `.md` 1.08em, concept
 sheet `[data-testid='concept-sheet']` 1.02em so inline chemistry
 sits on the serif line instead of KaTeX's 1.21em default, display
-1.21em), concept-sheet fractions/dots,
+1.21em; sheet letters upright via `.mathnormal` override so
+Br2/NH3 never read as floating italic variables), concept-sheet
+fractions/dots. Floating-formula root cause (2026-12-11): concept
+sheets wrap formulas in a `display:contents` span whose rect is
+0 wide, so `web/src/lib/math.tsx` measured every formula wider
+than its line and gave it the inline-block scroll box that hangs
+above the baseline — math.tsx now walks up past contents/zero-
+width ancestors to the real line box before measuring; never
+measure against a contents wrapper again,
 voice follow-along highlight, phone board sizing, glass surfaces and
 reduced-motion/transparency rules. Change tokens here, component
 layout in the component. Charles colour discipline governs; glass

@@ -62,3 +62,35 @@ all handled in `jeeguru/speech.py`).
   Change the notes in
   `jeeguru/agent_notes.py` only — surfaces must never fork their
   own copy.
+
+## Caption design — suggestions from the writer/task agents (2026-12-11)
+
+Suyash's order: agents who wrote the concept notes / did the task
+give suggestions back, because they hold the context. Chemistry
+writers, voice/caption task agent and physics/maths writers agreed:
+
+- **Two paired versions per line:** eye version (note/board, proper
+  formulas Br2, NH3, [Co(NH3)6]3+) and ear version (teacher talking
+  fresh). Caption shows the ear version exactly, word for word —
+  never a symbol the voice speaks in words, never written separately.
+- **Chemistry ear rules:** ions magnitude-then-sign ("O 2 plus",
+  never a power); reagents letter-spaced (N B S, H B r, P C C —
+  never read as a word); radicals named ("bromine radical", never
+  "B r dot"); formulas letter/number spaced (H 2 S O 4); arrow is
+  "gives"; point-then-name for organic sequences, exact atom named,
+  formula string never read aloud. Implemented in `jeeguru/speech.py`
+  (`_PRONOUNCE`, radical naming in `_attach`), tested in
+  `tests/test_speech.py::test_chemistry_writers_caption_design`.
+- **Physics/maths ear rules:** "vector v" (never bare v), "v cap"
+  for unit vector, "delta x means change in x" first time, powers
+  "x squared/cubed/to the power n" (never "x two"), fractions
+  "a by b" and "a plus b, whole divided by c" (the word *whole*
+  carries the bracket), units in full ("metres per second squared",
+  "five newtons" not "five N"), Greek named with meaning first time
+  ("theta, the angle"), subscripts spoken ("v zero = starting
+  velocity" first time), full form before short form (kinetic
+  energy before KE).
+- **Caption shape:** one spoken sentence per caption unit, short
+  lines, highlight follows the voice clock; checker rejects
+  caption-copying, written-only marks, charge-as-power and Hindi;
+  English default, Hinglish only if the student uses it.

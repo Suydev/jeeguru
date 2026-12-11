@@ -72,9 +72,25 @@ export function Tex({
   useLayoutEffect(() => {
     if (display || wide) return
     const host = hostRef.current
-    const parent = host?.parentElement
     const inner = host?.firstElementChild as HTMLElement | null
-    if (!host || !parent || !inner) return
+    if (!host || !inner) return
+    // Measure against the line box, never a boxless wrapper: concept
+    // sheets wrap every formula in a display:contents span (SheetTex,
+    // for fraction rebuild), and a contents element has no box — its
+    // rect is 0 wide, so EVERY formula measured "wider than its line",
+    // got the inline-block scroll box, and floated above the text
+    // (Suyash screenshot 2026-12-11: Br2/NH3 raised in concept notes,
+    // after the 1.02em size fix). Walk up past contents/zero-width
+    // ancestors to the first real line box.
+    let parent = host.parentElement
+    while (
+      parent &&
+      (getComputedStyle(parent).display === 'contents' ||
+        parent.getBoundingClientRect().width === 0)
+    ) {
+      parent = parent.parentElement
+    }
+    if (!parent) return
     const check = () => {
       if (
         inner.getBoundingClientRect().width >

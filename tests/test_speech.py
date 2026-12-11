@@ -289,6 +289,31 @@ class SpokenVsCaptionTests(unittest.TestCase):
         self.assertEqual(linearise("10\u207b\u00b3"),
                          "10 to the power minus 3")
 
+    def test_chemistry_writers_caption_design(self):
+        # Suggestions from the chemistry concept-note writers
+        # (Suyash, 2026-12-11): reagents letter-spaced, radicals
+        # named, caption = voice on the exact screenshot lines.
+        from jeeguru.speech import spoken_units, tex_to_speech
+        out = linearise(
+            "NBS keeps the $Br_2$ concentration low: NBS reacts "
+            "with HBr impurity to release $Br_2$.")
+        self.assertIn("N B S keeps the B r 2 concentration", out)
+        self.assertIn("with H B r impurity", out)
+        self.assertEqual(tex_to_speech(r"Br^\bullet"),
+                         "bromine radical")
+        self.assertEqual(tex_to_speech(r"Cl^\bullet"),
+                         "chlorine radical")
+        units = spoken_units(
+            "## NBS bromination\n"
+            "- The slow step is $Br^\\bullet$ tearing the "
+            "allylic H off. $NH_3$ gives succinimide.\n")
+        for u in units:
+            self.assertEqual(u["caption"], u["text"], u)
+        joined = " ".join(u["text"] for u in units)
+        self.assertIn("bromine radical tearing", joined)
+        self.assertIn("N H 3 gives succinimide", joined)
+        self.assertNotIn("dot", joined)
+
     def test_concept_note_rewritten_for_voice_english(self):
         from jeeguru.speech import spoken_units
         units = spoken_units(
