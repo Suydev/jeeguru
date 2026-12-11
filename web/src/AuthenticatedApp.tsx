@@ -78,6 +78,12 @@ import {
   patchSessionRestore,
   type RestorablePanel,
 } from '@/lib/sessionRestore'
+import {
+  peekReturnPlace,
+  popReturnPlace,
+  pushReturnPlace,
+  type ReturnPlace,
+} from '@/lib/navReturn'
 import type { OrbState } from 'thinking-orbs'
 
 const PageViewer = lazyWithReload(async () => {
@@ -297,10 +303,40 @@ function Shell() {
   const [conceptSheetOpen, setConceptSheetOpen] = useState(false)
   const [conceptsOpen, setConceptsOpen] = useState(false)
   const [conceptSheetTarget, setConceptSheetTarget] = useState<ConceptSheetTarget | null>(null)
+  /** Notebook reopen: the concept-sheet chapter to land on, if any. */
+  const [conceptSheetChapter, setConceptSheetChapter] = useState<string | null>(null)
   const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
   const [attemptSession, setAttemptSession] = useState<import('@/components/drill/PyqDrillScreen').AttemptSession | null>(null)
-  const openAttempt = (qids: string[], startIndex: number, title?: string, opts?: { uniqueSet?: boolean; autoStartTimer?: boolean }) =>
+  // Navigation persistence (Suyash, 2026-12-11): every jump between
+  // surfaces pushes the place being left; back/close pops it and
+  // restores that exact place (drill -> concept -> back = same
+  // drill, same question — drill progress itself is saved per
+  // sitting in pyqDrillState). Empty stack = home/chat.
+  const [returnStack, setReturnStack] = useState<ReturnPlace[]>([])
+  const returnStackRef = useRef<ReturnPlace[]>([])
+  const setReturnStackBoth = (next: ReturnPlace[]) => {
+    returnStackRef.current = next
+    setReturnStack(next)
+  }
+  const pushReturn = (place: ReturnPlace) =>
+    setReturnStackBoth(pushReturnPlace(returnStackRef.current, place))
+  /** Concept close that is really a jump elsewhere (concept ->
+   *  attempt) must not pop the stack on its way out. */
+  const suppressConceptReturn = useRef(false)
+  const openAttempt = (qids: string[], startIndex: number, title?: string, opts?: { uniqueSet?: boolean; autoStartTimer?: boolean }) => {
+    if (conceptSheetOpen) {
+      // Concept -> attempt: remember the concept page so exiting
+      // the attempt returns to it, not home.
+      pushReturn({
+        kind: 'concept',
+        target: conceptSheetTarget,
+        chapter: conceptSheetChapter,
+      })
+      suppressConceptReturn.current = true
+      setConceptSheetOpen(false)
+    }
     setAttemptSession({ qids, startIndex, title: title ?? 'Attempt question', uniqueSet: opts?.uniqueSet, autoStartTimer: opts?.autoStartTimer })
+  }
   const [moreLikeThisQueue, setMoreLikeThisQueue] =
     useState<MoreLikeThisQueue | null>(null)
   const [statsOpen, setStatsOpen] = useState(false)
@@ -309,8 +345,6 @@ function Shell() {
   const [deckOpen, setDeckOpen] = useState(false)
   const [notebookOpen, setNotebookOpen] = useState(false)
   const [missedOpen, setMissedOpen] = useState(false)
-  /** Notebook reopen: the concept-sheet chapter to land on, if any. */
-  const [conceptSheetChapter, setConceptSheetChapter] = useState<string | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [printJob, setPrintJob] = useState<ChatPrintJob | null>(null)
@@ -378,6 +412,14 @@ function Shell() {
   /** From a concept note's Practice button: resolve its bank chapter
    *  against the bank metadata and start that chapter's drill. */
   const practiceChapter = async (bankChapter: string, bankSubject: string) => {
+    if (conceptSheetOpen) {
+      pushReturn({
+        kind: 'concept',
+        target: conceptSheetTarget,
+        chapter: conceptSheetChapter,
+      })
+      suppressConceptReturn.current = true
+    }
     setConceptSheetOpen(false)
     try {
       const meta = await fetchPyqMeta()
@@ -395,10 +437,69 @@ function Shell() {
   /** From a drill's missed-concept card: leave the drill (the onWalk
    *  precedent) and open the question's chapter notes. */
   const openChapterNoteFromDrill = (bankChapter: string, bankSubject: string, topicHint?: string | null) => {
+    // Remember the exact drill being left: back from the concept
+    // page restores it (same chapter/session; pyqDrillState holds
+    // the question position), never home.
+    pushReturn({
+      kind: 'drill',
+      drillChapter: activeDrillChapter
+        ? (activeDrillChapter as unknown as Record<string, unknown>)
+        : null,
+      attemptSession,
+    })
     setActiveDrillChapter(null)
     setAttemptSession(null)
     openConceptSheetFor({ bankChapter, bankSubject, topicHint })
   }
+  /** Restore the place back should land on. True if one existed. */
+  const restoreReturnPlace = (): boolean => {
+    const { place, stack } = popReturnPlace(returnStackRef.current)
+    if (!place) return false
+    setReturnStackBoth(stack)
+    if (place.kind === 'drill') {
+      setConceptSheetOpen(false)
+      setConceptSheetTarget(null)
+      if (place.drillChapter) {
+        setActiveDrillChapter(place.drillChapter as unknown as PyqChapterMeta)
+      }
+      if (place.attemptSession) setAttemptSession(place.attemptSession)
+    } else {
+      setActiveDrillChapter(null)
+      setAttemptSession(null)
+      setPanelsMounted(true)
+      setConceptSheetTarget(place.target)
+      setConceptSheetChapter(place.chapter)
+      setConceptSheetOpen(true)
+    }
+    return true
+  }
+  /** Concept page close (X / back): return to where the student
+   *  came from (the drill), home only when the stack is empty. */
+  const closeConceptSheet = () => {
+    if (suppressConceptReturn.current) {
+      suppressConceptReturn.current = false
+      setConceptSheetOpen(false)
+      setConceptSheetTarget(null)
+      return
+    }
+    if (peekReturnPlace(returnStackRef.current)?.kind === 'drill') {
+      restoreReturnPlace()
+      return
+    }
+    setConceptSheetOpen(false)
+    setConceptSheetTarget(null)
+  }
+  /** Drill exit: back to the concept page it was opened from. */
+  const exitDrill = () => {
+    if (peekReturnPlace(returnStackRef.current)?.kind === 'concept') {
+      restoreReturnPlace()
+      return
+    }
+    setActiveDrillChapter(null)
+    setAttemptSession(null)
+  }
+  const restoreReturnPlaceRef = useRef(restoreReturnPlace)
+  restoreReturnPlaceRef.current = restoreReturnPlace
   const openStats = () => { closeOtherPages('stats'); opener(setStatsOpen)() }
   const openStudio = () => { closeOtherPages('studio'); opener(setStudioOpen)() }
   const openScroll = () => setScrollOpen(true)
@@ -584,10 +685,20 @@ function Shell() {
     if (sessionRestoredFor.current === who) return
     sessionRestoredFor.current = who
     const rec = loadSessionRestore()
-    if (rec.drillChapter) {
-      setActiveDrillChapter(rec.drillChapter as unknown as PyqChapterMeta)
+    if (rec.panel === 'conceptSheet' && (rec.drillChapter || rec.attemptSession)) {
+      // Reloaded on a concept page opened from a drill: drill
+      // waits as the return place, concept page shows first.
+      pushReturn({
+        kind: 'drill',
+        drillChapter: rec.drillChapter,
+        attemptSession: rec.attemptSession,
+      })
+    } else {
+      if (rec.drillChapter) {
+        setActiveDrillChapter(rec.drillChapter as unknown as PyqChapterMeta)
+      }
+      if (rec.attemptSession) setAttemptSession(rec.attemptSession)
     }
-    if (rec.attemptSession) setAttemptSession(rec.attemptSession)
     if (rec.panel) {
       setPanelsMounted(true)
       const openers: Record<RestorablePanel, () => void> = {
@@ -655,14 +766,20 @@ function Shell() {
                       : null
   useEffect(() => {
     if (!sessionRestoreArmed) return
+    // Concept opened FROM a drill: the drill is the return place,
+    // so it rides in the record too — a reload on the concept page
+    // still has the drill to go back to.
+    const returnTop = peekReturnPlace(returnStack)
+    const behindDrill =
+      conceptSheetOpen && returnTop?.kind === 'drill' ? returnTop : null
     patchSessionRestore({
       panel: openPanelName,
       conceptSheetTarget: conceptSheetOpen ? conceptSheetTarget : null,
       conceptSheetChapter: conceptSheetOpen ? conceptSheetChapter : null,
       drillChapter: activeDrillChapter
         ? (activeDrillChapter as unknown as Record<string, unknown>)
-        : null,
-      attemptSession,
+        : (behindDrill?.drillChapter ?? null),
+      attemptSession: attemptSession ?? behindDrill?.attemptSession ?? null,
     })
   }, [
     sessionRestoreArmed,
@@ -672,6 +789,7 @@ function Shell() {
     conceptSheetChapter,
     activeDrillChapter,
     attemptSession,
+    returnStack,
   ])
 
   // Back button closes the open panel/drill instead of leaving the
@@ -709,6 +827,22 @@ function Shell() {
       }
       if (!historyPushed.current) return
       historyPushed.current = false
+      // Browser/phone back pops ONE place, not everything: concept
+      // -> drill, drill -> concept, only an empty stack goes home.
+      if (peekReturnPlace(returnStackRef.current)?.kind === 'drill') {
+        setWalkExchangeId(null)
+      }
+      if (restoreReturnPlaceRef.current()) {
+        // The restored surface is still an overlay: re-arm the
+        // history entry so the next back pops the next place.
+        historyPushed.current = true
+        try {
+          window.history.pushState({ jeeguruOverlay: true }, '')
+        } catch {
+          historyPushed.current = false
+        }
+        return
+      }
       setWalkExchangeId(null)
       setAttemptSession(null)
       setActiveDrillChapter(null)
@@ -1812,8 +1946,8 @@ function Shell() {
               <ConceptSheetPage
                 open={conceptSheetOpen}
                 onOpenChange={(open) => {
-                  setConceptSheetOpen(open)
-                  if (!open) setConceptSheetTarget(null)
+                  if (open) setConceptSheetOpen(true)
+                  else closeConceptSheet()
                 }}
                 chapterRequest={conceptSheetChapter}
                 onChapterRequestConsumed={() => setConceptSheetChapter(null)}
@@ -1910,8 +2044,15 @@ function Shell() {
         <Suspense fallback={null}>
           <PyqDrillScreen
             chapter={activeDrillChapter}
-            onExit={() => setActiveDrillChapter(null)}
+            onExit={exitDrill}
             onWalk={(question) => {
+              pushReturn({
+                kind: 'drill',
+                drillChapter: activeDrillChapter
+                  ? (activeDrillChapter as unknown as Record<string, unknown>)
+                  : null,
+                attemptSession: null,
+              })
               setActiveDrillChapter(null)
               send(question, { autoWalk: true })
             }}
@@ -1924,8 +2065,13 @@ function Shell() {
         <Suspense fallback={null}>
           <PyqDrillScreen
             session={attemptSession}
-            onExit={() => setAttemptSession(null)}
+            onExit={exitDrill}
             onWalk={(question) => {
+              pushReturn({
+                kind: 'drill',
+                drillChapter: null,
+                attemptSession,
+              })
               setAttemptSession(null)
               send(question, { autoWalk: true })
             }}
@@ -2039,9 +2185,10 @@ function Shell() {
             }}
             conceptSheetOpen={conceptSheetOpen}
             onConceptSheetChange={(open) => {
-              if (open) closeOtherPages('concepts')
-              setConceptSheetOpen(open)
-              if (!open) setConceptSheetTarget(null)
+              if (open) {
+                closeOtherPages('concepts')
+                setConceptSheetOpen(true)
+              } else closeConceptSheet()
             }}
             conceptSheetTarget={conceptSheetTarget}
             onOpenSheetPage={(file, page) => openPageFor(-1, file, page)}

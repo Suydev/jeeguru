@@ -206,6 +206,10 @@ function conceptSheetPlainText(sheet: ConceptSheet): string {
     lines.push('', 'Remember:')
     for (const r of sheet.remember) lines.push(`- ${r}`)
   }
+  if (sheet.bonus?.length) {
+    lines.push('', 'Bonus concepts:')
+    for (const b of sheet.bonus) lines.push(`- ${b}`)
+  }
   return lines.join('\n')
 }
 
@@ -304,18 +308,21 @@ export function NoteCard({
   const hasFormulas = sheet.formulas.length > 0
   const hasPatterns = (sheet.patterns ?? []).length > 0
   const hasRemember = (sheet.remember ?? []).length > 0
+  const hasBonus = (sheet.bonus ?? []).length > 0
   const hasPyqs = sheet.pyqs !== undefined
   let sec = 0
   const nConcept = ++sec
   const nFormulas = hasFormulas ? ++sec : 0
   const nPatterns = hasPatterns ? ++sec : 0
   const nRemember = hasRemember ? ++sec : 0
+  const nBonus = hasBonus ? ++sec : 0
   const nPyqs = hasPyqs ? ++sec : 0
   const jumpTargets = [
     { id: 'cs-sec-concept', label: 'Concept' },
     ...(hasFormulas ? [{ id: 'cs-sec-formulas', label: 'Formulas' }] : []),
     ...(hasPatterns ? [{ id: 'cs-sec-patterns', label: 'Patterns' }] : []),
     ...(hasRemember ? [{ id: 'cs-sec-remember', label: 'Remember' }] : []),
+    ...(hasBonus ? [{ id: 'cs-sec-bonus', label: 'Bonus' }] : []),
     ...(hasPyqs && (sheet.pyqs ?? []).length > 0 ? [{ id: 'cs-sec-pyqs', label: 'PYQs' }] : []),
   ]
   const jumpTo = (id: string) => {
@@ -596,6 +603,24 @@ export function NoteCard({
                   <Check className="mt-1 size-4 shrink-0 text-highlight" />
                   <span>
                     <RichText text={r} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {hasBonus && (
+        <section id="cs-sec-bonus" className="mt-7 scroll-mt-24">
+          <HandHeading n={nBonus}>Bonus Concepts</HandHeading>
+          <div className="mt-2.5 rounded-xl border border-border-strong bg-raised/60 p-4">
+            <ul className="space-y-2 font-serif text-[15.5px] leading-snug text-foreground/95">
+              {(sheet.bonus ?? []).map((b, i) => (
+                <li key={i} className="flex gap-2.5">
+                  <Check className="mt-1 size-4 shrink-0 text-highlight" />
+                  <span>
+                    <RichText text={b} />
                   </span>
                 </li>
               ))}
