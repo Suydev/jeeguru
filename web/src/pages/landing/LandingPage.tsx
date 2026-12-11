@@ -3,18 +3,12 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 const POINTS = [
-  {
-    title: 'Honest about gaps',
-    body: "Every answer is written from the notes, and says so when the notes do not cover the question.",
-  },
-  {
-    title: 'Cites the page it came from',
-    body: 'Each claim cites its page. Open the page and the diagram beside the answer and verify it yourself.',
-  },
-  {
-    title: 'Practice that remembers',
-    body: 'Previous-year questions, step-by-step solutions and a Doubt Deck for the mistakes worth revisiting.',
-  },
+  { title: 'Concept Sheets that solve PYQs', body: 'Whole notes + every PYQ, one chapter at a time. Core, formulas with conditions, patterns, traps and bonus — dummy-tested sheet-only.' },
+  { title: 'GuruRank Tiny v6, on your phone', body: 'Our own 5.2 MB search model picks the right notes page, similar PYQs and sheet topics. 792/1000 on a fresh test. No waiting on a server.' },
+  { title: 'Teacher that cites the page', body: 'Ask Physics, Chemistry or Maths. Answers come from the notes, cite the page and diagram, and say plainly when notes have a gap.' },
+  { title: 'Drills, not test fear', body: 'Chapter PYQ drills with instant solutions, your time per question, and a Doubt Deck that remembers every mistake worth revisiting.' },
+  { title: 'Walk-through, voice leading', body: 'Solutions written on a board step by step, Neerja voice in sync, your-turn questions, and detours that return to the exact line.' },
+  { title: 'Scroll, revise, remember', body: 'Slow Scroll Reels, Saved Concepts with remembered marking, Guru Studio artefacts and search across notes, PYQs, sheets and chats.' },
 ]
 
 /** Highlighter stroke: the product's one accent, used as a pen mark, not a fill. */
@@ -51,15 +45,15 @@ export function LandingPage() {
       <main className="mx-auto flex w-full max-w-[800px] flex-1 flex-col justify-center gap-12 px-4 py-16 sm:px-6 sm:py-20">
         <section className="flex flex-col gap-5">
           <p className="text-meta font-medium uppercase tracking-[0.08em] text-ink-2">
-            JEE study workspace
+            January is close · JEE Main & Advanced 2027 · Free
           </p>
           <h1 className="max-w-[22ch] text-balance font-serif text-display font-semibold tracking-[-0.02em] sm:text-[2.25rem] sm:leading-[1.12]">
-            Study from the notes, with{' '}
-            <span className={MARK}>the evidence on every answer</span>.
+            Mock marks stuck?{' '}
+            <span className={MARK}>Fix the wrong list first.</span>
           </h1>
           <p className="max-w-[60ch] text-pretty text-body text-ink-2">
-            Ask a physics, chemistry or maths question. JEE Guru searches the notes
-            and answers from what they say.
+            Stop starting new chapters. JEE Guru finds your weak concepts from real PYQs,
+            teaches them from the best notes with page proof, then drills you till they stick.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {/* OS-9: the primary CTA is the kit's GlassButton (tinted
@@ -69,7 +63,7 @@ export function LandingPage() {
                 springs; the anchor inside keeps the real link. */}
             <GlassButton asChild size="lg" material="tinted" className="bg-primary text-primary-foreground">
               <a href="/signup" data-testid="landing-signup">
-                Create an account
+                Start free — fix my weak topics
               </a>
             </GlassButton>
             <a
@@ -86,7 +80,7 @@ export function LandingPage() {
         </section>
 
         <section aria-label="What JEE Guru does">
-          <ol className="grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-3">
+          <ol className="grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-2">
             {POINTS.map((point, index) => (
               <li key={point.title} className="flex flex-col gap-2">
                 <span
