@@ -289,3 +289,35 @@ figure reading. Maths needed no new concept, prerequisite
 cross-links only. Preview-first, no production deploy with this
 landing; fresh dummy retest on the updated sheets follows the
 landing. Public name https://jeeguru.dpdns.org.
+
+## Dummy loops 4-15 (2026-12-11): Harness-style rotation, 30 PYQs each
+
+Toolkit from the Harness² Short (same task, rotate the setup,
+keep only what works, save lessons): 12 chapters rotated across
+subjects, 30 PYQs each (10 tough / 10 medium / 10 low; JEE
+Advanced all years in bank + JEE Main 2025-26 only), dummy
+solved sheet-only with detailed solutions, answers before keys,
+misses classified sheet-gap vs figure/bank defect vs slip.
+Scores: Matrices 30/30, Probability 30/30, Vectors 28/30,
+Differential Equations 28/30, Gravitation 28/30 (answers matching
+key), Electrochemistry 27/30, Coordination 26/30, Geometrical
+Optics 25/30, Heat & Thermodynamics 25/30, Electrostatics 24/30
+fair, Chemical Kinetics 23/30 fair, Aldehydes/Ketones 10/10 on
+readable questions with 19 figure-blocked. NO CHANGE where no
+gap was proven: Matrices, Probability, Vectors, Differential
+Equations sheets untouched. Additions landed only for proven
+gaps (22 lines): Coordination (CuSO4 hydrate, carbonate
+weak-field, CFSE magnitude, oxide/IE3 spillover), Kinetics
+(steric factor, redox balancing), Aldehydes (phloroglucinol
+triketone), Electrochemistry (cation conductivity order,
+corrosion anode/cathode, pH+pOH, lead-battery naming),
+Gravitation (binary mass-transfer rate), Coulomb (exact dipole
+field, buoyancy with suspended spheres, gravity ratio),
+Thermodynamics (Carnot-only COP, extensive/intensive, gas
+species/molar masses, visible range, thermoelectric),
+Reflection (optical density is not mass density). Retest of
+stuck sets with additions passed in every loop; remaining stuck
+items are missing figures/passages or wrong keys in the bank,
+not sheet gaps — multi-correct keys stored as one option remain
+the biggest score distorter. Preview-first, no production
+deploy with this landing. Public name https://jeeguru.dpdns.org.

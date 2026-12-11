@@ -2343,7 +2343,10 @@
    "Shell inside $E=0$; solid sphere inside $E\\propto r$; outside both point-charge-like.",
    "Cavity field uniform $\\rho d/3\\varepsilon_0$, direction from sphere centre to cavity centre (positive density).",
    "Sheet field $\\sigma/2\\varepsilon_0$ each side; conductor surface $\\sigma/\\varepsilon_0$ just outside, zero inside.",
-   "Field lines never cross, never form closed loops in electrostatics, density shows strength."
+   "Field lines never cross, never form closed loops in electrostatics, density shows strength.",
+   "Exact field of a finite dipole ($\\pm q$ separated by $2a$, $p=2aq$), needed when $a/r$ is not small: on the axis at distance $r$ from the centre, $E_{axis}=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2pr}{(r^2-a^2)^2}$ along $\\vec p$ (use $|r^2-a^2|$ for magnitude if $r<a$); on the equatorial plane, $E_{eq}=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{p}{(r^2+a^2)^{3/2}}$ opposite to $\\vec p$. The far-field forms $2kp/r^3$ and $kp/r^3$ are only the $r\\gg a$ limits and can never cancel each other; exact forms can, e.g. $a/r\\approx3$.",
+   "Suspended charged spheres in a liquid: electric force divides by dielectric constant $K$, and effective weight is $(\\rho_{sphere}-\\rho_{liquid})Vg$ (weight minus buoyancy $\\rho_{liquid}Vg$), so $\\tan\\theta=\\dfrac{F_e/K}{(\\rho_{sphere}-\\rho_{liquid})Vg}$. If $\\theta$ is unchanged on immersion, $1/K=1-\\rho_{liquid}/\\rho_{sphere}$.",
+   "Gravitational force between masses is $F_g=Gm_1m_2/r^2$ with $G=6.67\\times10^{-11}$ SI; in the ratio $F_e/F_g=k|q_1q_2|/(Gm_1m_2)$ the separation $r$ cancels."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -5077,7 +5080,8 @@
    "Escape speed independent of mass and direction of projection.",
    "At fixed density $g\\propto R$ and $v_e\\propto R$.",
    "Zero-force point is closer to the smaller mass.",
-   "Weightless means no normal reaction; gravity still acts in orbit."
+   "Weightless means no normal reaction; gravity still acts in orbit.",
+   "Slow mass transfer in a binary: heavier star $m_1\\gg m_2$, lighter star loses mass to the heavier at rate $\\gamma$ and the orbit stays circular — the separation shrinks at $\\frac1r\\frac{dr}{dt}=-\\frac{3\\gamma}{2m_2}$. Do not set the lighter star's angular momentum or orbital energy constant by itself: the transferred mass carries both away. Use this rate directly."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -10121,7 +10125,8 @@
    "Slab emergent ray parallel, lateral shift $t\\sin(i-r)/\\cos r$; slab+mirror shift twice.",
    "TIR needs denser-to-rarer and $i>C$; light circle $r=h/\\sqrt{\\mu^2-1}$.",
    "Spherical refraction: $\\mu_2/v-\\mu_1/u=(\\mu_2-\\mu_1)/R$, $m=\\mu_1v/\\mu_2u$.",
-   "Notes are 94 pages/226 figures but no lenses (separate chapter); silvered-surface lens systems belong there."
+   "Notes are 94 pages/226 figures but no lenses (separate chapter); silvered-surface lens systems belong there.",
+   "Optical density means refractive index ($\\mu=c/v$), not mass density: $\\mu$ is not proportional to mass density, and a medium heavier by mass need not bend light more. Assertion-reason trap: glass $\\mu>$ air $\\mu$ is true, 'because optical density is proportional to mass density' is false."
   ],
   "callout": {
    "title": "NCERT HOTS",
@@ -12538,7 +12543,12 @@
    "Polytropic C negative for 1<x<γ; x=1 is isothermal (C infinite), x=γ adiabatic (C=0).",
    "Steam/water heating: latent heat Q=mL splits into ΔU + PΔV work; temperature constant does not mean ΔU=0 for a real substance.",
    "Free piston = constant P (include mg/A, spring kx/A); fixed piston = constant V. Read constraint first.",
-   "ln is natural log; if data gives log10, multiply by 2.303. Work sign: expansion by gas +, compression −."
+   "ln is natural log; if data gives log10, multiply by 2.303. Work sign: expansion by gas +, compression −.",
+   "COP temperature formulas are Carnot-only: COP$_R=T_C/(T_H-T_C)$ and COP$_{HP}=T_H/(T_H-T_C)$ hold only for a reversible (Carnot) machine. A given COP with one reservoir temperature does NOT fix the other temperature unless Carnot/reversible is stated.",
+   "Extensive variables scale with system size ($U$, $V$, mass, $n$, total heat capacity); intensive variables do not ($P$, $T$, density). Any extensive variable divided by mass or moles is intensive (specific/molar quantity); intensive $\\times$ extensive is extensive.",
+   "Gas species by structure: He, Ar monatomic ($f=3$, $\\gamma=5/3$); H$_2$, O$_2$, N$_2$ diatomic ($f=5$, $\\gamma=7/5$); CO$_2$, NH$_3$ polyatomic ($\\gamma$ below 7/5 in practice). Common molar masses g/mol: H$_2$=2, He=4, N$_2$=28, O$_2$=32, CO$_2$=44.",
+   "Radiation landmarks: visible light $\\approx$400–700 nm (580 nm yellow-green); longer peak wavelength $\\Rightarrow$ wider single-slit central maximum (width $\\propto\\lambda$); peak photons eject photoelectrons only if $hc/\\lambda_m$ exceeds the work function.",
+   "Thermoelectric harvesting: a temperature difference across a material drives electric current (Seebeck effect); good material = low thermal conductivity (keeps the temperature difference) + high electrical conductivity (carries current with little loss)."
   ],
   "callout": {
    "title": "NCERT HOTS",
