@@ -23,6 +23,9 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/maths-concept-sheets.md` — Maths sheets built
   PYQ-first (2020-2026), NCERT HOTS inside, where/how to rebuild.
 - `docs/knowledge/max-github-min-vercel.md` — hosting split route table.
+- `docs/knowledge/nav-persistence.md` — back restores the exact
+  place (drill -> concept -> back = same drill), return stack
+  (`web/src/lib/navReturn.ts`).
 - `docs/knowledge/notes-ocr-index.md` — new-notes OCR (Tesseract),
   tagged index database, Concept Sheets + NCERT HOTS rule.
 - `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
