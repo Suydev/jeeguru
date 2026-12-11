@@ -45,6 +45,9 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
   (design pages beside it).
 - `docs/knowledge/retrieval.md` — notes retrieval/ranking.
+- `docs/knowledge/rag-study-short.md` — RAG study note
+  (Nem Blagojevic Short): cookbook ladder, Contextual Retrieval
+  numbers, Ragas recall; verdict vs our retrieval.
 - `docs/knowledge/seo.md` — Google SEO: canonical name, meta/OG/
   JSON-LD, robots, sitemap, Search Console steps.
 - `docs/knowledge/scroll-reels.md` — Scroll Reels feed: signals
