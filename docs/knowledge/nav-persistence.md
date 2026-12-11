@@ -5,6 +5,16 @@ concept, reads the concept page, presses back — and lands back
 in the SAME drill, same question. Never home. Persistence is
 required everywhere surfaces jump between each other.
 
+## Home button
+
+The sidebar/drawer menu (`web/src/components/shell/AppNavItems.tsx`)
+shows a visible **Home** row first, above New chat (Suyash,
+2026-12-11: the menu had no home option). Home and New chat run
+the same `onNewChat` action — a fresh new chat is the home
+screen — and Home wears the active state while that screen is
+open (`active` `'home'` or `'new'`); New chat itself is an
+action row and never wears the active state.
+
 ## How it works
 
 - `web/src/lib/navReturn.ts` — pure return-stack logic.

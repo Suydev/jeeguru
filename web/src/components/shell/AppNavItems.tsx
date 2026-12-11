@@ -7,6 +7,7 @@ import {
   Brain,
   CalendarDays,
   History,
+  Home,
   Layers,
   MoreHorizontal,
   NotebookText,
@@ -76,6 +77,7 @@ export interface AppNavProps {
 }
 
 export type AppNavKey =
+  | 'home'
   | 'new'
   | 'search'
   | 'past'
@@ -162,8 +164,8 @@ function NewTag() {
  * The one navigation list, shared verbatim by the desktop sidebar and the
  * phone drawer. Three zones, stacked:
  *
- *   1. DESTINATIONS — fixed, never scrolls: the three most-used rows
- *      (New chat, Search, PYQ Practice) + the triple-dot More menu
+ *   1. DESTINATIONS — fixed, never scrolls: the four most-used rows
+ *      (Home, New chat, Search, PYQ Practice) + the triple-dot More menu
  *      holding every other destination (Suyash, 2026-12-11).
  *   2. CHATS REGION — the only scroller, flex-1 min-h-0, separated
  *      from its neighbours by space alone (the curve pass removed the
@@ -227,6 +229,9 @@ export function AppNavItems({
       : 'dark'
 
   const rows: NavRow[] = [
+    // Home (Suyash, 2026-12-11): the menu had no way home — this
+    // button opens a fresh new chat, named Home so it reads as home.
+    { key: 'home', label: 'Home', icon: Home, action: onNewChat, accent: true },
     { key: 'new', label: 'New chat', icon: Plus, action: onNewChat, accent: true },
     { key: 'search', label: 'Search', icon: Search, action: onOpenPalette, hint: 'Ctrl+K' },
     { key: 'past', label: 'Past chats', icon: History, action: onOpenPastChats },
@@ -277,13 +282,13 @@ export function AppNavItems({
       : []),
   ]
 
-  // Calm sidebar (Suyash, 2026-12-11): only the three most-used
-  // destinations stay visible — New chat, Search, PYQ Practice — and
+  // Calm sidebar (Suyash, 2026-12-11): only the four most-used
+  // destinations stay visible — Home, New chat, Search, PYQ Practice — and
   // everything else lives in the triple-dot More menu beneath them,
   // so the chats list gets the space. Badges hiding in the menu stay
   // discoverable: their total rides on the More row itself.
   const byKey = (k: AppNavKey) => rows.find((r) => r.key === k)
-  const visibleRows = (['new', 'search', 'pyq'] as AppNavKey[])
+  const visibleRows = (['home', 'new', 'search', 'pyq'] as AppNavKey[])
     .map(byKey)
     .filter((r): r is NavRow => !!r)
   const menuGroups: { label: string; rows: NavRow[] }[] = [
@@ -319,7 +324,12 @@ export function AppNavItems({
 
   const renderRow = (row: NavRow) => {
     const Icon = row.icon
-    const isActive = active === row.key
+    const isActive =
+      row.key === 'home'
+        ? active === 'home' || active === 'new'
+        : row.key === 'new'
+          ? false
+          : active === row.key
 
     const iconClass = cn(
       'size-5 shrink-0 transition-colors duration-state ease-out',
@@ -366,7 +376,12 @@ export function AppNavItems({
 
   const renderMenuRow = (row: NavRow) => {
     const Icon = row.icon
-    const isActive = active === row.key
+    const isActive =
+      row.key === 'home'
+        ? active === 'home' || active === 'new'
+        : row.key === 'new'
+          ? false
+          : active === row.key
     return (
       <DropdownMenuItem
         key={row.key}
