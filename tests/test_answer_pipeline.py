@@ -96,7 +96,8 @@ class AnswerPipelineTests(unittest.TestCase):
     def test_weak_evidence_cautions_answer_generation(self):
         messages = webapp.build_messages("q", [], CFG, "partial excerpt", [],
                                          evidence={"label": "AMBIGUOUS"})
-        self.assertIn("limited supporting evidence", messages[0]["content"])
+        self.assertIn("supporting material for this question is thin",
+                      messages[0]["content"])
         self.assertIn("partial excerpt", messages[-1]["content"])
 
     def test_bad_controls_are_rejected_before_retrieval(self):
