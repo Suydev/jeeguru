@@ -7,6 +7,7 @@ import {
   CalendarDays,
   History,
   Layers,
+  MoreHorizontal,
   NotebookText,
   Pin,
   Plus,
@@ -16,13 +17,20 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useRef, type ComponentType } from 'react'
+import { useRef, useState, type ComponentType } from 'react'
 
 import { GlassLayer } from '@/components/liquid-glass/glass-layer'
 import {
   JG_BLUR,
   JG_OPTICS_PILL,
 } from '@/components/liquid-glass-jeeguru/preset'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { applyThemeWithSweep } from '@/lib/themeSweep'
 import { cn } from '@/lib/utils'
@@ -129,16 +137,16 @@ function CountBadge({ count, label }: { count: number; label: string }) {
  * The one navigation list, shared verbatim by the desktop sidebar and the
  * phone drawer. Three zones, stacked:
  *
- *   1. DESTINATIONS — fixed, never scrolls: create/search pair, a
- *      breath of space, then the study destinations.
+ *   1. DESTINATIONS — fixed, never scrolls: the three most-used rows
+ *      (New chat, Search, PYQ Practice) + the triple-dot More menu
+ *      holding every other destination (Suyash, 2026-12-11).
  *   2. CHATS REGION — the only scroller, flex-1 min-h-0, separated
  *      from its neighbours by space alone (the curve pass removed the
  *      hairlines that used to frame it). "Pinned" (hidden when empty)
  *      above "Chats", both rendered as plain title rows on the Liquid
  *      Glass panel — no icons, no cards, no badges. Stable scroll
  *      gutter.
- *   3. FOOTER — fixed: Settings row + three-mode theme segmented control,
- *      byte-identical in behaviour to the previous send.
+ *   3. FOOTER — fixed: three-mode theme segmented control.
  *
  * Material (Suyash, 2026-12-10): the sidebar panel is Liquid Glass over
  * a per-mode scene image. Rows sit PLAIN on that material — no
@@ -231,19 +239,29 @@ export function AppNavItems({
       : []),
   ]
 
-  // Muse-app grouping (Suyash, 2026-12-10): named sections instead of
-  // one long flat list. Every destination stays reachable; the section
-  // label carries the hierarchy the flat list lacked.
+  // Calm sidebar (Suyash, 2026-12-11): only the three most-used
+  // destinations stay visible — New chat, Search, PYQ Practice — and
+  // everything else lives in the triple-dot More menu beneath them,
+  // so the chats list gets the space. Badges hiding in the menu stay
+  // discoverable: their total rides on the More row itself.
   const byKey = (k: AppNavKey) => rows.find((r) => r.key === k)
-  const sections: { label: string; rows: NavRow[] }[] = [
-    { label: 'Study', rows: ['scroll', 'pyq', 'daily', 'concepts', 'missed', 'deck'] },
+  const visibleRows = (['new', 'search', 'pyq'] as AppNavKey[])
+    .map(byKey)
+    .filter((r): r is NavRow => !!r)
+  const menuGroups: { label: string; rows: NavRow[] }[] = [
+    { label: 'Study', rows: ['scroll', 'daily', 'concepts', 'missed', 'deck'] },
     { label: 'Create', rows: ['studio'] },
     { label: 'Library', rows: ['notebook', 'past', 'stats'] },
   ].map((sec) => ({
     label: sec.label,
     rows: sec.rows.map((k) => byKey(k as AppNavKey)).filter((r): r is NavRow => !!r),
   })).filter((sec) => sec.rows.length > 0)
-  const primaryRows = rows.slice(0, 2)
+  const menuBadgeTotal = menuGroups.reduce(
+    (sum, g) => sum + g.rows.reduce((a, r) => a + (r.badge ?? 0), 0),
+    0,
+  )
+  const menuActive = menuGroups.some((g) => g.rows.some((r) => r.key === active))
+  const [moreOpen, setMoreOpen] = useState(false)
 
   const chatList = chats ?? []
   const pinnedSet = new Set(pinnedIds ?? [])
@@ -304,6 +322,35 @@ export function AppNavItems({
           </span>
         ) : null}
       </button>
+    )
+  }
+
+  const renderMenuRow = (row: NavRow) => {
+    const Icon = row.icon
+    const isActive = active === row.key
+    return (
+      <DropdownMenuItem
+        key={row.key}
+        aria-current={isActive ? 'page' : undefined}
+        onClick={() => {
+          setMoreOpen(false)
+          row.action()
+          onNavigate?.()
+        }}
+        className={cn(
+          'min-h-11 items-center gap-2.5 rounded-[14px] px-3 text-ui',
+          isActive && 'bg-highlight/12 font-medium',
+        )}
+      >
+        <Icon
+          aria-hidden
+          className={cn('size-5 shrink-0', isActive ? 'text-highlight' : 'text-ink-3')}
+        />
+        <span className="min-w-0 flex-1 truncate">{row.label}</span>
+        {row.badge ? (
+          <CountBadge count={row.badge} label={row.badgeLabel ?? ''} />
+        ) : null}
+      </DropdownMenuItem>
     )
   }
 
@@ -417,22 +464,72 @@ export function AppNavItems({
         aria-label="App"
         className="sidebar-chats-scroll flex min-h-0 flex-1 flex-col overflow-y-auto"
       >
-        {/* Zone 1 — DESTINATIONS. Fixed; never scrolls. The two groups
-            separate by space alone (the curve pass removed every
-            hairline from the sidebar). Zone padding is 12px so the
-            rows' 16px radius is concentric with the panel's 28px. */}
-        <div className="flex flex-none flex-col p-3 pb-1">
-          <div className="flex flex-col gap-0.5">
-            {primaryRows.map(renderRow)}
-          </div>
-          {sections.map((sec) => (
-            <div key={sec.label} className="flex flex-col gap-0.5 pt-2.5">
-              <h3 className="px-3 pb-1 text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">
-                {sec.label}
-              </h3>
-              {sec.rows.map(renderRow)}
-            </div>
-          ))}
+        {/* Zone 1 — the three most-used destinations + the triple-dot
+            More menu holding everything else (Suyash, 2026-12-11).
+            Zone padding is 12px so the rows' 16px radius is concentric
+            with the panel's 28px. */}
+        <div className="flex flex-none flex-col gap-0.5 p-3 pb-1">
+          {visibleRows.map(renderRow)}
+          <DropdownMenu open={moreOpen} onOpenChange={setMoreOpen}>
+            <DropdownMenuTrigger
+              render={
+                <button
+                  type="button"
+                  aria-label={
+                    menuBadgeTotal
+                      ? `More destinations, ${menuBadgeTotal} waiting inside`
+                      : 'More destinations'
+                  }
+                  aria-current={menuActive ? 'page' : undefined}
+                  data-testid="nav-more"
+                  className={cn(rowClass({ isActive: menuActive }), 'justify-start')}
+                />
+              }
+            >
+              <MoreHorizontal
+                aria-hidden
+                className={cn(
+                  'size-5 shrink-0',
+                  menuActive ? 'text-highlight' : 'text-ink-3',
+                )}
+              />
+              <span className="truncate">More</span>
+              {menuBadgeTotal ? (
+                <span className="ml-1 inline-flex">
+                  <CountBadge
+                    count={menuBadgeTotal}
+                    label={`${menuBadgeTotal} waiting inside More`}
+                  />
+                </span>
+              ) : null}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="start"
+              side="bottom"
+              sideOffset={8}
+              className="max-h-[min(72vh,36rem)] w-[15rem] max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain"
+            >
+              {menuGroups.map((group, gi) => (
+                <div key={group.label}>
+                  {gi > 0 ? <DropdownMenuSeparator /> : null}
+                  <p
+                    aria-hidden="true"
+                    className="px-3 pb-1 pt-2 text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase"
+                  >
+                    {group.label}
+                  </p>
+                  {group.rows.map(renderMenuRow)}
+                </div>
+              ))}
+              <DropdownMenuSeparator />
+              {renderMenuRow({
+                key: 'settings',
+                label: 'Settings',
+                icon: Settings,
+                action: onOpenSettings,
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
 
         {/* Zone 2 — CHATS REGION. The only scroller. Stable gutter so
@@ -445,17 +542,11 @@ export function AppNavItems({
         </div>
       </nav>
 
-      {/* Zone 3 — FOOTER. Fixed. Settings row + three-mode theme control.
+      {/* Zone 3 — FOOTER. Fixed. Three-mode theme control only;
+          Settings lives in the More menu (Suyash, 2026-12-11).
           Values (dark/light/scenery), labels (Dark/Light/Premium), one-tap
           wiring and next-themes integration are byte-identical to send 2. */}
       <div className="flex flex-none flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        {renderRow({
-          key: 'settings',
-          label: 'Settings',
-          icon: Settings,
-          action: onOpenSettings,
-        })}
-
         {/* The shared segmented control (Apple rebuild OS-3): the
             selection is the kit's travelling glass lens. It drives
             next-themes directly, so Settings and the shell cannot

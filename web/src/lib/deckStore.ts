@@ -366,6 +366,23 @@ export async function loadDeck(): Promise<DeckSnapshot> {
   return setSnapshot(snap)
 }
 
+/**
+ * Every card in the deck, for universal search (Suyash, 2026-12-11):
+ * the snapshot only carries due cards, so search reads the full set.
+ * Cloud mode pulls the account collection; legacy mode can only see
+ * the due snapshot the server returns.
+ */
+export async function loadAllDeckCards(): Promise<DeckCard[]> {
+  if (cloudAccountId) {
+    const records = await loadCloudRecords()
+    return records
+      .map((record) => ({ ...record.payload, id: record.id }))
+      .filter((card) => card.question && card.answer)
+  }
+  const snap = getCachedDeck() ?? (await loadDeck().catch(() => undefined))
+  return snap?.due ?? []
+}
+
 export function getCachedDeck(): DeckSnapshot | undefined {
   return cachedSnapshot
 }

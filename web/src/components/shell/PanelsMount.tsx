@@ -115,6 +115,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         initialQuery={props.paletteQuery}
         onOpenPage={props.onOpenPageFromPalette}
         onOpenConceptSheetFor={props.onOpenConceptSheetFor}
+        onOpenChat={props.onOpenChat}
       />
 
       <PyqPracticeDialog

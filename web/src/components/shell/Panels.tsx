@@ -5,6 +5,7 @@ import {
   BookMarked,
   Check,
   ChevronDown,
+  History,
   FileText,
   Image as ImageIcon,
   Layers,
@@ -98,7 +99,8 @@ import {
   recordModelError,
   type ModelErrorEntry,
 } from '@/lib/errorLog'
-import { getCachedDeck, loadDeck } from '@/lib/deckStore'
+import { getCachedDeck, loadAllDeckCards, loadDeck } from '@/lib/deckStore'
+import { listChats, readChat } from '@/lib/chatStore'
 import type { DeckSnapshot } from '@/lib/deckTypes'
 import { useDiagramViewer } from '@/lib/diagramViewer'
 
@@ -219,6 +221,16 @@ function toHits(passages: Passage[]): NoteHit[] {
   return hits.slice(0, 6)
 }
 
+
+/** A short window of text around the first match, for search rows. */
+function snippetAround(text: string, query: string, span = 140): string {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  const at = clean.toLowerCase().indexOf(query.toLowerCase())
+  if (at < 0) return clean.slice(0, span)
+  const start = Math.max(0, at - 40)
+  return `${start > 0 ? '…' : ''}${clean.slice(start, start + span)}${start + span < clean.length ? '…' : ''}`
+}
+
 export function CommandPalette({
   open,
   onOpenChange,
@@ -235,6 +247,7 @@ export function CommandPalette({
   initialQuery,
   onOpenPage,
   onOpenConceptSheetFor,
+  onOpenChat,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -256,6 +269,8 @@ export function CommandPalette({
   onOpenPage?: (file: string, page: number, excerpt: string) => void
   /** Open the concept sheets at one chapter (palette concept results). */
   onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
+  /** Open one past chat (universal-search Chats results). */
+  onOpenChat?: (id: string) => void
 }) {
   // Concept-note chapters matching the query (the sheet library index,
   // fetched once when the palette first opens).
@@ -311,6 +326,7 @@ export function CommandPalette({
           onAskFromPalette={onAskFromPalette}
           onOpenPage={onOpenPage}
           onOpenConceptSheetFor={onOpenConceptSheetFor}
+          onOpenChat={onOpenChat}
         />
       </DialogContent>
     </Dialog>
@@ -342,6 +358,7 @@ function PaletteSearch({
   onAskFromPalette,
   onOpenPage,
   onOpenConceptSheetFor,
+  onOpenChat,
 }: {
   seed: string
   sheetIndex: ConceptSheetIndexRow[] | null
@@ -358,12 +375,14 @@ function PaletteSearch({
   onAskFromPalette?: (prompt: string) => void
   onOpenPage?: (file: string, page: number, excerpt: string) => void
   onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
+  onOpenChat?: (id: string) => void
 }) {
   const [query, setQuery] = useState('')
   const [searchError, setSearchError] = useState<string | null>(null)
   const [figuresFailed, setFiguresFailed] = useState(false)
   const hitsRef = useRef(new Map<string, NoteHit>())
   const figuresRef = useRef<FigureHit[]>([])
+  const pyqRef = useRef(new Map<string, PyqBankQuestion>())
   const typedRef = useRef(false)
   const { openDiagrams } = useDiagramViewer()
   const { resolvedTheme, setTheme } = useTheme()
@@ -474,12 +493,57 @@ function PaletteSearch({
     }
   }
 
+  // Universal search (Suyash, 2026-12-11): one field searches PYQs,
+  // Concept Cards, class Notes, the Doubt Deck, past Chats and Figures.
+  // Every result row carries its source label at the right edge (the
+  // glass field's own layer name), and the chips narrow to one source.
+  // Layer order is droplet order: the four study sources bud off first.
   const layers: GlassSearchLayer[] = [
     {
-      value: 'actions',
-      label: 'Actions',
-      icon: <Zap />,
-      items: actionItems,
+      value: 'pyqs',
+      label: 'PYQs',
+      icon: <BookOpenCheck />,
+      search: async (q, signal) => {
+        const query = effective(q)
+        if (query.length < 2) return []
+        try {
+          const questions = await searchPyqBank(query, signal)
+          pyqRef.current = new Map(questions.map((qq) => [qq.qid, qq]))
+          return questions.slice(0, 6).map((qq) => ({
+            value: qq.qid,
+            label: (qq.stem_text ?? qq.chapter ?? 'Past-year question').replace(/\s+/g, ' ').slice(0, 90),
+            description: [qq.exam, qq.year, qq.subject, qq.chapter]
+              .filter(Boolean)
+              .join(' · '),
+            icon: <BookOpenCheck />,
+          }))
+        } catch {
+          return []
+        }
+      },
+    },
+    {
+      value: 'sheets',
+      label: 'Concept Cards',
+      icon: <BookMarked />,
+      search: async (q) => {
+        const query = effective(q)
+        if (!sheetIndex || query.length < 2) return []
+        const lq = query.toLowerCase()
+        const parts = lq.split(/\s+/)
+        const named = (r: ConceptSheetIndexRow) =>
+          `${r.chapter} ${r.title} ${r.topic}`.toLowerCase().includes(lq) ? 0 : 1
+        return sheetIndex
+          .filter((r) => r.covered && parts.every((part) => r.searchText.includes(part)))
+          .sort((a, b) => named(a) - named(b) || a.chapterNo - b.chapterNo)
+          .slice(0, 4)
+          .map((row) => ({
+            value: row.file,
+            label: row.title || row.chapter,
+            description: `${row.subject} · ${row.chapter} · ${row.counts.formulas} formulas`,
+            icon: <BookMarked />,
+          }))
+      },
     },
     {
       value: 'notes',
@@ -505,6 +569,75 @@ function PaletteSearch({
           }
           return []
         }
+      },
+    },
+    {
+      value: 'deck',
+      label: 'Doubt Deck',
+      icon: <Layers />,
+      search: async (q) => {
+        const query = effective(q)
+        if (query.length < 2) return []
+        try {
+          const cards = await loadAllDeckCards()
+          const lq = query.toLowerCase()
+          return cards
+            .filter(
+              (c) =>
+                c.question.toLowerCase().includes(lq) ||
+                c.answer.toLowerCase().includes(lq) ||
+                (c.topic ?? '').toLowerCase().includes(lq),
+            )
+            .slice(0, 4)
+            .map((c) => ({
+              value: String(c.id),
+              label: c.question.replace(/\s+/g, ' ').slice(0, 90),
+              description: c.topic
+                ? `${c.topic} · ${snippetAround(c.answer, query, 80)}`
+                : snippetAround(c.answer, query, 100),
+              icon: <Layers />,
+            }))
+        } catch {
+          return []
+        }
+      },
+    },
+    {
+      value: 'chats',
+      label: 'Chats',
+      icon: <History />,
+      search: async (q) => {
+        const query = effective(q)
+        if (query.length < 2 || !onOpenChat) return []
+        const lq = query.toLowerCase()
+        const out: GlassSearchItem[] = []
+        for (const summary of listChats()) {
+          if (out.length >= 4) break
+          if (summary.title.toLowerCase().includes(lq)) {
+            out.push({
+              value: summary.id,
+              label: summary.title,
+              description: 'Past chat',
+              icon: <History />,
+            })
+            continue
+          }
+          const chat = readChat(summary.id)
+          if (!chat) continue
+          for (const ex of chat.exchanges) {
+            const text = `${ex.question} ${ex.variants[ex.variantIdx] ?? ''}`
+            if (text.toLowerCase().includes(lq)) {
+              out.push({
+                value: summary.id,
+                label: summary.title,
+                description: snippetAround(text, query, 110),
+                icon: <History />,
+              })
+              break
+            }
+          }
+        }
+        return out
       },
     },
     {
@@ -538,43 +671,27 @@ function PaletteSearch({
       },
     },
     {
-      value: 'sheets',
-      label: 'Sheets',
-      icon: <BookMarked />,
-      search: async (q) => {
-        const query = effective(q)
-        if (!sheetIndex || query.length < 2) return []
-        const lq = query.toLowerCase()
-        const parts = lq.split(/\s+/)
-        const named = (r: ConceptSheetIndexRow) =>
-          `${r.chapter} ${r.title} ${r.topic}`.toLowerCase().includes(lq) ? 0 : 1
-        return sheetIndex
-          .filter((r) => r.covered && parts.every((p) => r.searchText.includes(p)))
-          .sort((a, b) => named(a) - named(b) || a.chapterNo - b.chapterNo)
-          .slice(0, 4)
-          .map((row) => ({
-            value: row.file,
-            label: row.title || row.chapter,
-            description: `${row.subject} · ${row.chapter} · ${row.counts.formulas} formulas`,
-            icon: <BookMarked />,
-          }))
-      },
+      value: 'actions',
+      label: 'Actions',
+      icon: <Zap />,
+      items: actionItems,
     },
   ]
+
 
   const emptyMessage =
     searchError ??
     (figuresFailed
       ? 'Figure search is unavailable right now.'
       : effective(query).length < 2
-        ? 'Type two characters to search your indexed notes.'
-        : 'No matching source passages found.')
+        ? 'Type two characters to search PYQs, Concept Cards, Notes, Doubt Deck and Chats.'
+        : 'Nothing matched in PYQs, Concept Cards, Notes, Doubt Deck or Chats.')
 
   return (
     <div data-testid="command-palette">
       <GlassSearch
-        label="Search notes, chats, actions"
-        placeholder="Search notes, chats, actions…"
+        label="Search PYQs, Concept Cards, Notes, Doubt Deck, Chats"
+        placeholder="Search PYQs, cards, notes, deck, chats…"
         layers={layers}
         defaultLayer={seed ? 'figures' : null}
         onQueryChange={(q) => {
