@@ -42,7 +42,7 @@ PAYLOAD = {
         {'id': 's1', 'title': 'Given',
          'lines': [{'id': 's1-l1', 'role': 'given',
                     'text': 'Draw the FBD (NOTES.pdf, p.4).', 'tex': 'N = mg',
-                    'narration': 'Draw the free body diagram.'}],
+                    'narration': 'Draw every force acting on the block.'}],
          'diagram': {'file': 'NOTES.pdf', 'page': 4, 'caption': 'Block'},
          'stuck': {'lineId': 's1-l1', 'title': 'Why draw it?',
                    'body': 'It separates the forces.'},
@@ -218,7 +218,7 @@ class GoodFixtureContractTests(unittest.TestCase):
         itself pass the guarantee checker; when a new rule lands,
         this names the exact violation instead of every generation
         test failing with the plain student message."""
-        w = walk.normalise_walk(_good(), 'q', PASSAGES, DIAGRAMS, 'wid')
+        w = walk.normalise_walk(_good(), 'q', PASSAGES, [], 'wid')
         self.assertEqual(walk._violations(w, 'ans'), [],
                          walk._violations(w, 'ans'))
 
@@ -233,7 +233,7 @@ class GoodFixtureContractTests(unittest.TestCase):
         merged['reading'] = part1.get('reading')
         merged['concepts'] = (part1.get('concepts') or []) + (part2.get('concepts') or [])
         merged['steps'] = (part1.get('steps') or []) + (part2.get('steps') or [])
-        w = walk.normalise_walk(merged, 'q', PASSAGES, DIAGRAMS, 'wid')
+        w = walk.normalise_walk(merged, 'q', PASSAGES, [], 'wid')
         self.assertEqual(walk._violations(w, 'ans'), [],
                          walk._violations(w, 'ans'))
 
