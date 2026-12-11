@@ -1494,11 +1494,56 @@ body.pdf-exporting .chat-print-root {
    list itself, inside the same 70vh/34rem the composer menus ask
    for; shorter menus never reach the cap. */
 [data-jg-menu-content] > [data-glass-list] {
-  max-height: calc(min(70vh, 34rem) - 0.75rem);
+  /* Automatic resizing (Suyash, 2026-12-11): when the caller measured
+     the real space around its trigger (lib/autoResize useMenuFit),
+     --jg-menu-available-height caps the list to that space so the
+     menu never runs off the page; the list scrolls inside instead.
+     Without the variable the old 70dvh cap stands. dvh (not vh) so
+     phone URL-bar show/hide resizes the cap with the visible page. */
+  max-height: calc(
+    min(70dvh, 34rem, var(--jg-menu-available-height, 70dvh)) - 0.75rem
+  );
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+/* A scrollbar the student can SEE (Suyash, 2026-12-11): thin, themed,
+   always painted when the list can scroll — never a hidden overlay
+   bar that leaves the last rows looking unreachable. */
+[data-jg-menu-content] > [data-glass-list]::-webkit-scrollbar,
+.sidebar-chats-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+[data-jg-menu-content] > [data-glass-list]::-webkit-scrollbar-thumb,
+.sidebar-chats-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--text-1) 32%, transparent);
+}
+[data-jg-menu-content] > [data-glass-list]::-webkit-scrollbar-track,
+.sidebar-chats-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* === Automatic resizing components (Suyash, 2026-12-11) ===
+   Layout that must react to its OWN box (not the window) uses CSS
+   container queries — the research-first choice, no JS. Mark the
+   parent .jg-auto-resize, then @container rules resize children.
+   JS measurement (lib/autoResize) is only for sizes layout cannot
+   know, like the space left below a menu trigger. Full method:
+   skills/website/auto-resize.md. */
+.jg-auto-resize {
+  container-type: inline-size;
+}
+/* Nav rows in a narrow container (small drawer, split screen):
+   hint text drops first, labels keep their full tap height. */
+@container (max-width: 240px) {
+  .jg-auto-resize [data-testid='nav-more'] {
+    padding-inline: 0.75rem;
+  }
 }
 /* Rows keep their natural height inside the capped list — without
    this the flex column shrinks them to the 44px floor and two-line
@@ -1637,6 +1682,7 @@ body.pdf-exporting .chat-print-root {
 /* Stable gutter: the chats scroller's scrollbar never displaces rows. */
 .sidebar-chats-scroll {
   scrollbar-gutter: stable;
+  scrollbar-width: thin;
 }
 /* Premium (scenery) is a LIGHT theme — dark text — but its scene is a
    dark blue-hour image. The integrator remedy from the design note:

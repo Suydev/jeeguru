@@ -9,14 +9,17 @@ not scattered in chats. `AGENTS.md` and `CLAUDE.md` point here.
 
 1. `spacing.md` — the 5 spacing rules (this folder, detailed).
 2. `nine-laws.md` — 9 laws every screen + reel is checked against.
-3. The standing design system (outside repo, coordinator machine):
+3. `auto-resize.md` — components fit their real space: container
+   queries first, ResizeObserver hook for measured space, menus
+   cap/flip/scroll with a visible scrollbar, never off-page.
+4. The standing design system (outside repo, coordinator machine):
    Awwwards skill (scoring + budgets), Charles colour skill
    (measured colour/type), UI/UX Pro Max, Apple design skill
    (shipped iOS Liquid Glass). JEE Guru is a study app:
    usability + budgets lead, creativity sparing, app theme only.
-4. Form-heavy screens: form-design skill (visible labels, error
+5. Form-heavy screens: form-design skill (visible labels, error
    next to the field).
-5. The feature's knowledge page in `docs/knowledge/`.
+6. The feature's knowledge page in `docs/knowledge/`.
 
 ## Priority order when rules fight
 
@@ -62,6 +65,9 @@ another way (caching, splitting, loading order).
 - `spacing.md` — 5 spacing rules, tokens, JEE Guru examples,
   audit method. Source Short studied 2026-12-11.
 - `nine-laws.md` — 9-laws checklist for screens and reels.
+- `auto-resize.md` — automatic resizing: container queries,
+  measured menu fit + visible scrollbar. Source: Suyash's
+  More-menu screenshot + GitHub research, 2026-12-11.
 
 Add new website skills as new files here + one line above +
 one line in `docs/knowledge/website-skills.md`. Rewrite, never

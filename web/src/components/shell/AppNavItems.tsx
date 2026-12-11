@@ -19,7 +19,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useRef, useState, type ComponentType } from 'react'
+import { useRef, useState, type ComponentType, type CSSProperties } from 'react'
 
 import { GlassLayer } from '@/components/liquid-glass/glass-layer'
 import {
@@ -34,6 +34,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { SegmentedControl } from '@/components/ui/segmented-control'
+import { useMenuFit } from '@/lib/autoResize'
 import { applyThemeWithSweep } from '@/lib/themeSweep'
 import { cn } from '@/lib/utils'
 
@@ -305,6 +306,12 @@ export function AppNavItems({
   )
   const menuActive = menuGroups.some((g) => g.rows.some((r) => r.key === active))
   const [moreOpen, setMoreOpen] = useState(false)
+  // Automatic resizing (Suyash, 2026-12-11): the More menu fits the
+  // real space below/above its button and scrolls inside — it used
+  // to cap at 72vh from mid-page and run off the bottom on short
+  // screens. See lib/autoResize + skills/website/auto-resize.md.
+  const moreAnchorRef = useRef<HTMLDivElement | null>(null)
+  const moreFit = useMenuFit(moreOpen, moreAnchorRef)
 
   const chatList = chats ?? []
   const pinnedSet = new Set(pinnedIds ?? [])
@@ -517,7 +524,7 @@ export function AppNavItems({
     <>
       <nav
         aria-label="App"
-        className="sidebar-chats-scroll flex min-h-0 flex-1 flex-col overflow-y-auto"
+        className="sidebar-chats-scroll jg-auto-resize flex min-h-0 flex-1 flex-col overflow-y-auto"
       >
         {/* Zone 1 — the three most-used destinations + the triple-dot
             More menu holding everything else (Suyash, 2026-12-11).
@@ -525,6 +532,7 @@ export function AppNavItems({
             with the panel's 28px. */}
         <div className="flex flex-none flex-col gap-0.5 p-3 pb-1">
           {visibleRows.map(renderRow)}
+          <div ref={moreAnchorRef} className="flex-none">
           <DropdownMenu open={moreOpen} onOpenChange={setMoreOpen}>
             <DropdownMenuTrigger
               render={
@@ -560,9 +568,14 @@ export function AppNavItems({
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              side="bottom"
+              side={moreFit.side}
               sideOffset={8}
-              className="max-h-[min(72vh,36rem)] w-[15rem] max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain"
+              style={
+                {
+                  '--jg-menu-available-height': `${moreFit.maxHeight}px`,
+                } as CSSProperties
+              }
+              className="max-h-[var(--jg-menu-available-height,72dvh)] w-[15rem] max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain"
             >
               {menuGroups.map((group, gi) => (
                 <div key={group.label}>
@@ -585,6 +598,7 @@ export function AppNavItems({
               })}
             </DropdownMenuContent>
           </DropdownMenu>
+          </div>
         </div>
 
         {/* Zone 2 — CHATS REGION. The only scroller. Stable gutter so

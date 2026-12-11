@@ -16,6 +16,17 @@ priority order, budgets and standing design rules.
 - `skills/website/nine-laws.md` — 9-laws checklist (Jakob,
   Hick, Fitts, Von Restorff, Doherty, Miller, goal-gradient,
   aesthetic-usability, peak-end) for every screen and reel.
+- `skills/website/auto-resize.md` — automatic resizing
+  (Suyash, 2026-12-11): components fit their real space.
+  Container queries first (`.jg-auto-resize` in index.css);
+  JS measurement only for space layout cannot know —
+  `web/src/lib/autoResize.ts` (`useMenuFit`, `useElementSize`,
+  one shared ResizeObserver, rAF-batched) with pure maths in
+  `autoResizeCore.ts` (tested `web/tests/auto_resize_test.ts`).
+  The sidebar More menu measures space below/above its button,
+  flips when cramped, caps via `--jg-menu-available-height`,
+  and its list scrolls with a visible themed scrollbar (same
+  bar on the sidebar chats scroller); viewport caps use dvh.
 
 New website skill = new file in `skills/website/` + one line
 in its README + one line here, same change. Rewrite, never
