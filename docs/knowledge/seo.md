@@ -17,7 +17,31 @@ below — never one alone.
   content. The app itself is a JS shell; without this block the
   fetched page has no readable text.
 - `web/public/robots.txt` — allow all, disallow `/api/` and
-  `/pdfpage/`, points at the sitemap.
+  `/pdfpage/`, points at the sitemap. Search and AI crawlers are
+  named and allowed explicitly (Suyash, 2026-12-11: do not stop
+  Google, ChatGPT or other agents/models reading the site; let
+  them discover it): Googlebot, Bingbot, DuckDuckBot, Applebot,
+  OAI-SearchBot, ChatGPT-User, GPTBot, Claude-SearchBot,
+  Claude-User, ClaudeBot, PerplexityBot, Perplexity-User,
+  Google-Extended, Applebot-Extended, CCBot, meta-externalagent,
+  Bytespider, Amazonbot, cohere-ai, YouBot. A named group
+  overrides `*`, so every group repeats the `/api/` and
+  `/pdfpage/` disallows — never add a named bot without them.
+  Private student data stays private; only public pages are for
+  indexing/citing.
+- `web/public/llms.txt` — curated Markdown map for language
+  models (llmstxt.org shape: H1, summary blockquote, core-page
+  links with descriptions, Optional section). `llm.txt` serves
+  the same map (alias students/agents guess), `llms-full.txt`
+  adds common student questions and grounding explanation.
+  Claims stay proven (free, subjects, features); no marks/
+  percentile/rank promises. Update all three together when
+  features or the canonical name change. Discovery: robots
+  `LLMS:` line + `<link rel="alternate" type="text/plain">` in
+  `web/index.html`. Served `text/plain; charset=utf-8` via
+  `web/public/_headers` (Cloudflare shelf) and `vercel.json`
+  headers (Vercel). The txt files are not PWA-precached
+  (workbox glob has no txt) — keep it that way.
 - `web/public/sitemap.xml` — only real public pages: `/` and
   `/privacy`. Login/signup/app routes stay out on purpose.
 - `web/public/privacy.html` — own canonical + robots.

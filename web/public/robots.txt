@@ -1,6 +1,114 @@
+# JEE Guru — search engines, AI assistants and agents are welcome
+# to read and cite the public pages. Private student data and
+# account pages are never public. API and note-page routes are
+# not for crawling.
+#
+# Curated map for language models: https://jeeguru.dpdns.org/llms.txt
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+Disallow: /pdfpage/
+
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /pdfpage/
 
 Sitemap: https://jeeguru.dpdns.org/sitemap.xml
+LLMS: https://jeeguru.dpdns.org/llms.txt
