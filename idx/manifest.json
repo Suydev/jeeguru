@@ -1,8 +1,8 @@
 {
  "format": "jeeguru-browser-data-v2",
- "generation": "g-05cf52b80699",
- "builtFromCommit": "3c69bc34f1af2a42d563f92f4fde3b6e910b6e06",
- "sourceIndexSha256": "05cf52b806992a9702de69bfe650a7b00c82b5fa2fc56e5d9c504d6413d25e3b",
+ "generation": "g-4b9422a3fc3f",
+ "builtFromCommit": "654f05ded4eec73267171632fbd77a4c68cb56e3",
+ "sourceIndexSha256": "4b9422a3fc3f9bdf8979ca95b4ecd37937c66176edcd20055908c88c8ef6e814",
  "fileIds": {
   "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf": "1-pre-calculus-basic-maths-notes-t25j1-min-pdf",
   "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf": "10-constraint-relations-and-springs-t25j1-min-pdf",
@@ -148,14 +148,14 @@
  "pieces": [
   {
    "id": "notes-index",
-   "url": "idx/g-05cf52b80699/notes.db",
-   "sha256": "92aaf3fb6eb106edafda421aeca730a5eb4220a4f586a414f544a5d93369a907",
+   "url": "idx/g-4b9422a3fc3f/notes.db",
+   "sha256": "663e6c3e457ff9782152185d85088c3618ad18120ed04bb8661fd7124c88e4ee",
    "bytes": 18694144,
    "covers": "notes search index: chunks FTS (verbatim), diagrams, meaning model+vectors, files, cards"
   },
   {
    "id": "bank-index",
-   "url": "idx/g-05cf52b80699/bank.db",
+   "url": "idx/g-4b9422a3fc3f/bank.db",
    "sha256": "61d8bcf4042109d5e0d380547cfbd76dab9d0d0ecbd6aa44276f02ee66d195c9",
    "bytes": 25280512,
    "covers": "bank search index: questions FTS, slim question metadata, papers, topic assignments, unique labels"
@@ -163,8 +163,8 @@
   {
    "id": "catalog",
    "url": "idx/catalog.json",
-   "sha256": "6db166c588b0d35512b33a627b3eb93ed3e34c5dae2616e959172c1e80d07cf2",
-   "bytes": 1150738,
+   "sha256": "1d272f39cf31fcb783d0b0513d9bd1fc5628bc0164657919fe2502ff84d6c67b",
+   "bytes": 1149487,
    "covers": "files + sheets catalogue and drill meta (first paint)"
   },
   {
@@ -1849,9 +1849,9 @@
   },
   {
    "id": "bank-meta",
-   "url": "idx/g-05cf52b80699/bank-meta.json.gz",
-   "sha256": "d492cc1a51335ac2926b542b3607e7012ffd1d93390077f36a66ab368203a848",
-   "bytes": 1234580,
+   "url": "idx/g-4b9422a3fc3f/bank-meta.json.gz",
+   "sha256": "04b5dd0bab3e2301fa3344a264f0d636ed25b18c49e439e78c73aac225f1f472",
+   "bytes": 1234579,
    "covers": "slim drill metadata for every question (filter/count/queue map)"
   },
   {
@@ -2640,23 +2640,23 @@
   },
   {
    "id": "dia-index",
-   "url": "idx/g-05cf52b80699/dia-index.json",
-   "sha256": "6503ca1acfb06fca86c6c27e45db771852e9c117c6c08562edf2a49e2ad62c41",
+   "url": "idx/g-4b9422a3fc3f/dia-index.json",
+   "sha256": "5f584794a5d462ca12f298b7de51ef5cbca78c5a743cc414862029ba92d73ada",
    "bytes": 1979371,
    "covers": "diagram image index: notes-diagram path -> published dia/ URL"
   },
   {
    "id": "gururank-model",
-   "url": "idx/gururank/852906bd17c2f7dd/model_quantized.onnx",
-   "sha256": "852906bd17c2f7ddeba11db27654722bef73f4d8ef11ed168e15ac0b41394bd6",
+   "url": "idx/gururank/9bef64d7676405d1/model_quantized.onnx",
+   "sha256": "9bef64d7676405d1df99e5342e70d3bb8493fee8a68927a3184bdf1ae1f32a82",
    "bytes": 4493487,
    "covers": "GuruRank Tiny int8 rerank model"
   },
   {
    "id": "gururank-tokenizer",
-   "url": "idx/gururank/1df3266d8f29dd3a/tokenizer.json",
-   "sha256": "1df3266d8f29dd3afdf73a9ee31322104ff93f8575a6bae998be07284b792e89",
-   "bytes": 711649,
+   "url": "idx/gururank/d241a60d5e8f04cc/tokenizer.json",
+   "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+   "bytes": 711396,
    "covers": "GuruRank WordPiece tokenizer"
   },
   {
