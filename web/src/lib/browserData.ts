@@ -609,7 +609,7 @@ async function verifiedCached(piece: Piece): Promise<boolean> {
 async function downloadPieceResumable(
   piece: Piece,
   onBytes: (pieceDone: number) => void,
-): Promise<void> {
+): Promise<Blob> {
   const key = `${piece.id}:${piece.sha256}`
   let existing = await partialGet(key)
   if (existing && piece.bytes > 0 && existing.size >= piece.bytes) {
@@ -697,8 +697,15 @@ async function downloadPieceResumable(
     )
     await partialDelete(key)
     onBytes(piece.bytes || blob.size)
-    return
+    // Return the verified bytes: Cache Storage can refuse a put
+    // (quota/private mode) and cachePut stays silent by design, so
+    // callers must never re-read the piece from cache to check it —
+    // that turned a good download into a failed Loading-data gate
+    // (live checkpoint verify 2026-12-11: "piece catalog not in
+    // cache after download" on every fresh login).
+    return blob
   }
+  throw new Error('browser data: piece fetch failed')
 }
 
 /**
@@ -787,13 +794,14 @@ export async function preloadBrowserData(
   for (const piece of targets) {
     perPiece.set(piece.id, missing.includes(piece) ? 0 : piece.bytes)
   }
+  const downloaded = new Map<string, Blob>()
   await Promise.all(
     missing.map(async (piece) => {
       try {
-        await downloadPieceResumable(piece, (pieceDone) => {
+        downloaded.set(piece.id, await downloadPieceResumable(piece, (pieceDone) => {
           perPiece.set(piece.id, Math.min(pieceDone, piece.bytes))
           reportProgress()
-        })
+        }))
       } catch (err) {
         throw new Error(
           `data map step "download ${piece.id}" failed: ${err instanceof Error ? err.message : String(err)}`,
@@ -807,6 +815,8 @@ export async function preloadBrowserData(
   // re-downloaded the catalogue here (loadCatalog is network-first)
   // and any hiccup in that second pass failed the whole gate.
   const cachedBlob = async (piece: Piece): Promise<Blob> => {
+    const fresh = downloaded.get(piece.id)
+    if (fresh) return fresh
     for (const candidate of dataUrls(piece.url)) {
       const hit = await cacheGet(candidate)
       if (hit) return hit.blob()
