@@ -9,6 +9,7 @@ const {
   suggestionEpisode,
   suggestionText,
   glassPlayAllowed,
+  tierCalmsMotion,
 } = await import('../src/lib/animPerf.ts')
 
 // --- the graphics probe: software drawing is the struggling path ---
@@ -122,5 +123,13 @@ assert.equal(glassPlayAllowed('full'), true)
 assert.equal(glassPlayAllowed('balanced'), false)
 assert.equal(glassPlayAllowed('smoother'), false)
 assert.equal(glassPlayAllowed('off'), false)
+
+// --- Smoother/Off calm JavaScript-driven motion too (the calm
+// bridge answers the reduced-motion question yes); the top levels
+// leave the device's own answer alone ---
+assert.equal(tierCalmsMotion('full'), false)
+assert.equal(tierCalmsMotion('balanced'), false)
+assert.equal(tierCalmsMotion('smoother'), true)
+assert.equal(tierCalmsMotion('off'), true)
 
 console.log('anim_perf_test: all assertions passed')

@@ -6,6 +6,10 @@ Then the page for the feature you are changing. Strict rule
 paragraph here in the same change — never append a log. Run
 `scripts/check_knowledge_base.py` before landing.
 
+- `docs/knowledge/animation-levels.md` — animation levels
+  (Best look/Balanced/Smoother/Off + Auto): one switchboard in
+  `web/src/lib/animPerf.ts`, CSS/Motion/glass-tempo/calm-bridge
+  channels, Settings preview dot.
 - `docs/knowledge/agent-context-suggestions.md` — context-owner
   suggestions rule: agents who read/wrote content suggest its
   design/caption/speech; every task agent returns suggestions.

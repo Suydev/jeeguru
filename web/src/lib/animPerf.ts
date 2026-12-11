@@ -30,11 +30,15 @@
  *     toast page-lean, the action button's page sweep) read the
  *     level through useEffectiveTier and gate the effect with
  *     glassPlayAllowed below: the play happens at Best look only.
- *     The one kit motion this cannot reach is the engine's internal
- *     springs (the tab lens travel, a menu's morph): the kit freezes
- *     those only for the OS reduced-motion setting, which this model
- *     already honours as a cap — below Best look they run at the
- *     quick tempo where the component reads tempo at all.
+ *   - JavaScript-driven motion (the glass engine's internal springs —
+ *     the tab lens travel, a menu's morph — and every app surface
+ *     that asks the device "should motion be calm?"): the kit and
+ *     those surfaces freeze only for the OS reduced-motion setting,
+ *     so at Smoother/Off this module answers that same question
+ *     "yes" (the calm bridge below, installed before first paint).
+ *     Without it the Settings pick changed CSS only and the most
+ *     visible motion kept springing — the student rightly read
+ *     that as "the setting does not work at all" (2026-12-12).
  *   - The CSS glass and CSS animation generally: index.css keys off
  *     <html data-anim-tier="…">, set here.
  *   - The OS calm setting (prefers-reduced-motion) and the Settings
@@ -193,6 +197,17 @@ export function glassPlayAllowed(tier: AnimTier): boolean {
 }
 
 /**
+ * Whether a level asks JavaScript-driven motion to sit calm: at
+ * Smoother and Off the calm bridge (below) answers the device's
+ * reduced-motion question "yes", so the glass engine's springs and
+ * every surface reading that setting freeze with the CSS. Pure, so
+ * the rule is unit-tested.
+ */
+export function tierCalmsMotion(tier: AnimTier): boolean {
+  return tier === 'smoother' || tier === 'off'
+}
+
+/**
  * The level in use. A Settings pick wins outright; Auto follows the
  * measurement. The calm caps (the Settings "Reduce motion" switch and
  * the OS calm setting) sit on top of either: nothing plays above
@@ -321,12 +336,93 @@ let verdict: DeviceVerdict | null = measuredVerdict
 let appliedTier: AnimTier | null = null
 let osReduced = false
 
+/** The device's own matchMedia, kept before the calm bridge wraps
+ *  it — the OS answer must stay readable on its own (it is a cap
+ *  input above, never the bridge's echo). */
+let nativeMatchMedia: typeof window.matchMedia | null = null
+
 function osReducedMotion(): boolean {
   try {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const mm = nativeMatchMedia ?? window.matchMedia.bind(window)
+    return mm('(prefers-reduced-motion: reduce)').matches
   } catch {
     return false
   }
+}
+
+// ---------------------------------------------------------------------------
+// The calm bridge: Smoother/Off answer the reduced-motion question
+// ---------------------------------------------------------------------------
+//
+// The glass kit's engine springs and many app surfaces decide calm
+// by asking matchMedia('(prefers-reduced-motion: reduce)') — the
+// kit files are never edited, and that question is the dial they
+// offer. The bridge wraps that one query: its answer is the OS
+// answer OR "the level in use is Smoother/Off". The returned list
+// reads live (the engine holds its list and checks .matches every
+// frame), and change listeners hear both OS flips and level flips
+// across the calm boundary. Every other query passes through
+// untouched. Installed in initAnimPerf, before first paint and
+// before any engine exists.
+
+const CALM_QUERY = '(prefers-reduced-motion: reduce)'
+type CalmListener = (event: MediaQueryListEvent) => void
+const calmListeners = new Set<CalmListener>()
+let bridgeInstalled = false
+let lastCalmAnswer: boolean | null = null
+
+function calmAnswer(): boolean {
+  return osReduced || tierCalmsMotion(effectiveTier())
+}
+
+function notifyCalmListeners(): void {
+  const answer = calmAnswer()
+  if (answer === lastCalmAnswer) return
+  lastCalmAnswer = answer
+  const event = { matches: answer, media: CALM_QUERY } as MediaQueryListEvent
+  calmListeners.forEach((listener) => {
+    try {
+      listener(event)
+    } catch {
+      /* one listener's throw never blocks the rest */
+    }
+  })
+}
+
+function installCalmBridge(): void {
+  if (bridgeInstalled || typeof window === 'undefined' || !window.matchMedia) return
+  bridgeInstalled = true
+  nativeMatchMedia = window.matchMedia.bind(window)
+  const native = nativeMatchMedia
+  window.matchMedia = ((query: string): MediaQueryList => {
+    if (query.replace(/\s+/g, ' ').trim() !== CALM_QUERY) return native(query)
+    const real = native(CALM_QUERY)
+    const list = {
+      get matches() {
+        return calmAnswer()
+      },
+      media: CALM_QUERY,
+      onchange: null as CalmListener | null,
+      addEventListener: (_type: string, listener: CalmListener) => {
+        calmListeners.add(listener)
+      },
+      removeEventListener: (_type: string, listener: CalmListener) => {
+        calmListeners.delete(listener)
+      },
+      addListener: (listener: CalmListener) => {
+        calmListeners.add(listener)
+      },
+      removeListener: (listener: CalmListener) => {
+        calmListeners.delete(listener)
+      },
+      dispatchEvent: () => false,
+    }
+    // OS flips reach bridge listeners too (the level may already
+    // answer yes; notifyCalmListeners dedupes on the final answer).
+    real.addEventListener?.('change', () => notifyCalmListeners())
+    return list as unknown as MediaQueryList
+  }) as typeof window.matchMedia
+  lastCalmAnswer = calmAnswer()
 }
 
 /** The level in use right now, from the stored choices + measurement. */
@@ -336,6 +432,9 @@ export function effectiveTier(): AnimTier {
 
 function applyNow(): void {
   const tier = effectiveTier()
+  // The calm bridge hears every apply, even a same-tier one: the
+  // answer can flip on the OS side alone. It dedupes internally.
+  notifyCalmListeners()
   if (tier === appliedTier) return
   appliedTier = tier
   document.documentElement.dataset.animTier = tier
@@ -602,6 +701,9 @@ export function initAnimPerf(): void {
   started = true
   ;(window as unknown as { __animPerf: typeof animPerfDebug }).__animPerf = animPerfDebug
   osReduced = osReducedMotion()
+  // Before first paint and before any glass engine exists: from
+  // here the reduced-motion question also carries the level.
+  installCalmBridge()
   try {
     window
       .matchMedia('(prefers-reduced-motion: reduce)')

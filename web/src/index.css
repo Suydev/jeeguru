@@ -1762,8 +1762,37 @@ html[data-anim-tier="off"] *,
 html[data-anim-tier="off"] *::before,
 html[data-anim-tier="off"] *::after {
   animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* The Settings preview (Panels AnimationsSection): one dot whose
+   behaviour IS the level, so a tap shows its effect on the spot —
+   Best look travels slowly, Balanced travels quicker, Smoother
+   only fades in place, Off sits still. Keyed on the same tier
+   attribute as everything above; no JavaScript drives it. */
+@keyframes anim-preview-travel {
+  from { transform: translateX(0); }
+  to { transform: translateX(9rem); }
+}
+@keyframes anim-preview-fade {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.anim-preview-dot {
+  animation: anim-preview-travel 1.8s ease-in-out infinite alternate;
+}
+html[data-anim-tier="balanced"] .anim-preview-dot {
+  animation-duration: 0.9s;
+}
+html[data-anim-tier="smoother"] .anim-preview-dot {
+  animation: anim-preview-fade 1.8s ease-in-out infinite;
+}
+html[data-anim-tier="off"] .anim-preview-dot {
+  animation: none !important;
 }
 
 /* The glass kit's CSS surface, turned by the same level. The kit's

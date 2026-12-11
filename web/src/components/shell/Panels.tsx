@@ -1967,6 +1967,19 @@ function AnimationsSection() {
           )
         })}
       </div>
+      {/* Live preview: the dot behaves as the level in use behaves
+          (index.css .anim-preview-dot, keyed on the tier), so every
+          tap shows its effect here at once. */}
+      <div
+        aria-hidden="true"
+        className="flex items-center gap-3 rounded-lg border border-border bg-panel px-3 py-2"
+      >
+        <span className="text-meta text-ink-3">Preview</span>
+        <span className="relative h-6 flex-1">
+          <span className="anim-preview-dot absolute top-[calc(50%-0.5rem)] left-0 size-4 rounded-full bg-highlight" />
+        </span>
+        <span className="text-meta text-ink-2">{ANIM_TIER_LABELS[tier]}</span>
+      </div>
     </section>
   )
 }
