@@ -407,6 +407,16 @@ html.scenery {
   font-size: 1.08em;
   line-height: 1.2;
 }
+/* Concept-sheet inline maths: the sheet is not inside .md, so without
+   this it inherits KaTeX's 1.21em default and inline chemistry
+   (NH4+, H3O+, Na+) towers over the serif line, sub/superscripts
+   hanging off it (Suyash screenshot 2026-12-11). Match the text size;
+   the .katex-display .katex rule below still wins for display
+   formulas (equal specificity, later in the file). */
+[data-testid='concept-sheet'] .katex {
+  font-size: 1.02em;
+  line-height: 1.2;
+}
 .katex-display {
   margin: 0.75em 0;
   padding: 0.25em 0;

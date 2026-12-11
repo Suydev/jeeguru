@@ -192,7 +192,10 @@ Player engine itself is vendored (below); do not fork it casually.
 
 ### `web/src/index.css` — global style ladder
 What: colour tokens (dark default, light, scenery/Premium),
-Devanagari subsets, KaTeX treatment, concept-sheet fractions/dots,
+Devanagari subsets, KaTeX treatment (chat `.md` 1.08em, concept
+sheet `[data-testid='concept-sheet']` 1.02em so inline chemistry
+sits on the serif line instead of KaTeX's 1.21em default, display
+1.21em), concept-sheet fractions/dots,
 voice follow-along highlight, phone board sizing, glass surfaces and
 reduced-motion/transparency rules. Change tokens here, component
 layout in the component. Charles colour discipline governs; glass
