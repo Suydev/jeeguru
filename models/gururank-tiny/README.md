@@ -1,4 +1,4 @@
-# GuruRank Tiny v2 — on-device rerank model
+# GuruRank Tiny v6 — on-device rerank model
 
 These two files are the small model JEE Guru runs in the student's own
 browser to re-order the top notes-search results (see
@@ -13,14 +13,16 @@ app deploy.
 ## Files
 
 - `model_quantized.onnx` — 4,493,487 bytes, int8 (small) ONNX.
-  sha256 `9bef64d7676405d1df99e5342e70d3bb8493fee8a68927a3184bdf1ae1f32a82`
-- `tokenizer.json` — 711,396 bytes, WordPiece tokenizer.
+  sha256 `85d806304549050b00b5c17147bde6d9c4cc63bc7293b5f6b999437fa256c595`
+- `tokenizer.json` — 711,396 bytes, WordPiece tokenizer (unchanged
+  since v1).
   sha256 `d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66`
 
-The third published piece, the onnxruntime-web engine `.wasm`, is NOT
-stored here: it comes from the exact version pinned in
-`web/package.json` (installed by the publish workflow), so the engine
-can never drift from the app code that loads it.
+Together 5.20 MB, far under the 20 MB cap. The third published piece,
+the onnxruntime-web engine `.wasm`, is NOT stored here: it comes from
+the exact version pinned in `web/package.json` (installed by the
+publish workflow), so the engine can never drift from the app code
+that loads it.
 
 ## Licence and base model
 
@@ -28,22 +30,26 @@ Base model: `cross-encoder/ms-marco-TinyBERT-L2-v2`, licensed
 Apache-2.0. This file is a fine-tuned, int8-quantized derivative of
 that base, redistributed under the same Apache-2.0 licence.
 
-## Training note (v2, 2026-12-11)
+## Training note (v6, 2026-12-11)
 
-V2 recipe (v3-synth-strict-lr2e5): clean question/page pairs from JEE
-Guru's own notes and PYQ bank + English synthetic questions + strict
-hard negatives (only wrong pages both earlier models already ranked
-below the right page), slow learning rate, 192-token cap, int8.
-No Hinglish training data. Training data itself is not in this repo.
+V6 recipe (v6-llmonly-maths-lr2e5-seed7): the v5 recipe (clean
+question/page pairs + strict mined pairs + LLM-written pairs, 20,052)
+plus whole-Maths training — all 41 Maths chapters, 2,286 pages,
+5,257 pairs; 25,309 pairs total. Pairwise ranking loss, learning
+rate 2e-5, 3 epochs, 192-token cap, int8. English only, no Hinglish
+training data. Training data itself is not in this repo.
 
-Ship ONLY with the Candidate A first search (cleaned any-word+prefix
-keyword list deep-200 merged with the LSA meaning list deep-200 at
-half weight, RRF k=60), re-ordering its top 30. Measured on 118
-held-out questions: Hit@5 62/118, English-only 51-52/96 (all three
-training seeds scored 62; v1 in the same run 57/118, English 48/96).
-On the old pool-20 first search v2 measured WORSE than v1
-(55/118 vs 58/118) — never pair it with that pool. 118 questions is
-small (±1-2 is noise); most gold pages are found by Candidate A
-(98/118 in top-30) but still sit below top-5, so ordering quality
-is the open problem. Also published at
+Runs on the Candidate A first search (cleaned any-word+prefix keyword
+list deep-200 merged with the LSA meaning list deep-200 at half
+weight, RRF k=60), re-ordering its top 30, same fusion as before
+(z-score + 0.5 rank term). Fresh held-out test, 1,000 new questions,
+4 jobs, same run: Hit@5 **792/1000** (notes 195/200, teacher
+184/200, similar PYQ 241/300, sheet topic 172/300) vs v5 seed 7
+780, v5 778, v1 776, v3 711. The +12 gap passed a pre-written
+10-question noise rule; resampling puts the true gap at +5 to +20
+(95%). No job or subject fell. Honest limits: one fresh set, one
+seed; Maths gold pages were training pages with different questions
+(question-level held-out); sheet topic is capped by first search
+(right sheet in pool for only 45/100 Maths questions; v1 still leads
+that job 174 vs 172). Also published at
 https://huggingface.co/Suyashprabhuu/gururank-tiny

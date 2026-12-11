@@ -43,14 +43,32 @@ still fetch one chapter piece at a time — no bulk fill; only the
 search index (the map) lives on device.
 
 ## GuruRank (on-device rerank)
-After hybrid search picks its top 20 notes passages, a small model
-(Tiny, int8 ~4.5 MB) running in the student's browser re-reads those
-20 against the question and nudges their order — student search and
-teacher `search_notes` both. Measured 2026-12-11 (118 questions,
-pool 20): Hit@5 57/118, MRR@10 0.341 vs hybrid-alone 49/118, 0.246.
-Fusion is exactly the measured one: z-normalised model score +
-0.5 * 60/(60 + hybrid rank); passage = topic + text[:1000]; pair cap
-192 tokens. Bank search is untouched.
+When the model is ready on the device, student search and teacher
+`search_notes` use the Candidate A first search (landed 2026-12-11,
+commit `654f05de`): cleaned question (English + Roman-Hinglish filler
+dropped, formula symbols/constants turned into words, no Hinglish
+translation map), any-word prefix keyword list deep-200 merged with
+the LSA meaning list deep-200 at half weight (RRF k=60), top-30 pool
+(`retrieval_strategy: 'candidate_a'`). A small model (Tiny, int8
+~4.5 MB, 5.20 MB with tokenizer) running in the student's browser
+re-reads those 30 against the question and nudges their order.
+Otherwise search is exactly the hybrid/direct path above — the model
+never runs on the old pool-20. Fusion is exactly the measured one:
+z-normalised model score + 0.5 * 60/(60 + first-search rank);
+passage = topic + text[:1000]; pair cap 192 tokens. Bank search is
+untouched. Current model: **v6** (v6-llmonly-maths-lr2e5-seed7,
+landed 2026-12-11; v5 recipe + whole-Maths training, all 41 chapters
+/ 2,286 pages; same tokenizer/size/shape as v2, model sha256
+`85d80630…`). Fresh held-out test 2026-12-11, 1,000 new questions,
+4 jobs, same run: Hit@5 792/1000 (notes 195/200, teacher 184/200,
+similar PYQ 241/300, sheet 172/300) vs v5-seed7 780, v5 778, v1 776,
+v3 711; +12 passed the pre-written 10-question noise rule
+(resampling +5..+20, 95%). Limits: one fresh set/one seed,
+question-level held-out for Maths, sheet topic capped by first
+search (gold in pool 45/100 Maths; v1 leads that job 174 vs 172),
+English only. Also published at
+https://huggingface.co/Suyashprabhuu/gururank-tiny. First search is
+the next lever, not another retrain.
 - Lazy: pieces (`gururank-model`, `gururank-tokenizer`,
   `gururank-ort-wasm` ~14.8 MB raw engine) download in idle time
   after the first successful notes search, through the resumable
@@ -79,9 +97,10 @@ Fusion is exactly the measured one: z-normalised model score +
   airplane-mode cached run, slow-device fallback.
 Files: `web/src/lib/gururankCore.ts` (pure fusion/tokenizer/gate),
 `gururank.ts` (download/switches/budget), `gururankWorker.ts`
-(model), `web/tests/gururank_test.ts`, `web/tests/gururank_smoke.mjs`
-(real-model smoke). `method` becomes `browser_hybrid+gururank` when
-the rerank ran (diagnostics only); `gururank_score` rides the
+(model), `browserSearchCore.ts` + `searchWorker.ts` (Candidate A
+pool), `web/tests/gururank_test.ts`, `web/tests/gururank_smoke.mjs`
+(real-model smoke). Candidate-A hits carry
+`retrieval_strategy: 'candidate_a'`; `gururank_score` rides the
 evidence sanitiser in `jeeguru/webapp.py`.
 
 ## Files
