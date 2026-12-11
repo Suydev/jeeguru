@@ -85,6 +85,11 @@ export default defineConfig({
           '**/runtime-*.js',
           '**/searchWorker-*.js',
           '**/sqlite3-*.js',
+          // PDF download libraries (jsPDF + html-to-image, pulled in
+          // by lib/pdfDownload.ts) load only on a Download tap.
+          '**/jspdf*.js',
+          '**/html2canvas-*.js',
+          '**/purify.es-*.js',
         ],
         runtimeCaching: [
           {

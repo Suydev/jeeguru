@@ -11,9 +11,8 @@ import { StudioPrintView } from './StudioPrintView'
 
 /**
  * A written creation. An explanation is read right here; a PDF shows
- * the same preview plus its questions, and Download prints it
- * through the branded print pipeline (answer key at the end, so it
- * works on paper).
+ * the same preview plus its questions, and Download saves it as a
+ * real PDF file (answer key at the end, so it works on paper).
  */
 export function DocView({ item }: { item: StudioArtefact }) {
   const [questions, setQuestions] = useState<PyqDrillQuestion[] | null>(
@@ -56,8 +55,8 @@ export function DocView({ item }: { item: StudioArtefact }) {
               : 'Download PDF'}
           </Button>
           <p className="text-meta text-ink-3">
-            Opens your print screen — choose “Save as PDF”. The answer
-            key prints at the end.
+            Downloads straight to your device. The answer key is at
+            the end.
           </p>
         </div>
       ) : null}
@@ -115,7 +114,7 @@ export function DocView({ item }: { item: StudioArtefact }) {
             ))}
           </ol>
           <p className="mt-2 text-meta text-ink-3">
-            Answers stay hidden here — they print in the answer key at
+            Answers stay hidden here — they are in the answer key at
             the end of the PDF.
           </p>
         </section>

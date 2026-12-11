@@ -1539,9 +1539,9 @@ function Shell() {
 
   // Addendum 3 — the chat as a PDF file on the device, read from the store
   // so a chat that is not open downloads without being opened first. The
-  // PDF is printed from ChatPrintView's re-render of the chat (the old
-  // hand-rolled writer printed raw LaTeX and '?' for maths symbols); the
-  // view opens the print dialog itself and unmounts when it closes.
+  // PDF is rasterised from ChatPrintView's re-render of the chat (the
+  // old hand-rolled writer printed raw LaTeX and '?' for maths symbols);
+  // the view saves the file directly — no print dialog — and unmounts.
   const downloadChat = (id: string) => {
     const chat = id === store.activeId ? null : readChat(id)
     const list = chat?.exchanges ?? persistableExchanges(exchanges)

@@ -248,6 +248,23 @@ seen/streak progress. Screen: `web/src/components/scroll/ScrollFeed.tsx`.
 Change seed content here; keep gossip hook + exam-true concept,
 calm end, no dark patterns.
 
+### `web/src/lib/pdfDownload.ts` — direct PDF download (no print dialog)
+What: "Download PDF" for chats (`components/shell/ChatPrintView.tsx`,
+name from `components/shell/chatPdf.ts`) and Studio creations
+(`components/studio/StudioPrintView.tsx`, button in
+`components/studio/DocView.tsx`) re-renders with the app's own
+components into a sheet root; `index.css` lays it out off-screen at
+A4 width under `body.pdf-exporting` with the paper token ladder, and
+this module rasterises it (html-to-image), slices it into A4 pages
+keeping cards/questions whole where possible, and saves a real
+.pdf file (jsPDF) in one tap. Both libraries are lazy-imported and
+excluded from PWA precache in `web/vite.config.ts`, so they cost
+nothing until a download. Never reintroduce `window.print()` for
+downloads — Suyash rejected the print dialog (2026-12-11). Change
+page size/margins/header/footer here; change sheet content in the
+two PrintView components; change paper colours in the
+`.chat-print-root` block in `index.css`.
+
 ### GuruRank on device
 `web/src/lib/gururank.ts` (lazy download, cache, kill switch),
 `web/src/lib/gururankCore.ts` (fusion/scoring),

@@ -8,6 +8,8 @@ import type { ExchangeData } from '@/lib/exchange'
 import { stripExtractionDebris } from '@/lib/sourceText'
 import { QuestionText } from '@/components/question/QuestionText'
 import { pdfFileName } from '@/components/shell/chatPdf'
+import { downloadElementAsPdf } from '@/lib/pdfDownload'
+import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 
 /**
@@ -16,13 +18,13 @@ import { cn } from '@/lib/utils'
  * The old export was a hand-rolled PDF writer (base-14 Helvetica, WinAnsi):
  * every maths symbol degraded to '?' and all LaTeX printed raw. KaTeX output
  * is HTML/CSS and the theme is CSS variables, so no client-side PDF writer
- * can reproduce the chat — the PDF is therefore printed from a re-render of
- * the chat itself, using the very components the app renders with
- * (QuestionText, AnswerBody + prepareAnswer, the same token classes), in a
- * print-only root that index.css reveals only while `body.chat-printing`
- * is set. The browser's Save as PDF writes the file; the document title is
- * set to pdfFileName()'s base first, so the suggested file name is the one
- * the old download used.
+ * can reproduce the chat — the PDF is therefore rasterised from a
+ * re-render of the chat itself, using the very components the app renders
+ * with (QuestionText, AnswerBody + prepareAnswer, the same token
+ * classes), in a sheet root index.css lays out off-screen at A4 width
+ * while `body.pdf-exporting` is set. lib/pdfDownload.ts slices it into
+ * A4 pages and saves a real .pdf file in one tap — no print dialog —
+ * under pdfFileName()'s name.
  */
 
 export interface ChatPrintJob {
@@ -324,61 +326,29 @@ export function ChatPrintView({
 
   useEffect(() => {
     let cancelled = false
-    const prevTitle = document.title
     const finish = () => {
-      document.body.classList.remove('chat-printing')
-      document.title = prevTitle
       if (!doneRef.current) {
         doneRef.current = true
         onDone()
       }
     }
-    const onAfterPrint = () => finish()
-    window.addEventListener('afterprint', onAfterPrint)
-    // Safety net: if afterprint never arrives (dialog dismissed by the
-    // browser without firing it), unmount anyway — the root is display:none
-    // on screen, so a lingering mount would only waste memory.
-    const safety = window.setTimeout(finish, 120_000)
-
     const run = async () => {
       try {
-        await document.fonts?.ready
-        const imgs = Array.from(
-          rootRef.current?.querySelectorAll('img') ?? [],
-        )
-        await Promise.race([
-          Promise.all(
-            imgs.map((img) =>
-              img.complete
-                ? Promise.resolve()
-                : new Promise<void>((resolve) => {
-                    img.addEventListener('load', () => resolve(), {
-                      once: true,
-                    })
-                    img.addEventListener('error', () => resolve(), {
-                      once: true,
-                    })
-                  }),
-            ),
-          ),
-          new Promise((resolve) => setTimeout(resolve, 4000)),
-        ])
+        if (rootRef.current) {
+          await downloadElementAsPdf(rootRef.current, pdfFileName(job.title))
+        }
+        if (!cancelled) toast('PDF downloaded')
       } catch {
-        // Fonts/images are best-effort; print with what is ready.
+        if (!cancelled) {
+          toast('The PDF could not be made. Please try again.')
+        }
+      } finally {
+        if (!cancelled) finish()
       }
-      if (cancelled) return
-      document.title = pdfFileName(job.title).replace(/\.pdf$/, '')
-      document.body.classList.add('chat-printing')
-      window.print()
     }
     void run()
-
     return () => {
       cancelled = true
-      window.clearTimeout(safety)
-      window.removeEventListener('afterprint', onAfterPrint)
-      document.body.classList.remove('chat-printing')
-      document.title = prevTitle
     }
     // The job object is created once per export click; run once per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
