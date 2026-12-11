@@ -2,7 +2,7 @@
  * GuruRank real-model smoke (manual, not CI): scores fixed pairs with
  * the actual Tiny model through onnxruntime-web's WASM engine exactly
  * as the browser worker does (wasmBinary bytes + same-origin glue,
- * one thread), and times a pool of 20.
+ * one thread), and times a pool of 30.
  *
  * Run from web/ after npm ci:
  *   node --experimental-strip-types tests/gururank_smoke.mjs <model-dir>
@@ -84,14 +84,14 @@ if (!(goodScore > badScore)) {
   process.exit(1)
 }
 
-const pool = Array.from({ length: 20 }, (_, i) =>
+const pool = Array.from({ length: 30 }, (_, i) =>
   i % 2 ? `${bad} ${i}` : `${good} ${i}`,
 )
 await scoreBatch(question, pool.slice(0, 5)) // warm
 const t1 = Date.now()
 const scores = []
-for (let i = 0; i < 20; i += 5) {
+for (let i = 0; i < 30; i += 5) {
   scores.push(...(await scoreBatch(question, pool.slice(i, i + 5))))
 }
-console.log(`pool20 single-thread ${Date.now() - t1}ms (budget 800ms)`)
+console.log(`pool30 single-thread ${Date.now() - t1}ms (budget 800ms)`)
 console.log('gururank smoke: passed')

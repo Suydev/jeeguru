@@ -1,12 +1,14 @@
 /**
- * GuruRank client: lazy download + on-device rerank of the hybrid
- * notes pool (see gururankCore.ts for the measured shape).
+ * GuruRank client: lazy download + on-device rerank of the
+ * Candidate A notes pool (see gururankCore.ts for the measured shape).
  *
  * The one rule that shapes everything here: search NEVER waits for
- * GuruRank and never breaks because of it. Hybrid search answers as
- * today; only if the model is already downloaded, warmed and fast on
- * this device is its re-ordering of the top-20 pool used — every
- * other path returns today's order, silently. No toast, no spinner.
+ * GuruRank and never breaks because of it. Search answers as today;
+ * only if the model is already downloaded, warmed and fast on this
+ * device does the caller fetch the Candidate A top-30 pool and use
+ * its re-ordering — every other path is today's hybrid search,
+ * silently. No toast, no spinner. (v2 must never run on the old
+ * pool: it measured worse there.)
  *
  * Pieces (data-site manifest, same resumable + sha256-checked
  * downloader as the search index, Cache Storage pinned):
@@ -56,8 +58,8 @@ const pending = new Map<
 >()
 
 /** True only when a rerank can actually run right now. Callers use
- *  this to decide whether fetching the wider pool of 20 is worth it;
- *  when false they fetch exactly what they fetch today. */
+ *  this to decide whether fetching the Candidate A pool of 30 is
+ *  worth it; when false they fetch exactly what they fetch today. */
 export function guruRankReady(): boolean {
   return state === 'ready' && !busy && guruRankEnabled()
 }
@@ -143,12 +145,12 @@ async function loadAndWarm(): Promise<void> {
     [modelBuf, wasmBuf],
   )
   // warmMs is one chunk of 5 full-length passages, timed after a
-  // throwaway compile run. Four chunks make a pool of 20, so a chunk
-  // already near a quarter of the 800 ms budget means this device
+  // throwaway compile run. Six chunks make a pool of 30, so a chunk
+  // already near a sixth of the 800 ms budget means this device
   // would blow it on real searches — judge once, here, in idle time,
-  // instead of taxing every search. 220 ms leaves headroom for the
+  // instead of taxing every search. 140 ms leaves headroom for the
   // tokenizer + fusion around the model runs.
-  if (warmMs > 220) throw new Error(`gururank warm-up slow: ${warmMs}ms`)
+  if (warmMs > 140) throw new Error(`gururank warm-up slow: ${warmMs}ms`)
   state = 'ready'
   // Ask the browser not to throw the pieces away under storage
   // pressure. Best effort; refusal changes nothing.
@@ -189,7 +191,7 @@ export function scheduleGuruRank(): void {
 }
 
 /**
- * Re-order a hybrid pool (top 20) if — and only if — the model is
+ * Re-order a Candidate A pool (top 30) if — and only if — the model is
  * ready and answers inside the 800 ms budget. Every other path
  * returns the pool untouched: not ready, busy, kill switch, worker
  * error, deadline. Two slow strikes (or one hard error) disable it

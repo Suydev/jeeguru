@@ -139,13 +139,19 @@ export async function browserNotesSearch(
   signal?: AbortSignal,
 ): Promise<{ passages: PassageHit[]; diagrams: BrowserDiagram[]; method: string }> {
   await ensureIndex('notes', signal)
-  // GuruRank: only when the model is already downloaded, warmed and
-  // fast on this device do we fetch the wider pool of 20 it was
-  // measured on, let it re-order, and slice to k. Otherwise this is
-  // exactly today's search (same k, same order) — and the first
+  // GuruRank v2: only when the model is already downloaded, warmed
+  // and fast on this device do we run the Candidate A first search
+  // it was measured on (top-30 pool), let it re-order, and slice to
+  // k. Otherwise this is exactly today's hybrid search (same k,
+  // same order) — v2 must never run on the old pool — and the first
   // successful search starts GuruRank's idle-time download.
-  const poolK = guruRankReady() ? Math.max(GURURANK_POOL, k) : k
-  const pool = await rpc<PassageHit[]>('notes', [question, poolK, kind])
+  const ready = guruRankReady()
+  const poolK = ready ? Math.max(GURURANK_POOL, k) : k
+  const pool = await rpc<PassageHit[]>(ready ? 'notesCandA' : 'notes', [
+    question,
+    poolK,
+    kind,
+  ])
   scheduleGuruRank()
   const { hits, reranked } = await maybeRerank(question, pool)
   const passages = hits.slice(0, k)
@@ -156,7 +162,11 @@ export async function browserNotesSearch(
   return {
     passages,
     diagrams,
-    method: reranked ? 'browser_hybrid+gururank' : 'browser_hybrid',
+    method: reranked
+      ? 'browser_candidate_a+gururank'
+      : ready
+        ? 'browser_candidate_a'
+        : 'browser_hybrid',
   }
 }
 
@@ -318,23 +328,35 @@ export async function runSearchTools(
     const query = String(args.query ?? args.question ?? '')
     const k = Math.max(1, Math.min(12, Number(args.k) || 5))
     if (req.tool === 'search_notes' && query) {
-      // Same GuruRank shape as student search: pool of 20 only when
-      // the model is ready, rerank inside the 800 ms budget, slice
-      // to what was asked; otherwise exactly today's direct search.
-      // (notesDirect puts phrase-anchor hits first; the fusion's
-      // hybrid-rank term tempers demotion, and any failure keeps
-      // today's order untouched.)
+      // Same GuruRank shape as student search: Candidate A top-30
+      // pool only when the model is ready, rerank inside the 800 ms
+      // budget, slice to what was asked; otherwise exactly today's
+      // direct search (synonyms + phrase anchors). Any rerank
+      // failure keeps the Candidate A order untouched.
       const want = Math.min(48, Math.max(k, 5))
-      const out = await browserNotesDirect(
-        query,
-        guruRankReady() ? Math.max(GURURANK_POOL, want) : want,
-        signal,
-      )
-      scheduleGuruRank()
-      const { hits } = await maybeRerank(query, out.passages)
-      out.passages = hits.slice(0, want)
-      addPassages(out.passages)
-      diagrams.push(...out.diagrams)
+      if (guruRankReady()) {
+        await ensureIndex('notes', signal)
+        const pool = await rpc<PassageHit[]>('notesCandA', [
+          query,
+          Math.max(GURURANK_POOL, want),
+          'notes',
+        ])
+        scheduleGuruRank()
+        const { hits } = await maybeRerank(query, pool)
+        const passages = hits.slice(0, want)
+        addPassages(passages)
+        diagrams.push(
+          ...(await resolveDiagramUrls(
+            await rpc<BrowserDiagram[]>('diagrams', [passages, want]),
+            signal,
+          )),
+        )
+      } else {
+        const out = await browserNotesDirect(query, want, signal)
+        scheduleGuruRank()
+        addPassages(out.passages)
+        diagrams.push(...out.diagrams)
+      }
     } else if (req.tool === 'search_pyq_bank') {
       const qid = String(args.qid ?? '')
       if (qid) {

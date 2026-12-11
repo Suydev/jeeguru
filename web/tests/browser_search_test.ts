@@ -5,7 +5,11 @@
  */
 import assert from 'node:assert'
 import {
+  blendCandidateA,
   blendSemantic,
+  candidateAFtsQuery,
+  candidateATerms,
+  CANDIDATE_A_DEPTH,
   expandQueryDomain,
   generateDaily,
   queryTerms,
@@ -54,6 +58,40 @@ assert.equal(fused[0].retrieval_source, 'hybrid')
 const semOnly = fused.find((h) => h.rowid === 3)!
 assert.equal(semOnly.retrieval_source, 'semantic')
 assert.equal(semOnly.score, null)
+
+// Candidate A (GuruRank v2 pool, measured 2026-12-11): cleaned
+// question, any-word + prefix, deep lists, LSA at half weight.
+// Filler (English + Roman-Hinglish) drops; content words stay.
+assert.deepEqual(
+  candidateATerms('centripetal acceleration ka direction kya hota hai'),
+  ['centripetal', 'acceleration', 'direction'],
+)
+// Formula symbols/constants become words; no Hinglish translation
+// map (paani stays paani — the map measured worse and is not shipped).
+assert.ok(candidateATerms('flux through closed surface \\oint E').includes('integral'))
+assert.ok(candidateATerms('\\varepsilon_0 value').includes('permittivity'))
+assert.ok(candidateATerms('0.059 factor').includes('nernst'))
+assert.ok(candidateATerms('paani garam').includes('paani'))
+assert.ok(!candidateATerms('paani garam').includes('water'))
+// Prefix only at 5+ letters; any-word OR, never AND.
+assert.equal(
+  candidateAFtsQuery('gauss law flux'),
+  '"gauss"* OR "law" OR "flux"',
+)
+assert.equal(CANDIDATE_A_DEPTH, 200)
+// Merge: keyword rank 0 (1/61) beats LSA-only rank 0 (0.5/61);
+// both-list row sums both terms and wins; LSA-only tagged semantic.
+const candA = blendCandidateA(
+  [hit(1, -10), hit(2, -8)],
+  new Map([[2, 0.9], [3, 0.8]]),
+  [{ ...hit(3, null), retrieval_source: '', retrieval_strategy: '' }],
+  3,
+)
+assert.deepEqual(candA.map((h) => h.rowid), [2, 1, 3])
+assert.equal(candA[0].retrieval_strategy, 'candidate_a')
+assert.equal(candA[2].retrieval_source, 'semantic')
+assert.ok(Math.abs((candA[1].rrf_score ?? 0) - 1 / 61) < 1e-12)
+assert.ok(Math.abs((candA[2].rrf_score ?? 0) - 0.5 / 62) < 1e-12)
 
 // related gate: overlap >= 2 for >=3 terms, tail cut at best*0.35
 const rows = [

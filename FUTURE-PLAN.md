@@ -64,12 +64,18 @@ Added 2026-12-10.
 - **Student moment:** Asks a doubt; the right notes page is found
   instantly on their own phone, even on weak internet, because the
   judging happened on device. Invisible — it just feels fast and right.
-- **Status 2026-12-11:** GuruRank Tiny V1 measured (pool-20 rerank:
-  Hit@5 57/118 vs hybrid 49/118) and integrated behind kill
-  switches, landed dark — pieces not yet published to the data-site,
-  so students still get hybrid order. Publish + real-device proof
-  remain; see docs/knowledge/browser-search.md. Own-trained model
-  and embedding/meaning-search remain future work.
+- **Status 2026-12-11:** GuruRank Tiny V2 integrated behind kill
+  switches: Candidate A first search (cleaned any-word+prefix
+  keyword deep-200 + LSA deep-200 at half weight; gold in top-30
+  for 98/118) with the v2 model re-ordering the top 30 — Hit@5
+  62/118, English 51-52/96 (v1 same run 57/118, English 48/96).
+  V2 runs ONLY on that pool (worse than v1 on the old pool-20);
+  model not ready = today's hybrid search exactly. Model files in
+  models/gururank-tiny/ ride the automatic data publish; app code
+  reaches students at the next manual deploy (auto-deploy off).
+  Real-device proof remains; see docs/knowledge/browser-search.md.
+  Next lever is ordering quality (most gold pages are found but
+  sit below top-5), then Doc2Query/HyDE-style page expansion.
 - **Rough shape:** Lazy download after first paint, cached on device,
   versioned like index pieces; WASM/WebGPU inference; fallback to
   keyword search on weak devices; measured against current retrieval

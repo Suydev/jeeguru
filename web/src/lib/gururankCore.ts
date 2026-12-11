@@ -3,26 +3,30 @@
  * APIs), so node tests can prove them — same pattern as
  * browserSearchCore.ts.
  *
- * GuruRank in one line: today's hybrid notes search (keyword +
- * meaning, already in the browser) picks the best 20 passages; a
- * small model (Tiny, int8, ~4.5 MB) on the student's own device
- * re-reads those 20 against the question and nudges their order.
- * It never replaces hybrid search, and any failure keeps today's
- * order exactly (see gururank.ts).
+ * GuruRank in one line: the Candidate A first search (cleaned
+ * keyword + meaning, already in the browser — see
+ * browserSearchCore.ts) picks the best 30 passages; a small model
+ * (Tiny, int8, ~4.5 MB) on the student's own device re-reads those
+ * 30 against the question and nudges their order. It never replaces
+ * first search, and any failure keeps the Candidate A order exactly
+ * (see gururank.ts). When the model is not ready, search is today's
+ * hybrid exactly — v2 measured worse than v1 on the old pool-20,
+ * so v2 must only ever run on the Candidate A pool.
  *
- * MEASURED SHAPE — do not drift from it. The 2026-12-11 measurement
- * (118 questions, pool 20) that picked Tiny scored Hit@5 57/118 and
- * MRR@10 0.341 against hybrid-alone 49/118 and 0.246, using exactly:
+ * MEASURED SHAPE — do not drift from it. The 2026-12-11 v2
+ * measurement (118 questions, Candidate A top-30, gold inside for
+ * 98/118) scored Hit@5 62/118, English 51-52/96 (three seeds all
+ * 62; v1 in the same run 57/118, English 48/96), using exactly:
  *   passage text = topic + ". " + text[:1000], author/YouTube lines
  *                  stripped (passageText below)
  *   pair cap     = 192 tokens, longest side cut first (encodePair)
  *   fusion       = z-normalised model score
- *                  + 0.5 * 60 / (60 + hybrid rank), rank 0-based
+ *                  + 0.5 * 60 / (60 + Candidate A rank), rank 0-based
  *                  (fuseRerank below)
  * Changing any of these silently invalidates that measurement.
  */
 
-export const GURURANK_POOL = 20
+export const GURURANK_POOL = 30
 /** Fusion weight on the hybrid-rank term. Measured at 0.5; the sweep
  *  showed 0.3–1.0 all within noise, so the pre-chosen 0.5 stands. */
 export const GURURANK_W = 0.5

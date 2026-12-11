@@ -2,17 +2,21 @@
  * GuruRank core tests (pure fusion + tokenizer + device gate).
  * Run: node --experimental-strip-types web/tests/gururank_test.ts
  * No network, no model. The fusion numbers and tokenizer behaviour
- * pinned here are the measured shape (2026-12-11, Tiny, pool 20:
- * Hit@5 57/118 vs hybrid 49/118) — if these tests need changing,
- * the measurement must be re-run, not just the tests updated.
+ * pinned here are the measured shape (2026-12-11, Tiny v2,
+ * Candidate A top-30: Hit@5 62/118, English 51-52/96) — if these
+ * tests need changing, the measurement must be re-run, not just
+ * the tests updated.
  */
 import assert from 'node:assert'
 import {
   deviceLooksAble,
+  GURURANK_POOL,
   fuseRerank,
   makeWordPieceTokenizer,
   passageText,
 } from '../src/lib/gururankCore.ts'
+
+assert.equal(GURURANK_POOL, 30)
 
 const pool = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }]
 

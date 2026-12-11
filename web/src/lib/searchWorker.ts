@@ -9,11 +9,16 @@
  * Ranking is a 1:1 port of the server: FTS5 bm25 (same weights),
  * AND-then-OR-only-on-empty, LSA cosine blend by RRF (k=60, pool 32),
  * topic-name fallback, domain synonyms + phrase anchors for the
- * teacher's search_notes (advanced "direct").
+ * teacher's search_notes (advanced "direct"). One measured
+ * exception: notesCandidateA, the GuruRank v2 pool (see
+ * browserSearchCore.ts) — used only when the model is ready.
  */
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import {
+  blendCandidateA,
   blendSemantic,
+  candidateAFtsQuery,
+  CANDIDATE_A_DEPTH,
   expandQueryDomain,
   lexicalTerms,
   minTermSpan,
@@ -248,6 +253,101 @@ function notesSearch(
   return hits
 }
 
+/**
+ * Candidate A first search: the pool GuruRank v2 was measured on.
+ * Keyword list deep 200 (cleaned question, any-word + prefix), LSA
+ * list deep 200 from the raw question at half weight, RRF k=60,
+ * top k (30) out. Same kind filter and topic fallback as
+ * notesSearch; no AND step, no synonyms, no anchors — those were
+ * not in the measurement.
+ */
+function notesCandidateA(
+  question: string,
+  k: number,
+  kind: string | null,
+): PassageHit[] {
+  const db = dbs.notes
+  if (!db) throw new Error('notes index not loaded')
+  const kindClause = kind ? ' AND f.kind = ?' : ''
+  const kindParams = kind ? [kind] : []
+  let hits: PassageHit[] = []
+  const match = candidateAFtsQuery(question)
+  if (match) {
+    try {
+      hits = query(
+        db,
+        `SELECT c.rowid AS rowid, c.text, c.topic, c.subject, c.file, c.page,
+                bm25(chunks) AS score
+           FROM chunks c JOIN files f ON c.file = f.file
+          WHERE chunks MATCH ?${kindClause}
+          ORDER BY score LIMIT ?`,
+        [match, ...kindParams, CANDIDATE_A_DEPTH],
+      ).map((r) => ({
+        ...(r as unknown as PassageHit),
+        retrieval_source: 'fts',
+        retrieval_strategy: 'candidate_a',
+        lexical_strategy: 'candidate_a',
+      }))
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      if (!/fts5: syntax error|unterminated string|unknown special query/.test(msg)) throw err
+      hits = []
+    }
+  }
+  let sem = semanticScores(db, question)
+  if (sem.size && kind) {
+    const allowed = new Set(
+      query(
+        db,
+        'SELECT c.rowid AS rowid FROM chunks c JOIN files f ON c.file = f.file WHERE f.kind = ?',
+        [kind],
+      ).map((r) => Number(r.rowid)),
+    )
+    sem = new Map([...sem].filter(([rid]) => allowed.has(rid)))
+  }
+  if (sem.size) {
+    const topIds = [...sem.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, CANDIDATE_A_DEPTH)
+      .map(([rid]) => rid)
+    const have = new Set(hits.map((h) => h.rowid))
+    const missing = topIds.filter((rid) => !have.has(rid))
+    let extra: PassageHit[] = []
+    if (missing.length) {
+      extra = query(
+        db,
+        `SELECT c.rowid AS rowid, c.text, c.topic, c.subject, c.file, c.page
+           FROM chunks c JOIN files f ON c.file = f.file
+          WHERE c.rowid IN (${missing.map(() => '?').join(',')})${kindClause}`,
+        [...missing, ...kindParams],
+      ) as unknown as PassageHit[]
+    }
+    hits = blendCandidateA(hits, sem, extra, k)
+  } else {
+    hits = hits.slice(0, k)
+  }
+  if (hits.length < 3) {
+    const first = question.match(/[A-Za-z]{4,}/)?.[0]
+    if (first) {
+      const extra = query(
+        db,
+        `SELECT c.rowid AS rowid, c.text, c.topic, c.subject, c.file, c.page
+           FROM chunks c JOIN files f ON c.file = f.file
+          WHERE f.topic LIKE ?${kindClause} LIMIT ?`,
+        [`%${first}%`, ...kindParams, k],
+      ).map((r) => ({
+        ...(r as unknown as PassageHit),
+        score: TOPIC_GUESS_SCORE,
+        retrieval_source: 'topic_guess',
+        retrieval_strategy: 'topic_like',
+      }))
+      const seen = new Set(hits.map((h) => `${h.file}\0${h.page}`))
+      hits = hits.concat(extra.filter((h) => !seen.has(`${h.file}\0${h.page}`)))
+    }
+  }
+  return hits
+}
+
 /** Teacher search_notes: advanced "direct" (synonyms + phrase anchors). */
 function notesDirect(question: string, k: number, kind: string | null) {
   const terms = queryTerms(question)
@@ -410,6 +510,9 @@ self.onmessage = async (ev: MessageEvent<RpcMessage>) => {
         break
       case 'notes':
         result = notesSearch(String(args[0]), Number(args[1]), (args[2] as string) ?? null)
+        break
+      case 'notesCandA':
+        result = notesCandidateA(String(args[0]), Number(args[1]), (args[2] as string) ?? null)
         break
       case 'notesDirect': {
         const hits = notesDirect(String(args[0]), Number(args[1]), (args[2] as string) ?? null)
