@@ -367,7 +367,13 @@ def _blend_semantic(con, question, fts_hits, k, kind, kind_clause,
 
 
 def _bm25_value(hit):
-    score = hit.get("bm25_score", hit.get("score"))
+    # Browser evidence carries the FTS bm25 in ``score`` and may carry
+    # ``bm25_score: None`` after sanitising; a present-but-None key must
+    # not shadow the real score or every browser passage fails the
+    # relevance floor (live "0 passages cited", 2026-12-11).
+    score = hit.get("bm25_score")
+    if not isinstance(score, (int, float)):
+        score = hit.get("score")
     return score if isinstance(score, (int, float)) else None
 
 

@@ -866,6 +866,12 @@ def _sanitise_search_evidence(raw) -> dict:
                       "gururank_score"):
             value = item.get(field)
             hit[field] = value if isinstance(value, (int, float)) else None
+        # Browser passages carry FTS bm25 in ``score`` only. Mirror it
+        # into ``bm25_score`` so provenance survives sanitising and the
+        # relevance floor can grade the row (2026-12-11 live defect:
+        # bm25_score=None shadowed score, all passages suppressed).
+        if hit["bm25_score"] is None and hit["score"] is not None:
+            hit["bm25_score"] = hit["score"]
         for field in ("retrieval_source", "retrieval_strategy",
                       "lexical_strategy"):
             hit[field] = str(item.get(field) or "")[:40]

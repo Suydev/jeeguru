@@ -24,7 +24,15 @@ pauses with a `search_request` SSE event (web requests chosen in the
 same plan ride along). Browser runs them (`web/src/lib/browserSearch.ts`)
 and resumes with `search_evidence` + `agent_search: 'fulfilled'`.
 Server sanitises evidence and still grades it through the relevance
-floor. `agent_search: 'unavailable'` (browser failure) falls back to
+floor. Browser passages carry FTS bm25 in `score`; the sanitiser
+(`_sanitise_search_evidence` in `jeeguru/webapp.py`) mirrors it into
+`bm25_score`, and `retrieve._bm25_value` falls back to `score` when
+`bm25_score` is None — without both, a present-but-None `bm25_score`
+shadowed the real score and every browser passage was suppressed
+(live "0 passages cited", fixed 2026-12-11). Change evidence shape
+only together in `browserSearch.ts` (producer), the sanitiser
+(trust boundary) and `retrieve.py` (floor grading).
+`agent_search: 'unavailable'` (browser failure) falls back to
 server search unchanged. Kill switch:
 `localStorage 'jeeguru:browser-data' = 'off'`.
 
