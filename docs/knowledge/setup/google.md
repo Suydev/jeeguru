@@ -41,14 +41,14 @@ Authorised JavaScript origins:
 - `https://jeerag.vercel.app`
 - `https://jeeguru-data.pages.dev` (added ahead of upload)
 - `https://jeeguru.pages.dev` (added ahead of upload)
-- `https://jeeguru.dpdns.org` (PENDING console add 2026-12-11 — exact origin to add, verify by reopening client)
+- `https://jeeguru.dpdns.org` (added + verified by reopening client 2026-12-11)
 
 Authorised redirect URIs:
 - `https://rpxceoxjsvfvfrgntten.supabase.co/auth/v1/callback`
   (the one Supabase needs; keep always)
 - `https://jeeguru-data.pages.dev/api/auth/google/callback`
 - `https://jeeguru.pages.dev/api/auth/google/callback`
-- `https://jeeguru.dpdns.org/api/auth/google/callback` (PENDING console add 2026-12-11 — exact redirect to add, verify by reopening client)
+- `https://jeeguru.dpdns.org/api/auth/google/callback` (added + verified by reopening client 2026-12-11)
 
 Google notes changes may take 5 minutes to a few hours to apply.
 New domain later = add origin + callback here AND in Supabase
