@@ -18,6 +18,8 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/one-harness.md` — ONE teacher agent, all tools,
   every surface; moving never kills it (`jeeguru/harness.py`).
 - `docs/knowledge/max-github-min-vercel.md` — hosting split route table.
+- `docs/knowledge/notes-ocr-index.md` — new-notes OCR (Tesseract),
+  tagged index database, Concept Sheets + NCERT HOTS rule.
 - `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
   (design pages beside it).
 - `docs/knowledge/retrieval.md` — notes retrieval/ranking.

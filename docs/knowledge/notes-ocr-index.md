@@ -1,0 +1,58 @@
+# New-notes OCR, tagged index, Concept Sheets
+
+The new-notes pack (124 chapters, 7,083 pages: Chemistry 41,
+Maths 41, Physics 42) is read by **Tesseract only** — no AI OCR,
+no Baidu (it misread nitrites as nitrates). Work lives outside the
+repo in `~/workspace/jeerag-notes-intake/`; the living counts are
+`fullrun/progress.json` + `fullrun/LEDGER.md` and the driver log
+`program-ocr/bulk-parallel.log` — never quote counts from memory,
+read those files and check their timestamps.
+
+## Pipeline (where to change what)
+
+- `program-ocr/pipeline.py` — per-page structure: `#` headings,
+  `[BOX]…[/BOX]` units, `[Figure: …]` markers, `[Q pdf p.N]…[/Q]`
+  inbuilt questions, `[?uncertain: …]` flags. Figures are **cut
+  from the page picture, never redrawn**.
+- `program-ocr/run_chapter.py SLUG raw` — one chapter, resumable
+  (skips pages whose prepared file exists). Writes
+  `fullrun/<slug>/prepared/<slug>/pNNN.txt`, `machine/` raw text +
+  page meta, `diagrams/<slug>/` figure crops, `figures_index.json`,
+  `structure.json` (headings tree, boxes, questions, figures — each
+  tagged with page and subject), and the printed-page offset in
+  `program-ocr/offsets/<slug>.txt`.
+- `program-ocr/bulk_parallel.py 3` — the resumable driver: queue is
+  chapters whose prepared files are fewer than their pages (Maths
+  first, then Physics), 3 chapter workers, then per-chapter verify
+  (prepared count, structure, figures, offset → `check-auto.json`)
+  and serial finalize into `progress.json`/`LEDGER.md`. Restarting
+  it after any stop is safe; finished pages are skipped.
+- Tesseract binary: apt installs do not survive VM replacement and
+  `apt-get update` can hang behind the proxy, so a self-contained
+  Tesseract 5.3.4 lives in `~/workspace/tools/tesseract/bin/`
+  (wrapper sets library + tessdata paths). Put that folder first on
+  `PATH` before running any driver; "tesseract is not installed"
+  chapter failures mean exactly this PATH step was missed.
+
+## Tagged index database
+
+`program-ocr/build_index.py` builds `fullrun/notes-index.db`
+(SQLite + FTS5, the same shape as the Ambarish-notes index):
+`chapters`, `pages`, `units` (heading | box | question | figure)
+and `pages_fts`. **Every page and unit is tagged** with subject,
+chapter, chapter number, PDF page, printed page (PDF page +
+offset when the offset is known, else null — never guessed), and
+topic (nearest heading at or before the page). Only chapters with
+prepared files are indexed; rerun the builder after each OCR round
+and read `fullrun/notes-index.json` for the indexed counts.
+
+## Concept Sheets from the new notes
+
+Sheets are built per chapter only after that chapter is OCR-complete
+and verified — quality first, no hurry (Suyash, 2026-12-11). Maths
+sheets are born deep from this pack; the depth rule for every sheet
+stands (mechanisms, contrasts, conditions, 2–4 Remember traps per
+topic, honest PYQ links, named gaps). **NCERT rule (Suyash,
+2026-12-11): there are no separate NCERT concept notes — NCERT
+extra points live only as an "NCERT HOTS" section inside the
+existing Concept Sheets.**
