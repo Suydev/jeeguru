@@ -33,8 +33,9 @@ Maximum work in the student's browser, minimum on Vercel (free tiers):
   (Suyash, 2026-12-11: no separate data branch, no GitHub Pages).
   `master` = app + notes PDFs (`notes/`, `papers/`) + bank
   (`pyq-bank/`) + the published browser payload in `browser-data/`
-  (figures `img/`, diagrams `dia/`, `png/`, index pieces `idx/`,
-  `bank/`, `text/`, `sheets/`). Cloudflare sync sparse-checks-out
+  (figures `browser-data/img/`, diagrams `browser-data/dia/`,
+  `browser-data/png/`, index pieces `browser-data/idx/`,
+  `browser-data/bank/`, `browser-data/text/`, `browser-data/sheets/`). Cloudflare sync sparse-checks-out
   `browser-data/` only, never the whole repo, and syncs both ways
   incrementally: new/changed/missing upload, deleted drop out,
   unchanged never re-upload. The old `data-site` branch is frozen
