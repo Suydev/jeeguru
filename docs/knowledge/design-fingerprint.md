@@ -529,7 +529,7 @@ Data must carry figure + notes file + page per idea; no figure = layer missing.
 
 ## Drill screen (screenshot 8)
 Top glass bar: ×, "Chapter · Topic" + "Question 1 of 159", timer, bookmark,
-report, counter pill `0/159`. Body max-w column: exam line semibold +
+report, counter pill 0/159. Body max-w column: exam line semibold +
 meta line (date · chapter · topic · difficulty · type · +4/−1);
 question card rounded-2xl panel p20+ serif prose; options A–D full-width
 rounded-xl panel rows, letter in raised circle, serif 15.5px; footer bar
