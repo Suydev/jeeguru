@@ -20,7 +20,7 @@ redesign only on Suyash's word. Improve = improve the same thing.
   Concept Notes + drill + lists, with the law block). This file extends
   it to the whole app; parent merges/pushes, links stay in AGENTS/CLAUDE.
 - Screenshots: today's live dummy-account set
-  `fingerprint-shots/` (landing, home, nav glass, More, chapter/topic
+  fingerprint-shots/ (landing, home, nav glass, More, chapter/topic
   lists, Chemistry + Physics sheets, 390×844@2, real Chrome) is the
   visual evidence. A fresh mobile-shot attempt 2026-12-12 16:39 IST
   produced **no file after ~90s** — not retried, nothing invented;
@@ -31,7 +31,7 @@ redesign only on Suyash's word. Improve = improve the same thing.
   (usability leads in a study app; signature moments sparing).
 
 ## 1. Global system — the one look every part shares
-Tokens `web/src/index.css:40-282,287-373` (Tailwind 4, spacing unit 4px,
+Tokens `web/src/index.css` lines 40-282, 287-373 (Tailwind 4, spacing unit 4px,
 `sm`=640, `lg`=1024):
 - Three themes, same geometry: **Dark** (default) canvas `--bg-0`
   `#1b2126`, panel `#202a32`, raised `#27333d`, overlay `#3b4751`, text
@@ -71,7 +71,7 @@ Tokens `web/src/index.css:40-282,287-373` (Tailwind 4, spacing unit 4px,
 - Material law: **content solid, glass only on navigation/floating
   chrome** (top bar, sidebar/drawer, composer, menus, pills, toasts).
   Real Liquid Glass (bilalgursen kit, vendored verbatim, never edited;
-  calibration in `components/liquid-glass-jeeguru/preset.ts`): neutral
+  calibration in `web/src/components/liquid-glass-jeeguru/preset.ts`): neutral
   tint (colour from content behind, never surface colour), dark
   shape-following edge outline `#000` α0.22 1px + brighter specular
   rim 1.35, saturation 1.3, diffusion ~10px; pill/bar/menu shadow
@@ -86,7 +86,7 @@ Tokens `web/src/index.css:40-282,287-373` (Tailwind 4, spacing unit 4px,
   `--ease-sheet` (.32,.72,0,1) full-travel slides; entrances
   fade+8px rise 150ms only where meaningful; press scale .96–.98;
   chevron rotate 120ms. Animation levels (Settings): Best look /
-  Balanced / Smoother / Off + Auto (`lib/animPerf.ts`,
+  Balanced / Smoother / Off + Auto (`web/src/lib/animPerf.ts`,
   `data-anim-tier`): Smoother drops refraction + calms Motion/kit,
   Off stills everything, glass solid. OS Reduce Motion + in-app
   Reduce motion cap at Smoother; Off only by student's pick.
@@ -96,7 +96,7 @@ Tokens `web/src/index.css:40-282,287-373` (Tailwind 4, spacing unit 4px,
   focus-visible ring 2px highlight (ring/50 3px on Base UI primitives);
   aria-labels name the action; disabled opacity .5–.6 (send button
   disabled = overlay bg, opacity 100). Known gap, fix don't copy:
-  `ui/button.tsx` default h-8/sm h-7 sizes are under 44 — surfaces
+  `web/src/components/ui/button.tsx` default h-8/sm h-7 sizes are under 44 — surfaces
   override with min-h-11; new work must too.
 - Layout columns: reading/chat/composer max-w 860px; page surfaces
   (Studio/Tools/sheets) max-w 880px px4/6 pt6 pb16; landing/auth
@@ -162,7 +162,7 @@ Tokens `web/src/index.css:40-282,287-373` (Tailwind 4, spacing unit 4px,
   question text-question semibold clamp 3 lines + "Show full
   question" meta highlight toggle (only when really clamped),
   edit/copy icon actions, border-b divider.
-- Answer: serif body 16/1.66 (`.md`), headings serif (h3 question
+- Answer: serif body 16/1.66 (.md class), headings serif (h3 question
   size mt6, h4 body mt5), KaTeX as §1, streaming caret block
   0.55em×1.05em highlight animate-pulse. Recap sticky bar h10 glass
   when question scrolls away. Version pager Previous/Next meta.
@@ -415,10 +415,10 @@ redesign only on Suyash's word. Evidence: his 8 screenshots 2026-12-12
 and 14:35 IST (drill). Measured from master code, not screenshots alone:
 `web/src/index.css`, `web/src/components/shell/ConceptSheetDialog.tsx`,
 `web/src/components/concepts/ConceptsPage.tsx`,
-`ConceptMemoryToggle.tsx`, `SheetTeacherPlay.tsx`, `lib/sheetText.ts`,
+`ConceptMemoryToggle.tsx`, `SheetTeacherPlay.tsx`, `web/src/lib/sheetText.ts`,
 `DiagramFigure.tsx`. Tailwind 4, spacing unit 4px, `sm`=640px.
 
-## Tokens (`web/src/index.css:40-225,493-532`)
+## Tokens (`web/src/index.css` lines 40-225, 493-532)
 Dark default / light `.light` / premium `.scenery`:
 - canvas `--bg-0` `#1b2126` / `#f6f1e8`; panel `--bg-1` `#202a32` / `#fdfbf6`;
   raised `--bg-2` `#27333d` / `#efe8da`; overlay `--bg-3` `#3b4751` / `#e7ddcb`
@@ -447,7 +447,7 @@ Dark default / light `.light` / premium `.scenery`:
   "6. Linked PYQs"); core prose serif 17px/1.625 foreground/95;
   patterns/remember/recall/PYQ serif 15.5px/1.375; chips 11px/600 uppercase.
 
-## Highlight — the signature (`lib/sheetText.ts`, `.cs-mark`)
+## Highlight — the signature (`web/src/lib/sheetText.ts`, `.cs-mark`)
 - Author's key phrases in core ideas only, from data `marks[]`, exact
   substring, non-overlapping, mark touching `$…$` grows over whole formula.
 - Style: gold `--cs-mark` background, radius 3px, padding 0 2px,
