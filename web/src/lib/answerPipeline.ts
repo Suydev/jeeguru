@@ -528,7 +528,7 @@ export function revisionContinueInfo(
   let remainingRaw = remainingMatch ? remainingMatch[1].trim() : ''
   if (remainingMatch && !remainingRaw) {
     // List on the following lines: "- Osmosis\n- Raoult law".
-    const after = text.slice(remainingMatch.index + remainingMatch[0].length)
+    const after = text.slice((remainingMatch.index ?? 0) + remainingMatch[0].length)
     remainingRaw = after
       .split('\n')
       .map((l) => l.trim())
