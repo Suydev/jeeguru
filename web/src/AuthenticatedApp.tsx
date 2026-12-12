@@ -37,6 +37,7 @@ import {
   type SearchToolRequest,
 } from '@/lib/browserSearch'
 import {
+  fetchDrillQueue,
   fetchPyqMeta,
   loadProviderConfig,
   streamChat,
@@ -441,6 +442,24 @@ function Shell() {
       else toast('Chapter drill is unavailable for this note.')
     } catch {
       toast('Chapter drill is unavailable right now.')
+    }
+  }
+  /** Concept Sheet -> Unique PYQs: chapter-wise only, never a
+   *  full-paper/full-length unique test (Suyash, 2026-12-12). */
+  const practiceUniqueChapter = async (bankChapter: string, bankSubject: string) => {
+    try {
+      const meta = await fetchPyqMeta()
+      const chapter = meta.chapterDetails.find(
+        (c) =>
+          c.name.toLowerCase() === bankChapter.toLowerCase() &&
+          (!bankSubject || c.subject.toLowerCase() === bankSubject.toLowerCase()),
+      )
+      if (!chapter) { toast('Unique PYQs are unavailable for this note.'); return }
+      const q = await fetchDrillQueue({ chapterId: chapter.id, subject: [chapter.subject], uniqueOnly: true })
+      if (!q.qids.length) { toast('No Unique PYQs for this chapter yet.'); return }
+      openAttempt(q.qids, 0, `${chapter.name} · Unique PYQs`, { uniqueSet: true })
+    } catch {
+      toast('Unique PYQs are unavailable right now.')
     }
   }
   /** From a drill's missed-concept card: leave the drill (the onWalk
@@ -1972,6 +1991,9 @@ function Shell() {
                 onOpenPage={(file, page) => openPageFor(-1, file, page)}
                 onPracticeChapter={(bankChapter, bankSubject) =>
                   void practiceChapter(bankChapter, bankSubject)
+                }
+                onPracticeUniqueChapter={(bankChapter, bankSubject) =>
+                  void practiceUniqueChapter(bankChapter, bankSubject)
                 }
                 onAttemptPyq={openAttempt}
               />

@@ -417,6 +417,15 @@ export default function PyqBrowse({
     return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]))
   }, [meta, subject])
 
+  // Unique PYQs are chapter-wise only (Suyash, 2026-12-12): no
+  // full-paper / full-length unique test. Turning Unique on while a
+  // year, paper or non-chapter set is open returns to the chapter list.
+  useEffect(() => {
+    if (!uniqueOnly) return
+    if (view.kind === 'year' || view.kind === 'paper') setView({ kind: 'home' })
+    if (view.kind === 'set' && !view.chapter) setView({ kind: 'home' })
+  }, [uniqueOnly, view])
+
   const back = () =>
     setView(view.kind === 'paper' ? { kind: 'year', year: view.paper.year } : { kind: 'home' })
 
@@ -542,7 +551,16 @@ export default function PyqBrowse({
 
       {view.kind === 'home' && (
         <>
-          {matchLine()}
+          {uniqueOnly ? (
+            <p className="rounded-xl border border-border bg-panel p-3 text-ui text-ink-2" data-unique-chapter-only>
+              Unique PYQs are chapter-wise only — every idea once, no
+              repeats. Pick a chapter below, or open its Concept Sheet
+              and tap Unique PYQs there.
+            </p>
+          ) : (
+            matchLine()
+          )}
+          {!uniqueOnly && (
           <section aria-label="Browse by year" className="space-y-2">
             <h3 className="text-ui font-semibold">By year</h3>
             <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-panel">
@@ -565,6 +583,7 @@ export default function PyqBrowse({
               {yearRows.length === 0 && <li className="p-3 text-ui text-ink-3">Loading years…</li>}
             </ul>
           </section>
+          )}
 
           <section aria-label="Browse by chapter" className="space-y-3">
             <h3 className="text-ui font-semibold">By chapter</h3>

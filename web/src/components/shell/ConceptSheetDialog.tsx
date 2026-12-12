@@ -1051,6 +1051,8 @@ export interface ConceptSheetDialogProps {
   onOpenPage?: (file: string, page: number) => void
   /** Start the chapter drill for a note's bank chapter. */
   onPracticeChapter?: (bankChapter: string, bankSubject: string) => void
+  /** Start this sheet chapter's Unique PYQs (chapter-wise only). */
+  onPracticeUniqueChapter?: (bankChapter: string, bankSubject: string) => void
   /** Practise a topic sheet's linked PYQs: the topic's question queue,
    * opened at the tapped question (the drill's attempt session). */
   onAttemptPyq?: (qids: string[], startIndex: number, title?: string) => void
@@ -1078,6 +1080,7 @@ export function ConceptSheetDialog({
   onChapterRequestConsumed,
   onOpenPage,
   onPracticeChapter,
+  onPracticeUniqueChapter,
   onAttemptPyq,
 }: ConceptSheetDialogProps) {
   const [index, setIndex] = useState<ConceptSheetIndexRow[] | null>(null)
@@ -1599,6 +1602,18 @@ export function ConceptSheetDialog({
                   className="min-h-11 w-full rounded-lg bg-highlight px-4 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover sm:w-auto"
                 >
                   Practice {currentRow.bankChapter}
+                </button>
+              )}
+              {currentRow?.bankChapter && onPracticeUniqueChapter && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onPracticeUniqueChapter(currentRow.bankChapter!, currentRow.bankSubject ?? '')
+                  }
+                  className="min-h-11 w-full rounded-lg border border-highlight px-4 text-ui font-medium text-highlight transition-colors duration-state hover:bg-highlight/10 sm:w-auto"
+                  data-unique-pyqs-button
+                >
+                  Unique PYQs · {currentRow.bankChapter}
                 </button>
               )}
               <button
