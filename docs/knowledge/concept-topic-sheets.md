@@ -76,3 +76,18 @@ derivation diagram without a published path renders nothing instead
 of a broken image (same as Maths core figures today). PYQ-demand
 evidence for every derivation lives in the overlay reports, not in
 student data.
+
+Chemistry Main-improve (2026-12-12): improve means improve the SAME
+sheets. Every Chemistry JEE Main 2019-2026 PYQ in the bank (4,650
+checked across six chapter groups) was read against its chapter's
+topic sheets; proven gaps only were added in place in
+`jeeguru/concept_topics.json` (+184 core, +129 patterns, +100
+remember; nothing old deleted or rewritten, topics and related PYQs
+per topic unchanged, derivations section preserved, gold marks are
+exact pieces of the added text, no-loss checked item by item).
+Solvable from the sheets rose from 4,261 to 4,631; the rest are 3
+Coordination questions whose theory is missing from notes + PYQ
+solutions and 16 image-only questions with no solution text — both
+listed as book-needed, nothing invented. Books stay reference only
+when theory is lacking in notes/PYQs, traced to book page, never
+copied as-is.
