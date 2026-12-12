@@ -4,6 +4,7 @@ import { LoadingData } from '@/components/shell/LoadingData'
 import { preloadBrowserData, type PreloadSizes } from '@/lib/browserData'
 import { startGuruRankNow } from '@/lib/gururank'
 import { recordAppError } from '@/lib/errorLog'
+import { plainDataError } from '@/lib/dataFetchCore'
 
 /**
  * First-load gate: downloads the study-data map (catalogue + drill
@@ -24,6 +25,7 @@ export function FirstLoadData() {
   const [bytes, setBytes] = useState({ done: 0, total: 0 })
   const [sizes, setSizes] = useState<PreloadSizes | null>(null)
   const [attempt, setAttempt] = useState(0)
+  const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined)
   const started = useRef(false)
 
   useEffect(() => {
@@ -47,12 +49,13 @@ export function FirstLoadData() {
         // Name the failing step in the error log — this catch used to
         // swallow it, so a FAILED overlay left no trace of which piece
         // or check broke (2026-12-10 fresh-login defect).
-        recordAppError(
-          'App',
-          'api',
-          `Loading data failed: ${err instanceof Error ? err.message : String(err)}`,
-        )
-        if (live) setPhase('error')
+        // Plain words only, even in the error log the student can
+        // open: no internal step names, no browser jargon.
+        recordAppError('App', 'api', plainDataError(err))
+        if (live) {
+          setErrorMessage(plainDataError(err))
+          setPhase('error')
+        }
       })
     return () => {
       live = false
@@ -90,6 +93,7 @@ export function FirstLoadData() {
             : undefined
         }
         progress={bytes.total > 0 ? bytes.done / bytes.total : 0}
+        errorMessage={errorMessage}
         onRetry={() => {
           setPhase('loading')
           setAttempt((a) => a + 1)

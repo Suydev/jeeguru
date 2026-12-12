@@ -196,6 +196,7 @@ jobs:
       - name: Run rendering tests
         run: |
           node tests/bank_normalise_test.ts
+          node tests/data_fetch_core_test.ts
           node tests/question_render_test.ts
           node tests/sheet_render_test.ts
 

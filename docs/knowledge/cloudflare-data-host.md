@@ -228,3 +228,27 @@ mid-answer/walk/drill/draft and never prompts. A failed sync is
 silent, keeps the old known generation, and retries next tick.
 Pure decision rule: `web/src/lib/dataWatcherCore.ts`, tested by
 `web/tests/data_watcher_test.ts`.
+
+## Slow-connection map retries (live defect 2026-12-12)
+
+The study map (`idx/manifest.json`, then `idx/catalog.json`) is
+fetched network-first from the single Cloudflare host — fallback is
+the same house, so there is no second host to fail over to. It used
+to get ONE 8-second try, and every manual Try again repeated the
+same 8 seconds, so a slow phone connection failed again and again
+("signal timed out" x4) while the host itself was healthy. Now
+`web/src/lib/browserData.ts` retries the map by itself with longer
+waits (8s, then 20s, then 35s, short pauses between; rules in the
+pure `web/src/lib/dataFetchCore.ts`, tested by
+`web/tests/data_fetch_core_test.ts` in CI). Only timeouts, dropped
+connections and host 5xx retry — a missing piece (4xx) still fails
+fast into the server fallback, and ordinary pieces keep the single
+8s try. If a saved map copy is already on the device, one normal
+try is made and then the saved copy is used, never a long retry
+chain; the saved manifest/catalogue/bank-meta are pinned in Cache
+Storage beside the GuruRank model so chapter pieces cannot evict
+them. The background watcher's fresh-manifest check escalates
+8s → 20s and otherwise stays silent until its next tick. Student
+words stay plain ("Your study material could not download — your
+internet looks slow… tap Try again"); internal step names and
+browser jargon never reach the student, including the error log.

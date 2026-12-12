@@ -15,6 +15,13 @@
 import { DATA_BASE, dataUrl, dataUrls } from './dataHost'
 import { deviceLooksAble } from './gururankCore'
 import { dataGenerationChanged } from './dataWatcherCore'
+import {
+  MAP_ATTEMPT_TIMEOUTS_MS,
+  WATCHER_ATTEMPT_TIMEOUTS_MS,
+  isPinnedCacheUrl,
+  isRetryableDataError,
+  retryBackoffMs,
+} from './dataFetchCore'
 
 export { dataGenerationChanged }
 
@@ -115,7 +122,10 @@ async function cachePut(url: string, res: Response): Promise<void> {
     // GuruRank pieces (model + engine, ~20 MB, downloaded once in idle
     // time) are pinned: evicting them for chapter pieces would silently
     // re-download them later. Only 3 pieces, bounded.
-    const evictable = keys.filter((k) => !k.url.includes('/gururank/'))
+    // The map (manifest/catalogue/bank-meta) is pinned with the model:
+    // evicting it turns the next slow start into a hard failure
+    // instead of "use the saved copy" (2026-12-12 timeout defect).
+    const evictable = keys.filter((k) => !isPinnedCacheUrl(k.url))
     for (let i = 0; i < evictable.length - MAX_CACHED_PIECES; i++) {
       await cache.delete(evictable[i])
     }
@@ -126,7 +136,13 @@ async function cachePut(url: string, res: Response): Promise<void> {
 
 async function fetchData(
   path: string,
-  opts: { networkFirst?: boolean; noStore?: boolean; signal?: AbortSignal } = {},
+  opts: {
+    networkFirst?: boolean
+    noStore?: boolean
+    signal?: AbortSignal
+    timeoutMs?: number
+    awaitCache?: boolean
+  } = {},
 ): Promise<Response> {
   const url = dataUrl(path)
   if (!opts.networkFirst) {
@@ -146,7 +162,7 @@ async function fetchData(
         // A hanging primary host must not hang search forever
         // (preview fail: GuruRank/search stuck loading): each host
         // gets 8s, then the fallback host answers.
-        const timeout = AbortSignal.timeout(8000)
+        const timeout = AbortSignal.timeout(opts.timeoutMs ?? 8000)
         const signal = opts.signal
           ? AbortSignal.any([opts.signal, timeout])
           : timeout
@@ -154,8 +170,17 @@ async function fetchData(
           signal,
           ...(opts.noStore ? { cache: 'no-store' as const } : {}),
         })
-        if (!res.ok) throw new Error(`browser data ${res.status}: ${path}`)
-        void cachePut(url, res.clone())
+        if (!res.ok) {
+          const err = new Error(`browser data ${res.status}: ${path}`) as Error & {
+            status?: number
+          }
+          err.status = res.status
+          throw err
+        }
+        // Map files wait for the saved copy to land: a tab closed
+        // right after load must still reopen on the saved map.
+        if (opts.awaitCache) await cachePut(url, res.clone())
+        else void cachePut(url, res.clone())
         return res
       } catch (err) {
         lastError = err
@@ -176,10 +201,47 @@ async function fetchData(
 
 async function fetchJson<T>(
   path: string,
-  opts: { networkFirst?: boolean; noStore?: boolean; signal?: AbortSignal } = {},
+  opts: {
+    networkFirst?: boolean
+    noStore?: boolean
+    signal?: AbortSignal
+    attemptTimeoutsMs?: number[]
+  } = {},
 ): Promise<T> {
-  const res = await fetchData(path, opts)
-  return (await res.json()) as T
+  // The retry wraps fetch AND body parse: the attempt timer keeps
+  // running while the body downloads, so a slow body is exactly the
+  // failure a longer second wait cures (2026-12-12: one 8s try,
+  // repeated by hand x4, on a healthy host).
+  let timeouts = opts.attemptTimeoutsMs ?? [8000]
+  if (opts.networkFirst && timeouts.length > 1) {
+    // A saved copy already on device wins over a long retry chain:
+    // one normal try, then fetchData serves the saved copy.
+    for (const candidate of dataUrls(path)) {
+      if (await cacheGet(candidate)) {
+        timeouts = [timeouts[0]]
+        break
+      }
+    }
+  }
+  let lastError: unknown = null
+  for (let attempt = 0; attempt < timeouts.length; attempt++) {
+    if (attempt > 0) {
+      await new Promise((r) => setTimeout(r, retryBackoffMs(attempt)))
+      if (opts.signal?.aborted) throw lastError
+    }
+    try {
+      const res = await fetchData(path, {
+        ...opts,
+        timeoutMs: timeouts[attempt],
+        awaitCache: timeouts.length > 1 || (opts.attemptTimeoutsMs?.length ?? 0) > 1,
+      })
+      return (await res.json()) as T
+    } catch (err) {
+      lastError = err
+      if (opts.signal?.aborted || !isRetryableDataError(err)) throw err
+    }
+  }
+  throw lastError ?? new Error(`browser data: ${path}`)
 }
 
 async function fetchGzJson<T>(path: string, signal?: AbortSignal): Promise<T> {
@@ -222,6 +284,7 @@ export function loadManifest(signal?: AbortSignal): Promise<Manifest> {
   manifestPromise ??= fetchJson<Manifest>('idx/manifest.json', {
     networkFirst: true,
     signal,
+    attemptTimeoutsMs: MAP_ATTEMPT_TIMEOUTS_MS,
   })
     .then((manifest) => {
       // First load of this page life adopts its generation: the
@@ -244,6 +307,7 @@ export async function fetchFreshManifest(): Promise<Manifest> {
   return fetchJson<Manifest>('idx/manifest.json', {
     networkFirst: true,
     noStore: true,
+    attemptTimeoutsMs: WATCHER_ATTEMPT_TIMEOUTS_MS,
   })
 }
 
@@ -286,7 +350,11 @@ export function loadCatalog(signal?: AbortSignal) {
     bankMeta: Record<string, unknown>
     topics?: TopicPieceRow[]
     stats?: Record<string, unknown>
-  }>('idx/catalog.json', { networkFirst: true, signal }).catch((err) => {
+  }>('idx/catalog.json', {
+    networkFirst: true,
+    signal,
+    attemptTimeoutsMs: MAP_ATTEMPT_TIMEOUTS_MS,
+  }).catch((err) => {
     catalogPromise = null
     throw err
   })
