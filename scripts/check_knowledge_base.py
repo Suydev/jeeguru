@@ -50,7 +50,8 @@ def looks_like_path(tok):
         return False
     # Site routes (/privacy, /api/...) and npm package names
     # (@sqlite.org/sqlite-wasm) are not repo paths.
-    if tok.startswith(("/", "@")):
+    # Home-folder paths (~/workspace/...) live outside the repo.
+    if tok.startswith(("/", "@", "~")):
         return False
     if "/" in tok:
         return True
