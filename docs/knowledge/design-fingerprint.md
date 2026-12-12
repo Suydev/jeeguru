@@ -1,5 +1,9 @@
 # Design Fingerprint — JEE Guru (Suyash, 2026-12-12 15:26–15:33 IST)
 
+## DESIGN FINGERPRINT LAW (Suyash, 2026-12-12 15:26 + 15:33 IST)
+
+Never forget quality things built before. Whenever Suyash asks for anything to be built in the app: (1) see the fingerprint of that thing first — deeply analyse the current part, every detail (e.g. Concept Notes highlights and every detail); the fingerprint lives in `docs/knowledge/design-fingerprint.md`, read it before rebuilding any part; (2) plan it properly with Grill-Me, tight to tight, no skipping, no loose version (Karpathy guidelines also tight to tight); (3) then build, keeping the design fingerprint — the exact look, feel and details that make it itself. Forever.
+
 ## Opening law — never forget quality built before
 Anything built in the app: **fingerprint first, plan properly, then build.**
 Deeply analyse the current part (code + screenshots as student sees it),
