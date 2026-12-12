@@ -6,16 +6,24 @@ topic. Never one chapter one sheet; never reduce quality/structure
 silently. Before altering any feature, see it fully and preserve good
 parts.
 
-Data: Chemistry topic splits live in `jeeguru/concept_topics.json`;
-consolidated Physics/Maths chapter sheets
-(`jeeguru/physics_concept_sheets.json`,
-`jeeguru/maths_concept_sheets.json`) split into topic sheets in
-`jeeguru/concept_topics_new.json` — every core/formula/pattern/
-remember/bonus item lands in exactly one topic (no-loss checked).
-`jeeguru/concept_sheet.py` serves chapter topics + topic payloads with
-related PYQs resolved to the chapter's real bank topic tags;
+Data: Chemistry topic splits live in `jeeguru/concept_topics.json`
+(untouched reference standard). Physics/Maths deep topic sheets live
+in `jeeguru/concept_topics_new.json` (deep rebuild 2026-12-12:
+Physics = best-notes plus Ambarish Sir's notes whole plus chapter
+PYQs; Maths concepts weighted from the PYQ side with notes support;
+chapter title + topics per chapter). Each topic carries exact
+authored `pyqIds`/`pyqs` rows — every PYQ in exactly one topic of its
+subject, zero overlap, no word-overlap guessing at serve time
+(`jeeguru/concept_sheet.py` serves the authored rows; older data
+without them falls back to the bank-topic join). Zero-PYQ topics
+(Coulomb dipole, Travelling superposition/Doppler) are teaching/
+revision topics kept on purpose, shown with an honest empty PYQ
+section. Mathematical Tools vector PYQs stay unlinked/hidden (bank
+vector questions are Mathematics) until Suyash says link them.
+Library counts/title for Physics/Maths come from the deep topics.
 `jeeguru/browser_export.py` publishes topic sheets beside the chapter
-sheet so the student browser gets them from Cloudflare.
+sheet so the student browser gets them from Cloudflare; the index
+workflow also triggers on the sheet data files themselves.
 
 STRICT FEATURE RULE (Suyash, 2026-12-12, confirmed): add or revise
 any feature — see the current feature fully first and build on it,

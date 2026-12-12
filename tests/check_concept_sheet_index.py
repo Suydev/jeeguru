@@ -68,6 +68,7 @@ def main() -> int:
         notes = json.loads((ROOT / "jeeguru" / "concept_notes.json").read_text(encoding="utf-8"))
         maths = json.loads((ROOT / "jeeguru" / "maths_concept_sheets.json").read_text(encoding="utf-8"))
         physics = json.loads((ROOT / "jeeguru" / "physics_concept_sheets.json").read_text(encoding="utf-8"))
+        deep = json.loads((ROOT / "jeeguru" / "concept_topics_new.json").read_text(encoding="utf-8"))
         # Library = Chemistry notes rows + Maths sheets + 42 Physics
         # whole-notes sheets; the older 73 split Physics notes sheets
         # stay in concept_notes.json for topic fallback, unlisted.
@@ -101,11 +102,17 @@ def main() -> int:
                 fail(f"authored note not covered in index: {row['file']}")
             if row["subject"] != note.get("subject"):
                 fail(f"subject for {row['file']} is {row['subject']}, note says {note.get('subject')}")
-            if row["title"] != note.get("title"):
+            # Physics/Maths library title+counts come from the deep
+            # topic sheets (2026-12-12), not the chapter sheet.
+            deep_entry = deep.get(f"{row['subject']}:{row['chapter']}") or {}
+            want_title = deep_entry.get("title") or note.get("title")
+            if row["title"] != want_title:
                 fail(f"title mismatch for {row['file']}")
             for key, field in (("core", "core"), ("formulas", "formulas"),
                                ("patterns", "patterns"), ("remember", "remember")):
-                if row["counts"][key] != len(note.get(field, [])):
+                want = (sum(len(t.get(field, [])) for t in deep_entry.get("topics", []))
+                        if deep_entry.get("topics") else len(note.get(field, [])))
+                if row["counts"][key] != want:
                     fail(f"count {key} mismatch for {row['file']}")
             if row["chapter"].lower() not in row["searchText"]:
                 fail(f"searchText does not carry the chapter name for {row['file']}")

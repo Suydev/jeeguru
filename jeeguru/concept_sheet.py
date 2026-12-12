@@ -148,11 +148,17 @@ def _load_physics() -> dict[str, dict[str, Any]]:
 
 
 def _load_new_topics() -> dict[str, dict[str, Any]]:
-    """Topic splits for the consolidated Physics/Maths chapter sheets
+    """Deep topic sheets for the consolidated Physics/Maths chapters
     (``concept_topics_new.json``, Suyash 2026-12-12: topic-wise sheets
     inside the chapter like the old structure, never one chapter one
-    sheet). Every core/formula/pattern/remember/bonus item of the
-    chapter sheet lands in exactly one topic — no content loss."""
+    sheet; deep rebuild — Physics from best-notes plus Ambarish Sir's
+    notes whole plus chapter PYQs, Maths concepts weighted from the
+    PYQ side with notes support, Chemistry untouched as reference).
+    Each topic carries its exact authored ``pyqIds``/``pyqs`` rows
+    (every PYQ in exactly one topic of its subject, zero overlap);
+    zero-PYQ topics are teaching/revision topics kept on purpose.
+    Mathematical Tools vector PYQs stay unlinked/hidden (bank vector
+    questions are Mathematics) until Suyash says link them."""
     global _NEW_TOPICS
     if _NEW_TOPICS is None:
         path = Path(__file__).with_name("concept_topics_new.json")
@@ -192,6 +198,18 @@ def _resolve_bank_topic(bank_subject: str, bank_chapter: str, name: str) -> str:
     return best if best_score else ""
 
 
+def _authored_pyqs(entry: dict[str, Any]) -> list[dict[str, Any]] | None:
+    """The topic's exact authored PYQ rows, or None when the topic
+    carries no authored list (older data falls back to the bank-topic
+    join). An authored empty list is real: a teaching-only topic."""
+    rows = entry.get("pyqs")
+    if not isinstance(rows, list):
+        return None
+    return [{"qid": str(r["qid"]), "exam": r.get("exam"),
+             "year": r.get("year"), "type": r.get("type")}
+            for r in rows if isinstance(r, dict) and r.get("qid")]
+
+
 def _new_topic_summaries(subject: str, chapter: str, bank_chapter: str,
                          bank_subject: str) -> list[dict[str, Any]]:
     data = _load_new_topics().get(f"{subject}:{chapter}") or {}
@@ -199,11 +217,16 @@ def _new_topic_summaries(subject: str, chapter: str, bank_chapter: str,
     for entry in data.get("topics", []):
         if not isinstance(entry, dict) or not entry.get("name"):
             continue
-        bank_topic = _resolve_bank_topic(bank_subject, bank_chapter, entry["name"])
-        link = {"bankChapter": bank_chapter, "bankSubject": bank_subject}
+        authored = _authored_pyqs(entry)
+        if authored is not None:
+            pyq_count = len(authored)
+        else:
+            bank_topic = _resolve_bank_topic(bank_subject, bank_chapter, entry["name"])
+            link = {"bankChapter": bank_chapter, "bankSubject": bank_subject}
+            pyq_count = _topic_pyq_count(link, {"bankTopic": bank_topic}) if bank_topic else 0
         out.append({"name": entry["name"], "title": entry.get("title", ""),
                     "counts": _entry_counts(entry),
-                    "pyqCount": _topic_pyq_count(link, {"bankTopic": bank_topic}) if bank_topic else 0})
+                    "pyqCount": pyq_count})
     return out
 
 
@@ -346,16 +369,22 @@ def index() -> list[dict[str, Any]]:
             _load_maths().items(),
             key=lambda kv: -int((kv[1].get("pyqEvidence") or {})
                                 .get("asked2020_2026") or 0))):
+        summaries = _new_topic_summaries("Mathematics", chapter, chapter, "mathematics")
         counts = _entry_counts(note)
-        hay = [chapter, str(note.get("title", "")), str(note.get("topic", ""))]
+        title = str(note.get("title", ""))
+        if summaries:
+            counts = {key: sum(t["counts"][key] for t in summaries) for key in counts}
+            title = str((_load_new_topics().get(f"Mathematics:{chapter}") or {}).get("title") or title)
+        hay = [chapter, title, str(note.get("topic", ""))]
         hay += [str(f.get("label", "")) for f in note.get("formulas", [])]
         hay += [str(p.get("pattern", "")) for p in note.get("patterns", [])]
+        hay += [t["name"] for t in summaries] + [t["title"] for t in summaries]
         rows.append({
             "file": f"maths:{chapter}",
             "chapterNo": 1000 + i,
             "chapter": chapter,
             "topic": note.get("topic", ""),
-            "title": note.get("title", ""),
+            "title": title,
             "subject": "Mathematics",
             "thin": False,
             "covered": True,
@@ -364,24 +393,30 @@ def index() -> list[dict[str, Any]]:
             "topIdeas": [],
             "bankChapter": chapter,
             "bankSubject": "mathematics",
-            "topicCount": len(_new_topic_summaries("Mathematics", chapter, chapter, "mathematics")),
-            "topics": _new_topic_summaries("Mathematics", chapter, chapter, "mathematics"),
+            "topicCount": len(summaries),
+            "topics": summaries,
             "searchText": " ".join(hay).lower(),
         })
     for i, (chapter, note) in enumerate(sorted(
             physics.items(),
             key=lambda kv: -int((kv[1].get("pyqEvidence") or {})
                                 .get("asked2019_2026") or 0))):
+        summaries = _new_topic_summaries("Physics", chapter, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or ""))
         counts = _entry_counts(note)
-        hay = [chapter, str(note.get("title", "")), str(note.get("topic", ""))]
+        title = str(note.get("title", ""))
+        if summaries:
+            counts = {key: sum(t["counts"][key] for t in summaries) for key in counts}
+            title = str((_load_new_topics().get(f"Physics:{chapter}") or {}).get("title") or title)
+        hay = [chapter, title, str(note.get("topic", ""))]
         hay += [str(f.get("label", "")) for f in note.get("formulas", [])]
         hay += [str(p.get("pattern", "")) for p in note.get("patterns", [])]
+        hay += [t["name"] for t in summaries] + [t["title"] for t in summaries]
         rows.append({
             "file": f"physics:{chapter}",
             "chapterNo": 2000 + i,
             "chapter": chapter,
             "topic": note.get("topic", ""),
-            "title": note.get("title", ""),
+            "title": title,
             "subject": "Physics",
             "thin": False,
             "covered": True,
@@ -390,8 +425,8 @@ def index() -> list[dict[str, Any]]:
             "topIdeas": [],
             "bankChapter": note.get("bankChapter"),
             "bankSubject": note.get("bankSubject"),
-            "topicCount": len(_new_topic_summaries("Physics", chapter, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or ""))),
-            "topics": _new_topic_summaries("Physics", chapter, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or "")),
+            "topicCount": len(summaries),
+            "topics": summaries,
             "searchText": " ".join(hay).lower(),
         })
     rows.sort(key=lambda r: r["chapterNo"])
@@ -549,6 +584,15 @@ def _new_topic_payload(note: dict[str, Any], subject: str, chapter: str,
         title=str(entry.get("title", "")), thin=False, gap="")
     payload["isTopicSheet"] = True
     payload["chapterFile"] = f"{prefix}:{chapter}"
+    authored = _authored_pyqs(entry)
+    if authored is not None:
+        # Exact authored links: no word-overlap guessing, no PYQ in
+        # two topics. Empty = teaching-only topic, shown honestly.
+        payload["bankTopic"] = entry.get("bankTopic") or None
+        payload["bankChapter"] = bank_chapter or None
+        payload["bankSubject"] = bank_subject or None
+        payload["pyqs"] = authored
+        return payload
     bank_topic = _resolve_bank_topic(bank_subject, bank_chapter, entry["name"])
     payload["bankTopic"] = bank_topic or None
     payload["bankChapter"] = bank_chapter or None
@@ -588,6 +632,9 @@ def build(chapter: str, topic: str | None = None) -> dict:
         summaries = _new_topic_summaries("Mathematics", maths_key, maths_key, "mathematics")
         if summaries:
             payload["topics"] = summaries
+            deep_title = (_load_new_topics().get(f"Mathematics:{maths_key}") or {}).get("title")
+            if deep_title:
+                payload["title"] = deep_title
         if topic:
             return _new_topic_payload(note, "Mathematics", maths_key, maths_key, "mathematics", topic)
         return payload
@@ -611,6 +658,9 @@ def build(chapter: str, topic: str | None = None) -> dict:
         summaries = _new_topic_summaries("Physics", physics_key, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or ""))
         if summaries:
             payload["topics"] = summaries
+            deep_title = (_load_new_topics().get(f"Physics:{physics_key}") or {}).get("title")
+            if deep_title:
+                payload["title"] = deep_title
         if topic:
             return _new_topic_payload(note, "Physics", physics_key, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or ""), topic)
         return payload
