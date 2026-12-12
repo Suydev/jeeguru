@@ -216,7 +216,7 @@ asserts the four shard origins stay in the CSP.
 An open tab watches for a new data generation itself
 (`web/src/lib/dataWatcher.ts`, started in `web/src/main.tsx`):
 every 5 minutes, on tab-visible and on reconnect it fetches
-`idx/manifest.json` fresh with `cache: no-store`, bypassing the
+the idx manifest fresh with `cache: no-store`, bypassing the
 page-life manifest promise in `web/src/lib/browserData.ts`. Same
 generation = nothing. New generation = `syncDataGeneration`
 downloads the changed map pieces into Cache Storage
