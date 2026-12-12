@@ -129,6 +129,13 @@ resolve to files under browser-data/img; image-only options are
 readable in the app, not missing. Chapter spillover that is provable
 from the stem gets a second home in `jeeguru/extra_chapters.json`
 (dual membership; home chapter unchanged), never a silent move.
+2026-12-12 official-key pass: 24 more truncated keys restored from
+official JEE Advanced PDFs only (2026 final solutions and 2017
+answers-in-paper, jeeadv.ac.in), matched by stem text with the old
+letter a subset; ambiguous combined-answer lines excluded, never
+guessed. The 2014 Graham's-law passage figure was cut from the
+official 2014 Paper 2 PDF page and added to both linked records.
+Remaining truncated keys still need official keys per year.
 Regression guard: `tests/test_bank_key_fixes.py`.
 
 ### `jeeguru/agent_teacher.py` + `jeeguru/tools.py` — teacher agent

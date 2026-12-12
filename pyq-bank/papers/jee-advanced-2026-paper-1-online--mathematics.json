@@ -19,7 +19,7 @@
   "topic": "Conditional Probability and Multiplication Theorem",
   "topicId": "conditional-probability-and-multiplication-theorem",
   "concept": "Conditional Probability and Multiplication Theorem",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "easy",
   "marks": 4.0,
   "negMarks": 1.0,
@@ -43,9 +43,10 @@
    }
   ],
   "correct": [
-   "A"
+   "A",
+   "C"
   ],
-  "answer": null,
+  "answer": "A, C",
   "answerSpec": null,
   "solution": "<p><img src=\"img/d4a10392fb0d456c018d.webp\"></p>\n<p>The first step is to define the given events clearly:</p>\n<p>$\\begin{array}{ll} E_1 \\rightarrow \\text{Ball from Box I} & F_1 \\rightarrow \\text{Red Ball} \\\\\\\\ E_2 \\rightarrow \\text{Ball from Box II} & F_2 \\rightarrow \\text{Green Ball} \\end{array}$</p>\n<p><b>Find total and individual probabilities.</b></p>\n<p>Total number of balls in both boxes = $15 + 20 = 35$.</p>\n<p>So, we have:</p>\n<p>$\\begin{array}{ll} P(E_1) = \\frac{15}{35}, & P(E_2) = \\frac{20}{35} \\\\\\\\ P(F_1) = \\frac{14}{35}, & P(F_2) = \\frac{21}{35} \\\\\\\\ P(E_1 \\cap F_1) = \\frac{6}{35}, & P(E_1 \\cap F_2) = \\frac{9}{35} \\\\\\\\ P(E_2 \\cap F_1) = \\frac{8}{35}, & P(E_2 \\cap F_2) = \\frac{12}{35} \\end{array}$</p>\n<p><b>Check the given options.</b></p>\n<p><b>Option (A):</b></p>\n<p>$P(E_1) \\cdot P(F_1) = \\frac{15}{35} \\times \\frac{14}{35} = \\frac{6}{35} = P(E_1 \\cap F_1)$</p>\n<p>This statement is true.</p>\n<p><b>Option (B):</b></p>\n<p>$P(E_2) \\cdot P(F_2) = \\frac{20}{35} \\times \\frac{21}{35} = \\frac{12}{35} = P(E_2 \\cap F_2)$</p>\n<p>This statement also appears correct numerically, but let’s recheck later with the next steps.</p>\n<p><b>Option (C):</b></p>\n<p>Find the conditional probabilities:</p>\n<p>$\\begin{array}{r} P(F_1 | E_1) = \\frac{\\frac{6}{35}}{\\frac{15}{35}} = \\frac{6}{15} = \\frac{2}{5}, \\\\\\\\ P(F_1 | E_2) = \\frac{\\frac{8}{35}}{\\frac{20}{35}} = \\frac{4}{20} = \\frac{2}{5} \\end{array}$</p>\n<p>Since both are equal, $P(F_1 | E_1) = P(F_1 | E_2)$, this statement is true.</p>\n<p><b>Option (D):</b></p>\n<p>$P(F_2 | E_2) = \\frac{\\frac{12}{35}}{\\frac{20}{35}} = \\frac{3}{5} > P(F_1 | E_1)$</p>\n<p>This means more green balls are likely from Box II than red balls from Box I.</p>\n<p><b>Conclusion</b></p>\n<p>The correct statements are <b>Options (A) and (C)</b>.</p>",
   "images": [],
@@ -277,7 +278,7 @@
   "topic": "Differentiability",
   "topicId": "differentiability",
   "concept": "Differentiability",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
   "marks": 4.0,
   "negMarks": 1.0,
@@ -301,9 +302,10 @@
    }
   ],
   "correct": [
-   "B"
+   "B",
+   "D"
   ],
-  "answer": null,
+  "answer": "B, D",
   "answerSpec": null,
   "solution": "<p><b>(A)</b></p>\n<p>Let</p>\n<p>$f(x)=\\begin{cases} \\dfrac{1}{x}\\sin\\left(\\dfrac{1}{x}\\right), & x\\neq 0\\\\\\\\ 0, & x=0 \\end{cases}$</p>\n<p>Now,</p>\n<p>$g(x)=x f(x)=\\begin{cases} \\sin\\left(\\dfrac{1}{x}\\right), & x\\neq 0\\\\\\\\ 0, & x=0 \\end{cases}$</p>\n<p>When $x \\neq 0$, the function $g(x)$ is $\\sin\\left(\\dfrac{1}{x}\\right)$, which keeps oscillating between $-1$ and $1$ as $x \\to 0$. So, $\\lim\\limits_{x \\to 0} g(x)$ does not exist. Therefore, $g(x)$ is <b>not continuous</b> at $x=0$.</p>\n<p><b>(B)</b></p>\n<p>Assume that $f(x)$ is continuous at $x=0$. This means $f(0^-) = f(0^+) = f(0)$.</p>\n<p>Now consider the derivative of $g(x)$ at $x=0$:</p>\n<p>$g'(0)=\\lim\\limits_{h\\to 0}\\dfrac{g(h)-g(0)}{h}$</p>\n<p>Since $g(0)=0$, this becomes</p>\n<p>$g'(0)=\\lim\\limits_{h\\to 0}\\dfrac{g(h)}{h}=\\lim\\limits_{h\\to 0}\\dfrac{h f(h)}{h}$</p>\n<p>$g'(0)=\\lim\\limits_{h\\to 0} f(h)=f(0)$</p>\n<p>This limit exists and is finite because $f(x)$ is continuous at $x=0$. Hence, $g(x)$ is <b>differentiable</b> at $x=0$.</p>\n<p><b>(C)</b></p>\n<p>From the above, if $g(x)$ is differentiable at $x=0$, then</p>\n<p>$g'(0)=\\lim\\limits_{h\\to 0} f(h)$</p>\n<p>This shows that the limit of $f(h)$ as $h \\to 0$ exists. However, we cannot say anything about the value of $f(0)$. So, even if $g(x)$ is differentiable at $x=0$, we cannot conclude that $f(x)$ is continuous at $x=0$.</p>\n<p><b>(D)</b></p>\n<p>This statement is correct and follows from the reasoning in option (C).</p>",
   "images": [],

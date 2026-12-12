@@ -58,7 +58,7 @@
   "topic": "Relation Between Roots and Coefficients",
   "topicId": "relation-between-roots-and-coefficients",
   "concept": "Relation Between Roots and Coefficients",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
   "marks": 4.0,
   "negMarks": 1.0,
@@ -82,9 +82,11 @@
    }
   ],
   "correct": [
-   "A"
+   "A",
+   "B",
+   "C"
   ],
-  "answer": null,
+  "answer": "A, B, C",
   "answerSpec": null,
   "solution": "<p>Let the roots of the quadratic equation be $ \\alpha $ and $ \\beta $.</p>\n<p>From the relation between coefficients and roots, we know that:</p>\n<p>$\\alpha + \\beta = \\frac{-b}{a} = k_1 \\quad \\Rightarrow \\quad b = -a k_1 \\, \\text{where} \\, k_1 \\in \\mathbb{Z}$</p>\n<p>Also,</p>\n<p>$\\alpha \\beta = \\frac{c}{a} = k_2 \\quad \\Rightarrow \\quad c = a k_2 \\, \\text{where} \\, k_2 \\in \\mathbb{Z}$</p>\n<p>Since $ a, b, c $ are in arithmetic progression, we have:</p>\n<p>$c - b = b - a$</p>\n<p>Substituting the values of $ b $ and $ c $ from above:</p>\n<p>$a k_2 + a k_1 = 2a k_1 + a \\Rightarrow k_2 = -2k_1 - 1$</p>\n<p>Now, the quadratic equation becomes:</p>\n<p>$x^2 - k_1 x + k_2 = 0$</p>\n<p>Substituting the value of $ k_2 $:</p>\n<p>$x^2 - k_1 x - 2k_1 - 1 = 0$</p>\n<p>Since $ \\alpha \\beta = k_2 $ is odd, both roots $ \\alpha $ and $ \\beta $ must be odd integers.</p>\n<p>Let us test some possible integer values. For example, if $ c = 15 $, the pairs of integer roots could be $ (-1, -15) $ or $ (-3, -5) $.</p>\n<p>If the roots are $ -1 $ and $ -15 $, then:\n\n<br>Sum of roots $ = -16 \\Rightarrow b = 16, \\; a = 17 $\n\n<br>The quadratic becomes $ 17x^2 + 16x + 15 = 0 $.</p>\n<p>This does not satisfy the condition because its roots are not the expected $ -1 $ and $ -15 $.</p>\n<p>Now, if the roots are $ -3 $ and $ -5 $, then:\n\n<br>Sum of roots $ = -8, \\; \\text{Product} = 15 $\n\n<br>Hence, the quadratic is $ x^2 + 8x + 15 = 0 $.</p>\n<p>This equation fits our condition with integer roots.</p>\n<p>For the equation $ x^2 - k_1 x - 2k_1 - 1 = 0 $, substitute $ x = 3 $:</p>\n<p>$9 - 3k_1 - 2k_1 - 1 = 0 \\Rightarrow 8 - 5k_1 = 0 \\Rightarrow k_1 = \\frac{5}{8}$</p>\n<p>Since $ k_1 $ must be an integer, this is not possible. Hence, 3 cannot be a root of the quadratic equation.</p>",
   "images": [],
@@ -168,7 +170,7 @@
   "topic": "Lines in Space",
   "topicId": "lines-in-space",
   "concept": "Lines in Space",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
   "marks": 4.0,
   "negMarks": 1.0,
@@ -192,9 +194,10 @@
    }
   ],
   "correct": [
-   "A"
+   "A",
+   "D"
   ],
-  "answer": null,
+  "answer": "A, D",
   "answerSpec": null,
   "solution": "<p>Equation of the line joining points $ P(1, 2, -1) $ and $ Q(2, 3, 1) $ is</p>\n<p>$\\frac{x - 1}{1} = \\frac{y - 2}{1} = \\frac{z + 1}{2} = \\lambda$</p>\n<p><img src=\"img/2026df5df6a781a0331c.webp\"></p>\n<p>Let the equation of line $ L $ be as above. The point $ S $ is the foot of the perpendicular from $ R(4, -1, 5) $ to line $ L $.</p>\n<p>The direction ratio of line $ L $ is $ (1, 1, 2) $.</p>\n<p>We use the condition for perpendicularity, which says the dot product of direction ratios of the line and of the line joining $ R $ and $ S $ is zero.</p>\n<p>So,</p>\n<p>$(\\lambda - 3)(1) + (\\lambda + 3)(1) + (2\\lambda - 6)(2) = 0$</p>\n<p>Simplifying,</p>\n<p>$\\lambda - 3 + \\lambda + 3 + 4\\lambda - 12 = 0$</p>\n<p>$6\\lambda - 12 = 0 \\Rightarrow \\lambda = 2$</p>\n<p>Therefore, coordinates of point $ S $ are $ S(3, 4, 3) $.</p>\n<p><img src=\"img/781d87999d57c15774b4.webp\"></p>\n<p>Now, the point $ S $ divides the line segment $ PT $ internally in the ratio $ 1:2 $.</p>\n<p>Using the section formula,</p>\n<p>$\\frac{a + 2}{3} = 3, \\quad \\frac{b + 4}{3} = 4, \\quad \\frac{c - 2}{3} = 3$</p>\n<p>Hence,</p>\n<p>$a = 7, \\ b = 8, \\ c = 11$</p>\n<p>Therefore, $ T(7, 8, 11) $.</p>\n<p><img src=\"img/f6cd1df70061294ac52a.webp\"></p>\n<p>Now, the area of triangle $ PRT $ is given by</p>\n<p>$\\text{Area} = \\frac{1}{2} (PT)(RS)$</p>\n<p>Substituting given values,</p>\n<p>$\\text{Area} = \\frac{1}{2} \\times 6\\sqrt{6} \\times \\sqrt{30} = 18\\sqrt{5}$</p>\n<p>Therefore, Option (D) is correct.</p>\n<p><img src=\"img/4abc3bf9087ddbe2a16a.webp\"></p>\n<p>The equation of line $ RS $ is</p>\n<p>$\\frac{x - 4}{1} = \\frac{y + 1}{-5} = \\frac{z - 5}{2}$</p>\n<p>Let point $ H $ lie on line $ RS $.</p>\n<p>The direction ratios of $ PH $ are</p>\n<p>$\\left( \\frac{23}{5} - 1, -4 - 2, \\frac{31}{5} + 1 \\right) = \\left( \\frac{18}{5}, -6, \\frac{36}{5} \\right)$</p>\n<p>The direction ratios of $ RT $ are $ (-3, -9, -6) $.</p>\n<p>The dot product of $ \\overrightarrow{PH} $ and $ \\overrightarrow{RT} $ is</p>\n<p>$\\overrightarrow{PH} \\cdot \\overrightarrow{RT} = -3\\left(\\frac{18}{5}\\right) - 9(-6) - 6\\left(\\frac{36}{5}\\right)$</p>\n<p>$= \\frac{-54}{5} + 54 - \\frac{216}{5} = 0$</p>\n<p>Since the dot product is zero, the two lines are perpendicular. Hence, point $ H $ is the orthocentre of triangle $ PRT $.</p>\n<p>Therefore, Option (A) is correct.</p>",
   "images": [],
@@ -353,7 +356,7 @@
   "topic": "Linear Differential Equations",
   "topicId": "linear-differential-equations",
   "concept": "Linear Differential Equations",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
@@ -377,9 +380,10 @@
    }
   ],
   "correct": [
-   "B"
+   "B",
+   "D"
   ],
-  "answer": null,
+  "answer": "B, D",
   "answerSpec": null,
   "solution": "<p>We start with the differential equation:</p>\n<p>$x \\, dy - y \\, dx = -x^3 \\, dx$</p>\n<p>Divide both sides by $ x^2 $ to simplify:</p>\n<p>$\\frac{x \\, dy - y \\, dx}{x^2} = -x \\, dx$</p>\n<p>The left side can be written as the derivative of a quotient:</p>\n<p>$d\\left( \\frac{y}{x} \\right) = -x \\, dx$</p>\n<p>Now, integrate both sides:</p>\n<p>$\\frac{y}{x} = -\\frac{x^2}{2} + c$</p>\n<p>Multiply by $ x $ to find $ y $:</p>\n<p>$y = -\\frac{x^3}{2} + c x$</p>\n<p>We are given $ y(1) = 0 $. Substitute $ x = 1 $ and $ y = 0 $:</p>\n<p>$0 = -\\frac{1}{2} + c \\Rightarrow c = \\frac{1}{2}$</p>\n<p>Hence, the function becomes:</p>\n<p>$y = -\\frac{x^3}{2} + \\frac{x}{2}$</p>\n<p>Differentiate $ y $ with respect to $ x $:</p>\n<p>$\\frac{dy}{dx} = -\\frac{3x^2}{2} + \\frac{1}{2}$</p>\n<p>We can factorize this as:</p>\n<p>$\\frac{dy}{dx} = -\\frac{3}{2}\\left( x - \\frac{1}{\\sqrt{3}} \\right)\\left( x + \\frac{1}{\\sqrt{3}} \\right)$</p>\n<p><img src=\"img/1fa43e4f73af5f01f27d.webp\"></p>\n<p>At $ x = \\frac{1}{\\sqrt{3}} $, the derivative changes from positive to negative, so there is a local maximum.</p>\n<p>At $ x = -\\frac{1}{\\sqrt{3}} $, the derivative changes from negative to positive, so there is a local minimum.</p>\n<p>For $ g(x) = f(x) $:</p>\n<p>$4x^3 - 5x^2 + \\frac{3}{2}x = -\\frac{x^3}{2} + \\frac{x}{2}$</p>\n<p>Multiply through to remove fractions and simplify:</p>\n<p>$9x^3 - 10x^2 + 2x = 0$</p>\n<p>Take $ x $ common:</p>\n<p>$x(9x^2 - 10x + 2) = 0$</p>\n<p>So, $ x = 0 $ or $ 9x^2 - 10x + 2 = 0 $.</p>\n<p>Using the quadratic formula:</p>\n<p>$x = \\frac{5 \\pm \\sqrt{7}}{9}$</p>\n<p>Both these solutions are positive.</p>",
   "images": [],
