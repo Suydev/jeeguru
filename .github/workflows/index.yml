@@ -250,7 +250,12 @@ jobs:
           exp_counts = expected["counts"]
 
           def fetch(url, headers=None):
-              req = urllib.request.Request(url, headers=headers or {})
+              # Cloudflare 403s the default Python-urllib user agent
+              # (run 48950620805: publish + sync + commit all succeeded,
+              # this live check then failed for 10 minutes on 403s).
+              hdrs = {"User-Agent": "Mozilla/5.0 (jeeguru-index-verify)"}
+              hdrs.update(headers or {})
+              req = urllib.request.Request(url, headers=hdrs)
               with urllib.request.urlopen(req, timeout=30) as r:
                   return r.status, dict(r.headers), r.read()
 
