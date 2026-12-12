@@ -19,7 +19,15 @@ Open source, MIT for our code (see `LICENSE`). No secrets, no samples.
 | `templates/reel-template.md` | Short/Reel template: 5 scenes, hook law. |
 | `scripts/make_tour.py` | Tour builder (Pillow frames + ffmpeg, improved voice). |
 | `scripts/make_shorts.py` | Shorts renderer v2. |
+| `docs/setup-from-zero.md` | Reset guide: empty computer to exact system, every tool. |
+| `docs/settings-exact.md` | Every exact value: canvas, colours, type, phone, voice filters, captions. |
+| `docs/export-qa-troubleshooting.md` | Export checks, QA loop, problem→fix table. |
+| `config.json` | Machine-readable exact settings. |
+| `requirements.txt` | Pinned Python deps. |
 | `../improved-voice/` | Improved voice pipeline (warm EQ + loudness), open source. |
+
+Detailed open source: setup-from-zero + settings-exact + config.json
+recreate this system exactly. Change a value = update docs same commit.
 
 ## How a video is made (short)
 
