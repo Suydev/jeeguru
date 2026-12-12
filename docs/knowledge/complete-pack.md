@@ -310,7 +310,7 @@ over older sections. Local rules: `~/AGENTS.md`, `~/MEMORY.md`,
   PYQs 2019-2026 (proven gaps only, 0 lost): reports in
   `~/workspace/jeeguru-chem-main-improve/REPORT.md` and
   `~/workspace/jeeguru-topic-sheets/deep-all/maths-main-improve/`.
-  Book-needed theory gaps listed in chem `BOOK-NEEDED.md`; JEE
+  Book-needed theory gaps listed in chem BOOK-NEEDED.md (local chem folder); JEE
   books Suyash drops via Drive links go to
   `~/workspace/jeeguru-books/inbox/`, indexed chapter-wise,
   reference only where notes+PYQs lack theory, traceable to page,
@@ -363,8 +363,8 @@ over older sections. Local rules: `~/AGENTS.md`, `~/MEMORY.md`,
 - Open-source editing home in this repo: `video-editing/`
   (README index pointing every file, templates, scripts, process,
   tools setup). Do all editing from there. Local mirror/rules:
-  `~/workspace/youtube/START-HERE-REEL-WORKFLOW.md`, `RULEBOOK.md`,
-  `editing-tools/TOUR-VIDEO-PROCESS.md`.
+  `~/workspace/youtube/START-HERE-REEL-WORKFLOW.md`, RULEBOOK.md,
+  editing-tools/TOUR-VIDEO-PROCESS.md (local youtube folder).
 - Tour template: phone auto-acts (question typed, model responds,
   buttons clicked, right-side text updates, tabs hidden, whole
   phone visible), improved Miles voice, captions = voice. Feature
