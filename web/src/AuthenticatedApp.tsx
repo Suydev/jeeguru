@@ -2059,11 +2059,18 @@ function Shell() {
                 }}
                 onAttemptPyq={openAttempt}
                 onContinue={
-                  // #33 — same follow-up the legacy app sent; the partial
-                  // answer travels in history. Latest exchange only, so
-                  // "the previous answer" is never ambiguous.
+                  // #33 — resume follow-up; the partial answer travels in
+                  // history. Latest exchange only, so "the previous
+                  // answer" is never ambiguous. A finished revision part
+                  // passes its own message naming the remaining topics,
+                  // so Continue resumes the chapter course at the next
+                  // named topic instead of restarting it.
                   i === exchanges.length - 1 && !anyRunning
-                    ? () => send('Continue the previous answer from where it stopped.')
+                    ? (_id, message) =>
+                        send(
+                          message ??
+                            'Continue the previous answer from where it stopped.',
+                        )
                     : undefined
                 }
                 onRegenerate={regenerate}

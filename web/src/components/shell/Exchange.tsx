@@ -26,8 +26,15 @@ import { AnswerBody } from '@/lib/AnswerMarkdown'
 import {
   citationsForPassages,
   prepareAnswer,
+  revisionContinueInfo,
   type Citation,
 } from '@/lib/answerPipeline'
+import { GlassLayer } from '@/components/liquid-glass/glass-layer'
+import {
+  JG_BLUR,
+  JG_OPTICS_PILL,
+  JG_TINT,
+} from '@/components/liquid-glass-jeeguru/preset'
 import type { ExchangeData } from '@/lib/exchange'
 import { statusBrief } from '@/lib/statusBrief'
 import { StatusPill } from '@/components/shell/StatusPill'
@@ -256,8 +263,10 @@ export interface ExchangeViewProps {
   onAskPyq?: (question: string, walkAfterAnswer: boolean) => void
   /** Open this answer's PYQ cards in the attempt window, starting at startIndex. */
   onAttemptPyq?: (qids: string[], startIndex: number) => void
-  /** #33 — resume a stopped answer; absent when it cannot apply. */
-  onContinue?: (exchangeId: number) => void
+  /** #33 — resume a stopped answer; absent when it cannot apply.
+   *  The message carries the remaining revision topics when the
+   *  finished answer named them, so Continue resumes the course. */
+  onContinue?: (exchangeId: number, message?: string) => void
   /** The newest exchange in the thread: its working status is carried by
    *  the floating status pill (shell), so its in-flow status row hides
    *  whenever the pill has a brief for the same real stage. */
@@ -392,6 +401,17 @@ export function ExchangeView({
   const isRefusal = (data.variants[data.variantIdx] ?? '')
     .trimStart()
     .startsWith("I can't do that — I can't undress")
+  // Revision / long-answer Continue: only the latest finished answer
+  // earns it (the shell also only passes onContinue there), so
+  // "continue" can never point at an older part. The helper reads the
+  // Remaining topics the teacher named; a completed revision gets none.
+  const continueInfo =
+    data.phase === 'done' && isLatest && onContinue && !isRefusal
+      ? revisionContinueInfo(
+          data.question,
+          data.variants[data.variantIdx] ?? '',
+        )
+      : null
 
 
   return (
@@ -608,13 +628,47 @@ export function ExchangeView({
                   variant="outline"
                   size="sm"
                   data-testid="continue-answer"
-                  onClick={() => onContinue(data.id)}
+                  onClick={() => onContinue(data.id, continueInfo?.message)}
                 >
                   <ChevronRight data-icon="inline-start" /> Continue
                 </Button>
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {continueInfo && onContinue && (
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-testid="continue-revision"
+            data-glass-host=""
+            aria-label={
+              continueInfo.remaining.length > 0
+                ? `Continue revision: next topic ${continueInfo.remaining[0]}`
+                : 'Continue'
+            }
+            onClick={() => onContinue(data.id, continueInfo.message)}
+            className="glass-surface relative inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-ui font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <GlassLayer
+              optics={JG_OPTICS_PILL}
+              tint={JG_TINT}
+              blur={JG_BLUR}
+              swell={false}
+              pull={false}
+            />
+            Continue
+            <ChevronRight aria-hidden className="size-4" />
+          </button>
+          <p className="text-meta text-ink-2">
+            {continueInfo.remaining.length > 0
+              ? `Next: ${continueInfo.remaining[0]} · ${continueInfo.remaining.length} ${continueInfo.remaining.length === 1 ? 'topic' : 'topics'} left in this chapter`
+              : continueInfo.revision
+                ? 'More topics remain in this chapter'
+                : 'There is a next part to this answer'}
+          </p>
         </div>
       )}
 

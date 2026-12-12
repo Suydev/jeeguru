@@ -116,5 +116,59 @@ class AnswerPipelineTests(unittest.TestCase):
         self.assertIsNone(search.call_args.kwargs["kind"])
 
 
+
+class RevisionContinueTests(unittest.TestCase):
+    """Revision = whole-chapter course with a working Continue.
+
+    Regression: a real student asked for every concept of Solutions
+    and a Thermodynamics revision stopped after four topics with no
+    continue. The prompt, planner and UI helper must stay in step.
+    """
+
+    def test_teacher_prompt_carries_revision_contract(self):
+        from pathlib import Path
+        prompt = (Path(webapp.__file__).parent / "agent_prompt.md").read_text(
+            encoding="utf-8")
+        for marker in ("Revision and whole-chapter asks",
+                       "Chapter map first",
+                       "EVERY topic",
+                       "**Remaining:**",
+                       "Tap **Continue** below",
+                       "Continue means resume",
+                       "Revision complete"):
+            self.assertIn(marker, prompt)
+
+    def test_planner_revision_intent_and_notes_first(self):
+        from jeeguru import agent_teacher
+        self.assertTrue(agent_teacher._revision_intent(
+            "Revise Thermodynamics, every concept"))
+        self.assertTrue(agent_teacher._revision_intent(
+            "Continue the revision. Remaining topics: Entropy, Carnot cycle"))
+        self.assertFalse(agent_teacher._revision_intent(
+            "What is the efficiency of a Carnot engine?"))
+        plan = {"need": "x", "steps": [
+            {"tool": "web_search", "args": {"query": "solutions"}}]}
+        fixed = agent_teacher._revision_first(
+            plan, "Teach me every concept of Solutions")
+        self.assertEqual(fixed["steps"][0]["tool"], "search_notes")
+        self.assertIn("chapter map", agent_teacher.PLAN_PROMPT)
+        fallback = agent_teacher._fallback_plan("Revise Thermodynamics")
+        self.assertIn("chapter map", fallback["need"])
+
+    def test_ui_helper_parity_markers(self):
+        from pathlib import Path
+        ts = (Path(webapp.__file__).parent.parent
+              / "web/src/lib/answerPipeline.ts").read_text(encoding="utf-8")
+        for marker in ("revisionContinueInfo", "Remaining topics:",
+                       "Do not repeat topics already covered",
+                       "revision complete"):
+            self.assertIn(marker, ts)
+        exchange = (Path(webapp.__file__).parent.parent
+                    / "web/src/components/shell/Exchange.tsx").read_text(
+                        encoding="utf-8")
+        self.assertIn('data-testid="continue-revision"', exchange)
+        self.assertIn("isLatest", exchange)
+
+
 if __name__ == "__main__":
     unittest.main()

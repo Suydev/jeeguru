@@ -86,6 +86,11 @@ PLAN_PROMPT = (
     "labelled as generated) in the answer. Refused while the bank has matches.\n"
     "If the student asks for PYQs, practice or similar questions, plan "
     "find_similar_pyqs FIRST.\n"
+    "If the student asks to revise a chapter, learn every/all concepts of a "
+    "chapter, or continue a revision with remaining topics named, plan "
+    "search_notes FIRST with the chapter name (and the next remaining topic "
+    "when one is named), so the answer can open with the full chapter map "
+    "and teach the next part — never plan only a few topics.\n"
     "- open_page {{\"file\": \"...\", \"page\": N}} — read one page in full.\n"
     "- open_page_image {{\"file\": \"...\", \"page\": N}} — LOOK at a page/diagram.\n"
     "- web_search {{\"query\": \"...\"}} — search the open web (it runs in the "
@@ -263,14 +268,51 @@ def _pyq_first(plan: dict, question: str) -> dict:
     return plan
 
 
+# Revision intent: a whole-chapter course ("revise Thermodynamics",
+# "every concept of Solutions"), including the Continue message the UI
+# sends with the remaining topics named. Deliberately matched on the
+# ask's shape, not on chapter names, so it works for every subject.
+_REVISION_INTENT_RE = re.compile(
+    r"\b(revis(?:e|ion|ing)|every concept|all concepts|whole chapter|"
+    r"full chapter|entire chapter|complete chapter|chapter revision|"
+    r"remaining topics)\b", re.I)
+
+
+def _revision_intent(question: str) -> bool:
+    """True when the student wants a whole-chapter revision course."""
+    return bool(_REVISION_INTENT_RE.search(question or ""))
+
+
+def _revision_first(plan: dict, question: str) -> dict:
+    """Notes first for revision asks: the chapter map needs the chapter.
+
+    Guarantees a search_notes step exists (inserted with the student's
+    own words when the planner planned only bank/web steps) and moves
+    notes steps ahead of the rest, keeping the planner's order otherwise.
+    """
+    if not _revision_intent(question):
+        return plan
+    steps = list(plan.get("steps", []))
+    if not any(s.get("tool") == "search_notes" for s in steps):
+        steps.insert(0, {"tool": "search_notes",
+                         "args": {"query": question[:120]}})
+    notes = [s for s in steps if s.get("tool") == "search_notes"]
+    rest = [s for s in steps if s.get("tool") != "search_notes"]
+    plan = dict(plan)
+    plan["steps"] = notes + rest
+    return plan
+
+
 def _fallback_plan(question: str) -> dict:
     """Plan used when the model cannot produce one: notes first, web for current facts."""
     if _current_fact_question(question):
         return {"need": "current web information outside the notes",
                 "steps": [{"tool": "web_search", "args": {"query": question[:120]}}],
                 "source": "fallback"}
-    return {"need": "notes covering the question",
-            "steps": [{"tool": "search_notes", "args": {"query": question[:80]}}],
+    need = ("the full chapter map and next revision part"
+            if _revision_intent(question) else "notes covering the question")
+    return {"need": need,
+            "steps": [{"tool": "search_notes", "args": {"query": question[:120]}}],
             "source": "fallback"}
 
 
@@ -520,7 +562,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
     except Exception:
         return None
     plan = _parse_plan(raw or "", MAX_TOOL_ROUNDS) or _fallback_plan(question)
-    plan = _pyq_first(plan, question)
+    plan = _revision_first(_pyq_first(plan, question), question)
     emit("agent_plan", {"need": plan.get("need", ""), "steps": plan["steps"],
                         "source": plan.get("source", "model"),
                         "stage": "deriving",
@@ -553,7 +595,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
         replan = _parse_plan(raw or "", MAX_TOOL_ROUNDS - state["rounds"])
         if not replan:
             break
-        replan = _pyq_first(replan, question)
+        replan = _revision_first(_pyq_first(replan, question), question)
         emit("agent_replan", {"need": replan.get("need", ""),
                              "steps": replan["steps"], "attempt": researches,
                              "stage": "checking",

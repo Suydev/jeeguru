@@ -401,3 +401,69 @@ export function splitSections(markdown: string): AnswerSection[] {
   })
   return sections
 }
+
+/* ————— revision / long-answer Continue (parity with agent_prompt.md) ————— */
+
+/**
+ * The teacher prompt makes a revision a whole-chapter course: full
+ * chapter map first, one part at a time, and every unfinished part
+ * ends with a "**Remaining:** topic, topic" line plus "Tap Continue".
+ * This helper is the UI half of that contract: it decides whether the
+ * finished latest answer earns a Continue button, reads the remaining
+ * topics the teacher named, and builds the exact follow-up message
+ * the button sends — so Continue resumes the course at the next named
+ * topic instead of a vague "continue" the teacher may restart from.
+ * Long non-revision answers earn the button too (the prompt splits
+ * those the same way). A completed revision never does.
+ */
+export interface RevisionContinueInfo {
+  /** Remaining topic names exactly as the teacher listed them. */
+  remaining: string[]
+  /** The follow-up message tapping Continue sends. */
+  message: string
+  /** True when this is a chapter revision, not just a long answer. */
+  revision: boolean
+}
+
+const REVISION_ASK =
+  /\b(revis(?:e|ion|ing)|every concept|all concepts|whole chapter|full chapter|entire chapter|complete chapter|chapter revision|remaining topics)\b/i
+const LONG_ANSWER_CHARS = 4000
+
+export function revisionContinueInfo(
+  question: string,
+  answer: string,
+): RevisionContinueInfo | null {
+  const text = (answer ?? '').trim()
+  if (!text) return null
+  if (/revision complete/i.test(text)) return null
+
+  const remainingMatch = text.match(
+    /(?:\*\*)?Remaining:(?:\*\*)?\s*(.+)$/im,
+  )
+  const remaining = remainingMatch
+    ? remainingMatch[1]
+        .replace(/\*\*/g, '')
+        .split(/[,;]/)
+        .map((t) => t.trim().replace(/\.$/, ''))
+        .filter((t) => t && !/^none$/i.test(t))
+    : []
+
+  const revision =
+    REVISION_ASK.test(question ?? '') ||
+    remaining.length > 0 ||
+    /tap\s+\*\*continue\*\*/i.test(text) ||
+    /chapter map/i.test(text)
+  if (!revision && text.length < LONG_ANSWER_CHARS) return null
+  // A revision ask earns the button even when the part forgot its
+  // Remaining / Tap-Continue ending — that missing ending is exactly
+  // the defect this button repairs (a 4-topic part with no way on).
+  // Only an honestly completed revision (handled above) hides it.
+
+  const message =
+    remaining.length > 0
+      ? `Continue the revision from where it stopped. Teach the next part now, starting with ${remaining[0]}. Remaining topics: ${remaining.join(', ')}. Do not repeat topics already covered and do not restart the chapter. End with the updated **Remaining:** list and the Tap **Continue** line, unless this part finishes the chapter.`
+      : revision
+        ? 'Continue the revision from where it stopped. Teach the next part of the chapter now — the topics after the ones already covered, in chapter-map order. Do not repeat topics already covered and do not restart the chapter. End with the updated **Remaining:** list and the Tap **Continue** line, unless this part finishes the chapter.'
+        : 'Continue the previous answer from where it stopped. Teach the next part now, without repeating what is already covered. If more remains after this part, name it in a **Remaining:** line and end with the Tap **Continue** line.'
+  return { remaining, message, revision }
+}

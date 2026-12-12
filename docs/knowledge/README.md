@@ -60,6 +60,9 @@ Suyash before changing either.
 - `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
   (design pages beside it).
 - `docs/knowledge/retrieval.md` — notes retrieval/ranking.
+- `docs/knowledge/revision-continue.md` — revision is a whole-chapter
+  course: chapter map first, Remaining topics named, liquid-glass
+  Continue button resumes at the next topic.
 - `docs/knowledge/rag-study-short.md` — RAG study note
   (Nem Blagojevic Short): cookbook ladder, Contextual Retrieval
   numbers, Ragas recall; verdict vs our retrieval.
