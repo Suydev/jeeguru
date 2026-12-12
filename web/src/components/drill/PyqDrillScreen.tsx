@@ -6,6 +6,7 @@ import { MissedConceptBlock } from '@/components/drill/ReviseConcept'
 import { GlassCard } from '@/components/liquid-glass/glass-card'
 import { GlassLayer } from '@/components/liquid-glass/glass-layer'
 import { JG_BLUR, JG_OPTICS_BAR, JG_TINT } from '@/components/liquid-glass-jeeguru/preset'
+import { ReportIconButton } from '@/components/shell/ReportProblem'
 import { ListenButton } from '@/components/voice/ListenButton'
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
@@ -541,7 +542,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
                 ].filter(Boolean).map((part, i) => <span key={i}>{i > 0 ? '· ' : ''}{part}</span>)}
               </p>
             </div>
-            <article className="rounded-xl border border-border bg-panel p-4 sm:p-6"><QuestionText text={question.stemHtml || question.stemText} className="text-ui" /></article>
+            <article className="relative rounded-xl border border-border bg-panel p-4 sm:p-6"><span className="float-right ml-2"><ReportIconButton surface="PYQ question" contextNote={`PYQ ${question.qid} question/rendering`} /></span><QuestionText text={question.stemHtml || question.stemText} className="text-ui" /></article>
             {!currentChecked && skipped.has(question.qid) && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="skipped" onOpenChapterNote={onOpenChapterNote} />}
             {question.options.length ? <div className="mt-4 grid gap-3">{question.options.map((option) => {
               const active = picked && (Array.isArray(picked.value) ? picked.value.includes(option.id) : picked.value === option.id)
@@ -560,7 +561,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
               <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
                 {[['Your answer', answerText(currentChecked.picked)], ['Correct answer', correctText(currentChecked.result)], ['Marks', `${currentChecked.result.score ?? '—'} / ${currentChecked.result.maxScore ?? '—'}`], ['Time taken', clock(currentChecked.timeSpentMs)]].map(([label, value]) => <div key={label} className="bg-panel p-3"><p className="text-meta text-ink-3">{label}</p><p className="mt-1 text-ui font-semibold">{value}</p></div>)}
               </div>
-              {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.status === 'unscored' ? 'bg-raised text-ink-2' : currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}>{currentChecked.result.status !== 'unscored' && <Check className="size-4" />}{currentChecked.result.status === 'unscored' ? 'Self-check' : currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2>{solutionSpeechText(question) && <div className="mb-3 -mt-1"><ListenButton text={() => solutionSpeechText(question)} /></div>}<QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
+              {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.status === 'unscored' ? 'bg-raised text-ink-2' : currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}>{currentChecked.result.status !== 'unscored' && <Check className="size-4" />}{currentChecked.result.status === 'unscored' ? 'Self-check' : currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2>{solutionSpeechText(question) && <div className="mb-3 -mt-1 inline-flex items-center gap-1"><ListenButton text={() => solutionSpeechText(question)} /><ReportIconButton surface="PYQ solution" contextNote={`PYQ ${question.qid ?? ''} solution/rendering`} /></div>}<QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
             </section>}
             {currentChecked && !currentChecked.result.isCorrect && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="wrong" onOpenChapterNote={onOpenChapterNote} />}
           </>}

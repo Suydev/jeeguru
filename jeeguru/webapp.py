@@ -1900,7 +1900,7 @@ _RATE_ROUTES = {
     "/api/contextualize_index": "heavy",
     "/api/admin/export-chats": "admin",
     "/api/sync/import": "write", "/api/pyq/attempts": "write",
-    "/api/walk-records": "write", "/api/error-logs": "write",
+    "/api/walk-records": "write", "/api/error-logs": "write", "/api/reports": "write",
     "/api/cards": "write", "/api/config": "write",
     "/api/pyq/drill": "read",
     "/api/search": "read", "/api/pyq": "read",
@@ -1914,7 +1914,7 @@ _BODY_CAPS = {
     "/api/chat": 6_500_000, "/api/answer": 6_500_000,
     "/api/explain-page": 2_000_000, "/api/chats/brief": 2_000_000,
     "/api/sync/import": 16_000_000,
-    "/api/qis-live/round": 1_000_000, "/api/tts": 262_144, "/api/error-logs": 262_144,
+    "/api/qis-live/round": 1_000_000, "/api/tts": 262_144, "/api/error-logs": 262_144, "/api/reports": 65_536,
     "/api/cards": 262_144, "/api/config": 262_144,
     "/api/models": 65_536, "/api/pyq/drill": 65_536,
     "/api/admin/export-chats": 65_536,
@@ -2915,6 +2915,16 @@ class Handler(BaseHTTPRequestHandler):
                     try:
                         import error_logs as cloud_error_logs
                         self._json(cloud_error_logs.record(account_id, body))
+                    except Exception:
+                        self._cloud_unavailable()
+        elif u.path == "/api/reports":
+            mods = self._cloud_guard()
+            if mods:
+                account_id = self._cloud_account_id(mods)
+                if account_id:
+                    try:
+                        import user_reports as cloud_reports
+                        self._json(cloud_reports.record(account_id, body))
                     except Exception:
                         self._cloud_unavailable()
         elif u.path == "/api/tts":

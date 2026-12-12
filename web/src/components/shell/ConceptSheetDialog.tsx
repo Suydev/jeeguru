@@ -10,6 +10,7 @@ import {
 import { Tex } from '@/lib/math'
 import { safeExternalUrl } from '@/lib/safeUrl'
 import { sheetSegments } from '@/lib/sheetText'
+import { ReportIconButton } from '@/components/shell/ReportProblem'
 import { ListenButton } from '@/components/voice/ListenButton'
 import { SheetTeacherPlay, type TeacherSegment } from '@/components/voice/SheetTeacherPlay'
 import {
@@ -464,7 +465,8 @@ export function NoteCard({
         {sheet.thin && (
           <span className="text-[11px] font-sans text-ink-2 italic">mostly worked examples</span>
         )}
-        <span className="ml-auto">
+        <span className="ml-auto inline-flex items-center gap-1">
+          <ReportIconButton surface="concept note" contextNote={`concept note ${heading ?? sheet.chapter ?? ''}`} />
           <SheetTeacherPlay segments={sheetTeacherSegments(sheet)} label={heading ?? 'Concept sheet'} />
         </span>
       </div>
@@ -900,7 +902,7 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
       <div className="rounded-xl border border-border bg-panel p-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-meta font-semibold uppercase tracking-wider text-highlight">Given / Find</p>
-          <ListenButton text={() => conceptSheetPlainText(sheet)} />
+          <span className="inline-flex items-center gap-1"><ReportIconButton surface="concept note" contextNote={`concept note ${sheet.chapter ?? ''}`} /><ListenButton text={() => conceptSheetPlainText(sheet)} /></span>
         </div>
         <p className="mt-2 text-ui">
           <strong>Given:</strong> {sheet.given}

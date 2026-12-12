@@ -235,7 +235,28 @@ ALTER TABLE runs               ENABLE ROW LEVEL SECURITY;
 ALTER TABLE pyq_attempts       ENABLE ROW LEVEL SECURITY;
 ALTER TABLE walk_records       ENABLE ROW LEVEL SECURITY;
 ALTER TABLE error_logs         ENABLE ROW LEVEL SECURITY;
+CREATE TABLE user_reports (
+    id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    category   text NOT NULL DEFAULT 'other',
+    message    text NOT NULL,
+    page       text NOT NULL DEFAULT '',
+    context    jsonb NOT NULL DEFAULT '{}'::jsonb,
+    status     text NOT NULL DEFAULT 'new',
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT user_reports_category_known
+        CHECK (category IN ('rendering', 'wrong-answer', 'broken', 'idea', 'other')),
+    CONSTRAINT user_reports_message_len
+        CHECK (char_length(message) BETWEEN 3 AND 2000),
+    CONSTRAINT user_reports_status_known
+        CHECK (status IN ('new', 'seen', 'fixed', 'wontfix'))
+);
+CREATE INDEX user_reports_created_idx ON user_reports (created_at DESC);
+CREATE INDEX user_reports_account_created_idx ON user_reports (account_id, created_at DESC);
+CREATE INDEX user_reports_status_created_idx ON user_reports (status, created_at DESC);
+
 ALTER TABLE walk_cache         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_reports       ENABLE ROW LEVEL SECURITY;
 
 -- The unused API roles hold no grants (guarded, so this file also
 -- applies to a plain Postgres where those roles do not exist).

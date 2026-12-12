@@ -14,6 +14,7 @@ import { toast } from '@/components/ui/sonner'
 import { ThinkingOrb } from 'thinking-orbs'
 
 import { Button } from '@/components/ui/button'
+import { ReportIconButton } from '@/components/shell/ReportProblem'
 import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
 import { CitationCapsules } from '@/components/shell/CitationCapsules'
 import {
@@ -713,6 +714,8 @@ export function ExchangeView({
               )}
             </Button>
           )}
+
+          <ReportIconButton surface="answer" contextNote={`chat answer ${data.id}`} initialCategory="wrong-answer" />
 
           <Button
             variant="ghost"

@@ -156,3 +156,13 @@ way BEFORE flipping DNS.
   provider account).
 - Wrong project edited → check ref before every change; Isotope
   project must never receive JEE Guru changes.
+
+## Student reports (2026-12-12)
+
+More menu -> Report a problem posts to `/api/reports`; the server
+stamps the account from the session and inserts into `user_reports`
+(migration 0010: category, message capped 2000, page, small context,
+status new/seen/fixed/wontfix). RLS on with no policy and no
+anon/authenticated grants, same as every table — students cannot read
+reports through the API. Review: query `user_reports` where
+status='new' newest first in the SQL editor.

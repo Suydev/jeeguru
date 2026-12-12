@@ -14,6 +14,7 @@ import {
   Pin,
   Plus,
   Search,
+  Flag,
   GalleryVertical,
   Settings,
   Sparkles,
@@ -34,6 +35,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { ReportProblem } from './ReportProblem'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useMenuFit } from '@/lib/autoResize'
 import { applyThemeWithSweep } from '@/lib/themeSweep'
@@ -314,6 +316,7 @@ export function AppNavItems({
   )
   const menuActive = menuGroups.some((g) => g.rows.some((r) => r.key === active))
   const [moreOpen, setMoreOpen] = useState(false)
+  const [reportOpen, setReportOpen] = useState(false)
   // Automatic resizing (Suyash, 2026-12-11): the More menu fits the
   // real space below/above its button and scrolls inside — it used
   // to cap at 72vh from mid-page and run off the bottom on short
@@ -599,6 +602,12 @@ export function AppNavItems({
               ))}
               <DropdownMenuSeparator />
               {renderMenuRow({
+                key: 'report',
+                label: 'Report a problem',
+                icon: Flag,
+                action: () => setReportOpen(true),
+              })}
+              {renderMenuRow({
                 key: 'settings',
                 label: 'Settings',
                 icon: Settings,
@@ -645,6 +654,7 @@ export function AppNavItems({
           />
         </span>
       </div>
+      <ReportProblem open={reportOpen} onClose={() => setReportOpen(false)} />
     </>
   )
 }
