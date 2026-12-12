@@ -25,6 +25,16 @@ teacher prompt, the planner, and the answer UI.
    `**Remaining:** none` and "Revision complete — all N topics
    covered." Long non-revision answers split into parts use the
    same Remaining + Tap Continue ending.
+6. **Awareness across turns.** Typed "continue / next / aage /
+   part 2" resumes the most recent unfinished course even after
+   an intervening side doubt; a topic switch does not cancel it.
+   Follow-ups use conversation + walk memory in context. The
+   compaction fold keeps an unfinished Remaining list pinned, so
+   Continue survives a long chat. Detection covers real student
+   phrasings ("every smallest concept", "poora chapter samjhao",
+   "sab topics", "teach me X chapter"), Remaining-label variants
+   and multiline lists; "not revision complete yet" keeps the
+   button, explicit `Remaining: none` hides it.
 
 ## Where it lives
 

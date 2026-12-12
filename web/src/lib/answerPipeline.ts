@@ -505,7 +505,7 @@ export interface RevisionContinueInfo {
 }
 
 const REVISION_ASK =
-  /\b(revis(?:e|ion|ing)|every concept|all concepts|whole chapter|full chapter|entire chapter|complete chapter|chapter revision|remaining topics)\b/i
+  /\b(revis(?:e|ion|ing)|(?:every|all|each)(?:\s+\w+){0,2}\s+concepts?|whole chapter|full chapter|entire chapter|complete chapter|chapter revision|remaining topics|poora chapter|pura chapter|sab (?:topics|concepts)|saare topics|chapter (?:khatam|samjhao|padhao)|(?:teach|explain|summarise|summarize)(?:\s+\w+){0,4}\s+chapter)\b/i
 const LONG_ANSWER_CHARS = 4000
 
 export function revisionContinueInfo(
@@ -514,16 +514,35 @@ export function revisionContinueInfo(
 ): RevisionContinueInfo | null {
   const text = (answer ?? '').trim()
   if (!text) return null
-  if (/revision complete/i.test(text)) return null
+  // Finished only on an honest finish line — "not revision complete
+  // yet" is the opposite, and must keep its Continue button.
+  if (
+    !/\b(?:not|never|isn't|is not)\b[^.\n]{0,24}revision complete/i.test(text) &&
+    /revision complete/i.test(text)
+  )
+    return null
 
   const remainingMatch = text.match(
-    /(?:\*\*)?Remaining:(?:\*\*)?\s*(.+)$/im,
+    /(?:\*\*)?(?:Remaining(?: topics)?|Topics remaining|Still to cover):(?:\*\*)?[ \t]*(.*)$/im,
   )
-  const remaining = remainingMatch
-    ? remainingMatch[1]
+  let remainingRaw = remainingMatch ? remainingMatch[1].trim() : ''
+  if (remainingMatch && !remainingRaw) {
+    // List on the following lines: "- Osmosis\n- Raoult law".
+    const after = text.slice(remainingMatch.index + remainingMatch[0].length)
+    remainingRaw = after
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => /^[-*•]|\d+[.)]/.test(l))
+      .map((l) => l.replace(/^[-*•]\s*|\d+[.)]\s*/, ''))
+      .join(', ')
+  }
+  if (/^none\.?$/i.test(remainingRaw.replace(/\*\*/g, '').trim()))
+    return null
+  const remaining = remainingRaw
+    ? remainingRaw
         .replace(/\*\*/g, '')
         .split(/[,;]/)
-        .map((t) => t.trim().replace(/\.$/, ''))
+        .map((t) => t.trim().replace(/^[-*•]\s*|\d+[.)]\s*/, '').replace(/\.$/, ''))
         .filter((t) => t && !/^none$/i.test(t))
     : []
 

@@ -146,6 +146,13 @@ class RevisionContinueTests(unittest.TestCase):
             "Continue the revision. Remaining topics: Entropy, Carnot cycle"))
         self.assertFalse(agent_teacher._revision_intent(
             "What is the efficiency of a Carnot engine?"))
+        # Real student phrasings that used to slip past both regexes.
+        for ask in (
+                "Explain every smallest concept from solution in chemistry",
+                "poora chapter samjhao Solutions ka",
+                "sab topics cover karo Thermodynamics ke",
+                "Teach me Solutions chapter"):
+            self.assertTrue(agent_teacher._revision_intent(ask), ask)
         plan = {"need": "x", "steps": [
             {"tool": "web_search", "args": {"query": "solutions"}}]}
         fixed = agent_teacher._revision_first(

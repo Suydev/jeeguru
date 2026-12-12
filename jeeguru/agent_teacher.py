@@ -273,9 +273,13 @@ def _pyq_first(plan: dict, question: str) -> dict:
 # sends with the remaining topics named. Deliberately matched on the
 # ask's shape, not on chapter names, so it works for every subject.
 _REVISION_INTENT_RE = re.compile(
-    r"\b(revis(?:e|ion|ing)|every concept|all concepts|whole chapter|"
-    r"full chapter|entire chapter|complete chapter|chapter revision|"
-    r"remaining topics)\b", re.I)
+    r"\b(revis(?:e|ion|ing)|(?:every|all|each)(?:\s+\w+){0,2}\s+concepts?|"
+    r"whole chapter|full chapter|entire chapter|complete chapter|"
+    r"chapter revision|remaining topics|poora chapter|pura chapter|"
+    r"sab (?:topics|concepts)|saare topics|"
+    r"chapter (?:khatam|samjhao|padhao)|"
+    r"(?:teach|explain|summarise|summarize)(?:\s+\w+){0,4}\s+chapter)\b",
+    re.I)
 
 
 def _revision_intent(question: str) -> bool:

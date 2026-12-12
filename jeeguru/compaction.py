@@ -65,7 +65,10 @@ the student's actual mistakes, and anything that was assigned. If the \
 turns mention a guided walk (the interactive step-by-step solution), \
 keep which question was walked, the choices the student got wrong in \
 it, and where they got stuck — under "What the student got wrong" or \
-"What was assigned or practised", as fits. Drop \
+"What was assigned or practised", as fits. If a revision or split \
+answer is unfinished, keep its exact Remaining topic list and next \
+topic under "Open threads" and as a pinned line, so Continue can \
+resume it after compaction. Drop \
 greetings, repetition and worked detail that the brief's sections already \
 imply. Write at most {max_chars} characters of brief (not counting the \
 pinned list).
