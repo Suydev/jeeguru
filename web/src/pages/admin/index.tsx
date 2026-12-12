@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 
 /* Super-admin panel — owner only, read-only.
    The server decides: non-admin gets 403 and no data. This page
-   only shows what /api/admin-panel/* returns. Fingerprint: solid
-   content panels, glass only on the top bar, lavender accent. */
+   only shows what /api/admin-panel/* returns, one page at a time.
+   A blocked visitor sees only the refusal — no search box, no
+   student list shell. Fingerprint: solid content panels, glass
+   only on the top bar, lavender accent. */
 
 type Student = {
   id: string; name: string; email: string | null
@@ -22,18 +24,12 @@ async function get(path: string) {
   return body
 }
 
-function answerText(payload: any): string {
-  const v = payload?.variants?.[payload?.variantIdx ?? 0]
-  const pick = (x: any): string =>
-    typeof x === 'string' ? x
-    : x?.text || x?.body || x?.markdown || x?.answer || ''
-  return pick(v) || payload?.liveText || ''
-}
-
 export function AdminPage() {
   const [students, setStudents] = useState<Student[]>([])
+  const [studentsMore, setStudentsMore] = useState(false)
   const [meta, setMeta] = useState('')
   const [error, setError] = useState('')
+  const [loaded, setLoaded] = useState(false)
   const [query, setQuery] = useState('')
   const [detail, setDetail] = useState<any>(null)
   const [chat, setChat] = useState<any>(null)
@@ -42,7 +38,9 @@ export function AdminPage() {
     get('/api/admin-panel/students')
       .then((d) => {
         setStudents(d.students)
+        setStudentsMore(!!d.has_more)
         setMeta(`${d.genuine_active} genuine active students · ${d.total} accounts`)
+        setLoaded(true)
       })
       .catch((e) => setError(e.message))
   }, [])
@@ -54,23 +52,70 @@ export function AdminPage() {
       `${s.name} ${s.email ?? ''}`.toLowerCase().includes(q))
   }, [students, query])
 
+  const moreStudents = async () => {
+    const d = await get(
+      `/api/admin-panel/students?offset=${students.length}`)
+      .catch((e) => { setError(e.message); return null })
+    if (!d) return
+    setStudents((prev) => [...prev, ...d.students])
+    setStudentsMore(!!d.has_more)
+  }
   const openStudent = async (id: string) => {
     setChat(null)
     setDetail(await get(`/api/admin-panel/students/${encodeURIComponent(id)}`)
       .catch((e) => { setError(e.message); return null }))
   }
+  const moreChats = async () => {
+    if (!detail) return
+    const d = await get(
+      `/api/admin-panel/students/${encodeURIComponent(detail.student.id)}` +
+      `?offset=${detail.chats.length}`)
+      .catch((e) => { setError(e.message); return null })
+    if (!d) return
+    setDetail({ ...d, chats: [...detail.chats, ...d.chats] })
+  }
   const openChat = async (id: string) => {
     setChat(await get(`/api/admin-panel/chats/${encodeURIComponent(id)}`)
       .catch((e) => { setError(e.message); return null }))
   }
+  const moreExchanges = async () => {
+    if (!chat) return
+    const d = await get(
+      `/api/admin-panel/chats/${encodeURIComponent(chat.chat.id)}` +
+      `?offset=${chat.exchanges.length}`)
+      .catch((e) => { setError(e.message); return null })
+    if (!d) return
+    setChat({ ...d, exchanges: [...chat.exchanges, ...d.exchanges] })
+  }
+
+  const header = (
+    <header className="glass-surface sticky top-0 z-10 flex min-h-14 items-center gap-3 px-4">
+      <a href="/" className="text-sm text-muted-foreground">← JEE Guru</a>
+      <h1 className="text-base font-semibold">Super Admin</h1>
+      <span className="text-xs text-muted-foreground">Read only</span>
+    </header>
+  )
+
+  /* Blocked (or failed first load): refusal only. No search box, no
+     list shell, nothing that hints at what the panel holds. */
+  if (!loaded) {
+    return (
+      <div className="min-h-dvh bg-background text-foreground">
+        {header}
+        <main className="mx-auto max-w-6xl p-4">
+          <section className="rounded-2xl bg-panel p-4">
+            <p className="text-sm text-muted-foreground">
+              {error || 'Loading…'}
+            </p>
+          </section>
+        </main>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <header className="glass-surface sticky top-0 z-10 flex min-h-14 items-center gap-3 px-4">
-        <a href="/" className="text-sm text-muted-foreground">← JEE Guru</a>
-        <h1 className="text-base font-semibold">Super Admin</h1>
-        <span className="text-xs text-muted-foreground">Read only</span>
-      </header>
+      {header}
       <main className="mx-auto grid max-w-6xl gap-4 p-4 lg:grid-cols-[380px_1fr]">
         <section className="rounded-2xl bg-panel p-4">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
@@ -103,6 +148,11 @@ export function AdminPage() {
               </button>
             ))}
           </div>
+          {studentsMore && (
+            <button onClick={moreStudents}
+              className="mt-3 min-h-11 w-full rounded-full bg-raised px-4 text-sm">
+              Load more students
+            </button>)}
         </section>
 
         <section className="rounded-2xl bg-panel p-4">
@@ -137,6 +187,11 @@ export function AdminPage() {
                   </button>
                 ))}
               </div>
+              {detail.has_more && (
+                <button onClick={moreChats}
+                  className="mt-3 min-h-11 w-full rounded-full bg-raised px-4 text-sm">
+                  Load more chats
+                </button>)}
             </>)}
           {chat && (
             <>
@@ -157,17 +212,22 @@ export function AdminPage() {
                       Student asked
                     </p>
                     <p className="mt-1 whitespace-pre-wrap text-sm">
-                      {e.payload?.question || ''}
+                      {e.question || ''}
                     </p>
                     <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                       Teacher answered
                     </p>
                     <p className="mt-1 whitespace-pre-wrap font-serif text-base leading-relaxed">
-                      {answerText(e.payload)}
+                      {e.answer || ''}
                     </p>
                   </article>
                 ))}
               </div>
+              {chat.has_more && (
+                <button onClick={moreExchanges}
+                  className="mt-3 min-h-11 w-full rounded-full bg-raised px-4 text-sm">
+                  Load more exchanges
+                </button>)}
             </>)}
         </section>
       </main>

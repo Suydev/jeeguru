@@ -1888,6 +1888,9 @@ _RATE_CLASSES = {
     "heavy": (2, 2 / 60),
     "write": (120, 120 / 60),
     "admin": (5, 5 / 60),
+    # Super-admin panel reads: far above one owner browsing (list +
+    # student + chat + load-more clicks), a wall for probing/scraping.
+    "admin_panel": (60, 60 / 60),
     "read": (240, 240 / 60),
 }
 _RATE_ROUTES = {
@@ -1983,10 +1986,15 @@ class Handler(BaseHTTPRequestHandler):
         cls = _RATE_ROUTES.get(path)
         if cls is None and path.startswith("/api/sync/"):
             cls = "write"
+        if cls is None and path.startswith("/api/admin-panel/"):
+            cls = "admin_panel"
         if cls is None:
             return True
         capacity, refill = _RATE_CLASSES[cls]
-        identity = ("ip:" + self._client_ip()) if cls == "admin" \
+        # Admin buckets key on IP, not session: rotating sessions
+        # must not reset the probing budget.
+        identity = ("ip:" + self._client_ip()) \
+            if cls in ("admin", "admin_panel") \
             else self._rate_identity()
         ok, retry = ratelimit.allow(f"{cls}:{identity}", capacity, refill)
         if ok:
@@ -2211,14 +2219,19 @@ class Handler(BaseHTTPRequestHandler):
         try:
             import admin_panel
             rest = u.path[len("/api/admin-panel/"):]
+            qs = parse_qs(u.query)
+            limit = qs.get("limit", [None])[0]
+            offset = qs.get("offset", [None])[0]
             if rest == "students":
-                result = admin_panel.students(account_id)
+                result = admin_panel.students(account_id, limit, offset)
             elif rest.startswith("students/"):
                 result = admin_panel.student(
-                    account_id, rest[len("students/"):])
+                    account_id, unquote(rest[len("students/"):])[:200],
+                    limit, offset)
             elif rest.startswith("chats/"):
                 result = admin_panel.chat(
-                    account_id, rest[len("chats/"):])
+                    account_id, unquote(rest[len("chats/"):])[:200],
+                    limit, offset)
             else:
                 self.send_error(404)
                 return

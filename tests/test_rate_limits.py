@@ -77,6 +77,18 @@ class HandlerBrakeTests(unittest.TestCase):
         self.assertFalse(a._rate_ok("/api/chat"))
         self.assertTrue(b._rate_ok("/api/chat"))
 
+    def test_admin_panel_routes_are_rate_limited_by_ip(self):
+        # Every /api/admin-panel/* shape shares one per-IP bucket:
+        # rotating sessions must not reset the probing budget.
+        h = make_handler({"Cookie": "jeeguru_session=aaa"})
+        for _ in range(60):
+            self.assertTrue(h._rate_ok("/api/admin-panel/students"))
+        other = make_handler({"Cookie": "jeeguru_session=bbb"})
+        self.assertFalse(other._rate_ok("/api/admin-panel/chats/c1"))
+        code, obj, headers = other.written[-1]
+        self.assertEqual(code, 429)
+        self.assertIn("Retry-After", headers)
+
     def test_auth_routes_not_bucket_limited(self):
         # Login/signup/reset keep their database-backed lockouts.
         h = make_handler()

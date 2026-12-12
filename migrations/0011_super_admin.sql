@@ -4,7 +4,13 @@
 -- email is exactly this address. Everyone else: RLS denies all.
 -- The app server repeats the same check (admin_panel.py) from the
 -- accounts table. No insert/update/delete policy for anyone here:
--- admin is read-only. Every panel open lands in admin_audit_log.
+-- admin is read-only. Every panel open (and denied attempt) lands
+-- in admin_audit_log. Grants are rebuilt from zero below: a fresh
+-- Supabase project hands anon/authenticated broad table privileges
+-- by default, so ALL privileges are revoked from PUBLIC, anon and
+-- authenticated first, then SELECT alone is granted back to
+-- authenticated (the RLS policy still decides whose rows). The
+-- server's own role (postgres/service_role) is untouched.
 
 CREATE OR REPLACE FUNCTION public.jeeguru_is_super_admin()
 RETURNS boolean
@@ -34,11 +40,13 @@ BEGIN
     EXECUTE format(
       'CREATE POLICY super_admin_read ON %I FOR SELECT '
       'TO authenticated USING (public.jeeguru_is_super_admin())', t);
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN
-      EXECUTE format('GRANT SELECT ON %I TO authenticated', t);
-    END IF;
+    EXECUTE format('REVOKE ALL ON %I FROM PUBLIC', t);
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='anon') THEN
       EXECUTE format('REVOKE ALL ON %I FROM anon', t);
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN
+      EXECUTE format('REVOKE ALL ON %I FROM authenticated', t);
+      EXECUTE format('GRANT SELECT ON %I TO authenticated', t);
     END IF;
   END LOOP;
 END $$;
