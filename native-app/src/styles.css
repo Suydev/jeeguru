@@ -1,0 +1,51 @@
+/* Shell styles — phone first, then tablet, then desktop.
+   Touch targets at least 44px, safe-area aware, never sideways scroll. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #1b2126; color: #fff; font-family: system-ui, sans-serif;
+  min-height: 100dvh; display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+main { width: 100%; max-width: 420px; text-align: center; }
+h1 { font-size: 28px; margin: 0 0 8px; }
+.tagline { opacity: .8; margin: 0 0 24px; }
+button, .btn {
+  display: block; width: 100%; min-height: 48px; margin: 0 0 12px;
+  padding: 12px 16px; border: 0; border-radius: 14px; cursor: pointer;
+  font: inherit; font-size: 16px; text-decoration: none; text-align: center;
+  background: #a5b4fc; color: #14181d; font-weight: 600;
+}
+button.secondary, .btn.secondary { background: #2a323b; color: #fff; font-weight: 500; }
+button:focus-visible, .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.card {
+  background: #232b33; border: 1px solid #39434e; border-radius: 16px;
+  padding: 16px; margin: 0 0 16px; text-align: left;
+}
+.card h2 { font-size: 18px; margin: 0 0 8px; }
+.card ul { margin: 0 0 12px; padding-left: 20px; }
+.card .row { display: flex; gap: 12px; }
+.card .row button { margin: 0; }
+.banner {
+  background: #3a2f1a; border: 1px solid #8a6d2f; color: #ffe9b0;
+  border-radius: 14px; padding: 12px 16px; margin: 0 0 16px; text-align: left;
+}
+.banner button { margin: 12px 0 0; }
+.status { opacity: .85; min-height: 24px; }
+[hidden] { display: none !important; }
+
+/* Tablet: wider card, roomier type, buttons side by side. */
+@media (min-width: 600px) {
+  main { max-width: 560px; }
+  h1 { font-size: 34px; }
+  .actions { display: flex; gap: 12px; }
+  .actions button { flex: 1; }
+}
+/* Desktop: centred column stays readable, never stretched full width. */
+@media (min-width: 1024px) {
+  main { max-width: 640px; }
+  h1 { font-size: 40px; }
+  button:hover, .btn:hover { filter: brightness(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

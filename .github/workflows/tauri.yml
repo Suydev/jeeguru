@@ -1,0 +1,295 @@
+# JEE Guru — Tauri 2 native app, every chip.
+#
+# Landed location: .github/workflows/tauri.yml in the jeeguru repo,
+# with the app skeleton moved to native-app/ (src-tauri/ inside it).
+# This copy in ~/workspace/jeeguru-native-app/ is the draft of that file.
+#
+# Chips built (one leg each, fail-fast off so one red leg never hides
+# the evidence from the others):
+#   Linux   x64 (ubuntu-22.04 = oldest base, so the binary still runs
+#           on old lab PCs; GitHub sunsets this label Apr 2027 — move
+#           to ubuntu-24.04 then and say so in release notes)
+#           ARM64 (ubuntu-24.04-arm)
+#   Windows x64 (windows-2025), ARM64 (windows-11-arm)
+#   macOS   Apple Silicon (macos-15), Intel (macos-15-intel)
+#   Android arm64-v8a + armeabi-v7a + x86_64 in ONE debug APK.
+#           Phone and tablet are the same APK — tablet is a layout
+#           test (width/rotation/split-screen), not a separate build.
+# iOS/iPadOS is deliberately not here yet: it needs the paid Apple
+# account for any installable build. Add that leg at store time.
+#
+# Proof builds only: desktop installers unsigned, Android debug-signed
+# (installs by sideload; an unsigned release APK would not install at
+# all). Signing keys, when they exist, go in GitHub Environment
+# secrets entered by Suyash — never in this file, never in the repo.
+# Before any signing secret is added, pin every action below to a
+# full commit SHA (tags can be moved; SHAs cannot).
+#
+# No frontend build step: the shell loads the live web app and
+# frontendDist is static. When a bundled frontend lands, add
+# setup-node (cache: npm) + the build here and beforeBuildCommand
+# in tauri.conf.json in the same change.
+
+name: JEE Guru Tauri app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "native-app/**"
+      - ".github/workflows/tauri.yml"
+
+# Least privilege: building needs read only. The job that one day
+# creates a GitHub Release gets contents: write, alone.
+permissions:
+  contents: read
+
+# A newer push cancels the older proof run; a tag run (release
+# candidate, dispatched on the tag) is never cancelled mid-flight.
+concurrency:
+  group: tauri-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "false" # friendlier to the Rust cache in CI
+  TAURI_CLI_VERSION: "^2.0.0"
+
+jobs:
+  desktop:
+    name: desktop (${{ matrix.leg }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - leg: linux-x64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            bundles: appimage,deb,rpm
+          - leg: linux-arm64
+            os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            # No AppImage yet: its tooling is the flaky part on ARM.
+            # Add it back once proven on this runner, not before.
+            bundles: deb,rpm
+          - leg: windows-x64
+            os: windows-2025
+            target: x86_64-pc-windows-msvc
+            bundles: nsis,msi
+          - leg: windows-arm64
+            os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            bundles: nsis
+          - leg: macos-apple-silicon
+            os: macos-15
+            target: aarch64-apple-darwin
+            bundles: app,dmg
+          - leg: macos-intel
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            bundles: app,dmg
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux system libraries (WebKitGTK etc.)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev \
+            librsvg2-dev patchelf
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      # Rust compile is the slow part; cache it per chip so legs
+      # never poison each other's cache.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native-app/src-tauri -> target
+          key: ${{ matrix.target }}
+          cache-bin: false # tauri-cli is cached separately below
+          cache-on-failure: true
+
+      - name: Cache Tauri CLI
+        id: tauri-cli-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin
+          key: tauri-cli-${{ env.TAURI_CLI_VERSION }}-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Install Tauri CLI (cache miss only)
+        if: steps.tauri-cli-cache.outputs.cache-hit != 'true'
+        run: cargo install tauri-cli --version "${{ env.TAURI_CLI_VERSION }}" --locked
+
+      - name: Tool versions (build record)
+        shell: bash
+        run: |
+          rustc --version
+          cargo tauri --version
+
+      - name: Build
+        working-directory: native-app
+        run: cargo tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+
+      # Collect only the installers a student would download (not the
+      # .app folder's insides), checksum those exact bytes.
+      - name: Collect installers + checksum
+        shell: bash
+        run: |
+          mkdir -p dist
+          find "native-app/src-tauri/target/${{ matrix.target }}/release/bundle" \
+            -type f \( -iname '*.dmg' -o -iname '*.exe' -o -iname '*.msi' \
+              -o -iname '*.AppImage' -o -iname '*.deb' -o -iname '*.rpm' \) \
+            -exec cp {} dist/ \;
+          ls -lh dist
+          test -n "$(ls -A dist)" # empty dist = failed build, fail loud
+          cd dist
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum * > "../SHA256SUMS-${{ matrix.leg }}.txt"
+          else
+            shasum -a 256 * > "../SHA256SUMS-${{ matrix.leg }}.txt"
+          fi
+          cp "../SHA256SUMS-${{ matrix.leg }}.txt" .
+          cat "SHA256SUMS-${{ matrix.leg }}.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jeeguru-${{ matrix.leg }}
+          path: dist/**
+          if-no-files-found: error
+          retention-days: 14
+
+  android:
+    # One universal debug APK: phones + tablets, all three ABIs.
+    # Debug-signed on purpose — it installs by sideload for proof.
+    # The signed release APK/AAB waits for Suyash's keystore secrets.
+    name: android (debug APK, phone + tablet)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NDK_VERSION: 26.1.10909125
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Android SDK + NDK (pinned)
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;${{ env.NDK_VERSION }}"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/${{ env.NDK_VERSION }}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/${{ env.NDK_VERSION }}" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native-app/src-tauri -> target
+          key: android-all-abis
+          cache-bin: false
+          cache-on-failure: true
+
+      # Gradle downloads are the other slow part. Keyed on the
+      # generated Android project — commit gen/android once it exists
+      # so this key (and the shipped project) stops drifting.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('native-app/src-tauri/gen/android/**/*.gradle*', 'native-app/src-tauri/gen/android/**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+
+      - name: Cache Tauri CLI
+        id: tauri-cli-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin
+          key: tauri-cli-${{ env.TAURI_CLI_VERSION }}-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Install Tauri CLI (cache miss only)
+        if: steps.tauri-cli-cache.outputs.cache-hit != 'true'
+        run: cargo install tauri-cli --version "${{ env.TAURI_CLI_VERSION }}" --locked
+
+      - name: Build debug APK (all ABIs, phone + tablet)
+        working-directory: native-app
+        run: |
+          # Only generate the Android project if it is not committed yet.
+          if [ ! -d src-tauri/gen/android ]; then
+            cargo tauri android init
+          fi
+          cargo tauri android build --debug --apk \
+            --target aarch64 --target armv7 --target x86_64
+
+      - name: Collect APKs, prove signature, checksum
+        shell: bash
+        run: |
+          mkdir -p dist
+          find native-app/src-tauri/gen/android/app/build/outputs/apk \
+            -type f -name '*.apk' -exec cp {} dist/ \;
+          ls -lh dist
+          test -n "$(ls -A dist)"
+          # Prove every APK is really signed (debug key) and therefore
+          # installable — an unsigned APK is a red build, not a file.
+          for apk in dist/*.apk; do
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$apk"
+            echo "signed OK: $apk"
+          done
+          cd dist
+          sha256sum *.apk > ../SHA256SUMS-android-debug.txt
+          cp ../SHA256SUMS-android-debug.txt .
+          cat SHA256SUMS-android-debug.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jeeguru-android-debug-apk
+          path: dist/**
+          if-no-files-found: error
+          retention-days: 14
+
+  checksums:
+    # One SHA256SUMS.txt over the exact uploaded bytes of every leg.
+    # Runs only if ALL legs passed — a partial checksum file that
+    # looks complete is worse than none.
+    name: combined checksums
+    needs: [desktop, android]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jeeguru-*
+          path: release-files
+          merge-multiple: true
+
+      - name: Build + verify SHA256SUMS.txt
+        shell: bash
+        run: |
+          cd release-files
+          ls -lh
+          # Installers/APKs only; per-leg SHA256SUMS-*.txt stay as
+          # their own record and are not hashed into the combined file.
+          # -d '\n': installer names contain spaces ("JEE Guru_...").
+          find . -maxdepth 1 -type f ! -name 'SHA256SUMS*.txt' -printf '%f\n' \
+            | sort | xargs -d '\n' sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jeeguru-checksums
+          path: release-files/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

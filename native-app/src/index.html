@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JEE Guru</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>JEE Guru</h1>
+  <p class="tagline">Free Concept Notes + PYQ teacher</p>
+
+  <div id="offline" class="banner" hidden>
+    <span id="offline-text"></span>
+    <button id="retry" type="button">Try again</button>
+  </div>
+
+  <section id="update-card" class="card" hidden aria-live="polite">
+    <h2 id="update-title"></h2>
+    <ul id="update-notes"></ul>
+    <div class="row">
+      <button id="update-now" type="button">Update</button>
+      <button id="update-later" type="button" class="secondary">Later</button>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="open" type="button">Open JEE Guru</button>
+    <button id="signin" type="button" class="secondary">Sign in</button>
+  </div>
+  <p id="status" class="status" aria-live="polite"></p>
+</main>
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
