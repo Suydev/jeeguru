@@ -102,7 +102,20 @@ way BEFORE flipping DNS.
 - Backups: daily scheduled export outside Supabase
   (`scripts/export_jeeguru_cloud_backup.py`; SQL dump + CSVs +
   manifest to Drive folder `jeerag-backups/cloud-db/` and local
-  disk). Database URL private copy lives in Drive
+  disk). Since 2026-12-12 the daily export is incremental: full
+  weekly, delta (changed rows only, upsert dump) on other days;
+  restore = latest full dump, then delta dumps in stamp order.
+  The live exporter keeps its state beside the exports; a manual
+  run must reset that state or the uploaded chain gains a gap.
+- Egress (transfer) rules, 2026-12-12 audit + fix: sync pulls are
+  incremental (`since` watermark per account on-device, 2-minute
+  overlap; full pull only first time or unknown chat), pushes send
+  only changed exchanges (payload hash per exchange) and the server
+  acks id + updatedAt only (never echoes payloads), deck and
+  settings merge onto on-device caches, and the session check is
+  read-only (last-seen touched at most hourly). Before this, every
+  app load re-downloaded all chats/exchanges/deck: measured pace
+  was about 0.85 GB/month of the 5 GB free egress at 75 MAU. Database URL private copy lives in Drive
   `jeerag-backups/jeerag-database-url-PRIVATE.txt` — never in
   repo/chat. Free tier breaks first on DB size + egress; watch
   usage, keep the DB slim (user data only).

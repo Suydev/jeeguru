@@ -17,11 +17,7 @@
  * editing a concept's words honestly starts it fresh.
  */
 import { useSyncExternalStore } from 'react'
-import {
-  pullCollection,
-  pushCollection,
-  type SettingsCloudRecord,
-} from '@/lib/cloudSync'
+import { pullSettingsPayload, pushSettingsKey } from '@/lib/cloudSync'
 
 export type ConceptMemoryStatus = 'remembered' | 'not-yet'
 
@@ -164,23 +160,7 @@ interface MemoryPayload {
 /** Mirror the local map into the account's settings record. */
 export async function pushConceptMemory(): Promise<void> {
   try {
-    let payload: Record<string, unknown> = {}
-    try {
-      const pulled =
-        await pullCollection<SettingsCloudRecord<Record<string, unknown>>>(
-          'settings',
-        )
-      const rec = pulled.records.find((r) => r.id === 'settings')
-      if (rec?.payload && typeof rec.payload === 'object') {
-        payload = { ...rec.payload }
-      }
-    } catch {
-      // first push for this account: start from an empty payload
-    }
-    payload.conceptMemory = load()
-    await pushCollection('settings', [
-      { id: 'settings', payload, updatedAt: new Date().toISOString() },
-    ])
+    await pushSettingsKey('conceptMemory', load())
   } catch {
     // offline or signed out: the local store remains the truth
   }
@@ -189,10 +169,8 @@ export async function pushConceptMemory(): Promise<void> {
 /** Merge the cloud map into the local store; true when anything changed. */
 export async function pullConceptMemory(): Promise<boolean> {
   try {
-    const pulled =
-      await pullCollection<SettingsCloudRecord<MemoryPayload>>('settings')
-    const rec = pulled.records.find((r) => r.id === 'settings')
-    const cloud = rec?.payload?.conceptMemory
+    const payload = (await pullSettingsPayload()) as MemoryPayload | null
+    const cloud = payload?.conceptMemory
     if (!cloud) return false
     const local = { ...load() }
     let changed = false

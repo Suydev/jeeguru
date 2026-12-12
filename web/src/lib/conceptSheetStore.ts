@@ -11,11 +11,7 @@
  * every cloud failure is silent.
  */
 import type { ConceptSheet } from '@/lib/api'
-import {
-  pullCollection,
-  pushCollection,
-  type SettingsCloudRecord,
-} from '@/lib/cloudSync'
+import { pullSettingsPayload, pushSettingsKey } from '@/lib/cloudSync'
 
 export interface SavedConceptSheet {
   chapter: string
@@ -81,23 +77,7 @@ interface SheetsPayload {
 /** Mirror the local map into the account's settings record. */
 export async function pushConceptSheets(): Promise<void> {
   try {
-    let payload: Record<string, unknown> = {}
-    try {
-      const pulled =
-        await pullCollection<SettingsCloudRecord<Record<string, unknown>>>(
-          'settings',
-        )
-      const rec = pulled.records.find((r) => r.id === 'settings')
-      if (rec?.payload && typeof rec.payload === 'object') {
-        payload = { ...rec.payload }
-      }
-    } catch {
-      // first push for this account: start from an empty payload
-    }
-    payload.conceptSheets = load()
-    await pushCollection('settings', [
-      { id: 'settings', payload, updatedAt: new Date().toISOString() },
-    ])
+    await pushSettingsKey('conceptSheets', load())
   } catch {
     // offline or signed out: the local store remains the truth
   }
@@ -106,10 +86,8 @@ export async function pushConceptSheets(): Promise<void> {
 /** Merge the cloud map into the local store; true when anything changed. */
 export async function pullConceptSheets(): Promise<boolean> {
   try {
-    const pulled =
-      await pullCollection<SettingsCloudRecord<SheetsPayload>>('settings')
-    const rec = pulled.records.find((r) => r.id === 'settings')
-    const cloud = rec?.payload?.conceptSheets
+    const payload = (await pullSettingsPayload()) as SheetsPayload | null
+    const cloud = payload?.conceptSheets
     if (!cloud) return false
     const local = load()
     let changed = false

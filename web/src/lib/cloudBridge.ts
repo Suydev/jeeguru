@@ -60,6 +60,63 @@ function saveWatermark(mark: Record<string, number>) {
   }
 }
 
+const PULL_MARK_BASE = 'jeeguru:cloud-pull:v1'
+const EXCHANGE_HASH_BASE = 'jeeguru:cloud-exchange-hash:v1'
+
+function scopedKey(base: string): string {
+  const scope = chatAccountScope()
+  return scope ? `${base}:${scope}` : base
+}
+
+/** Server time of the last successful pull: the next pull asks only
+ *  for rows changed after it (2026-12-12 egress fix — before, every
+ *  app load downloaded every chat and exchange again). */
+function loadPullMark(): string | null {
+  try {
+    return localStorage.getItem(scopedKey(PULL_MARK_BASE))
+  } catch {
+    return null
+  }
+}
+
+function savePullMark(serverNow: string) {
+  try {
+    localStorage.setItem(scopedKey(PULL_MARK_BASE), serverNow)
+  } catch {
+    return
+  }
+}
+
+/** Hash of each exchange payload as last pushed, so a changed chat
+ *  re-pushes only the exchanges that actually changed. */
+function loadExchangeHashes(): Record<string, string> {
+  try {
+    return JSON.parse(
+      localStorage.getItem(scopedKey(EXCHANGE_HASH_BASE)) ?? '{}',
+    ) as Record<string, string>
+  } catch {
+    return {}
+  }
+}
+
+function saveExchangeHashes(hashes: Record<string, string>) {
+  try {
+    localStorage.setItem(scopedKey(EXCHANGE_HASH_BASE), JSON.stringify(hashes))
+  } catch {
+    return
+  }
+}
+
+function hashPayload(value: unknown): string {
+  const text = JSON.stringify(value) ?? ''
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return `${text.length}:${(h >>> 0).toString(36)}`
+}
+
 const iso = (ms: number) => new Date(ms).toISOString()
 const ms = (isoText: string) => {
   const t = Date.parse(isoText)
@@ -87,26 +144,43 @@ function exchangeRecords(chat: StoredChat): ExchangeCloudRecord<ExchangeData>[] 
   }))
 }
 
-async function pushChat(chat: StoredChat): Promise<void> {
+async function pushChat(
+  chat: StoredChat,
+  hashes: Record<string, string>,
+): Promise<void> {
   await pushCollection('chats', [chatRecord(chat)])
-  const records = exchangeRecords(chat)
-  for (let i = 0; i < records.length; i += 100) {
-    await pushCollection('exchanges', records.slice(i, i + 100))
+  const changed = exchangeRecords(chat).filter(
+    (rec) => hashes[rec.id] !== hashPayload(rec.payload),
+  )
+  for (let i = 0; i < changed.length; i += 100) {
+    await pushCollection('exchanges', changed.slice(i, i + 100))
   }
+  for (const rec of changed) hashes[rec.id] = hashPayload(rec.payload)
 }
 
 /** Push every local chat that changed since its watermark, plus a
  *  tombstone for every watermarked chat that no longer exists locally. */
 export async function pushLocalChats(): Promise<void> {
   const mark = loadWatermark()
+  const hashes = loadExchangeHashes()
   const summaries = listChats()
   const live = new Set(summaries.map((c) => c.id))
   for (const summary of summaries) {
-    if ((mark[summary.id] ?? 0) >= summary.updatedAt) continue
+    if ((mark[summary.id] ?? 0) >= summary.updatedAt) {
+      // Already pushed before hash tracking existed: seed hashes from
+      // the local copy instead of re-uploading everything once.
+      const chat = readChat(summary.id)
+      if (chat) {
+        for (const rec of exchangeRecords(chat)) {
+          hashes[rec.id] ??= hashPayload(rec.payload)
+        }
+      }
+      continue
+    }
     const chat = readChat(summary.id)
     if (!chat) continue
     try {
-      await pushChat(chat)
+      await pushChat(chat, hashes)
       mark[summary.id] = summary.updatedAt
     } catch {
       // offline or signed out: the watermark stays, next pass retries
@@ -129,6 +203,7 @@ export async function pushLocalChats(): Promise<void> {
       // keep the watermark so the tombstone is retried
     }
   }
+  saveExchangeHashes(hashes)
   saveWatermark(mark)
 }
 
@@ -142,10 +217,25 @@ export async function pushLocalChats(): Promise<void> {
 export async function syncOnSignIn(): Promise<boolean> {
   let changed = false
   try {
-    const [chatPull, exchangePull] = await Promise.all([
-      pullCollection<ChatCloudRecord>('chats'),
-      pullCollection<ExchangeCloudRecord<ExchangeData>>('exchanges'),
+    const since = loadPullMark() ?? undefined
+    let [chatPull, exchangePull] = await Promise.all([
+      pullCollection<ChatCloudRecord>('chats', { since }),
+      pullCollection<ExchangeCloudRecord<ExchangeData>>('exchanges', {
+        since,
+      }),
     ])
+    // Incremental rows only merge safely onto a local copy. A changed
+    // chat this device has never seen needs its full exchange set, so
+    // fall back to one full pull in that rare case.
+    if (
+      since &&
+      chatPull.records.some((rec) => !rec.deletedAt && !readChat(rec.id))
+    ) {
+      ;[chatPull, exchangePull] = await Promise.all([
+        pullCollection<ChatCloudRecord>('chats'),
+        pullCollection<ExchangeCloudRecord<ExchangeData>>('exchanges'),
+      ])
+    }
     const byChat = new Map<string, ExchangeCloudRecord<ExchangeData>[]>()
     for (const rec of exchangePull.records) {
       const list = byChat.get(rec.chatId) ?? []
@@ -171,11 +261,16 @@ export async function syncOnSignIn(): Promise<boolean> {
       const updatedAt = ms(rec.updatedAt)
       const local = readChat(rec.id)
       if (local && local.updatedAt >= updatedAt) continue
-      const exchanges = (byChat.get(rec.id) ?? [])
+      const pulledExchanges = (byChat.get(rec.id) ?? [])
         .slice()
         .sort((a, b) => a.seq - b.seq)
         .map((r) => r.payload)
-      if (!local && exchanges.length === 0) continue
+      if (!local && pulledExchanges.length === 0) continue
+      // Incremental pull carries only changed exchanges: merge by id
+      // onto the local copy instead of replacing the whole chat.
+      const merged = new Map((local?.exchanges ?? []).map((e) => [e.id, e]))
+      for (const e of pulledExchanges) merged.set(e.id, e)
+      const exchanges = [...merged.values()].sort((a, b) => a.id - b.id)
       writeChat({
         id: rec.id,
         title: rec.title ?? local?.title ?? 'Untitled chat',
@@ -183,14 +278,26 @@ export async function syncOnSignIn(): Promise<boolean> {
         updatedAt,
         exchangeCount: exchanges.length,
         settingsLabel: local?.settingsLabel ?? '',
-        exchanges: exchanges.length ? exchanges : (local?.exchanges ?? []),
+        exchanges,
       })
       mark[rec.id] = Math.max(mark[rec.id] ?? 0, updatedAt)
       changed = true
     }
     saveWatermark(mark)
+    const hashes = loadExchangeHashes()
+    for (const rec of exchangePull.records) {
+      hashes[rec.id] = hashPayload(rec.payload)
+    }
+    saveExchangeHashes(hashes)
+    // Two minutes of overlap: a row written while the pull ran can
+    // never fall between the query and the watermark.
+    const newest =
+      chatPull.serverNow > exchangePull.serverNow
+        ? chatPull.serverNow
+        : exchangePull.serverNow
+    savePullMark(new Date(ms(newest) - 120_000).toISOString())
 
-    if (chatPull.records.length === 0) {
+    if (!since && chatPull.records.length === 0) {
       const localSummaries = listChats()
       if (localSummaries.length > 0) {
         const chats: ChatCloudRecord[] = []

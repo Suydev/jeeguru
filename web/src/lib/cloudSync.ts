@@ -1,3 +1,4 @@
+import { chatAccountScope } from './chatStore'
 import { recordAppError, type AppErrorWhere } from './errorLog'
 
 export type CloudCollection =
@@ -228,4 +229,73 @@ export function readRememberedRunId(): string | null {
   } catch {
     return null
   }
+}
+
+/** Settings record cache (2026-12-12 egress fix): the settings payload
+ *  (concept memory + saved sheets, up to ~20 KB) used to be downloaded
+ *  in full before every push and on every pull. Now the last seen
+ *  payload + its updatedAt are cached on-device; pulls ask only for
+ *  rows newer than that (unchanged = empty reply), and a push patches
+ *  one key onto the cached payload after the same cheap check, so
+ *  other keys from another device still survive. */
+const SETTINGS_CACHE_KEY = 'jeeguru:settings-cache:v1'
+
+interface SettingsCache {
+  payload: Record<string, unknown>
+  updatedAt: string
+}
+
+function loadSettingsCache(): SettingsCache | null {
+  try {
+    const raw = JSON.parse(
+      localStorage.getItem(`${SETTINGS_CACHE_KEY}:${chatAccountScope() ?? 'local'}`) ?? 'null',
+    ) as SettingsCache | null
+    return raw && typeof raw.updatedAt === 'string' && raw.payload
+      ? raw
+      : null
+  } catch {
+    return null
+  }
+}
+
+function saveSettingsCache(cache: SettingsCache) {
+  try {
+    localStorage.setItem(`${SETTINGS_CACHE_KEY}:${chatAccountScope() ?? 'local'}`, JSON.stringify(cache))
+  } catch {
+    return
+  }
+}
+
+/** Current settings payload, downloading it only when it changed. */
+export async function pullSettingsPayload(): Promise<Record<
+  string,
+  unknown
+> | null> {
+  const cache = loadSettingsCache()
+  const pulled = await pullCollection<
+    SettingsCloudRecord<Record<string, unknown>>
+  >('settings', cache ? { since: cache.updatedAt } : {})
+  const rec = pulled.records.find((r) => r.id === 'settings')
+  if (rec?.payload && typeof rec.payload === 'object') {
+    saveSettingsCache({ payload: rec.payload, updatedAt: rec.updatedAt })
+    return rec.payload
+  }
+  return cache?.payload ?? null
+}
+
+/** Patch one key of the settings payload without a full download. */
+export async function pushSettingsKey(
+  key: string,
+  value: unknown,
+): Promise<void> {
+  let payload: Record<string, unknown> = {}
+  try {
+    payload = { ...((await pullSettingsPayload()) ?? {}) }
+  } catch {
+    payload = { ...(loadSettingsCache()?.payload ?? {}) }
+  }
+  payload[key] = value
+  const updatedAt = new Date().toISOString()
+  await pushCollection('settings', [{ id: 'settings', payload, updatedAt }])
+  saveSettingsCache({ payload, updatedAt })
 }

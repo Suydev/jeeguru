@@ -79,6 +79,59 @@ function snapshotFromCloud(records: CloudDeckRecord[]): DeckSnapshot {
   }
 }
 
+/** On-device deck cache + pull watermark (2026-12-12 egress fix):
+ *  sync downloads only cards changed since the last pull and merges
+ *  them onto this cache, instead of the whole deck every time. */
+const DECK_CACHE_KEY = 'jeeguru.deck.cache.v1'
+
+interface DeckCache {
+  records: CloudDeckRecord[]
+  since: string
+}
+
+function deckCacheKey(account: string): string {
+  return `${DECK_CACHE_KEY}.${account}`
+}
+
+function readDeckCache(account: string): DeckCache | null {
+  try {
+    const raw = JSON.parse(
+      localStorage.getItem(deckCacheKey(account)) ?? 'null',
+    ) as DeckCache | null
+    return raw && Array.isArray(raw.records) && raw.since ? raw : null
+  } catch {
+    return null
+  }
+}
+
+function writeDeckCache(account: string, cache: DeckCache) {
+  try {
+    localStorage.setItem(deckCacheKey(account), JSON.stringify(cache))
+  } catch {
+    return
+  }
+}
+
+/** Pull only changed cards and merge onto the cache (full pull when
+ *  this device has no cache yet). Returns active records. */
+async function pullDeckMerged(account: string): Promise<CloudDeckRecord[]> {
+  const cache = readDeckCache(account)
+  const pulled = await pullCollection<CloudDeckRecord>(
+    'deck_entries',
+    cache ? { since: cache.since } : {},
+  )
+  const byId = new Map((cache?.records ?? []).map((r) => [r.id, r]))
+  for (const rec of pulled.records) byId.set(rec.id, rec)
+  const records = [...byId.values()]
+  const since = new Date(
+    Date.parse(pulled.serverNow) - 120_000,
+  ).toISOString()
+  writeDeckCache(account, { records, since })
+  return records.filter(
+    (record) => !record.deletedAt && record.status !== 'deleted',
+  )
+}
+
 function cloudRecord(card: DeckCard, key: string, updatedAt = new Date().toISOString()): CloudDeckRecord {
   return {
     id: String(card.id),
@@ -105,7 +158,7 @@ export async function syncAccountDeck(): Promise<DeckSnapshot> {
   const account = cloudAccountId
   const seq = ++syncSeq
   await importSignedOutDueCardsToAccount()
-  const pulled = await pullCollection<CloudDeckRecord>('deck_entries')
+  const active = await pullDeckMerged(account)
   // A pull that started for an earlier account (or an earlier sync) must
   // never overwrite the live snapshot: the account switch (or the newer
   // sync) owns it now. Returning this pull's rows would show one
@@ -118,9 +171,6 @@ export async function syncAccountDeck(): Promise<DeckSnapshot> {
       ? (getCachedDeck() ?? EMPTY_SNAPSHOT)
       : EMPTY_SNAPSHOT
   }
-  const active = pulled.records.filter(
-    (record) => !record.deletedAt && record.status !== 'deleted',
-  )
   const registry: Record<string, DeckCardId> = {}
   for (const record of active) {
     if (record.payload.sourceKey) registry[record.payload.sourceKey] = record.id
@@ -256,12 +306,10 @@ async function importSignedOutDueCardsToAccount(): Promise<void> {
   try {
     const [legacy, cloud] = await Promise.all([
       fetch('/api/cards').then((res) => json<DeckSnapshot>(res, 'Loading local deck')),
-      pullCollection<CloudDeckRecord>('deck_entries'),
+      pullDeckMerged(accountId),
     ])
     const existing = new Set(
-      cloud.records
-        .filter((record) => !record.deletedAt && record.status !== 'deleted')
-        .map((record) => record.payload.sourceKey),
+      cloud.map((record) => record.payload.sourceKey),
     )
     const keyById = new Map(Object.entries(signedOutRegistry).map(([key, id]) => [String(id), key]))
     const records: CloudDeckRecord[] = []
@@ -435,10 +483,18 @@ function newCloudId(key: string): string {
 }
 
 async function loadCloudRecords(): Promise<CloudDeckRecord[]> {
-  const pulled = await pullCollection<CloudDeckRecord>('deck_entries')
-  return pulled.records.filter(
-    (record) => !record.deletedAt && record.status !== 'deleted',
-  )
+  if (!cloudAccountId) return []
+  return pullDeckMerged(cloudAccountId)
+}
+
+/** Keep the on-device cache in step after a local mutation. */
+function cacheDeckMutation(record: CloudDeckRecord) {
+  if (!cloudAccountId) return
+  const cache = readDeckCache(cloudAccountId)
+  if (!cache) return
+  const byId = new Map(cache.records.map((r) => [r.id, r]))
+  byId.set(record.id, record)
+  writeDeckCache(cloudAccountId, { ...cache, records: [...byId.values()] })
 }
 
 export async function saveCard(input: SaveCardInput): Promise<SaveResult> {
@@ -509,6 +565,7 @@ async function saveCardToAccount(
       throw new Error('The server did not confirm the save')
     }
     recordSaved(key, card.id)
+    cacheDeckMutation(record)
     setSnapshot(snapshotFromCloud([...records, record]))
     return { status: 'saved', id: card.id }
   } catch (e) {
@@ -617,6 +674,7 @@ async function gradeAccountCard(
   if (!pushed.accepted.some((r) => r.id === updated.id)) {
     throw new Error('That card could not be graded')
   }
+  cacheDeckMutation(updated)
   const nextRecords = records.map((r) => (r.id === updated.id ? updated : r))
   setSnapshot(snapshotFromCloud(nextRecords))
   return {
@@ -651,6 +709,7 @@ async function removeAccountCard(id: DeckCardId): Promise<void> {
     throw new Error('That card could not be removed')
   }
   forgetId(id)
+  cacheDeckMutation(deleted)
   setSnapshot(snapshotFromCloud(records.filter((r) => r.id !== deleted.id)))
 }
 

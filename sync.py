@@ -49,7 +49,7 @@ _UPSERT = {
         "ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, "
         "updated_at = EXCLUDED.updated_at, deleted_at = EXCLUDED.deleted_at "
         "WHERE chats.account_id = EXCLUDED.account_id "
-        "AND chats.updated_at < EXCLUDED.updated_at RETURNING *"),
+        "AND chats.updated_at < EXCLUDED.updated_at RETURNING id, updated_at"),
     "exchanges": (
         "INSERT INTO exchanges (id, chat_id, account_id, seq, payload, updated_at) "
         "SELECT %(id)s, %(chat_id)s, %(account_id)s, %(seq)s, %(payload)s, %(updated_at)s "
@@ -57,7 +57,7 @@ _UPSERT = {
         "ON CONFLICT (id) DO UPDATE SET seq = EXCLUDED.seq, payload = EXCLUDED.payload, "
         "updated_at = EXCLUDED.updated_at "
         "WHERE exchanges.account_id = EXCLUDED.account_id "
-        "AND exchanges.updated_at < EXCLUDED.updated_at RETURNING *"),
+        "AND exchanges.updated_at < EXCLUDED.updated_at RETURNING id, updated_at"),
     "generated_items": (
         "INSERT INTO generated_items (id, account_id, exchange_id, kind, payload, updated_at) "
         "SELECT %(id)s, %(account_id)s, %(exchange_id)s, %(kind)s, %(payload)s, %(updated_at)s "
@@ -65,20 +65,20 @@ _UPSERT = {
         "ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload, "
         "updated_at = EXCLUDED.updated_at "
         "WHERE generated_items.account_id = EXCLUDED.account_id "
-        "AND generated_items.updated_at < EXCLUDED.updated_at RETURNING *"),
+        "AND generated_items.updated_at < EXCLUDED.updated_at RETURNING id, updated_at"),
     "deck_entries": (
         "INSERT INTO deck_entries (id, account_id, payload, status, updated_at, deleted_at) "
         "VALUES (%(id)s, %(account_id)s, %(payload)s, %(status)s, %(updated_at)s, %(deleted_at)s) "
         "ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload, status = EXCLUDED.status, "
         "updated_at = EXCLUDED.updated_at, deleted_at = EXCLUDED.deleted_at "
         "WHERE deck_entries.account_id = EXCLUDED.account_id "
-        "AND deck_entries.updated_at < EXCLUDED.updated_at RETURNING *"),
+        "AND deck_entries.updated_at < EXCLUDED.updated_at RETURNING id, updated_at"),
     "settings": (
         "INSERT INTO settings (account_id, payload, updated_at) "
         "VALUES (%(account_id)s, %(payload)s, %(updated_at)s) "
         "ON CONFLICT (account_id) DO UPDATE SET payload = EXCLUDED.payload, "
         "updated_at = EXCLUDED.updated_at "
-        "WHERE settings.updated_at < EXCLUDED.updated_at RETURNING *"),
+        "WHERE settings.updated_at < EXCLUDED.updated_at RETURNING account_id, updated_at"),
 }
 
 
@@ -111,7 +111,10 @@ def _apply(con, collection: str, account_id: str, records: list[dict[str, Any]],
         row = con.execute(_UPSERT[collection],
                           _params(collection, account_id, rec, now)).fetchone()
         if row:
-            accepted.append(_public(collection, row))
+            # Ack only (id + updatedAt): echoing the full payload back
+            # doubled Supabase egress on every push (2026-12-12 audit).
+            accepted.append({"id": row.get("id", "settings"),
+                             "updatedAt": _iso(row["updated_at"])})
     return accepted
 
 

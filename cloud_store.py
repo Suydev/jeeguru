@@ -156,7 +156,14 @@ def fetch_since(con, table: str, account_id: str,
     read path."""
     if table not in _SYNC_TABLES.values() and table != "settings":
         raise ValueError(f"unknown sync table {table!r}")
-    sql = f"SELECT * FROM {table} WHERE account_id = %s"
+    cols = {
+        "chats": "id, title, created_at, updated_at, deleted_at",
+        "exchanges": "id, chat_id, seq, payload, updated_at",
+        "generated_items": "id, exchange_id, kind, payload, updated_at",
+        "deck_entries": "id, payload, status, updated_at, deleted_at",
+        "settings": "payload, updated_at",
+    }[table]
+    sql = f"SELECT {cols} FROM {table} WHERE account_id = %s"
     params: list[Any] = [account_id]
     if since:
         sql += " AND updated_at > %s"

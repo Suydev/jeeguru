@@ -795,16 +795,23 @@ def change_password(req: Request):
 
 
 def current_account(con, cookies: Mapping[str, str]) -> Optional[dict[str, Any]]:
-    """Return account dict for a live session cookie (touching last_seen_at)."""
+    """Return account dict for a live session cookie.
+
+    Read-only on the hot path (2026-12-12 egress audit: this ran as a
+    write on EVERY gated request, twice per ask, every 5s Studio poll).
+    last_seen_at is touched at most once an hour per session."""
     sid = _session_id(cookies)
     if not sid:
         return None
     return con.execute(
-        "UPDATE sessions s SET last_seen_at = now() "
-        "FROM accounts a "
-        "WHERE s.id = %s AND s.expires_at > now() AND a.id = s.account_id "
-        "RETURNING a.id, a.name, a.email, a.auth_user_id, a.imported_at, "
-        "s.expires_at", (sid,)).fetchone()
+        "WITH s AS (SELECT id, account_id, expires_at, last_seen_at "
+        "FROM sessions WHERE id = %s AND expires_at > now()), "
+        "touch AS (UPDATE sessions SET last_seen_at = now() "
+        "WHERE id IN (SELECT id FROM s "
+        "WHERE last_seen_at < now() - interval '1 hour')) "
+        "SELECT a.id, a.name, a.email, a.auth_user_id, a.imported_at, "
+        "s.expires_at FROM s JOIN accounts a ON a.id = s.account_id",
+        (sid,)).fetchone()
 
 
 def session(req: Request):

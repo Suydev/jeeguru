@@ -174,5 +174,36 @@ await test('a tombstone for an unknown chat is a harmless no-op', async () => {
   assert.deepEqual(puts, [])
 })
 
+await test('second sync pulls only since the watermark; push sends only changed exchanges', async () => {
+  mem.clear()
+  seedChat('chat-y', T0 + 1000)
+  const gets: string[] = []
+  const puts: { url: string; body: { records: { id: string }[] } }[] = []
+  Object.defineProperty(globalThis, 'fetch', {
+    value: async (url: string, init?: { method?: string; body?: string }) => {
+      const method = init?.method ?? 'GET'
+      if (method === 'GET') {
+        gets.push(url)
+        const records = url.startsWith('/api/sync/chats')
+          ? [{ id: 'chat-y', payload: null, title: 'What is torque?', createdAt: iso(T0), updatedAt: iso(T0 + 500), deletedAt: null }]
+          : []
+        return { ok: true, status: 200, json: async () => ({ collection: 'x', serverNow: iso(T0 + 9000), records }) }
+      }
+      const body = JSON.parse(init?.body ?? '{}')
+      puts.push({ url, body })
+      return { ok: true, status: 200, json: async () => ({ collection: 'x', serverNow: iso(T0 + 9000), accepted: body.records }) }
+    },
+    configurable: true,
+  })
+  await syncOnSignIn()
+  const firstExchangePuts = puts.filter((x) => x.url === '/api/sync/exchanges')
+  assert.equal(firstExchangePuts.length, 1, 'first push sends the exchange')
+  gets.length = 0
+  puts.length = 0
+  await syncOnSignIn()
+  assert.ok(gets.length > 0 && gets.every((u) => u.includes('since=')), `second pull is incremental: ${gets}`)
+  assert.deepEqual(puts.filter((x) => x.url === '/api/sync/exchanges'), [], 'unchanged exchange is not re-pushed')
+})
+
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)
