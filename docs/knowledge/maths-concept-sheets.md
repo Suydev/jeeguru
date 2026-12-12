@@ -384,3 +384,5 @@ prefix before matching, and `browser_export.py` publishes a
 alone never published Physics/Maths pieces, so all 71 sheets showed the
 honest-gap reply live). Guard: `tests/check_concept_sheet_index.py` asserts
 every covered row opens by its library name.
+Rows already published by the notes-PDF loop (Chemistry) are skipped in
+that second pass — one piece id per sheet, never a duplicate.

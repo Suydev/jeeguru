@@ -437,6 +437,7 @@ def main() -> None:
     # ------------------------------------------------------------------
     sheet_slugs = Slugger()
     sheet_count = 0
+    sheet_piece_ids = set()
     for f in src.execute("SELECT file FROM files ORDER BY file"):
         chapter_payload = concept_sheet.build(f["file"])
         if not chapter_payload or chapter_payload.get("gap"):
@@ -459,6 +460,7 @@ def main() -> None:
         h = sha256(data)[:8]
         p = write_piece(f"sheets/{slugify(subject)}/{slug}.{h}.json.gz", data)
         register(f"sheet:{f['file']}", p, f"concept sheet: {f['file']}")
+        sheet_piece_ids.add(f"sheet:{f['file']}")
         sheet_count += 1
     # Library rows for Physics/Maths carry maths:/physics: file names that
     # no notes PDF has, so the loop above never published their pieces and
@@ -466,6 +468,11 @@ def main() -> None:
     # Publish every covered library row under its own file name too.
     for row in concept_sheet.index():
         if not row.get("covered"):
+            continue
+        # Chemistry rows are notes files the loop above already
+        # published (with their topic sheets); registering them again
+        # duplicated 41 piece ids and inflated counts.sheets to 224.
+        if f"sheet:{row['file']}" in sheet_piece_ids:
             continue
         chapter_payload = concept_sheet.build(row["file"])
         if not chapter_payload or not chapter_payload.get("covered"):
