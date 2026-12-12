@@ -1,8 +1,8 @@
 {
  "format": "jeeguru-browser-data-v2",
- "generation": "g-8d95dc7ce050",
- "builtFromCommit": "965862243846044be41088758a45f0584e52d918",
- "sourceIndexSha256": "8d95dc7ce050f0827dbbb1625e51753dc8dd50a55b6d363e1f759cca8dc187d2",
+ "generation": "g-5119e447ef77",
+ "builtFromCommit": "f27ebd967af3a9b4ab3bd7c5ac47647c1a95c249",
+ "sourceIndexSha256": "5119e447ef776b5fa75bf78f42d5be55090b25eefac468a9d469bf4bb473c3c0",
  "fileIds": {
   "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf": "1-pre-calculus-basic-maths-notes-t25j1-min-pdf",
   "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf": "10-constraint-relations-and-springs-t25j1-min-pdf",
@@ -143,27 +143,27 @@
   "questions": 21949,
   "files": 133,
   "diagrams": 6169,
-  "sheets": 224
+  "sheets": 183
  },
  "pieces": [
   {
    "id": "notes-index",
-   "url": "idx/g-8d95dc7ce050/notes.db",
-   "sha256": "78e326814d4c330c2021cfa94827c159ab5f540c6f3372355dc48e59f6addebd",
+   "url": "idx/g-5119e447ef77/notes.db",
+   "sha256": "2e2fdf4c6cd857b095a3c155a58200dfd3f4b2afc12be7471b65b7bcd16da5e8",
    "bytes": 18694144,
    "covers": "notes search index: chunks FTS (verbatim), diagrams, meaning model+vectors, files, cards"
   },
   {
    "id": "bank-index",
-   "url": "idx/g-8d95dc7ce050/bank.db",
-   "sha256": "dbe522f3bf6afc31d71b60befc8984f451085f6120b887c1647a2a24cbc09313",
-   "bytes": 25280512,
-   "covers": "bank search index: questions FTS, slim question metadata, papers, topic assignments, unique labels"
+   "url": "idx/g-5119e447ef77/bank.db",
+   "sha256": "51578f527642ecd101bdb528d592cb76f0ecc31f9ca01efc2cce2aab6949c376",
+   "bytes": 35672064,
+   "covers": "bank search index: questions FTS, slim question metadata + unified tags, papers, topic assignments with difficulty/unique"
   },
   {
    "id": "catalog",
    "url": "idx/catalog.json",
-   "sha256": "8d7caae40e57efe71e763b3cadf40ec5bcdb5f5ba01598a3a66c88f911b38dea",
+   "sha256": "70cf4264685a68cd3a23fa177146674a4d37783c18774d4bea06ea2721cf94d3",
    "bytes": 984457,
    "covers": "files + sheets catalogue and drill meta (first paint)"
   },
@@ -1849,9 +1849,9 @@
   },
   {
    "id": "bank-meta",
-   "url": "idx/g-8d95dc7ce050/bank-meta.json.gz",
-   "sha256": "b019ab4cbe5e08365565df1e9e121e28c413cb5d7283e9e97fda45477e4547ce",
-   "bytes": 1234684,
+   "url": "idx/g-5119e447ef77/bank-meta.json.gz",
+   "sha256": "1d74b605116280971ac43810c828b80f18e1270cbc434e77ea8d888ee8e80f77",
+   "bytes": 1745872,
    "covers": "slim drill metadata for every question (filter/count/queue map)"
   },
   {
@@ -2639,293 +2639,6 @@
    "covers": "concept sheet: 99 CHEMISTRY IONIC EQUILIBRIUM NOTES BEST1-min.pdf"
   },
   {
-   "id": "sheet:74 CHEMISTRY ALCOHOLS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-alcohols.77872733.json.gz",
-   "sha256": "778727335a4289279723669b5b6b71a085e2cda2d6d06a5db93cd234eaa9b7ed",
-   "bytes": 9587,
-   "covers": "concept sheet: 74 CHEMISTRY ALCOHOLS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:75 CHEMISTRY ALDEHYDES AND KETONES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-aldehydes-and-ketones.497698a3.json.gz",
-   "sha256": "497698a3b65f476ee3aeadfe28cdf484d5707cb1d3b1fda34946bc9c629b005e",
-   "bytes": 10924,
-   "covers": "concept sheet: 75 CHEMISTRY ALDEHYDES AND KETONES NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:76 CHEMISTRY ALKANES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-alkanes.f570ddcc.json.gz",
-   "sha256": "f570ddcca4dbef01d71726df1654a4cba15bc9d764471aece9ab7903e3c6e881",
-   "bytes": 9359,
-   "covers": "concept sheet: 76 CHEMISTRY ALKANES NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:77 CHEMISTRY ALKENES AND ALKYNES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-alkenes-and-alkynes.867c2fbe.json.gz",
-   "sha256": "867c2fbe463abe936d7dcfb353e7c4aa0ae2b58b6f77b41ff52208791a87edcc",
-   "bytes": 10614,
-   "covers": "concept sheet: 77 CHEMISTRY ALKENES AND ALKYNES NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:78 CHEMISTRY ALKYL AND ARYL HALIDES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-alkyl-and-aryl-halides.819da550.json.gz",
-   "sha256": "819da550b920e5bb9fabbebe51a239e962034aee69ad6b04e19914f7b8b71f00",
-   "bytes": 11003,
-   "covers": "concept sheet: 78 CHEMISTRY ALKYL AND ARYL HALIDES NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:79 CHEMISTRY AMINES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-amines.d0f295b0.json.gz",
-   "sha256": "d0f295b0c12e1887d683cf7390cba13fd440064580e007772e9a7cddc7232018",
-   "bytes": 10416,
-   "covers": "concept sheet: 79 CHEMISTRY AMINES NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-amino-acids.23897225.json.gz",
-   "sha256": "238972253a6270736a8c403d97a71dbe9badb68fdbc5d79f633ff5ff7dbaf5c7",
-   "bytes": 8140,
-   "covers": "concept sheet: 80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:81 CHEMISTRY ATOMIC STRUCTURE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-atomic-structure.f9333f16.json.gz",
-   "sha256": "f9333f16f1c24c043b99cd721b41a11056b01a5accabc080d73c59dd9808761e",
-   "bytes": 10197,
-   "covers": "concept sheet: 81 CHEMISTRY ATOMIC STRUCTURE NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:82 CHEMISTRY BENZENE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-benzene.3563dff0.json.gz",
-   "sha256": "3563dff0e3e20d44cffbaa2cc87c4a792289c6c61d4fbc9ef7cafcb009653d08",
-   "bytes": 9276,
-   "covers": "concept sheet: 82 CHEMISTRY BENZENE NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:83 CHEMISTRY BORON AND CARBON FAMILY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-boron-and-carbon-family.b3cacf5a.json.gz",
-   "sha256": "b3cacf5a8d1128bd9a3f3027984b5d2292d884dbe12ea2bc5bc8290fb4bd260f",
-   "bytes": 10895,
-   "covers": "concept sheet: 83 CHEMISTRY BORON AND CARBON FAMILY NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:84 CHEMISTRY CARBOHYDRATES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-carbohydrates.90f41759.json.gz",
-   "sha256": "90f41759be5b6876b15d8d50bf540028508b6e3ec3d37926b47c966d8b15306f",
-   "bytes": 8737,
-   "covers": "concept sheet: 84 CHEMISTRY CARBOHYDRATES NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:85 CHEMISTRY CARBOXYLIC ACIDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-carboxylic-acids.14f56814.json.gz",
-   "sha256": "14f56814183935c463141ec1675f5ca89c173c55f2fc8b1aab51fef311503905",
-   "bytes": 9564,
-   "covers": "concept sheet: 85 CHEMISTRY CARBOXYLIC ACIDS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:86 CHEMISTRY CHEMICAL BONDING NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-chemical-bonding.56437b0b.json.gz",
-   "sha256": "56437b0b2f55021beb64998acf46e10bf815b2d3d6ade9962ef90a15fdd18e71",
-   "bytes": 12763,
-   "covers": "concept sheet: 86 CHEMISTRY CHEMICAL BONDING NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:87 CHEMISTRY CHEMICAL EQUILIBRIUM NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-chemical-equilibrium.1563b966.json.gz",
-   "sha256": "1563b96657599183069f6f79e3c6af284d0571f9286b6d2b8317874b3a5d1660",
-   "bytes": 8753,
-   "covers": "concept sheet: 87 CHEMISTRY CHEMICAL EQUILIBRIUM NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:88 CHEMISTRY CHEMICAL KINETICS AND RADIOACTIVITY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-chemical-kinetics-and-radioactivity.87d92b4e.json.gz",
-   "sha256": "87d92b4e13d509b3709a7816e029660c57d3fceb9538639074dda1c6d9342c95",
-   "bytes": 10413,
-   "covers": "concept sheet: 88 CHEMISTRY CHEMICAL KINETICS AND RADIOACTIVITY NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:89 CHEMISTRY CHEMISTRY IN EVERYDAY LIFE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-chemistry-in-everyday-life.6e37e667.json.gz",
-   "sha256": "6e37e667b4e7a7c37bd43e2cdaa11ceb8c2d7c5c2fc0bfbf74568eaf9b0ed4fe",
-   "bytes": 9860,
-   "covers": "concept sheet: 89 CHEMISTRY CHEMISTRY IN EVERYDAY LIFE NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:90 CHEMISTRY COORDINATION COMPOUNDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-coordination-compounds.d59830a8.json.gz",
-   "sha256": "d59830a8fb60ffba2d3e337fbb3cc988b18d0d6504912e466fc6ece99e846767",
-   "bytes": 13344,
-   "covers": "concept sheet: 90 CHEMISTRY COORDINATION COMPOUNDS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:91 CHEMISTRY D AND F BLOCK ELEMENTS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-d-and-f-block-elements.2aa6e13d.json.gz",
-   "sha256": "2aa6e13d3cfa7c995f7564dfb1d8383b9801cd56d7bcd4bbab13b230ee28ba7f",
-   "bytes": 11284,
-   "covers": "concept sheet: 91 CHEMISTRY D AND F BLOCK ELEMENTS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:92 CHEMISTRY ELECTROCHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-electrochemistry.7921f025.json.gz",
-   "sha256": "7921f025578092fe1f99397d9f19f30fd8c7c8f3e595dc47b67708c3089afa73",
-   "bytes": 10740,
-   "covers": "concept sheet: 92 CHEMISTRY ELECTROCHEMISTRY NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:93 CHEMISTRY ENVIRONMENTAL CHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-environmental-chemistry.5e9a2990.json.gz",
-   "sha256": "5e9a2990ce6c2a69f30a439ffd6d7c10c76ceb975453518e8c6698452b344a60",
-   "bytes": 9081,
-   "covers": "concept sheet: 93 CHEMISTRY ENVIRONMENTAL CHEMISTRY NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:94 CHEMISTRY ETHERS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-ethers.a724722c.json.gz",
-   "sha256": "a724722c61e287c194dc48beb569e5e6f8e659d9e627f6170fe686e0c06df105",
-   "bytes": 7803,
-   "covers": "concept sheet: 94 CHEMISTRY ETHERS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:95 CHEMISTRY GASES AND LIQUID STATES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-gases-and-liquid-states.dd37e519.json.gz",
-   "sha256": "dd37e519de31b8160d903bebd1c84307489dd44960c28dd8de623eac6c219582",
-   "bytes": 9467,
-   "covers": "concept sheet: 95 CHEMISTRY GASES AND LIQUID STATES NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:96 CHEMISTRY GENERAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-general-organic-chemistry.996bf745.json.gz",
-   "sha256": "996bf7456f31b6f090ccbe377f30c4d081d728f0cc80b722ad3c58080439b067",
-   "bytes": 11428,
-   "covers": "concept sheet: 96 CHEMISTRY GENERAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-general-topics-and-mole-concept.c921fcee.json.gz",
-   "sha256": "c921fcee0501b63e4050458003781ac5964ad6feb5b53cd8cbb042c7e0433964",
-   "bytes": 9958,
-   "covers": "concept sheet: 97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:98 CHEMISTRY HYDROGEN AND ITS COMPOUNDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-hydrogen-and-its-compounds.25d1594a.json.gz",
-   "sha256": "25d1594a6b25d0d6edfb6a7991ae7b9691df2fbce4be8a3b62fce7ca32a9de11",
-   "bytes": 10272,
-   "covers": "concept sheet: 98 CHEMISTRY HYDROGEN AND ITS COMPOUNDS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:99 CHEMISTRY IONIC EQUILIBRIUM NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-ionic-equilibrium.51cfdb16.json.gz",
-   "sha256": "51cfdb16442968f02e6dad8ea3dc1ba9e806e4eacf1379cab7d57e16dccb084f",
-   "bytes": 10558,
-   "covers": "concept sheet: 99 CHEMISTRY IONIC EQUILIBRIUM NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:100 CHEMISTRY ISOMERISM NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-isomerism.056b1db0.json.gz",
-   "sha256": "056b1db07650526057e9e9f5fbed187701783cdad16eea705c219ef03d5dce29",
-   "bytes": 11083,
-   "covers": "concept sheet: 100 CHEMISTRY ISOMERISM NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:101 CHEMISTRY METALLURGY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-metallurgy.499ef7d7.json.gz",
-   "sha256": "499ef7d7ad57a401a8df653a7223e4410ad64cd742e67eae5cb90ee46d2e79f8",
-   "bytes": 11222,
-   "covers": "concept sheet: 101 CHEMISTRY METALLURGY NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:102 CHEMISTRY NOMENCLATURE OF ORGANIC COMPOUNDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-nomenclature-of-organic-compounds.0c2c98de.json.gz",
-   "sha256": "0c2c98dedcc6bc782aee1bfcb74867b0a18c7260b80753ebf67810c7984d6bda",
-   "bytes": 10399,
-   "covers": "concept sheet: 102 CHEMISTRY NOMENCLATURE OF ORGANIC COMPOUNDS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:103 CHEMISTRY P BLOCK ELEMENTS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-p-block-elements.b7b81835.json.gz",
-   "sha256": "b7b818355611fb2b90ddbe67147c1ea07ceefdc3d1be277d0f2ca7672103c3f8",
-   "bytes": 12703,
-   "covers": "concept sheet: 103 CHEMISTRY P BLOCK ELEMENTS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:104 CHEMISTRY PERIODIC TABLE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-periodic-table.625fa4d7.json.gz",
-   "sha256": "625fa4d778a7b60e31859ba4e9970b29c3011bc80684db9b7900e0f0059ef0e9",
-   "bytes": 13027,
-   "covers": "concept sheet: 104 CHEMISTRY PERIODIC TABLE NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:105 CHEMISTRY PHENOLS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-phenols.639f1c40.json.gz",
-   "sha256": "639f1c4022871bfa5926c89117478fdb13618260a3b4491ce5f9f6eda307ae0f",
-   "bytes": 10767,
-   "covers": "concept sheet: 105 CHEMISTRY PHENOLS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:106 CHEMISTRY POLYMERS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-polymers.76658ccf.json.gz",
-   "sha256": "76658ccf71ee84ada833148f764d56fafcd3bbb9e39fdd77364e1d61cffab2d9",
-   "bytes": 10706,
-   "covers": "concept sheet: 106 CHEMISTRY POLYMERS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:107 CHEMISTRY PRACTICAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-practical-organic-chemistry.c8434492.json.gz",
-   "sha256": "c8434492217bd201f632d3a9bfb959ba2a4ee9811fc4892460b0704bfbd3bf7c",
-   "bytes": 11228,
-   "covers": "concept sheet: 107 CHEMISTRY PRACTICAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:108 CHEMISTRY QUALITATIVE ANALYSIS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-qualitative-analysis.71a628bc.json.gz",
-   "sha256": "71a628bc3668dc0b93b4b361df44c194379c3db10cec95d87a8f269efddca4cd",
-   "bytes": 11729,
-   "covers": "concept sheet: 108 CHEMISTRY QUALITATIVE ANALYSIS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:109 CHEMISTRY REDOX REACTIONS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-redox-reactions.8858b922.json.gz",
-   "sha256": "8858b9229ad13a4791cada705c8835860ab281c28fd80298be39f9e3932715c5",
-   "bytes": 10883,
-   "covers": "concept sheet: 109 CHEMISTRY REDOX REACTIONS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:110 CHEMISTRY S BLOCK ELEMENTS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-s-block-elements.f031711f.json.gz",
-   "sha256": "f031711f28dacdb07b573850825ee2541c0bbaf2caf64190941771d113e85bb8",
-   "bytes": 10053,
-   "covers": "concept sheet: 110 CHEMISTRY S BLOCK ELEMENTS NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:111 CHEMISTRY SOLID STATE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-solid-state.9e7e8696.json.gz",
-   "sha256": "9e7e869689d28d9b16af66bcf94f403d3b74d873acd9f1731d2b7a1f8a8420f5",
-   "bytes": 9679,
-   "covers": "concept sheet: 111 CHEMISTRY SOLID STATE NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:112 CHEMISTRY SOLUTIONS AND COLLIGATIVE PROPERTIES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-solutions-and-colligative-properties.48795a39.json.gz",
-   "sha256": "48795a39d62b265a5a000418cd9ac400af27c55b58ae80d8e99ae31d250d67ca",
-   "bytes": 9489,
-   "covers": "concept sheet: 112 CHEMISTRY SOLUTIONS AND COLLIGATIVE PROPERTIES NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-surface-chemistry.bf46b9ec.json.gz",
-   "sha256": "bf46b9ec2937188bc1386e73ab5dd27458257aafa0029cad9cdf095a4cc3d52a",
-   "bytes": 9859,
-   "covers": "concept sheet: 113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf"
-  },
-  {
-   "id": "sheet:114 CHEMISTRY THERMODYNAMICS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-thermodynamics.c6cd9f85.json.gz",
-   "sha256": "c6cd9f85440e273348ab7087d61e5f26c65a72e572e2b978edc07604d807ae3e",
-   "bytes": 10225,
-   "covers": "concept sheet: 114 CHEMISTRY THERMODYNAMICS NOTES BEST1-min.pdf"
-  },
-  {
    "id": "sheet:maths:3D Geometry",
    "url": "sheets/mathematics/mathematics-3d-geometry.37ae1ae2.json.gz",
    "sha256": "37ae1ae272667a2d0081f1d53347c6d110422cfd673805a1cc2129cc6af0bb47",
@@ -3424,8 +3137,8 @@
   },
   {
    "id": "dia-index",
-   "url": "idx/g-8d95dc7ce050/dia-index.json",
-   "sha256": "1fc78ce6dc5e9c5c83abe2989c6f8e6a6dd1f5d402b70701918bf349c4658ad6",
+   "url": "idx/g-5119e447ef77/dia-index.json",
+   "sha256": "d64cf392d3ab6f1ad243de10780bd6ab4074584e41bac568680cd1ad74f4fddf",
    "bytes": 1979371,
    "covers": "diagram image index: notes-diagram path -> published dia/ URL"
   },
