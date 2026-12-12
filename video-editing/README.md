@@ -1,0 +1,33 @@
+# JEE Guru Video Editing — single home
+
+All JEE Guru video editing lives here from 2026-12-12. Tour videos,
+feature videos and Shorts/Reels are made from this folder only.
+Open source, MIT for our code (see `LICENSE`). No secrets, no samples.
+
+## Start here — every file, pointed
+
+| File | What it is |
+|---|---|
+| `README.md` | This index. Read first. |
+| `docs/workflow-laws.md` | The laws: hook, relevance, trust, captions=voice, approval before upload. |
+| `docs/tools-and-setup.md` | Every tool downloaded, setup, start commands, licences. |
+| `docs/tour-process.md` | Tour video process + editing things used (v10). |
+| `docs/one-editing-system.md` | One editing system audit: duplicates cut, best kept. |
+| `docs/reel-psychology.md` | Reel psychology/trust rules. |
+| `templates/feature-video-template.md` | Feature video template: phone auto-acts, right text updates. |
+| `templates/tour-template.md` | Tour template: 9 scenes, phone + right text. |
+| `templates/reel-template.md` | Short/Reel template: 5 scenes, hook law. |
+| `scripts/make_tour.py` | Tour builder (Pillow frames + ffmpeg, improved voice). |
+| `scripts/make_shorts.py` | Shorts renderer v2. |
+| `../improved-voice/` | Improved voice pipeline (warm EQ + loudness), open source. |
+
+## How a video is made (short)
+
+1. Read `docs/workflow-laws.md` + the template for your video type.
+2. Real app screenshots only. No fake app, no AI person.
+3. Script: Hinglish, Devanagari text for voice, Roman captions = voice.
+4. Voice: improved pipeline in `../improved-voice/`.
+5. Build with the script in `scripts/`, watch frames, fix defects.
+6. Show Suyash before upload. Never upload without approval.
+
+Live app: https://jeeguru.dpdns.org · Channel: https://www.youtube.com/@JEEGuruOfficial
