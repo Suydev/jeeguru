@@ -265,6 +265,15 @@ def main() -> None:
     if bank_db_path.exists():
         bank_db_path.unlink()
     bd = sqlite3.connect(bank_db_path)
+    # Cloudflare Pages refuses any single file over 25 MiB (sync_pages
+    # asserts it). The unified-tag columns pushed bank.db to 34 MiB and
+    # the 2026-12-12 publish died at the Cloudflare step, so the bank
+    # tables use a compact physical layout: 16 KiB pages and WITHOUT
+    # ROWID (the primary key is the table, no duplicate autoindex).
+    # Columns and values are unchanged; measured 34.0 -> 24.2 MiB with
+    # identical search results. The verify step below fails the export
+    # if any piece reaches the 25 MiB ceiling again.
+    bd.execute("PRAGMA page_size=16384")
     bd.execute("ATTACH DATABASE ? AS src", (f"file:{src_path}?mode=ro",))
     bd.execute(ddl("questions_fts"))
     # The bank builder feeds the FTS the UNPACKED text (pyq_bank build path);
@@ -325,7 +334,7 @@ def main() -> None:
         type TEXT, difficulty TEXT, marks REAL, neg_marks REAL,
         unscored INTEGER, has_image INTEGER, derived_class TEXT,
         unique_class TEXT, concept_trap TEXT, repeat_of TEXT, tags TEXT,
-        extra_chapters TEXT)""")
+        extra_chapters TEXT) WITHOUT ROWID""")
     meta_rows = []
     for r, q in zip(rows, questions):
         # server rule on the RAW row, exactly as get_meta/get_drill call it
@@ -346,9 +355,12 @@ def main() -> None:
         ))
     bd.executemany(
         "INSERT INTO question_meta VALUES (" + ",".join("?" * 29) + ")", meta_rows)
-    bd.execute("CREATE INDEX qm_filters ON question_meta(subject, chapter_id, exam, year)")
-    bd.execute("CREATE INDEX qm_tags ON question_meta(subject, chapter_id, topic_id, difficulty, unique_class, type)")
-    bd.execute("CREATE INDEX qm_paper ON question_meta(paper_key)")
+    # No secondary indexes on question_meta/question_topics: they cost
+    # ~6.6 MiB and no browser query uses them — searchWorker joins
+    # questions_fts to question_meta on the rowid column (never indexed;
+    # query plan unchanged) and filters the matched rows, and
+    # question_topics has no SQL consumer yet. 21,949-row scans are
+    # trivial beside the FTS match.
     # question_topics: source assignments + difficulty/unique/concept
     # columns, so one table answers subject>chapter>topic>subtopic>
     # difficulty>unique>exam/year/type without joining question_meta.
@@ -361,7 +373,7 @@ def main() -> None:
         has_image INTEGER NOT NULL DEFAULT 0,
         difficulty TEXT, unique_class TEXT, derived_class TEXT,
         concept_trap TEXT,
-        PRIMARY KEY (qid, role, chapter_id, topic_id))""")
+        PRIMARY KEY (qid, role, chapter_id, topic_id)) WITHOUT ROWID""")
     qt_rows = []
     for tr in src.execute("SELECT * FROM question_topics ORDER BY qid, role"):
         tag = tag_by_qid.get(tr["qid"]) or {}
@@ -377,11 +389,14 @@ def main() -> None:
         ))
     bd.executemany(
         "INSERT INTO question_topics VALUES (" + ",".join("?" * 22) + ")", qt_rows)
-    bd.execute("CREATE INDEX question_topics_topic ON question_topics(subject, chapter_id, topic_id)")
-    bd.execute("CREATE INDEX question_topics_subtopic ON question_topics(subtopic_id)")
-    bd.execute("CREATE INDEX question_topics_tags ON question_topics(difficulty, unique_class, exam, year, type)")
+    # (secondary indexes omitted — see question_meta note above)
     bd.commit()
     bd.execute("DETACH src")
+    # Compact before measuring/publishing: WITHOUT ROWID inserts arrive
+    # in rowid order, not qid order, so the b-trees carry split-page
+    # slack until VACUUM rebuilds them packed (measured: the packed
+    # file is the 24.2 MiB figure above).
+    bd.execute("VACUUM")
     bd.close()
     register("bank-index", bank_db_path,
              "bank search index: questions FTS, slim question metadata + unified tags, papers, topic assignments with difficulty/unique")
@@ -652,6 +667,11 @@ def main() -> None:
     # verify
     # ------------------------------------------------------------------
     problems = []
+    for piece in pieces:
+        if piece["bytes"] >= 25 * 1024 * 1024:
+            problems.append(
+                f"piece {piece['id']} is {piece['bytes'] / 1048576:.2f} MiB, "
+                "at/over the 25 MiB Cloudflare Pages per-file limit")
     meta = catalogue["bankMeta"]
     if meta["total"] != counts["questions"]:
         problems.append(f"meta total {meta['total']} != {counts['questions']}")

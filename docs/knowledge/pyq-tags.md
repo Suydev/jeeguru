@@ -48,3 +48,19 @@ Where it lives:
 
 Tests: `tests/test_pyq_tags.py` (canonical type/names, redo build
 reconciliation, committed sidecar counts, redo-over-derived priority).
+
+Size ceiling (2026-12-12): Cloudflare Pages refuses any single file
+over 25 MiB. The tag columns took bank.db from 24.1 to 34.0 MiB and
+the index publish died at the Cloudflare sync step (run 48947692231;
+the earlier run 48946932166 had already stopped at the drift guard
+because the concept-sheet dedupe intentionally dropped sheets
+224 -> 183, which needs the workflow's allow_count_drop input once).
+bank.db now uses a compact physical layout in
+`jeeguru/browser_export.py` — 16 KiB pages, `question_meta` /
+`question_topics` WITHOUT ROWID, no secondary indexes (no browser
+query used them; search joins FTS to question_meta on the rowid
+column), VACUUM before publish — same columns and values, measured
+24.2 MiB. The export verify fails if any piece reaches 25 MiB, so
+the next size cliff stops the export with a clear message instead of
+dying at Cloudflare. Watch this as more chapters get concept-trap
+labels: that text lands in both tables.
