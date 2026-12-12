@@ -345,7 +345,7 @@ def main() -> None:
             tag["repeatOf"], ";".join(tag["tags"]), ";".join(ex),
         ))
     bd.executemany(
-        "INSERT INTO question_meta VALUES (" + ",".join("?" * 30) + ")", meta_rows)
+        "INSERT INTO question_meta VALUES (" + ",".join("?" * 29) + ")", meta_rows)
     bd.execute("CREATE INDEX qm_filters ON question_meta(subject, chapter_id, exam, year)")
     bd.execute("CREATE INDEX qm_tags ON question_meta(subject, chapter_id, topic_id, difficulty, unique_class, type)")
     bd.execute("CREATE INDEX qm_paper ON question_meta(paper_key)")
