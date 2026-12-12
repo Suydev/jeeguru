@@ -40,7 +40,7 @@ faster, same shapes/easings/fingerprint — CSS and Tailwind durations
 and delays x0.8 (tokens: state 96ms, panel 128ms, dialog 160ms),
 Motion durations/delays x0.8 with spring stiffness x1.5625 and
 damping x1.25, glass springs via `dt *= 1.25` in both spring
-engines (`engine.ts`, `controls/glass/physics.ts`) plus kit CSS
+engines (`engine.ts`, `web/src/components/liquid-glass/controls/glass/physics.ts`) plus kit CSS
 times x0.8. Teaching pace (walk voice/pen timing, QIS) and
 functional timers are not animation and stay. Reduced-motion and
 the four levels are unchanged: Off still stills everything.
