@@ -386,10 +386,13 @@ function Shell() {
       if (open) closeOtherPages(keep)
       set(open)
     }
-  const openPalette = opener(setPaletteOpen)
-  const openPastChats = opener(setPastChatsOpen)
-  const openPyqPractice = opener(setPyqPracticeOpen)
-  const openDailyChallenge = opener(setDailyChallengeOpen)
+  // These surfaces replace the page behind them too: without
+  // closeOtherPages, Settings (or Studio/Tools/...) stayed mounted
+  // under Search/PYQ and showed through the glass (live 2026-12-12).
+  const openPalette = () => { closeOtherPages('chat'); opener(setPaletteOpen)() }
+  const openPastChats = () => { closeOtherPages('chat'); opener(setPastChatsOpen)() }
+  const openPyqPractice = () => { closeOtherPages('chat'); opener(setPyqPracticeOpen)() }
+  const openDailyChallenge = () => { closeOtherPages('chat'); opener(setDailyChallengeOpen)() }
   const openConceptSheet = () => {
     setConceptSheetTarget(null)
     closeOtherPages('concepts')
@@ -508,11 +511,11 @@ function Shell() {
   restoreReturnPlaceRef.current = restoreReturnPlace
   const openStats = () => { closeOtherPages('stats'); opener(setStatsOpen)() }
   const openStudio = () => { closeOtherPages('studio'); opener(setStudioOpen)() }
-  const openScroll = () => setScrollOpen(true)
+  const openScroll = () => { closeOtherPages('chat'); setScrollOpen(true) }
   const openTools = () => { closeOtherPages('tools'); opener(setToolsOpen)() }
   const openDeck = () => { closeOtherPages('deck'); opener(setDeckOpen)() }
   const openNotebook = () => { closeOtherPages('notebook'); opener(setNotebookOpen)() }
-  const openMissed = opener(setMissedOpen)
+  const openMissed = () => { closeOtherPages('chat'); opener(setMissedOpen)() }
   const openConceptSheetAt = (chapter: string) => {
     setConceptSheetChapter(chapter)
     setPanelsMounted(true)

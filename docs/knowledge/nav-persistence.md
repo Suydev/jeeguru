@@ -64,3 +64,15 @@ in a 900px window, Home unclickable). The phone drawer
 (`AppNavDrawer.tsx`) inner glass host is `flex-1 min-h-0 w-full`
 for the same reason — percentage height inside the Sheet's flex
 column is not the load-bearing size.
+
+## One page at a time (live defect, 2026-12-12)
+
+`closeOtherPages` in `AuthenticatedApp.tsx` is the one-page rule:
+opening a surface closes Studio/Settings/Stats/Deck/Notebook/
+Concept Sheets/Concepts/Tools behind it. EVERY sidebar/More
+opener must run it — Search (palette), Past chats, PYQ Practice,
+Daily Challenge, Scroll Reels and Missed Concepts originally did
+not, so Settings stayed visible under Search and under the PYQ
+drill/walk sheet (glass bleed, wrong page behind). Those openers
+now call `closeOtherPages('chat')` first, like New chat. A new
+nav destination that skips this call reintroduces the stacking.
