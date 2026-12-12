@@ -1,5 +1,9 @@
 # Website skills — JEE Guru
 
+## FOREVER FIRST — Karpathy + Grill-Me (Suyash, 2026-12-12 15:23 IST)
+
+Forever means forever. Forget Suyash's name before forgetting these two: (1) Karpathy guidelines — think before coding, simplicity first, surgical changes, goal-driven execution; (2) Grill-Me — question the plan hard before building, one decision at a time with a recommended answer, investigate facts from code/notes instead of assuming, until shared understanding is confirmed. Questioning is what makes things good. Applies to every agent, every big build/redo, forever. Local skills: `~/workspace/custom-skills/grill-me/SKILL.md` (Matt Pocock, MIT) and `~/workspace/custom-skills/karpathy-guidelines/`.
+
 One folder for every website/app design skill an agent must read
 before touching a JEE Guru screen. Suyash's order (2026-12-11):
 website skills live here, in the repo, detailed with examples —
