@@ -231,7 +231,7 @@ Pure decision rule: `web/src/lib/dataWatcherCore.ts`, tested by
 
 ## Slow-connection map retries (live defect 2026-12-12)
 
-The study map (`idx/manifest.json`, then `idx/catalog.json`) is
+The study map (the manifest, then the catalogue, both under the data host's idx folder) is
 fetched network-first from the single Cloudflare host — fallback is
 the same house, so there is no second host to fail over to. It used
 to get ONE 8-second try, and every manual Try again repeated the
