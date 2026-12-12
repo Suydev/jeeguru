@@ -25,3 +25,12 @@ sets rebuilt chapter by chapter (agent reads all chapter PYQs +
 notes + Concept Sheet) land in `jeeguru/unique_redo.json` with their
 concept-trap labels and win over `jeeguru/derived_unique.json`,
 publishing through the index/Cloudflare sync.
+
+Physics is fully redo-covered: every Physics question carries a
+redo unique/repeat label with a concept-trap tag, and the old
+derived Physics labels are removed from
+`jeeguru/derived_unique.json` so they cannot resurface. Small
+overlapping chapter slices do not overwrite the bigger chapter's
+label (first chapter wins, recorded in the redo file's `_meta`).
+Chemistry and Maths still use derived labels until their redo
+chapters land in the same file.
