@@ -18,6 +18,7 @@ Open source, MIT for our code (see `LICENSE`). No secrets, no samples.
 | `templates/feature-video-template.md` | Feature video template: phone auto-acts, right text updates. |
 | `templates/tour-template.md` | Tour template: 9 scenes, phone + right text. |
 | `templates/reel-template.md` | Short/Reel template: 5 scenes, hook law. |
+| `templates/day-challenge-reel-template.md` | Day X/Y journey diary reel: real result hook, comment loop, proof, tomorrow promise. |
 | `scripts/make_tour.py` | Tour builder (Pillow frames + ffmpeg, improved voice). |
 | `scripts/make_shorts.py` | Shorts renderer v2. |
 | `docs/setup-from-zero.md` | Reset guide: empty computer to exact system, every tool. |
