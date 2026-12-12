@@ -68,11 +68,11 @@ export function ReportProblem({
       role="dialog"
       aria-modal="true"
       aria-label="Report a problem"
-      className="fixed inset-0 z-[90] flex items-end justify-center bg-black/50 p-3 sm:items-center"
+      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/45 p-4 backdrop-blur-md backdrop-saturate-150"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl bg-background p-5 text-foreground shadow-xl"
+        className="glass-surface max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-border bg-panel/90 p-5 text-foreground shadow-xl backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-lg font-semibold">Report a problem</h2>

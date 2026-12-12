@@ -372,8 +372,9 @@ Tokens `web/src/index.css` lines 40-282, 287-373 (Tailwind 4, spacing unit 4px,
 - Report: red flag in true glass pill size11, quiet at rest,
   active scale.95; only where content can be wrong (answer end
   beside Listen, concept notes, PYQ solution) + More menu; never
-  nav chrome. Sheet: scrim black/50, card max-w-md rounded-3xl
-  bg p5 (bottom sheet phone, centred sm+), reason select + note
+  nav chrome. Window: centred modal every screen size (never side
+  drawer/bottom sheet), scrim black/45 + backdrop blur/saturate focus,
+  glass-surface card max-w-md rounded-3xl panel/90 p5, reason select + note
   rounded-xl border min-h-11, Cancel outline pill / Send filled
   foreground pill min-h-11 disabled opacity.4.
 - Toasts: liquid-glass kit stack bottom-centre (sonner swapped out,
