@@ -77,7 +77,7 @@ Root Python (Vercel entry + cloud): `app.py` re-exports `vercel_app.py`
 (WSGI bridge); `ask.py` ask pipeline glue; `auth.py` + `supabase_auth.py`
 sign-in; `cloud_store.py` + `sync.py` cloud sync; `attempts.py` drill
 attempts; `runs.py` agent runs; `walk_cache.py`/`walk_records.py` walk
-persistence; `error_logs.py` error records; `free_limit.py` shared-lane
+persistence; `error_logs.py` error records; `user_reports.py` student reports (Report button, migration 0010); `free_limit.py` shared-lane
 daily free limit; `envcompat.py` dual-reads
 `JEEGURU_*`/`JEERAG_*` env names; `install.py`/`uninstall.py` local setup.
 `api/tts.py` voice-clip function. `vercel.json`: build, `/diagrams/*`

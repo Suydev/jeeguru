@@ -99,6 +99,7 @@ export type AppNavKey =
   | 'scroll'
   | 'settings'
   | 'tools'
+  | 'report'
 
 type ThemeValue = 'dark' | 'light' | 'scenery'
 
