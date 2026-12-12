@@ -505,7 +505,7 @@ export interface RevisionContinueInfo {
 }
 
 const REVISION_ASK =
-  /\b(revis(?:e|ion|ing)|(?:every|all|each)(?:\s+\w+){0,2}\s+concepts?|whole chapter|full chapter|entire chapter|complete chapter|chapter revision|remaining topics|poora chapter|pura chapter|sab (?:topics|concepts)|saare topics|chapter (?:khatam|samjhao|padhao)|(?:teach|explain|summarise|summarize)(?:\s+\w+){0,4}\s+chapter)\b/i
+  /\b(revis(?:e|ion|ing)|(?:every|all|each)(?:\s+\w+){0,2}\s+concepts?|whole chapter|full chapter|entire chapter|complete chapter|chapter revision|remaining topics|poora chapter|pura chapter|sab (?:topics|concepts)|saare topics|chapter (?:khatam|samjhao|padhao)|(?:teach|explain|learn|study)(?:\s+me)?(?:\s+\w+){0,5}\s+(?:deeply|in depth|fully)|(?:teach|explain|summarise|summarize)(?:\s+\w+){0,4}\s+chapter)\b/i
 const LONG_ANSWER_CHARS = 4000
 
 export function revisionContinueInfo(

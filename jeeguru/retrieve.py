@@ -377,8 +377,24 @@ def _bm25_value(hit):
     return score if isinstance(score, (int, float)) else None
 
 
+# Ask-shape words, not topic words: "teach Coordination deep" has ONE
+# topic term. Counting teach/deep/chapter as terms that must overlap the
+# passage made overlap>=2 impossible for one-word chapters, so the floor
+# threw away strong Coordination passages (live 2026-12-12: 0 cited,
+# "beyond class notes"). Strip them for the VERDICT only; FTS query
+# terms and ranking are untouched.
+_INTENT_TERMS = frozenset({
+    "teach", "teaching", "taught", "deep", "deeply", "revise",
+    "revision", "revising", "learn", "study", "chapter", "whole",
+    "full", "entire", "complete", "every", "all", "each", "concept",
+    "concepts", "topic", "topics", "please", "summarise",
+    "summarize", "continue", "remaining", "smallest", "depth",
+})
+
+
 def _topic_terms_for_verdict(question: str) -> set[str]:
-    return set(_query_terms(question))
+    terms = {t for t in _query_terms(question) if t not in _INTENT_TERMS}
+    return terms or set(_query_terms(question))
 
 
 def _hit_terms(hit) -> set[str]:

@@ -14,7 +14,7 @@ export type AgentAppAction =
   | { tool: 'blocked'; label: string }
 
 const BLOCKED =
-  /\b(settings?|account|delete (my )?account|password|payment|pay|subscription|billing|sign ?out|log ?out)\b/i
+  /\b(settings?|account|delete (my )?account|password|payment|pay|subscription|billing|sign ?out|log ?out|sign me out|log me out|profile|preferences|change (my )?password)\b/i
 
 const PAGES: [RegExp, string, string][] = [
   [/\b(studio)\b/i, 'studio', 'Opening Guru Studio…'],
@@ -34,10 +34,11 @@ const PAGES: [RegExp, string, string][] = [
 /** Chapter name after revise/open/practice verbs, cleaned. */
 function chapterAfter(text: string): string | null {
   const m = text.match(
-    /\b(?:revise|revision of|teach me|explain|open|show me|practice|drill|study|learn)\b\s+(?:the\s+)?(?:chapter\s+)?(.+?)(?:\s+deeply|\s+in depth|\s+fully|\s+sheet|\s+concept sheet|\s+drill|\s+pyqs?|\s+please|[.?!]|$)/i,
+    /\b(?:revise|revision of|teach me|teach|explain|open|show me|practice|drill|study|learn)\b\s+(?:me\s+)?(?:the\s+)?(?:chapter\s+)?(.+?)(?:\s+deeply|\s+in depth|\s+fully|\s+sheet|\s+concept sheet|\s+drill|\s+pyqs?|\s+please|[.?!]|$)/i,
   )
   if (!m) return null
-  const ch = m[1].replace(/\b(every|all|smallest|concepts?|of|in|class 12th|class 11th)\b/gi, ' ')
+  const ch = m[1].replace(/\b(every|all|smallest|concepts?|of|class 12th|class 11th)\b/gi, ' ')
+    .replace(/(\s+(chapter|in|deep|deeply|fully)\s*)+$/gi, '')
     .replace(/\s+/g, ' ').trim()
   return ch.length >= 3 && ch.length <= 60 ? ch : null
 }
@@ -45,8 +46,8 @@ function chapterAfter(text: string): string | null {
 export function parseAgentAppIntent(raw: string): AgentAppAction | null {
   const text = raw.trim()
   if (!text) return null
-  const wantsOpen = /\b(open|show|take me|go to|revise|practice|drill|walk|teach me)\b/i.test(text)
-  if (BLOCKED.test(text) && wantsOpen)
+  const wantsOpen = /\b(open|show|take me|go to|revise|practice|drill|walk|teach me|teach|explain|study|learn)\b/i.test(text)
+  if (BLOCKED.test(text) && (wantsOpen || /\b(sign me out|log me out|change (my )?password|delete (my )?account)\b/i.test(text)))
     return { tool: 'blocked', label: 'Settings and account stay in your hands — I can’t open those.' }
   if (/\b(walk|whiteboard|board explanation)\b/i.test(text) && wantsOpen)
     return { tool: 'open_walk', label: 'Opening the walk…' }
@@ -57,7 +58,7 @@ export function parseAgentAppIntent(raw: string): AgentAppAction | null {
   const chapter = chapterAfter(text)
   if (chapter && /\b(practice|drill|pyqs?)\b/i.test(text))
     return { tool: 'open_drill', chapter, label: `Opening ${chapter} drill…` }
-  if (chapter && /\b(revise|revision|open|show me)\b/i.test(text)) // teach/explain stay in chat — opening sheet mid-answer stopped it
+  if (chapter && (/\b(revise|revision|open|show me)\b/i.test(text) || (/\b(teach|explain|study|learn)\b/i.test(text) && /\b(deeply|in depth|chapter|every|all concepts?)\b/i.test(text))))
     return { tool: 'open_concept_sheet', chapter, label: `Opening the ${chapter} Concept Sheet for you…` }
   if (wantsOpen) {
     for (const [re, page, label] of PAGES)

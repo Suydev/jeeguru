@@ -69,7 +69,7 @@ TOOL_STAGES = {"search_notes": "searching", "search_pyq_bank": "searching",
 TOOL_RE = re.compile(r"^TOOL\s+([a-z_]+)\s+(\{.*\})\s*$", re.M)
 
 PLAN_PROMPT = (
-    "You are planning how to teach a student from a physics notes corpus.\n"
+    "You are planning how to teach a student from a JEE Physics, Chemistry and Maths notes and Concept Sheets corpus.\n"
     "QUESTION: {question}\n\n"
     "Tools you may use:\n"
     "- search_notes {{\"query\": \"...\"}} — search the notes. Use the SHORT topic "
@@ -278,6 +278,8 @@ _REVISION_INTENT_RE = re.compile(
     r"chapter revision|remaining topics|poora chapter|pura chapter|"
     r"sab (?:topics|concepts)|saare topics|"
     r"chapter (?:khatam|samjhao|padhao)|"
+    r"(?:teach|explain|learn|study)(?:\s+me)?(?:\s+\w+){0,5}\s+"
+    r"(?:deeply|in depth|fully)|"
     r"(?:teach|explain|summarise|summarize)(?:\s+\w+){0,4}\s+chapter)\b",
     re.I)
 

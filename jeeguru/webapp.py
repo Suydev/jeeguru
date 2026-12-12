@@ -1070,8 +1070,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             # notes are silent. ``not_covered`` remains as honest metadata.
             agent_res["not_covered"] = coverage["not_covered"]
             agent_res["notes_covered"] = not coverage["not_covered"]
-            if agent_res.get("method") != "agent_teacher_browser_search" \
-                    and not agent_res.get("pending_search"):
+            if not agent_res.get("pending_search"):
                 agent_res = _distilled_retry(agent_res, effective, cfg, kind)
             agent_res["elapsed_ms"] = round((time.monotonic() - started) * 1000)
             _metrics_inc("retrieval_latency_ms", agent_res["elapsed_ms"])

@@ -31,3 +31,5 @@ around the app never kills the teacher.
   live teacher and Studio read `harness.ALL_TOOLS` /
   `SurfaceContext` rather than defining their own tool lists.
   Tests: `tests/test_one_harness.py`.
+
+- Chapter-teach parity (2026-12-12): one teacher prompt for Physics/Cchemistry/Maths (`jeeguru/agent_prompt.md`, no notes-author name); revision intent includes "teach me X deeply" in planner + UI parity regex; intent words (teach/deep/chapter/revise) are stripped from the relevance-floor verdict terms in `jeeguru/retrieve.py` so one-word chapters (Coordination, Solutions) keep their passages; browser-fulfilled evidence gets the same distilled retry as server evidence in `answer_retrieval`. Agent app-tools open the Concept Sheet for revise/teach-deeply chapter asks; Settings/profile/password/sign-out stay hard-blocked.

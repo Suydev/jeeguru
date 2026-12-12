@@ -1,6 +1,7 @@
 """Ensure JSON and SSE answers use the SAME evidence they expose to the UI."""
 import io
 import json
+import pathlib
 import unittest
 from unittest.mock import Mock, patch
 
@@ -175,6 +176,34 @@ class RevisionContinueTests(unittest.TestCase):
                         encoding="utf-8")
         self.assertIn('data-testid="continue-revision"', exchange)
         self.assertIn("isLatest", exchange)
+
+    def test_one_word_chapter_teach_keeps_passages(self):
+        # Live defect 2026-12-12: "teach me the coordination chapter"
+        # showed 0 passages cited + "beyond class notes". Intent words
+        # (teach/chapter/deep) counted as topic terms, so the relevance
+        # floor demanded overlap 2 from a one-word chapter name.
+        from jeeguru import retrieve
+        hit = {"file": "Coordination Compounds.pdf", "page": 3,
+               "topic": "Coordination compounds ligands",
+               "text": "Coordination compounds contain a central metal "
+                       "atom bonded to ligands. Werner theory.",
+               "score": -15.0, "bm25_score": -15.0,
+               "retrieval_source": "fts", "lexical_strategy": "or"}
+        for ask in ("can you teach me the coordination chapter in",
+                    "Teach Coordination deep", "Revise Coordination",
+                    "teach me coordination deeply"):
+            self.assertEqual(
+                len(retrieve.relevance_floor_hits(ask, [hit], {})), 1, ask)
+            self.assertFalse(
+                retrieve.no_coverage_verdict(ask, [hit], {})["not_covered"],
+                ask)
+        from jeeguru import agent_teacher
+        self.assertTrue(agent_teacher._revision_intent(
+            "teach me coordination deeply"))
+        prompt = (pathlib.Path(webapp.__file__).parent
+                  / "agent_prompt.md").read_text(encoding="utf-8")
+        self.assertIn("Physics, Chemistry and Mathematics", prompt)
+        self.assertNotIn("physics teacher", prompt)
 
 
 if __name__ == "__main__":
