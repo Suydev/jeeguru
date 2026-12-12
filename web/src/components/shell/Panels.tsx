@@ -537,6 +537,7 @@ function PaletteSearch({
             description: [qq.exam, qq.year, qq.subject, qq.chapter]
               .filter(Boolean)
               .join(' · '),
+            keywords: [qq.chapter ?? '', qq.subject ?? ''].filter(Boolean),
             icon: <BookOpenCheck />,
           }))
         } catch {
@@ -553,16 +554,24 @@ function PaletteSearch({
         if (!sheetIndex || query.length < 2) return []
         const lq = query.toLowerCase()
         const parts = lq.split(/\s+/)
-        const named = (r: ConceptSheetIndexRow) =>
-          `${r.chapter} ${r.title} ${r.topic}`.toLowerCase().includes(lq) ? 0 : 1
-        return sheetIndex
+        // Stem match so "capacitance" names the Capacitors chapter; a sheet
+        // that only mentions the word in its body (Units) must not crowd it.
+        const stem = (w: string) => w.replace(/(ance|ence|ors|er|s)$/, '')
+        const named = (r: ConceptSheetIndexRow) => {
+          const head = `${r.chapter} ${r.title} ${r.topic}`.toLowerCase()
+          return parts.some((p) => head.includes(p) || head.split(/\W+/).some((w) => stem(w) === stem(p) && stem(p).length >= 5)) ? 0 : 1
+        }
+        const hits = sheetIndex
           .filter((r) => r.covered && parts.every((part) => r.searchText.includes(part)))
           .sort((a, b) => named(a) - named(b) || a.chapterNo - b.chapterNo)
+        const namedHits = hits.filter((r) => named(r) === 0)
+        return (namedHits.length ? namedHits : hits)
           .slice(0, 4)
           .map((row) => ({
             value: row.file,
             label: row.title || row.chapter,
             description: `${row.subject} · ${row.chapter} · ${row.counts.formulas} formulas`,
+            keywords: [row.chapter, row.subject, row.topic].filter(Boolean),
             icon: <BookMarked />,
           }))
       },
@@ -694,9 +703,17 @@ function PaletteSearch({
         if (query.length < 2) return []
         try {
           const res = await searchFigures(query, signal)
-          figuresRef.current = res
+          // Same page returned repeatedly drowned the list (capacitance p.1 x3).
+          const seenPage = new Set<string>()
+          const unique = res.filter((f) => {
+            const k = `${f.file}|${f.page}`
+            if (seenPage.has(k)) return false
+            seenPage.add(k)
+            return true
+          }).slice(0, 4)
+          figuresRef.current = unique
           setFiguresFailed(false)
-          return res.map((f) => ({
+          return unique.map((f) => ({
             value: f.path,
             label: `${f.file} · p.${f.page}`,
             description: f.caption ? readableSource(f.caption).text : undefined,

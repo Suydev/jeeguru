@@ -166,3 +166,14 @@ falls back instead of search loading forever. Client voice frame text
 must match `speech.py` FRAME_TEXT exactly or the first clip is
 discarded and the intro waits. New chat closes open pages (Stats
 overlay bug) via `closeOtherPages('chat')`.
+
+## Universal search grouping (2026-12-12)
+GlassSearch results group by source in layer order (PYQs, Concept Cards,
+Concepts, Notes, Deck, Chats, Figures, Actions), best first inside a
+group; rank reads label, keywords (chapter/subject) and description.
+Before, crude label-only score interleaved sources: "capacitance" buried
+the Capacitors concept card under duplicate figures (same page x3) and an
+irrelevant Units sheet that only mentions the word. Figures dedupe by
+file+page, max 4; sheet search stem-matches chapter names
+(capacitance -> Capacitors) and drops body-only mentions when a named
+sheet exists.

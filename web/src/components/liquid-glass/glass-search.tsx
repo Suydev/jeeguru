@@ -220,18 +220,19 @@ const fold = (text: string) =>
     .replace(/ı/g, 'i')
     .toLowerCase()
 
-/** How well a result answers what was typed: 0 = not at all. The start of the label counts most, then the start of a word, then anywhere, then a keyword. */
+/** How well a result answers what was typed: 0 = not at all. Label first, then keywords (chapter/subject), then description. */
 function rank(item: GlassSearchItem, typed: string) {
   if (!typed) return 1
   const text = fold(item.label)
-  if (text.startsWith(typed)) return 5
-  if (text.split(/[\s\-_./]+/).some((word) => word.startsWith(typed))) return 4
-  if (text.includes(typed)) return 3
-  if (item.keywords?.some((word) => fold(word).includes(typed))) return 2
+  if (text.startsWith(typed)) return 6
+  if (text.split(/[\s\-_./]+/).some((word) => word.startsWith(typed))) return 5
+  if (text.includes(typed)) return 4
+  if (item.keywords?.some((word) => fold(word).includes(typed) || typed.includes(fold(word)))) return 3
+  if (item.description && fold(item.description).includes(typed)) return 2
   return 0
 }
 
-type Row = { key: string; item: GlassSearchItem; layer: GlassSearchLayer; score: number }
+type Row = { key: string; item: GlassSearchItem; layer: GlassSearchLayer; score: number; layerIndex: number; position: number }
 
 export function GlassSearch({
   layers,
@@ -310,20 +311,21 @@ export function GlassSearch({
     const typed = fold(query.trim())
     const seen = new Set<string>()
     const found: Row[] = []
-    for (const l of layers) {
-      if (chosen && l !== chosen) continue
-      const own = (l.items ?? []).map((item) => ({ item, score: rank(item, typed) }))
+    layers.forEach((l, layerIndex) => {
+      if (chosen && l !== chosen) return
+      const own = (l.items ?? []).map((item, position) => ({ item, position, score: rank(item, typed) }))
       // A layer that searched for itself has matched already: its results are only ranked.
-      const sent = (remote[l.value] ?? []).map((item) => ({ item, score: Math.max(1, rank(item, typed)) }))
-      for (const { item, score } of [...own, ...sent]) {
+      const sent = (remote[l.value] ?? []).map((item, position) => ({ item, position, score: Math.max(1, rank(item, typed)) }))
+      for (const { item, score, position } of [...own, ...sent]) {
         const key = `${l.value}:${item.value}`
         if (score <= 0 || seen.has(key)) continue
         seen.add(key)
-        found.push({ key, item, layer: l, score })
+        found.push({ key, item, layer: l, score, layerIndex, position })
       }
-    }
-    // The best first; equals keep the layers' order. Every layer that answered is named, also one whose results the limit left out.
-    return { rows: found.sort((a, b) => b.score - a.score).slice(0, Math.max(1, limit)), answered: new Set(found.map((row) => row.layer)) }
+    })
+    // Grouped by source (layer order), best first inside each group, source order kept on ties.
+    // Interleaving by crude label score buried concept cards under duplicate figures (2026-12-12).
+    return { rows: found.sort((a, b) => a.layerIndex - b.layerIndex || b.score - a.score || a.position - b.position).slice(0, Math.max(1, limit)), answered: new Set(found.map((row) => row.layer)) }
   }, [active, query, layers, chosen, remote, limit])
 
   // The layers that answered, as chips: a press narrows the search to one.
