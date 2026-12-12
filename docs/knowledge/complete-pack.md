@@ -54,6 +54,13 @@ wins and this page must be fixed in the same change.
   Cloudflare/GitHub; Vercel is only the thin teacher-model doorway
   (free limits apply there) + tiny admin. Sign-in/sync: Supabase
   (JEE Guru's own project — never mix with the Isotope project).
+  Supabase egress rule (2026-12-12): sync is incremental only —
+  `since` watermark pulls, changed-only pushes, tiny acks (no
+  payload echo), read-only session check, weekly-full +
+  daily-delta backup. Never re-download all chats/deck per load;
+  detail in `docs/knowledge/setup/supabase.md`. App-code only:
+  no Supabase dashboard setting and no new migration (existing
+  `updated_at` columns + account/updated indexes carry it).
   Teacher lane: OpenRouter free Ember model (generous max_tokens;
   tight caps return empty). App voice: Microsoft Edge Neerja only,
   captions exactly the spoken words.

@@ -119,6 +119,11 @@ way BEFORE flipping DNS.
   `jeerag-backups/jeerag-database-url-PRIVATE.txt` — never in
   repo/chat. Free tier breaks first on DB size + egress; watch
   usage, keep the DB slim (user data only).
+  This fix is app-code only: no Supabase dashboard setting was
+  changed or needs changing, and no new migration was added —
+  the `since` queries use existing `updated_at` columns with the
+  account/updated indexes already in `docs/database-schema.sql`
+  (chats, exchanges, deck_entries; settings is keyed by account).
 
 ## Recreate from zero
 
