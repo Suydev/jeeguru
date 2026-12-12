@@ -14,6 +14,9 @@
 
 import { DATA_BASE, dataUrl, dataUrls } from './dataHost'
 import { deviceLooksAble } from './gururankCore'
+import { dataGenerationChanged } from './dataWatcherCore'
+
+export { dataGenerationChanged }
 
 export { DATA_BASE }
 
@@ -123,7 +126,7 @@ async function cachePut(url: string, res: Response): Promise<void> {
 
 async function fetchData(
   path: string,
-  opts: { networkFirst?: boolean; signal?: AbortSignal } = {},
+  opts: { networkFirst?: boolean; noStore?: boolean; signal?: AbortSignal } = {},
 ): Promise<Response> {
   const url = dataUrl(path)
   if (!opts.networkFirst) {
@@ -147,7 +150,10 @@ async function fetchData(
         const signal = opts.signal
           ? AbortSignal.any([opts.signal, timeout])
           : timeout
-        const res = await fetch(candidate, { signal })
+        const res = await fetch(candidate, {
+          signal,
+          ...(opts.noStore ? { cache: 'no-store' as const } : {}),
+        })
         if (!res.ok) throw new Error(`browser data ${res.status}: ${path}`)
         void cachePut(url, res.clone())
         return res
@@ -170,7 +176,7 @@ async function fetchData(
 
 async function fetchJson<T>(
   path: string,
-  opts: { networkFirst?: boolean; signal?: AbortSignal } = {},
+  opts: { networkFirst?: boolean; noStore?: boolean; signal?: AbortSignal } = {},
 ): Promise<T> {
   const res = await fetchData(path, opts)
   return (await res.json()) as T
@@ -196,15 +202,63 @@ let catalogPromise: Promise<{
 }> | null = null
 let bankMetaPromise: Promise<BankMetaRow[]> | null = null
 
+export const DATA_GENERATION_KEY = 'jeeguru:data-generation'
+let knownGeneration: string | null = null
+
+/** Generation this page life is running on (null before first load). */
+export function currentDataGeneration(): string | null {
+  return knownGeneration
+}
+
+function stampGeneration(generation: string): void {
+  try {
+    localStorage.setItem(DATA_GENERATION_KEY, generation)
+  } catch {
+    // Storage blocked: the in-page watcher still works.
+  }
+}
+
 export function loadManifest(signal?: AbortSignal): Promise<Manifest> {
   manifestPromise ??= fetchJson<Manifest>('idx/manifest.json', {
     networkFirst: true,
     signal,
-  }).catch((err) => {
-    manifestPromise = null
-    throw err
   })
+    .then((manifest) => {
+      // First load of this page life adopts its generation: the
+      // preload that follows already downloads the new map, so no
+      // watcher reload is owed for it.
+      knownGeneration ??= manifest.generation
+      stampGeneration(manifest.generation)
+      return manifest
+    })
+    .catch((err) => {
+      manifestPromise = null
+      throw err
+    })
   return manifestPromise
+}
+
+/** Fresh manifest straight from Cloudflare, bypassing the page-life
+ *  promise and every HTTP cache — the watcher's eyes. */
+export async function fetchFreshManifest(): Promise<Manifest> {
+  return fetchJson<Manifest>('idx/manifest.json', {
+    networkFirst: true,
+    noStore: true,
+  })
+}
+
+/** Point every in-memory map at a new generation and download the
+ *  changed map pieces into Cache Storage (unchanged pieces are
+ *  checksum-verified on device and never re-downloaded). The known
+ *  generation only moves after the warm succeeds, so a failed warm
+ *  is retried on the next watcher tick instead of being forgotten. */
+export async function syncDataGeneration(manifest: Manifest): Promise<void> {
+  manifestPromise = Promise.resolve(manifest)
+  catalogPromise = null
+  bankMetaPromise = null
+  await preloadBrowserData(() => {})
+  knownGeneration = manifest.generation
+  stampGeneration(manifest.generation)
 }
 
 async function pieceUrl(id: string, signal?: AbortSignal): Promise<string> {

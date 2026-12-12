@@ -26,13 +26,14 @@ const blockers = new Set<string>()
 let updateSW: ((reloadPage?: boolean) => Promise<void>) | null = null
 let updateReady = false // a new shell is downloaded and waiting
 let chunkReloadWanted = false // a stale chunk asked for the same path
+let dataReloadWanted = false // new study-data generation synced to cache
 let controllingReloadWanted = false // the new shell already took control
 let applying = false
 let reloadIssued = false // one reload per page life, however asked
 let applyTimer: ReturnType<typeof setTimeout> | null = null
 
 function updatePending(): boolean {
-  return updateReady || chunkReloadWanted || controllingReloadWanted
+  return updateReady || chunkReloadWanted || controllingReloadWanted || dataReloadWanted
 }
 
 export function setUpdateBusy(reason: string, busy: boolean): void {
@@ -108,7 +109,7 @@ function tryApply(): void {
   }
   applying = true
   stampReload()
-  if (updateReady || controllingReloadWanted) {
+  if (updateReady || controllingReloadWanted || dataReloadWanted) {
     try {
       sessionStorage.setItem(UPDATED_NOTICE_KEY, '1')
     } catch {
@@ -150,6 +151,14 @@ function tryApply(): void {
  *  land mid-answer. */
 export function requestReloadForStaleChunk(): void {
   chunkReloadWanted = true
+  scheduleApply(0)
+}
+
+/** The data watcher synced a new Cloudflare generation into cache:
+ *  swap onto it through the same safe-moment path — never a prompt,
+ *  never mid-answer/walk/drill/draft. */
+export function requestReloadForDataUpdate(): void {
+  dataReloadWanted = true
   scheduleApply(0)
 }
 

@@ -12,6 +12,7 @@ import App from './App.tsx'
 import { AppErrorBoundary } from '@/lib/appErrorBoundary'
 import { installAppErrorCapture } from '@/lib/appErrorCapture'
 import { initAppUpdate } from '@/lib/appUpdate'
+import { initDataWatcher } from '@/lib/dataWatcher'
 import { initAnimPerf, useEffectiveTier } from '@/lib/animPerf'
 import { initWallpaper } from '@/lib/wallpaper'
 import { DiagramViewerProvider } from '@/lib/diagramViewer'
@@ -46,6 +47,11 @@ async function bootstrap(): Promise<void> {
   ])
 
   initAppUpdate()
+
+  // Data watcher: notice a new Cloudflare study-data generation in
+  // an open tab and sync cache + swap at a safe moment, no prompt
+  // (lib/dataWatcher).
+  initDataWatcher()
 
   // Global error capture (lib/appErrorCapture): uncaught errors and
   // unhandled rejections land in the on-device error log from the very

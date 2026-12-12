@@ -210,3 +210,21 @@ on a healthy connection. Rule: any new data host or shard is
 added to `web/.env.production`, `web/src/lib/dataHost.ts` AND
 the CSP in the same change; `tests/test_security_gates.py`
 asserts the four shard origins stay in the CSP.
+
+## Student-browser data watcher (2026-12-12)
+
+An open tab watches for a new data generation itself
+(`web/src/lib/dataWatcher.ts`, started in `web/src/main.tsx`):
+every 5 minutes, on tab-visible and on reconnect it fetches
+`idx/manifest.json` fresh with `cache: no-store`, bypassing the
+page-life manifest promise in `web/src/lib/browserData.ts`. Same
+generation = nothing. New generation = `syncDataGeneration`
+downloads the changed map pieces into Cache Storage
+(checksum-verified; unchanged pieces never re-download), stamps
+`jeeguru:data-generation`, then reloads through
+`requestReloadForDataUpdate` in `web/src/lib/appUpdate.ts` — the
+same safe-moment path as app updates, so the swap never lands
+mid-answer/walk/drill/draft and never prompts. A failed sync is
+silent, keeps the old known generation, and retries next tick.
+Pure decision rule: `web/src/lib/dataWatcherCore.ts`, tested by
+`web/tests/data_watcher_test.ts`.
