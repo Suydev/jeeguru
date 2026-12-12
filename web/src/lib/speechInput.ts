@@ -12,7 +12,7 @@ export interface SpeechInput {
   levels: number[] | null
   error: string | null
   start: () => void
-  stop: () => string
+  stop: () => Promise<string>
   discard: () => void
   reset: () => void
 }
@@ -135,6 +135,10 @@ export function useSpeechInput(options?: {
   const transcriptRef = useRef('')
   const interimRef = useRef('')
   const secondsRef = useRef(0)
+  const levelStream = useRef<MediaStream | null>(null)
+  const levelCtx = useRef<AudioContext | null>(null)
+  const levelRaf = useRef(0)
+  const stopResolve = useRef<((t:string)=>void)|null>(null)
 
   const clearRestart = useCallback(() => {
     if (restartTimer.current !== null) {
@@ -161,9 +165,40 @@ export function useSpeechInput(options?: {
     }, 250)
   }, [])
 
-  const stopLevels = useCallback(() => { setLevels(null) }, [])
+  const stopLevels = useCallback(() => {
+    cancelAnimationFrame(levelRaf.current)
+    levelStream.current?.getTracks().forEach(t=>t.stop()); levelStream.current=null
+    void levelCtx.current?.close().catch(()=>{}); levelCtx.current=null
+    setLevels(null)
+  }, [])
 
-  const beginLevels = useCallback(async () => { /* Silent mic: NO second getUserMedia stream. A parallel mic stream fights recognition on Android (words lost) and every restart beeps. Waveform animates without levels. */ }, [])
+  const beginLevels = useCallback(async () => {
+    // REAL mic levels only (Suyash: fake waveform is cheating). One
+    // analyser stream drives bars from actual sound; if it fails,
+    // levels stay null and bars stay flat — never pretend.
+    if (levelStream.current || !navigator.mediaDevices?.getUserMedia) return
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
+      if (!wanted.current) { stream.getTracks().forEach(t=>t.stop()); return }
+      levelStream.current = stream
+      const Ctx = window.AudioContext ?? window.webkitAudioContext
+      if (!Ctx) return
+      const ctx = new Ctx(); levelCtx.current = ctx
+      const src = ctx.createMediaStreamSource(stream)
+      const an = ctx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = 0.55
+      src.connect(an)
+      const data = new Uint8Array(an.frequencyBinCount)
+      const tick = () => {
+        if (!wanted.current) return
+        an.getByteTimeDomainData(data)
+        let sum=0; for (const v of data) { const d=(v-128)/128; sum+=d*d }
+        const rms = Math.min(1, Math.sqrt(sum/data.length)*3.2)
+        setLevels(prev => [...(prev ?? Array(56).fill(0.04)).slice(-55), Math.max(0.04,rms)])
+        levelRaf.current = requestAnimationFrame(tick)
+      }
+      tick()
+    } catch { setLevels(null) }
+  }, [])
 
   const fail = useCallback(
     (message: string) => {
@@ -234,7 +269,7 @@ export function useSpeechInput(options?: {
 
     rec.onend = () => {
       if (recognition.current === rec) recognition.current = null
-      if (!wanted.current) { interimRef.current=''; setInterim('') }
+      if (!wanted.current) { const t=appendWords(transcriptRef.current, interimRef.current); interimRef.current=''; setInterim(''); stopResolve.current?.(t); stopResolve.current=null }
 
       if (!wanted.current) return
 
@@ -279,14 +314,20 @@ export function useSpeechInput(options?: {
     startRecognition()
   }, [fail, startRecognition, supported])
 
-  const stop = useCallback((): string => {
-    const text = appendWords(transcriptRef.current, interimRef.current)
+  const stop = useCallback((): Promise<string> => {
+    // Wait for recognition's final words (max 1.4s) — sending the
+    // interim tail truncated Suyash's question mid-sentence.
     wanted.current = false
-    clearRestart(); stopClock(); stopLevels()
-    interimRef.current = ''; setInterim(''); setError(null); setState('idle')
-    try { recognition.current?.stop() } catch { recognition.current?.abort() }
-    recognition.current = null
-    return text
+    clearRestart(); stopClock(); stopLevels(); setError(null); setState('idle')
+    const rec = recognition.current
+    if (!rec) return Promise.resolve(appendWords(transcriptRef.current, interimRef.current))
+    return new Promise<string>((resolve) => {
+      let done=false
+      const finish=(t:string)=>{ if(!done){done=true; resolve(t)} }
+      stopResolve.current = finish
+      window.setTimeout(()=>finish(appendWords(transcriptRef.current, interimRef.current)), 1400)
+      try { rec.stop() } catch { finish(appendWords(transcriptRef.current, interimRef.current)) }
+    })
   }, [clearRestart, stopClock, stopLevels])
 
   const discard = useCallback(() => {

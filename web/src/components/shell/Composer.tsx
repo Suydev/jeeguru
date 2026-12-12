@@ -157,7 +157,7 @@ export interface ComposerProps {
   effort: Effort
   onEffortChange: (e: Effort) => void
   busy: boolean
-  onSend: () => void
+  onSend: (prompt?: string) => void
   onGuidedSend: () => void
   onStop?: () => void
   onFindFigures?: () => void
@@ -205,24 +205,16 @@ export function Composer(props: ComposerProps) {
   const reduceMotion = useReducedMotion()
   const speech = useSpeechInput({ seedText: value }) // en-IN first; Hindi text in the box switches listening to hi-IN
   const voiceBase = useRef('')
-  const [pendingVoiceSend, setPendingVoiceSend] = useState<string | null>(null)
 
   const spoken = [speech.transcript, speech.interim].filter(Boolean).join(' ').trim()
-  const settleVoice = () => {
-    const heard = speech.stop() || spoken
+  const settleVoice = async () => {
+    const heard = (await speech.stop()) || spoken
     const combined = [voiceBase.current.trim(), heard].filter(Boolean).join(' ')
     speech.reset()
-    onValueChange(combined)
-    return combined
+    onValueChange('')
+    if (combined.trim()) onSend(combined) // direct: no value-settle race
+    else onValueChange(combined)
   }
-  // Voice send: wait until the settled text is the composer's value,
-  // then send through the normal path.
-  useEffect(() => {
-    if (pendingVoiceSend !== null && value === pendingVoiceSend) {
-      setPendingVoiceSend(null)
-      if (pendingVoiceSend.trim() || attachments.length > 0) onSend()
-    }
-  }, [pendingVoiceSend, value, attachments.length, onSend])
 
   // @ picker: an @ at a word boundary near the end opens it; the text
   // after @ filters. Forced open from the + menu's Plugins row.
@@ -528,7 +520,7 @@ export function Composer(props: ComposerProps) {
                 seconds={speech.seconds}
                 levels={speech.levels}
                 onDiscard={() => speech.discard()}
-                onStop={() => setPendingVoiceSend(settleVoice())}
+                onStop={() => void settleVoice()}
               />
             </AnimatePresence>
           ) : (

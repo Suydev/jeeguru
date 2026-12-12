@@ -10,10 +10,14 @@ words) goes straight to the Jeeguru agent through the normal send path.
 Trash discards. No separate send tap.
 
 Rules that keep it working:
-- NO second `getUserMedia` stream for waveform levels — a parallel mic
-  stream fights recognition on Android (words lost). Waveform animates
-  without levels.
+- Waveform = REAL mic levels only (Suyash: fake animation is cheating):
+  one `getUserMedia` analyser stream drives bar heights from actual
+  sound RMS; if it fails bars stay flat, never pretend. Proof: Chrome
+  fake-audio loud rms 0.67-1.0 bars ~25px, quiet rms 0 bars 7px.
 - Restart after a pause is slow (700-900 ms) — every recognition start
   can beep on Android, so restarts are minimised, never rapid.
-- `stop()` returns transcript + interim tail; interim is never thrown
-  away on stop/end.
+- `stop()` waits up to 1.4s for recognition's final words, then sends
+  directly via `onSend(text)` — no composer value-settle race, no
+  truncated interim question.
+- Teach/explain questions stay in chat; only revise/open/show opens a
+  Concept Sheet (opening mid-answer stopped the answer).

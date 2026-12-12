@@ -57,7 +57,7 @@ export function parseAgentAppIntent(raw: string): AgentAppAction | null {
   const chapter = chapterAfter(text)
   if (chapter && /\b(practice|drill|pyqs?)\b/i.test(text))
     return { tool: 'open_drill', chapter, label: `Opening ${chapter} drill…` }
-  if (chapter && /\b(revise|revision|teach me|open|show me|study|learn)\b/i.test(text))
+  if (chapter && /\b(revise|revision|open|show me)\b/i.test(text)) // teach/explain stay in chat — opening sheet mid-answer stopped it
     return { tool: 'open_concept_sheet', chapter, label: `Opening the ${chapter} Concept Sheet for you…` }
   if (wantsOpen) {
     for (const [re, page, label] of PAGES)

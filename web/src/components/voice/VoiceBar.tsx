@@ -32,7 +32,7 @@ function Waveform({
 }) {
   const bars = useMemo(() => {
     if (levels?.length) return levels.slice(-72).map((v) => Math.max(0.06, Math.min(1, v)))
-    return Array.from({ length: 56 }, (_, i) => 0.22 + Math.sin(i * 0.62) * 0.12)
+    return Array.from({ length: 56 }, () => 0.04) // flat until real mic levels arrive — no fake animation
   }, [levels])
 
   return (
@@ -47,17 +47,8 @@ function Waveform({
             key={`${bars.length}-${i}`}
             className="block w-[2px] flex-none rounded-full bg-current sm:w-[3px]"
             style={{ height }}
-            animate={
-              !levels && !reduceMotion
-                ? { scaleY: [0.72, 1.18, 0.72] }
-                : { scaleY: 1 }
-            }
-            transition={{
-              duration: 1.4 + (i % 7) * 0.06,
-              repeat: !levels && !reduceMotion ? Infinity : 0,
-              ease: 'easeInOut',
-              delay: (i % 9) * 0.035,
-            }}
+            animate={{ height }}
+            transition={{ duration: reduceMotion ? 0 : 0.07, ease: 'linear' }}
           />
         )
       })}
