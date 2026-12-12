@@ -1,1 +1,106 @@
-{"captions":{"active_word":"gold","equals_voice":true,"shorts_px":47,"tour_px":40},"colours_rgb":{"bg":[27,33,38],"gold_shorts":[250,204,21],"gold_tour":[255,190,80],"lavender":[165,180,252],"muted":[180,190,205],"panel":[32,42,50],"white":[246,246,252]},"feature":{"crf":19,"fps":24,"h":1080,"preset":"veryfast","w":1920},"laws":{"hook_frame1":"question+wrong option","payoff_by_s":3,"slop_max":3,"trust_min":7,"trust_signals_min":3,"upload":"Suyash approval only"},"measured":"2026-12-12","phone_tour":{"h":990,"inset":14,"pan_frac":0.35,"radius":64,"side_crop":false,"w":680,"x":1140,"y":45},"short":{"audio_bitrate":"160k","crf":18,"duration_s":"20-25","fps":30,"h":1920,"preset":"medium","scenes":5,"w":1080},"tools":{"ffmpeg":"8.1.2","pillow":"10.2.0","python":"3.12.3","voicestudio":"0.6.1-beta.1"},"tour":{"codec":"libx264","crf":19,"fps":24,"h":1080,"pix_fmt":"yuv420p","preset":"veryfast","scene_pad_s":0.35,"w":1920},"voice":{"caption_script":"Roman Hinglish","filter":"equalizer=f=180:width_type=o:width=2:g=2,equalizer=f=6500:width_type=o:width=2:g=-2,acompressor=threshold=-18dB:ratio=3:attack=10:release=200:makeup=2,loudnorm=I=-14:TP=-1:LRA=11","name":"Miles Hinglish","speed":96,"tts_language":"hi","tts_script":"Devanagari"}}
+{
+ "captions": {
+  "active_word": "gold",
+  "equals_voice": true,
+  "shorts_px": 47,
+  "tour_px": 40
+ },
+ "colours_rgb": {
+  "bg": [
+   27,
+   33,
+   38
+  ],
+  "gold_shorts": [
+   250,
+   204,
+   21
+  ],
+  "gold_tour": [
+   255,
+   190,
+   80
+  ],
+  "lavender": [
+   165,
+   180,
+   252
+  ],
+  "muted": [
+   180,
+   190,
+   205
+  ],
+  "panel": [
+   32,
+   42,
+   50
+  ],
+  "white": [
+   246,
+   246,
+   252
+  ]
+ },
+ "feature": {
+  "crf": 19,
+  "fps": 24,
+  "h": 1080,
+  "preset": "veryfast",
+  "w": 1920
+ },
+ "laws": {
+  "hook_frame1": "question+wrong option",
+  "payoff_by_s": 3,
+  "slop_max": 3,
+  "trust_min": 7,
+  "trust_signals_min": 3,
+  "upload": "Suyash approval only"
+ },
+ "measured": "2026-12-12",
+ "phone_tour": {
+  "h": 990,
+  "inset": 14,
+  "pan_frac": 0.35,
+  "radius": 64,
+  "side_crop": false,
+  "w": 680,
+  "x": 1140,
+  "y": 45
+ },
+ "short": {
+  "audio_bitrate": "160k",
+  "crf": 18,
+  "duration_s": "20-25",
+  "fps": 30,
+  "h": 1920,
+  "preset": "medium",
+  "scenes": 5,
+  "w": 1080
+ },
+ "tools": {
+  "ffmpeg": "8.1.2",
+  "pillow": "10.2.0",
+  "python": "3.12.3",
+  "voicestudio": "0.6.1-beta.1"
+ },
+ "tour": {
+  "codec": "libx264",
+  "crf": 19,
+  "fps": 24,
+  "h": 1080,
+  "pix_fmt": "yuv420p",
+  "preset": "veryfast",
+  "scene_pad_s": 0.35,
+  "w": 1920
+ },
+ "voice": {
+  "caption_script": "Roman Hinglish",
+  "filter": "equalizer=f=180:width_type=o:width=2:g=1.5,equalizer=f=6500:width_type=o:width=2:g=-2.5,acompressor=threshold=-20dB:ratio=2.5:attack=15:release=250:makeup=1,loudnorm=I=-16:TP=-1:LRA=3",
+  "name": "Miles Hinglish",
+  "speed": 96,
+  "tts_language": "hi",
+  "tts_script": "Devanagari",
+  "style_reference": "Torque Ed measured -16 LUFS LRA2.4-2.7 pauses0.3-0.4s, style only"
+ }
+}
