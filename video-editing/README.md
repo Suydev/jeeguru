@@ -55,3 +55,6 @@ Live app: https://jeeguru.dpdns.org · Channel: https://www.youtube.com/@JEEGuru
 - Big third-party clones (animation skills, video effects, remotion,
   higgsfield, riffsheet, tour demos) stay local, pointed in
   docs/tools-and-setup.md — licences/sizes keep them out of this repo.
+- `docs/short-notes/VctaHHRWVVo-topper-backbencher.md` — deep analysis: prime-xerox007 topper-vs-backbencher cartoon Shorts (221k outlier, channel all 6).
+- `templates/topper-backbencher-reel-template.md` — JEE story-Short template: lie→payoff ladder, punch+CTA+study action.
+- `docs/topper-backbencher/` — sample script + components (COMPONENTS.md, components.json).
