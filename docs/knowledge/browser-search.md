@@ -125,6 +125,20 @@ the next lever, not another retrain.
   return today's hybrid order. Two slow strikes (or one hard error)
   disable it for the session. The wider pool is fetched only when
   the model is ready, so off-state search is byte-identical to today.
+- Safety caps + freeze recovery (2026-12-13): the pair cap is a
+  hard wall, not a suggestion — the worker cuts question/passage
+  text before tokenising, caps the pool, and asserts seq ≤ 192
+  whatever the caller sends, so a future model's full context
+  window (e.g. Ettin's 8,192) can never reach a student's device;
+  scoring stays in its own worker under the 800 ms budget. The
+  shell also self-recovers (`web/src/lib/freezeWatch.ts` +
+  `freezeWatchCore.ts`, installed in `web/src/main.tsx`): a main-thread
+  stall past 4 s is recorded in the error log, past 8 s the app
+  reloads immediately — once, under a 5-minute cooldown and a
+  2-per-session cap shared with the render-error boundary
+  (`web/src/lib/appErrorBoundary.ts` auto-reloads a UI crash under the same
+  guard), and never over typed-but-unsent text. Hidden-tab timer
+  throttling resets the heartbeat instead of faking a freeze.
 - Kill switches: `localStorage 'jeeguru:gururank' = 'off'`, the
   existing `'jeeguru:browser-data' = 'off'`, or publishing a manifest
   without the pieces (no app deploy needed).

@@ -47,7 +47,7 @@ export interface ModelErrorEntry {
   message: string
   /** Failure kind: the model-failure grouping (provider / transport /
    *  timeout / empty / stream-ended / fetch-models) or an app kind
-   *  (render / window / rejection / api / chunk / page). */
+   *  (render / window / rejection / api / chunk / page / freeze). */
   kind?: string
   /** How many times this exact failure has been recorded (app
    *  failures fold repeats into one row instead of filling the log). */
@@ -146,6 +146,7 @@ export type AppErrorKind =
   | 'api'
   | 'chunk'
   | 'page'
+  | 'freeze'
 
 export function recordAppError(
   where: AppErrorWhere,

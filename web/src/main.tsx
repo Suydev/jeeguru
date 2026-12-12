@@ -11,6 +11,7 @@ import './index.css'
 import App from './App.tsx'
 import { AppErrorBoundary } from '@/lib/appErrorBoundary'
 import { installAppErrorCapture } from '@/lib/appErrorCapture'
+import { installFreezeWatch } from '@/lib/freezeWatch'
 import { initAppUpdate } from '@/lib/appUpdate'
 import { initDataWatcher } from '@/lib/dataWatcher'
 import { initAnimPerf, useEffectiveTier } from '@/lib/animPerf'
@@ -57,6 +58,11 @@ async function bootstrap(): Promise<void> {
   // unhandled rejections land in the on-device error log from the very
   // first moment, including failures that happen before sign-in.
   installAppErrorCapture()
+
+  // Freeze watchdog (lib/freezeWatch): if the main thread stalls
+  // hard (heavy model work, a UI bug), record it and reload once,
+  // guarded against loops — never a frozen app left for the student.
+  installFreezeWatch()
 
   // Premium wallpaper: point the scenic backdrop at the stored choice
   // (and load the student's own photo from IndexedDB, if any) before

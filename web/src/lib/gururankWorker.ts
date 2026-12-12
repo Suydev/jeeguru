@@ -29,6 +29,8 @@ import glueUrl from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url'
 import {
   makeWordPieceTokenizer,
   GURURANK_CHUNK,
+  GURURANK_MAX_TOKENS,
+  GURURANK_POOL,
   type WordPieceTokenizer,
 } from './gururankCore'
 
@@ -74,14 +76,26 @@ async function scoreBatch(
   if (!ort || !session || !tokenizer) {
     throw new Error('gururank not initialised')
   }
-  const encoded = passages.map((p) => tokenizer!.encodePair(question, p))
-  const seq = Math.max(...encoded.map((e) => e.inputIds.length))
-  const batch = passages.length
+  // Hard safety caps, whatever the caller sends (Suyash,
+  // 2026-12-13): a model's full context window (e.g. Ettin's
+  // 8,192) must never reach the device. Text is cut BEFORE
+  // tokenising so a huge paste cannot stall even this worker,
+  // and the pair cap is asserted, not trusted. Measured shape is
+  // untouched: real passages arrive at topic + text[:1000].
+  const safeQuestion = question.slice(0, 1_000)
+  const encoded = passages
+    .slice(0, GURURANK_POOL)
+    .map((p) => tokenizer!.encodePair(safeQuestion, p.slice(0, 2_000)))
+  const seq = Math.min(
+    GURURANK_MAX_TOKENS,
+    Math.max(...encoded.map((e) => e.inputIds.length)),
+  )
+  const batch = encoded.length
   const ids = new BigInt64Array(batch * seq)
   const mask = new BigInt64Array(batch * seq)
   const types = new BigInt64Array(batch * seq)
   encoded.forEach((e, row) => {
-    e.inputIds.forEach((id, col) => {
+    e.inputIds.slice(0, seq).forEach((id, col) => {
       ids[row * seq + col] = BigInt(id)
       mask[row * seq + col] = 1n
       types[row * seq + col] = BigInt(e.tokenTypeIds[col])
@@ -104,7 +118,7 @@ async function scoreBatch(
   }
   // Score = last column, exactly as the measurement read it
   // (logits reshaped [batch, -1], column -1).
-  return passages.map((_, i) => data[i * cols + (cols - 1)])
+  return encoded.map((_, i) => data[i * cols + (cols - 1)])
 }
 
 /** Score the whole pool in chunks; give up past the deadline so a
