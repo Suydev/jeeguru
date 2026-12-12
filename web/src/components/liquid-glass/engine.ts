@@ -1605,6 +1605,32 @@ function createEngine(): GlassEngine | null {
   const glCanvas = document.createElement('canvas')
   const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false })
   if (!gl) return null
+  // JEE Guru guard (2026-12-12, glass-speed audit P0 — the one deliberate
+  // deviation from the verbatim kit): on a software renderer (SwiftShader /
+  // llvmpipe / Basic Render Driver — no real GPU) every glass frame is drawn
+  // by the CPU and takes 0.2–4 s, freezing the page on load and forever
+  // after (the mirror repaint never idles). Measured: one signup frame
+  // 4.3 s, landing 8.3 s of engine self-time in 12 s. Such a device gets
+  // the kit's own CSS fallback look instead (the same path as no WebGL2:
+  // hosts keep their CSS background/border), so the material stays, the
+  // freeze goes. Hardware GPUs are untouched — same shader, same look.
+  // Marker list mirrors lib/animPerf classifyRenderer.
+  try {
+    const ext = gl.getExtension('WEBGL_debug_renderer_info')
+    const renderer = String(
+      ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+    ).toLowerCase()
+    if (
+      ['swiftshader', 'llvmpipe', 'softpipe', 'software rasterizer', 'basic render driver', 'microsoft basic'].some(
+        (marker) => renderer.includes(marker),
+      )
+    ) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      return null
+    }
+  } catch {
+    /* renderer unreadable: keep the engine, as before */
+  }
   const compile = (type: number, src: string) => {
     const s = gl.createShader(type)
     if (!s) return null

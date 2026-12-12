@@ -9,7 +9,7 @@ import {
   Plus,
   Puzzle,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import { useMenuFit } from '@/lib/autoResize'
 
 /**
  * The composer's + menu (Suyash, 2026-12-10, ChatGPT-clean bar):
@@ -80,11 +81,14 @@ function Row({
 
 export default function ComposerPlusMenu(props: ComposerPlusMenuProps) {
   const [open, setOpen] = useState(false)
+  const anchorRef = useRef<HTMLSpanElement | null>(null)
+  const fit = useMenuFit(open, anchorRef)
   const pick = (fn: () => void) => () => {
     setOpen(false)
     fn()
   }
   return (
+    <span ref={anchorRef} className="inline-flex">
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
         render={
@@ -105,9 +109,10 @@ export default function ComposerPlusMenu(props: ComposerPlusMenuProps) {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
-        side="top"
+        side={fit.side}
         sideOffset={10}
-        className="max-h-[min(70vh,34rem)] w-[19rem] max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain"
+        style={{ '--jg-menu-available-height': `${fit.maxHeight}px` } as CSSProperties}
+        className="max-h-[var(--jg-menu-available-height,min(70dvh,34rem))] w-[19rem] max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain"
       >
         <Row icon={Camera} name="Camera" desc="Photograph a question" onPick={pick(props.onCamera)} />
         <Row icon={Images} name="Photos" desc="Pick a photo of a question" onPick={pick(props.onPhotos)} />
@@ -138,5 +143,6 @@ export default function ComposerPlusMenu(props: ComposerPlusMenuProps) {
         ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
+    </span>
   )
 }

@@ -1715,13 +1715,26 @@ export function ConceptSheetDialog({
                   }}
                 />
               )}
+              {/* Close sits in the first row, before the practice pair:
+                  after them it wrapped onto a lone third row and the
+                  sticky header ate 224px of an 844px phone (audit P1).
+                  Practice + Unique now share one row as halves. */}
+              <button
+                type="button"
+                onClick={() => onOpenChange(false)}
+                aria-label="Close concept sheet"
+                data-testid="concept-sheet-close"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-interactive text-foreground transition-colors duration-state hover:bg-raised"
+              >
+                <X className="size-4" />
+              </button>
               {currentRow?.bankChapter && onPracticeChapter && (
                 <button
                   type="button"
                   onClick={() =>
                     onPracticeChapter(currentRow.bankChapter!, currentRow.bankSubject ?? '')
                   }
-                  className="min-h-11 w-full rounded-lg bg-highlight px-4 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover sm:w-auto"
+                  className="min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] overflow-hidden rounded-lg bg-highlight text-ellipsis px-3 text-ui font-medium whitespace-nowrap text-on-highlight transition-colors duration-state hover:bg-highlight-hover sm:flex-none sm:basis-auto sm:px-4"
                 >
                   Practice {currentRow.bankChapter}
                 </button>
@@ -1732,21 +1745,12 @@ export function ConceptSheetDialog({
                   onClick={() =>
                     onPracticeUniqueChapter(currentRow.bankChapter!, currentRow.bankSubject ?? '')
                   }
-                  className="min-h-11 w-full rounded-lg border border-highlight px-4 text-ui font-medium text-highlight transition-colors duration-state hover:bg-highlight/10 sm:w-auto"
+                  className="min-h-11 min-w-0 flex-1 basis-[calc(50%-4px)] overflow-hidden rounded-lg border border-highlight text-ellipsis px-3 text-ui font-medium whitespace-nowrap text-highlight transition-colors duration-state hover:bg-highlight/10 sm:flex-none sm:basis-auto sm:px-4"
                   data-unique-pyqs-button
                 >
-                  Unique PYQs · {currentRow.bankChapter}
+                  Unique PYQs<span className="hidden sm:inline"> · {currentRow.bankChapter}</span>
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => onOpenChange(false)}
-                aria-label="Close concept sheet"
-                data-testid="concept-sheet-close"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-interactive text-foreground transition-colors duration-state hover:bg-raised"
-              >
-                <X className="size-4" />
-              </button>
             </div>
 
             {error && <p className="text-ui text-error">{error}</p>}
@@ -1846,7 +1850,7 @@ export function ConceptSheetDialog({
                 library is a long scroll, and this row carries the one
                 close control that must never scroll away. */}
             <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-background/95 px-4 pt-4 pb-2 backdrop-blur-sm">
-              <label className="relative min-w-0 flex-1 basis-56">
+              <label className="relative min-w-0 flex-1 basis-0">
                 <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" />
                 <input
                   type="search"
@@ -1864,7 +1868,7 @@ export function ConceptSheetDialog({
                       type="button"
                       variant="outline"
                       aria-label={`Sort concept sheets: ${highYieldFirst ? 'High yield first' : 'Chapter order'}`}
-                      className="h-11 shrink-0 justify-between gap-2 rounded-full bg-raised px-3.5 text-ui font-normal"
+                      className="h-11 shrink-0 justify-between gap-1.5 rounded-full bg-raised px-2.5 text-ui font-normal max-sm:text-meta sm:px-3.5"
                     />
                   }
                 >

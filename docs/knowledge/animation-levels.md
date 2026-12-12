@@ -46,3 +46,32 @@ Settings + glass kit + Motion box). Verify changes by driving
 Settings in real Chrome with the dummy account: every tier tap,
 preview dot behaviour, `matchMedia` calm answer per tier, glass
 backdrop, and persistence after reload.
+
+## Glass-speed audit fixes (2026-12-12)
+
+Root cause of the ~2 s freeze on every load + signup canvas loop that
+never idled: on a **software renderer** (SwiftShader/llvmpipe/Basic
+Render Driver, no real GPU) the vendored glass engine draws every
+frame on the CPU — measured one signup frame 4.3 s, landing 8.3 s of
+engine self-time in 12 s, mirror repaints every ~400 ms forever.
+Fixes, fingerprint preserved (hardware GPUs untouched, same shader):
+
+- `engine.ts` `createEngine` refuses a software renderer and returns
+  null — the kit's own CSS fallback look (same path as no WebGL2).
+  This is the ONE deliberate deviation from the verbatim kit; the
+  marker list mirrors `animPerf.classifyRenderer`.
+- `animPerf.initAnimPerf` settles a software probe to `struggling`
+  immediately at init, so Auto applies Smoother on the first visit
+  instead of after the first sampling window + a suggestion tap.
+- Measured after (localhost, real Chrome 390×844, SwiftShader):
+  signup max long task 58 ms and 10 s idle clean (was 4.5 s freeze);
+  landing nothing over 85 ms after 1.3 s (was repeated ~1.1–2.8 s).
+
+Same audit, other surfaces: Report-a-problem from the phone drawer
+now opens (drawer no longer unmounts the dialog; dialog portals to
+body); drawer labels full ink on a dimming backing
+(`.sidebar-glass` dark veil, like light/premium already had); menus
+measure fit before paint (`useMenuFit` layout effect, also wired to
+composer ask/+ menus — More menu bottom 832/844, scrolls inside);
+sheet reader sticky header 224→120 px (Practice/Unique share a row,
+close in row 1), library sticky 120→68 px; drawer close 44 px.

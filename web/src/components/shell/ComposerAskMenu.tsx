@@ -1,6 +1,6 @@
 // web/src/components/shell/ComposerAskMenu.tsx
 import { Check, MoreHorizontal } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import { useMenuFit } from '@/lib/autoResize'
 import type { Effort, Mode, Scope } from './Composer'
 
 export interface ComposerAskMenuProps {
@@ -160,8 +161,13 @@ export default function ComposerAskMenu({
 }: ComposerAskMenuProps) {
   const current = MODE_INFO.find((m) => m.value === mode) ?? MODE_INFO[1]
   const [open, setOpen] = useState(false)
+  // Fit the real space above the composer (audit P1: last rows clipped
+  // behind it). Same measured fit the More menu uses.
+  const anchorRef = useRef<HTMLSpanElement | null>(null)
+  const fit = useMenuFit(open, anchorRef)
 
   return (
+    <span ref={anchorRef} className="inline-flex">
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
         render={
@@ -181,14 +187,15 @@ export default function ComposerAskMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
-        side="top"
+        side={fit.side}
         sideOffset={10}
+        style={{ '--jg-menu-available-height': `${fit.maxHeight}px` } as CSSProperties}
         // Apple rebuild OS-1: the panel is the kit's liquid glass now —
         // it swells out of the ••• button on the kit's stretch opening
         // and the rows arrive one after another, so the old v3 glass
         // classes and the inner Motion pop are gone. The primitive
         // still owns focus, typeahead and Escape/outside-press.
-        className="w-[19rem] max-w-[calc(100vw-24px)] max-h-[min(70vh,34rem)] overflow-y-auto overscroll-contain"
+        className="w-[19rem] max-w-[calc(100vw-24px)] max-h-[var(--jg-menu-available-height,min(70dvh,34rem))] overflow-y-auto overscroll-contain"
       >
           <GroupLabel>Answer mode</GroupLabel>
           {MODE_INFO.map((m) => (
@@ -224,5 +231,6 @@ export default function ComposerAskMenu({
           ))}
       </DropdownMenuContent>
     </DropdownMenu>
+    </span>
   )
 }

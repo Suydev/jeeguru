@@ -337,8 +337,10 @@ export function AppNavItems({
       opts.isActive
         ? 'bg-highlight/10 font-medium text-foreground'
         : opts.accent
-          ? 'text-highlight hover:bg-raised hover:text-highlight-hover'
-          : 'text-ink-2 hover:bg-raised hover:text-foreground',
+          ? // Label in full ink, accent stays on the icon: lavender text
+            // on the bright aurora scene was near-invisible (audit P1).
+            'text-foreground hover:bg-raised'
+          : 'text-foreground/85 hover:bg-raised hover:text-foreground',
     )
 
   const renderRow = (row: NavRow) => {
@@ -408,7 +410,11 @@ export function AppNavItems({
         onClick={() => {
           setMoreOpen(false)
           row.action()
-          onNavigate?.()
+          // Report opens a dialog owned by this list: closing the phone
+          // drawer here unmounts the list (and the just-opened dialog
+          // with it), so the tap looked like it did nothing (audit P0).
+          // The drawer closes when the dialog does (see onClose below).
+          if (row.key !== 'report') onNavigate?.()
         }}
         className={cn(
           'min-h-11 items-center gap-2.5 rounded-[14px] px-3 text-ui',
@@ -655,7 +661,13 @@ export function AppNavItems({
           />
         </span>
       </div>
-      <ReportProblem open={reportOpen} onClose={() => setReportOpen(false)} />
+      <ReportProblem
+        open={reportOpen}
+        onClose={() => {
+          setReportOpen(false)
+          onNavigate?.()
+        }}
+      />
     </>
   )
 }

@@ -1702,6 +1702,17 @@ body.pdf-exporting .chat-print-root {
 .light .sidebar-glass {
   background-color: var(--bg-1);
 }
+/* Dark gets a dimming backing too (glass-speed audit P1, 2026-12-12):
+   without one the aurora scene's bright band sat straight behind the
+   row labels (Home nearly vanished, New chat/Search grey-blue on a
+   moving-bright ground) and the selected/More glass pills showed page
+   text ghosting through. A mostly-solid ink veil keeps the aurora as
+   a hint at the edges, gives every label a stable dark ground, and
+   doubles as the solid fallback colour when the glass engine serves
+   its CSS look (software-GPU devices). */
+.sidebar-glass {
+  background-color: rgb(23 29 35 / 0.86);
+}
 
 /* ── OS-2 scroll-edge system (shipped iOS 27) ──────────────────────────────
    Scrolling content separates from the bar above it in two strengths:

@@ -1,5 +1,5 @@
 // web/src/lib/autoResize.ts
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 /**
  * Automatic resizing (Suyash, 2026-12-11): components fit the space
@@ -109,32 +109,43 @@ export function useMenuFit(
   const fitRef = useRef(fit)
   fitRef.current = fit
 
-  useEffect(() => {
-    if (!open) return
+  // Layout effect + a synchronous first measure: the fit must be right
+  // BEFORE the menu paints. Measured in a passive effect/rAF (the old
+  // shape), the menu first opened at the default bottom/576px, ran off
+  // the screen bottom, and the kit popup never re-placed it when the
+  // fit arrived a frame later (glass-speed audit P1: More menu and
+  // answer-mode menu clipped by the composer/screen edge).
+  useLayoutEffect(() => {
     const anchor = anchorRef.current
     if (!anchor) return
     let raf = 0
+    const measureNow = () => {
+      const trigger =
+        anchor.querySelector<HTMLElement>(
+          '[data-testid="nav-more"], [data-testid="composer-ask-menu"], [data-testid="composer-plus"], button',
+        ) ?? anchor
+      const rect = trigger.getBoundingClientRect()
+      const viewportHeight =
+        window.visualViewport?.height ?? window.innerHeight
+      const next = fitMenuSpace({
+        triggerTop: rect.top,
+        triggerBottom: rect.bottom,
+        viewportHeight,
+      })
+      const prev = fitRef.current
+      if (next.side !== prev.side || Math.abs(next.maxHeight - prev.maxHeight) > 1) {
+        fitRef.current = next
+        setFit(next)
+      }
+    }
     const measure = () => {
       cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const trigger =
-          anchor.querySelector<HTMLElement>('[data-testid="nav-more"]') ??
-          anchor
-        const rect = trigger.getBoundingClientRect()
-        const viewportHeight =
-          window.visualViewport?.height ?? window.innerHeight
-        const next = fitMenuSpace({
-          triggerTop: rect.top,
-          triggerBottom: rect.bottom,
-          viewportHeight,
-        })
-        const prev = fitRef.current
-        if (next.side !== prev.side || Math.abs(next.maxHeight - prev.maxHeight) > 1) {
-          setFit(next)
-        }
-      })
+      raf = requestAnimationFrame(measureNow)
     }
-    measure()
+    // Even while closed: the fit is then already correct on the first
+    // open, not corrected after it.
+    measureNow()
+    if (!open) return
     const unobserve = observeSize(anchor, measure)
     window.addEventListener('resize', measure)
     window.visualViewport?.addEventListener('resize', measure)

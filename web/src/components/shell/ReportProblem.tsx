@@ -1,6 +1,7 @@
 // ReportProblem — More menu -> Report a problem. Stores the report in
 // Supabase through POST /api/reports (account from the session).
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Flag } from 'lucide-react'
 
 import { GlassLayer } from '@/components/liquid-glass/glass-layer'
@@ -57,7 +58,12 @@ export function ReportProblem({
     }
   }
 
-  return (
+  // Portal to <body>: the dialog is opened from inside the phone drawer
+  // (a transformed Sheet) and from sheet surfaces — rendered in place, a
+  // transformed ancestor becomes the containing block for position:fixed
+  // and clips the dialog to that box. At body level it always covers the
+  // screen (glass-speed audit P0, 2026-12-12).
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -138,7 +144,8 @@ export function ReportProblem({
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

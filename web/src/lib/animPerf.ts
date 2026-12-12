@@ -716,6 +716,19 @@ export function initAnimPerf(): void {
     /* no matchMedia: the OS cap simply never applies */
   }
   probe = runProbe()
+  // Software graphics is a fact known right now, not after the first
+  // sampling window (load + 1.5 s + 2 s): settle the measurement at
+  // once so Auto applies the calmer level on this very first visit,
+  // before any glass surface has burned seconds of CPU drawing in
+  // software (glass-speed audit P0, 2026-12-12). The glass engine
+  // itself also refuses a software renderer and serves its CSS
+  // fallback; this keeps Motion/CSS at the matching level. A manual
+  // Settings pick still wins outright in resolveTier.
+  if (probe.gl === 'software' && measuredVerdict !== 'struggling') {
+    measuredVerdict = 'struggling'
+    verdict = 'struggling'
+    store(VERDICT_KEY, 'struggling')
+  }
   applyNow()
   // Under a manual Settings pick there is nothing to measure for —
   // the student's choice rules and the sampler stays asleep.
