@@ -351,7 +351,16 @@ def main() -> None:
             q.get("marks"), q.get("negMarks"), unscored,
             1 if q.get("imageRefs") else 0,
             tag["derivedClass"], tag["uniqueClass"], tag["conceptTrap"],
-            tag["repeatOf"], ";".join(tag["tags"]), ";".join(ex),
+            # tags stays NULL here on purpose: the flat tags text is
+            # already carried per row by the bank-meta piece and no
+            # browser query selects question_meta.tags (searchWorker
+            # joins on rowid and filters named columns); duplicating
+            # it here pushed bank.db over the 25 MiB Cloudflare
+            # ceiling once Maths redo labels landed (simulated
+            # 25.39 MiB with the duplicate, 21.92 MiB without; no
+            # question dropped). The column stays so the table
+            # shape is unchanged.
+            tag["repeatOf"], None, ";".join(ex),
         ))
     bd.executemany(
         "INSERT INTO question_meta VALUES (" + ",".join("?" * 29) + ")", meta_rows)

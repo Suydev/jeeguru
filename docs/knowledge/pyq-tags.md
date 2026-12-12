@@ -10,8 +10,10 @@ Where it lives:
   `jeeguru/unique_redo.json` (chapter-by-chapter redo: each kept
   question is a distinct concept/trap/method, repeats point at their
   representative with the shared concept; redo wins per question) over
-  `jeeguru/derived_unique.json` (derived labels for chapters not
-  redone yet). `tag_record()` builds the unified record;
+  `jeeguru/derived_unique.json` (old derived labels; all removed
+  once Physics, Chemistry and Maths redo coverage completed —
+  only its `_meta` remains, and redo is the only label source).
+  `tag_record()` builds the unified record;
   `canonical_type()` derives `multi-correct` from the answer key when
   the bank type undertags it (`mcqm` or more than one correct option);
   `canonical_names()` collapses chapter/topic/subtopic spelling
@@ -27,8 +29,10 @@ Where it lives:
   `.github/workflows/index.yml`, which now also triggers on
   `jeeguru/pyq_tags.py` and `jeeguru/unique_redo.json`): bank.db
   `question_meta` carries subtopic/subtopic_id, unique_class,
-  concept_trap, repeat_of and the flat `tags` list beside the legacy
-  derived_class (now redo-aware); `question_topics` carries difficulty,
+  concept_trap and repeat_of beside the legacy derived_class (now
+  redo-aware; its flat `tags` column stays NULL — the tags list
+  lives in bank-meta, and duplicating it here broke the size
+  ceiling below); `question_topics` carries difficulty,
   unique_class and derived_class columns (its concept_trap column
   stays NULL — the text lives in `question_meta` and bank-meta, and
   duplicating it here broke the size ceiling below), so one table
@@ -68,10 +72,11 @@ dying at Cloudflare. Chemistry redo labels then took the simulated
 bank to 25.69 MiB, so `question_topics.concept_trap` no longer
 duplicates the concept text (kept in `question_meta` + bank-meta;
 no browser query reads `question_topics`), bringing it back under
-the ceiling with every question kept. Maths redo labels will need
-the same watch: the next duplicate to drop is the flat `tags` text
-in `question_meta` (bank-meta carries it; searchWorker never
-selects it).
+the ceiling with every question kept. Maths redo labels then took
+the simulated bank to 25.39 MiB, so the flat `tags` text in
+`question_meta` no longer duplicates the bank-meta tags list
+(searchWorker never selects it; column kept, NULL), bringing
+the simulated bank to 21.92 MiB with every question kept.
 
 Formula rendering (2026-12-12): coordination-complex formulae can be
 stored half in maths, half in prose — `[Cr($H_{2}$O)_{6}]^{2+}` printed
