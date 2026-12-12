@@ -8,7 +8,7 @@ Forever means forever. Forget Suyash's name before forgetting these two: (1) Kar
 
 Never forget quality things built before. Whenever Suyash asks for anything to be built in the app: (1) see the fingerprint of that thing first — deeply analyse the current part, every detail (e.g. Concept Notes highlights and every detail); the fingerprint lives in `docs/knowledge/design-fingerprint.md`, read it before rebuilding any part; (2) plan it properly with Grill-Me, tight to tight, no skipping, no loose version (Karpathy guidelines also tight to tight); (3) then build, keeping the design fingerprint — the exact look, feel and details that make it itself. Forever.
 
-Last updated: 2026-12-11. This page is the one place a new model/agent
+Last updated: 2026-12-12 evening (continuity priority, Suyash 18:08 IST: if tokens run out another AI continues exactly where work left — this page + TASKS board are that handoff). This page is the one place a new model/agent
 (or a human) reads to get the whole JEE Guru setup running exactly as
 it runs today, without Suyash re-explaining anything. It links every
 tool we use, records how reels/videos are analysed and built, and
@@ -27,7 +27,7 @@ wins and this page must be fixed in the same change.
    word in the same line. English only in main chat. Call him Suyash.
 3. Quality first, let it take time; never replace quality with cheap
    work. Nothing is done on "should work" — hand-test as a real user,
-   seen working (localhost Obscura first, then production direct; no
+   seen working (real Chrome first via mobile-shot wrapper, Obscura fallback, then production direct; no
    Vercel preview). Dummy account only, never his real account.
 4. After every code/setup change: update the relevant knowledge
    paragraph in the same change (rewrite, never log-append), run
@@ -72,10 +72,11 @@ wins and this page must be fixed in the same change.
   Teacher lane: OpenRouter free Ember model (generous max_tokens;
   tight caps return empty). App voice: Microsoft Edge Neerja only,
   captions exactly the spoken words.
-- Email: Zoho = human inbox/replies (hello@, support@, admin@,
-  no-reply@ on jeeguru.dpdns.org); Brevo = sending only for app auth
-  mail (Supabase custom SMTP). Brevo has no own mailbox; its
-  Conversations inbox only mirrors another mailbox such as Zoho.
+- Email: Zoho DNS removed 2026-12-11; ImprovMX chosen for inbound
+  forwarding to Gmail (records/aliases owed by Suyash, domain had no
+  MX/SPF until added — re-check before claiming mail works); Brevo =
+  sending only for app auth mail (Supabase custom SMTP). Detail:
+  local `~/workspace/jeeguru-email-smtp/`.
 - Bot protection: no bot page (breaks data fetches + students on
   shared IPs). Chosen: Cloudflare Turnstile invisible check on
   login/signup/reset only, secret pasted by Suyash into Supabase.
@@ -283,3 +284,116 @@ when the licence is non-commercial.
   production on Suyash's word → live dummy verification.
 - Update this page in the same change whenever a tool, link, voice,
   reel rule, or setup step changes. That is how the pack stays true.
+
+## 8. Current state 2026-12-12 evening (read with TASKS board)
+
+Local master task list (survives everything, tick only when proven):
+`~/workspace/your_files/task-list/TASKS.md` — its newest board wins
+over older sections. Local rules: `~/AGENTS.md`, `~/MEMORY.md`,
+`~/SOUL.md`; every-agent sheet instructions:
+`~/workspace/jeeguru-topic-sheets/INSTRUCTIONS-EVERY-AGENT.md`.
+
+### Concept Sheets (deep, finalised template)
+- Subject-wise rule forever: Physics = best-notes PLUS Ambarish
+  Sir's notes whole + chapter PYQs (depth); Maths = concepts more
+  from PYQ side + notes support; Chemistry = same sheets from
+  notes, improved in place, never rebuilt (reference standard).
+  Improve means improve the same thing, not rebuild it.
+- Gravitation sample finalised by Suyash 2026-12-12 15:57 IST
+  ("perfect"); every Physics + Maths chapter built same template:
+  authored topics inside chapter, gold highlights, page chips,
+  notes diagrams inside ideas, formula cards + symbols, olive
+  How JEE Asks It, Remember/Bonus, Recall, Linked PYQs truly
+  per-topic each question once. Counts/proof:
+  `~/workspace/jeeguru-topic-sheets/deep-all/QA-REPORT.md`.
+- Chemistry + Maths improved in place from chapter-wise JEE Main
+  PYQs 2019-2026 (proven gaps only, 0 lost): reports in
+  `~/workspace/jeeguru-chem-main-improve/REPORT.md` and
+  `~/workspace/jeeguru-topic-sheets/deep-all/maths-main-improve/`.
+  Book-needed theory gaps listed in chem `BOOK-NEEDED.md`; JEE
+  books Suyash drops via Drive links go to
+  `~/workspace/jeeguru-books/inbox/`, indexed chapter-wise,
+  reference only where notes+PYQs lack theory, traceable to page,
+  never copied as-is. Waiting on his links at last update.
+- Derivations: last section 7 in every chapter (Physics/Maths/
+  Chemistry), steps explained, notes diagram attached, then
+  Assumptions taken + Traps, each earned from chapter PYQs.
+  Merged + rendering landed; proof/counts:
+  `~/workspace/jeeguru-derivations-merge/REPORT.md`.
+- Unique PYQs: Physics/Chemistry/Maths chapter-wise only, attached
+  to Concept Sheets, old labels removed, Cloudflare live; detail
+  `docs/knowledge/unique-pyqs.md`, local
+  `~/workspace/jeeguru-unique-redo/`.
+- Rendering audit/fix: `docs/knowledge/rendering.md`, local
+  `~/workspace/jeeguru-render-audit/`; remaining braced-script
+  class named there, next pass owed.
+
+### Teacher / agent
+- Revision/Continue + awareness: full chapter map, Continue
+  button naming next topic, resume without repeat, Hinglish and
+  side-doubt handling. `docs/knowledge/revision-continue.md`,
+  local `~/workspace/jeeguru-awareness-audit/REPORT.md`.
+- Agent app-control tools: agent opens Concept Sheet/drill/walk/
+  Studio/saved/search in front of student; Settings/account/
+  payment hard-blocked. `docs/knowledge/agent-app-tools.md`.
+- Main chat teacher has NO hidden background sub-agents; Studio
+  background sub-tasks are visible (activity dot). Report button
+  (liquid-glass red flag, Supabase table, students cannot read
+  reports): local `~/workspace/jeeguru-report-button/REPORT.md`.
+- Super-admin `/admin`: only Suyash's elixir app account,
+  hard-coded server + Supabase RLS, read-only students/chats,
+  audit log. `docs/knowledge/super-admin.md`. Never use his real
+  password for testing; dummy only.
+
+### GuruRank model mission (not training at last update)
+- Live v6 shipped; v7/v8 failed honest gates, nothing fake
+  shipped. 48-hour beyond-850 mission: research done, training
+  not started at 2026-12-12 report. Improved first-search pools
+  measured v6 alone higher; shield judge must rebuild to exact
+  size before any claim, same-run v6 mandatory.
+- Permanent folder: `~/workspace/model-research/` (README, INDEX,
+  REPORT-2026-12-12.md, papers/SOURCES.md ranked legal sources:
+  arXiv, Semantic Scholar, OpenAlex, Hugging Face Papers, CORE,
+  Unpaywall; billiondollarpdf = inspiration index only).
+  Mission: `~/workspace/jeeguru-gururank-850/` (plan, papers,
+  data, first-search, shield). Next: shield rebuild, teacher +
+  Ettin zero-shot, clean data, train, honest gate.
+
+### Video / voice (single home from 2026-12-12)
+- Open-source editing home in this repo: `video-editing/`
+  (README index pointing every file, templates, scripts, process,
+  tools setup). Do all editing from there. Local mirror/rules:
+  `~/workspace/youtube/START-HERE-REEL-WORKFLOW.md`, `RULEBOOK.md`,
+  `editing-tools/TOUR-VIDEO-PROCESS.md`.
+- Tour template: phone auto-acts (question typed, model responds,
+  buttons clicked, right-side text updates, tabs hidden, whole
+  phone visible), improved Miles voice, captions = voice. Feature
+  videos use same template; save template in `video-editing/`.
+- Improved voice pipeline open source: `improved-voice/` in this
+  repo (README top line only claims pipeline ours; licence notices
+  kept). Reel voice from now = improved Miles. App voice stays
+  Neerja only.
+- Tools installed/tested 2026-12-12: design-to-motion,
+  ffmpeg-skill (41 tools), VoiceStudio CPU-only (AGPL app, model
+  weights non-commercial, clone only with licence/consent, never
+  real person without permission). Setup/start commands in
+  `~/TOOLS.md` + `video-editing/` docs. Watch-video skill:
+  `~/workspace/custom-skills/watch-video/SKILL.md`.
+
+### Deploy / running / next (check TASKS board for live truth)
+- Production deploy only on Suyash's word, manual, auto-deploy
+  off, latest + one rollback, exact-commit CI green first.
+  2026-12-12 18:01 IST he ordered deploy of everything built so
+  he can review Concept Notes; deploy + dummy live proof was
+  running at this update — verify deployment state on Vercel/
+  live site before claiming live, never assume.
+- Running/owed at this update (verify, may have finished):
+  production deploy proof; feature videos + template save;
+  video-editing repo arrangement; tour v10 shown, upload only on
+  approval; books Drive links from Suyash; Google Drive secret
+  paste + Google sign-in round-trip proof; ImprovMX records;
+  Turnstile setup; QIS mobile pan port; rendering next pass.
+- Continuity rule forever: every tool/setup/process/template/
+  state/next-step change updates this page + TASKS + relevant
+  knowledge paragraph in the same change, pointed clearly, so a
+  switched model continues exactly where work left.

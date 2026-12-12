@@ -1,5 +1,9 @@
 # CLAUDE.md — JEE Guru knowledge base for agents
 
+## CONTINUITY PRIORITY — FOREVER (Suyash, 2026-12-12 18:08 IST)
+If tokens run out, another AI model must continue from exactly where work left off. Everything — tools, setup, process, templates, state, next steps — written in GitHub/knowledge/files, pointed clearly, kept current in same change. Start: `docs/knowledge/complete-pack.md` section 8 + local `~/workspace/your_files/task-list/TASKS.md` newest board. Priority forever.
+
+
 ## FOREVER FIRST — Karpathy + Grill-Me (Suyash, 2026-12-12 15:23 IST)
 
 Forever means forever. Forget Suyash's name before forgetting these two: (1) Karpathy guidelines — think before coding, simplicity first, surgical changes, goal-driven execution; (2) Grill-Me — question the plan hard before building, one decision at a time with a recommended answer, investigate facts from code/notes instead of assuming, until shared understanding is confirmed. Questioning is what makes things good. Applies to every agent, every big build/redo, forever. Local skills: `~/workspace/custom-skills/grill-me/SKILL.md` (Matt Pocock, MIT) and `~/workspace/custom-skills/karpathy-guidelines/`.
