@@ -8,18 +8,26 @@ model as the way past it.
 
 ## Free limit (`free_limit.py`, migration `0009_usage_days.sql`)
 
-- Per account per India day: teacher answers and walk generations
-  on the shared lane only. Defaults live in `free_limit.py`;
-  env overrides `JEEGURU_FREE_ANSWERS_PER_DAY` /
-  `JEEGURU_FREE_WALKS_PER_DAY`. Resets midnight Asia/Kolkata.
+- Per account per 12-hour India window (Suyash, 2026-12-12):
+  teacher answers and walk generations on the shared lane only.
+  Windows 01:00-13:00 and 13:00-01:00 IST; refresh exactly at
+  1 o'clock, morning and night. Defaults live in
+  `free_limit.py`; env overrides `JEEGURU_FREE_ANSWERS_PER_DAY` /
+  `JEEGURU_FREE_WALKS_PER_DAY` (names kept, now per window).
+  Counted in `usage_windows` (migration 0012, applied live
+  before deploy; old `usage_days` rows are history only).
 - Counted atomically in Postgres (`usage_days`), checked BEFORE
   retrieval/generation, never mid-answer. Cached answers, cached
   walks, reconnect joins and web-evidence continuations never count.
   A student's own (BYO) model never counts.
 - Fail-open: DB trouble allows the ask and logs — bookkeeping never
   locks a student out. Local install: no limit.
-- At the cap: plain-words message (reset time + OpenRouter path);
-  drills/sheets/Notebook/Deck keep working.
+- At the cap: plain-words message (reset time + OpenRouter path)
+  plus a limit-hit banner (`FreeLimitBanner.tsx`, mounted in
+  `App.tsx`) with a live countdown to the next 01:00/13:00 IST;
+  at zero it re-reads `/api/free-limit` so it clears itself on
+  refresh. Dismiss hides it for that window only.
+  Drills/sheets/Notebook/Deck keep working.
 - `GET /api/free-limit` feeds Settings → Model "Your free limit"
   (used/remaining bars).
 

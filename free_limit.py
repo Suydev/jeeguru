@@ -1,9 +1,9 @@
-"""free_limit.py — the shared teacher lane's daily free limit.
+"""free_limit.py — the shared teacher lane's 12-hour free limit.
 
 Suyash, 2026-12-10: the shared lane costs real server compute
 (Vercel Fluid CPU) and a shared model quota, so each student gets a
-generous daily allowance on OUR lane — teacher answers and walk
-generations counted per account per India day — shown plainly in
+generous 12-hour allowance on OUR lane — teacher answers and walk
+generations counted per account per 12-hour India window (01:00-13:00 and 13:00-01:00 IST) — shown plainly in
 Settings, with the bring-your-own-model path (OpenRouter free models)
 as the way past it. A student's own model is never counted: it costs
 us nothing.
@@ -62,7 +62,8 @@ def _is_unlimited(con, account_id: str) -> bool:
 
 
 def _unlimited_shape(day, reset, answers_used=0, walks_used=0) -> dict:
-    return {"day": str(day), "resets_at": reset,
+    return {"day": str(day), "window_start": str(day),
+            "window_hours": 12, "resets_at": reset,
             "timezone": "Asia/Kolkata", "applies": True,
             "unlimited": True,
             "answers": {"used": int(answers_used or 0),
@@ -83,16 +84,35 @@ def _limit(kind: str) -> int:
     return max(0, value)
 
 
-def today_ist(now: datetime | None = None):
-    """(day, reset_iso) — the India calendar day and when it resets."""
+def window_ist(now: datetime | None = None):
+    """(window_start, reset_iso) — current 12-hour India window.
+
+    Windows (Suyash, 2026-12-12): 01:00-13:00 IST and
+    13:00-01:00 IST. Refresh is exactly at 1 o'clock, morning
+    and night. Edges: 00:59 belongs to the window that started
+    13:00 yesterday; 01:00 starts fresh; 12:59 still morning
+    window; 13:00 starts fresh.
+    """
     now = (now or datetime.now(timezone.utc)).astimezone(IST)
-    reset = (now + timedelta(days=1)).replace(
-        hour=0, minute=0, second=0, microsecond=0)
-    return now.date(), reset.isoformat()
+    start = now.replace(minute=0, second=0, microsecond=0)
+    if now.hour < 1:
+        start = (start - timedelta(days=1)).replace(hour=13)
+    elif now.hour < 13:
+        start = start.replace(hour=1)
+    else:
+        start = start.replace(hour=13)
+    reset = start + timedelta(hours=12)
+    return start, reset.isoformat()
+
+
+def today_ist(now: datetime | None = None):
+    """Back-compat alias: (window_start, reset_iso)."""
+    return window_ist(now)
 
 
 def _shape(day, reset, answers_used, walks_used) -> dict:
-    out = {"day": str(day), "resets_at": reset,
+    out = {"day": str(day), "window_start": str(day),
+           "window_hours": 12, "resets_at": reset,
            "timezone": "Asia/Kolkata"}
     for kind, used in (("answers", answers_used), ("walks", walks_used)):
         limit = _limit(kind)
@@ -102,7 +122,7 @@ def _shape(day, reset, answers_used, walks_used) -> dict:
 
 
 def status(account_id: str | None) -> dict:
-    """Today's used/remaining for Settings. Never raises; a read
+    """This window's used/remaining for Settings. Never raises; a read
     failure reports zeros rather than breaking Settings."""
     day, reset = today_ist()
     if not account_id:
@@ -115,8 +135,8 @@ def status(account_id: str | None) -> dict:
             if _is_unlimited(con, account_id):
                 return _unlimited_shape(day, reset)
             row = con.execute(
-                "SELECT answers, walks FROM usage_days "
-                "WHERE account_id = %s AND day = %s",
+                "SELECT answers, walks FROM usage_windows "
+                "WHERE account_id = %s AND window_start = %s",
                 [account_id, day]).fetchone()
         return {**_shape(day, reset,
                           row["answers"] if row else 0,
@@ -156,18 +176,18 @@ def check_and_count(account_id: str | None, kind: str) -> dict:
                 return {"allowed": True,
                         **_unlimited_shape(day, reset)}
             row = con.execute(
-                f"INSERT INTO usage_days (account_id, day, {col}) "
+                f"INSERT INTO usage_windows (account_id, window_start, {col}) "
                 f"VALUES (%s, %s, 1) "
-                f"ON CONFLICT (account_id, day) DO UPDATE "
-                f"SET {col} = usage_days.{col} + 1, updated_at = now() "
-                f"WHERE usage_days.{col} < %s "
+                f"ON CONFLICT (account_id, window_start) DO UPDATE "
+                f"SET {col} = usage_windows.{col} + 1, updated_at = now() "
+                f"WHERE usage_windows.{col} < %s "
                 f"RETURNING answers, walks",
                 [account_id, day, limit]).fetchone()
             if row is None:
                 # At the cap (or limit 0): read current counts.
                 row = con.execute(
-                    "SELECT answers, walks FROM usage_days "
-                    "WHERE account_id = %s AND day = %s",
+                    "SELECT answers, walks FROM usage_windows "
+                    "WHERE account_id = %s AND window_start = %s",
                     [account_id, day]).fetchone()
                 used_a = row["answers"] if row else limit
                 used_w = row["walks"] if row else 0
@@ -187,7 +207,7 @@ def check_and_count(account_id: str | None, kind: str) -> dict:
 
 
 def peek(account_id: str | None, kind: str) -> bool:
-    """True when one more use of `kind` fits today (no counting).
+    """True when one more use of `kind` fits this window (no counting).
     Used by walks, where a cached walk must still serve at the cap
     and only a fresh generation counts."""
     st = status(account_id)
@@ -203,8 +223,9 @@ def reached_message(kind: str, st: dict | None = None) -> str:
             else "step-by-step walks")
     limit = (st or {}).get(kind, {}).get("limit") or _limit(kind)
     return (
-        f"You have used today's free {what} ({limit} a day on the "
-        "JEE Guru free model). It resets at midnight India time. "
+        f"You have used this 12 hours' free {what} ({limit} every "
+        "12 hours on the JEE Guru free model). It resets at "
+        "1 o'clock India time (1 am and 1 pm). "
         "To keep going now, add your own free model in Settings → "
         "Model — OpenRouter gives free models, and your own model "
         "has no JEE Guru limit. Everything else — drills, sheets, "

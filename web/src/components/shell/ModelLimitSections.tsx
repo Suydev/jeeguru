@@ -1,8 +1,8 @@
 // web/src/components/shell/ModelLimitSections.tsx
 /**
  * Settings → Model (Suyash, 2026-12-10):
- * 1. "Your free limit" — today's shared-lane teacher answers and
- *    walks, used/remaining, midnight India reset. Plain words.
+ * 1. "Your free limit" — this 12 hours' shared-lane teacher answers and
+ *    walks, used/remaining, resets 1 am / 1 pm India time. Plain words.
  * 2. OpenRouter free models — step-by-step get a free key, paste it
  *    (stays in this browser, per account), pick from the LIVE free
  *    list (fetched fresh; free models change over time, so nothing
@@ -47,7 +47,7 @@ function LimitRow({
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-ui text-ink-2">{label}</span>
         <span className="text-meta text-ink-3">
-          {used} of {limit} used · {remaining} left today
+          {used} of {limit} used · {remaining} left this 12 hours
         </span>
       </div>
       <div
@@ -96,7 +96,7 @@ export function FreeLimitSection() {
           </h3>
           <p className="mt-1 text-meta text-ink-3">
             Unlimited — teacher answers and step-by-step walks on the
-            JEE Guru free model have no daily limit on your account.
+            JEE Guru free model have no limit on your account.
           </p>
         </div>
       </section>
@@ -111,14 +111,15 @@ export function FreeLimitSection() {
         </h3>
         <p className="mt-1 text-meta text-ink-3">
           Teacher answers and step-by-step walks on the JEE Guru free
-          model are limited each day, so the free lane stays fast for
-          everyone. It resets at midnight India time. Your own model
+          model are limited every 12 hours, so the free lane stays
+          fast for everyone. It resets at 1 o'clock India time
+          (1 am and 1 pm). Your own model
           below has no JEE Guru limit.
         </p>
       </div>
       {status.unavailable ? (
         <p className="text-meta text-ink-3">
-          Could not read today's count just now — your limit still
+          Could not read this window's count just now — your limit still
           works as usual.
         </p>
       ) : (
@@ -195,7 +196,7 @@ export function OpenRouterFreeSection() {
     })
     setActiveModel(modelId)
     setSwitchedNote(null)
-    toast.success(`Using ${name} — no JEE Guru daily limit`)
+    toast.success(`Using ${name} — no JEE Guru limit`)
   }
 
   return (
@@ -205,7 +206,7 @@ export function OpenRouterFreeSection() {
           Your own free model — OpenRouter
         </h3>
         <p className="mt-1 text-meta text-ink-3">
-          Want more than the daily free limit? OpenRouter gives free
+          Want more than the 12-hour free limit? OpenRouter gives free
           AI models with your own free key. It takes two minutes:
         </p>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-meta text-ink-2">

@@ -59,16 +59,25 @@ def test_vanished_model_fallback():
 
 
 def test_ist_day_and_reset():
-    # 20:00 UTC = 01:30 IST next day.
-    day, reset = free_limit.today_ist(
-        datetime(2026, 12, 10, 20, 0, tzinfo=timezone.utc))
-    assert str(day) == "2026-12-11"
-    assert reset.startswith("2026-12-12T00:00")
+    # 12-hour windows 01:00-13:00 / 13:00-01:00 IST, edges exact.
+    cases = [
+        # (UTC, window_start IST, reset IST)
+        ("2026-12-10T19:29", "2026-12-10T13:00", "2026-12-11T01:00"),  # 00:59 IST
+        ("2026-12-10T19:30", "2026-12-11T01:00", "2026-12-11T13:00"),  # 01:00 IST
+        ("2026-12-11T07:29", "2026-12-11T01:00", "2026-12-11T13:00"),  # 12:59 IST
+        ("2026-12-11T07:30", "2026-12-11T13:00", "2026-12-12T01:00"),  # 13:00 IST
+        ("2026-12-11T18:30", "2026-12-11T13:00", "2026-12-12T01:00"),  # 00:00 IST
+    ]
+    for utc, start, reset in cases:
+        got_start, got_reset = free_limit.window_ist(
+            datetime.fromisoformat(utc).replace(tzinfo=timezone.utc))
+        assert got_start.isoformat().startswith(start), (utc, got_start)
+        assert got_reset.startswith(reset), (utc, got_reset)
 
 
 def test_reached_message_plain():
     msg = free_limit.reached_message("answers")
-    assert "midnight India time" in msg
+    assert "1 o'clock India time" in msg and "12 hours" in msg
     assert "Settings" in msg and "OpenRouter" in msg
 
 

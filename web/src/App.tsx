@@ -21,6 +21,7 @@ import { configureMissedCardStates } from '@/lib/missedCardStates'
 import { configureConceptCards } from '@/lib/conceptCardStore'
 import { configureAccountProvider } from '@/lib/api'
 import { FirstLoadData } from '@/components/shell/FirstLoadData'
+import { FreeLimitBanner } from '@/components/shell/FreeLimitBanner'
 
 const FixturePage = lazy(async () => {
   const m = await import('@/components/shell/FixturePage')
@@ -256,6 +257,7 @@ export default function App() {
           <Suspense fallback={<ShellSplash />}>
             <AuthenticatedApp accountId={accountId} />
           </Suspense>
+          <FreeLimitBanner />
           <FirstLoadData />
         </>
       )

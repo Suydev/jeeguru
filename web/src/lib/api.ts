@@ -321,7 +321,7 @@ export async function fetchProviderModels(
   return body.models ?? []
 }
 
-/** Shared-lane daily free limit (Settings → Model). */
+/** Shared-lane 12-hour free limit (Settings → Model + banner). */
 export interface FreeLimitKind { used: number; limit: number | null; remaining: number | null }
 export interface FreeLimitStatus {
   applies: boolean
@@ -329,6 +329,8 @@ export interface FreeLimitStatus {
   /** Owner account: no daily cap (server-decided, 2026-12-11). */
   unlimited?: boolean
   day: string
+  window_start?: string
+  window_hours?: number
   resets_at: string
   answers: FreeLimitKind
   walks: FreeLimitKind
