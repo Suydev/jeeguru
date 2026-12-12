@@ -677,6 +677,41 @@ export function recoverRenderedMathjax(text: string): string {
     )
 }
 
+
+/**
+ * Coordination-complex formulae stored half in maths, half in prose
+ * (2026-12-12 screenshot, JEE Main 2026-01-21 evening, qid ml7qriem):
+ * `[Cr($H_{2}$O)_{6}]^{2+}` — only H2 sits inside a span, so the ligand
+ * count and charge print raw as `[6]]^{2+}`. The same shape covers
+ * `[Ag($NH_3$)_{2}]^{+}`, `($CH_3$)_{2}CO`, plain `[Ni(CN)_{4}]^{-2}`
+ * and `[NOCl]_{eq}`: a bracketed group carrying a braced script outside
+ * any span is never correct prose. Wrap the whole group plus its scripts
+ * in one span, dropping the inner delimiters. Refused when the group has
+ * spaces outside its inner spans or HTML, so prose brackets stay prose.
+ * Chemistry audit 2026-12-12: 1,179 such scripts in 358 questions.
+ */
+function wrapBracketFormulae(text: string): string {
+  const wrap = (whole: string, inner: string, offset: number, full: string): string => {
+    // Already inside a maths span (odd $ count before): leave untouched.
+    if (((full.slice(0, offset).match(/\$/g) || []).length % 2) === 1) return whole
+    const outsideSpans = inner.replace(/\$[^$]*\$/g, '')
+    if (/[<>]/.test(outsideSpans) || /[a-z]{3,}/.test(outsideSpans)) return whole
+    if (!inner.includes('$') && !/[_^]/.test(inner) && !/^[A-Z][A-Za-z0-9]*$/.test(inner)) return whole
+    return '$' + whole.replace(/\$/g, '') + '$'
+  }
+  let out = text.replace(
+    /\[([^\[\]<>\n]{1,90})\]\s*((?:[_^]\{[^}]*\}|[_^][+-])+)/g,
+    (whole, inner: string, _s: string, offset: number, full: string) =>
+      wrap(whole, inner, offset, full),
+  )
+  out = out.replace(
+    /\(([^()<>\n]{1,60})\)\s*((?:[_^]\{[^}]*\}|[_^][+-])+)/g,
+    (whole, inner: string, _s: string, offset: number, full: string) =>
+      wrap(whole, inner, offset, full),
+  )
+  return out
+}
+
 /**
  * Pre-HTML step: a separately delimited minus immediately before a digit is a
  * stored sign, not a TeX span. Convert it to Unicode minus so the surrounding
@@ -703,7 +738,7 @@ export function normaliseBankText(text: string): string {
   // Adjacent-span seams must be merged before the shredded-delimiter rules
   // below run: they read a seam `$$` as a shredded opener and break the
   // complete span on its left.
-  base = wrapScriptGroupOver(mergeAdjacentInlineSpans(absorbTrailingScripts(base)))
+  base = wrapScriptGroupOver(mergeAdjacentInlineSpans(absorbTrailingScripts(wrapBracketFormulae(base))))
     // Shredded delimiters around \over and single commands: the $...$ pairs
     // were split by the source converter; rejoin the one always-broken shapes.
     .replace(/\$\$(\\[A-Za-z]+)\$(?!\$)/g, '$$$1')

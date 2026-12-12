@@ -128,3 +128,20 @@ assert.equal(
   'x  y',
 )
 console.log('bank_normalise_test: rendered-MathJax assertions passed')
+
+// Coordination complex half-in-maths (ml7qriem screenshot 2026-12-12):
+// bracketed formula + outside scripts wrap into one span.
+assert.equal(
+  normaliseBankText('CFSE of [Cr($H_{2}$O)_{6}]^{2+} is greater'),
+  'CFSE of $[Cr(H_{2}O)_{6}]^{2+}$ is greater',
+)
+assert.equal(normaliseBankText('[Ag($NH_3$)_{2}]^{+} ions'), '$[Ag(NH_3)_{2}]^{+}$ ions')
+assert.equal(normaliseBankText('($CH_3$)_{2}CO'), '$(CH_3)_{2}$CO')
+assert.equal(normaliseBankText('[Ni(CN)_{4}]^{-2} is'), '$[Ni(CN)_{4}]^{-2}$ is')
+assert.equal(normaliseBankText('[NOCl]_{eq} = 2'), '$[NOCl]_{eq}$ = 2')
+assert.equal(normaliseBankText('[see the note]^{2}'), '[see the note]^{2}')
+assert.equal(
+  normaliseBankText(normaliseBankText('[Cr($H_{2}$O)_{6}]^{2+}')),
+  '$[Cr(H_{2}O)_{6}]^{2+}$',
+)
+console.log('bank_normalise_test: bracket-formula assertions passed')

@@ -64,3 +64,13 @@ column), VACUUM before publish — same columns and values, measured
 the next size cliff stops the export with a clear message instead of
 dying at Cloudflare. Watch this as more chapters get concept-trap
 labels: that text lands in both tables.
+
+Formula rendering (2026-12-12): coordination-complex formulae can be
+stored half in maths, half in prose — `[Cr($H_{2}$O)_{6}]^{2+}` printed
+the ligand count and charge raw. `wrapBracketFormulae` in
+`web/src/lib/bankTextNormalise.ts` wraps a bracketed group carrying a
+braced script outside any span into one span (inner delimiters dropped),
+refusing prose brackets with lowercase words. Chemistry audit: 1,179
+such outside scripts in 358 questions before, 92 in 51 after (rest are
+other shapes). Guarded by bracket-formula assertions in
+`web/tests/bank_normalise_test.ts`.
