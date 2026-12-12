@@ -100,3 +100,5 @@ Suyash before changing either.
 - `docs/knowledge/complete-pack.md` — COMPLETE PACK: every tool + link,
   voice truth, video/reels analysis + build recipe, setup state,
   model-switch continuity. Read after CLAUDE.md.
+
+STRICT RULE — design fingerprint (Suyash, 2026-12-12): never forget quality things built before. Anything built in the app: read `docs/knowledge/design-fingerprint.md` first, deeply analyse the current part, grill the plan (Karpathy + Grill-Me tight to tight), then build keeping the fingerprint. Never rebuild from scratch or reduce quality/structure silently.

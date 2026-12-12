@@ -302,3 +302,5 @@ dashboard setting instead of re-reading whole big files.
 `scripts/check_knowledge_base.py` verifies every path named here and in
 `docs/knowledge/` exists, and flags new top-level modules the KB does
 not mention. Run it in CI/publish; fix prose only when it flags.
+
+STRICT RULE — design fingerprint (Suyash, 2026-12-12): never forget quality things built before. Anything built in the app: read `docs/knowledge/design-fingerprint.md` first, deeply analyse the current part, grill the plan (Karpathy + Grill-Me tight to tight), then build keeping the fingerprint. Never rebuild from scratch or reduce quality/structure silently.
