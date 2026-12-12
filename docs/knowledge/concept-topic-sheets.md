@@ -16,3 +16,12 @@ remember/bonus item lands in exactly one topic (no-loss checked).
 related PYQs resolved to the chapter's real bank topic tags;
 `jeeguru/browser_export.py` publishes topic sheets beside the chapter
 sheet so the student browser gets them from Cloudflare.
+
+STRICT FEATURE RULE (Suyash, 2026-12-12, confirmed): add or revise
+any feature — see the current feature fully first and build on it,
+never rebuild from scratch, never reduce quality/structure silently.
+Preserve its good parts (Concept Sheets stay topic-wise inside the
+chapter, related PYQs connected per topic — never collapse to one
+chapter one sheet). Redesign only when Suyash explicitly says
+redesign. Theme and prior instructions stay the same; confirm with
+Suyash before changing either.

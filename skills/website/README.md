@@ -5,6 +5,17 @@ before touching a JEE Guru screen. Suyash's order (2026-12-11):
 website skills live here, in the repo, detailed with examples —
 not scattered in chats. `AGENTS.md` and `CLAUDE.md` point here.
 
+## Strict feature rule
+
+STRICT FEATURE RULE (Suyash, 2026-12-12, confirmed): add or revise
+any feature — see the current feature fully first and build on it,
+never rebuild from scratch, never reduce quality/structure silently.
+Preserve its good parts (Concept Sheets stay topic-wise inside the
+chapter, related PYQs connected per topic — never collapse to one
+chapter one sheet). Redesign only when Suyash explicitly says
+redesign. Theme and prior instructions stay the same; confirm with
+Suyash before changing either.
+
 ## Read order (before ANY UI work)
 
 1. `spacing.md` — the 5 spacing rules (this folder, detailed).

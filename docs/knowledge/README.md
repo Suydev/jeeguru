@@ -6,6 +6,15 @@ Then the page for the feature you are changing. Strict rule
 paragraph here in the same change — never append a log. Run
 `scripts/check_knowledge_base.py` before landing.
 
+STRICT FEATURE RULE (Suyash, 2026-12-12, confirmed): add or revise
+any feature — see the current feature fully first and build on it,
+never rebuild from scratch, never reduce quality/structure silently.
+Preserve its good parts (Concept Sheets stay topic-wise inside the
+chapter, related PYQs connected per topic — never collapse to one
+chapter one sheet). Redesign only when Suyash explicitly says
+redesign. Theme and prior instructions stay the same; confirm with
+Suyash before changing either.
+
 - `docs/knowledge/animation-levels.md` — animation levels
   (Best look/Balanced/Smoother/Off + Auto): one switchboard in
   `web/src/lib/animPerf.ts`, CSS/Motion/glass-tempo/calm-bridge

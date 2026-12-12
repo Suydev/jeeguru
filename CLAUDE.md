@@ -265,6 +265,17 @@ dates honestly). Notes flow is automatic (`docs/NOTES-FLOW.md`): new
 PDF on master → index workflow → app. OCR: local Tesseract for typed
 notes; figures cut from pages, indexed with chapter/page ties.
 
+## Strict feature rule
+
+STRICT FEATURE RULE (Suyash, 2026-12-12, confirmed): add or revise
+any feature — see the current feature fully first and build on it,
+never rebuild from scratch, never reduce quality/structure silently.
+Preserve its good parts (Concept Sheets stay topic-wise inside the
+chapter, related PYQs connected per topic — never collapse to one
+chapter one sheet). Redesign only when Suyash explicitly says
+redesign. Theme and prior instructions stay the same; confirm with
+Suyash before changing either.
+
 ## Knowledge base rule (Suyash, 2026-12-11 — strict, never forget)
 
 Detailed docs for big files/features live in `docs/knowledge/`

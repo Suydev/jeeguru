@@ -59,8 +59,11 @@ and built, setup state, and model-switch continuity. Read it after
 CLAUDE.md; update it in the same change whenever a tool, link, voice,
 reel rule or setup step changes.
 
-STRICT RULE — preserve good structure (Suyash, 2026-12-12): before
-altering any feature, see the current feature fully first and preserve
-its good parts. Concept Sheets stay topic-wise inside the chapter with
-related PYQs connected per topic — never collapse to one chapter one
-sheet, never reduce quality/structure silently.
+STRICT FEATURE RULE (Suyash, 2026-12-12, confirmed): add or revise
+any feature — see the current feature fully first and build on it,
+never rebuild from scratch, never reduce quality/structure silently.
+Preserve its good parts (Concept Sheets stay topic-wise inside the
+chapter, related PYQs connected per topic — never collapse to one
+chapter one sheet). Redesign only when Suyash explicitly says
+redesign. Theme and prior instructions stay the same; confirm with
+Suyash before changing either.
