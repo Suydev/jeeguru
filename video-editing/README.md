@@ -9,6 +9,7 @@ Open source, MIT for our code (see `LICENSE`). No secrets, no samples.
 | File | What it is |
 |---|---|
 | `README.md` | This index. Read first. |
+| `docs/posting-rules.md` | Posting law: detailed importance wording, YouTube/Instagram/X rules, approval. |
 | `docs/workflow-laws.md` | The laws: hook, relevance, trust, captions=voice, approval before upload. |
 | `docs/tools-and-setup.md` | Every tool downloaded, setup, start commands, licences. |
 | `docs/tour-process.md` | Tour video process + editing things used (v10). |
