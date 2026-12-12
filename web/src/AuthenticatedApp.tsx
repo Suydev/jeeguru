@@ -28,6 +28,7 @@ import {
 import { AnimatePresence } from 'motion/react'
 import type { AppNavKey } from '@/components/shell/AppNavItems'
 import { stageDisplay, stageLabel, stageToOrb } from '@/lib/agentStages'
+import { parseAgentAppIntent } from '@/lib/agentAppTools'
 import { attachBrief } from '@/lib/chatBrief'
 import { cacheAgeText, webFetch, webSearch } from '@/lib/webSearch'
 import { browserDataEnabled } from '@/lib/browserData'
@@ -542,6 +543,28 @@ function Shell() {
     setConceptSheetOpen(true)
   }
   const openSettings = () => { closeOtherPages('settings'); opener(setSettingsOpen)() }
+  // Agent app-control tools (Suyash, 2026-12-12): teacher may open
+  // every study part; Settings/account/payment hard-blocked in the
+  // parser and never reachable here. Answer keeps running behind.
+  const runAgentAppTool = (question: string) => {
+    const a = parseAgentAppIntent(question)
+    if (!a) return
+    toast(a.label)
+    if (a.tool === 'blocked' || a.tool === 'open_walk') return
+    if (a.tool === 'open_concept_sheet')
+      openConceptSheetFor({ bankChapter: a.chapter, bankSubject: '' })
+    else if (a.tool === 'open_drill') void practiceChapter(a.chapter, '')
+    else if (a.tool === 'navigate') {
+      const pages: Record<string, () => void> = {
+        studio: openStudio, saved: openConcepts, search: openPalette,
+        deck: openDeck, notebook: openNotebook, tools: openTools,
+        stats: openStats, missed: openMissed, daily: openDailyChallenge,
+        'past-chats': openPastChats, pyq: openPyqPractice,
+        concepts: openConceptSheet,
+      }
+      pages[a.page]?.()
+    }
+  }
   const deckDue = useDeckDue()
   const conceptMarks = useConceptMarks()
   const notebookCount = useNotebookCount()
@@ -1093,6 +1116,7 @@ function Shell() {
     const images =
       prompt === undefined && attachments.length > 0 ? attachments : undefined
     if (!question && !images) return
+    if (question) runAgentAppTool(question)
     const id = nextId.current++
     if (options.autoWalk) autoWalkIds.current.add(id)
     const ex: ScopedExchange = {

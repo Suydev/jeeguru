@@ -71,6 +71,8 @@ Suyash before changing either.
   never raw TeX, mhchem, readable chip + error log, where each
   repair lives, CI render gates.
 - `docs/knowledge/retrieval.md` — notes retrieval/ranking.
+- `docs/knowledge/agent-app-tools.md` — agent opens app study parts
+  (sheet/drill/walk/Studio/search/…), Settings hard-blocked.
 - `docs/knowledge/revision-continue.md` — revision is a whole-chapter
   course: chapter map first, Remaining topics named, liquid-glass
   Continue button resumes at the next topic.

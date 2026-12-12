@@ -1474,6 +1474,17 @@ export function ConceptSheetDialog({
         }
       }
       if (candidates.length > 0) setBankFilter(target.bankChapter)
+      // Agent tool asks by spoken chapter name ("Solutions"): fall
+      // back to a contains match on bank chapter / chapter title.
+      if (candidates.length === 0) {
+        const fuzzy = index.filter(
+          (r) =>
+            r.bankChapter?.toLowerCase().includes(wanted) ||
+            r.chapter?.toLowerCase().includes(wanted) ||
+            wanted.includes(r.bankChapter?.toLowerCase() ?? '\0'),
+        )
+        if (fuzzy.length >= 1) void openRow(fuzzy[0])
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, target, index])
