@@ -361,9 +361,15 @@ def main() -> None:
     # query plan unchanged) and filters the matched rows, and
     # question_topics has no SQL consumer yet. 21,949-row scans are
     # trivial beside the FTS match.
-    # question_topics: source assignments + difficulty/unique/concept
-    # columns, so one table answers subject>chapter>topic>subtopic>
+    # question_topics: source assignments + difficulty/unique columns,
+    # so one table answers subject>chapter>topic>subtopic>
     # difficulty>unique>exam/year/type without joining question_meta.
+    # concept_trap stays NULL here on purpose: the text already lives
+    # in question_meta and the bank-meta piece, and duplicating it in
+    # this table pushed bank.db over the 25 MiB Cloudflare ceiling
+    # once Chemistry redo labels landed (simulated 25.69 MiB with the
+    # duplicate, 24.81 MiB without; no browser query reads this
+    # table). The column stays so the table shape is unchanged.
     bd.execute("""CREATE TABLE question_topics(
         qid TEXT NOT NULL, role TEXT NOT NULL, subject TEXT,
         chapter_id TEXT, chapter TEXT, topic_id TEXT, topic TEXT,
@@ -385,7 +391,7 @@ def main() -> None:
             tr["paper_key"], tr["shift"], tag.get("type") or tr["type"],
             tr["marks"], tr["neg_marks"], tr["has_solution"], tr["has_image"],
             tag.get("difficulty"), tag.get("uniqueClass"),
-            tag.get("derivedClass"), tag.get("conceptTrap"),
+            tag.get("derivedClass"), None,  # concept_trap: see above
         ))
     bd.executemany(
         "INSERT INTO question_topics VALUES (" + ",".join("?" * 22) + ")", qt_rows)

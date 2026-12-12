@@ -29,7 +29,9 @@ Where it lives:
   `question_meta` carries subtopic/subtopic_id, unique_class,
   concept_trap, repeat_of and the flat `tags` list beside the legacy
   derived_class (now redo-aware); `question_topics` carries difficulty,
-  unique_class, derived_class and concept_trap columns, so one table
+  unique_class and derived_class columns (its concept_trap column
+  stays NULL — the text lives in `question_meta` and bank-meta, and
+  duplicating it here broke the size ceiling below), so one table
   answers subject>chapter>topic>subtopic>difficulty>unique>exam/year/
   type. The bank-meta piece carries the same fields per row
   (subtopic, uniqueClass, conceptTrap, repeatOf, tags). Export verify
@@ -62,8 +64,14 @@ query used them; search joins FTS to question_meta on the rowid
 column), VACUUM before publish — same columns and values, measured
 24.2 MiB. The export verify fails if any piece reaches 25 MiB, so
 the next size cliff stops the export with a clear message instead of
-dying at Cloudflare. Watch this as more chapters get concept-trap
-labels: that text lands in both tables.
+dying at Cloudflare. Chemistry redo labels then took the simulated
+bank to 25.69 MiB, so `question_topics.concept_trap` no longer
+duplicates the concept text (kept in `question_meta` + bank-meta;
+no browser query reads `question_topics`), bringing it back under
+the ceiling with every question kept. Maths redo labels will need
+the same watch: the next duplicate to drop is the flat `tags` text
+in `question_meta` (bank-meta carries it; searchWorker never
+selects it).
 
 Formula rendering (2026-12-12): coordination-complex formulae can be
 stored half in maths, half in prose — `[Cr($H_{2}$O)_{6}]^{2+}` printed
