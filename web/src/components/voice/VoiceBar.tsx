@@ -1,5 +1,5 @@
 // web/src/components/voice/VoiceBar.tsx
-import { ArrowUp, Square, Trash2 } from 'lucide-react'
+import { Square, Trash2 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useMemo } from 'react'
 
@@ -13,8 +13,6 @@ export interface VoiceBarProps {
   levels: number[] | null
   onDiscard: () => void
   onStop: () => void
-  onSend: () => void
-  sendDisabled?: boolean
 }
 
 const pressIcon =
@@ -75,8 +73,6 @@ export function VoiceBar(props: VoiceBarProps) {
     levels,
     onDiscard,
     onStop,
-    onSend,
-    sendDisabled,
   } = props
   const reduceMotion = Boolean(useReducedMotion())
   const hasText = transcript.trim().length > 0 || interim.trim().length > 0
@@ -137,27 +133,12 @@ export function VoiceBar(props: VoiceBarProps) {
 
         <Button
           type="button"
-          variant="ghost"
-          size="icon-lg"
           onClick={onStop}
-          aria-label="Stop recording"
-          className={cn(
-            'size-10 flex-none rounded-full border border-border-strong bg-raised text-ink-2 max-sm:size-11',
-            pressIcon,
-          )}
+          aria-label="Stop and send to Jeeguru agent"
+          data-testid="voice-stop-send"
+          className={cn('h-11 flex-none gap-2 rounded-full bg-send px-4 text-white hover:bg-send-hover', pressIcon)}
         >
-          <Square aria-hidden />
-        </Button>
-
-        <Button
-          type="button"
-          size="icon-lg"
-          onClick={onSend}
-          disabled={sendDisabled}
-          aria-label="Send question"
-          className={cn('size-11 flex-none rounded-full bg-send text-white hover:bg-send-hover disabled:bg-overlay disabled:text-ink-3 disabled:opacity-100', pressIcon)}
-        >
-          <ArrowUp className="size-5" strokeWidth={2.5} aria-hidden />
+          <Square aria-hidden className="size-4" /> Stop &amp; send
         </Button>
       </div>
     </motion.div>

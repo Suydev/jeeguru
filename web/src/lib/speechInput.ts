@@ -12,7 +12,7 @@ export interface SpeechInput {
   levels: number[] | null
   error: string | null
   start: () => void
-  stop: () => void
+  stop: () => string
   discard: () => void
   reset: () => void
 }
@@ -129,14 +129,11 @@ export function useSpeechInput(options?: {
   const recognition = useRef<BrowserSpeechRecognition | null>(null)
   const restartTimer = useRef<number | null>(null)
   const clockTimer = useRef<number | null>(null)
-  const raf = useRef<number | null>(null)
-  const stream = useRef<MediaStream | null>(null)
-  const audioContext = useRef<AudioContext | null>(null)
-  const source = useRef<MediaStreamAudioSourceNode | null>(null)
   const startedAt = useRef(0)
   const lastStartAt = useRef(0)
   const instantEnds = useRef(0)
   const transcriptRef = useRef('')
+  const interimRef = useRef('')
   const secondsRef = useRef(0)
 
   const clearRestart = useCallback(() => {
@@ -164,76 +161,9 @@ export function useSpeechInput(options?: {
     }, 250)
   }, [])
 
-  const stopLevels = useCallback(() => {
-    if (raf.current !== null) {
-      window.cancelAnimationFrame(raf.current)
-      raf.current = null
-    }
-    source.current?.disconnect()
-    source.current = null
-    void audioContext.current?.close().catch(() => undefined)
-    audioContext.current = null
-    stream.current?.getTracks().forEach((track) => track.stop())
-    stream.current = null
-    setLevels(null)
-  }, [])
+  const stopLevels = useCallback(() => { setLevels(null) }, [])
 
-  const beginLevels = useCallback(async () => {
-    if (
-      stream.current ||
-      typeof navigator === 'undefined' ||
-      !navigator.mediaDevices?.getUserMedia
-    ) {
-      return
-    }
-
-    try {
-      const nextStream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      if (!mounted.current || !wanted.current) {
-        nextStream.getTracks().forEach((track) => track.stop())
-        return
-      }
-
-      const AudioCtor = window.AudioContext ?? window.webkitAudioContext
-      if (!AudioCtor) {
-        nextStream.getTracks().forEach((track) => track.stop())
-        setLevels(null)
-        return
-      }
-
-      const ctx = new AudioCtor()
-      const analyser = ctx.createAnalyser()
-      analyser.fftSize = 64
-
-      stream.current = nextStream
-      audioContext.current = ctx
-      source.current = ctx.createMediaStreamSource(nextStream)
-      source.current.connect(analyser)
-
-      const data = new Uint8Array(analyser.fftSize)
-      let lastTick = 0
-      const history: number[] = []
-
-      const tick = (now: number) => {
-        if (!mounted.current || !wanted.current) return
-        // ~12 updates a second: smooth bars without re-rendering every frame.
-        if (now - lastTick >= 80) {
-          lastTick = now
-          analyser.getByteTimeDomainData(data)
-          let sum = 0
-          for (const v of data) sum += ((v - 128) / 128) ** 2
-          const rms = Math.min(1, Math.sqrt(sum / data.length) * 3)
-          history.push(rms)
-          setLevels(history.slice(-72))
-        }
-        raf.current = window.requestAnimationFrame(tick)
-      }
-
-      raf.current = window.requestAnimationFrame(tick)
-    } catch {
-      setLevels(null)
-    }
-  }, [])
+  const beginLevels = useCallback(async () => { /* Silent mic: NO second getUserMedia stream. A parallel mic stream fights recognition on Android (words lost) and every restart beeps. Waveform animates without levels. */ }, [])
 
   const fail = useCallback(
     (message: string) => {
@@ -281,6 +211,7 @@ export function useSpeechInput(options?: {
         transcriptRef.current = appendWords(transcriptRef.current, finalWords)
         setTranscript(transcriptRef.current)
       }
+      interimRef.current = interimWords
       setInterim(interimWords)
     }
 
@@ -303,7 +234,7 @@ export function useSpeechInput(options?: {
 
     rec.onend = () => {
       if (recognition.current === rec) recognition.current = null
-      setInterim('')
+      if (!wanted.current) { interimRef.current=''; setInterim('') }
 
       if (!wanted.current) return
 
@@ -315,7 +246,7 @@ export function useSpeechInput(options?: {
         return
       }
 
-      restartTimer.current = window.setTimeout(startRecognition, instant ? 450 : 180)
+      restartTimer.current = window.setTimeout(startRecognition, instant ? 900 : 700) // slow restart = fewer Google beeps
     }
 
     recognition.current = rec
@@ -348,20 +279,14 @@ export function useSpeechInput(options?: {
     startRecognition()
   }, [fail, startRecognition, supported])
 
-  const stop = useCallback(() => {
+  const stop = useCallback((): string => {
+    const text = appendWords(transcriptRef.current, interimRef.current)
     wanted.current = false
-    clearRestart()
-    stopClock()
-    stopLevels()
-    setInterim('')
-    setError(null)
-    setState('idle')
-    try {
-      recognition.current?.stop()
-    } catch {
-      recognition.current?.abort()
-    }
+    clearRestart(); stopClock(); stopLevels()
+    interimRef.current = ''; setInterim(''); setError(null); setState('idle')
+    try { recognition.current?.stop() } catch { recognition.current?.abort() }
     recognition.current = null
+    return text
   }, [clearRestart, stopClock, stopLevels])
 
   const discard = useCallback(() => {

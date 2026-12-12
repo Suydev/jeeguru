@@ -209,8 +209,8 @@ export function Composer(props: ComposerProps) {
 
   const spoken = [speech.transcript, speech.interim].filter(Boolean).join(' ').trim()
   const settleVoice = () => {
-    const combined = [voiceBase.current.trim(), spoken].filter(Boolean).join(' ')
-    speech.stop()
+    const heard = speech.stop() || spoken
+    const combined = [voiceBase.current.trim(), heard].filter(Boolean).join(' ')
     speech.reset()
     onValueChange(combined)
     return combined
@@ -528,12 +528,7 @@ export function Composer(props: ComposerProps) {
                 seconds={speech.seconds}
                 levels={speech.levels}
                 onDiscard={() => speech.discard()}
-                onStop={() => {
-                  settleVoice()
-                  inputRef?.current?.focus()
-                }}
-                onSend={() => setPendingVoiceSend(settleVoice())}
-                sendDisabled={!spoken && !voiceBase.current.trim() && attachments.length === 0}
+                onStop={() => setPendingVoiceSend(settleVoice())}
               />
             </AnimatePresence>
           ) : (
