@@ -41,3 +41,17 @@ recreate this system exactly. Change a value = update docs same commit.
 6. Show Suyash before upload. Never upload without approval.
 
 Live app: https://jeeguru.dpdns.org · Channel: https://www.youtube.com/@JEEGuruOfficial
+
+## Moved in 2026-12-12 (all editing tools, single home)
+- `docs/` now also holds: RULEBOOK, START-HERE-REEL-WORKFLOW,
+  POSTING-RULES, FEATURE/DAY-CHALLENGE templates source, MILES-SOUND,
+  REEL-PSYCHOLOGY, TOUR-VIDEO-PROCESS, ONE-EDITING-SYSTEM,
+  ANIMATION-SKILLS, REMOTION-CINEMATIC, HIGGSFIELD notes, Torque
+  analysis (REPORT/PRESENTATION/VOICE/FRICTION/CLAIM-STYLE/SAMPLE).
+- `docs/short-notes/f2FaNPcqug4-smart-prompts.md` — detailed Short notes.
+- `templates/numbered-fixes-reel-template.md` — new template from it.
+- `scripts/shorts/` — make_shorts, make_shorts_v2, make_thumbnails,
+  make_feature_videos, make_tour_v4.
+- Big third-party clones (animation skills, video effects, remotion,
+  higgsfield, riffsheet, tour demos) stay local, pointed in
+  docs/tools-and-setup.md — licences/sizes keep them out of this repo.

@@ -82,3 +82,53 @@ here. This file is the posting law for every platform.
    used. A queued/scheduled post is not "posted".
 3. Mistake in a live post: fix title/caption/thumbnail fast, tell Suyash
    plainly what was wrong.
+
+## 7. Presentation + description structure — claims first (2026-12-12)
+
+Principle borrowed, words and design our own
+(`~/workspace/youtube/torque-analysis/PRESENTATION.md`). Applies to the
+video opening, title, thumbnail text, caption and description alike:
+
+1. **Claims first.** The first frame / first two description lines carry
+   the pain + proven claim + feature named by full importance
+   (**"Free Concept Notes"** = interactive, topic-wise, highlighted,
+   PYQ-linked — never "free notes"). No warm-up before the point.
+2. **Who it is NOT for, then who it IS for.** Honest exclusion first,
+   then the exact student helped (class / JEE year / stuck point).
+3. **Verify it yourself, free.** Give the exact taps to repeat the claim
+   free in JEE Guru with the student's own chapter/question. If the
+   student cannot check it free, the claim does not get posted.
+4. **One next step.** Exactly one action at the end (description,
+   pinned comment, video outro — same one). Link: https://jeeguru.dpdns.org
+
+### Description skeleton (fill every line, delete none)
+
+```
+[Claims-first line: pain + proven claim + Free Concept Notes / feature
+ named by its full importance + JEE Main 2027]
+[Second line: why it matters for marks — chapter, PYQ years, exact trap]
+
+Not for: [honest exclusion]
+Made for: [class / target year / stuck point]
+
+What you will see:
+- [step shown] — [why it matters]
+- [step shown] — [why it matters]
+
+Check it yourself, free: open https://jeeguru.dpdns.org -> [exact taps]
+-> [what the student should see if the claim is true]
+
+Chapters:
+00:00 [claim]
+00:00 [who it is for / not for]
+00:00 [proof demo]
+00:00 [verify it yourself]
+
+One next step: [the single action] — https://jeeguru.dpdns.org
+
+#JEE #JEEMain #JEEAdvanced #JEE2027
+```
+
+Pinned comment repeats only the one next step + link + one comment hook.
+Short captions (Reels/X) keep the same order compressed: claim ->
+not-for/for -> free check -> one next step.
