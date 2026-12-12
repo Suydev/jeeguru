@@ -1,7 +1,7 @@
 import type { AuthStatus } from '@/lib/auth'
 
 export type RouteClass = 'public' | 'auth-only' | 'app'
-export type RouteId = 'walk-fixture' | 'qis-fixture' | 'drill-fixture' | 'fixture' | 'login' | 'signup' | 'forgot-password' | 'reset-password' | 'claim' | 'magic-link' | 'invite' | 'auth-callback' | 'app'
+export type RouteId = 'walk-fixture' | 'qis-fixture' | 'drill-fixture' | 'fixture' | 'login' | 'signup' | 'forgot-password' | 'reset-password' | 'claim' | 'magic-link' | 'invite' | 'auth-callback' | 'admin' | 'app'
 
 type RouteMatch =
   | { hash: string }
@@ -36,6 +36,9 @@ export const ROUTE_TABLE: readonly RouteDefinition[] = [
   // Email-link landings render whoever opens the mail, signed in or not.
   { id: 'invite', class: 'public', match: { pathname: '/invite' } },
   { id: 'auth-callback', class: 'public', match: { pathname: '/auth/callback' } },
+  // Super-admin panel: signed-in only here; the server hard-checks
+  // the owner email and gives non-admins nothing.
+  { id: 'admin', class: 'app', match: { pathname: '/admin' } },
   { id: 'app', class: 'app', match: { default: true } },
 ]
 

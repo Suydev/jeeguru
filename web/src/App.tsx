@@ -49,6 +49,11 @@ const LandingPage = lazyWithReload(async () => {
   return { default: m.LandingPage }
 })
 
+const AdminPage = lazy(async () => {
+  const m = await import('@/pages/admin')
+  return { default: m.AdminPage }
+})
+
 const LoginPage = lazy(async () => {
   const m = await import('@/pages/auth')
   return { default: m.LoginPage }
@@ -237,6 +242,12 @@ export default function App() {
       return (
         <Suspense fallback={null}>
           <ClaimPage onClaimed={() => window.location.assign('/')} />
+        </Suspense>
+      )
+    case 'admin':
+      return (
+        <Suspense fallback={null}>
+          <AdminPage />
         </Suspense>
       )
     case 'app':

@@ -2198,6 +2198,36 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._json(row)
 
+    def _admin_panel_get(self, u):
+        """Super-admin read-only panel. Session first, then the
+        hard-coded owner-email check inside admin_panel (server-side
+        from accounts). Non-admin: 403, no data."""
+        mods = self._cloud_guard()
+        if not mods:
+            return
+        account_id = self._cloud_account_id(mods)
+        if not account_id:
+            return
+        try:
+            import admin_panel
+            rest = u.path[len("/api/admin-panel/"):]
+            if rest == "students":
+                result = admin_panel.students(account_id)
+            elif rest.startswith("students/"):
+                result = admin_panel.student(
+                    account_id, rest[len("students/"):])
+            elif rest.startswith("chats/"):
+                result = admin_panel.chat(
+                    account_id, rest[len("chats/"):])
+            else:
+                self.send_error(404)
+                return
+        except Exception:
+            self._cloud_unavailable()
+            return
+        status = result.pop("status", 200 if result.get("ok") else 400)
+        self._json(result, status)
+
     def tts_route(self, body):
         """POST /api/tts {text, mode} — mode 'text' returns the linearised
         speech text (for older frontends that split units client-side;
@@ -2288,6 +2318,8 @@ class Handler(BaseHTTPRequestHandler):
                     self._cloud_send(mods[0].session(self._cloud_request()))
                 except Exception:
                     self._cloud_unavailable()
+        elif u.path.startswith("/api/admin-panel/"):
+            self._admin_panel_get(u)
         elif u.path.startswith("/api/sync/"):
             self._cloud_sync_get(u)
         elif u.path.startswith("/api/runs/"):
