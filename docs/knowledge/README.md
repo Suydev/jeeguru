@@ -62,6 +62,9 @@ paragraph here in the same change — never append a log. Run
   APIs/env, verify).
   Read before touching any dashboard/setting.
 - `docs/knowledge/studio-harness.md` — Guru Studio agent harness.
+- `docs/knowledge/pyq-tags.md` — PYQ unified tagging index: one tag
+  record per question (chapter/topic/subtopic/difficulty/unique-repeat/
+  concept-trap/exam/year/type), redo sidecar, bank.db columns, filters.
 - `docs/knowledge/unique-pyqs.md` — Unique PYQs chapter-wise only:
   no full-paper/full-length unique test; browse filter hides
   year/papers, Concept Sheets carry the chapter Unique button.

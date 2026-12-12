@@ -1059,6 +1059,9 @@ export interface PyqFilterSet {
   type?: string[]
   difficulty?: string[]
   uniqueOnly?: boolean
+  subtopic?: string
+  subtopicId?: string
+  uniqueClass?: string[]
 }
 
 /**
@@ -1091,6 +1094,9 @@ export async function fetchDrillQueue(
   for (const value of filters.type ?? []) params.append('type', value)
   for (const value of filters.difficulty ?? []) params.append('difficulty', value)
   if (filters.uniqueOnly) params.set('uniqueOnly', '1')
+  if (filters.subtopic) params.set('subtopic', filters.subtopic)
+  if (filters.subtopicId) params.set('subtopicId', filters.subtopicId)
+  for (const value of filters.uniqueClass ?? []) params.append('uniqueClass', value)
   if (opts?.facets) params.set('facets', '1')
   if (opts?.limit) params.set('limit', String(opts.limit))
   const res = await fetch(`/api/pyq/drill?${params.toString()}`, {

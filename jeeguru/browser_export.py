@@ -21,8 +21,13 @@ runs inside index.yml after the notes/bank builds and writes, under
                                         stems-only fails the §8 parity
                                         gate), question_meta (slim,
                                         unscored precomputed by the
-                                        server's own rule), papers,
-                                        question_topics
+                                        server's own rule, unified tags
+                                        from jeeguru/pyq_tags.py:
+                                        subtopic, unique/repeat class,
+                                        concept-trap, canonical
+                                        chapter/topic names + type),
+                                        papers, question_topics (with
+                                        difficulty + unique columns)
   idx/g-<gen>/dia-index.json            notes-diagram path -> published
                                         dia/ URL (hash, bytes, format)
   text/<file-id>.<hash8>.json.gz        per notes file: chunks + pages
@@ -174,7 +179,7 @@ def main() -> None:
         os.environ["JEEGURU_CONFIG"] = str(cfg_path)
     sys.path.insert(0, str(repo))
 
-    from jeeguru import concept_sheet, pyq_bank, pyq_drill  # noqa: E402
+    from jeeguru import concept_sheet, pyq_bank, pyq_drill, pyq_tags  # noqa: E402
 
     src_bytes_hash = sha256(src_path.read_bytes())
     gen = "g-" + src_bytes_hash[:12]
@@ -246,16 +251,11 @@ def main() -> None:
     # ------------------------------------------------------------------
     # bank.db — slim questions + full questions_fts + topics + papers
     # ------------------------------------------------------------------
-    labels = {}
-    derived_path = repo / "jeeguru" / "derived_unique.json"
-    if derived_path.exists():
-        raw_labels = json.loads(derived_path.read_text())
-        if isinstance(raw_labels, dict):
-            labels = {qid: {"derived_class": (v or {}).get("class")}
-                      for qid, v in raw_labels.items()
-                      if isinstance(v, dict)}
-        else:
-            labels = {e["qid"]: e for e in raw_labels}
+    # Unified tags (jeeguru/pyq_tags.py): redo unique/repeat +
+    # concept-trap wins per question, derived labels fill the rest.
+    unique_index = pyq_tags.load_unique_index(repo)
+    labels = {qid: {"derived_class": v["derived_class"]}
+              for qid, v in unique_index.items()}
     extra = {}
     extra_path = repo / "jeeguru" / "extra_chapters.json"
     if extra_path.exists():
@@ -292,44 +292,99 @@ def main() -> None:
     bd.execute(
         "INSERT INTO papers SELECT paper_key, MIN(exam), MIN(source_exam), MIN(year), "
         "MIN(date), MIN(paper_title), MIN(shift) FROM src.questions GROUP BY paper_key")
-    # slim question metadata — no bodies; unscored precomputed by server rule
+    # slim question metadata — no bodies; unscored precomputed by server
+    # rule; unified tags from pyq_tags (subtopic, unique/repeat,
+    # concept-trap, canonical names/type) merged in the same pass.
+    rows = src.execute("SELECT *, rowid AS _rowid FROM questions ORDER BY rowid").fetchall()
+    questions = [pyq_bank.row_to_question(r) for r in rows]
+    primary_topics = {}
+    for tr in src.execute(
+            "SELECT * FROM question_topics ORDER BY qid, role"):
+        primary_topics.setdefault(tr["qid"], dict(tr))
+    chapter_names = pyq_tags.canonical_names(
+        questions, "chapterId", "chapter")
+    topic_names = pyq_tags.canonical_names(questions, "topicId", "topic")
+    subtopic_names = pyq_tags.canonical_names(
+        primary_topics.values(), "subtopic_id", "subtopic")
+    tag_by_qid = {}
+    for q in questions:
+        subject = str(q.get("subject") or "").lower()
+        trow = primary_topics.get(q["qid"]) or {}
+        tag_by_qid[q["qid"]] = pyq_tags.tag_record(
+            q, trow, unique_index.get(q["qid"]),
+            chapter_name=chapter_names.get((subject, q.get("chapterId") or "")),
+            topic_name=topic_names.get((subject, q.get("topicId") or "")),
+            subtopic_name=subtopic_names.get(
+                (subject, trow.get("subtopic_id") or "")))
     bd.execute("""CREATE TABLE question_meta(
         qid TEXT PRIMARY KEY, rowid INTEGER, exam TEXT, source_exam TEXT,
         year INTEGER, date TEXT, paper_key TEXT, paper INTEGER, session TEXT,
         number INTEGER,
         subject TEXT, chapter TEXT, chapter_id TEXT, topic TEXT, topic_id TEXT,
+        subtopic TEXT, subtopic_id TEXT,
         type TEXT, difficulty TEXT, marks REAL, neg_marks REAL,
         unscored INTEGER, has_image INTEGER, derived_class TEXT,
+        unique_class TEXT, concept_trap TEXT, repeat_of TEXT, tags TEXT,
         extra_chapters TEXT)""")
-    rows = src.execute("SELECT *, rowid AS _rowid FROM questions ORDER BY rowid").fetchall()
     meta_rows = []
-    for r in rows:
-        q = pyq_bank.row_to_question(r)
+    for r, q in zip(rows, questions):
         # server rule on the RAW row, exactly as get_meta/get_drill call it
         unscored = 1 if pyq_drill._is_unscored(dict(r)) else 0
-        lab = labels.get(q["qid"]) or {}
+        tag = tag_by_qid[q["qid"]]
         ex = extra.get(q["qid"]) or []
         meta_rows.append((
             q["qid"], r["_rowid"], q.get("exam"), q.get("sourceExam"), q.get("year"),
             q.get("date"), q.get("paperKey"), q.get("paper"), q.get("session"),
             q.get("number"),
-            q.get("subject"), q.get("chapter"), q.get("chapterId"),
-            q.get("topic"), q.get("topicId"), q.get("type"), q.get("difficulty"),
+            q.get("subject"), tag["chapter"], q.get("chapterId"),
+            tag["topic"], q.get("topicId"), tag["subtopic"], tag["subtopicId"],
+            tag["type"], tag["difficulty"],
             q.get("marks"), q.get("negMarks"), unscored,
             1 if q.get("imageRefs") else 0,
-            lab.get("derived_class"), ";".join(ex),
+            tag["derivedClass"], tag["uniqueClass"], tag["conceptTrap"],
+            tag["repeatOf"], ";".join(tag["tags"]), ";".join(ex),
         ))
-    bd.executemany("INSERT INTO question_meta VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", meta_rows)
+    bd.executemany(
+        "INSERT INTO question_meta VALUES (" + ",".join("?" * 30) + ")", meta_rows)
     bd.execute("CREATE INDEX qm_filters ON question_meta(subject, chapter_id, exam, year)")
+    bd.execute("CREATE INDEX qm_tags ON question_meta(subject, chapter_id, topic_id, difficulty, unique_class, type)")
     bd.execute("CREATE INDEX qm_paper ON question_meta(paper_key)")
-    # question_topics verbatim (design §7.4: exporter carries it as-is)
-    bd.execute(ddl("question_topics"))
-    bd.execute("INSERT INTO question_topics SELECT * FROM src.question_topics ORDER BY qid, role")
+    # question_topics: source assignments + difficulty/unique/concept
+    # columns, so one table answers subject>chapter>topic>subtopic>
+    # difficulty>unique>exam/year/type without joining question_meta.
+    bd.execute("""CREATE TABLE question_topics(
+        qid TEXT NOT NULL, role TEXT NOT NULL, subject TEXT,
+        chapter_id TEXT, chapter TEXT, topic_id TEXT, topic TEXT,
+        subtopic_id TEXT, subtopic TEXT, exam TEXT, year INTEGER,
+        paper_key TEXT, shift TEXT, type TEXT, marks REAL, neg_marks REAL,
+        has_solution INTEGER NOT NULL DEFAULT 0,
+        has_image INTEGER NOT NULL DEFAULT 0,
+        difficulty TEXT, unique_class TEXT, derived_class TEXT,
+        concept_trap TEXT,
+        PRIMARY KEY (qid, role, chapter_id, topic_id))""")
+    qt_rows = []
+    for tr in src.execute("SELECT * FROM question_topics ORDER BY qid, role"):
+        tag = tag_by_qid.get(tr["qid"]) or {}
+        qt_rows.append((
+            tr["qid"], tr["role"], tr["subject"], tr["chapter_id"],
+            tag.get("chapter") or tr["chapter"], tr["topic_id"],
+            tag.get("topic") or tr["topic"], tr["subtopic_id"],
+            tag.get("subtopic") or tr["subtopic"], tr["exam"], tr["year"],
+            tr["paper_key"], tr["shift"], tag.get("type") or tr["type"],
+            tr["marks"], tr["neg_marks"], tr["has_solution"], tr["has_image"],
+            tag.get("difficulty"), tag.get("uniqueClass"),
+            tag.get("derivedClass"), tag.get("conceptTrap"),
+        ))
+    bd.executemany(
+        "INSERT INTO question_topics VALUES (" + ",".join("?" * 22) + ")", qt_rows)
+    bd.execute("CREATE INDEX question_topics_topic ON question_topics(subject, chapter_id, topic_id)")
+    bd.execute("CREATE INDEX question_topics_subtopic ON question_topics(subtopic_id)")
+    bd.execute("CREATE INDEX question_topics_tags ON question_topics(difficulty, unique_class, exam, year, type)")
     bd.commit()
     bd.execute("DETACH src")
     bd.close()
     register("bank-index", bank_db_path,
-             "bank search index: questions FTS, slim question metadata, papers, topic assignments, unique labels")
+             "bank search index: questions FTS, slim question metadata + unified tags, papers, topic assignments with difficulty/unique")
 
     # ------------------------------------------------------------------
     # catalogue — concept_sheet.index() + pyq_drill.get_meta(), verbatim
@@ -385,8 +440,7 @@ def main() -> None:
     # ------------------------------------------------------------------
     chap_slugs = Slugger()
     groups = {}
-    for r in rows:
-        q = pyq_bank.row_to_question(r)
+    for q in questions:
         key = (q.get("subject") or "unknown", q.get("chapterId") or q.get("chapter") or "unknown")
         groups.setdefault(key, []).append(q)
     for (subject, chapter_id), grows in sorted(groups.items()):
@@ -406,8 +460,8 @@ def main() -> None:
     # identical queues/counts without downloading question bodies.
     # ------------------------------------------------------------------
     meta_out = []
-    for r in rows:
-        q = pyq_bank.row_to_question(r)
+    for r, q in zip(rows, questions):
+        tag = tag_by_qid[q["qid"]]
         meta_out.append({
             "qid": q["qid"], "rowid": r["_rowid"], "exam": q.get("exam"),
             "sourceExam": q.get("sourceExam") or q.get("exam"),
@@ -415,14 +469,18 @@ def main() -> None:
             "paperKey": q.get("paperKey"), "paperTitle": q.get("paperTitle"),
             "shift": q.get("shift"), "session": q.get("session"),
             "paper": q.get("paper"), "number": q.get("number"),
-            "subject": q.get("subject"), "chapter": q.get("chapter"),
-            "chapterId": q.get("chapterId"), "topic": q.get("topic"),
-            "topicId": q.get("topicId"), "type": q.get("type"),
-            "difficulty": q.get("difficulty") or None,
+            "subject": q.get("subject"), "chapter": tag["chapter"],
+            "chapterId": q.get("chapterId"), "topic": tag["topic"],
+            "topicId": q.get("topicId"), "subtopic": tag["subtopic"],
+            "subtopicId": tag["subtopicId"], "type": tag["type"],
+            "difficulty": tag["difficulty"],
             "marks": q.get("marks"), "negMarks": q.get("negMarks"),
             "gapFlags": q.get("gapFlags") or [],
             "unscored": bool(pyq_drill._is_unscored(dict(r))),
-            "derivedClass": (labels.get(q["qid"]) or {}).get("derived_class"),
+            "derivedClass": tag["derivedClass"],
+            "uniqueClass": tag["uniqueClass"],
+            "conceptTrap": tag["conceptTrap"], "repeatOf": tag["repeatOf"],
+            "tags": tag["tags"],
             "extraChapters": extra.get(q["qid"]) or [],
         })
     meta_payload = {"format": "jeeguru-bank-meta-v1", "generation": gen,
@@ -609,6 +667,14 @@ def main() -> None:
     qt = chk.execute("SELECT COUNT(*) FROM question_topics").fetchone()[0]
     if qt != counts["questions"]:
         problems.append(f"question_topics {qt} != questions {counts['questions']}")
+    for table in ("question_meta", "question_topics"):
+        tagged = chk.execute(
+            f"SELECT COUNT(*) FROM {table} WHERE unique_class IS NOT NULL"
+        ).fetchone()[0]
+        labelled = sum(1 for q in questions if q["qid"] in unique_index)
+        if tagged != labelled:
+            problems.append(
+                f"{table} unique_class {tagged} != labelled {labelled}")
     chk.close()
     if len(dia_entries) + len(dia_missing) != counts["diagrams"]:
         problems.append(f"dia entries {len(dia_entries)} + missing {len(dia_missing)} "

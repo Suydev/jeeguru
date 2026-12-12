@@ -19,8 +19,9 @@ Where students meet them:
   `fetchDrillQueue`, and opens the drill as a unique set.
 
 Data: `derivedClass === 'derived_unique'` rows in the bank meta
-(`web/src/lib/browserData.ts` computeDrillQueue), sourced from
-`jeeguru/derived_unique.json`. Chapter sets are being rebuilt
-chapter by chapter (agent reads all chapter PYQs + notes +
-Concept Sheet); replaced chapters land in that file and publish
-through the index/Cloudflare sync.
+(`web/src/lib/browserData.ts` computeDrillQueue), now redo-aware via
+the unified tagging index (`docs/knowledge/pyq-tags.md`): chapter
+sets rebuilt chapter by chapter (agent reads all chapter PYQs +
+notes + Concept Sheet) land in `jeeguru/unique_redo.json` with their
+concept-trap labels and win over `jeeguru/derived_unique.json`,
+publishing through the index/Cloudflare sync.

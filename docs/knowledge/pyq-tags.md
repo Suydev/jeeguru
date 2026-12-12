@@ -1,0 +1,50 @@
+# PYQ unified tagging index
+
+One tag record per question, merging every tagging source, so search,
+drills and filters never disagree: subject, chapter, topic, subtopic,
+difficulty, unique/repeat, concept-trap, exam, year and type.
+
+Where it lives:
+
+- `jeeguru/pyq_tags.py` — the merge. `load_unique_index()` combines
+  `jeeguru/unique_redo.json` (chapter-by-chapter redo: each kept
+  question is a distinct concept/trap/method, repeats point at their
+  representative with the shared concept; redo wins per question) over
+  `jeeguru/derived_unique.json` (derived labels for chapters not
+  redone yet). `tag_record()` builds the unified record;
+  `canonical_type()` derives `multi-correct` from the answer key when
+  the bank type undertags it (`mcqm` or more than one correct option);
+  `canonical_names()` collapses chapter/topic/subtopic spelling
+  variants to the most common name per id.
+- `jeeguru/unique_redo.json` — generated sidecar, never hand-edited.
+  Rebuild after new chapter results land:
+  `python -m jeeguru.pyq_tags build-redo <results-dir> --clusters <chapter>-clusters.json`
+  (clusters fill concept/representative for bare repeat qids). The
+  builder fails if any question is counted twice or a chapter total
+  does not reconcile. Coverage and counts live in the file's `_meta`
+  (check there, not here — they move as chapters are redone).
+- Browser index (`jeeguru/browser_export.py`, published by
+  `.github/workflows/index.yml`, which now also triggers on
+  `jeeguru/pyq_tags.py` and `jeeguru/unique_redo.json`): bank.db
+  `question_meta` carries subtopic/subtopic_id, unique_class,
+  concept_trap, repeat_of and the flat `tags` list beside the legacy
+  derived_class (now redo-aware); `question_topics` carries difficulty,
+  unique_class, derived_class and concept_trap columns, so one table
+  answers subject>chapter>topic>subtopic>difficulty>unique>exam/year/
+  type. The bank-meta piece carries the same fields per row
+  (subtopic, uniqueClass, conceptTrap, repeatOf, tags). Export verify
+  fails if unique_class coverage differs from the labelled set.
+- Drills: `jeeguru/pyq_drill.py` (server) and
+  `web/src/lib/browserData.ts` `computeDrillQueue` (browser) accept the
+  same filters — subtopic, subtopicId, uniqueClass beside uniqueOnly —
+  and return subtopic/uniqueClass/conceptTrap facets and row fields.
+  `web/src/lib/api.ts` `PyqFilterSet` mirrors them for the server lane.
+- Student filters (`web/src/components/shell/PyqBrowse.tsx`), in study
+  order: subject chips, chapter select, topic select, difficulty,
+  Unique PYQs, then exam, year and type (including Multi-correct).
+  Unique stays chapter-wise only (see `docs/knowledge/unique-pyqs.md`):
+  turning it on clears the year, hides year/papers, and Practice needs
+  a picked chapter.
+
+Tests: `tests/test_pyq_tags.py` (canonical type/names, redo build
+reconciliation, committed sidecar counts, redo-over-derived priority).

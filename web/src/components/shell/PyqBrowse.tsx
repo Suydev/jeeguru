@@ -42,6 +42,7 @@ const SUBJECTS = [
 const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
 const TYPES = [
   { id: 'mcq', label: 'MCQ' },
+  { id: 'multi-correct', label: 'Multi-correct' },
   { id: 'integer', label: 'Integer' },
   { id: 'numerical', label: 'Numerical' },
 ] as const
@@ -288,6 +289,9 @@ export default function PyqBrowse({
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
   const [uniqueOnly, setUniqueOnly] = useState(false)
+  const [chapterId, setChapterId] = useState('')
+  const [topic, setTopic] = useState('')
+  const [year, setYear] = useState<number | null>(null)
   const [view, setView] = useState<View>({ kind: 'home' })
   const [facets, setFacets] = useState<{ available: number; facets?: Record<string, Record<string, number>> } | null>(null)
   const [queue, setQueue] = useState<{ qids: string[]; questions: PyqDrillRow[]; available: number } | null>(null)
@@ -303,8 +307,11 @@ export default function PyqBrowse({
     if (difficulties.length) f.difficulty = difficulties
     if (types.length) f.type = types
     if (uniqueOnly) f.uniqueOnly = true
+    if (chapterId) f.chapterId = chapterId
+    if (topic) f.topic = topic
+    if (year) f.years = [year]
     return f
-  }, [exam, subject, difficulties, types, uniqueOnly])
+  }, [exam, subject, difficulties, types, uniqueOnly, chapterId, topic, year])
 
   const effectiveFilters = useMemo<PyqFilterSet>(() => {
     if (view.kind === 'year') return { ...baseFilters, years: [view.year] }
@@ -358,6 +365,10 @@ export default function PyqBrowse({
   const summaryTitle = (extra?: string) => {
     const parts: string[] = []
     if (subject !== 'all') parts.push(cap(subject))
+    const chapterName = (meta?.chapterDetails ?? []).find((c) => c.id === chapterId)?.name
+    if (chapterName) parts.push(chapterName)
+    if (topic) parts.push(topic)
+    if (year) parts.push(String(year))
     if (exam !== 'all') parts.push(examLabel(exam))
     if (view.kind === 'year') parts.push(String(view.year))
     if (difficulties.length) parts.push(difficulties.map(cap).join('/'))
@@ -422,6 +433,7 @@ export default function PyqBrowse({
   // year, paper or non-chapter set is open returns to the chapter list.
   useEffect(() => {
     if (!uniqueOnly) return
+    setYear(null)
     if (view.kind === 'year' || view.kind === 'paper') setView({ kind: 'home' })
     if (view.kind === 'set' && !view.chapter) setView({ kind: 'home' })
   }, [uniqueOnly, view])
@@ -462,8 +474,87 @@ export default function PyqBrowse({
 
   return (
     <div className="space-y-4" data-testid="pyq-browse">
-      {/* Filter bar: exam / subject / difficulty / type, freely combined. */}
-      <div className="space-y-2">
+      {/* Filter bar, in study order: subject > chapter > topic >
+          difficulty > Unique > exam / year / type. Every control is
+          labelled and at least 44px tall on touch. */}
+      <div className="space-y-2" data-pyq-filters>
+        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Subject">
+          {SUBJECTS.map((s) => (
+            <Chip key={s.id} active={subject === s.id} onClick={() => { setSubject(s.id); setChapterId(''); setTopic('') }} label={s.label}>
+              {s.label}
+            </Chip>
+          ))}
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <label className="block">
+            <span className="mb-1 block text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">Chapter</span>
+            <select
+              aria-label="Chapter"
+              value={chapterId}
+              onChange={(e) => {
+                const id = e.target.value
+                setChapterId(id)
+                setTopic('')
+                const chapter = (meta?.chapterDetails ?? []).find((c) => c.id === id)
+                if (chapter) setSubject(chapter.subject)
+              }}
+              className="h-11 w-full rounded-lg border border-border bg-panel px-3 text-ui text-foreground"
+            >
+              <option value="">All chapters</option>
+              {(meta?.chapterDetails ?? [])
+                .filter((c) => subject === 'all' || c.subject === subject)
+                .map((c) => (
+                  <option key={`${c.subject}-${c.id}`} value={c.id}>
+                    {c.name} · {nf.format(c.count)}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">Topic</span>
+            <select
+              aria-label="Topic"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              className="h-11 w-full rounded-lg border border-border bg-panel px-3 text-ui text-foreground"
+            >
+              <option value="">All topics</option>
+              {topic && <option value={topic}>{topic}</option>}
+              {Object.entries(facets?.facets?.topic ?? {})
+                .filter(([name]) => name !== topic)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 40)
+                .map(([name, count]) => (
+                  <option key={name} value={name}>
+                    {name} · {nf.format(count)}
+                  </option>
+                ))}
+            </select>
+          </label>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1" role="group" aria-label="Difficulty and unique">
+          {DIFFICULTIES.map((d) => (
+            <span key={d} className="flex min-h-11 items-center">
+              <Checkbox
+                label={cap(d)}
+                checked={difficulties.includes(d)}
+                onChange={() => toggle(difficulties, d, setDifficulties)}
+                color={accentHex}
+                theme={glassTheme}
+              />
+            </span>
+          ))}
+          <span className="mx-1 hidden self-stretch border-l border-border sm:block" aria-hidden />
+          <span className="flex min-h-11 items-center">
+            <Checkbox
+              label="Unique PYQs"
+              checked={uniqueOnly}
+              onChange={() => setUniqueOnly(!uniqueOnly)}
+              color={accentHex}
+              theme={glassTheme}
+            />
+          </span>
+        </div>
         <div className="flex gap-1 rounded-lg border border-border bg-panel p-1" role="group" aria-label="Exam">
           {EXAMS.map((e) => (
             <button
@@ -480,26 +571,22 @@ export default function PyqBrowse({
             </button>
           ))}
         </div>
-        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Subject">
-          {SUBJECTS.map((s) => (
-            <Chip key={s.id} active={subject === s.id} onClick={() => setSubject(s.id)} label={s.label}>
-              {s.label}
-            </Chip>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1" role="group" aria-label="Difficulty and type">
-          {DIFFICULTIES.map((d) => (
-            <span key={d} className="flex min-h-11 items-center">
-              <Checkbox
-                label={cap(d)}
-                checked={difficulties.includes(d)}
-                onChange={() => toggle(difficulties, d, setDifficulties)}
-                color={accentHex}
-                theme={glassTheme}
-              />
-            </span>
-          ))}
-          <span className="mx-1 hidden self-stretch border-l border-border sm:block" aria-hidden />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1" role="group" aria-label="Year and type">
+          <label className="flex min-h-11 items-center gap-2">
+            <span className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">Year</span>
+            <select
+              aria-label="Year"
+              value={year ?? ''}
+              disabled={uniqueOnly}
+              onChange={(e) => setYear(e.target.value ? Number(e.target.value) : null)}
+              className="h-11 rounded-lg border border-border bg-panel px-2 text-ui text-foreground disabled:opacity-50"
+            >
+              <option value="">All years</option>
+              {yearRows.map((y) => (
+                <option key={y.year} value={y.year}>{y.year}</option>
+              ))}
+            </select>
+          </label>
           {TYPES.map((t) => (
             <span key={t.id} className="flex min-h-11 items-center">
               <Checkbox
@@ -511,17 +598,7 @@ export default function PyqBrowse({
               />
             </span>
           ))}
-          <span className="mx-1 hidden self-stretch border-l border-border sm:block" aria-hidden />
-          <span className="flex min-h-11 items-center">
-            <Checkbox
-              label="Unique PYQs"
-              checked={uniqueOnly}
-              onChange={() => setUniqueOnly(!uniqueOnly)}
-              color={accentHex}
-              theme={glassTheme}
-            />
-          </span>
-          {(difficulties.length > 0 || types.length > 0 || exam !== 'all' || subject !== 'all' || uniqueOnly) && (
+          {(difficulties.length > 0 || types.length > 0 || exam !== 'all' || subject !== 'all' || uniqueOnly || chapterId || topic || year) && (
             <button
               type="button"
               onClick={() => {
@@ -530,6 +607,9 @@ export default function PyqBrowse({
                 setExam('all')
                 setSubject('all')
                 setUniqueOnly(false)
+                setChapterId('')
+                setTopic('')
+                setYear(null)
               }}
               className="inline-flex h-8 items-center gap-1 self-center rounded-full px-2 text-ui text-ink-3 transition-colors duration-state hover:text-foreground"
             >
@@ -551,11 +631,11 @@ export default function PyqBrowse({
 
       {view.kind === 'home' && (
         <>
-          {uniqueOnly ? (
+          {uniqueOnly && !chapterId && view.kind === 'home' ? (
             <p className="rounded-xl border border-border bg-panel p-3 text-ui text-ink-2" data-unique-chapter-only>
               Unique PYQs are chapter-wise only — every idea once, no
-              repeats. Pick a chapter below, or open its Concept Sheet
-              and tap Unique PYQs there.
+              repeats. Pick a chapter above or below, or open its
+              Concept Sheet and tap Unique PYQs there.
             </p>
           ) : (
             matchLine()

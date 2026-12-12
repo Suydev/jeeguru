@@ -50,6 +50,13 @@ export interface BankMetaRow {
   chapterId: string
   topic: string
   topicId: string
+  /** Unified tags (jeeguru/pyq_tags.py); absent on older bank-meta. */
+  subtopic?: string | null
+  subtopicId?: string | null
+  uniqueClass?: string | null
+  conceptTrap?: string | null
+  repeatOf?: string | null
+  tags?: string[]
   type: string
   difficulty: string | null
   marks: number | null
@@ -297,6 +304,9 @@ export interface DrillFilters {
   type?: string[]
   difficulty?: string[]
   uniqueOnly?: boolean
+  subtopic?: string
+  subtopicId?: string
+  uniqueClass?: string[]
 }
 
 const ci = (v: unknown) => String(v ?? '').toLowerCase()
@@ -339,6 +349,9 @@ export function computeDrillQueue(
       return false
     if (filters.topicId && ci(filters.topicId) !== ci(row.topicId)) return false
     if (filters.topic && ci(filters.topic) !== ci(row.topic)) return false
+    if (filters.subtopic && ci(filters.subtopic) !== ci(row.subtopic)) return false
+    if (filters.subtopicId && ci(filters.subtopicId) !== ci(row.subtopicId))
+      return false
     if (filters.paperKey && ci(filters.paperKey) !== ci(row.paperKey))
       return false
     if (filters.type?.length && !filters.type.some((v) => ci(v) === ci(row.type)))
@@ -370,8 +383,16 @@ export function computeDrillQueue(
       (a.qid < b.qid ? -1 : a.qid > b.qid ? 1 : 0),
   )
   tagged = tagged.filter((row) => !row.unscored)
-  if (filters.uniqueOnly) {
-    tagged = tagged.filter((row) => row.derivedClass === 'derived_unique')
+  if (filters.uniqueOnly || filters.uniqueClass?.length) {
+    const want = new Set((filters.uniqueClass ?? []).map(ci))
+    if (filters.uniqueOnly) want.add('unique')
+    tagged = tagged.filter((row) =>
+      want.has(ci(row.uniqueClass ?? (row.derivedClass === 'derived_unique'
+        ? 'unique'
+        : row.derivedClass === 'derived_repeat'
+          ? 'repeat'
+          : ''))),
+    )
   }
   const available = tagged.length
   const facets = opts.facets
@@ -383,6 +404,8 @@ export function computeDrillQueue(
         year: countBy(tagged, 'year'),
         type: countBy(tagged, 'type'),
         difficulty: countBy(tagged, 'difficulty'),
+        subtopic: countBy(tagged, 'subtopic'),
+        uniqueClass: countBy(tagged, 'uniqueClass'),
       }
     : undefined
   if (opts.limit) tagged = tagged.slice(0, opts.limit)
@@ -403,6 +426,11 @@ export function computeDrillQueue(
     chapterId: row.chapterId,
     topic: row.topic,
     topicId: row.topicId,
+    subtopic: row.subtopic ?? null,
+    subtopicId: row.subtopicId ?? null,
+    uniqueClass: row.uniqueClass ?? null,
+    derivedClass: row.derivedClass ?? null,
+    conceptTrap: row.conceptTrap ?? null,
     type: row.type,
     difficulty: row.difficulty || null,
     marks: row.marks,
@@ -472,6 +500,11 @@ export async function browserDrillQuestion(
     chapterId: row.chapterId,
     topic: row.topic,
     topicId: row.topicId,
+    subtopic: row.subtopic ?? null,
+    subtopicId: row.subtopicId ?? null,
+    uniqueClass: row.uniqueClass ?? null,
+    derivedClass: row.derivedClass ?? null,
+    conceptTrap: row.conceptTrap ?? null,
     type: row.type,
     difficulty: row.difficulty,
     marks: row.marks,

@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from . import config, pyq_bank
+from . import config, pyq_bank, pyq_tags
 
 # Bank figures live on GitHub Pages (data-site branch img/), never on Vercel
 # storage — the old Blob store is blocked (403) and the standing rule is
@@ -34,7 +34,6 @@ _FILTER_COLUMNS = {
 }
 
 
-_DERIVED_LABELS_PATH = Path(__file__).with_name("derived_unique.json")
 _DERIVED_LABELS: dict[str, Any] | None = None
 
 _EXTRA_CHAPTERS_PATH = Path(__file__).with_name("extra_chapters.json")
@@ -43,21 +42,19 @@ _EXTRA_CHAPTER_META: dict[str, Any] = {}
 
 
 def _derived_labels() -> dict[str, Any]:
-    """Derived unique/repeat labels sidecar, loaded once at module level.
-
-    Tolerant of absence: a missing or unreadable file yields an empty map
-    and every caller behaves exactly as before the sidecar existed.
-    """
+    """Unified unique/repeat labels (jeeguru/pyq_tags.py): the chapter
+    redo (unique_redo.json, with concept-trap) wins per question,
+    derived_unique.json fills chapters not redone yet. Loaded once;
+    tolerant of absence (empty map = pre-sidecar behaviour)."""
     global _DERIVED_LABELS
     if _DERIVED_LABELS is None:
-        try:
-            raw = json.loads(_DERIVED_LABELS_PATH.read_text(encoding="utf-8"))
-            _DERIVED_LABELS = {
-                str(qid): entry for qid, entry in raw.items()
-                if qid != "_meta" and isinstance(entry, dict)
-            }
-        except (OSError, ValueError):
-            _DERIVED_LABELS = {}
+        _DERIVED_LABELS = {
+            qid: {"class": v["derived_class"],
+                  "uniqueClass": v["unique_class"],
+                  "conceptTrap": v["concept_trap"],
+                  "repeatOf": v["repeat_of"]}
+            for qid, v in pyq_tags.load_unique_index().items()
+        }
     return _DERIVED_LABELS
 
 
@@ -404,6 +401,12 @@ def _normalise_request(request: Mapping[str, Any], con: sqlite3.Connection) -> d
     unique_only = _first(merged, "uniqueOnly", "unique_only")
     if unique_only is not None:
         out["uniqueOnly"] = _bool(unique_only, False)
+    for key, names in (("subtopic", ("subtopic",)),
+                       ("subtopicId", ("subtopicId", "subtopic_id")),
+                       ("uniqueClass", ("uniqueClass", "unique_class"))):
+        values = _json_list(_first(merged, *names))
+        if values:
+            out[key] = [str(v) for v in values]
     if mode == "mixed":
         out.setdefault("exam", ["jee-main", "jee-advanced"])
         if "years" not in out and "yearRange" not in out:
@@ -470,6 +473,10 @@ def _light(row: Mapping[str, Any], unscored: bool) -> dict[str, Any]:
         "type": row["type"], "difficulty": row["difficulty"] or None,
         "marks": row["marks"], "negMarks": row["neg_marks"],
         "gapFlags": _loads(row["gap_flags"], []), "unscored": unscored,
+        "subtopic": row.get("subtopic"), "subtopicId": row.get("subtopic_id"),
+        "uniqueClass": (_derived_labels().get(str(row["qid"])) or {}).get("uniqueClass"),
+        "derivedClass": (_derived_labels().get(str(row["qid"])) or {}).get("class"),
+        "conceptTrap": (_derived_labels().get(str(row["qid"])) or {}).get("conceptTrap"),
         "extraChapters": _extra_chapters().get(str(row["qid"]), []),
     }
 
@@ -519,10 +526,38 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
     excluded = {q.casefold() for q in filters.get("excludeQid") or []}
     if excluded:
         tagged = [pair for pair in tagged if str(pair[0]["qid"]).casefold() not in excluded]
-    if filters.get("uniqueOnly"):
+    if filters.get("subtopic") or filters.get("subtopicId"):
+        con = sqlite3.connect(_path(db_path))
+        try:
+            subtopics = {
+                str(qid): (subtopic, subtopic_id)
+                for qid, subtopic, subtopic_id in con.execute(
+                    "SELECT qid, subtopic, subtopic_id FROM question_topics")
+            }
+        except sqlite3.Error:
+            subtopics = {}
+        finally:
+            con.close()
+        want_names = {v.casefold() for v in filters.get("subtopic") or []}
+        want_ids = {v.casefold() for v in filters.get("subtopicId") or []}
+        kept = []
+        for row, unscored in tagged:
+            name, sid = subtopics.get(str(row["qid"]), (None, None))
+            row["subtopic"], row["subtopic_id"] = name, sid
+            if want_names and str(name or "").casefold() not in want_names:
+                continue
+            if want_ids and str(sid or "").casefold() not in want_ids:
+                continue
+            kept.append((row, unscored))
+        tagged = kept
+    if filters.get("uniqueOnly") or filters.get("uniqueClass"):
         labels = _derived_labels()
+        want = {v.casefold() for v in filters.get("uniqueClass") or []}
+        if filters.get("uniqueOnly"):
+            want.add("unique")
         tagged = [pair for pair in tagged
-                  if (labels.get(str(pair[0]["qid"])) or {}).get("class") == "derived_unique"]
+                  if str((labels.get(str(pair[0]["qid"])) or {})
+                         .get("uniqueClass") or "").casefold() in want]
     if filters.get("order") == "recent":
         tagged.sort(key=lambda pair: (-int(pair[0]["year"] or 0), pair[0]["qid"]))
     available = len(tagged)
@@ -534,6 +569,10 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
         facet_rows = [row for row, _unscored in tagged]
         facets = {field: _count(facet_rows, field) for field in
                   ("exam", "subject", "chapter", "topic", "year", "type", "difficulty")}
+        labels = _derived_labels()
+        facets["uniqueClass"] = _count(
+            [{"uniqueClass": (labels.get(str(r["qid"])) or {}).get("uniqueClass")}
+             for r in facet_rows], "uniqueClass")
     if filters.get("limit"):
         tagged = tagged[:filters["limit"]]
     questions = [_light(row, unscored) for row, unscored in tagged]
