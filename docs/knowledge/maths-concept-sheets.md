@@ -374,3 +374,13 @@ condition-to-product pairs trap; modern-physics chapters bleed;
 figure loss is chapter-shaped; pool size checked before promising
 30 eligible. Localhost preview first, production direct on word.
 Public name https://jeeguru.dpdns.org.
+
+## Sheet-open mapping rule (2026-12-12 live defect)
+
+Physics/Maths library rows carry `physics:`/`maths:` prefixed file names.
+Opening must work by that exact name: `concept_sheet.build()` strips the
+prefix before matching, and `browser_export.py` publishes a
+`sheet:<row.file>` piece for every covered library row (the notes-PDF loop
+alone never published Physics/Maths pieces, so all 71 sheets showed the
+honest-gap reply live). Guard: `tests/check_concept_sheet_index.py` asserts
+every covered row opens by its library name.

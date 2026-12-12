@@ -127,6 +127,14 @@ def main() -> int:
             fail(f"only {bank_linked} notes carry a bank-chapter link")
         if syllabus_linked < 70:
             fail(f"only {syllabus_linked} notes carry a syllabus link")
+        # Every covered row must actually OPEN by its library file name
+        # (2026-12-12: maths:/physics: prefixed names returned the gap
+        # reply, so all Physics/Maths sheets looked uncovered live).
+        from jeeguru import concept_sheet
+        for row in rows:
+            opened = concept_sheet.build(row["file"])
+            if not opened.get("covered"):
+                fail(f"sheet does not open by library name: {row['file']}")
         integration = next((r for r in rows if r["chapter"] == "Integration"), None)
         if not integration or integration["subject"] != "Mathematics":
             fail("Integration is not filed under Mathematics (topics-feed subject leak)")

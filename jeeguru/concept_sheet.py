@@ -474,6 +474,13 @@ def _topic_payload(note: dict[str, Any], file: str, topic_name: str) -> dict:
 
 def build(chapter: str, topic: str | None = None) -> dict:
     chapter = str(chapter or "").strip()
+    # Library rows carry maths:/physics: prefixed file names; the sheet
+    # keys are the bare chapter names (2026-12-12 live defect: every
+    # Physics/Maths sheet showed the honest-gap reply).
+    for prefix in ("maths:", "physics:"):
+        if chapter.lower().startswith(prefix):
+            chapter = chapter[len(prefix):].strip()
+            break
     if not chapter:
         return _gap("", "Choose a chapter to open its concept sheet.")
     maths = _load_maths()

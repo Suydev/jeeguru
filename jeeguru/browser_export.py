@@ -460,6 +460,25 @@ def main() -> None:
         p = write_piece(f"sheets/{slugify(subject)}/{slug}.{h}.json.gz", data)
         register(f"sheet:{f['file']}", p, f"concept sheet: {f['file']}")
         sheet_count += 1
+    # Library rows for Physics/Maths carry maths:/physics: file names that
+    # no notes PDF has, so the loop above never published their pieces and
+    # opening those sheets missed in the browser (2026-12-12 live defect).
+    # Publish every covered library row under its own file name too.
+    for row in concept_sheet.index():
+        if not row.get("covered"):
+            continue
+        chapter_payload = concept_sheet.build(row["file"])
+        if not chapter_payload or not chapter_payload.get("covered"):
+            continue
+        subject = chapter_payload.get("subject") or "unknown"
+        slug = sheet_slugs.get(f"{subject}-{chapter_payload.get('chapter')}",
+                               f"{subject}|{chapter_payload.get('chapter')}")
+        payload = {"file": row["file"], "chapter": chapter_payload, "topics": {}}
+        data = gz_bytes(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode())
+        h = sha256(data)[:8]
+        p = write_piece(f"sheets/{slugify(subject)}/{slug}.{h}.json.gz", data)
+        register(f"sheet:{row['file']}", p, f"concept sheet: {row['file']}")
+        sheet_count += 1
 
     # ------------------------------------------------------------------
     # dia/ pieces — notes diagrams, WebP-converted (§7.2)
