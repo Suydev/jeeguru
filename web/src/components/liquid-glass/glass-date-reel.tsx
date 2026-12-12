@@ -108,7 +108,7 @@ export const DATE_REEL = {
   wheelSpring: { omega: 52.5, zeta: 1.18 },
   stagger: 0.07,
   intro: 6,
-  reveal: { duration: 0.36, ease: 'cubic-bezier(.22,1,.36,1)', turn: 0.12 },
+  reveal: { duration: 0.288, ease: 'cubic-bezier(.22,1,.36,1)', turn: 0.12 },
 }
 
 // Rows drawn on each side of the band: past 4, a row has turned away (its angle passes 90°).

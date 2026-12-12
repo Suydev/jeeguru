@@ -363,9 +363,9 @@ html.scenery {
 
   /* motion tokens — state feedback first; entrances only where they carry
      meaning (Suyash, 2026-12-09: Apple-style spring language, one system) */
-  --duration-state: 120ms;
-  --duration-panel: 160ms;
-  --duration-dialog: 200ms;
+  --duration-state: 96ms;
+  --duration-panel: 128ms;
+  --duration-dialog: 160ms;
   /* expo-out: fast attack, long gentle settle — the CSS stand-in for a
      spring on surfaces Base UI mounts (dialogs, menus) */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -525,7 +525,7 @@ html.scenery {
 .voice-current {
   background-color: color-mix(in srgb, var(--highlight) 13%, transparent);
   border-radius: 6px;
-  transition: background-color 150ms ease;
+  transition: background-color 120ms ease;
 }
 .cs-table tbody tr:nth-child(even) .cs-pat {
   background: var(--cs-olive-alt);
@@ -884,7 +884,7 @@ html.lg-refract .glass-shape-bar {
   box-shadow: 0 20px 70px rgb(0 0 0 / 0.38);
   padding: 1rem;
   backdrop-filter: blur(12px);
-  animation: walkOverlayIn 160ms ease-out both;
+  animation: walkOverlayIn 128ms ease-out both;
 }
 
 .walk-board-copy .md,
@@ -956,7 +956,7 @@ html.lg-refract .glass-shape-bar {
   height: 190px;
   border-radius: 999px;
   background: radial-gradient(ellipse at center, var(--wb-spot-glow), transparent 70%);
-  transition: top 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: top 560ms cubic-bezier(0.22, 0.61, 0.36, 1);
   pointer-events: none;
 }
 
@@ -1060,12 +1060,12 @@ html.lg-refract .glass-shape-bar {
 
 .walk-gate-ink {
   display: inline-block;
-  animation: walkGateWipe 760ms steps(26, end) both;
+  animation: walkGateWipe 608ms steps(26, end) both;
 }
 
 .walk-gate-write .walk-writing-pen {
   left: 0;
-  animation: walkGatePen 860ms linear both;
+  animation: walkGatePen 688ms linear both;
 }
 
 @keyframes walkGateWipe {
@@ -1112,7 +1112,7 @@ html.lg-refract .glass-shape-bar {
   /* Older walks carry ready-made diagram images: they must never
      pop in whole. The picture is wiped in left to right, like a pen
      pass, when its step is reached. */
-  animation: walk-diagram-draw-in 1.15s ease-out both;
+  animation: walk-diagram-draw-in 0.92s ease-out both;
 }
 
 @keyframes walk-diagram-draw-in {
@@ -1590,8 +1590,8 @@ body.pdf-exporting .chat-print-root {
   position: absolute;
   pointer-events: none;
   border-radius: 999px;
-  animation: jg-switch-off-in 0.3s ease 0.22s both;
-  transition: opacity 0.12s ease;
+  animation: jg-switch-off-in 0.24s ease 0.176s both;
+  transition: opacity 0.096s ease;
 }
 .jg-switch-off-capsule {
   left: 50%;
@@ -1794,13 +1794,13 @@ html[data-anim-tier="off"] *::after {
   50% { opacity: 1; }
 }
 .anim-preview-dot {
-  animation: anim-preview-travel 1.8s ease-in-out infinite alternate;
+  animation: anim-preview-travel 1.44s ease-in-out infinite alternate;
 }
 html[data-anim-tier="balanced"] .anim-preview-dot {
-  animation-duration: 0.9s;
+  animation-duration: 0.72s;
 }
 html[data-anim-tier="smoother"] .anim-preview-dot {
-  animation: anim-preview-fade 1.8s ease-in-out infinite;
+  animation: anim-preview-fade 1.44s ease-in-out infinite;
 }
 html[data-anim-tier="off"] .anim-preview-dot {
   animation: none !important;
@@ -1818,22 +1818,22 @@ html[data-anim-tier="off"] .anim-preview-dot {
    left as it is — at rest it draws one still frame; what stops at
    Off is every animation around and inside it that CSS drives.) */
 html[data-anim-tier="smoother"] {
-  --glass-swap-time: 0.12s;
-  --glass-letter-time: 0.12s;
+  --glass-swap-time: 0.096s;
+  --glass-letter-time: 0.096s;
 }
 html[data-anim-tier="smoother"] [data-glass-tempo] {
-  --glass-swap-time: 0.12s !important;
-  --glass-letter-time: 0.12s !important;
+  --glass-swap-time: 0.096s !important;
+  --glass-letter-time: 0.096s !important;
 }
 html[data-anim-tier="smoother"] * {
-  --glass-toast-time: 0.18s !important;
+  --glass-toast-time: 0.144s !important;
   --glass-toast-wait: 0s !important;
-  --glass-toast-leave: 0.1s !important;
+  --glass-toast-leave: 0.08s !important;
 }
 html[data-anim-tier="off"] * {
-  --glass-toast-time: 0.01s !important;
+  --glass-toast-time: 0.008s !important;
   --glass-toast-wait: 0s !important;
-  --glass-toast-leave: 0.01s !important;
+  --glass-toast-leave: 0.008s !important;
 }
 html[data-anim-tier="smoother"] [data-glass-marquee],
 html[data-anim-tier="smoother"] [data-glass-draw],
@@ -1845,15 +1845,15 @@ html[data-anim-tier="off"] [data-glass-spin] {
 }
 html[data-anim-tier="smoother"] [role="dialog"] {
   transition-property: opacity !important;
-  transition-duration: 0.15s !important;
+  transition-duration: 0.12s !important;
 }
 html[data-anim-tier="off"] {
-  --glass-swap-time: 0.01s;
-  --glass-letter-time: 0.01s;
+  --glass-swap-time: 0.008s;
+  --glass-letter-time: 0.008s;
 }
 html[data-anim-tier="off"] [data-glass-tempo] {
-  --glass-swap-time: 0.01s !important;
-  --glass-letter-time: 0.01s !important;
+  --glass-swap-time: 0.008s !important;
+  --glass-letter-time: 0.008s !important;
 }
 
 /* ── OS-8 Clear chrome for the diagram lightbox ─────────────────────────

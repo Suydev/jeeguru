@@ -100,7 +100,7 @@ export function ConceptsPage({
   ]
 
   return (
-    <div className="mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-150 motion-reduce:animate-none sm:px-6">
+    <div className="mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-[120ms] motion-reduce:animate-none sm:px-6">
       <header>
         <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
           Library
@@ -138,7 +138,7 @@ export function ConceptsPage({
             aria-label={`${remembered} of ${marks.length} marked concepts remembered`}
           >
             <div
-              className="h-full rounded-full bg-highlight transition-[width] duration-300 motion-reduce:transition-none"
+              className="h-full rounded-full bg-highlight transition-[width] duration-[240ms] motion-reduce:transition-none"
               style={{
                 width: `${marks.length ? (remembered / marks.length) * 100 : 0}%`,
               }}

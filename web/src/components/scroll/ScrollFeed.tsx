@@ -593,7 +593,7 @@ export function ScrollFeed({ open, onClose }: { open: boolean; onClose: () => vo
           onClick={() => scrollToIndex(activeIndex + 1)}
           className="fixed bottom-4 left-1/2 z-20 grid min-h-11 min-w-11 -translate-x-1/2 place-items-center rounded-full bg-white/12 text-white backdrop-blur outline-none focus-visible:ring-2 focus-visible:ring-highlight"
         >
-          <motion.span animate={reduced ? undefined : { y: [0, 4, 0] }} transition={{ duration: 1.1, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}>
+          <motion.span animate={reduced ? undefined : { y: [0, 4, 0] }} transition={{ duration: 0.88, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}>
             <ChevronDown className="size-5" aria-hidden />
           </motion.span>
         </button>

@@ -131,7 +131,7 @@ const fallback: Record<GlassMaterial, string> = {
 
 // Letter by letter: each letter takes 0.25s on a strong ease-out (Emil Kowalski's timing) and
 // starts 0.01s after the one before it, whatever the page's tempo.
-const LETTER = { duration: 0.25, gap: 0.01 }
+const LETTER = { duration: 0.2, gap: 0.01 }
 // A label in one piece takes 0.25s (glass-in, at the quick tempo the host always has); the check has drawn itself 0.54s in (glass-draw).
 const RISE = 0.25
 const CHECK = 0.54
@@ -156,7 +156,7 @@ const LABEL_MASK: CSSProperties = {
 // When the action succeeds the glass swells once (GlassLayer's `pulse`): the label and the icon stretch with it.
 const BEND: CSSProperties = { scale: 'var(--glass-bend, 1)' }
 
-const ease = 'duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none'
+const ease = 'duration-[192ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none'
 
 const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
 // Optically centred: the head carries the weight, so the arrow sits one unit left of the

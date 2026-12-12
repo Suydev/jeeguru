@@ -38,7 +38,7 @@ export function GoogleSignInButton() {
       </div>
       <a
         href="/api/auth/google"
-        className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-panel px-4 text-ui font-medium text-foreground outline-none transition-transform duration-150 hover:bg-panel/80 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98]"
+        className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-panel px-4 text-ui font-medium text-foreground outline-none transition-transform duration-[120ms] hover:bg-panel/80 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98]"
       >
         <GoogleMark />
         Continue with Google

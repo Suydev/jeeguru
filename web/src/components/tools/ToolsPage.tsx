@@ -100,7 +100,7 @@ export function ToolsPage({
   if (!open) return null
 
   return (
-    <div className="mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-150 motion-reduce:animate-none sm:px-6">
+    <div className="mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-[120ms] motion-reduce:animate-none sm:px-6">
       <header className="flex items-start justify-between gap-3">
         <div>
           <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">Study tools</p>

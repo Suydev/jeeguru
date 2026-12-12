@@ -98,7 +98,7 @@ export default function ComposerPlusMenu(props: ComposerPlusMenuProps) {
             aria-label="Add to your question"
             title="Add"
             className={cn(
-              'size-10 flex-none rounded-full text-ink-2 transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-90 max-sm:size-11 motion-reduce:transition-none motion-reduce:active:scale-100',
+              'size-10 flex-none rounded-full text-ink-2 transition-transform duration-[96ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-90 max-sm:size-11 motion-reduce:transition-none motion-reduce:active:scale-100',
               open && 'rotate-45 text-foreground',
             )}
             data-testid="composer-plus"

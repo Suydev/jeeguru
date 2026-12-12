@@ -554,7 +554,7 @@ export default function StudioPanel({
   return (
     <section
       aria-label="Guru Studio"
-      className="mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-150 motion-reduce:animate-none sm:px-6"
+      className="mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-[120ms] motion-reduce:animate-none sm:px-6"
     >
       <header>
         <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">Create</p>
@@ -593,7 +593,7 @@ export default function StudioPanel({
         </div>
       </div>
 
-      <div key={selected ? 'detail' : tab} className="mt-6 animate-in fade-in duration-150 motion-reduce:animate-none">
+      <div key={selected ? 'detail' : tab} className="mt-6 animate-in fade-in duration-[120ms] motion-reduce:animate-none">
         {!selected && tab === 'memory' ? (
           <div className="flex min-w-0 flex-col gap-3">
             <h3 className="text-title font-semibold">

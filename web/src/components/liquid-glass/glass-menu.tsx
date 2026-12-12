@@ -223,7 +223,7 @@ export function GlassMenuSubContent({ children, className = '', sideOffset = 14,
       alignOffset={alignOffset}
       // (Never a scroll box: the glass is drawn a little past the card's own box.)
       // The glass of the menu it lies beside, not a card's own.
-      render={<GlassCard {...SURFACE_CARD} className={`${SURFACE} overflow-visible! origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] data-[ending-style]:duration-100 data-[ending-style]:scale-[0.97] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.97] data-[starting-style]:opacity-0 motion-reduce:scale-100! ${tone} ${className}`} />}
+      render={<GlassCard {...SURFACE_CARD} className={`${SURFACE} overflow-visible! origin-(--transform-origin) transition-[opacity,scale] duration-[96ms] ease-[cubic-bezier(0.23,1,0.32,1)] data-[ending-style]:duration-[64ms] data-[ending-style]:scale-[0.97] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.97] data-[starting-style]:opacity-0 motion-reduce:scale-100! ${tone} ${className}`} />}
       {...rest}
     >
       <div className="flex flex-col">{children}</div>

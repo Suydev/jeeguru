@@ -29,7 +29,7 @@
 // the field, goes up and out of a blur two seconds later (`hideAfter`), and comes in anew on every
 // failed submit. Both are Lué Studio's contact form (lue.studio/contact), taken from its code and
 // checked frame by frame against a recording of it: the shake is motion's
-// `animate(card, { x: [0, -2, 2, -2, 2, 0] }, { duration: 0.2, ease: 'easeIn' })` (easeIn on each
+// `animate(card, { x: [0, -2, 2, -2, 2, 0] }, { duration: 0.16, ease: 'easeIn' })` (easeIn on each
 // of the five steps), and the pill's motion is its `initial`, `animate`, `exit` and spring, written
 // here as Web Animations (INPUT_SHAKE, INPUT_ERROR).
 //
@@ -274,7 +274,7 @@ export function GlassInput({
         <>
           {/* The text's room closes as the body pulls back from the droplet (a child, so the glass
               re-reading the host's colours never cuts its transition). */}
-          <span aria-hidden className={`-ml-2 shrink-0 transition-[width] duration-300 ${ease}`} style={{ width: out ? s.h * APART - s.pad / 2 : 0 }} />
+          <span aria-hidden className={`-ml-2 shrink-0 transition-[width] duration-[192ms] ${ease}`} style={{ width: out ? s.h * APART - s.pad / 2 : 0 }} />
           {/* The droplet: the glass draws it at the host's end while there is text. The button
               rides in it, and its cross comes in out of a blur once the droplet has pinched off. */}
           <button
@@ -291,7 +291,7 @@ export function GlassInput({
           >
             <span
               aria-hidden
-              className={`grid place-items-center transition-[opacity,scale,filter] ${ease} ${out ? 'scale-100 opacity-70 blur-none delay-150 duration-300' : 'scale-[.4] opacity-0 blur-[6px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none'}`}
+              className={`grid place-items-center transition-[opacity,scale,filter] ${ease} ${out ? 'scale-100 opacity-70 blur-none delay-[96ms] duration-[192ms]' : 'scale-[.4] opacity-0 blur-[6px] duration-[96ms] motion-reduce:scale-100 motion-reduce:blur-none'}`}
             >
               <Cross />
             </span>
@@ -413,7 +413,7 @@ function ErrorPill({ content, leaving, className, onGone }: { content: ReactNode
     const { from, spring } = INPUT_ERROR
     const curve = springCurve(spring)
     arrival.current = reduced()
-      ? node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' })
+      ? node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' })
       : now(node.animate(
           [
             { opacity: 0, transform: `translateY(${from.y}px) scale(${from.scale})`, filter: `blur(${from.blur}px)` },
@@ -432,7 +432,7 @@ function ErrorPill({ content, leaving, className, onGone }: { content: ReactNode
     if (coming && coming.playState !== 'finished') coming.commitStyles()
     coming?.cancel()
     const out = reduced()
-      ? node.animate([{ opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' })
+      ? node.animate([{ opacity: 0 }], { duration: 120, easing: 'ease-out', fill: 'forwards' })
       : now(node.animate([{ opacity: 0, transform: `translateY(${leave.y}px) scale(${leave.scale})`, filter: `blur(${leave.blur}px)` }], { duration: leave.ms, easing: leave.ease, fill: 'forwards' }))
     out.onfinish = () => gone.current()
     return () => out.cancel()

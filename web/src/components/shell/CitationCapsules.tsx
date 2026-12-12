@@ -57,7 +57,7 @@ function capsuleMotion(index: number) {
     animate: { opacity: 1, y: 0, scale: 1 },
     whileTap: { scale: 0.97 },
     transition: {
-      duration: 0.18,
+      duration: 0.144,
       ease: EASE_OUT_EXPO,
       delay: Math.min(index * 0.045, 0.27),
     },

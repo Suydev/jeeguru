@@ -28,7 +28,7 @@ export function PageShell({
   return (
     <section
       aria-label={title}
-      className={`mx-auto w-full px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-150 motion-reduce:animate-none sm:px-6 ${
+      className={`mx-auto w-full px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-[120ms] motion-reduce:animate-none sm:px-6 ${
         wide ? 'max-w-[880px]' : 'max-w-[760px]'
       }`}
     >

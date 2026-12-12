@@ -522,7 +522,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       dragY = y
       // 140 ms: the highlight is gone, and on the way out back, before the glass has grown or gone.
       const hl = root.querySelector('[data-glass-highlight]')
-      fade = hl?.animate([{ opacity: getComputedStyle(hl).opacity }, { opacity: 0 }], { duration: 140, easing: 'ease-out', fill: 'both' }) ?? null
+      fade = hl?.animate([{ opacity: getComputedStyle(hl).opacity }, { opacity: 0 }], { duration: 112, easing: 'ease-out', fill: 'both' }) ?? null
       engine.wake()
     }
     // The press chose nothing: the glass goes back into the point it grew from, and the highlight returns.

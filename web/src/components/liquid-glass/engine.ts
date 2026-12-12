@@ -300,6 +300,7 @@ export type GlassEngine = {
 /** Damped spring. `omega` = speed (rad/s), `zeta` = damping ratio (< 1 bounces). Returns true while moving. */
 export type Spring = { x: number; v: number }
 export function stepSpring(s: Spring, target: number, { omega, zeta }: { omega: number; zeta: number }, dt: number) {
+  dt *= 1.25 // Suyash 2026-12-12: every app animation 1.25x faster, same shape
   const d = s.x - target
   if (zeta > 0.9995) {
     const b = s.v + omega * d
@@ -650,7 +651,7 @@ export const QUICK = {
   /** The morph (Popover, Dropdown Menu `over`): the way down included, in place by 250 ms; back in by 200 ms. */
   morph: { open: 3.4, close: 2.08 },
   /** The growing menu (Menu): MENU.open and MENU.close in place of Glass HQ's 0.42 and 0.32. */
-  menu: { open: 0.4, close: 0.27 },
+  menu: { open: 0.32, close: 0.216 },
 }
 let tempoNow: GlassTempo = 'default'
 const tempoListeners = new Set<() => void>()
@@ -677,8 +678,8 @@ export const tempoOf = (own?: GlassTempo) => own ?? tempoNow
  * Action Button's letters, a popup control's label). The nearest `data-glass-tempo` decides, so a
  * component's own `tempo` wins over the page's.
  */
-export const TEMPO_CSS = `[data-glass-tempo=quick]{--glass-swap-time:.25s;--glass-swap-ease:cubic-bezier(0.23,1,0.32,1);--glass-letter-time:.25s;--glass-letter-ease:cubic-bezier(0.23,1,0.32,1)}
-[data-glass-tempo=default]{--glass-swap-time:.38s;--glass-swap-ease:cubic-bezier(.2,.8,.2,1);--glass-letter-time:.4s;--glass-letter-ease:ease-out}`
+export const TEMPO_CSS = `[data-glass-tempo=quick]{--glass-swap-time:.2s;--glass-swap-ease:cubic-bezier(0.23,1,0.32,1);--glass-letter-time:.2s;--glass-letter-ease:cubic-bezier(0.23,1,0.32,1)}
+[data-glass-tempo=default]{--glass-swap-time:.304s;--glass-swap-ease:cubic-bezier(.2,.8,.2,1);--glass-letter-time:.32s;--glass-letter-ease:ease-out}`
 
 /** A rubber band: a short pull follows almost one to one, a long one nears `limit` and never reaches it. */
 export function rubberBand(offset: number, limit: number, resistance = 0.55) {
@@ -835,10 +836,10 @@ export const MENU = {
    * The opening spring's period in seconds (`open`); it lands a little past the menu (`openBounce`:
    * 0 = not at all, towards 1 = more). 0.94 settles in about 0.59 s, as Popover's shape does.
    */
-  open: 0.94,
+  open: 0.752,
   openBounce: 0.18,
   /** Closing: the same, on its own spring. 0.56 settles in about 0.42 s, as Popover's closing does. */
-  close: 0.56,
+  close: 0.448,
   closeBounce: 0.1,
   /**
    * The side the menu lies on leads and the other follows, both as exponents: the leading side

@@ -838,7 +838,7 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
         // of it, that is: a new page that still has it shows it as it is).
         if (over) {
           try {
-            keptFade = root.animate({ opacity: [1, 0] }, { duration: 1000, fill: 'both', easing: 'linear', pseudoElement: '::view-transition-old(sweep-keep)' })
+            keptFade = root.animate({ opacity: [1, 0] }, { duration: 800, fill: 'both', easing: 'linear', pseudoElement: '::view-transition-old(sweep-keep)' })
             keptFade.pause()
           } catch {}
         }
@@ -1328,7 +1328,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
         }
         const clip = (pseudoElement: string, dx = 0, dy = 0) => {
           try {
-            const animation = root.animate({ clipPath: [ahead(0, dx, dy), ahead(1, dx, dy)] }, { duration: 1000, fill: 'both', easing: 'linear', pseudoElement })
+            const animation = root.animate({ clipPath: [ahead(0, dx, dy), ahead(1, dx, dy)] }, { duration: 800, fill: 'both', easing: 'linear', pseudoElement })
             animation.pause()
             clips.push(animation)
           } catch {}
@@ -1347,7 +1347,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
             const image = `url("${veil.url}")`
             const animation = root.animate(
               { maskImage: [image, image], maskSize: [size, size], maskRepeat: ['no-repeat', 'no-repeat'], maskPosition: [corner(0), corner(1)] },
-              { duration: 1000, fill: 'both', easing: 'linear', pseudoElement },
+              { duration: 800, fill: 'both', easing: 'linear', pseudoElement },
             )
             animation.pause()
             clips.push(animation)
@@ -1365,7 +1365,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
         // of it, that is: a new page that still has it shows it as it is).
         if (over) {
           try {
-            const fade = root.animate({ opacity: [1, 1, 0, 0], offset: [0, passed[0], passed[1], 1] }, { duration: 1000, fill: 'both', easing: 'linear', pseudoElement: '::view-transition-old(sweep-keep)' })
+            const fade = root.animate({ opacity: [1, 1, 0, 0], offset: [0, passed[0], passed[1], 1] }, { duration: 800, fill: 'both', easing: 'linear', pseudoElement: '::view-transition-old(sweep-keep)' })
             fade.pause()
             clips.push(fade)
           } catch {}

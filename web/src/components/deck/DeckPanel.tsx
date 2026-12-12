@@ -63,9 +63,9 @@ import {
  * Reduced motion: every entrance and swap is instant. */
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
 const EASE_SHEET: [number, number, number, number] = [0.32, 0.72, 0, 1]
-const ENTER = { duration: 0.26, ease: EASE_OUT_EXPO }
-const CARD_IN = { duration: 0.22, ease: EASE_OUT_EXPO }
-const CARD_OUT = { duration: 0.12, ease: EASE_SHEET }
+const ENTER = { duration: 0.208, ease: EASE_OUT_EXPO }
+const CARD_IN = { duration: 0.176, ease: EASE_OUT_EXPO }
+const CARD_OUT = { duration: 0.096, ease: EASE_SHEET }
 
 export interface DeckPanelProps {
   open: boolean
@@ -580,7 +580,7 @@ function FlashCard({
             className="h-full rounded-full bg-highlight"
             initial={false}
             animate={{ width: `${pct}%` }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 0.15, ease: EASE_SHEET }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.12, ease: EASE_SHEET }}
           />
         </div>
       </div>
@@ -1015,7 +1015,7 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={
                 reduceMotion
-                  ? { opacity: 0, transition: { duration: 0.08 } }
+                  ? { opacity: 0, transition: { duration: 0.064 } }
                   : { opacity: 0, y: -6, transition: CARD_OUT }
               }
               transition={CARD_IN}
@@ -1074,7 +1074,7 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
       className="relative flex h-full min-h-0 flex-col bg-background text-foreground outline-none"
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={reduceMotion ? { duration: 0 } : { duration: 0.22, ease: EASE_SHEET }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.176, ease: EASE_SHEET }}
       style={{
         paddingTop: 'env(safe-area-inset-top)',
         paddingBottom: 'env(safe-area-inset-bottom)',
@@ -1115,7 +1115,7 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={
                   reduceMotion
-                    ? { opacity: 0, transition: { duration: 0.08 } }
+                    ? { opacity: 0, transition: { duration: 0.064 } }
                     : { opacity: 0, y: -6, transition: CARD_OUT }
                 }
                 transition={CARD_IN}

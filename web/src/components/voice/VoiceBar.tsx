@@ -16,7 +16,7 @@ export interface VoiceBarProps {
 }
 
 const pressIcon =
-  'transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100'
+  'transition-transform duration-[96ms] [transition-timing-function:var(--ease-out-expo)] active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100'
 
 function formatTime(seconds: number) {
   const safe = Math.max(0, Math.floor(seconds))
@@ -75,7 +75,7 @@ export function VoiceBar(props: VoiceBarProps) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.985 }}
       transition={{
-        layout: { type: 'spring', stiffness: 300, damping: 32 },
+        layout: { type: 'spring', stiffness: 468.75, damping: 40 },
         duration: reduceMotion ? 0 : 0.18,
         ease: [0.16, 1, 0.3, 1],
       }}

@@ -4,6 +4,7 @@ export type Spring = { x: number; v: number }
 
 /** Damped spring toward `target` (omega = speed, zeta = damping ratio; 1 = critical). */
 export function stepSpring(s: Spring, target: number, omega: number, zeta: number, dt: number) {
+  dt *= 1.25 // Suyash 2026-12-12: every app animation 1.25x faster, same shape
   const d = s.x - target
   if (zeta > 0.9995) {
     const b = s.v + omega * d

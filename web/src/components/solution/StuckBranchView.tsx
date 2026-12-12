@@ -14,7 +14,7 @@ export function StuckBranchView({ branch, language, onClose }: {
   return <motion.section role="dialog" aria-modal="true" data-stuck-detour
     initial={{ opacity: 0, filter: 'blur(5px)' }}
     animate={{ opacity: 1, filter: 'blur(0px)' }}
-    exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
+    exit={{ opacity: 0 }} transition={{ duration: 0.128 }}
     className="absolute inset-x-3 bottom-3 z-30 rounded-xl border border-border-interactive bg-[color:var(--bg-2)] p-4 shadow-lg">
     <p className="text-meta font-semibold uppercase tracking-[0.12em] text-ink-3">Stuck here? A simpler way</p>
     <h3 className="mt-1 font-serif text-body">{title}</h3>

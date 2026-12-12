@@ -323,7 +323,7 @@ function ZoomStage({
       <motion.div
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
+        transition={{ duration: 0.12, ease: EASE_OUT_EXPO }}
         style={{ borderRadius: 999 }} className="absolute top-3 right-3 bg-[#171717] shadow-lg"
       >
         {/* The zoom cluster is one body of kit glass (GlassButtonGroup):
@@ -703,7 +703,7 @@ function ViewerBody({
           data-page-toolbar=""
           initial={{ opacity: 0, x: '-50%', y: 12 }}
           animate={{ opacity: 1, x: '-50%', y: 0 }}
-          transition={{ duration: 0.24, ease: EASE_SHEET }}
+          transition={{ duration: 0.192, ease: EASE_SHEET }}
           style={{ borderRadius: 999 }} className="absolute bottom-3 left-1/2 z-10 bg-[#171717] shadow-lg"
         >
           {/* One toolbar, two bodies of solid tinted kit glass

@@ -72,7 +72,7 @@ export function SheetTeacherPlay({ segments, label }: { segments: TeacherSegment
 
   return (
     <>
-      <style>{`.sheet-teacher-active{background:rgb(245 197 66/.16);outline:1px solid rgb(245 197 66/.45);outline-offset:4px;border-radius:12px;transition:background .35s ease,outline-color .35s ease}`}</style>
+      <style>{`.sheet-teacher-active{background:rgb(245 197 66/.16);outline:1px solid rgb(245 197 66/.45);outline-offset:4px;border-radius:12px;transition:background .28s ease,outline-color .28s ease}`}</style>
       <button
         type="button"
         onClick={() => void play()}

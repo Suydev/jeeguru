@@ -167,7 +167,7 @@ const FLOW_MASK: CSSProperties = { maskImage: FLOW_FADE, WebkitMaskImage: FLOW_F
 
 const ARRIVE_CSS = `
 @keyframes glass-search-in{from{opacity:0;scale:var(--glass-search-from,1.1);filter:blur(4px)}}
-[data-glass-arrive]{animation:glass-search-in var(--glass-search-ms,149ms) cubic-bezier(.2,.9,.3,1.12)}
+[data-glass-arrive]{animation:glass-search-in var(--glass-search-ms,119.2ms) cubic-bezier(.2,.9,.3,1.12)}
 @keyframes glass-search-fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){[data-glass-arrive]{animation:glass-search-fade .15s ease-out}}
 `

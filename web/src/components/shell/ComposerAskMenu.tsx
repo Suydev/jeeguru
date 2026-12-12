@@ -176,7 +176,7 @@ export default function ComposerAskMenu({
             size="sm"
             aria-label={`Answer mode: ${current.name}${effort !== 'auto' ? `, effort ${effort}` : ''}. Change answer mode and sources`}
             className={cn(
-              'size-10 rounded-full text-ink-2 transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-90 max-sm:size-11 motion-reduce:transition-none motion-reduce:active:scale-100',
+              'size-10 rounded-full text-ink-2 transition-transform duration-[96ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-90 max-sm:size-11 motion-reduce:transition-none motion-reduce:active:scale-100',
               open && 'text-foreground',
             )}
             data-testid="composer-ask-menu"

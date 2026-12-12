@@ -114,7 +114,7 @@ const SQUASH_RATE = 1.15
 const SQUASH = 0.2
 const SQUASH_TALL = 0.6
 /** With `mirror`, the thumb's mark glows while the glass is clear: a faint white light, just around itself. */
-const MARK_GLOW = 'transition-[filter] duration-200 [[data-glass-traveling]_&]:[filter:drop-shadow(0_0_5px_rgb(255_255_255/0.35))]'
+const MARK_GLOW = 'transition-[filter] duration-[128ms] [[data-glass-traveling]_&]:[filter:drop-shadow(0_0_5px_rgb(255_255_255/0.35))]'
 /** The fill swells with the track, by this share of the track's bell. */
 const FILL_BULGE = 0.8
 /** Reaching this far (px) out from under the thumb, the fill is fully shown. */
@@ -1057,7 +1057,7 @@ export function GlassSlideToConfirm({
       <span
         aria-hidden
         data-glass-slide="thumb"
-        className={`absolute top-1 left-1 z-40 flex items-center justify-center text-neutral-900 transition-colors duration-150 ${fill ? '[[data-glass-traveling]_&]:text-[color:var(--glass-slide-ink)]' : 'dark:[[data-glass-traveling]_&]:text-white'} [&_svg]:shrink-0 ${s.thumb}`}
+        className={`absolute top-1 left-1 z-40 flex items-center justify-center text-neutral-900 transition-colors duration-[96ms] ${fill ? '[[data-glass-traveling]_&]:text-[color:var(--glass-slide-ink)]' : 'dark:[[data-glass-traveling]_&]:text-white'} [&_svg]:shrink-0 ${s.thumb}`}
       >
         <span
           data-glass-slide="disc"

@@ -51,19 +51,19 @@ export function AppSidebar(props: AppNavProps & { active: AppNavKey }) {
 
   const shellOpenTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { type: 'spring' as const, stiffness: 430, damping: 42, mass: 0.82 }
+    : { type: 'spring' as const, stiffness: 671.875, damping: 52.5, mass: 0.82 }
 
   const shellCloseTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { duration: 0.15, ease: EASE_SHEET }
+    : { duration: 0.12, ease: EASE_SHEET }
 
   const innerOpenTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { type: 'spring' as const, stiffness: 520, damping: 46, mass: 0.7 }
+    : { type: 'spring' as const, stiffness: 812.5, damping: 57.5, mass: 0.7 }
 
   const innerCloseTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { duration: 0.12, ease: EASE_SHEET }
+    : { duration: 0.096, ease: EASE_SHEET }
 
   const shellVariants = {
     closed: {

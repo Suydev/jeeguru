@@ -50,7 +50,7 @@ const MODE_SHORT: Record<Mode, string> = {
 }
 
 const pressIcon =
-  'transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100'
+  'transition-transform duration-[96ms] [transition-timing-function:var(--ease-out-expo)] active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100'
 
 function Effects({ busy, children }: { busy: boolean; children: ReactNode }) {
   return (
@@ -282,7 +282,7 @@ export function Composer(props: ComposerProps) {
   const box = (
     <motion.div
       layout={!reduceMotion}
-      transition={{ layout: { type: 'spring', stiffness: 300, damping: 32 } }}
+      transition={{ layout: { type: 'spring', stiffness: 468.75, damping: 40 } }}
       data-testid="composer-box"
       onDragOver={(e) => {
         e.preventDefault()

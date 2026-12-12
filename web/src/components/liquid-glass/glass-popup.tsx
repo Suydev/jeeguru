@@ -134,7 +134,7 @@ const SETTLE_GLOW = 0.7
 /** What a morphing popup's light does to the content on it: how much it brightens it (× the light there), and the soft white bloom it leaves around it (px, alpha). */
 const CONTENT_GLOW = { lift: 0.55, bloom: 7, alpha: 0.65 }
 /** Each letter of it: how long it takes (seconds), how long after the one before it starts, how soft it starts (CSS px). */
-const LETTER = { duration: 0.4, gap: 0.01, blur: 10 }
+const LETTER = { duration: 0.32, gap: 0.01, blur: 10 }
 /** A morphing surface's content follows each side of the glass, at most this much (×) off its even size: past it, text would look stretched. */
 const MAX_STRETCH = 1.06
 /**

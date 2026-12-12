@@ -556,7 +556,7 @@ export function NoteCard({
             aria-label={`${rememberedHere} of ${coreItems.length} concepts in this sheet remembered`}
           >
             <div
-              className="h-full rounded-full bg-highlight transition-[width] duration-300 motion-reduce:transition-none"
+              className="h-full rounded-full bg-highlight transition-[width] duration-[240ms] motion-reduce:transition-none"
               style={{ width: `${(rememberedHere / coreItems.length) * 100}%` }}
             />
           </div>
@@ -1641,7 +1641,7 @@ export function ConceptSheetDialog({
       className={`bg-background ${
         fullscreen
           ? 'fixed inset-0 z-50 overflow-y-auto'
-          : 'mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-150 motion-reduce:animate-none sm:px-6'
+          : 'mx-auto w-full max-w-[880px] px-4 pt-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-[120ms] motion-reduce:animate-none sm:px-6'
       }`}
     >
       <header className={fullscreen ? 'mx-auto w-full max-w-3xl px-4 pt-6 sm:px-6' : ''}>

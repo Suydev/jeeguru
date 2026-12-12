@@ -3,7 +3,7 @@
    every rule is scoped .qis-frame .l5 so it wins on specificity, and the
    whole slice can be reviewed or removed as one file. Glass is for
    navigation only (header, dock, sheet handle); content stays solid.
-   Motion 150ms; reduced-motion honoured at the end. */
+   Motion 120ms; reduced-motion honoured at the end. */
 
 /* ---------- shell: desktop / tablet rail ---------- */
 .qis-frame .l5 {
@@ -112,7 +112,7 @@
   padding: 10px 14px 12px;
   max-height: 52dvh;
   overflow-y: auto;
-  transition: max-height 150ms ease;
+  transition: max-height 120ms ease;
   touch-action: pan-y;
 }
 .qis-frame .l5-modal .l5[data-layout="phone"] .l5-q::before {
@@ -182,7 +182,7 @@
   background: color-mix(in srgb, var(--q3-surface-default) 55%, transparent);
   color: var(--q3-neutral-default);
   cursor: pointer;
-  transition: background 150ms ease, transform 150ms ease;
+  transition: background 120ms ease, transform 120ms ease;
 }
 .qis-frame .l5-modal .l5-dock-btn:hover {
   background: var(--q3-surface-dimmer);
@@ -206,7 +206,7 @@
   color: var(--on-accent, #fff);
   cursor: pointer;
   box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--q3-accent-normal) 70%, transparent);
-  transition: transform 150ms ease, filter 150ms ease;
+  transition: transform 120ms ease, filter 120ms ease;
 }
 .qis-frame .l5-modal .l5-dock-speak:hover {
   filter: brightness(1.06);

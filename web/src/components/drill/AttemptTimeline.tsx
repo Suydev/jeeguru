@@ -37,7 +37,7 @@ function SittingRow({ sitting, flash }: { sitting: AttemptSitting; flash?: boole
   return (
     <tr
       className={cn(
-        'border-t border-border text-ui transition-colors duration-300',
+        'border-t border-border text-ui transition-colors duration-[240ms]',
         flash && 'bg-highlight/20 outline-2 -outline-offset-2 outline-highlight',
       )}
       data-session-id={sitting.sessionId}

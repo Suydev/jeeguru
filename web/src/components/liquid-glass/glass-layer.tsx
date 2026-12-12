@@ -386,7 +386,7 @@ export function GlassSwap({ children }: { children?: ReactNode }) {
  * four fifths over in its first 120 ms, and reads as a snap.) Put it on whatever else of the
  * button changes with it: its padding.
  */
-export const GLASS_REVEAL = 'duration-[320ms] ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none'
+export const GLASS_REVEAL = 'duration-[256ms] ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none'
 
 /**
  * An icon that opens into its word, and back: the other way something changes inside a glass

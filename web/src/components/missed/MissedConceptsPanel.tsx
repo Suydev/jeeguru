@@ -47,9 +47,9 @@ import { cn } from '@/lib/utils'
  * Reduced motion: every swap is instant. */
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
 const EASE_SHEET: [number, number, number, number] = [0.32, 0.72, 0, 1]
-const ENTER = { duration: 0.26, ease: EASE_OUT_EXPO }
-const SWAP_IN = { duration: 0.24, ease: EASE_OUT_EXPO }
-const SWAP_OUT = { duration: 0.13, ease: EASE_SHEET }
+const ENTER = { duration: 0.208, ease: EASE_OUT_EXPO }
+const SWAP_IN = { duration: 0.192, ease: EASE_OUT_EXPO }
+const SWAP_OUT = { duration: 0.104, ease: EASE_SHEET }
 
 /** The grid's skeleton is an honest loading state (the Quizrr standard
  *  adopted in the notebook-mistakes study): it shows until the index
@@ -420,7 +420,7 @@ export function MissedConceptsPanel({
       className="fixed inset-0 z-50 flex flex-col bg-background text-foreground outline-none"
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={reduceMotion ? { duration: 0 } : { duration: 0.22, ease: EASE_SHEET }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.176, ease: EASE_SHEET }}
       style={{
         paddingTop: 'env(safe-area-inset-top)',
         paddingBottom: 'env(safe-area-inset-bottom)',
@@ -437,7 +437,7 @@ export function MissedConceptsPanel({
             center: { opacity: 1, x: 0 },
             exit: (dir: string) =>
               reduceMotion
-                ? { opacity: 0, transition: { duration: 0.08 } }
+                ? { opacity: 0, transition: { duration: 0.064 } }
                 : { opacity: 0, x: dir === 'in' ? -12 : 12, transition: SWAP_OUT },
           }}
           initial="enter"

@@ -82,12 +82,12 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
 const EASE_SHEET: [number, number, number, number] = [0.32, 0.72, 0, 1]
 
 /** Entrance: fast attack, long gentle settle. */
-const ENTER = { duration: 0.26, ease: EASE_OUT_EXPO }
+const ENTER = { duration: 0.208, ease: EASE_OUT_EXPO }
 /** Exit: shorter than the entrance (Apple's rule: exits faster). */
-const EXIT = { duration: 0.15, ease: EASE_SHEET }
+const EXIT = { duration: 0.12, ease: EASE_SHEET }
 /** View swap between home ↔ chapter, spatially continuous. */
-const SWAP_IN = { duration: 0.24, ease: EASE_OUT_EXPO }
-const SWAP_OUT = { duration: 0.13, ease: EASE_SHEET }
+const SWAP_IN = { duration: 0.192, ease: EASE_OUT_EXPO }
+const SWAP_OUT = { duration: 0.104, ease: EASE_SHEET }
 
 /** The opening beat, matched to the Quizrr recording (notebook-mistakes
  *  study, 2026-12-10): their skeleton is a loading state — it replaces the
@@ -400,7 +400,7 @@ export function NotebookPanel({
       className="relative flex h-full min-h-0 flex-col bg-background text-foreground outline-none"
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={reduceMotion ? { duration: 0 } : { duration: 0.22, ease: EASE_SHEET }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.176, ease: EASE_SHEET }}
       style={{
         paddingTop: 'env(safe-area-inset-top)',
         paddingBottom: 'env(safe-area-inset-bottom)',
@@ -429,11 +429,11 @@ export function NotebookPanel({
               center: { opacity: 1, x: 0 },
               exit: (c: { dir: string; fade: boolean }) =>
                 reduceMotion
-                  ? { opacity: 0, transition: { duration: 0.08 } }
+                  ? { opacity: 0, transition: { duration: 0.064 } }
                   : c.fade
                     ? {
                         opacity: 0,
-                        transition: { duration: 0.18, ease: EASE_SHEET },
+                        transition: { duration: 0.144, ease: EASE_SHEET },
                       }
                     : {
                         opacity: 0,
@@ -446,7 +446,7 @@ export function NotebookPanel({
             exit="exit"
             transition={
               openingKey || swapFade
-                ? { duration: 0.22, ease: EASE_OUT_EXPO }
+                ? { duration: 0.176, ease: EASE_OUT_EXPO }
                 : SWAP_IN
             }
           >
@@ -653,7 +653,7 @@ function GlassIconButton({
     <motion.button
       type="button"
       whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-      transition={{ duration: 0.12, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.096, ease: EASE_OUT_EXPO }}
       className={cn(
         'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--text-1)_12%,transparent)] active:bg-[color-mix(in_oklab,var(--text-1)_18%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         className,
@@ -818,7 +818,7 @@ function NotebookCard({
         reduceMotion
           ? { duration: 0 }
           : {
-              duration: 0.2,
+              duration: 0.16,
               ease: EASE_OUT_EXPO,
               delay: Math.min(index, 8) * 0.03,
             }
@@ -1301,9 +1301,9 @@ function StatsRing({
       return
     }
     const controls = animate(drawProgress, 1, {
-      duration: 0.75,
+      duration: 0.6,
       ease: EASE_OUT_EXPO,
-      delay: 0.1,
+      delay: 0.08,
     })
     return () => controls.stop()
   }, [drawProgress, reduceMotion])

@@ -1949,7 +1949,7 @@ function Shell() {
           while the sidebar glides. */}
       <div
         data-topbar-float=""
-        className={`flex-none px-2 pt-2 transition-[padding] duration-300 ease-out motion-reduce:transition-none sm:px-3 sm:pt-3 ${sidebarOpen ? 'lg:pl-0' : ''}`}
+        className={`flex-none px-2 pt-2 transition-[padding] duration-[240ms] ease-out motion-reduce:transition-none sm:px-3 sm:pt-3 ${sidebarOpen ? 'lg:pl-0' : ''}`}
       >
         <TopBar onMenuClick={onMenuClick} />
       </div>
