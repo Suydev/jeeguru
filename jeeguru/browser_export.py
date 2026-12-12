@@ -351,16 +351,7 @@ def main() -> None:
             q.get("marks"), q.get("negMarks"), unscored,
             1 if q.get("imageRefs") else 0,
             tag["derivedClass"], tag["uniqueClass"], tag["conceptTrap"],
-            # tags stays NULL here on purpose: the flat tags text is
-            # already carried per row by the bank-meta piece and no
-            # browser query selects question_meta.tags (searchWorker
-            # joins on rowid and filters named columns); duplicating
-            # it here pushed bank.db over the 25 MiB Cloudflare
-            # ceiling once Maths redo labels landed (simulated
-            # 25.39 MiB with the duplicate, 21.92 MiB without; no
-            # question dropped). The column stays so the table
-            # shape is unchanged.
-            tag["repeatOf"], None, ";".join(ex),
+            tag["repeatOf"], ";".join(tag["tags"]), ";".join(ex),
         ))
     bd.executemany(
         "INSERT INTO question_meta VALUES (" + ",".join("?" * 29) + ")", meta_rows)
@@ -568,7 +559,14 @@ def main() -> None:
         subject = chapter_payload.get("subject") or "unknown"
         slug = sheet_slugs.get(f"{subject}-{chapter_payload.get('chapter')}",
                                f"{subject}|{chapter_payload.get('chapter')}")
-        payload = {"file": row["file"], "chapter": chapter_payload, "topics": {}}
+        topics = {}
+        for t in (chapter_payload.get("topics") or []):
+            name = t.get("name") if isinstance(t, dict) else None
+            if name:
+                tp = concept_sheet.build(row["file"], name)
+                if tp and not tp.get("gap"):
+                    topics[name] = tp
+        payload = {"file": row["file"], "chapter": chapter_payload, "topics": topics}
         data = gz_bytes(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode())
         h = sha256(data)[:8]
         p = write_piece(f"sheets/{slugify(subject)}/{slug}.{h}.json.gz", data)

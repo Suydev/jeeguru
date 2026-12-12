@@ -22,6 +22,7 @@ _TOPICS: dict[str, dict[str, Any]] | None = None
 _INDEX: list[dict[str, Any]] | None = None
 _MATHS: dict[str, dict[str, Any]] | None = None
 _PHYSICS: dict[str, dict[str, Any]] | None = None
+_NEW_TOPICS: dict[str, dict[str, Any]] | None = None
 
 # The files table stores subjects lowercase ("maths"); the library's
 # display subjects are the authored notes' ("Mathematics"). A chapter
@@ -144,6 +145,66 @@ def _load_physics() -> dict[str, dict[str, Any]]:
             raw = {}
         _PHYSICS = {str(k): v for k, v in raw.items() if isinstance(v, dict)}
     return _PHYSICS
+
+
+def _load_new_topics() -> dict[str, dict[str, Any]]:
+    """Topic splits for the consolidated Physics/Maths chapter sheets
+    (``concept_topics_new.json``, Suyash 2026-12-12: topic-wise sheets
+    inside the chapter like the old structure, never one chapter one
+    sheet). Every core/formula/pattern/remember/bonus item of the
+    chapter sheet lands in exactly one topic — no content loss."""
+    global _NEW_TOPICS
+    if _NEW_TOPICS is None:
+        path = Path(__file__).with_name("concept_topics_new.json")
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        _NEW_TOPICS = {str(k): v for k, v in raw.items()
+                       if isinstance(v, dict) and isinstance(v.get("topics"), list)}
+    return _NEW_TOPICS
+
+
+def _resolve_bank_topic(bank_subject: str, bank_chapter: str, name: str) -> str:
+    """Best real bank topic tag for a topic sheet, by word overlap with
+    the chapter's actual bank topics — related PYQs stay connected."""
+    if not bank_subject or not bank_chapter:
+        return ""
+    key = (bank_subject.casefold(), bank_chapter.casefold())
+    counts = _TOPIC_COUNTS.get(key)
+    if counts is None:
+        try:
+            from . import pyq_drill
+            counts = pyq_drill.topic_question_counts(
+                bank_subject, bank_chapter, retrieve.db_path())
+        except Exception:
+            counts = {}
+        _TOPIC_COUNTS[key] = counts
+    def norm_words(text: str) -> set[str]:
+        return {w[:-1] if len(w) > 3 and w.endswith("s") else w
+                for w in re.findall(r"[a-z0-9]+", text.lower())}
+    want = norm_words(name)
+    best, best_score = "", 0
+    for topic in counts:
+        score = len(want & norm_words(topic))
+        if score > best_score:
+            best, best_score = topic, score
+    return best if best_score else ""
+
+
+def _new_topic_summaries(subject: str, chapter: str, bank_chapter: str,
+                         bank_subject: str) -> list[dict[str, Any]]:
+    data = _load_new_topics().get(f"{subject}:{chapter}") or {}
+    out = []
+    for entry in data.get("topics", []):
+        if not isinstance(entry, dict) or not entry.get("name"):
+            continue
+        bank_topic = _resolve_bank_topic(bank_subject, bank_chapter, entry["name"])
+        link = {"bankChapter": bank_chapter, "bankSubject": bank_subject}
+        out.append({"name": entry["name"], "title": entry.get("title", ""),
+                    "counts": _entry_counts(entry),
+                    "pyqCount": _topic_pyq_count(link, {"bankTopic": bank_topic}) if bank_topic else 0})
+    return out
 
 
 def _entry_counts(entry: dict[str, Any]) -> dict[str, int]:
@@ -303,8 +364,8 @@ def index() -> list[dict[str, Any]]:
             "topIdeas": [],
             "bankChapter": chapter,
             "bankSubject": "mathematics",
-            "topicCount": 0,
-            "topics": [],
+            "topicCount": len(_new_topic_summaries("Mathematics", chapter, chapter, "mathematics")),
+            "topics": _new_topic_summaries("Mathematics", chapter, chapter, "mathematics"),
             "searchText": " ".join(hay).lower(),
         })
     for i, (chapter, note) in enumerate(sorted(
@@ -329,8 +390,8 @@ def index() -> list[dict[str, Any]]:
             "topIdeas": [],
             "bankChapter": note.get("bankChapter"),
             "bankSubject": note.get("bankSubject"),
-            "topicCount": 0,
-            "topics": [],
+            "topicCount": len(_new_topic_summaries("Physics", chapter, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or ""))),
+            "topics": _new_topic_summaries("Physics", chapter, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or "")),
             "searchText": " ".join(hay).lower(),
         })
     rows.sort(key=lambda r: r["chapterNo"])
@@ -472,6 +533,31 @@ def _topic_payload(note: dict[str, Any], file: str, topic_name: str) -> dict:
     return payload
 
 
+def _new_topic_payload(note: dict[str, Any], subject: str, chapter: str,
+                       bank_chapter: str, bank_subject: str, topic_name: str) -> dict:
+    data = _load_new_topics().get(f"{subject}:{chapter}") or {}
+    wanted = _norm(topic_name)
+    entry = next((t for t in data.get("topics", [])
+                  if isinstance(t, dict) and _norm(t.get("name", "")) == wanted), None)
+    if entry is None:
+        return _gap(chapter, f"These notes do not split {chapter} into a topic called {topic_name}.")
+    prefix = "maths" if subject == "Mathematics" else "physics"
+    payload = _shape_payload(
+        entry, f"{prefix}:{chapter}", chapter=chapter,
+        given=f"{subject} · {chapter}", find=str(entry.get("title", "")),
+        subject=subject, topic=str(entry.get("name", "")),
+        title=str(entry.get("title", "")), thin=False, gap="")
+    payload["isTopicSheet"] = True
+    payload["chapterFile"] = f"{prefix}:{chapter}"
+    bank_topic = _resolve_bank_topic(bank_subject, bank_chapter, entry["name"])
+    payload["bankTopic"] = bank_topic or None
+    payload["bankChapter"] = bank_chapter or None
+    payload["bankSubject"] = bank_subject or None
+    link = {"bankChapter": bank_chapter, "bankSubject": bank_subject}
+    payload["pyqs"] = _topic_pyqs(link, {"bankTopic": bank_topic}) if bank_topic else []
+    return payload
+
+
 def build(chapter: str, topic: str | None = None) -> dict:
     chapter = str(chapter or "").strip()
     # Library rows carry maths:/physics: prefixed file names; the sheet
@@ -486,7 +572,7 @@ def build(chapter: str, topic: str | None = None) -> dict:
     maths = _load_maths()
     wanted = _norm(chapter)
     maths_key = next((k for k in maths if _norm(k) == wanted), None)
-    if maths_key is not None and not topic:
+    if maths_key is not None:
         note = maths[maths_key]
         payload = _shape_payload(
             note, f"maths:{maths_key}",
@@ -499,10 +585,15 @@ def build(chapter: str, topic: str | None = None) -> dict:
                  "with solutions, then the finished Maths notes index; a page chip "
                  "appears only where the concept matched a real notes page."))
         payload["pyqEvidence"] = note.get("pyqEvidence")
+        summaries = _new_topic_summaries("Mathematics", maths_key, maths_key, "mathematics")
+        if summaries:
+            payload["topics"] = summaries
+        if topic:
+            return _new_topic_payload(note, "Mathematics", maths_key, maths_key, "mathematics", topic)
         return payload
     physics = _load_physics()
     physics_key = next((k for k in physics if _norm(k) == wanted), None)
-    if physics_key is not None and not topic:
+    if physics_key is not None:
         note = physics[physics_key]
         payload = _shape_payload(
             note, f"physics:{physics_key}",
@@ -517,6 +608,11 @@ def build(chapter: str, topic: str | None = None) -> dict:
         payload["pyqEvidence"] = note.get("pyqEvidence")
         payload["bankChapter"] = note.get("bankChapter")
         payload["bankSubject"] = note.get("bankSubject")
+        summaries = _new_topic_summaries("Physics", physics_key, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or ""))
+        if summaries:
+            payload["topics"] = summaries
+        if topic:
+            return _new_topic_payload(note, "Physics", physics_key, str(note.get("bankChapter") or ""), str(note.get("bankSubject") or ""), topic)
         return payload
     row = _find_row(chapter)
     if not row:

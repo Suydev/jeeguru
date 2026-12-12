@@ -25,6 +25,8 @@ paragraph here in the same change — never append a log. Run
 - `docs/knowledge/browser-tools.md` — Study Tools page (universal
   drop, photo EXIF/compress, calculator, converter, QR), all
   browser-only own code (`web/src/lib/toolsCore.ts`).
+- `docs/knowledge/concept-topic-sheets.md` — topic-wise sheets inside
+  chapter + related PYQs, strict preserve-structure rule.
 - `docs/knowledge/concept-memory.md` — Remembered / Not yet marks
   per core concept + saved Concepts page (Library), store/sync map.
 - `docs/knowledge/cloudflare-data-host.md` — Cloudflare data hosting,
