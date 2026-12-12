@@ -37,12 +37,12 @@ offset = max_offset x 0.35 x progress (derivations scene 0.12).
 - Voice: Miles Hinglish, TTS language `hi`, speed **96**.
 - Script text: Devanagari for TTS, Roman Hinglish for captions.
   JEE/PYQ spelled spaced in TTS text, normal in captions.
-- Scene audio: pad 0.35s, concat, `loudnorm=I=-14:TP=-1`.
+- Scene audio: pad 0.35s, concat, `loudnorm=I=-16:TP=-1:LRA=3` (Miles sound, Torque Ed style, Suyash 2026-12-12).
 - Improved pipeline filter chain (../improved-voice/improve_voice.py):
   `equalizer=f=180:width_type=o:width=2:g=2` (+2dB body)
   `equalizer=f=6500:width_type=o:width=2:g=-2` (-2dB harshness)
   `acompressor=threshold=-18dB:ratio=3:attack=10:release=200:makeup=2`
-  `loudnorm=I=-14:TP=-1:LRA=11`
+  `loudnorm=I=-16:TP=-1:LRA=3`
 - Measured: -16.4 LUFS before → -14.5 after, peak -1.0.
 - Shorts mix: voice + bed weights `1 0.55`, `loudnorm=I=-14:TP=-1.5:LRA=11`.
   Best-reel recipe: no music/SFX bed unless script proves need.
