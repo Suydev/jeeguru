@@ -24,7 +24,7 @@ section. Mathematical Tools vector PYQs (34; Suyash said link them
 Algebra topics by method (modulus 19, dot 9, cross 3, scalar
 triple 1, geometry 2; rows carry `crossLink`). Counts honest:
 Vector Algebra shows 279 (245 own + 34 cross-linked), displayed
-slots across Physics/Maths 9,187, unique questions 9,153.
+slots across Physics/Maths 9,194, unique questions 9,160.
 Library counts/title for Physics/Maths come from the deep topics.
 `jeeguru/browser_export.py` publishes topic sheets beside the chapter
 sheet so the student browser gets them from Cloudflare; the index
@@ -46,3 +46,12 @@ place in `jeeguru/concept_topics.json` (core/formulas/patterns/remember,
 marks highlights + page chips fingerprint kept, no-loss checked,
 related PYQs per topic untouched). Chemistry stays reference standard,
 from notes + PYQs; books are reference only when theory is lacking.
+
+Maths Main-improve (2026-12-12): improve means improve the SAME
+sheets. All 29 Maths chapters checked against their linked JEE Main
+PYQs 2019-2026; proven gaps only added in place in
+`jeeguru/concept_topics_new.json` (+88 core, +29 formulas, +108
+patterns, +35 remember, +6 bonus; nothing old deleted or rewritten,
+no-loss checked item by item; 7 bank PYQs newly linked into their
+right topic). Mathematical Tools cross-links in Vector Algebra (34)
+preserved through the merge. Physics and Chemistry untouched.
