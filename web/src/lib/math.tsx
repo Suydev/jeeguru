@@ -1,11 +1,17 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import katex from 'katex'
 
+import { texToReadableText } from '@/lib/bankTextNormalise'
+import { recordAppError } from '@/lib/errorLog'
 import { repairTex } from '@/lib/texRepair'
 
 // KaTeX's CSS (and its fonts) code-split together with this module, so the
 // shell chunk stays maths-free until the first answer renders.
 import 'katex/dist/katex.min.css'
+// Chemistry: KaTeX alone does not know \ce{...} / \pu{...} (mhchem), so a
+// teacher answer writing \ce{2H2 + O2 -> 2H2O} printed as raw code. The
+// add-on ships inside the installed KaTeX package — no new dependency.
+import 'katex/dist/contrib/mhchem'
 
 /**
  * Phase 1 smoke renderer: a single TeX string straight through KaTeX
@@ -34,6 +40,51 @@ const BANK_MACROS: Record<string, string> = {
   // (~300 + 15 spans in the 2026-12-10 sweep).
 }
 
+const loggedTexFailures = new Set<string>()
+
+/** Typeset one span, or return null when KaTeX cannot parse it. With
+ *  throwOnError off KaTeX prints the TeX source itself in grey — raw code
+ *  on the student's screen, silently (render audit 2026-12-12). So parse
+ *  strictly: one retry after repair, then a readable chip (below) and a
+ *  line in the on-device error log so the shape gets fixed at source. */
+function renderTex(tex: string, display: boolean): string | null {
+  const opts = {
+    displayMode: display,
+    throwOnError: true,
+    // Never let TeX emit links/HTML (\href, \htmlClass…): the formula
+    // text can come from the model or the bank. This is KaTeX's default;
+    // stated so a future edit cannot flip it silently (security audit
+    // 2026-12-10, part C).
+    trust: false,
+    minRuleThickness: 0.06,
+    // A stored \rule{500em}{500em} must not blow up the card, and a
+    // looping macro must not burn its whole expansion budget.
+    maxSize: 20,
+    maxExpand: 1000,
+    macros: { ...BANK_MACROS },
+  }
+  try {
+    return katex.renderToString(repairTex(tex, display), opts)
+  } catch {
+    try {
+      // Second try on the raw span: repair is conservative, but a rule
+      // can misfire on a shape it was not written for.
+      return katex.renderToString(tex, opts)
+    } catch (err) {
+      const key = tex.slice(0, 200)
+      if (!loggedTexFailures.has(key)) {
+        loggedTexFailures.add(key)
+        recordAppError(
+          'App',
+          'render',
+          `KaTeX could not typeset a formula; readable text shown instead. TeX: ${key} (${err instanceof Error ? err.message.slice(0, 160) : 'parse error'})`,
+        )
+      }
+      return null
+    }
+  }
+}
+
 export function Tex({
   tex,
   display = false,
@@ -41,22 +92,7 @@ export function Tex({
   tex: string
   display?: boolean
 }) {
-  const html = useMemo(
-    () =>
-      katex.renderToString(repairTex(tex, display), {
-        displayMode: display,
-        throwOnError: false,
-        // Never let TeX emit links/HTML (\href, \htmlClass…): the
-        // formula text can come from the model or the bank. This is
-        // KaTeX's default; stated so a future edit cannot flip it
-        // silently (security audit 2026-12-10, part C).
-        trust: false,
-        minRuleThickness: 0.06,
-        errorColor: 'var(--text-2)',
-        macros: { ...BANK_MACROS },
-      }),
-    [tex, display],
-  )
+  const html = useMemo(() => renderTex(tex, display), [tex, display])
   const hostRef = useRef<HTMLSpanElement>(null)
   const [wide, setWide] = useState(false)
   // The scroll box (.tex-inline-wide) is an inline-block with non-visible
@@ -114,6 +150,23 @@ export function Tex({
       observer.disconnect()
     }
   }, [display, wide, html])
+  if (html === null) {
+    // Readable words, never raw TeX: \frac{1}{2} reads as 1/2.
+    const readable = texToReadableText(tex) || 'formula'
+    return (
+      <span
+        role="note"
+        data-math="unreadable"
+        title="This formula could not be typeset; it is shown in plain words."
+        className={
+          'rounded-sm border border-border-strong bg-raised px-1.5 py-0.5 font-sans text-meta text-ink-2' +
+          (display ? ' my-3 block w-fit' : '')
+        }
+      >
+        {readable}
+      </span>
+    )
+  }
   if (display) {
     return (
       <span

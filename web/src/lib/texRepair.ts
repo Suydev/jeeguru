@@ -49,7 +49,65 @@ function restoreControlChars(tex: string): string {
     .replace(/\u000bec\{/g, '\\vec{')
     .replace(/\u000crac\{/g, '\\frac{')
     .replace(/\u0008eta/g, '\\beta')
+    // Sheet data, same JSON-escape damage (render audit 2026-12-12):
+    // \alpha arrived as BEL + 'lpha', \binom as BS + 'inom'.
+    .replace(/\u0007lpha/g, '\\alpha')
+    .replace(/\u0008inom/g, '\\binom')
+    // \rho / \rightarrow arrived as CR + 'ho'/'ightarrow'; \times,
+    // \tan, \theta, \tau, \tfrac as TAB + the rest of the name.
+    .replace(/\rho(?![A-Za-z])/g, '\\rho')
+    .replace(/\rightarrow/g, '\\rightarrow')
+    .replace(/\right(?![A-Za-z])/g, '\\right')
+    .replace(/\times/g, '\\times')
+    .replace(/\tan(?![A-Za-z])/g, '\\tan')
+    .replace(/\theta/g, '\\theta')
+    .replace(/\tau(?![A-Za-z])/g, '\\tau')
+    .replace(/\tfrac/g, '\\tfrac')
     .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '')
+}
+
+/** Unicode look-alikes stored inside a span: KaTeX does not know the
+ *  combining vector arrow / hat / macron, the prime, or subscript digits,
+ *  and draws them muted or misplaced. Map each to the TeX it means. */
+function mapUnicodeInTex(tex: string): string {
+  const sub: Record<string, string> = {
+    '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+    '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+  }
+  return tex
+    .replace(/([A-Za-z])\u20d7/g, '\\vec{$1}')
+    .replace(/([A-Za-z])\u0302/g, '\\hat{$1}')
+    .replace(/([A-Za-z])\u0304/g, '\\bar{$1}')
+    .replace(/′/g, "'")
+    .replace(/[–—]/g, '-')
+    .replace(/[₀-₉]+/g, (run) => '_{' + [...run].map((c) => sub[c]).join('') + '}')
+}
+
+/** \qty{5}{\metre} / \SI{5}{\metre} / \unit{\metre} (siunitx) are
+ *  unknown to KaTeX; the value plus an upright unit typesets the same. */
+function rewriteSiUnits(tex: string): string {
+  const unit = (raw: string) =>
+    raw.replace(/\\(metre|meter)\b/g, 'm').replace(/\\[A-Za-z]+/g, (m) => m.slice(1)).trim()
+  let out = tex
+  for (let guard = 0; guard < 10; guard++) {
+    const m = out.match(/\\(qty|SI|unit)\s*\{/)
+    if (!m || m.index === undefined) break
+    const first = readGroup(out, m.index + m[0].length - 1)
+    if (!first) break
+    if (m[1] === 'unit') {
+      out = out.slice(0, m.index) + '\\mathrm{' + unit(first.inner) + '}' + out.slice(first.end)
+      continue
+    }
+    let i = first.end
+    while (out[i] === ' ') i++
+    const second = readGroup(out, i)
+    if (!second) break
+    out =
+      out.slice(0, m.index) +
+      first.inner + '\\,\\mathrm{' + unit(second.inner) + '}' +
+      out.slice(second.end)
+  }
+  return out
 }
 
 /* ————— small group reader ————— */
@@ -78,7 +136,15 @@ function readArg(tex: string, at: number): { inner: string; end: number } | null
   if (tex[at] === '\\') {
     const m = tex.slice(at).match(/^\\[A-Za-z]+|^\\./)
     if (!m) return null
-    return { inner: m[0], end: at + m[0].length }
+    let end = at + m[0].length
+    // A command carrying its group is one argument: \buildrel
+    // \text{Zymase} \over \longrightarrow — reading only \text left
+    // the {Zymase} where \over was expected and the rewrite gave up.
+    if (tex[end] === '{') {
+      const g = readGroup(tex, end)
+      if (g) end = g.end
+    }
+    return { inner: tex.slice(at, end), end }
   }
   return { inner: tex[at], end: at + 1 }
 }
@@ -165,6 +231,15 @@ function mergeDoubledScripts(tex: string): string {
     if (next === out) break
     out = next
   }
+  // Superscript, subscript, superscript again (\limits^{..}_{2}^{(-)}):
+  // the second superscript needs its own empty base.
+  out = out.replace(
+    /(\^\{[^{}]*\}_\{[^{}]*\})(\^\{)/g,
+    '$1 {}$2',
+  ).replace(
+    /(_\{[^{}]*\}\^\{[^{}]*\})(_\{)/g,
+    '$1 {}$2',
+  )
   // A braced group followed by a bare script of the same kind gets an empty
   // base between them: 10^{-2} ^\circ → 10^{-2} {}^\circ.
   out = out.replace(/([_^]\{[^{}]*\})(\s*)([_^])(?=[\\A-Za-z0-9])/g,
@@ -222,7 +297,22 @@ function splitFusedCommands(tex: string): string {
 /* ————— the pass ————— */
 
 export function repairTex(tex: string, display = false): string {
-  let out = restoreControlChars(tex)
+  // A symbol/formula field stored already wrapped in dollars ($F$) reaches
+  // KaTeX as a literal $ and errors; the wrapper is never part of the TeX.
+  // Restore before trimming: trim() would eat a leading control char
+  // (form feed from a damaged \frac) before it can be recognised.
+  let out = restoreControlChars(tex).replace(/^[ \t]+|[ \t]+$/g, '')
+  if (/^\$\$[\s\S]*\$\$$/.test(out)) out = out.slice(2, -2)
+  else if (/^\$[^$]*\$$/.test(out)) out = out.slice(1, -1)
+  out = mapUnicodeInTex(out)
+  out = rewriteSiUnits(out)
+  // Stray semicolon fused to the alignment tab: &k;_p is &k_p (the bank
+  // converter ate an entity boundary). Real short entities are excluded.
+  out = out.replace(/&(?!(?:le|ge|ne|lt|gt|mu|pi|nu|xi|pm|in|to);)([A-Za-z]{1,2});/g, '&$1')
+  // \hline only lives inside an array; stranded outside one it errors.
+  if (!/\\begin\{(?:array|[a-z]*matrix|cases)\}/.test(out)) {
+    out = out.replace(/\\hline(?![A-Za-z])/g, '')
+  }
   // \( and \) are text-mode delimiters; inside a maths span they are the
   // shredded remains of a nested span whose content is already here.
   out = out.replace(/\\\(|\\\)/g, '')
@@ -251,6 +341,23 @@ export function repairTex(tex: string, display = false): string {
   // with its argument lost to shredding) prints as red source today; an
   // empty span prints nothing, which is strictly less wrong.
   if (/^\s*\\(raise|lower|kern|mkern|mskip|hbox|sqrt|overrightarrow|overleftarrow)\s*$/.test(out)) return ''
+  // Determinant rows separated by \A_x instead of \\A_x (Mathematical
+  // Tools sheet): a single-capital command is never valid KaTeX.
+  if (/\\begin/.test(out)) {
+    out = out.replace(/(?<!\\)\\([A-Z])_/g, '\\\\$1_')
+  }
+  // One or two missing closing braces at the end (Amino Acids sheet:
+  // \frac{[Anion][H^+]}{[DI] ) — closing them typesets the formula as
+  // written instead of erroring the whole span.
+  {
+    let depth = 0
+    for (let i = 0; i < out.length; i++) {
+      if (out[i] === '\\') { i++; continue }
+      if (out[i] === '{') depth++
+      else if (out[i] === '}') depth--
+    }
+    if (depth > 0 && depth <= 2) out += '}'.repeat(depth)
+  }
   // The same fragment at a span's END (\pi \sqrt, its radicand in the next
   // span over) goes too — a healthy span never ends on a bare \sqrt.
   out = out.replace(/\\(sqrt|overrightarrow|overleftarrow)\s*$/, '')

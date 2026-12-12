@@ -122,6 +122,65 @@ def convert_diagram(src_bytes: bytes, src_ext: str):
     return webp, "webp"
 
 
+
+# JSON-escape damage in sheet strings (render audit 2026-12-12): a
+# single-backslash escape in the source JSON ate the command's first
+# letter — \frac arrived as form-feed + "rac", \beta as backspace +
+# "eta", \alpha as bell + "lpha", \binom as backspace + "inom".
+_CONTROL_REPAIRS = [
+    ("\x0crac{", "\\frac{"),
+    ("\x08eta", "\\beta"),
+    ("\x07lpha", "\\alpha"),
+    ("\x08inom", "\\binom"),
+    ("\x0bec{", "\\vec{"),
+    ("\t" + "ext{", "\\text{"),
+    ("\rho", "\\rho"),
+    ("\rightarrow", "\\rightarrow"),
+    ("\times", "\\times"),
+    ("\theta", "\\theta"),
+    ("\tfrac", "\\tfrac"),
+]
+
+
+def repair_sheet_text(value):
+    """Repair control-character damage and $-wrapped symbol/formula
+    fields in a sheet payload, recursively. Everything else is
+    published byte-identical; the renderer repairs the same shapes
+    again as a safety net for already-published pieces."""
+    if isinstance(value, str):
+        out = value
+        for damaged, fixed in _CONTROL_REPAIRS:
+            out = out.replace(damaged, fixed)
+        out = "".join(
+            ch for ch in out if ch in "\n\t" or ord(ch) >= 0x20
+        )
+        return out
+    if isinstance(value, list):
+        return [repair_sheet_text(v) for v in value]
+    if isinstance(value, dict):
+        out = {}
+        for key, item in value.items():
+            item = repair_sheet_text(item)
+            if key in ("symbol", "tex") and isinstance(item, str):
+                text = item.strip()
+                if len(text) >= 2 and text.startswith("$") and text.endswith("$"):
+                    text = text.strip("$").strip()
+                if key == "tex":
+                    # One missing closing brace (Amino Acids sheet) and
+                    # determinant rows separated by \A_x instead of \\A_x.
+                    deficit = text.count("{") - text.count("}")
+                    if 0 < deficit <= 2:
+                        text += "}" * deficit
+                    if "\\begin" in text:
+                        import re as _re
+
+                        text = _re.sub(r"(?<!\\)\\([A-Z])_", lambda m: "\\\\" + m.group(1) + "_", text)
+                item = text
+            out[key] = item
+        return out
+    return value
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     here = Path(__file__).resolve()
@@ -543,7 +602,7 @@ def main() -> None:
                 tp = concept_sheet.build(f["file"], name)
                 if tp and not tp.get("gap"):
                     topics[name] = tp
-        payload = {"file": f["file"], "chapter": chapter_payload, "topics": topics}
+        payload = repair_sheet_text({"file": f["file"], "chapter": chapter_payload, "topics": topics})
         data = gz_bytes(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode())
         h = sha256(data)[:8]
         p = write_piece(f"sheets/{slugify(subject)}/{slug}.{h}.json.gz", data)
@@ -575,7 +634,7 @@ def main() -> None:
                 tp = concept_sheet.build(row["file"], name)
                 if tp and not tp.get("gap"):
                     topics[name] = tp
-        payload = {"file": row["file"], "chapter": chapter_payload, "topics": topics}
+        payload = repair_sheet_text({"file": row["file"], "chapter": chapter_payload, "topics": topics})
         data = gz_bytes(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode())
         h = sha256(data)[:8]
         p = write_piece(f"sheets/{slugify(subject)}/{slug}.{h}.json.gz", data)

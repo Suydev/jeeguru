@@ -4428,7 +4428,7 @@
    },
    {
     "pattern": "Binomial exactly / at least / equality of two terms (31 PYQs)",
-    "move": "Identify $n,p$ and what counts as success (odd face, defective with replacement). $P(X=r)=P(X=s)$ with $p=q$ gives $n=r+s$ via $\binom nr=\binom ns$; overlapping conditions on $X$ and $Y=n-X$ collapse to a condition on $X$ alone ($|x-y|\\le2$).",
+    "move": "Identify $n,p$ and what counts as success (odd face, defective with replacement). $P(X=r)=P(X=s)$ with $p=q$ gives $n=r+s$ via $\\binom nr=\\binom ns$; overlapping conditions on $X$ and $Y=n-X$ collapse to a condition on $X$ alone ($|x-y|\\le2$).",
     "page": 53,
     "notesSlug": "probability"
    },
@@ -4440,7 +4440,7 @@
    },
    {
     "pattern": "Seen evidence, which cause? Machines, transport, letters, lost card (Bayes 19 PYQs)",
-    "move": "Prior $\times$ likelihood over total. Unknown composition: every composition is a case with the stated prior (equally likely unless told otherwise); likelihoods are combination ratios. Word problems count consecutive letter pairs.",
+    "move": "Prior $\\times$ likelihood over total. Unknown composition: every composition is a case with the stated prior (equally likely unless told otherwise); likelihoods are combination ratios. Word problems count consecutive letter pairs.",
     "page": 61,
     "notesSlug": "probability"
    },
@@ -12303,7 +12303,7 @@
    },
    {
     "pattern": "Inverse-trig dressed up: $\\tan^{-1}\\frac{3\\cos x-4\\sin x}{4\\cos x+3\\sin x}$, $\\cot^{-1}\\frac{\\sqrt{1+\\sin x}+\\sqrt{1-\\sin x}}{\\sqrt{1+\\sin x}-\\sqrt{1-\\sin x}}$, sums of $\\cos^{-1}$ (10 of 68)",
-    "move": "Divide top and bottom to reach $\tan(A\\pm B)$ form, or use half-angle $\\sqrt{1\\pm\\sin x}=|\\sin\frac x2\\pm\\cos\frac x2|$ with the given interval fixing signs. Collapse to (constant $\\pm$ simple angle) first; derivative is then trivial. Interval given = branch instruction.",
+    "move": "Divide top and bottom to reach $\\tan(A\\pm B)$ form, or use half-angle $\\sqrt{1\\pm\\sin x}=|\\sin\\frac x2\\pm\\cos\\frac x2|$ with the given interval fixing signs. Collapse to (constant $\\pm$ simple angle) first; derivative is then trivial. Interval given = branch instruction.",
     "page": 43,
     "notesSlug": "method-of-differentiation"
    },
@@ -12321,19 +12321,19 @@
    },
    {
     "pattern": "Composite/inverse: $(f\\circ g)'$, $f(f(f(x)))$, $g$ inverse of $x^3+x-5$ or $x^5+2e^{x/4}$, find $g'$ at a value (6 of 68)",
-    "move": "Chain layer by layer, evaluating inside-out at the point. For inverse: solve $f(\text{input})=\text{given value}$ by inspection, then $g'=1/f'(\text{input})$. If $f\\circ g=$ identity, differentiate: $f'(g(a))g'(a)=1$.",
+    "move": "Chain layer by layer, evaluating inside-out at the point. For inverse: solve $f(\\text{input})=\\text{given value}$ by inspection, then $g'=1/f'(\\text{input})$. If $f\\circ g=$ identity, differentiate: $f'(g(a))g'(a)=1$.",
     "page": 41,
     "notesSlug": "method-of-differentiation"
    },
    {
     "pattern": "Methods: functional equation then derivative — $f(x+y)=f(x)+f(y)-1$, $3f(x)+2f(1/x)=1/x-10$, $f(x/y)=f(x)/f(y)$ (part of 11 Methods PYQs)",
-    "move": "Differentiate the given identity w.r.t. $x$ (or set $y$ to a smart value first to get $f$ on a line), use $f'(0)$ or $f'(1)$ given, and build $f'$ everywhere from it. Partner substitution $x\to1/x$ plus differentiation gives two equations.",
+    "move": "Differentiate the given identity w.r.t. $x$ (or set $y$ to a smart value first to get $f$ on a line), use $f'(0)$ or $f'(1)$ given, and build $f'$ everywhere from it. Partner substitution $x\\to1/x$ plus differentiation gives two equations.",
     "page": 65,
     "notesSlug": "method-of-differentiation"
    },
    {
     "pattern": "Simplify-first monster: big fraction/root/trig that collapses, then $y'$ at a point (Methods, 11 of 68)",
-    "move": "Spend the first minute simplifying: factor $x^2-\\sqrt x$, use $\\cos^2,\\sin^2$ identities, $\\sqrt{\tan^{-1}(\\cdot)}$ at the point may be constant-derivative only via chain. If $f'(0)$ is asked and $f$ has a factor $\tan x$, product rule at $0$ kills most terms — evaluate factors at the point before expanding.",
+    "move": "Spend the first minute simplifying: factor $x^2-\\sqrt x$, use $\\cos^2,\\sin^2$ identities, $\\sqrt{\\tan^{-1}(\\cdot)}$ at the point may be constant-derivative only via chain. If $f'(0)$ is asked and $f$ has a factor $\\tan x$, product rule at $0$ kills most terms — evaluate factors at the point before expanding.",
     "page": 8,
     "notesSlug": "method-of-differentiation"
    },
@@ -12345,13 +12345,13 @@
    },
    {
     "pattern": "Derivative w.r.t. another function: $\\tan^{-1}\\frac{\\sin x-\\cos x}{\\sin x+\\cos x}$ w.r.t. $x/2$; $\\tan^{-1}\\frac{\\sqrt{1+x^2}-1}{x}$ w.r.t. another $\\tan^{-1}$ (2 of 68)",
-    "move": "Simplify each separately: first is $\tan^{-1}(\tan(x-\\pi/4))$ type $=x-\\pi/4$ on the interval; second pair are $\tfrac12\tan^{-1}x$ and $2\tan^{-1}x$ type. Then ratio of derivatives. Interval decides the branch constant, derivative ignores it.",
+    "move": "Simplify each separately: first is $\\tan^{-1}(\\tan(x-\\pi/4))$ type $=x-\\pi/4$ on the interval; second pair are $\\tfrac12\\tan^{-1}x$ and $2\\tan^{-1}x$ type. Then ratio of derivatives. Interval decides the branch constant, derivative ignores it.",
     "page": 33,
     "notesSlug": "method-of-differentiation"
    },
    {
     "pattern": "Determinant as $f(x)$, find $f'$ or $f''$ at a point (2024, 2025 Main)",
-    "move": "Simplify determinant by row/column operations first (repeated/proportional rows $\to$ simple $\\sin/\\cos$ form), then differentiate. If it will not collapse, differentiate one row at a time and put the point in each determinant.",
+    "move": "Simplify determinant by row/column operations first (repeated/proportional rows $\\to$ simple $\\sin/\\cos$ form), then differentiate. If it will not collapse, differentiate one row at a time and put the point in each determinant.",
     "page": 55,
     "notesSlug": "method-of-differentiation"
    },
@@ -13865,7 +13865,7 @@
    },
    {
     "pattern": "Quadratic in $\\sin x$ or $\\cos x$ after using $\\cos2x=1-2\\sin^2x$ / $2\\cos^2x-1$ (powers appear in 29 of 54 stems)",
-    "move": "Choose the double-angle form that leaves one function only, solve the quadratic, reject roots outside $[-1,1]$, then general solution per surviving root. Parameter versions ($\\cos2x+\u0007lpha\\sin x=2\u0007lpha-7$) end with $-1\\le\\sin x\\le1$ giving the $\u0007lpha$ range.",
+    "move": "Choose the double-angle form that leaves one function only, solve the quadratic, reject roots outside $[-1,1]$, then general solution per surviving root. Parameter versions ($\\cos2x+\\alpha\\sin x=2\\alpha-7$) end with $-1\\le\\sin x\\le1$ giving the $\\alpha$ range.",
     "page": 25,
     "notesSlug": "trigonometric-equations"
    },
@@ -13906,7 +13906,7 @@
    },
    {
     "pattern": "Two equations at once / common roots (system PYQs 2022, 2025; notes systems pp.32–34)",
-    "move": "Solve each, intersect families; or add/subtract into $\\cos(x-y),\\cos(x+y)$. Quadrant/sign agreement is the quick filter. For $\\cos(\u0007lpha-\beta)=1$ with $\\cos(\u0007lpha+\beta)=1/e$ type, count pairs $(\u0007lpha,\beta)$ in the box, not just angles.",
+    "move": "Solve each, intersect families; or add/subtract into $\\cos(x-y),\\cos(x+y)$. Quadrant/sign agreement is the quick filter. For $\\cos(\\alpha-\\beta)=1$ with $\\cos(\\alpha+\\beta)=1/e$ type, count pairs $(\\alpha,\\beta)$ in the box, not just angles.",
     "page": 32,
     "notesSlug": "trigonometric-equations"
    },

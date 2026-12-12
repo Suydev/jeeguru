@@ -130,7 +130,7 @@ function buildComponents(ctx: RenderCtx): Components {
                 span.display && 'my-3 block w-fit',
               )}
             >
-              maths unreadable in source
+              {span.readable || 'maths unreadable in source'}
             </span>
           )
         }

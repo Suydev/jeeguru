@@ -4,8 +4,7 @@ import { AnswerBody } from '@/lib/AnswerMarkdown'
 import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
 import type { Passage } from '@/lib/api'
 import {
-  decodeBankProseEntities,
-  decodeEntitiesInMath,
+  convertBankHtml,
   normaliseBankText,
   rewriteDollarSpans,
 } from '@/lib/bankTextNormalise'
@@ -29,14 +28,9 @@ function dedentHtmlLayout(text: string): string {
   return text.replace(/(^|\n)[ \t]+/g, '$1')
 }
 
-/** Plain sup/sub content goes inside a text group: decode entities, escape the TeX comment char. */
-function scriptText(value: string): string {
-  return '\\text{' + decodeBankProseEntities(value).replace(/%/g, '\\%') + '}'
-}
-
 /** Keep bank wording intact while converting its small safe HTML vocabulary. */
 function questionMarkdown(text: string): string {
-  return dedentHtmlLayout(rewriteDollarSpans(htmlToMarkdownText(text)))
+  return dedentHtmlLayout(rewriteDollarSpans(convertBankHtml(text, dataUrl)))
     // Stripped table markup leaves cell-separating space runs behind. A run
     // of 4+ spaces after a list marker (or at a line start) makes Markdown
     // read the maths placeholder as an indented code block, printing the raw
@@ -47,37 +41,6 @@ function questionMarkdown(text: string): string {
     // Numeric negative options are values, not Markdown list items.
     .replace(/(^|\n)(\s*)-\s+(?=\d)/g, '$1$2\\- ')
     .trim()
-}
-
-function htmlToMarkdownText(text: string): string {
-  return text
-    .replace(/<br\s*\/?\s*>/gi, '\n')
-    .replace(/<\/?(?:p|div)>/gi, '\n')
-    // The one nested shape found in exponents: sup holding a sub.
-    .replace(
-      /<sup>([^<$]*)<sub>([^<$]*)<\/sub>([^<$]*)<\/sup>/gi,
-      (_match, before: string, sub: string, after: string) =>
-        '\\(^{' + decodeEntitiesInMath(before) + '_{' +
-        decodeEntitiesInMath(sub) + '}' + decodeEntitiesInMath(after) + '}\\)',
-    )
-    // Parenthesis delimiters close next to digits and adjacent spans, where a
-    // dollar closer is refused by the pipeline's currency rule. Same TeX, same
-    // inline mode, so records that rendered before are unchanged.
-    .replace(/<sub>([^<$]*)<\/sub>/gi, (_match, value: string) =>
-      '\\(_{' + scriptText(value) + '}\\)',
-    )
-    .replace(/<sup>([^<$]*)<\/sup>/gi, (_match, value: string) =>
-      '\\(^{' + scriptText(value) + '}\\)',
-    )
-    // Canonical bank figures become Markdown images on the data site (the
-    // answer renderer draws them on a white plate, readable on dark theme).
-    // Any other <img> has no serving route; never emit a broken image.
-    .replace(
-      /<img\b[^>]*?src="(img\/[A-Za-z0-9_-]+\.webp)"[^>]*>/gi,
-      (_m, ref: string) => '\n\n![Question figure](' + dataUrl(ref) + ')\n\n',
-    )
-    .replace(/<img\b[^>]*>/gi, '')
-    .replace(/<[^>]+>/g, '')
 }
 
 /** The shared answer-pipeline renderer for stems, options and prompts. */

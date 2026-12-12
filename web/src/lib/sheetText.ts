@@ -27,7 +27,7 @@ interface Range { start: number; end: number; marked: boolean }
  *  it (the Surface Energy sheet carries one such span). */
 function mathsSpans(text: string): { start: number; end: number }[] {
   const spans: { start: number; end: number }[] = []
-  const re = /\$\$[\s\S]+?\$\$|\$[^$]+?\$/g
+  const re = /\$\$[\s\S]+?\$\$|\$[^$]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g
   let m: RegExpExecArray | null
   while ((m = re.exec(text))) spans.push({ start: m.index, end: m.index + m[0].length })
   return spans
@@ -91,12 +91,17 @@ export function sheetSegments(text: string, marks: string[] = []): SheetSegment[
   const out: SheetSegment[] = []
   for (const r of ranges) {
     const chunk = text.slice(r.start, r.end)
-    for (const part of chunk.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g)) {
+    for (const part of chunk.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/g)) {
       if (!part) continue
       if (part.startsWith('$$') && part.endsWith('$$') && part.length >= 4) {
         out.push({ text: part.slice(2, -2), marked: r.marked, math: true })
       } else if (part.startsWith('$') && part.endsWith('$') && part.length >= 3) {
         out.push({ text: part.slice(1, -1), marked: r.marked, math: true })
+      } else if (
+        (part.startsWith('\\(') && part.endsWith('\\)')) ||
+        (part.startsWith('\\[') && part.endsWith('\\]'))
+      ) {
+        out.push({ text: part.slice(2, -2), marked: r.marked, math: true })
       } else {
         out.push({ text: part, marked: r.marked, math: false })
       }

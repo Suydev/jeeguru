@@ -63,6 +63,9 @@ Suyash before changing either.
   tagged index database, Concept Sheets + NCERT HOTS rule.
 - `docs/knowledge/qis-live-teacher/SPEC.md` — QIS live teacher spec
   (design pages beside it).
+- `docs/knowledge/rendering.md` — maths/bank/sheet rendering:
+  never raw TeX, mhchem, readable chip + error log, where each
+  repair lives, CI render gates.
 - `docs/knowledge/retrieval.md` — notes retrieval/ranking.
 - `docs/knowledge/revision-continue.md` — revision is a whole-chapter
   course: chapter map first, Remaining topics named, liquid-glass

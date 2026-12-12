@@ -80,3 +80,36 @@ for (const [qid, fixture] of Object.entries(FIXTURES)) {
 }
 
 console.log('question_render_test: all pinned fixtures passed')
+
+// Render audit 2026-12-12 additions.
+{
+  const { convertBankHtml } = await import('../src/lib/bankTextNormalise.ts')
+  const { texHasOcrTokens, recoverDelimiters } = await import('../src/lib/answerPipeline.ts')
+  const { repairTex } = await import('../src/lib/texRepair.ts')
+  const md = convertBankHtml(
+    '<table><tr><th>List I</th><th>List II</th></tr>' +
+      '<tr><td>(A) $x_{1}$</td><td>(P) Nucleophilic</td></tr>' +
+      '<tr><td>(B) <img src="img/fig1.webp"></td><td>(Q) Electrophilic</td></tr></table>',
+    (ref: string) => 'https://data/' + ref,
+  )
+  assert.ok(md.includes('| List I | List II |'), 'table header row kept')
+  assert.ok(md.includes('| --- | --- |'), 'table separator kept')
+  assert.ok(md.includes('(P) Nucleophilic'), 'table cell kept')
+  assert.ok(md.includes('![Question figure](https://data/img/fig1.webp)'), 'figure cell kept')
+  const prep = prepareAnswer(md, [])
+  assert.equal(prep.maths.length, 1, 'maths inside a table cell lifts out')
+  assert.ok(convertBankHtml('<ul><li>one</li><li>two</li></ul>', (r: string) => r).includes('- one'))
+  assert.ok(convertBankHtml('<img src="img/opt1.webp">', (r: string) => 'https://data/' + r).includes('opt1.webp'))
+  assert.equal(texHasOcrTokens('\\propto n1/2'), false)
+  assert.equal(texHasOcrTokens('A+6\\ell n3=8'), false)
+  assert.equal(texHasOcrTokens('x = n0 + 1'), true)
+  assert.equal(recoverDelimiters('value $E=mc^{2}'), 'value $E=mc^{2}$')
+  assert.equal(recoverDelimiters('cost $5 and $10'), 'cost $5 and $10')
+  const broken = prepareAnswer('half is $\\frac{1}{2$ done', [])
+  assert.ok(!broken.markdown.includes('`'), 'broken TeX is not a code span')
+  assert.ok(repairTex('\\buildrel \\text{Zymase} \\over \\longrightarrow').includes('\\overset'))
+  assert.equal(repairTex('$F$'), 'F')
+  assert.equal(repairTex('\x0crac{nR}{V}'), '\\frac{nR}{V}')
+  assert.equal(repairTex('\x07lpha'), '\\alpha')
+  console.log('question_render_test: render-audit assertions passed')
+}

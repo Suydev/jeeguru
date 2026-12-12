@@ -145,3 +145,27 @@ assert.equal(
   '$[Cr(H_{2}O)_{6}]^{2+}$',
 )
 console.log('bank_normalise_test: bracket-formula assertions passed')
+
+// Render audit 2026-12-12: prose scripts outside any span (534 questions).
+// Audit examples: 1ky7c6up1 (Br_{2}), 1ktfupc62 ((0.246)^{2}),
+// skdEHWF8rwAbuzg3 (K_{p}), 1l1p0qwbs ([Co(EDTA)]^{1-}).
+assert.equal(normaliseBankText('order Br_{2} < I_{2}'), 'order $Br_{2}$ < $I_{2}$')
+assert.equal(normaliseBankText('value (0.246)^{2} mol'), 'value $(0.246)^{2}$ mol')
+assert.equal(normaliseBankText('constant K_{p} here'), 'constant $K_{p}$ here')
+assert.equal(normaliseBankText('angle 120^{o} done'), 'angle $120^{\\circ}$ done')
+assert.equal(normaliseBankText('isotope ^{1}H nucleus'), 'isotope $^{1}H$ nucleus')
+assert.equal(normaliseBankText('[Co(EDTA)]^{1-} ion'), '$[Co(EDTA)]^{1-}$ ion')
+assert.equal(normaliseBankText('H^{+} and (gof)^{-1}'), '$H^{+}$ and $(gof)^{-1}$')
+assert.equal(normaliseBankText('empty ?_{} script'), 'empty ? script')
+assert.equal(normaliseBankText('the set {1, 2} and file_name'), 'the set {1, 2} and file_name')
+assert.equal(normaliseBankText('[see the note]^{2}'), '[see the note]^{2}')
+assert.equal(normaliseBankText('a \\frac{1}{2} b'), 'a $\\frac{1}{2}$ b')
+assert.equal(normaliseBankTex('&k;_p=1'), '&k_p=1')
+assert.equal(
+  normaliseBankText('<picture>&lt;source media="(max-width: 320px)" srcset="https://x/y.webp"&gt;<img src="img/abc.webp"></picture> stem \\(\\)'),
+  '<img src="img/abc.webp"> stem ',
+)
+assert.equal(normaliseBankText('Cl<sup>$-$</sup> ion'), 'Cl<sup>-</sup> ion')
+assert.equal(normaliseBankText('value $E=mc^{2}'), 'value $E=mc^{2}$')
+assert.equal(normaliseBankText('cost $5 and $10 total'), 'cost $5 and $10 total')
+console.log('bank_normalise_test: render-audit assertions passed')

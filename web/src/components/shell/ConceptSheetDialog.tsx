@@ -888,7 +888,7 @@ export function NoteCard({
           Read from the chapter's own pages — every formula and move traces to a page. Tap a page
           chip to see it.
         </p>
-        {sheet.gap && <p className="mt-1.5 text-meta font-sans text-ink-2 italic">{sheet.gap}</p>}
+        {sheet.gap && <p className="mt-1.5 text-meta font-sans text-ink-2 italic"><RichText text={sheet.gap} /></p>}
       </footer>
       {nav && <NoteNav nav={nav} className="mt-4 border-t border-border pt-4" />}
     </article>
@@ -905,10 +905,10 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
           <span className="inline-flex items-center gap-1"><ReportIconButton surface="concept note" contextNote={`concept note ${sheet.chapter ?? ''}`} /><ListenButton text={() => conceptSheetPlainText(sheet)} /></span>
         </div>
         <p className="mt-2 text-ui">
-          <strong>Given:</strong> {sheet.given}
+          <strong>Given:</strong> <RichText text={sheet.given} />
         </p>
         <p className="mt-1 text-ui">
-          <strong>Find:</strong> {sheet.find}
+          <strong>Find:</strong> <RichText text={sheet.find} />
         </p>
         <p className="mt-2 text-meta text-ink-2 italic">
           This sheet was saved before the concept-note redo. Open the chapter again to replace it
@@ -974,7 +974,7 @@ function ChapterTopics({
         )}
       </div>
       {crumb && <p className="mt-3 text-meta font-sans text-ink-2">{crumb}</p>}
-      <h2 className="mt-1 text-2xl font-bold text-foreground">{sheet.chapter || sheet.title}</h2>
+      <h2 className="mt-1 text-2xl font-bold text-foreground"><RichText text={sheet.chapter || sheet.title || ''} /></h2>
       {sheet.title && sheet.title !== sheet.chapter && sheet.title !== sheet.topic && (
         <p className="mt-1 font-serif text-[17px] text-ink-2 italic">
           <RichText text={sheet.title} />
@@ -1021,7 +1021,7 @@ function ChapterTopics({
           Each topic's sheet is read from this chapter's own pages — every formula and move
           traces to a page.
         </p>
-        {sheet.gap && <p className="mt-1.5 text-meta font-sans text-ink-2 italic">{sheet.gap}</p>}
+        {sheet.gap && <p className="mt-1.5 text-meta font-sans text-ink-2 italic"><RichText text={sheet.gap} /></p>}
       </footer>
     </article>
   )
@@ -1633,7 +1633,7 @@ export function ConceptSheetDialog({
             {busy && <p className="text-ui text-ink-2">Opening…</p>}
             {sheet && !sheet.covered && (
               <p className="rounded-xl border border-border bg-panel p-4 text-ui text-ink-2">
-                {sheet.gap}
+                <RichText text={sheet.gap} />
               </p>
             )}
             {topicBusy && <p className="text-ui text-ink-2">Opening…</p>}

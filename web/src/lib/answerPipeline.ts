@@ -25,20 +25,34 @@
  * the chosen set arrives separately in the SSE `done` event.
  */
 
+import { texToReadableText } from './bankTextNormalise.ts'
+
 export interface MathSpan {
   tex: string
   display: boolean
   /** OCR placeholder tokens (n0, n2, n9) instead of real TeX: shown as
       an honest "unreadable" mark, never typeset. */
   unreadable?: boolean
+  /** Plain-words reading of a structurally broken span, shown in the
+      chip instead of raw TeX. */
+  readable?: string
 }
 
-/** A bare `n` + digit run, not part of a command, identifier or subscript,
-    is the indexer's lost-symbol placeholder, not maths. */
-const OCR_TOKEN = /(?<![A-Za-z\\_^{])n\d{1,2}(?![A-Za-z\d_^}])/
-
+/** A bare `n` + digit run standing where a symbol belongs (span start,
+ *  or right after an operator, and ending at an operator or the span
+ *  end) is the indexer's lost-symbol placeholder, not maths. Legit
+ *  variables after a command — `\propto n1/2`, `6\ell n3=8` — were
+ *  flagged unreadable by the looser rule (render audit 2026-12-12):
+ *  there the character before the token's spaces is a letter. */
 export function texHasOcrTokens(tex: string): boolean {
-  return OCR_TOKEN.test(tex)
+  for (const m of tex.matchAll(/(?<![A-Za-z\\_^{])n\d{1,2}(?![A-Za-z\d_^}])/g)) {
+    const before = tex.slice(0, m.index).replace(/\s+$/, '')
+    const after = tex.slice(m.index + m[0].length).replace(/^\s+/, '')
+    const beforeOk = before === '' || /[=(+\-*/,]$/.test(before)
+    const afterOk = after === '' || /^[)=+\-*/,]/.test(after)
+    if (beforeOk && afterOk) return true
+  }
+  return false
 }
 
 export interface Citation {
@@ -116,9 +130,15 @@ function findInlineDollarClose(t: string, from: number): number {
     }
     if (t[j] !== '$') continue
     const content = t.slice(from, j)
-    if (!content || /\s$/.test(content) || /\n\s*\n/.test(content)) return -1
-    if (/\d/.test(t[j + 1] || '')) continue
+    if (!content || /\n\s*\n/.test(content)) return -1
     if (content.includes('$')) return -1
+    const mathsLike = /[\\^_=]/.test(content)
+    // `$x $` (space before the closer) is a formula when the content is
+    // maths-like; refusing it stranded the opener as raw prose.
+    if (/\s$/.test(content) && !mathsLike) return -1
+    // `$x$5 units`: the anti-currency rule refuses a closer before a
+    // digit, but maths-like content is not currency.
+    if (/\d/.test(t[j + 1] || '') && !mathsLike) continue
     return j
   }
   return -1
@@ -139,7 +159,15 @@ export function extractMath(text: string): {
       .replace(/^\$\$|^\\\[|^\\\(|^\$/, '')
       .replace(/\$\$$|\\\]$|\\\)$|\$$/, '')
     if (!texLooksValid(inner)) {
-      out += '`' + inner.replace(/`/g, '') + '`' // muted code span, never red TeX
+      // Structurally broken TeX: a readable-words chip, never raw source
+      // in a code span (render audit 2026-12-12).
+      maths.push({
+        tex: inner,
+        display,
+        unreadable: true,
+        readable: texToReadableText(inner) || 'formula',
+      })
+      out += `[JEEMATH${maths.length - 1}](https://jeemath.invalid/${maths.length - 1})`
       i = end
       return
     }
@@ -251,6 +279,46 @@ export function stripPyqChoice(text: string, streaming = false): string {
  * TeX. Cut the text at the last unclosed opener; the span renders whole
  * once its closing delimiter arrives (DESIGN-DIRECTION §8.4).
  */
+/** Finished-text delimiter recovery, only where the safe reading is
+ *  clear: empty \\(\\) goes, and one unclosed opener whose tail to the
+ *  end is plainly maths gets its closer. Currency ($5 and $10) and
+ *  ambiguous tails are left exactly as written. */
+export function recoverDelimiters(text: string): string {
+  let t = text.replace(/\\\(\s*\\\)/g, '').replace(/\\\[\s*\\\]/g, '')
+  const mathsTail = (tail: string) => {
+    if (
+      !tail.trim() ||
+      tail.length > 400 ||
+      /\n\s*\n/.test(tail) ||
+      tail.includes('![') ||
+      tail.includes('<') ||
+      !/[\\^_=]/.test(tail) ||
+      /^\d/.test(tail.trim())
+    ) return false
+    // A tail carrying a prose sentence is a broken record, not one
+    // formula missing its closer: closing it would swallow paragraphs.
+    const proseWords = tail
+      .replace(/\\[A-Za-z]+/g, ' ')
+      .replace(/\\text\{[^}]*\}/g, ' ')
+      .match(/[A-Za-z]{3,}/g)
+    return (proseWords?.length ?? 0) <= 4
+  }
+  if (((t.match(/\$\$/g) || []).length % 2) === 1) {
+    const tail = t.slice(t.lastIndexOf('$$') + 2)
+    if (mathsTail(tail)) t += '$$'
+  } else if (((t.match(/(?<!\\)\$/g) || []).length % 2) === 1) {
+    const at = t.lastIndexOf('$')
+    const tail = t.slice(at + 1)
+    if (/^\s*[.,;:!?)\]]?\s*$/.test(tail)) t = t.slice(0, at) + tail
+    else if (mathsTail(tail)) t += '$'
+  }
+  const paren = t.lastIndexOf('\\(')
+  if (paren >= 0 && t.indexOf('\\)', paren) < 0 && mathsTail(t.slice(paren + 2))) t += '\\)'
+  const bracket = t.lastIndexOf('\\[')
+  if (bracket >= 0 && t.indexOf('\\]', bracket) < 0 && mathsTail(t.slice(bracket + 2))) t += '\\]'
+  return t
+}
+
 export function truncateUnclosedMath(text: string): string {
   // display openers first: an odd count of $$ means one is open
   const dd = text.split('$$').length - 1
@@ -264,6 +332,16 @@ export function truncateUnclosedMath(text: string): string {
   const paren = text.lastIndexOf('\\(')
   if (paren >= 0 && text.indexOf('\\)', paren) < 0) {
     return text.slice(0, paren)
+  }
+  // A half-streamed single-$ formula flashes raw TeX the same way: an
+  // odd $ count with a maths-like tail is cut until its closer arrives.
+  // Currency tails ($5 so far) carry no maths markers and stay.
+  if (((text.match(/(?<!\\)\$/g) || []).length % 2) === 1) {
+    const at = text.lastIndexOf('$')
+    const tail = text.slice(at + 1)
+    if (/[\\^_=]/.test(tail) && !/^\d/.test(tail.trim())) {
+      return text.slice(0, at)
+    }
   }
   return text
 }
@@ -323,6 +401,7 @@ export function prepareAnswer(
 ): PreparedAnswer {
   let t = stripPyqChoice(raw, opts.streaming)
   if (opts.streaming) t = truncateUnclosedMath(t)
+  else t = recoverDelimiters(t)
   const { text: cited, citations } = extractCitations(t, passages)
   const { text, maths } = extractMath(cited)
   return { markdown: text, maths, citations }

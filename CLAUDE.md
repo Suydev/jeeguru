@@ -120,7 +120,8 @@ Liquid Glass kit — theme hard, never default-theme).
 `cloudSync.ts` server + sync; `browserData.ts` GitHub data fetching;
 `chatStore.ts`/`useChatStore.ts`/`chatBrief.ts`/`pinnedChats.ts` chats;
 `answerPipeline.ts`/`AnswerMarkdown.tsx`/`math.tsx`/`texRepair.ts`
-rendering; `agentStages.ts`/`exchange.ts` streaming stages;
+rendering (never raw TeX: mhchem chemistry, readable chip + error
+log on parse failure; page `docs/knowledge/rendering.md`); `agentStages.ts`/`exchange.ts` streaming stages;
 `conceptSheetStore.ts`/`conceptCardStore.ts`/`conceptCardApi.ts` sheets;
 `deckStore.ts`/`deckTypes.ts`/`deckViews.ts` deck;
 `notebookStore.ts`/`notebookTypes.ts`/`notebookViews.ts`/

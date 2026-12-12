@@ -534,7 +534,10 @@ export async function browserDrillQuestion(
   ).map((o) => ({
     id: o.id,
     text: (o.html as string) || (o.text as string) || '',
-    textPlain: (o.text as string) || '',
+    // Picture-only options carry empty text and the figure in html;
+    // Browse/Panels show textPlain, so fill it from html or 951
+    // questions show blank option rows there (render audit 2026-12-12).
+    textPlain: (o.text as string) || (o.html as string) || '',
   }))
   // Exact port of pyq_bank.drill_payload + pyq_drill.get_question extras.
   return {

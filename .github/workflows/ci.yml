@@ -193,6 +193,12 @@ jobs:
       - name: Run lint
         run: npm run lint
 
+      - name: Run rendering tests
+        run: |
+          node tests/bank_normalise_test.ts
+          node tests/question_render_test.ts
+          node tests/sheet_render_test.ts
+
       # NOTE: web/tests/run_checks.py is a local gate harness, not a CI step.
       # It imports Playwright (never installed here), reads this dev VM's
       # ~/workspace/jeeguru-run/config.json and .venv, and requires a healthy

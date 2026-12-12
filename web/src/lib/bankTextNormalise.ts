@@ -27,7 +27,7 @@
  * (in QuestionText) table-cell space runs. Each is documented at its rule.
  */
 
-const ENTITY_IN_MATH = /&(lt|gt|le|ge|ne|minus|times|nbsp|quot|#39|apos|amp);/i
+const ENTITY_IN_MATH = /&(lt|gt|le|ge|ne|minus|times|nbsp|quot|#39|apos|amp|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|phi|omega|plusmn|infin|deg|middot|hellip|prime|Prime|divide|prop|ang|perp|parallel|sim|approx|equiv|isin|notin|sub|sup|cap|cup|int|sum|prod|radic|larr|rarr|uarr|darr|harr|reals);/i
 
 /** Read a balanced {...} group starting at `start` (which must be '{').
  * Returns the inner text and the index just past the closing brace. */
@@ -173,6 +173,29 @@ export function decodeEntitiesInMath(tex: string): string {
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&amp;/gi, '&')
+    .replace(/&alpha;/gi, '\\alpha ').replace(/&beta;/gi, '\\beta ')
+    .replace(/&gamma;/gi, '\\gamma ').replace(/&delta;/gi, '\\delta ')
+    .replace(/&epsilon;/gi, '\\epsilon ').replace(/&theta;/gi, '\\theta ')
+    .replace(/&lambda;/gi, '\\lambda ').replace(/&mu;/gi, '\\mu ')
+    .replace(/&nu;/gi, '\\nu ').replace(/&pi;/gi, '\\pi ')
+    .replace(/&rho;/gi, '\\rho ').replace(/&sigma;/gi, '\\sigma ')
+    .replace(/&phi;/gi, '\\phi ').replace(/&omega;/gi, '\\omega ')
+    .replace(/&plusmn;/gi, '\\pm ').replace(/&infin;/gi, '\\infty ')
+    .replace(/&deg;/gi, '^{\\circ}').replace(/&middot;/gi, '\\cdot ')
+    .replace(/&hellip;/gi, '\\dots ').replace(/&prime;/gi, "'")
+    .replace(/&Prime;/gi, "''").replace(/&divide;/gi, '\\div ')
+    .replace(/&prop;/gi, '\\propto ').replace(/&ang;/gi, '\\angle ')
+    .replace(/&perp;/gi, '\\perp ').replace(/&parallel;/gi, '\\parallel ')
+    .replace(/&sim;/gi, '\\sim ').replace(/&approx;/gi, '\\approx ')
+    .replace(/&equiv;/gi, '\\equiv ').replace(/&isin;/gi, '\\in ')
+    .replace(/&notin;/gi, '\\notin ').replace(/&sub;/gi, '\\subset ')
+    .replace(/&sup;/gi, '\\supset ').replace(/&cap;/gi, '\\cap ')
+    .replace(/&cup;/gi, '\\cup ').replace(/&int;/gi, '\\int ')
+    .replace(/&sum;/gi, '\\sum ').replace(/&prod;/gi, '\\prod ')
+    .replace(/&radic;/gi, '\\sqrt').replace(/&larr;/gi, '\\leftarrow ')
+    .replace(/&rarr;/gi, '\\rightarrow ').replace(/&uarr;/gi, '\\uparrow ')
+    .replace(/&darr;/gi, '\\downarrow ').replace(/&harr;/gi, '\\leftrightarrow ')
+    .replace(/&reals;/gi, '\\mathbb{R}')
 }
 
 function tightenDetachedScripts(tex: string): string {
@@ -378,6 +401,8 @@ export function normaliseBankTex(tex: string): string {
     out = next
   }
   if (ENTITY_IN_MATH.test(out)) out = decodeEntitiesInMath(out)
+  // &k;_p: alignment tab fused with the next variable (93 questions).
+  out = out.replace(/&(?!(?:le|ge|ne|lt|gt|mu|pi|nu|xi|pm|in|to);)([A-Za-z]{1,2});/g, '&$1')
   out = tightenDetachedScripts(out)
   return out
 }
@@ -531,19 +556,20 @@ function absorbTrailingScripts(text: string): string {
     }
     let content = text.slice(i + 1, close)
     let end = close
-    while (
-      content.trim() !== '' &&
-      (text[end + 1] === '_' || text[end + 1] === '^') &&
-      text[end + 2] === '{'
-    ) {
-      const grp = readGroup(text, end + 2)
+    while (content.trim() !== '') {
+      const gap = text[end + 1] === ' ' ? 1 : 0
+      if (
+        (text[end + 1 + gap] !== '_' && text[end + 1 + gap] !== '^') ||
+        text[end + 2 + gap] !== '{'
+      ) break
+      const grp = readGroup(text, end + 2 + gap)
       if (!grp) break
       // A script group holding a nested span is a different, pathological
       // shape; absorbing it would put $ signs inside the span and break
       // every later pairing, so it stays as stored.
       if (grp.inner.includes('$')) break
-      if (endsWithScript(content, text[end + 1])) break
-      content += text[end + 1] + '{' + grp.inner + '}'
+      if (endsWithScript(content, text[end + 1 + gap])) break
+      content += text[end + 1 + gap] + '{' + grp.inner + '}'
       end = grp.end - 1
     }
     out += '$' + content + '$'
@@ -696,7 +722,7 @@ function wrapBracketFormulae(text: string): string {
     if (((full.slice(0, offset).match(/\$/g) || []).length % 2) === 1) return whole
     const outsideSpans = inner.replace(/\$[^$]*\$/g, '')
     if (/[<>]/.test(outsideSpans) || /[a-z]{3,}/.test(outsideSpans)) return whole
-    if (!inner.includes('$') && !/[_^]/.test(inner) && !/^[A-Z][A-Za-z0-9]*$/.test(inner)) return whole
+    if (!inner.includes('$') && !/[_^]/.test(inner) && !/^[A-Z][A-Za-z0-9()]*$/.test(inner)) return whole
     return '$' + whole.replace(/\$/g, '') + '$'
   }
   let out = text.replace(
@@ -710,6 +736,171 @@ function wrapBracketFormulae(text: string): string {
       wrap(whole, inner, offset, full),
   )
   return out
+}
+
+
+/**
+ * Scripts the converter left in PROSE, outside any span (render audit
+ * 2026-12-12: 534 questions, 1,512 spots — `(0.246)^{2}`, `Br_{2}`,
+ * `K_{p}`, `120^{o}`, `^{1}H`). The bracket-formula wrap above covers
+ * bracketed groups; these plain shapes printed literally. Wrap a short
+ * token plus its braced/bare scripts into one span. Only prose segments
+ * are touched — existing $…$ / \(…\) spans and HTML tags pass through
+ * byte-identical, script bodies stay short with no spaces, and a token
+ * glued to a preceding letter/backslash (a command, a longer word) is
+ * never split. Empty scripts (`?_{}`) carry nothing and are dropped.
+ */
+function wrapProseScriptsInSegment(seg: string): string {
+  // An unmatched $ in this segment means an unclosed span runs through
+  // it; wrapping tokens inside would shred the delimiters further.
+  if (seg.includes('$') || seg.includes('\\(')) return seg
+  let out = seg
+    .replace(/&reals;/gi, '$\\mathbb{R}$')
+    .replace(/(?<=[A-Za-z,])\s*&([A-Z]);/g, ' and $1')
+    .replace(/&([A-Z]);/g, '$1')
+    .replace(/[_^]\{\s*\}/g, '')
+  // Isotope prefix: ^{1}H, ^{14}C — script before its element.
+  out = out.replace(
+    /(?<![A-Za-z0-9\\$_{^])\^\{(\d{1,3})\}([A-Z][a-z]?)(?![A-Za-z])/g,
+    '$^{$1}$2$',
+  )
+  // Orphan fraction/root commands in prose.
+  out = out.replace(
+    /\\(d?frac|tfrac)\{([^{}]{1,40})\}\{([^{}]{1,40})\}/g,
+    '$\\$1{$2}{$3}$',
+  )
+  out = out.replace(/\\sqrt\{([^{}]{1,40})\}/g, '$\\sqrt{$1}$')
+  const script = String.raw`(?:[_^]\{[A-Za-z0-9+\-.,/]{1,10}\}|[_^][A-Za-z0-9+\-])`
+  out = out.replace(
+    new RegExp(
+      String.raw`(\([A-Za-z0-9.,+\- ]{1,24}\)|\[[A-Za-z0-9.,+\- ]{1,24}\])((?:${script})+)`,
+      'g',
+    ),
+    (whole, base: string, scripts: string) =>
+      /\s/.test(base) && /[a-z]{3,}/.test(base) ? whole : '$' + base + scripts + '$',
+  )
+  // Coefficient glued to a single-letter base: 2K _{-1}.
+  out = out.replace(
+    /(?<=\d)([A-Z]) ?([_^]\{[A-Za-z0-9+\-]{1,6}\})/g,
+    (_w, base: string, script: string) => '$' + base + script + '$',
+  )
+  const re = new RegExp(
+    String.raw`(?<![A-Za-z0-9\\$_{^])(\([A-Za-z0-9.,+\- ]{1,24}\)|\[[A-Za-z0-9.,+\- ]{1,24}\]|[)\]]|\\[A-Za-z]+|[A-Za-z\u0391-\u03c9]{1,12}|\d+(?:\.\d+)?)( ?(?:${script})+)`,
+    'g',
+  )
+  out = out.replace(re, (whole, base: string, scripts: string, offset: number, full: string) => {
+    // A bare-script-only tail on a long prose word is likelier an
+    // identifier (file_name, option_a) than maths; braced scripts are
+    // never prose. Degree o becomes \circ so 120^{o} typesets as 120°.
+    if (!scripts.includes('{') && /^[A-Za-z]{5,}$/.test(base)) return whole
+    // file_name: a bare script glued to more letters is an identifier.
+    if (!scripts.includes('{') && /[A-Za-z]/.test(full[offset + whole.length] || '')) return whole
+    // [see the note]^{2} is prose in brackets, not a formula.
+    if (/^[\[(]/.test(base) && /\s/.test(base) && /[a-z]{3,}/.test(base)) return whole
+    if (/^(?:the|and|for|with|from|this|that|then|than)$/i.test(base)) return whole
+    const fixed = scripts.trim().replace(/\^\{o\}/g, '^{\\circ}').replace(/\^o(?![A-Za-z])/g, '^{\\circ}')
+    return '$' + base + fixed + '$'
+  })
+  return out
+}
+
+export function wrapProseScripts(text: string): string {
+  text = text.replace(
+    /(?<![A-Za-z0-9\\$])([A-Za-z])([_^])\{\$([^$]{1,40})\$\}/g,
+    '$$$1$2{$3}$$',
+  )
+  // Script body holding several spans: d_{$x^2$ - $y^2$}.
+  text = text.replace(
+    /(?<![A-Za-z0-9\\$])([A-Za-z])([_^])\{((?:\$[^$]*\$|[^{}]){1,80})\}/g,
+    (whole, base: string, kind: string, inner: string) =>
+      inner.includes('$') ? '$' + base + kind + '{' + inner.replace(/\$/g, '') + '}$' : whole,
+  )
+  // Isotope with the element in its own span: ^{9}$Be$.
+  text = text.replace(/\^\{(\d{1,3})\}\$([A-Za-z]{1,3})\$/g, '$^{$1}$2$')
+  const parts = text.split(/(\$\$[\s\S]*?\$\$|\$[^$]*?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|<[^>]+>)/g)
+  return parts
+    .map((part, i) => (i % 2 === 1 ? part : wrapProseScriptsInSegment(part)))
+    .join('')
+}
+
+/**
+ * Bank HTML → Markdown, keeping the grid: a <table> becomes a Markdown
+ * table (remark-gfm is loaded), list items keep their marker, and every
+ * figure shape the bank carries becomes an image — canonical img/…webp
+ * on the data host, other http(s) figures as themselves. Previously
+ * every tag was stripped, so match-the-list tables (707 questions)
+ * arrived as run-on text and non-canonical figures vanished silently.
+ * `resolveImg` maps a canonical ref to its serving URL (dataUrl).
+ */
+export function convertBankHtml(
+  text: string,
+  resolveImg: (ref: string) => string,
+): string {
+  const imgMarkdown = (tag: string): string => {
+    const m = tag.match(/src\s*=\s*(?:"([^"]+)"|'([^']+)')/i)
+    const src = (m?.[1] || m?.[2] || '').trim()
+    if (/^img\/[A-Za-z0-9_-]+\.(?:webp|png|jpe?g|gif)$/i.test(src)) {
+      return '\n\n![Question figure](' + resolveImg(src) + ')\n\n'
+    }
+    if (/^https?:\/\/[^\s"')]+$/i.test(src)) {
+      return '\n\n![Question figure](' + src + ')\n\n'
+    }
+    return ''
+  }
+  const scriptText = (value: string): string =>
+    '\\text{' + decodeBankProseEntities(value).replace(/%/g, '\\%') + '}'
+  const inline = (cell: string): string =>
+    cell
+      .replace(/<br\s*\/?\s*>/gi, ' ')
+      .replace(
+        /<sup>([^<$]*)<sub>([^<$]*)<\/sub>([^<$]*)<\/sup>/gi,
+        (_m, before: string, sub: string, after: string) =>
+          '\\(^{' + decodeEntitiesInMath(before) + '_{' +
+          decodeEntitiesInMath(sub) + '}' + decodeEntitiesInMath(after) + '}\\)',
+      )
+      .replace(/<sub>([^<$]*)<\/sub>/gi, (_m, v: string) => '\\(_{' + scriptText(v) + '}\\)')
+      .replace(/<sup>([^<$]*)<\/sup>/gi, (_m, v: string) => '\\(^{' + scriptText(v) + '}\\)')
+      .replace(/<img\b[^>]*>/gi, (tag) => imgMarkdown(tag).replace(/\n+/g, ' ').trim())
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+  const tableMarkdown = (table: string): string => {
+    const rows: string[][] = []
+    for (const rowMatch of table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const cells = [...rowMatch[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(
+        (c) => inline(c[1]).replace(/\|/g, '\\|'),
+      )
+      if (cells.length) rows.push(cells)
+    }
+    if (!rows.length) return inline(table)
+    const cols = Math.max(...rows.map((r) => r.length))
+    const line = (r: string[]) =>
+      '| ' + Array.from({ length: cols }, (_, i) => r[i] ?? '').join(' | ') + ' |'
+    const [head, ...body] = rows
+    return (
+      '\n\n' + line(head) + '\n| ' + Array(cols).fill('---').join(' | ') + ' |\n' +
+      body.map(line).join('\n') + '\n\n'
+    )
+  }
+  return text
+    .replace(/&lt;source\b[^&]*?&gt;/gi, '')
+    .replace(/&lt;\/?(?:pre|br|p|div|subh|imglass|r)\b[^&]{0,80}?&gt;/gi, ' ')
+    .replace(/<\/?picture\b[^>]*>/gi, '')
+    .replace(/<source\b[^>]*>/gi, '')
+    .replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (t) => tableMarkdown(t))
+    .replace(/<br\s*\/?\s*>/gi, '\n')
+    .replace(/<li\b[^>]*>/gi, '\n- ')
+    .replace(/<\/?(?:p|div|ul|ol)>/gi, '\n')
+    .replace(
+      /<sup>([^<$]*)<sub>([^<$]*)<\/sub>([^<$]*)<\/sup>/gi,
+      (_m, before: string, sub: string, after: string) =>
+        '\\(^{' + decodeEntitiesInMath(before) + '_{' +
+        decodeEntitiesInMath(sub) + '}' + decodeEntitiesInMath(after) + '}\\)',
+    )
+    .replace(/<sub>([^<$]*)<\/sub>/gi, (_m, v: string) => '\\(_{' + scriptText(v) + '}\\)')
+    .replace(/<sup>([^<$]*)<\/sup>/gi, (_m, v: string) => '\\(^{' + scriptText(v) + '}\\)')
+    .replace(/<img\b[^>]*>/gi, (tag) => imgMarkdown(tag))
+    .replace(/<[^>]+>/g, '')
 }
 
 /**
@@ -731,6 +922,16 @@ export function normaliseBankText(text: string): string {
     // left in, their CSS prints as prose and breaks maths extraction.
     .replace(/&lt;style[^&]*?&gt;[\s\S]*?&lt;\/style&gt;/gi, '')
     .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+    // Escaped <source> tag printed as a web-address line before figures
+    // (29 questions); the real <img> beside it is the figure.
+    .replace(/&lt;source\b[^&]*?&gt;/gi, '')
+    .replace(/<\/?picture\b[^>]*>/gi, '')
+    .replace(/<source\b[^>]*>/gi, '')
+    // Empty maths delimiters print literally (15 questions).
+    .replace(/\\\(\s*\\\)/g, '')
+    .replace(/\\\[\s*\\\]/g, '')
+    // Lone-sign charge in a sup tag: <sup>$-$</sup> must raise like <sup>-</sup>.
+    .replace(/<(sup|sub)>\$([-+])\$<\/\1>/gi, '<$1>$2</$1>')
     .replace(
       RAISE_IDIOM,
       (_m, a: string, b: string) => '{\\frac{' + a.trim() + '}{' + b.trim() + '}}',
@@ -738,7 +939,7 @@ export function normaliseBankText(text: string): string {
   // Adjacent-span seams must be merged before the shredded-delimiter rules
   // below run: they read a seam `$$` as a shredded opener and break the
   // complete span on its left.
-  base = wrapScriptGroupOver(mergeAdjacentInlineSpans(absorbTrailingScripts(wrapBracketFormulae(base))))
+  base = wrapScriptGroupOver(mergeAdjacentInlineSpans(absorbTrailingScripts(wrapProseScripts(wrapBracketFormulae(base)))))
     // Shredded delimiters around \over and single commands: the $...$ pairs
     // were split by the source converter; rejoin the one always-broken shapes.
     .replace(/\$\$(\\[A-Za-z]+)\$(?!\$)/g, '$$$1')
@@ -748,6 +949,31 @@ export function normaliseBankText(text: string): string {
     // merge it with the body text between the two halves.
     .replace(/\$(\\begin\{[A-Za-z*]+\})\$([^\$])/g, '$$$1$2')
     .replace(/\$(\\end\{[A-Za-z*]+\})\$/g, '\\$1$')
+  // Delimiter recovery, only where the safe reading is clear: an empty
+  // $$$$ seam, a lone $ stranded before punctuation, or one unclosed span
+  // whose tail is plainly maths to the end of the field. Ambiguous
+  // records stay as stored (the readable chip covers the fallout).
+  base = base.replace(/\$\$\$\$/g, '')
+  if (((base.match(/\$\$/g) || []).length % 2) === 1) {
+    const tail = base.slice(base.lastIndexOf('$$') + 2)
+    if (tail.trim() && !/\n\s*\n/.test(tail)) base += '$$'
+  }
+  if (((base.match(/\$/g) || []).length % 2) === 1) {
+    const at = base.lastIndexOf('$')
+    const tail = base.slice(at + 1)
+    if (/^\s*[.,;:!?)\]]?\s*$/.test(tail)) {
+      base = base.slice(0, at) + tail
+    } else if (
+      tail.length <= 300 &&
+      !/\n\s*\n/.test(tail) &&
+      !tail.includes('<') &&
+      /[\\^_=]/.test(tail) &&
+      !/^\d/.test(tail.trim()) &&
+      (tail.replace(/\\[A-Za-z]+/g, ' ').match(/[A-Za-z]{3,}/g)?.length ?? 0) <= 4
+    ) {
+      base += '$'
+    }
+  }
   // A trailing lone $ (odd delimiter count, $ last) can never close a span.
   const dollarCount = (base.match(/\$/g) || []).length
   if (dollarCount % 2 === 1 && /\$\s*$/.test(base)) {
@@ -907,7 +1133,9 @@ export function texToReadableText(tex: string): string {
           i = b.end
           continue
         }
-        out += cmd
+        // Incomplete fraction (\frac{1}): read what is there, not the
+        // command name — the chip must say "1", never "frac1".
+        if (a) { out += texToReadableText(a.inner); i = a.end }
         continue
       }
       if (cmd === 'sqrt') {
