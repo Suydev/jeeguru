@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 OWNER = "elixir.suyashprabhu@gmail.com"
+OWNER2 = "prabhusuyash6@gmail.com"
 
 
 class FakeCursor:
@@ -81,7 +82,8 @@ class FakeCon:
 def make_state():
     return {
         "sql": [], "audit": [],
-        "emails": {"owner": OWNER, "student1": "a@b.example.org"},
+        "emails": {"owner": OWNER, "owner2": OWNER2,
+                   "student1": "a@b.example.org"},
         "students": [
             {"id": f"s{i}", "name": f"Student {i}",
              "email": f"s{i}@real.org", "created_at": "2026-01-01",
@@ -143,6 +145,17 @@ class AdminPanelTests(unittest.TestCase):
                                    "denied_chat"])
         self.assertEqual(STATE["audit"][1][2], "s1")
         self.assertEqual(STATE["audit"][2][2], "c0")
+
+    def test_both_owner_emails_are_admin_non_admin_blocked(self):
+        for who in ("owner", "owner2"):
+            self.assertEqual(admin_panel.students(who)["ok"], True)
+        self.assertEqual(admin_panel.students("student1")["status"], 403)
+
+    def test_migration_0013_adds_second_owner_only(self):
+        sql = (ROOT / "migrations" / "0013_super_admin_second_owner.sql").read_text()
+        self.assertIn("elixir.suyashprabhu@gmail.com", sql)
+        self.assertIn("prabhusuyash6@gmail.com", sql)
+        self.assertNotIn("GRANT", sql)
 
     def test_deleted_chat_not_readable_by_id(self):
         STATE["chat"]["deleted_at"] = "2026-12-02"

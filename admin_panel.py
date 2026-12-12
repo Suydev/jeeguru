@@ -1,7 +1,8 @@
 """Super-admin panel data (read-only).
 
-Only Suyash's elixir account may read this. The email is hard-coded
-here AND in Supabase (migration 0011, jeeguru_is_super_admin()).
+Only Suyash's two owner accounts may read this. The emails are
+ hard-coded here AND in Supabase (migrations 0011+0013,
+jeeguru_is_super_admin()).
 The account email is read server-side from the accounts table by
 session account id — never trusted from the client. Non-admin gets
 403 and no data, even calling the API directly. Every open AND every
@@ -17,7 +18,10 @@ from typing import Any
 
 import cloud_store
 
-SUPER_ADMIN_EMAIL = "elixir.suyashprabhu@gmail.com"
+SUPER_ADMIN_EMAILS = frozenset({
+    "elixir.suyashprabhu@gmail.com",
+    "prabhusuyash6@gmail.com",
+})
 _TEST_RE = re.compile(r"test|dummy|throwaway|fixture|example", re.I)
 _PAGE_DEFAULT = 100
 _PAGE_MAX = 200
@@ -40,7 +44,7 @@ def is_super_admin(con, account_id: str) -> bool:
     row = con.execute(
         "SELECT email FROM accounts WHERE id = %s", [account_id]).fetchone()
     email = ((row or {}).get("email") or "").strip().lower()
-    return email == SUPER_ADMIN_EMAIL
+    return email in SUPER_ADMIN_EMAILS
 
 
 def _audit(con, admin_id: str, action: str, target: str = "") -> None:
@@ -62,7 +66,7 @@ def _genuine(row: dict) -> bool:
         return False
     blob = f"{row.get('name','')} {row.get('email','')}"
     return not _TEST_RE.search(blob) and \
-        (row.get("email") or "").lower() != SUPER_ADMIN_EMAIL
+        (row.get("email") or "").lower() not in SUPER_ADMIN_EMAILS
 
 
 def _clean(row) -> dict:
