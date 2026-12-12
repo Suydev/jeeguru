@@ -25,3 +25,11 @@ chapter, related PYQs connected per topic — never collapse to one
 chapter one sheet). Redesign only when Suyash explicitly says
 redesign. Theme and prior instructions stay the same; confirm with
 Suyash before changing either.
+
+Chemistry improve (Suyash, 2026-12-12 15:34 IST): improve means improve
+the SAME thing, not rebuild. All Chemistry PYQs analysed chapter by
+chapter against the current topic sheets; proven gaps only added in
+place in `jeeguru/concept_topics.json` (core/formulas/patterns/remember,
+marks highlights + page chips fingerprint kept, no-loss checked,
+related PYQs per topic untouched). Chemistry stays reference standard,
+from notes + PYQs; books are reference only when theory is lacking.
