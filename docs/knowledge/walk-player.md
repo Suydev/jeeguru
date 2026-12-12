@@ -24,6 +24,16 @@ return to the exact line. No notes/transcript artefact inside the walk.
   event, the panel never renders nothing for a live request, and
   stage updates broadcast to remounted panels. End state is always
   board or plain error + Try again, inside the budget.
+- Vanish + strip fix (2026-12-12, Suyash + cloud proof): the player
+  first reports fullscreen {on:false} before its lesson modal opens;
+  the mount treated that as close and threw the student back — walk
+  flashed and never came. Only explicit {request:false} (or on:false
+  after the modal was seen) closes now. Building/voice/error states
+  are a full-board skeleton (board tokens, gate card, caption dock),
+  never a thin strip above the composer. Generation: low reasoning
+  effort (structured rewrite of a given answer), total budget 240 s
+  inside Vercel 300, client cap 270 s, first-event 60 s — heavy
+  reasoning at max effort timed out to Teacher unavailable twice.
 - Player: `web/src/components/qis/` mounts the player;
   `web/src/components/solution/` holds walk UI, gates, detours;
   `web/src/lib/walkApi.ts`, `walkVoice.ts`, `walkRecord.ts` wire API,

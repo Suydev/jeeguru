@@ -21,12 +21,44 @@ function Shell({ children, onBackToAnswer }: {
   children: ReactNode
   onBackToAnswer?: () => void
 }) {
-  return <section className="rounded-xl border border-border bg-panel p-4 sm:p-5" data-walk-shell>
-    {onBackToAnswer && <Button variant="ghost" size="sm" className="mb-3 -ml-2 text-ink-2"
-      onClick={onBackToAnswer}>
-      <ArrowLeft data-icon="inline-start" /> Answer
-    </Button>}
-    {children}
+  // Full board from the first frame (2026-12-12: the building state
+  // was a small strip above the composer — a little box at the side
+  // that vanished; the student never saw a board coming). Building,
+  // voice-wait and error all wear the board's own size and tokens
+  // (--wb-board #15181f), so the real board replaces the skeleton
+  // in place with no jump. Skeleton lines are board-shaped: title,
+  // handwriting rows, a gate card, caption dock.
+  return <section
+    className="fixed inset-0 z-50 flex flex-col bg-[#15181f] text-[#eef0f6]"
+    data-walk-shell
+    data-walk-board-skeleton
+  >
+    <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
+      {onBackToAnswer && <Button variant="ghost" size="sm" className="-ml-2 min-h-11 text-[#eef0f6]"
+        onClick={onBackToAnswer}>
+        <ArrowLeft data-icon="inline-start" /> Answer
+      </Button>}
+      <p className="text-meta font-medium tracking-[0.12em] uppercase opacity-70">Guided walk</p>
+    </div>
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-8" aria-hidden="true">
+      <div className="h-7 w-2/3 animate-pulse rounded-lg bg-white/10 motion-reduce:animate-none" />
+      <div className="mt-8 space-y-4">
+        <div className="h-5 w-11/12 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+        <div className="h-5 w-4/5 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+        <div className="h-5 w-3/5 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+        <div className="h-5 w-2/3 animate-pulse rounded bg-white/[0.07] motion-reduce:animate-none" />
+      </div>
+      <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+        <div className="h-4 w-28 animate-pulse rounded bg-[#ffc24d]/30 motion-reduce:animate-none" />
+        <div className="mt-4 flex flex-wrap gap-3">
+          <div className="h-11 w-32 animate-pulse rounded-full bg-white/10 motion-reduce:animate-none" />
+          <div className="h-11 w-32 animate-pulse rounded-full bg-white/10 motion-reduce:animate-none" />
+        </div>
+      </div>
+    </div>
+    <div className="border-t border-white/10 px-5 py-5">
+      <div className="mx-auto w-full max-w-3xl">{children}</div>
+    </div>
   </section>
 }
 
@@ -124,7 +156,7 @@ function PlayerWithVoice({
     return <Shell onBackToAnswer={onBackToAnswer}>
       <div className="flex items-center gap-2.5" role="status" data-walk-voice>
         <ThinkingOrb state="working" size={32} color="var(--highlight)" />
-        <p className="text-ui text-ink-2">Getting your first step ready…</p>
+        <p className="text-ui opacity-80">Getting your first step ready…</p>
       </div>
     </Shell>
   }
@@ -184,7 +216,7 @@ export function InteractiveSolutionPanel({
   if (status === 'building') return <Shell onBackToAnswer={onBackToAnswer}>
     <div className="flex items-center gap-2.5" role="status" data-walk-building>
       <ThinkingOrb state="working" size={32} color="var(--highlight)" />
-      <p className="text-ui text-ink-2">{stageMessage ?? 'Building the walk from the pages this answer cited…'}</p>
+      <p className="text-ui opacity-80">{stageMessage ?? 'Building the walk from the pages this answer cited…'}</p>
     </div>
     {/* The wait shows ONLY the friendly stage sentence above. The cited
         pages ride in the request for the server's use; their raw file
@@ -195,7 +227,7 @@ export function InteractiveSolutionPanel({
 
   if (status === 'unsupported') return <Shell onBackToAnswer={onBackToAnswer}>
     <p className="font-serif text-body">{error}</p>
-    <p className="mt-1 text-ui text-ink-2">
+    <p className="mt-1 text-ui opacity-80">
       The written answer is unaffected. Step-by-step walks need the server to generate them.
     </p>
   </Shell>
@@ -213,7 +245,7 @@ export function InteractiveSolutionPanel({
   if (status !== 'ready' || !walk) return <Shell onBackToAnswer={onBackToAnswer}>
     <div className="flex items-center gap-2.5" role="status" data-walk-building>
       <ThinkingOrb state="working" size={32} color="var(--highlight)" />
-      <p className="text-ui text-ink-2">Planning the solution…</p>
+      <p className="text-ui opacity-80">Planning the solution…</p>
     </div>
   </Shell>
 

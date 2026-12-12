@@ -1108,7 +1108,12 @@ def _walk_llm_cfg(cfg, deadline=None):
     out['llm_retries']=_n('llm_walk_retries',0)
     out['llm_no_complete_fallback']=True
     out['llm_read_timeout']=_n('llm_walk_read_timeout',85)
-    out['llm_first_event_timeout']=_n('llm_walk_first_event_timeout',45)
+    out['llm_first_event_timeout']=_n('llm_walk_first_event_timeout',60)
+    # Walk is structured rewriting of an answer already given: low
+    # reasoning effort, or the heavy-reasoner lane spends the whole
+    # budget thinking and the student gets Teacher unavailable
+    # (cloud proof 2026-12-12, twice at 60 s+).
+    out.setdefault('llm_effort','low')
     if deadline is not None:
         # Hard total cap (2026-12-12 silent-vanish fix): read/first-event
         # are idle timeouts, so a slow-drip stream could pass the
@@ -1124,7 +1129,7 @@ def _walk_llm_cfg(cfg, deadline=None):
 # P4: total budget across attempts. Vercel maxDuration is 300 s; one attempt can take
 # connect 30 s + first-event 20 s + streaming with 85 s idle reads, so the retry may
 # only START within the first 150 s, leaving room for one attempt before the cut.
-WALK_TOTAL_BUDGET=150
+WALK_TOTAL_BUDGET=240
 _clock=time.monotonic
 
 def _walk_total_budget(cfg):

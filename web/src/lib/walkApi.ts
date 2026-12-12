@@ -393,10 +393,10 @@ async function fetchWalkOnce(
   reportDrop: (message: string) => void,
 ): Promise<InteractiveSolutionWalkData> {
   const signal = opts.signal
-  // The server budgets a walk generation at ~150 s; cap the wait at
-  // 180 s so a stalled lane becomes this error state, not an endless
+  // The server budgets a walk generation at ~240 s; cap the wait at
+  // 270 s so a stalled lane becomes this error state, not an endless
   // "Building…" that a phone tab eventually throws away silently.
-  const timeout = timeoutSignal(180_000, signal)
+  const timeout = timeoutSignal(270_000, signal)
   // Real-reason log (Settings → Error log): record what actually
   // failed BEFORE it collapses into the friendly line below — the log
   // can tell a timeout from a dropped connection even though the
@@ -429,7 +429,7 @@ async function fetchWalkOnce(
     // too; the hook ignores results after unmount either way.)
     if (signal?.aborted) throw new WalkFailedError(TEACHER_UNAVAILABLE)
     reportDrop(timeout.timedOut()
-      ? 'The walk request timed out after 180 seconds.'
+      ? 'The walk request timed out after 270 seconds.'
       : `Network error while asking for the walk (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
     throw new WalkDroppedError()
   }
@@ -523,7 +523,7 @@ async function fetchWalkOnce(
     timeout.done()
     if (signal?.aborted) throw new WalkFailedError(TEACHER_UNAVAILABLE)
     reportDrop(timeout.timedOut()
-      ? 'The walk request timed out after 180 seconds.'
+      ? 'The walk request timed out after 270 seconds.'
       : `The walk stream dropped (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
     throw new WalkDroppedError()
   }

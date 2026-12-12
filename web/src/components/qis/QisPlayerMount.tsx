@@ -229,6 +229,7 @@ export function QisPlayerMount({
     })
 
     let signalled = false
+    let modalSeen = false
     const watchdog = window.setTimeout(() => {
       if (!signalled) setError('The walk did not start this time. Your written answer is still there.')
     }, 20_000)
@@ -246,6 +247,17 @@ export function QisPlayerMount({
         setHeight(Math.max(180, Math.min(Number(message.height), window.innerHeight - 24)))
       }
       if (message.type === 'fullscreen') {
+        // Two different signals share this type. {request} is the
+        // student tapping the player's full-screen/close button.
+        // {on} is the player reporting whether its lesson modal is
+        // open yet — and its FIRST report is on:false, sent before
+        // the modal opens. Treating that as "close" threw the
+        // student back to the answer the moment the walk opened
+        // (2026-12-12: skeleton flashed, walk vanished, never came).
+        // Only an explicit request:false closes; on:false before
+        // the modal opens is ignored, the board stays full-screen.
+        if (message.on === true) modalSeen = true
+        if (message.request === undefined && message.on === false && boardHero && !modalSeen) return
         const next = message.request ?? message.on ?? false
         fullRef.current = next
         setFullscreen(next)
@@ -328,9 +340,9 @@ export function QisPlayerMount({
   }, [bundle, question, walk.walkId, recorder, attempt, boardHero])
 
   if (liveOpen) return <LiveTeacherPanel walk={walk} onClose={() => setLiveOpen(false)} />
-  if (error) return <section className="rounded-xl border border-border bg-panel p-4" role="alert" data-qis-error>
+  if (error) return <section className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#15181f] p-6 text-center text-[#eef0f6]" role="alert" data-qis-error>
     <p className="font-serif text-body">The guided walk could not open.</p>
-    <p className="mt-1 text-ui text-ink-2">{error}</p>
+    <p className="mt-1 text-ui opacity-80">{error}</p>
     <div className="mt-3 flex items-center gap-4">
       <button type="button" className="text-ui font-medium text-highlight underline underline-offset-4"
         onClick={() => { setError(null); setStarted(false); setAttempt((n) => n + 1) }}>
@@ -380,9 +392,17 @@ export function QisPlayerMount({
         </p>
       )}
       {!started && (
-        <p className="absolute inset-x-0 top-6 text-center text-ui text-ink-2" role="status" data-qis-opening>
-          Opening the walk…
-        </p>
+        <div className="absolute inset-0 z-[7] flex flex-col bg-[#15181f] px-5 py-8 text-[#eef0f6]" role="status" data-qis-opening>
+          <div className="mx-auto w-full max-w-3xl" aria-hidden="true">
+            <div className="h-7 w-2/3 animate-pulse rounded-lg bg-white/10 motion-reduce:animate-none" />
+            <div className="mt-8 space-y-4">
+              <div className="h-5 w-11/12 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+              <div className="h-5 w-4/5 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+              <div className="h-5 w-3/5 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+            </div>
+          </div>
+          <p className="mt-auto text-center text-ui opacity-80">Opening the walk…</p>
+        </div>
       )}
     </div>
   </section>
