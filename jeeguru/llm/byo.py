@@ -152,6 +152,7 @@ def manager(cfg: dict, base_cfg: dict | None = None):
         "llm_no_complete_fallback": bool(
             base_cfg.get("llm_no_complete_fallback")),
         "llm_effort": base_cfg.get("llm_effort"),
+        "llm_total_timeout": base_cfg.get("llm_total_timeout"),
         "byo_paths": True,
     })
     return LLMManager([provider])

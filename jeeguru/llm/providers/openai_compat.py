@@ -311,11 +311,18 @@ class OpenAICompatibleProvider(LLMProvider):
                 raise last_err
 
             first_event_time = None
+            _total_deadline = None
+            _tt = self.cfg.get('llm_total_timeout') or self.cfg.get('total_timeout')
+            if _tt:
+                try: _total_deadline = time.monotonic() + float(_tt)
+                except (TypeError, ValueError): _total_deadline = None
             yielded_any = False
             clean_done = False
             try:
                 with resp:
                     for raw in resp:
+                        if _total_deadline is not None and time.monotonic() >= _total_deadline:
+                            raise LLMProviderError('total stream timeout: generation exceeded its time budget')
                         line = raw.decode("utf-8", "replace").strip()
                         if not line:
                             continue

@@ -3124,9 +3124,15 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError as e:
             _metrics_inc("requests_errors")
             send("error", {"message": str(e)})
-        except RuntimeError as e:
+        except Exception as e:
+            # Never let the stream die silent (2026-12-12: 3 min of
+            # Planning, then the panel vanished with no error). Any
+            # failure shape becomes an error event the client renders
+            # as plain words + Try again.
             _metrics_inc("requests_errors")
-            out = {"message": str(e)}
+            out = {"message": str(e) if isinstance(e, RuntimeError)
+                   else "The walk could not be generated this time.",
+                   "detail": f"{type(e).__name__}: {e}"}
             # The real provider error, when generation preserved it:
             # the client records it in the device error log; the
             # student-facing line above stays as it is.

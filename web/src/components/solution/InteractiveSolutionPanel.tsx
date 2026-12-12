@@ -207,7 +207,15 @@ export function InteractiveSolutionPanel({
     </Button>
   </Shell>
 
-  if (status !== 'ready' || !walk) return null
+  // Never vanish (2026-12-12: 3 min of Planning, then nothing — no
+  // board, no gate, no error). An idle state with a live request is
+  // still building from the student's seat; say so.
+  if (status !== 'ready' || !walk) return <Shell onBackToAnswer={onBackToAnswer}>
+    <div className="flex items-center gap-2.5" role="status" data-walk-building>
+      <ThinkingOrb state="working" size={32} color="var(--highlight)" />
+      <p className="text-ui text-ink-2">Planning the solution…</p>
+    </div>
+  </Shell>
 
   // The extracted QIS player renders the walk (web/src/vendor/qis). The previous
   // jeeguru player (InteractiveSolutionWalk) stays in the tree, unused here.

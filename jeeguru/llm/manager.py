@@ -113,6 +113,9 @@ class LLMManager:
                     ),
                     # Effort rides along too (same dropped-key trap).
                     "llm_effort": cfg.get("llm_effort"),
+                    # Total stream deadline (walk silent-vanish fix):
+                    # same dropped-key trap as retries above.
+                    "llm_total_timeout": cfg.get("llm_total_timeout"),
                 }))
 
         if not providers:

@@ -1094,7 +1094,7 @@ def _walk_tokens(cfg):
 def _retry_walk_tokens(cfg):
     return walk_retry_tokens(cfg)
 
-def _walk_llm_cfg(cfg):
+def _walk_llm_cfg(cfg, deadline=None):
     """Bounded provider budget for the walk path only (B); the answer path never sees these keys.
     One streaming attempt per call, no non-streaming fallback, ~10 s connect + 85 s read.
     First-event budget is 45 s, not the chat path's 15: the walk prompt is
@@ -1109,6 +1109,16 @@ def _walk_llm_cfg(cfg):
     out['llm_no_complete_fallback']=True
     out['llm_read_timeout']=_n('llm_walk_read_timeout',85)
     out['llm_first_event_timeout']=_n('llm_walk_first_event_timeout',45)
+    if deadline is not None:
+        # Hard total cap (2026-12-12 silent-vanish fix): read/first-event
+        # are idle timeouts, so a slow-drip stream could pass the
+        # client's 180 s abort and Vercel's 300 s kill with no walk and
+        # no error. Every call now carries the time left in the total
+        # budget as a TOTAL stream deadline the provider enforces.
+        remaining=max(10,int(deadline-_clock()))
+        out['llm_total_timeout']=remaining
+        out['llm_read_timeout']=min(out['llm_read_timeout'],remaining)
+        out['llm_first_event_timeout']=min(out['llm_first_event_timeout'],remaining)
     return out
 
 # P4: total budget across attempts. Vercel maxDuration is 300 s; one attempt can take
@@ -1140,7 +1150,7 @@ def _finish_walk(parsed,question,passages,diagrams,walk_id,attempt):
         walk['truncatedMessage']='The walk stopped before the last step was written.'
     return walk
 
-def _walk_complete(llm,messages,cfg,max_tokens):
+def _walk_complete(llm,messages,cfg,max_tokens,deadline=None):
     """One walk generation call, resolved exactly like the ask path: a
     browser-supplied (BYO) config in cfg['_byo'] wins outright — a manager
     holding only the student's provider, given the walk's own timeout
@@ -1148,7 +1158,7 @@ def _walk_complete(llm,messages,cfg,max_tokens):
     the walk always took the server lane, so a student whose own model had
     just answered the question still got a flat refusal whenever the server
     lane was down or out of quota."""
-    wcfg=_walk_llm_cfg(cfg)
+    wcfg=_walk_llm_cfg(cfg,deadline)
     if cfg.get('_byo'):
         from .llm import byo
         mgr=byo.manager(cfg['_byo'],wcfg)
@@ -1442,12 +1452,12 @@ def _shared_put(key,walk):
     except Exception:
         pass
 
-def _walk_attempt(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,student_context,plan,max_tokens,complaint=None):
+def _walk_attempt(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,student_context,plan,max_tokens,complaint=None,deadline=None):
     passage_limit,passage_chars,answer_chars=plan
     messages=build_walk_messages(question,answer,passages,diagrams,cfg,attempt,student_context,
                                  passage_limit=passage_limit,passage_chars=passage_chars,answer_chars=answer_chars,
                                  complaint=complaint)
-    raw=_walk_complete(llm,messages,cfg,max_tokens)
+    raw=_walk_complete(llm,messages,cfg,max_tokens,deadline)
     parsed=_loads(raw)
     if parsed is None: raise _Unreadable('unreadable walk output')
     return _finish_walk(parsed,question,passages,diagrams,walk_id,attempt)
@@ -1461,12 +1471,12 @@ def _generate_chunked(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,
     is already spent (the P4 rule binds inside the strategy too)."""
     part1=None; steps1=[]; last=None
     for plan_no,plan in enumerate(WALK_PLANS):
-        if plan_no and deadline is not None and _clock()>=deadline: break
+        if deadline is not None and deadline-_clock()<15: break
         try:
             messages=build_walk_messages(question,answer,passages,diagrams,cfg,attempt,student_context,
                                          passage_limit=plan[0],passage_chars=plan[1],answer_chars=plan[2],
                                          system_prompt=WALK_CHUNK1_PROMPT,complaint=complaint)
-            parsed=_loads(_walk_complete(llm,messages,cfg,walk_chunk1_tokens(cfg,messages)))
+            parsed=_loads(_walk_complete(llm,messages,cfg,walk_chunk1_tokens(cfg,messages),deadline))
             if parsed is None: raise _Unreadable('unreadable walk output')
             steps1,_=_clean_steps(parsed.get('steps'),diagrams)
             if not steps1: raise _TooFewSteps('part 1 produced no steps')
@@ -1478,20 +1488,20 @@ def _generate_chunked(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,
     plan_titles=_sl(part1.get('plan'),10)
     part2=None; last=None
     for plan_no,plan in enumerate(WALK_PLANS):
-        if plan_no and deadline is not None and _clock()>=deadline: break
+        if deadline is not None and deadline-_clock()<15: break
         try:
             if on_stage: on_stage('writing-rest','Writing the rest of the lesson…')
             messages=build_chunk2_messages(question,answer,passages,diagrams,cfg,steps1,plan_titles,
                                            passage_limit=plan[0],passage_chars=plan[1],answer_chars=plan[2],
                                            complaint=complaint)
-            parsed=_loads(_walk_complete(llm,messages,cfg,walk_chunk2_tokens(cfg,messages)))
+            parsed=_loads(_walk_complete(llm,messages,cfg,walk_chunk2_tokens(cfg,messages),deadline))
             if parsed is None: raise _Unreadable('unreadable walk output')
             steps2,_=_clean_steps(parsed.get('steps'),diagrams)
             if not steps2: raise _TooFewSteps('part 2 produced no steps')
             part2=parsed; break
         except Exception as e:
             last=e
-    if part2 is None: raise last
+    if part2 is None: raise last or RuntimeError('walk budget spent before part 2')
     merged=dict(part2)
     merged['opening']=part1.get('opening')
     merged['reading']=part1.get('reading')
@@ -1626,6 +1636,7 @@ def _generate_walk_leader(question,answer,passages,diagrams,kind,cfg,attempt,
         if errors and _clock()>=deadline: break
         tries=0
         while tries<2:
+            if errors and _clock()>=deadline: break
             tries+=1
             try:
                 if name=='chunked':
@@ -1633,7 +1644,7 @@ def _generate_walk_leader(question,answer,passages,diagrams,kind,cfg,attempt,
                                            prompt_attempt,student_context,complaint,on_stage,deadline)
                 else:
                     walk=_walk_attempt(llm,question,answer,passages,diagrams,cfg,shared_key[:16],
-                                       prompt_attempt,student_context,plan,max_tokens,complaint)
+                                       prompt_attempt,student_context,plan,max_tokens,complaint,deadline)
             except Exception as e:
                 errors.append(e); break
             violations=_violations(walk,answer)

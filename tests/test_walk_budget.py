@@ -119,6 +119,27 @@ class _H(BaseHTTPRequestHandler):
             pass
 
 
+class DeadlineCfgTests(unittest.TestCase):
+    def test_deadline_becomes_total_timeout(self):
+        cfg = walk._walk_llm_cfg({}, deadline=walk._clock() + 40)
+        self.assertLessEqual(cfg['llm_total_timeout'], 40)
+        self.assertLessEqual(cfg['llm_read_timeout'], 40)
+        self.assertLessEqual(cfg['llm_first_event_timeout'], 40)
+
+    def test_spent_budget_fails_plain_not_silent(self):
+        orig_c, orig_k = llm.configured, llm.complete
+        llm.configured = lambda cfg=None: True
+        llm.complete = lambda messages, cfg=None, max_tokens=None: (_ for _ in ()).throw(RuntimeError('slow'))
+        try:
+            with self.assertRaises(RuntimeError) as cm:
+                walk.generate_walk('budget q spent', 'ans', PASSAGES, [],
+                                   cfg={'llm_walk_total_budget': 0.01})
+            self.assertEqual(str(cm.exception),
+                             'The walk could not be generated this time.')
+        finally:
+            llm.configured, llm.complete = orig_c, orig_k
+
+
 class ProviderBudgetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -154,6 +175,16 @@ class ProviderBudgetTests(unittest.TestCase):
             'FALLBACK')
         self.assertLess(time.time() - t0, 2.5)
         self.assertEqual(_H.posts, 2)
+
+    def test_total_timeout_caps_slow_drip_stream(self):
+        # Silent-vanish regression (2026-12-12): idle timeouts alone let
+        # a slow-drip stream pass the client abort + platform kill with
+        # no walk and no error. The total deadline must cut it.
+        t0 = time.time()
+        with self.assertRaises(Exception) as cm:
+            self._run('steady', llm_total_timeout=1, llm_no_complete_fallback=True)
+        self.assertIn('total stream timeout', str(cm.exception))
+        self.assertLess(time.time() - t0, 2.0)
 
     def test_walk_flag_skips_fallback(self):
         with self.assertRaises(Exception):

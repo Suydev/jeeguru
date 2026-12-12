@@ -14,6 +14,16 @@ return to the exact line. No notes/transcript artefact inside the walk.
   writes; client auto-reconnects on drops; cancel + re-press joins the
   running build or serves cache — never restarts, never "unavailable"
   while the server works. Plain-words errors + Try again.
+  Silent-vanish fix (2026-12-12, live: 3 min of Planning, then no
+  board/gate/error): idle read timeouts let a slow-drip model stream
+  pass the client 180 s abort and the platform kill. Every walk call
+  now carries the total budget left as a TOTAL stream deadline
+  (`llm_total_timeout`, enforced in the provider, passed through
+  manager + BYO — dropped-key trap), chunk/strategy retries never
+  start with <15 s left, the route turns ANY exception into an error
+  event, the panel never renders nothing for a live request, and
+  stage updates broadcast to remounted panels. End state is always
+  board or plain error + Try again, inside the budget.
 - Player: `web/src/components/qis/` mounts the player;
   `web/src/components/solution/` holds walk UI, gates, detours;
   `web/src/lib/walkApi.ts`, `walkVoice.ts`, `walkRecord.ts` wire API,

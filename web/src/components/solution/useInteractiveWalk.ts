@@ -19,6 +19,12 @@ const pendingWalks = new Map<string, Promise<InteractiveSolutionWalkData>>()
 /** Latest live stage sentence per in-flight walk key, so a panel that
  *  remounts mid-build shows the current stage, not the first one. */
 const stageByKey = new Map<string, string>()
+/** Stage listeners per key: the promise's onStatus is bound at first
+ *  mount, so a panel that remounts mid-build (navigation, update)
+ *  used to freeze on a stale stage forever — Planning for minutes,
+ *  then nothing. Every mounted panel registers here and stage
+ *  updates broadcast to all of them. */
+const stageListeners = new Map<string, Set<(message: string) => void>>()
 
 /** A short, stable VALUE key for question + answer + scope + attempt. */
 export function walkRequestKey(req: WalkRequest | null): string | null {
@@ -86,6 +92,15 @@ export function useInteractiveWalk({ request, seed, enabled }: {
     }
 
     let active = true
+    const onStage = (message: string) => {
+      if (active) {
+        setState((old) => old.status === 'building' && old.walkKey === requestKey
+          ? { ...old, stageMessage: message } : old)
+      }
+    }
+    let listeners = stageListeners.get(requestKey)
+    if (!listeners) { listeners = new Set(); stageListeners.set(requestKey, listeners) }
+    listeners.add(onStage)
     setState((old) => old.status === 'building' && old.walkKey === requestKey
       ? old : {
           status: 'building', walk: null, error: null, walkKey: requestKey,
@@ -94,12 +109,9 @@ export function useInteractiveWalk({ request, seed, enabled }: {
     let promise = pendingWalks.get(requestKey)
     if (!promise) {
       promise = fetchWalk(request, {
-        onStatus: (message) => {
+        onStatus: (message: string) => {
           stageByKey.set(requestKey, message)
-          if (active) {
-            setState((old) => old.status === 'building' && old.walkKey === requestKey
-              ? { ...old, stageMessage: message } : old)
-          }
+          stageListeners.get(requestKey)?.forEach((fn) => fn(message))
         },
       }).then((walk) => {
         const value = keyed(walk, requestKey)
@@ -123,7 +135,11 @@ export function useInteractiveWalk({ request, seed, enabled }: {
         ? { status: 'unsupported', walk: null, error: message, walkKey: requestKey }
         : { status: 'failed', walk: null, error: message, walkKey: requestKey })
     })
-    return () => { active = false }
+    return () => {
+      active = false
+      listeners.delete(onStage)
+      if (!listeners.size) stageListeners.delete(requestKey)
+    }
   }, [attempt, enabled, request, requestKey, seed])
 
   const retry = useCallback(() => {
