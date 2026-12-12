@@ -181,7 +181,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      # setup-android v3 fails on tools package; runner SDK preinstalled
 
       - name: Android SDK + NDK (pinned)
         run: |
