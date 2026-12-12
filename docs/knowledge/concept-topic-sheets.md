@@ -18,8 +18,13 @@ subject, zero overlap, no word-overlap guessing at serve time
 without them falls back to the bank-topic join). Zero-PYQ topics
 (Coulomb dipole, Travelling superposition/Doppler) are teaching/
 revision topics kept on purpose, shown with an honest empty PYQ
-section. Mathematical Tools vector PYQs stay unlinked/hidden (bank
-vector questions are Mathematics) until Suyash says link them.
+section. Mathematical Tools vector PYQs (34; Suyash said link them
+2026-12-12 16:36 IST) live in Mathematical Tools topics 6-8
+(22/8/4, their home) and are cross-shown in Mathematics Vector
+Algebra topics by method (modulus 19, dot 9, cross 3, scalar
+triple 1, geometry 2; rows carry `crossLink`). Counts honest:
+Vector Algebra shows 279 (245 own + 34 cross-linked), displayed
+slots across Physics/Maths 9,187, unique questions 9,153.
 Library counts/title for Physics/Maths come from the deep topics.
 `jeeguru/browser_export.py` publishes topic sheets beside the chapter
 sheet so the student browser gets them from Cloudflare; the index

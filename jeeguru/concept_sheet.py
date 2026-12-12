@@ -157,8 +157,10 @@ def _load_new_topics() -> dict[str, dict[str, Any]]:
     Each topic carries its exact authored ``pyqIds``/``pyqs`` rows
     (every PYQ in exactly one topic of its subject, zero overlap);
     zero-PYQ topics are teaching/revision topics kept on purpose.
-    Mathematical Tools vector PYQs stay unlinked/hidden (bank vector
-    questions are Mathematics) until Suyash says link them."""
+    Mathematical Tools vector PYQs (34, home topics 6-8) are linked
+    and cross-shown in Mathematics Vector Algebra topics by method
+    (rows carry ``crossLink``; Suyash 2026-12-12) — displayed slots
+    count them in both chapters, unique questions count them once."""
     global _NEW_TOPICS
     if _NEW_TOPICS is None:
         path = Path(__file__).with_name("concept_topics_new.json")
