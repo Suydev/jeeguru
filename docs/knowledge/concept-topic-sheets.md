@@ -55,3 +55,24 @@ patterns, +35 remember, +6 bonus; nothing old deleted or rewritten,
 no-loss checked item by item; 7 bank PYQs newly linked into their
 right topic). Mathematical Tools cross-links in Vector Algebra (34)
 preserved through the merge. Physics and Chemistry untouched.
+
+Derivations section (Suyash, 2026-12-12 16:39 + 16:48 IST): extra
+add-on as the LAST section of every topic sheet (section 7, after
+Linked PYQs), all subjects, same design fingerprint. Chapter data
+carries `derivations` beside `topics` in `concept_topics_new.json`
+(Physics/Maths) and `concept_topics.json` (Chemistry); each item is
+tagged to its topic with steps (gold marks), result formula card,
+notes diagram where one is really attached, assumptions taken and
+traps listed after the result, conditions and page chip.
+`jeeguru/concept_sheet.py` shapes the topic's derivations into the
+topic payload; `ConceptSheetDialog` renders them with the existing
+sheet components (HandHeading, RichText marks, formula card,
+DiagramFigure, Remember-shaped lists) and a Derivations jump target.
+Honest gaps stay honest: Chemistry reaction/fact chapters carry an
+empty list with `derivationsNoneReason` (none invented); a derivation
+whose sheet topic has no notes page (2 Sets items) shows no chip;
+Maths notes diagrams are not on the data host yet, so a Maths
+derivation diagram without a published path renders nothing instead
+of a broken image (same as Maths core figures today). PYQ-demand
+evidence for every derivation lives in the overlay reports, not in
+student data.

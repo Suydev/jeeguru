@@ -212,6 +212,15 @@ function conceptSheetPlainText(sheet: ConceptSheet): string {
     lines.push('', 'Bonus concepts:')
     for (const b of sheet.bonus) lines.push(`- ${b}`)
   }
+  if (sheet.derivations?.length) {
+    lines.push('', 'Derivations:')
+    for (const d of sheet.derivations) {
+      lines.push('', `${d.title}: $${d.resultTex}$`)
+      for (const s of d.steps) lines.push(s.text)
+      if (d.assumptions.length) lines.push(`Assumptions taken: ${d.assumptions.join('; ')}`)
+      if (d.traps.length) lines.push(`Traps: ${d.traps.join('; ')}`)
+    }
+  }
   return lines.join('\n')
 }
 
@@ -428,6 +437,13 @@ export function NoteCard({
   const hasRecall = Boolean(recallPatterns.length || recallTrap || recallFormulas.length)
   const nRecall = hasRecall ? ++sec : 0
   const nPyqs = hasPyqs ? ++sec : 0
+  // Section 7 Derivations (add-on, last): how this topic's big results
+  // are proved — steps, result card, notes diagram, then assumptions
+  // taken and traps. Absent/empty on older saved sheets and topics
+  // with no derivation; numbering stays in render order either way.
+  const derivations = sheet.derivations ?? []
+  const hasDerivations = derivations.length > 0
+  const nDerivations = hasDerivations ? ++sec : 0
   const jumpTargets = [
     { id: 'cs-sec-concept', label: 'Concept' },
     ...(hasFormulas ? [{ id: 'cs-sec-formulas', label: 'Formulas' }] : []),
@@ -436,6 +452,7 @@ export function NoteCard({
     ...(hasBonus ? [{ id: 'cs-sec-bonus', label: 'Bonus' }] : []),
     ...(hasRecall ? [{ id: 'cs-sec-recall', label: 'Recall check' }] : []),
     ...(hasPyqs && (sheet.pyqs ?? []).length > 0 ? [{ id: 'cs-sec-pyqs', label: 'PYQs' }] : []),
+    ...(hasDerivations ? [{ id: 'cs-sec-derivations', label: 'Derivations' }] : []),
   ]
   const jumpTo = (id: string) => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -880,6 +897,98 @@ export function NoteCard({
               )}
             </>
           )}
+        </section>
+      )}
+
+      {hasDerivations && (
+        <section id="cs-sec-derivations" className="mt-7 scroll-mt-24">
+          <HandHeading n={nDerivations}>Derivations</HandHeading>
+          <p className="mt-2 font-serif text-[15.5px] leading-snug text-ink-2">
+            How this topic's big results are proved, step by step — with the assumptions
+            taken and the traps waiting after each one.
+          </p>
+          <div className="mt-4 space-y-7">
+            {derivations.map((d, di) => (
+              <div key={`${d.title}-${di}`}>
+                <p className="mb-1 font-sans text-[11px] font-semibold tracking-wide text-ink-2 uppercase">
+                  Derivation {di + 1} of {derivations.length}
+                  {d.steps[0]?.marks?.[0] ? (
+                    <>
+                      {' · '}
+                      <RichText text={d.steps[0].marks[0]} />
+                    </>
+                  ) : null}
+                </p>
+                <p className="font-serif text-[17px] leading-snug font-semibold text-foreground">
+                  <RichText text={d.title} />
+                  {d.page != null && <PageChip file="" page={d.page} url="" />}
+                </p>
+                <div className="mt-2.5 space-y-2.5 font-serif text-[17px] leading-[1.625] text-foreground/95">
+                  {d.steps.map((s, si) => (
+                    <p key={si}>
+                      <RichText text={s.text} marks={s.marks} />
+                    </p>
+                  ))}
+                </div>
+                <div className="mt-3 max-w-full min-w-0 overflow-x-auto rounded-xl border-2 border-highlight/45 bg-raised px-4 py-3 text-center">
+                  <SheetTex tex={d.resultTex} display />
+                  {d.resultLabel && (
+                    <p className="mt-1.5 text-meta font-sans text-ink-2">
+                      <RichText text={d.resultLabel} />
+                      {d.page != null && <PageChip file="" page={d.page} url="" />}
+                    </p>
+                  )}
+                </div>
+                {d.diagram && (
+                  <DiagramFigure
+                    slide={d.diagram}
+                    gallery={sheetFigures}
+                    caption={d.diagram.page != null ? `From your notes · p.${d.diagram.page}` : undefined}
+                    className="mt-3 max-w-sm font-sans"
+                  />
+                )}
+                {d.conditions && (
+                  <p className="mt-3 font-serif text-[15.5px] leading-snug text-ink-2">
+                    Holds when: <RichText text={d.conditions} />
+                  </p>
+                )}
+                {d.assumptions.length > 0 && (
+                  <div className="mt-3 rounded-xl border border-border-strong bg-raised/60 p-4">
+                    <p className="font-sans text-[11px] font-semibold tracking-wide text-ink-2 uppercase">
+                      Assumptions taken
+                    </p>
+                    <ul className="mt-2 space-y-2 font-serif text-[15.5px] leading-snug text-foreground/95">
+                      {d.assumptions.map((a, ai) => (
+                        <li key={ai} className="flex gap-2.5">
+                          <Check className="mt-1 size-4 shrink-0 text-highlight" />
+                          <span>
+                            <RichText text={a} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {d.traps.length > 0 && (
+                  <div className="mt-2.5 rounded-xl border border-border-strong bg-raised/60 p-4">
+                    <p className="font-sans text-[11px] font-semibold tracking-wide text-ink-2 uppercase">
+                      Traps
+                    </p>
+                    <ul className="mt-2 space-y-2 font-serif text-[15.5px] leading-snug text-foreground/95">
+                      {d.traps.map((t, ti) => (
+                        <li key={ti} className="flex gap-2.5">
+                          <Check className="mt-1 size-4 shrink-0 text-highlight" />
+                          <span>
+                            <RichText text={t} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </section>
       )}
 

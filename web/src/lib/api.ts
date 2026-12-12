@@ -731,6 +731,19 @@ export interface ConceptSheet {
   bankTopic?: string | null
   isTopicSheet?: boolean
   chapterFile?: string
+  /** Section 7 Derivations for this topic (absent on chapter sheets and
+   * sheets saved before the add-on; empty when the topic has none). */
+  derivations?: {
+    title: string
+    resultTex: string
+    resultLabel: string
+    page: number | null
+    steps: { text: string; marks: string[] }[]
+    diagram: { src: string; alt: string; title?: string; page: number | null } | null
+    assumptions: string[]
+    traps: string[]
+    conditions: string
+  }[]
 }
 export async function fetchTopics(signal?: AbortSignal): Promise<TopicRow[]> {
   const fromBrowser = await tryBrowser(signal, () =>

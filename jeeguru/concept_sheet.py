@@ -160,7 +160,13 @@ def _load_new_topics() -> dict[str, dict[str, Any]]:
     Mathematical Tools vector PYQs (34, home topics 6-8) are linked
     and cross-shown in Mathematics Vector Algebra topics by method
     (rows carry ``crossLink``; Suyash 2026-12-12) — displayed slots
-    count them in both chapters, unique questions count them once."""
+    count them in both chapters, unique questions count them once.
+    Each chapter also carries ``derivations`` (section 7 add-on,
+    Suyash 2026-12-12): authored derivations tagged to their topic,
+    served on that topic's sheet after Linked PYQs. Chemistry
+    derivations live the same way in ``concept_topics.json``;
+    reaction/fact chapters carry an honest empty list with
+    ``derivationsNoneReason`` — none invented."""
     global _NEW_TOPICS
     if _NEW_TOPICS is None:
         path = Path(__file__).with_name("concept_topics_new.json")
@@ -541,6 +547,43 @@ def _shape_payload(entry: dict[str, Any], file: str, *, chapter: str,
             "thin": thin, "gap": gap, "cached": False}
 
 
+def _shape_derivations(chapter_data: dict[str, Any], topic_name: str) -> list[dict[str, Any]]:
+    """Section 7 (Derivations, Suyash 2026-12-12): the chapter's authored
+    derivations for this topic, in authored order — steps explained,
+    gold marks, result formula card, notes diagram where one is really
+    attached, then assumptions taken and traps after the result.
+    A diagram without a published path (Maths notes figures are not on
+    the data host yet) renders nothing rather than a broken image; a
+    derivation whose sheet topic has no notes page carries page None
+    and no chip is invented."""
+    out = []
+    for item in chapter_data.get("derivations") or []:
+        if not isinstance(item, dict) or item.get("topic") != topic_name:
+            continue
+        fig = item.get("diagram") if isinstance(item.get("diagram"), dict) else None
+        diagram = None
+        if fig and str(fig.get("path") or "").strip():
+            page = fig.get("page")
+            diagram = {"src": f"/{str(fig['path']).lstrip('/')}",
+                       "alt": f"Notes diagram — {item.get('title', 'derivation')}",
+                       "title": f"p.{page}" if isinstance(page, int) else "",
+                       "page": page if isinstance(page, int) else None}
+        page = item.get("page")
+        out.append({
+            "title": item.get("title", ""),
+            "resultTex": item.get("resultTex", ""),
+            "resultLabel": item.get("resultLabel", ""),
+            "page": page if isinstance(page, int) else None,
+            "steps": [{"text": s.get("text", ""), "marks": s.get("marks", [])}
+                      for s in item.get("steps", []) if isinstance(s, dict)],
+            "diagram": diagram,
+            "assumptions": list(item.get("assumptions", [])),
+            "traps": list(item.get("traps", [])),
+            "conditions": item.get("conditions", ""),
+        })
+    return out
+
+
 def _topic_payload(note: dict[str, Any], file: str, topic_name: str) -> dict:
     """One topic's sheet for a chapter that has a topic split."""
     data = _load_topics().get(file) or {}
@@ -567,6 +610,7 @@ def _topic_payload(note: dict[str, Any], file: str, topic_name: str) -> dict:
     payload["chapterFile"] = file
     payload["bankTopic"] = entry.get("bankTopic") if link else None
     payload["pyqs"] = _topic_pyqs(link, entry)
+    payload["derivations"] = _shape_derivations(data, str(entry.get("name", "")))
     return payload
 
 
@@ -586,6 +630,7 @@ def _new_topic_payload(note: dict[str, Any], subject: str, chapter: str,
         title=str(entry.get("title", "")), thin=False, gap="")
     payload["isTopicSheet"] = True
     payload["chapterFile"] = f"{prefix}:{chapter}"
+    payload["derivations"] = _shape_derivations(data, str(entry.get("name", "")))
     authored = _authored_pyqs(entry)
     if authored is not None:
         # Exact authored links: no word-overlap guessing, no PYQ in

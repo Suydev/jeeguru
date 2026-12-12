@@ -45491,7 +45491,9 @@
      "2-Methylbutan-2-ol over hot copper gives the alkene $(CH_3)_2C=CH-CH_3$ pattern — dehydration, never a carbonyl (p.44)."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Reactions, preparations and tests. No quantitative formula is derived in the sheet; mechanisms are already in core ideas. Honest none."
  },
  "75 CHEMISTRY ALDEHYDES AND KETONES NOTES BEST1-min.pdf": {
   "topics": [
@@ -48751,7 +48753,9 @@
     ],
     "bankTopic": "Chemical reactions for aldehydes and ketones"
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Carbonyl reactions and mechanisms. No derived quantitative relation in sheet. Honest none."
  },
  "76 CHEMISTRY ALKANES NOTES BEST1-min.pdf": {
   "topics": [
@@ -51291,7 +51295,9 @@
     ],
     "bankTopic": "Reaction of Alkenes"
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Preparations, free-radical halogenation, conformations. No derived formula. Honest none."
  },
  "77 CHEMISTRY ALKENES AND ALKYNES NOTES BEST1-min.pdf": {
   "topics": [
@@ -54718,7 +54724,9 @@
      "The anthracene product is born as dihydroanthracene — aromatisation to anthracene is a separate second step."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Addition reactions and mechanisms. Markovnikov reasoning is qualitative in core. Honest none."
  },
  "78 CHEMISTRY ALKYL AND ARYL HALIDES NOTES BEST1-min.pdf": {
   "topics": [
@@ -58544,7 +58552,9 @@
      "Gem-dihalide + aq. KOH = carbonyl; vicinal dihalide + base = elimination."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "SN1/SN2/E1/E2 mechanisms and reactivity orders — qualitative rate reasoning in core, no derived equation. Honest none."
  },
  "79 CHEMISTRY AMINES NOTES BEST1-min.pdf": {
   "topics": [
@@ -61152,7 +61162,9 @@
      "Of ether, alcohol, haloalkane and nitroalkane, the nitro alkane carries the highest dipole moment."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Basicity orders and reactions — qualitative. Honest none."
  },
  "80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf": {
   "topics": [
@@ -62254,7 +62266,9 @@
     ],
     "title": "The exercise set tests three moves: build glycine, count peptide charge at pH 7, deaminate with $HNO_2$"
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Structures, zwitterion, isoelectric point concept in core; no sheet formula derived here to avoid inventing pI averaging beyond sheet. Honest none."
  },
  "81 CHEMISTRY ATOMIC STRUCTURE NOTES BEST1-min.pdf": {
   "topics": [
@@ -65697,6 +65711,318 @@
      ]
     }
    }
+  ],
+  "derivations": [
+   {
+    "title": "Bohr radius of nth orbit",
+    "topic": "Bohr's Model — Radius and Speed of Electron in nth Orbit",
+    "resultTex": "r_n=0.529\\frac{n^2}{Z}\\ \\text{\\AA}",
+    "resultLabel": "Radius of nth orbit",
+    "page": 38,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Force balance: Coulomb attraction provides centripetal force, $KZe^2/r_n^2=mv_n^2/r_n$.",
+      "marks": [
+       "$KZe^2/r_n^2=mv_n^2/r_n$"
+      ]
+     },
+     {
+      "text": "Quantised angular momentum: $mv_nr_n=nh/(2\\pi)$, so $v_n=nh/(2\\pi m r_n)$.",
+      "marks": [
+       "$v_n=nh/(2\\pi m r_n)$"
+      ]
+     },
+     {
+      "text": "Substitute $v_n$ into force balance and solve for $r_n$: $r_n=n^2h^2/(4\\pi^2mKZe^2)$.",
+      "marks": [
+       "$r_n=n^2h^2/(4\\pi^2mKZe^2)$"
+      ]
+     },
+     {
+      "text": "Constants evaluate to $r_n=0.529(n^2/Z)$ Å.",
+      "marks": [
+       "$r_n=0.529(n^2/Z)$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/81_CHEMISTRY_ATOMIC_STRUCTURE_NOTES_BEST1_min/p38_1.png",
+     "page": 38
+    },
+    "assumptions": [
+     "Hydrogen-like species: one electron, nuclear charge $Z$",
+     "Bohr postulates: quantised angular momentum, stationary orbits"
+    ],
+    "traps": [
+     "Using $0.529\\,\\text{\\AA}$ for multi-electron atoms without shielding correction",
+     "Radius grows as $n^2$ but shrinks as $1/Z$ — swapping the powers is common"
+    ],
+    "conditions": "Hydrogen-like species (one electron)."
+   },
+   {
+    "title": "Bohr energy of nth orbit",
+    "topic": "Energy of Electron in nth Orbit — Total, Kinetic, Potential",
+    "resultTex": "E_n=-13.6\\frac{Z^2}{n^2}\\ \\text{eV}",
+    "resultLabel": "Total energy in nth orbit",
+    "page": 44,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Potential energy $PE=-KZe^2/r_n$; force balance gives $KE=\\frac12mv_n^2=KZe^2/(2r_n)$.",
+      "marks": [
+       "$KE=\\frac12mv_n^2=KZe^2/(2r_n)$"
+      ]
+     },
+     {
+      "text": "Total $E_n=KE+PE=-KZe^2/(2r_n)$, so $KE=-E_n$, $PE=2E_n$.",
+      "marks": [
+       "$E_n=KE+PE=-KZe^2/(2r_n)$"
+      ]
+     },
+     {
+      "text": "Insert $r_n\\propto n^2/Z$: $E_n\\propto -Z^2/n^2$.",
+      "marks": [
+       "$E_n\\propto -Z^2/n^2$"
+      ]
+     },
+     {
+      "text": "Constants give $E_n=-13.6Z^2/n^2$ eV.",
+      "marks": [
+       "$E_n=-13.6Z^2/n^2$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Hydrogen-like species",
+     "Zero of energy at electron removed to infinity"
+    ],
+    "traps": [
+     "Negative sign: bound state; energy rises (towards zero) as $n$ increases",
+     "$13.6$ eV is for hydrogen ($Z=1$); multiply by $Z^2$ for $He^+$, $Li^{2+}$"
+    ],
+    "conditions": "Hydrogen-like species."
+   },
+   {
+    "title": "Rydberg formula for spectral lines",
+    "topic": "Wavelength of Photon — the Rydberg Formula",
+    "resultTex": "\\bar\\nu=RZ^2\\left(\\frac1{n_1^2}-\\frac1{n_2^2}\\right)",
+    "resultLabel": "Rydberg formula",
+    "page": 52,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Photon energy equals level gap: $h\\nu=E_{n_2}-E_{n_1}$ for emission $n_2>n_1$ (magnitudes).",
+      "marks": [
+       "$h\\nu=E_{n_2}-E_{n_1}$"
+      ]
+     },
+     {
+      "text": "$E_n=-13.6Z^2/n^2$ eV, so $h\\nu=13.6Z^2(1/n_1^2-1/n_2^2)$ eV.",
+      "marks": [
+       "$h\\nu=13.6Z^2(1/n_1^2-1/n_2^2)$"
+      ]
+     },
+     {
+      "text": "Divide by $hc$ for wave number $\\bar\\nu=\\nu/c$.",
+      "marks": [
+       "$\\bar\\nu=\\nu/c$"
+      ]
+     },
+     {
+      "text": "Collect constants into Rydberg constant $R$.",
+      "marks": [
+       "$R$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Hydrogen-like species",
+     "Transition between Bohr levels $n_2\\to n_1$"
+    ],
+    "traps": [
+     "$n_1$ is the lower level in $1/n_1^2-1/n_2^2$; swapping gives a negative wavenumber",
+     "Series name (Lyman/Balmer) is fixed by $n_1$, not by $n_2$"
+    ],
+    "conditions": "Hydrogen-like species."
+   },
+   {
+    "title": "de Broglie wavelength",
+    "topic": "de Broglie Hypothesis",
+    "resultTex": "\\lambda=\\frac{h}{mv}=\\frac{h}{\\sqrt{2m\\cdot KE}}",
+    "resultLabel": "de Broglie wavelength",
+    "page": 64,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "de Broglie postulate: matter wave $\\lambda=h/p$ with momentum $p=mv$.",
+      "marks": [
+       "$\\lambda=h/p$"
+      ]
+     },
+     {
+      "text": "$KE=p^2/(2m)$, so $p=\\sqrt{2m\\cdot KE}$.",
+      "marks": [
+       "$p=\\sqrt{2m\\cdot KE}$"
+      ]
+     },
+     {
+      "text": "Substitute: $\\lambda=h/\\sqrt{2m\\cdot KE}$.",
+      "marks": [
+       "$\\lambda=h/\\sqrt{2m\\cdot KE}$"
+      ]
+     },
+     {
+      "text": "For electron accelerated through $V$: $KE=eV$, giving $\\lambda=h/\\sqrt{2meV}$.",
+      "marks": [
+       "$\\lambda=h/\\sqrt{2meV}$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Non-relativistic particle, $KE=p^2/2m$",
+     "de Broglie hypothesis $\\lambda=h/p$"
+    ],
+    "traps": [
+     "For an electron accelerated through $V$ volts use $\\lambda=h/\\sqrt{2meV}$, not $h/(mv)$ with unknown $v$",
+     "Heavier/faster means shorter wavelength — macroscopic objects give negligible $\\lambda$"
+    ],
+    "conditions": "Non-relativistic particle."
+   },
+   {
+    "title": "Photoelectric equation and stopping potential",
+    "topic": "Photoelectric Effect — Observations and Einstein's Explanation",
+    "resultTex": "KE_{max}=h\\nu-\\phi,\\quad V_0=\\frac{KE_{max}}{e}",
+    "resultLabel": "Einstein's photoelectric equation",
+    "page": 24,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Energy conservation for one photon–electron event: $h\\nu=\\phi+KE_{max}$.",
+      "marks": [
+       "$h\\nu=\\phi+KE_{max}$"
+      ]
+     },
+     {
+      "text": "Threshold: $KE_{max}=0$ gives $\\nu_0=\\phi/h$.",
+      "marks": [
+       "$\\nu_0=\\phi/h$"
+      ]
+     },
+     {
+      "text": "Stopping potential $V_0$ does work $eV_0$ just stopping fastest electron.",
+      "marks": [
+       "$eV_0$"
+      ]
+     },
+     {
+      "text": "So $eV_0=KE_{max}=h\\nu-\\phi$.",
+      "marks": [
+       "$eV_0=KE_{max}=h\\nu-\\phi$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/81_CHEMISTRY_ATOMIC_STRUCTURE_NOTES_BEST1_min/p23_1.png",
+     "page": 23
+    },
+    "assumptions": [
+     "One photon ejects one electron",
+     "Work function $\\phi$ is a property of the metal surface"
+    ],
+    "traps": [
+     "Brighter light raises electron count, not $KE_{max}$",
+     "Below threshold frequency no emission however intense the light"
+    ],
+    "conditions": "One photon ejects one electron; intensity changes count, not $KE_{max}$."
+   },
+   {
+    "title": "Distance of closest approach",
+    "topic": "Distance of Closest Approach",
+    "resultTex": "r_{min}=\\frac{4KZe^2}{mv^2}",
+    "resultLabel": "Distance of closest approach",
+    "page": 10,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Alpha particle (charge $2e$) heads at nucleus ($Ze$); at closest approach it momentarily stops.",
+      "marks": [
+       "$2e$"
+      ]
+     },
+     {
+      "text": "Energy conservation: $\\frac12mv^2=K(2e)(Ze)/r_{min}$.",
+      "marks": [
+       "$\\frac12mv^2=K(2e)(Ze)/r_{min}$"
+      ]
+     },
+     {
+      "text": "Solve: $r_{min}=4KZe^2/(mv^2)$.",
+      "marks": [
+       "$r_{min}=4KZe^2/(mv^2)$"
+      ]
+     },
+     {
+      "text": "Head-on collision assumed; nucleus taken stationary.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Classical Rutherford picture: head-on approach, kinetic energy converts to potential energy",
+     "Point nucleus, alpha particle charge $2e$"
+    ],
+    "traps": [
+     "Factor $2$ from alpha charge: numerator is $4KZe^2$ in the stated form — dropping a $2$ is common",
+     "It is the distance of closest approach for head-on collision, not a nuclear radius"
+    ],
+    "conditions": "Classical Rutherford scattering picture."
+   },
+   {
+    "title": "Heisenberg uncertainty (statement form)",
+    "topic": "Heisenberg's Uncertainty Principle",
+    "resultTex": "\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi}",
+    "resultLabel": null,
+    "page": 71,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Wave packet: locating particle within $\\Delta x$ needs spread of wavelengths, hence spread of momenta $\\Delta p$.",
+      "marks": [
+       "$\\Delta x$"
+      ]
+     },
+     {
+      "text": "Fourier relation gives $\\Delta x\\cdot\\Delta k\\ge1/2$ with $p=\\hbar k$.",
+      "marks": [
+       "$\\Delta x\\cdot\\Delta k\\ge1/2$"
+      ]
+     },
+     {
+      "text": "So $\\Delta x\\cdot\\Delta p\\ge\\hbar/2=h/(4\\pi)$.",
+      "marks": [
+       "$\\Delta x\\cdot\\Delta p\\ge\\hbar/2=h/(4\\pi)$"
+      ]
+     },
+     {
+      "text": "This is a limit of nature, not instrument quality.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "$\\Delta x,\\Delta p$ are standard-deviation spreads",
+     "Statement form, not derived from classical mechanics"
+    ],
+    "traps": [
+     "It is a fundamental limit, not a measurement-instrument flaw",
+     "Using $h/2\\pi$ or $h$ instead of $\\hbar/2=h/4\\pi$ in this form"
+    ],
+    "conditions": "Standard deviations form."
+   }
   ]
  },
  "82 CHEMISTRY BENZENE NOTES BEST1-min.pdf": {
@@ -68144,7 +68470,9 @@
      "Tobacco, petroleum and coal are the everyday sources named for the polynuclear hydrocarbons"
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Electrophilic substitution mechanisms and directing effects — qualitative. Honest none."
  },
  "83 CHEMISTRY BORON AND CARBON FAMILY NOTES BEST1-min.pdf": {
   "topics": [
@@ -71267,6 +71595,53 @@
      "$PbCl_4$ is a covalent liquid rapidly hydrolysed by water, where $CCl_4$ cannot hydrolyse at all."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "Electron deficiency counting (diborane)",
+    "topic": "Boranes and Diborane: Preparation and Properties",
+    "resultTex": "B_2H_6:\\ 12\\text{ valence electrons, 3c-2e bridges}",
+    "resultLabel": "Laboratory preparation of diborane",
+    "page": 20,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Count valence electrons: $2(3)+6(1)=12$.",
+      "marks": [
+       "$2(3)+6(1)=12$"
+      ]
+     },
+     {
+      "text": "Terminal B–H bonds: $4$ bonds use $8$ electrons.",
+      "marks": [
+       "$4$"
+      ]
+     },
+     {
+      "text": "Remaining $4$ electrons form two B–H–B bridges, $2$ electrons each (3c–2e).",
+      "marks": [
+       "$4$"
+      ]
+     },
+     {
+      "text": "Counting argument explains structure; no formula derivation beyond it.",
+      "marks": []
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/83_CHEMISTRY_BORON_AND_CARBON_FAMILY_NOTES_BEST1_min/p20_1.png",
+     "page": 20
+    },
+    "assumptions": [
+     "Lewis counting of valence electrons in $B_2H_6$",
+     "Bridging hydrogens held by 3-centre-2-electron bonds"
+    ],
+    "traps": [
+     "Diborane is not ethane-like: no direct B–B bond and bridging H are not ordinary covalent bonds",
+     "Electron-deficient means too few electrons for all two-centre bonds, not 'unstable, does not exist'"
+    ],
+    "conditions": "Borane bonding model."
+   }
   ]
  },
  "84 CHEMISTRY CARBOHYDRATES NOTES BEST1-min.pdf": {
@@ -72966,7 +73341,9 @@
      "Molisch answers for the whole family — glucose, fructose and sucrose all give it; it cannot distinguish one carbohydrate from another."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Structures and reactions of sugars. Honest none."
  },
  "85 CHEMISTRY CARBOXYLIC ACIDS NOTES BEST1-min.pdf": {
   "topics": [
@@ -75032,7 +75409,9 @@
      "Formic acid gives no anhydride with $P_2O_5$ at all, and trans-fumaric acid cannot close — only the cis diacid dehydrates."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Acidity orders qualitative, reactions. Honest none."
  },
  "86 CHEMISTRY CHEMICAL BONDING NOTES BEST1-min.pdf": {
   "topics": [
@@ -79444,6 +79823,181 @@
     ],
     "bankTopic": "Molecular Orbital Theory"
    }
+  ],
+  "derivations": [
+   {
+    "title": "Bond order from MO filling",
+    "topic": "Bond order and magnetic behaviour",
+    "resultTex": "\\text{B.O.}=\\frac{N_b-N_a}{2}",
+    "resultLabel": "Nb bonding-MO electrons, Na antibonding-MO electrons",
+    "page": 125,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Bonding electrons stabilise, antibonding destabilise, in pairs.",
+      "marks": []
+     },
+     {
+      "text": "Net bonding pairs $=(N_b-N_a)/2$.",
+      "marks": [
+       "$=(N_b-N_a)/2$"
+      ]
+     },
+     {
+      "text": "That net count is bond order: $1,2,3$ for single/double/triple character.",
+      "marks": [
+       "$1,2,3$"
+      ]
+     },
+     {
+      "text": "B.O. $=0$ means no net bond (e.g. He$_2$ does not exist).",
+      "marks": [
+       "$=0$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "MO theory for a diatomic species",
+     "Electrons filled by Aufbau, Hund and Pauli rules in the correct MO order"
+    ],
+    "traps": [
+     "MO order for $B_2,C_2,N_2$ differs from $O_2,F_2$ ($\\sigma_{2p}$/$\\pi_{2p}$ swap)",
+     "Bond order zero means the species is not expected to exist as a stable molecule"
+    ],
+    "conditions": "MO theory, diatomic species."
+   },
+   {
+    "title": "Dipole moment and % ionic character",
+    "topic": "Dipole moment — definition, units and % ionic character",
+    "resultTex": "\\%\\text{ ionic}=\\frac{\\mu_{obs}}{\\mu_{ionic}}\\times100",
+    "resultLabel": "From measured vs fully ionic dipole moment",
+    "page": 106,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Fully ionic bond (charges $\\pm e$ at distance $d$) would have $\\mu_{ionic}=e\\cdot d$.",
+      "marks": [
+       "$\\mu_{ionic}=e\\cdot d$"
+      ]
+     },
+     {
+      "text": "Observed $\\mu_{obs}$ is fraction of that if partial charges $\\pm\\delta e$.",
+      "marks": [
+       "$\\pm\\delta e$"
+      ]
+     },
+     {
+      "text": "Ratio $\\mu_{obs}/\\mu_{ionic}=\\delta$.",
+      "marks": [
+       "$\\mu_{obs}/\\mu_{ionic}=\\delta$"
+      ]
+     },
+     {
+      "text": "Times $100$ gives % ionic character.",
+      "marks": [
+       "$100$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Single bond dipole / diatomic molecule",
+     "Fully ionic reference dipole $\\mu_{ionic}=e\\times d$"
+    ],
+    "traps": [
+     "% ionic character from dipole is an estimate, not a direct measure of charge",
+     "Polyatomic molecule dipole is the vector sum — bond dipoles can cancel"
+    ],
+    "conditions": "Diatomic / single bond dipole."
+   },
+   {
+    "title": "Formal charge",
+    "topic": "Formal charge",
+    "resultTex": "FC=V-\\left(N+\\frac{B}{2}\\right)",
+    "resultLabel": "V.E. valence electrons, N.B.E. non-bonded, B.E. bonded",
+    "page": 61,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Valence electrons $V$ owned originally; in structure atom keeps lone electrons $N$ fully.",
+      "marks": [
+       "$V$"
+      ]
+     },
+     {
+      "text": "Bonding electrons $B$ are shared, half credited to each atom.",
+      "marks": [
+       "$B$"
+      ]
+     },
+     {
+      "text": "Difference $V-(N+B/2)$ is formal charge.",
+      "marks": [
+       "$V-(N+B/2)$"
+      ]
+     },
+     {
+      "text": "Sum over atoms equals overall charge — check.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Lewis structure already drawn",
+     "Formal charge is bookkeeping: valence minus assigned electrons"
+    ],
+    "traps": [
+     "Formal charge is not the real partial charge on the atom",
+     "Best Lewis structure usually minimises formal charges, with negative on the more electronegative atom"
+    ],
+    "conditions": "Lewis structure bookkeeping, not real charge."
+   },
+   {
+    "title": "Hybridisation count (steric number)",
+    "topic": "Hybridisation — why equivalent bonds need mixed orbitals",
+    "resultTex": "\\text{steric number}=\\sigma\\text{-bonds}+\\text{lone pairs}",
+    "resultLabel": null,
+    "page": 75,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Each $\\sigma$ bond and lone pair occupies one hybrid orbital direction.",
+      "marks": [
+       "$\\sigma$"
+      ]
+     },
+     {
+      "text": "Count them: $2\\to sp$, $3\\to sp^2$, $4\\to sp^3$, $5\\to sp^3d$, $6\\to sp^3d^2$.",
+      "marks": [
+       "$6\\to sp^3d^2$"
+      ]
+     },
+     {
+      "text": "$\\pi$ bonds use unhybridised p orbitals, not counted.",
+      "marks": [
+       "$\\pi$"
+      ]
+     },
+     {
+      "text": "Lone pairs repel most: shape distorts from ideal geometry (VSEPR).",
+      "marks": []
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/86_CHEMISTRY_CHEMICAL_BONDING_NOTES_BEST1_min/p76_1.png",
+     "page": 76
+    },
+    "assumptions": [
+     "Central atom with known Lewis structure",
+     "Steric number counts $\\sigma$-bonds plus lone pairs on the central atom"
+    ],
+    "traps": [
+     "A double/triple bond counts as one region for hybridisation",
+     "Lone pairs count for geometry of electron pairs but are invisible in molecular shape"
+    ],
+    "conditions": "Central atom, Lewis structure known."
+   }
   ]
  },
  "87 CHEMISTRY CHEMICAL EQUILIBRIUM NOTES BEST1-min.pdf": {
@@ -82047,6 +82601,273 @@
      "Best gas solubility: high pressure, low temperature — the cold-drink rule; warming or releasing pressure both reverse it."
     ],
     "bankTopic": "Le-Chatelier's Principle and Factors Affecting Chemical Equilibrium"
+   }
+  ],
+  "derivations": [
+   {
+    "title": "Equilibrium constant from rates",
+    "topic": "Law of Mass Action and Kc",
+    "resultTex": "K_c=\\frac{k_f}{k_b}",
+    "resultLabel": "Equilibrium constant from the rate constants",
+    "page": 7,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "At equilibrium forward rate equals backward rate.",
+      "marks": []
+     },
+     {
+      "text": "For $aA\\rightleftharpoons bB$ (elementary picture): $k_f[A]^a=k_b[B]^b$.",
+      "marks": [
+       "$aA\\rightleftharpoons bB$"
+      ]
+     },
+     {
+      "text": "Rearrange: $[B]^b/[A]^a=k_f/k_b$.",
+      "marks": [
+       "$[B]^b/[A]^a=k_f/k_b$"
+      ]
+     },
+     {
+      "text": "Left side is $K_c$; so $K_c=k_f/k_b$.",
+      "marks": [
+       "$K_c=k_f/k_b$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/87_CHEMISTRY_CHEMICAL_EQUILIBRIUM_NOTES_BEST1_min/p7_1.png",
+     "page": 7
+    },
+    "assumptions": [
+     "Elementary mass-action rates: forward and reverse rates equal at equilibrium",
+     "Concentrations used in place of activities"
+    ],
+    "traps": [
+     "$K_c=k_f/k_b$ in this simple form assumes the rate laws match stoichiometry — not true for every mechanism",
+     "$K$ is constant only at fixed temperature"
+    ],
+    "conditions": "Mass-action form; general $K$ from thermodynamics below."
+   },
+   {
+    "title": "$K_p$–$K_c$ relation",
+    "topic": "Kp, Kc and K_chi: Three Forms of the Constant",
+    "resultTex": "K_p=K_c(RT)^{\\Delta n_g}",
+    "resultLabel": "Kp in partial pressures",
+    "page": 10,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "For ideal gas $p_i=c_iRT$ (partial pressure from concentration).",
+      "marks": [
+       "$p_i=c_iRT$"
+      ]
+     },
+     {
+      "text": "Substitute into $K_p=\\prod p_i^{\\nu_i}$: each factor brings $RT$.",
+      "marks": [
+       "$K_p=\\prod p_i^{\\nu_i}$"
+      ]
+     },
+     {
+      "text": "Net power is $\\Delta n_g=$ gas moles products $-$ reactants.",
+      "marks": [
+       "$\\Delta n_g=$"
+      ]
+     },
+     {
+      "text": "Hence $K_p=K_c(RT)^{\\Delta n_g}$.",
+      "marks": [
+       "$K_p=K_c(RT)^{\\Delta n_g}$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Ideal gases",
+     "$\\Delta n_g$ counts gaseous species only, products minus reactants"
+    ],
+    "traps": [
+     "Counting solids/liquids in $\\Delta n_g$",
+     "$K_p=K_c$ only when $\\Delta n_g=0$; units of $R$ must match pressure units"
+    ],
+    "conditions": "Ideal gases, $\\Delta n_g$ counts gas species only."
+   },
+   {
+    "title": "$\\Delta G^\\circ=-RT\\ln K$",
+    "topic": "Equilibrium Constant as per Thermodynamics: Activity",
+    "resultTex": "\\Delta G^\\circ=-RT\\ln K",
+    "resultLabel": null,
+    "page": 16,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$\\Delta G=\\Delta G^\\circ+RT\\ln Q$ for reaction quotient $Q$.",
+      "marks": [
+       "$\\Delta G=\\Delta G^\\circ+RT\\ln Q$"
+      ]
+     },
+     {
+      "text": "At equilibrium $\\Delta G=0$ and $Q=K$.",
+      "marks": [
+       "$\\Delta G=0$"
+      ]
+     },
+     {
+      "text": "So $0=\\Delta G^\\circ+RT\\ln K$.",
+      "marks": [
+       "$0=\\Delta G^\\circ+RT\\ln K$"
+      ]
+     },
+     {
+      "text": "Rearrange: $\\Delta G^\\circ=-RT\\ln K$.",
+      "marks": [
+       "$\\Delta G^\\circ=-RT\\ln K$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Standard states consistent with the definition of $K$",
+     "$K$ dimensionless (activities) in the thermodynamic form"
+    ],
+    "traps": [
+     "$\\Delta G^\\circ<0$ means $K>1$, not that the reaction is fast",
+     "Using $\\log_{10}$ without the $2.303$ factor: $\\Delta G^\\circ=-2.303RT\\log K$"
+    ],
+    "conditions": "Standard states consistent with $K$ definition."
+   },
+   {
+    "title": "van't Hoff equation",
+    "topic": "Temperature and K: van't Hoff Equation and Heat Terminology",
+    "resultTex": "\\frac{d\\ln K}{dT}=\\frac{\\Delta H^\\circ}{RT^2}",
+    "resultLabel": "van't Hoff equation",
+    "page": 20,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$\\Delta G^\\circ=-RT\\ln K$ and Gibbs–Helmholtz: $d(\\Delta G^\\circ/T)/dT=-\\Delta H^\\circ/T^2$.",
+      "marks": [
+       "$d(\\Delta G^\\circ/T)/dT=-\\Delta H^\\circ/T^2$"
+      ]
+     },
+     {
+      "text": "Left side: $d(-R\\ln K)/dT=-R\\,d\\ln K/dT$.",
+      "marks": [
+       "$d(-R\\ln K)/dT=-R\\,d\\ln K/dT$"
+      ]
+     },
+     {
+      "text": "Equate: $-R\\,d\\ln K/dT=-\\Delta H^\\circ/T^2$.",
+      "marks": [
+       "$-R\\,d\\ln K/dT=-\\Delta H^\\circ/T^2$"
+      ]
+     },
+     {
+      "text": "So $d\\ln K/dT=\\Delta H^\\circ/(RT^2)$: endothermic $K$ rises with $T$.",
+      "marks": [
+       "$d\\ln K/dT=\\Delta H^\\circ/(RT^2)$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "$\\Delta H^\\circ$ approximately constant over the temperature range (integrated form)",
+     "$K$ at two temperatures for the integrated form"
+    ],
+    "traps": [
+     "Sign: endothermic ($\\Delta H^\\circ>0$) means $K$ rises with $T$",
+     "Temperatures in kelvin, and $\\ln$ vs $\\log$ factor $2.303$"
+    ],
+    "conditions": "$\\Delta H^\\circ$ approx constant over range for integrated form."
+   },
+   {
+    "title": "Degree of dissociation (example $PCl_5$)",
+    "topic": "Homogeneous Chemical Equilibrium",
+    "resultTex": "K_p=\\frac{\\alpha^2}{1-\\alpha^2}P",
+    "resultLabel": "Kc for acetic acid dissociation",
+    "page": 13,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Start $1$ mol $PCl_5$, dissociate fraction $\\alpha$: moles $1-\\alpha,\\alpha,\\alpha$; total $1+\\alpha$.",
+      "marks": [
+       "$1-\\alpha,\\alpha,\\alpha$"
+      ]
+     },
+     {
+      "text": "Partial pressures: mole fraction $\\times P$.",
+      "marks": [
+       "$\\times P$"
+      ]
+     },
+     {
+      "text": "$K_p=(p_{PCl_3}p_{Cl_2})/p_{PCl_5}=[(\\alpha/(1+\\alpha))P]^2/[(1-\\alpha)/(1+\\alpha)P]$.",
+      "marks": [
+       "$K_p=(p_{PCl_3}p_{Cl_2})/p_{PCl_5}=[(\\alpha/(1+\\alpha))P]^2/[(1-\\alpha)/(1+\\alpha)P]$"
+      ]
+     },
+     {
+      "text": "Simplify: $K_p=\\alpha^2P/(1-\\alpha^2)$.",
+      "marks": [
+       "$K_p=\\alpha^2P/(1-\\alpha^2)$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Ideal gas mixture, starting from pure $PCl_5$ in the example",
+     "Degree of dissociation $\\alpha$ defined for the stated initial amount"
+    ],
+    "traps": [
+     "$\\alpha$ depends on pressure here — dilution/low pressure favours dissociation",
+     "Mole table must include total moles for partial pressures"
+    ],
+    "conditions": "Ideal gas mixture."
+   },
+   {
+    "title": "Le Chatelier from $Q$ vs $K$",
+    "topic": "Le Chatelier: Effect of Temperature",
+    "resultTex": "Q<K\\Rightarrow\\text{forward};\\quad Q>K\\Rightarrow\\text{backward}",
+    "resultLabel": "van't Hoff equation (Le Chatelier temperature case)",
+    "page": 34,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$\\Delta G=RT\\ln(Q/K)$ from $\\Delta G=\\Delta G^\\circ+RT\\ln Q$ and $\\Delta G^\\circ=-RT\\ln K$.",
+      "marks": [
+       "$\\Delta G=\\Delta G^\\circ+RT\\ln Q$"
+      ]
+     },
+     {
+      "text": "If $Q<K$, $\\Delta G<0$: forward spontaneous.",
+      "marks": [
+       "$\\Delta G<0$"
+      ]
+     },
+     {
+      "text": "If $Q>K$, $\\Delta G>0$: backward spontaneous.",
+      "marks": [
+       "$\\Delta G>0$"
+      ]
+     },
+     {
+      "text": "Disturbances act by moving $Q$ away from $K$ — Le Chatelier in one line.",
+      "marks": [
+       "$Q$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Constant temperature (so $K$ fixed) and pressure",
+     "$Q$ computed with current, not equilibrium, amounts"
+    ],
+    "traps": [
+     "Catalyst changes rate, not $Q$ vs $K$ position",
+     "Adding inert gas at constant volume does not shift equilibrium; at constant pressure it can"
+    ],
+    "conditions": "Constant $T,P$."
    }
   ]
  },
@@ -85306,6 +86127,220 @@
     ],
     "bankTopic": "Nuclear Chemistry"
    }
+  ],
+  "derivations": [
+   {
+    "title": "Integrated first-order law",
+    "topic": "First Order Kinetics",
+    "resultTex": "k=\\frac{2.303}{t}\\log\\frac{[A]_0}{[A]},\\quad t_{1/2}=\\frac{0.693}{k}",
+    "resultLabel": "First order integrated law",
+    "page": 20,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Rate $-d[A]/dt=k[A]$; separate: $d[A]/[A]=-k\\,dt$.",
+      "marks": [
+       "$d[A]/[A]=-k\\,dt$"
+      ]
+     },
+     {
+      "text": "Integrate: $\\ln[A]=\\ln[A]_0-kt$.",
+      "marks": [
+       "$\\ln[A]=\\ln[A]_0-kt$"
+      ]
+     },
+     {
+      "text": "Convert to $\\log_{10}$: factor $2.303$.",
+      "marks": [
+       "$\\log_{10}$"
+      ]
+     },
+     {
+      "text": "Half-life: $[A]=[A]_0/2$ gives $t_{1/2}=\\ln2/k=0.693/k$, independent of $[A]_0$.",
+      "marks": [
+       "$t_{1/2}=\\ln2/k=0.693/k$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "First order in $A$: rate $=k[A]$",
+     "$k$ constant at fixed temperature"
+    ],
+    "traps": [
+     "$t_{1/2}=0.693/k$ independent of initial concentration — only for first order",
+     "Log base: $2.303\\log$ form vs $\\ln$ form, do not mix"
+    ],
+    "conditions": "First order in $A$."
+   },
+   {
+    "title": "Integrated zero and second order",
+    "topic": "Zero Order Kinetics",
+    "resultTex": "[A]=[A]_0-kt\\ (0th);\\quad \\frac1{[A]}-\\frac1{[A]_0}=kt\\ (2nd)",
+    "resultLabel": "Zero order integrated law",
+    "page": 17,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Zero order: $-d[A]/dt=k$ integrates directly to $[A]=[A]_0-kt$.",
+      "marks": [
+       "$[A]=[A]_0-kt$"
+      ]
+     },
+     {
+      "text": "Second order: $-d[A]/dt=k[A]^2$, separate $d[A]/[A]^2=-k\\,dt$.",
+      "marks": [
+       "$d[A]/[A]^2=-k\\,dt$"
+      ]
+     },
+     {
+      "text": "Integrate: $1/[A]-1/[A]_0=kt$.",
+      "marks": [
+       "$1/[A]-1/[A]_0=kt$"
+      ]
+     },
+     {
+      "text": "Half-lives: $[A]_0/(2k)$ (zero), $1/(k[A]_0)$ (second) — concentration dependent.",
+      "marks": [
+       "$[A]_0/(2k)$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Single-reactant zero/second order forms as stated",
+     "$k$ constant at fixed temperature"
+    ],
+    "traps": [
+     "Zero-order half-life depends on $[A]_0$; second-order half-life is $1/(k[A]_0)$",
+     "Units of $k$ change with order — a quick order check"
+    ],
+    "conditions": "Single reactant forms."
+   },
+   {
+    "title": "Arrhenius equation",
+    "topic": "Arrhenius Equation and the Pre-Exponential Factor",
+    "resultTex": "k=Ae^{-E_a/RT},\\quad \\log\\frac{k_2}{k_1}=\\frac{E_a}{2.303R}\\left(\\frac1{T_1}-\\frac1{T_2}\\right)",
+    "resultLabel": "Arrhenius equation",
+    "page": 52,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Fraction of molecules with energy $\\ge E_a$ scales as $e^{-E_a/RT}$ (Boltzmann).",
+      "marks": [
+       "$e^{-E_a/RT}$"
+      ]
+     },
+     {
+      "text": "Rate constant proportional to that fraction times collision factor $A$.",
+      "marks": [
+       "$A$"
+      ]
+     },
+     {
+      "text": "Take log ratio at two temperatures; $A$ cancels.",
+      "marks": [
+       "$A$"
+      ]
+     },
+     {
+      "text": "Get two-temperature form; slope of $\\ln k$ vs $1/T$ is $-E_a/R$.",
+      "marks": [
+       "$-E_a/R$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "$A$ and $E_a$ approximately temperature independent over the range",
+     "Same mechanism at both temperatures"
+    ],
+    "traps": [
+     "$T$ in kelvin in $1/T_1-1/T_2$",
+     "Catalyst lowers $E_a$; it does not change $\\Delta H$ of reaction"
+    ],
+    "conditions": "$A,E_a$ approx temperature independent."
+   },
+   {
+    "title": "Radioactive decay law",
+    "topic": "First Order Kinetics",
+    "resultTex": "N=N_0e^{-\\lambda t},\\quad t_{1/2}=\\frac{0.693}{\\lambda}",
+    "resultLabel": "First order decay form",
+    "page": 20,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Decay rate proportional to nuclei present: $-dN/dt=\\lambda N$ (first order).",
+      "marks": [
+       "$-dN/dt=\\lambda N$"
+      ]
+     },
+     {
+      "text": "Integrate: $\\ln(N/N_0)=-\\lambda t$.",
+      "marks": [
+       "$\\ln(N/N_0)=-\\lambda t$"
+      ]
+     },
+     {
+      "text": "Half-life from $N=N_0/2$: $t_{1/2}=\\ln2/\\lambda$.",
+      "marks": [
+       "$t_{1/2}=\\ln2/\\lambda$"
+      ]
+     },
+     {
+      "text": "Mean life $\\tau=1/\\lambda=t_{1/2}/0.693$.",
+      "marks": [
+       "$\\tau=1/\\lambda=t_{1/2}/0.693$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Large number of nuclei, statistical law",
+     "Decay constant $\\lambda$ independent of temperature/pressure/chemical state"
+    ],
+    "traps": [
+     "Half-life is not half the total lifetime; after $2t_{1/2}$ one quarter remains",
+     "Activity $A=\\lambda N$ falls with $N$ — $\\lambda$ itself stays constant"
+    ],
+    "conditions": "Large number of nuclei, statistical law."
+   },
+   {
+    "title": "Parallel / consecutive caution via rates",
+    "topic": "Rate Law and Order of Reaction",
+    "resultTex": "\\text{rate law from experiment, not stoichiometry}",
+    "resultLabel": "Overall order is the sum of partial orders",
+    "page": 11,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Order is measured: vary one concentration, observe rate change.",
+      "marks": []
+     },
+     {
+      "text": "Stoichiometric coefficients give order only for elementary steps.",
+      "marks": []
+     },
+     {
+      "text": "Mechanism: slowest step (RDS) controls rate law form.",
+      "marks": []
+     },
+     {
+      "text": "Intermediates eliminated using pre-equilibrium/fast steps.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Honest limit: rate law comes from experiment, not from the balanced equation",
+     "Parallel/consecutive paths need their own rate expressions"
+    ],
+    "traps": [
+     "Reading order off stoichiometric coefficients for a multi-step reaction",
+     "For elementary steps only, molecularity matches the step equation"
+    ],
+    "conditions": "Honest limit: no universal derivation from balanced equation."
+   }
   ]
  },
  "89 CHEMISTRY CHEMISTRY IN EVERYDAY LIFE NOTES BEST1-min.pdf": {
@@ -86719,7 +87754,9 @@
      ]
     }
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Drugs, soaps, food chemicals — factual. Honest none."
  },
  "90 CHEMISTRY COORDINATION COMPOUNDS NOTES BEST1-min.pdf": {
   "topics": [
@@ -90557,6 +91594,179 @@
      "Selectivity rule: strong field ligands prefer d-block metals (except Hg), weak field ligands prefer p-block/Hg — $Pb^{2+}$ forms $PbI_4^{2-}$ but no cyanide complex, while $Ag^+$ binds $CN^-$ yet only precipitates AgI."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "Spin-only magnetic moment",
+    "topic": "Strong and weak field ligands — the FeF6 / Fe(CN)6 pair",
+    "resultTex": "\\mu=\\sqrt{n(n+2)}\\ \\text{BM}",
+    "resultLabel": "Spin-only magnetic moment from unpaired electrons",
+    "page": 53,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Total spin $S=n/2$ for $n$ unpaired electrons.",
+      "marks": [
+       "$S=n/2$"
+      ]
+     },
+     {
+      "text": "Spin-only moment $\\mu=g\\sqrt{S(S+1)}$ BM with $g\\approx2$.",
+      "marks": [
+       "$\\mu=g\\sqrt{S(S+1)}$"
+      ]
+     },
+     {
+      "text": "Substitute $S=n/2$: $\\mu=2\\sqrt{(n/2)(n/2+1)}=\\sqrt{n(n+2)}$ BM.",
+      "marks": [
+       "$\\mu=2\\sqrt{(n/2)(n/2+1)}=\\sqrt{n(n+2)}$"
+      ]
+     },
+     {
+      "text": "Orbital contribution ignored — good for many 3d complexes.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Spin-only approximation: orbital contribution neglected",
+     "$n$ = number of unpaired electrons in the actual (high/low spin) configuration"
+    ],
+    "traps": [
+     "Decide high-spin vs low-spin from ligand strength before counting $n$",
+     "$\\mu$ in Bohr magnetons; $n=0$ means diamagnetic"
+    ],
+    "conditions": "$n$ unpaired electrons."
+   },
+   {
+    "title": "CFSE counting",
+    "topic": "CFSE — crystal field stabilisation energy",
+    "resultTex": "CFSE=(-0.4n_{t_{2g}}+0.6n_{e_g})\\Delta_o\\ (+\\text{pairing})",
+    "resultLabel": "Octahedral CFSE, energy form",
+    "page": 80,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Octahedral splitting: $t_{2g}$ lowered by $0.4\\Delta_o$, $e_g$ raised by $0.6\\Delta_o$ (barycentre preserved: $3(-0.4)+2(0.6)=0$).",
+      "marks": [
+       "$3(-0.4)+2(0.6)=0$"
+      ]
+     },
+     {
+      "text": "Multiply by electron counts and add.",
+      "marks": []
+     },
+     {
+      "text": "Add pairing energy $P$ for each extra pair vs free ion.",
+      "marks": [
+       "$P$"
+      ]
+     },
+     {
+      "text": "Sign/magnitude decides high-spin vs low-spin with $\\Delta_o$ vs $P$.",
+      "marks": [
+       "$\\Delta_o$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/90_CHEMISTRY_COORDINATION_COMPOUNDS_NOTES_BEST1_min/p80_2.png",
+     "page": 80
+    },
+    "assumptions": [
+     "Octahedral splitting: $t_{2g}$ lowered by $0.4\\Delta_o$, $e_g$ raised by $0.6\\Delta_o$",
+     "Pairing energy added separately when pairing occurs"
+    ],
+    "traps": [
+     "Tetrahedral splitting is reversed and smaller, $\\Delta_t\\approx(4/9)\\Delta_o$",
+     "CFSE sign convention: stabilisation quoted negative here, magnitude positive elsewhere — state which"
+    ],
+    "conditions": "Octahedral; tetrahedral splitting reversed, $\\Delta_t\\approx(4/9)\\Delta_o$."
+   },
+   {
+    "title": "EAN rule counting",
+    "topic": "Effective atomic number (EAN)",
+    "resultTex": "EAN=Z-\\text{oxidation state}+2\\times\\text{coordination number}",
+    "resultLabel": "EAN counting rule",
+    "page": 31,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Metal keeps $Z-$ oxidation state electrons after losing oxidised ones.",
+      "marks": [
+       "$Z-$"
+      ]
+     },
+     {
+      "text": "Each ligand donates a pair: $2$ electrons per coordinated ligand (monodentate count).",
+      "marks": [
+       "$2$"
+      ]
+     },
+     {
+      "text": "Sum is effective atomic number around metal.",
+      "marks": []
+     },
+     {
+      "text": "EAN $=$ noble gas number often signals stable complex (rule, not law).",
+      "marks": [
+       "$=$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Counting rule: metal electrons after oxidation state plus $2$ per donor atom",
+     "Monodentate ligands in the simple count"
+    ],
+    "traps": [
+     "EAN $=36/54/86$ is a tendency, not a law — many stable complexes break it",
+     "Bidentate ligand donates $4$ electrons and occupies two coordination sites"
+    ],
+    "conditions": "Counting rule; exceptions exist."
+   },
+   {
+    "title": "Chelate / stability constant relation",
+    "topic": "Stability classification — formation constant, perfect and imperfect complexes",
+    "resultTex": "\\beta_n=K_1K_2\\cdots K_n",
+    "resultLabel": "Overall formation constant from stepwise constants",
+    "page": 32,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Stepwise formation constants multiply when reactions add.",
+      "marks": []
+     },
+     {
+      "text": "Overall formation $M+nL\\rightleftharpoons ML_n$ has $\\beta_n=\\prod K_i$.",
+      "marks": [
+       "$M+nL\\rightleftharpoons ML_n$"
+      ]
+     },
+     {
+      "text": "Chelate effect: ring formation releases extra particles, $\\Delta S>0$.",
+      "marks": [
+       "$\\Delta S>0$"
+      ]
+     },
+     {
+      "text": "Hence chelates have larger $\\beta$ than comparable monodentate ligands.",
+      "marks": [
+       "$\\beta$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Same metal–ligand system, stepwise constants $K_1\\dots K_n$",
+     "Overall constant $\\beta_n$ for forming $ML_n$ from $M+nL$"
+    ],
+    "traps": [
+     "$\\beta_n$ is the product, not the sum, of stepwise constants",
+     "Larger $\\beta$ means more stable complex; chelate effect raises it beyond monodentate analogues"
+    ],
+    "conditions": "Same metal/ligand system."
+   }
   ]
  },
  "91 CHEMISTRY D AND F BLOCK ELEMENTS NOTES BEST1-min.pdf": {
@@ -93471,6 +94681,50 @@
       "Energy gap: 5f 6d 7s < 4f 5d 6s — the actinoid levels lie closer together, so more electrons can take part in bonding."
      ]
     }
+   }
+  ],
+  "derivations": [
+   {
+    "title": "Spin-only moment in d-block",
+    "topic": "Magnetic Behaviour: The Spin-Only Moment",
+    "resultTex": "\\mu=\\sqrt{n(n+2)}\\ \\text{BM}",
+    "resultLabel": "Spin-only magnetic moment",
+    "page": 13,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Same derivation as coordination: $\\mu=g\\sqrt{S(S+1)}$, $S=n/2$, $g\\approx2$.",
+      "marks": [
+       "$\\mu=g\\sqrt{S(S+1)}$"
+      ]
+     },
+     {
+      "text": "Gives $\\sqrt{n(n+2)}$ BM from unpaired count $n$.",
+      "marks": [
+       "$\\sqrt{n(n+2)}$"
+      ]
+     },
+     {
+      "text": "Colour from d–d transitions; $d^0/d^{10}$ colourless in simple cases.",
+      "marks": [
+       "$d^0/d^{10}$"
+      ]
+     },
+     {
+      "text": "Catalytic activity linked to variable oxidation states / surface adsorption — qualitative.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Spin-only approximation, orbital contribution neglected",
+     "$n$ unpaired electrons in the ion as present in the compound"
+    ],
+    "traps": [
+     "Count unpaired electrons for the ion ($Fe^{3+}$ is $d^5$), not the neutral atom",
+     "Half-filled $d^5$ gives maximum $\\mu$ in the 3d series; pairing in strong-field complexes lowers $n$"
+    ],
+    "conditions": "$n$ unpaired electrons."
    }
   ]
  },
@@ -96783,6 +98037,229 @@
      "Precipitation titration $AgNO_3$ into KCl: flat while $Cl^-$ is replaced by $NO_3^-$ of similar mobility, rising only after equivalence when excess $Ag^+$ and $NO_3^-$ accumulate."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "Nernst equation",
+    "topic": "Nernst Equation",
+    "resultTex": "E=E^\\circ-\\frac{RT}{nF}\\ln Q",
+    "resultLabel": "Nernst equation, general form",
+    "page": 17,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$\\Delta G=-nFE$ and $\\Delta G=\\Delta G^\\circ+RT\\ln Q$, with $\\Delta G^\\circ=-nFE^\\circ$.",
+      "marks": [
+       "$\\Delta G=\\Delta G^\\circ+RT\\ln Q$"
+      ]
+     },
+     {
+      "text": "Substitute: $-nFE=-nFE^\\circ+RT\\ln Q$.",
+      "marks": [
+       "$-nFE=-nFE^\\circ+RT\\ln Q$"
+      ]
+     },
+     {
+      "text": "Divide by $-nF$: $E=E^\\circ-(RT/nF)\\ln Q$.",
+      "marks": [
+       "$E=E^\\circ-(RT/nF)\\ln Q$"
+      ]
+     },
+     {
+      "text": "At $298$ K, $2.303RT/F=0.0591$ V gives log$_{10}$ form.",
+      "marks": [
+       "$2.303RT/F=0.0591$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Reversible cell / electrode at equilibrium",
+     "Activities in $Q$ (concentrations as approximation), pure solids omitted"
+    ],
+    "traps": [
+     "$n$ is electrons in the balanced cell reaction as written",
+     "At $298$ K, $2.303RT/F=0.0591$ V — that number is temperature-specific"
+    ],
+    "conditions": "Reversible cell, activities in $Q$."
+   },
+   {
+    "title": "Faraday's laws",
+    "topic": "Faraday's First Law and Electrochemical Equivalent",
+    "resultTex": "w=\\frac{E_{eq}\\times Q}{F}=\\frac{M}{nF}It",
+    "resultLabel": "Faraday's first law",
+    "page": 40,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Charge $Q=It$ carries $Q/F$ moles of electrons ($F=96500$ C/mol).",
+      "marks": [
+       "$F=96500$"
+      ]
+     },
+     {
+      "text": "Depositing one mole of metal needs $n$ moles electrons.",
+      "marks": [
+       "$n$"
+      ]
+     },
+     {
+      "text": "Moles deposited $=Q/(nF)$; mass $=M\\cdot Q/(nF)$.",
+      "marks": [
+       "$=M\\cdot Q/(nF)$"
+      ]
+     },
+     {
+      "text": "Equivalent weight $E_{eq}=M/n$ gives $w=E_{eq}Q/F$.",
+      "marks": [
+       "$w=E_{eq}Q/F$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "100% current efficiency",
+     "Charge $Q=It$ with $t$ in seconds"
+    ],
+    "traps": [
+     "Equivalent mass $M/n$ uses $n$ for the actual electrode reaction",
+     "Same charge deposits equivalents in proportion — series cells trap"
+    ],
+    "conditions": "100% current efficiency assumed."
+   },
+   {
+    "title": "Kohlrausch law and degree of dissociation",
+    "topic": "Kohlrausch's Law",
+    "resultTex": "\\Lambda_m^\\circ=\\lambda_+^\\circ+\\lambda_-^\\circ,\\quad \\alpha=\\Lambda_m/\\Lambda_m^\\circ",
+    "resultLabel": "Kohlrausch's law, molar form",
+    "page": 57,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "At infinite dilution ions move independently; molar conductivity adds ion contributions.",
+      "marks": []
+     },
+     {
+      "text": "For weak electrolyte, only fraction $\\alpha$ ionised, so $\\Lambda_m\\approx\\alpha\\Lambda_m^\\circ$.",
+      "marks": [
+       "$\\Lambda_m\\approx\\alpha\\Lambda_m^\\circ$"
+      ]
+     },
+     {
+      "text": "Hence $\\alpha=\\Lambda_m/\\Lambda_m^\\circ$.",
+      "marks": [
+       "$\\alpha=\\Lambda_m/\\Lambda_m^\\circ$"
+      ]
+     },
+     {
+      "text": "Then $K_a=c\\alpha^2/(1-\\alpha)$ from Ostwald dilution.",
+      "marks": [
+       "$K_a=c\\alpha^2/(1-\\alpha)$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Weak electrolyte, dilute solution",
+     "$\\Lambda_m^\\circ$ from Kohlrausch independent migration of ions"
+    ],
+    "traps": [
+     "$\\alpha=\\Lambda_m/\\Lambda_m^\\circ$ is approximate and for weak electrolytes",
+     "Strong electrolytes: $\\Lambda_m$ falls with $\\sqrt c$ (Debye–Hückel–Onsager), not by dissociation change"
+    ],
+    "conditions": "Weak electrolyte, dilute."
+   },
+   {
+    "title": "Conductivity relations",
+    "topic": "Resistance, Cell Constant and Conductivity",
+    "resultTex": "\\kappa=\\frac{1}{R}\\cdot\\frac{l}{A},\\quad \\Lambda_m=\\frac{\\kappa\\times1000}{M}",
+    "resultLabel": "Conductivity from conductance and cell constant",
+    "page": 52,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Resistance $R=\\rho l/A$; conductivity $\\kappa=1/\\rho$.",
+      "marks": [
+       "$\\kappa=1/\\rho$"
+      ]
+     },
+     {
+      "text": "So $\\kappa=(1/R)(l/A)$; $l/A$ is cell constant.",
+      "marks": [
+       "$\\kappa=(1/R)(l/A)$"
+      ]
+     },
+     {
+      "text": "Molar conductivity: conductivity per mole per litre, $\\Lambda_m=\\kappa\\times1000/M$ (cm units).",
+      "marks": [
+       "$\\Lambda_m=\\kappa\\times1000/M$"
+      ]
+     },
+     {
+      "text": "Dilution lowers $\\kappa$ but raises $\\Lambda_m$.",
+      "marks": [
+       "$\\Lambda_m$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/92_CHEMISTRY_ELECTROCHEMISTRY_NOTES_BEST1_min/p52_1.png",
+     "page": 52
+    },
+    "assumptions": [
+     "Cell constant $l/A$ known or calibrated",
+     "Units matched: $\\kappa$ in S cm$^{-1}$, concentration in mol L$^{-1}$ for the $\\times1000$ form"
+    ],
+    "traps": [
+     "$\\kappa$ (conductivity) vs $\\Lambda_m$ (molar conductivity) — dilution moves them oppositely",
+     "Resistance measured with AC to avoid electrolysis/polarisation"
+    ],
+    "conditions": "Units must match (S cm$^{-1}$, mol L$^{-1}$)."
+   },
+   {
+    "title": "$\\Delta G^\\circ$ and equilibrium from $E^\\circ$",
+    "topic": "Combining Half-Cell Potentials via ΔG",
+    "resultTex": "\\Delta G^\\circ=-nFE^\\circ=-RT\\ln K",
+    "resultLabel": "The bridge between free energy and potential",
+    "page": 18,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Maximum electrical work $=nFE$; $\\Delta G=-w_{max}$ for reversible cell.",
+      "marks": [
+       "$\\Delta G=-w_{max}$"
+      ]
+     },
+     {
+      "text": "Standard: $\\Delta G^\\circ=-nFE^\\circ$.",
+      "marks": [
+       "$\\Delta G^\\circ=-nFE^\\circ$"
+      ]
+     },
+     {
+      "text": "Equate with $-RT\\ln K$ to get $K$ from $E^\\circ$.",
+      "marks": [
+       "$-RT\\ln K$"
+      ]
+     },
+     {
+      "text": "Positive $E^\\circ$ means $K>1$, spontaneous as written.",
+      "marks": [
+       "$E^\\circ$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Reversible, standard states",
+     "$n$ electrons in the balanced reaction"
+    ],
+    "traps": [
+     "Sign chain: $E^\\circ>0\\Rightarrow\\Delta G^\\circ<0\\Rightarrow K>1$",
+     "Doubling the reaction doubles $\\Delta G^\\circ$ and $n$, but $E^\\circ$ stays the same"
+    ],
+    "conditions": "Reversible, standard states."
+   }
   ]
  },
  "93 CHEMISTRY ENVIRONMENTAL CHEMISTRY NOTES BEST1-min.pdf": {
@@ -98117,6 +99594,46 @@
      "Green chemistry is measured three ways: reduction in material use, energy consumption and waste generation."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "BOD/COD meaning",
+    "topic": "BOD, Chemical Pollutants and Eutrophication",
+    "resultTex": "BOD\\propto\\text{biodegradable organic load}",
+    "resultLabel": null,
+    "page": 18,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "BOD: oxygen microbes consume oxidising biodegradable matter in 5 days.",
+      "marks": []
+     },
+     {
+      "text": "COD: oxygen equivalent for chemical oxidation of total oxidisable matter.",
+      "marks": []
+     },
+     {
+      "text": "COD $\\ge$ BOD generally; ratio indicates biodegradability.",
+      "marks": [
+       "$\\ge$"
+      ]
+     },
+     {
+      "text": "Definitions/measurement, no derivation.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Standard BOD test conditions (fixed days, temperature)",
+     "BOD measures biodegradable organic load via oxygen demand"
+    ],
+    "traps": [
+     "BOD and COD are not interchangeable: COD also oxidises non-biodegradable matter",
+     "High BOD means more pollution, not cleaner water"
+    ],
+    "conditions": "Standard test conditions."
+   }
   ]
  },
  "94 CHEMISTRY ETHERS NOTES BEST1-min.pdf": {
@@ -99271,7 +100788,9 @@
      "The -OR group directs ortho/para like phenol's -OH, but the ring oxygen is alkylated, so the products are bromo- and nitro-anisoles, not phenols."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Preparations and cleavage reactions. Honest none."
  },
  "95 CHEMISTRY GASES AND LIQUID STATES NOTES BEST1-min.pdf": {
   "topics": [
@@ -101864,6 +103383,269 @@
       "$\\frac{P_cV_c}{RT_c} = \\frac{3}{8}$"
      ]
     }
+   }
+  ],
+  "derivations": [
+   {
+    "title": "Ideal gas equation from laws",
+    "topic": "Avogadro's Law and the Ideal Gas Equation",
+    "resultTex": "PV=nRT",
+    "resultLabel": "Ideal gas equation",
+    "page": 11,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Boyle: $V\\propto1/P$ (const $T$); Charles: $V\\propto T$ (const $P$); Avogadro: $V\\propto n$.",
+      "marks": [
+       "$V\\propto1/P$"
+      ]
+     },
+     {
+      "text": "Combine: $V\\propto nT/P$.",
+      "marks": [
+       "$V\\propto nT/P$"
+      ]
+     },
+     {
+      "text": "Proportionality constant is $R$: $PV=nRT$.",
+      "marks": [
+       "$PV=nRT$"
+      ]
+     },
+     {
+      "text": "$R$ value depends on units chosen.",
+      "marks": [
+       "$R$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Ideal gas limit: low pressure, high temperature",
+     "Point particles, no intermolecular forces"
+    ],
+    "traps": [
+     "$T$ in kelvin, and $R$ units must match $P,V$ units",
+     "Real gases deviate most at high $P$, low $T$ — near liquefaction"
+    ],
+    "conditions": "Ideal gas limit: low $P$, high $T$."
+   },
+   {
+    "title": "Kinetic theory pressure and rms speed",
+    "topic": "Kinetic Theory of Gases — Postulates and the Pressure Equation",
+    "resultTex": "PV=\\frac13mn\\overline{c^2},\\quad c_{rms}=\\sqrt{\\frac{3RT}{M}}",
+    "resultLabel": "Pressure of one mole of gas",
+    "page": 35,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Molecule hitting wall reverses momentum component; summing collisions gives $P=(1/3)\\rho\\overline{c^2}$.",
+      "marks": [
+       "$P=(1/3)\\rho\\overline{c^2}$"
+      ]
+     },
+     {
+      "text": "With $PV=nRT$ and $\\rho=mn/V$: $\\frac13 M\\overline{c^2}=RT$ per mole.",
+      "marks": [
+       "$\\frac13 M\\overline{c^2}=RT$"
+      ]
+     },
+     {
+      "text": "So $c_{rms}=\\sqrt{\\overline{c^2}}=\\sqrt{3RT/M}$.",
+      "marks": [
+       "$c_{rms}=\\sqrt{\\overline{c^2}}=\\sqrt{3RT/M}$"
+      ]
+     },
+     {
+      "text": "Mean KE per mole $=\\frac32RT$ follows.",
+      "marks": [
+       "$=\\frac32RT$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Ideal gas kinetic postulates: elastic collisions, negligible molecular volume",
+     "Isotropic velocities, $\\overline{c^2}$ mean square speed"
+    ],
+    "traps": [
+     "$c_{rms}=\\sqrt{3RT/M}$ uses molar mass in kg mol$^{-1}$ for SI speed",
+     "$c_{rms}>\\bar c>c_{mp}$ ordering of speeds"
+    ],
+    "conditions": "Ideal gas, elastic collisions."
+   },
+   {
+    "title": "Graham's law of diffusion",
+    "topic": "Graham's Law of Effusion and Diffusion",
+    "resultTex": "\\frac{r_1}{r_2}=\\sqrt{\\frac{M_2}{M_1}}",
+    "resultLabel": "Graham's law under identical conditions",
+    "page": 27,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Diffusion/effusion rate proportional to molecular speed.",
+      "marks": []
+     },
+     {
+      "text": "Speed scales as $\\sqrt{T/M}$ at fixed $T$: $c\\propto1/\\sqrt M$.",
+      "marks": [
+       "$c\\propto1/\\sqrt M$"
+      ]
+     },
+     {
+      "text": "Ratio for two gases: $r_1/r_2=\\sqrt{M_2/M_1}$.",
+      "marks": [
+       "$r_1/r_2=\\sqrt{M_2/M_1}$"
+      ]
+     },
+     {
+      "text": "Same $T,P$ conditions.",
+      "marks": [
+       "$T,P$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/95_CHEMISTRY_GASES_AND_LIQUID_STATES_NOTES_BEST1_min/p27_2.png",
+     "page": 27
+    },
+    "assumptions": [
+     "Effusion through a small hole, same $T$ and $P$ for both gases",
+     "Ideal gas behaviour"
+    ],
+    "traps": [
+     "Rate ratio is inverse square root of molar masses: lighter is faster",
+     "Diffusion in a medium is slower/more complex than effusion into vacuum"
+    ],
+    "conditions": "Effusion through small hole best case."
+   },
+   {
+    "title": "van der Waals equation meaning",
+    "topic": "Pressure Correction and the van der Waals Equation",
+    "resultTex": "\\left(P+\\frac{an^2}{V^2}\\right)(V-nb)=nRT",
+    "resultLabel": "van der Waals equation for n moles",
+    "page": 55,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Finite molecular size reduces free volume: $V\\to V-nb$.",
+      "marks": [
+       "$V\\to V-nb$"
+      ]
+     },
+     {
+      "text": "Attractions pull molecules from wall, reducing pressure by term $\\propto$ density squared: $an^2/V^2$.",
+      "marks": [
+       "$an^2/V^2$"
+      ]
+     },
+     {
+      "text": "Correct ideal equation for both effects.",
+      "marks": []
+     },
+     {
+      "text": "At low density corrections vanish, ideal law recovered.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "van der Waals model: $a$ for attractions, $b$ for molecular volume",
+     "$a,b$ constants specific to each gas"
+    ],
+    "traps": [
+     "Pressure correction adds to measured $P$; volume correction subtracts from $V$",
+     "At low $P$/high $T$ it reduces to ideal gas — check limits"
+    ],
+    "conditions": "$a,b$ gas-specific constants."
+   },
+   {
+    "title": "Dalton partial pressures",
+    "topic": "Dalton's Law of Partial Pressures",
+    "resultTex": "p_i=x_iP_{total}",
+    "resultLabel": "Dalton's law — total pressure of a mixture",
+    "page": 22,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Each gas exerts pressure as if alone in volume: $p_i=n_iRT/V$.",
+      "marks": [
+       "$p_i=n_iRT/V$"
+      ]
+     },
+     {
+      "text": "Total $P=n_{total}RT/V$.",
+      "marks": [
+       "$P=n_{total}RT/V$"
+      ]
+     },
+     {
+      "text": "Divide: $p_i/P=n_i/n_{total}=x_i$.",
+      "marks": [
+       "$p_i/P=n_i/n_{total}=x_i$"
+      ]
+     },
+     {
+      "text": "Hence $p_i=x_iP$.",
+      "marks": [
+       "$p_i=x_iP$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Ideal mixture, gases do not react with each other",
+     "Partial pressure defined as pressure if alone in the volume"
+    ],
+    "traps": [
+     "Mole fraction uses total moles including all gases present",
+     "Collecting gas over water: subtract aqueous tension from total pressure"
+    ],
+    "conditions": "Ideal mixture, no reaction."
+   },
+   {
+    "title": "Compressibility and critical constants",
+    "topic": "Compressibility Factor $Z$",
+    "resultTex": "Z=\\frac{PV}{nRT},\\quad T_c=\\frac{8a}{27Rb}",
+    "resultLabel": "Compressibility factor in four data forms",
+    "page": 57,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$Z=1$ ideal; $Z<1$ attractions dominate, $Z>1$ size/repulsion dominates.",
+      "marks": [
+       "$Z=1$"
+      ]
+     },
+     {
+      "text": "Critical point is inflection of van der Waals isotherm: $(\\partial P/\\partial V)_T=0$, second derivative $0$.",
+      "marks": [
+       "$(\\partial P/\\partial V)_T=0$"
+      ]
+     },
+     {
+      "text": "Solving gives $V_c=3nb$, $T_c=8a/(27Rb)$, $P_c=a/(27b^2)$.",
+      "marks": [
+       "$T_c=8a/(27Rb)$"
+      ]
+     },
+     {
+      "text": "Above $T_c$ gas cannot be liquefied by pressure alone.",
+      "marks": [
+       "$T_c$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "$Z=PV/nRT$ measures deviation from ideal",
+     "Critical constants from van der Waals model values"
+    ],
+    "traps": [
+     "$Z=1$ ideal; $Z<1$ attractions dominate, $Z>1$ repulsions/size dominate",
+     "$T_c$ is the temperature above which gas cannot be liquefied by pressure alone"
+    ],
+    "conditions": "van der Waals model values."
    }
   ]
  },
@@ -106001,6 +107783,84 @@
      "The gas names the reagent: $H_2$ from Na or NaH, $NH_3$ from $NaNH_2$, $CH_4$ from $CH_3Li$, $CO_2$ from $NaHCO_3$ — if the acid is strong enough."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "Degree of unsaturation (index of hydrogen deficiency)",
+    "topic": "Mesomeric Effect: +M and −M",
+    "resultTex": "DU=C-\\frac{H+X}{2}+\\frac{N}{2}+1",
+    "resultLabel": null,
+    "page": 81,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Saturated acyclic alkane $C_c$ has $2c+2$ H; each ring/double bond removes $2$ H.",
+      "marks": [
+       "$2c+2$"
+      ]
+     },
+     {
+      "text": "Deficiency $=(2c+2-h)/2=c-h/2+1$ counts rings+$\\pi$ bonds.",
+      "marks": [
+       "$=(2c+2-h)/2=c-h/2+1$"
+      ]
+     },
+     {
+      "text": "Halogen counts as H; nitrogen adds one H capacity: adjust formula as stated.",
+      "marks": []
+     },
+     {
+      "text": "Oxygen ignored (divalent insertion changes nothing).",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Molecular formula known, neutral molecule",
+     "Halogens count as hydrogens, nitrogen adds half, oxygen ignored"
+    ],
+    "traps": [
+     "DU must be a non-negative integer — a fraction signals a wrong formula/charge",
+     "DU counts rings plus $\\pi$ bonds together; benzene DU $=4$ (one ring + three double bonds)"
+    ],
+    "conditions": "Formula known; DU must be non-negative integer."
+   },
+   {
+    "title": "Inductive/resonance are qualitative — honest note",
+    "topic": "Inductive Effect: Definition and Characteristics",
+    "resultTex": "\\text{no mathematical derivation; order from electron-density argument}",
+    "resultLabel": "Inductive effect weakens as distance from the group grows",
+    "page": 8,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Inductive, resonance, hyperconjugation effects are explained by electron movement, not derived equations.",
+      "marks": []
+     },
+     {
+      "text": "Orders (e.g. carbocation stability) follow from counting stabilising structures/alkyl groups.",
+      "marks": []
+     },
+     {
+      "text": "Present as reasoning in core ideas, not as Derivations.",
+      "marks": []
+     },
+     {
+      "text": "Included here only to mark honestly: no formula derivation exists.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Qualitative electron-density argument, no mathematical derivation",
+     "Orders from electronegativity/resonance structures"
+    ],
+    "traps": [
+     "Resonance structures are not real separate molecules in equilibrium",
+     "Inductive effect weakens with distance; resonance needs conjugation/planarity"
+    ],
+    "conditions": "Qualitative chapter core."
+   }
   ]
  },
  "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf": {
@@ -108682,6 +110542,211 @@
      ]
     }
    }
+  ],
+  "derivations": [
+   {
+    "title": "Mole and molar mass relations",
+    "topic": "The Mole and Avogadro's Number",
+    "resultTex": "n=\\frac{w}{M}=\\frac{N}{N_A}=\\frac{V_{STP}}{22.4\\text{ L}}",
+    "resultLabel": "Moles from particle count",
+    "page": 7,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "One mole contains $N_A$ particles and weighs $M$ grams (molar mass).",
+      "marks": [
+       "$N_A$"
+      ]
+     },
+     {
+      "text": "So $n=w/M=N/N_A$.",
+      "marks": [
+       "$n=w/M=N/N_A$"
+      ]
+     },
+     {
+      "text": "Ideal gas at STP: $V=nRT/P$ evaluates to $22.4$ L per mole (old STP).",
+      "marks": [
+       "$V=nRT/P$"
+      ]
+     },
+     {
+      "text": "Check STP convention used in question.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Molar mass $M$ for the substance as written",
+     "Gas volume form only for ideal gas at the stated STP"
+    ],
+    "traps": [
+     "$22.4$ L mol$^{-1}$ belongs to old STP ($273$ K, $1$ atm); check which STP the question uses",
+     "$N_A$ particles per mole of the specified entity (atoms vs molecules)"
+    ],
+    "conditions": "Gas volume form for ideal gas at stated STP."
+   },
+   {
+    "title": "Empirical / molecular formula",
+    "topic": "Empirical and Molecular Formula",
+    "resultTex": "M_{molecular}=n\\times M_{empirical}",
+    "resultLabel": "Scaling the empirical formula",
+    "page": 22,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "% composition gives mole ratio of atoms; divide by smallest, round to integers: empirical formula.",
+      "marks": []
+     },
+     {
+      "text": "Molecular formula is whole-number multiple of empirical.",
+      "marks": []
+     },
+     {
+      "text": "Multiple $n=M_{molecular}/M_{empirical}$ from measured molar mass.",
+      "marks": [
+       "$n=M_{molecular}/M_{empirical}$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Pure compound, percentage composition accurate",
+     "Molecular mass known for the multiplier $n$"
+    ],
+    "traps": [
+     "Empirical formula is simplest ratio — rounding ratios needs care (e.g. $1:1.5\\to2:3$)",
+     "$n=M_{molecular}/M_{empirical}$ must come out a whole number"
+    ],
+    "conditions": "Pure compound."
+   },
+   {
+    "title": "Concentration conversions",
+    "topic": "Molarity",
+    "resultTex": "M=\\frac{n}{V(L)},\\quad m=\\frac{n}{\\text{kg solvent}},\\quad x_i=\\frac{n_i}{\\sum n}",
+    "resultLabel": "Molarity definition",
+    "page": 28,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Molarity: moles per litre solution (temperature dependent via volume).",
+      "marks": []
+     },
+     {
+      "text": "Molality: moles per kg solvent (temperature independent).",
+      "marks": []
+     },
+     {
+      "text": "Mole fraction: share of total moles, sums to $1$.",
+      "marks": [
+       "$1$"
+      ]
+     },
+     {
+      "text": "% w/w, ppm are mass-share versions of same idea.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Definitions: molarity per litre of solution, molality per kg of solvent",
+     "Mole fraction over total moles"
+    ],
+    "traps": [
+     "Molarity changes with temperature (volume), molality does not",
+     "Using solvent volume instead of solution volume for molarity"
+    ],
+    "conditions": "Definitions; watch solution vs solvent."
+   },
+   {
+    "title": "Limiting reagent logic",
+    "topic": "Limiting Reagent",
+    "resultTex": "\\text{extent}=\\min_i\\frac{n_i}{\\nu_i}",
+    "resultLabel": "Limiting reagent test",
+    "page": 40,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Reaction consumes reagents in stoichiometric ratio $\\nu_i$.",
+      "marks": [
+       "$\\nu_i$"
+      ]
+     },
+     {
+      "text": "Each reagent allows extent $n_i/\\nu_i$; smallest runs out first.",
+      "marks": [
+       "$n_i/\\nu_i$"
+      ]
+     },
+     {
+      "text": "That reagent limits product: $n_{product}=\\nu_{product}\\times\\text{extent}$.",
+      "marks": [
+       "$n_{product}=\\nu_{product}\\times\\text{extent}$"
+      ]
+     },
+     {
+      "text": "% yield $=$ actual/theoretical $\\times100$.",
+      "marks": [
+       "$\\times100$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Complete reaction assumed for theoretical yield",
+     "Extent limited by smallest $n_i/\\nu_i$"
+    ],
+    "traps": [
+     "Compare moles divided by stoichiometric coefficient, not raw moles",
+     "Excess reagent remains; limiting reagent is fully consumed only in the ideal calculation"
+    ],
+    "conditions": "Complete reaction assumed for theoretical yield."
+   },
+   {
+    "title": "Dilution equation",
+    "topic": "Dilution of Solutions",
+    "resultTex": "M_1V_1=M_2V_2",
+    "resultLabel": "Dilution equation",
+    "page": 33,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Moles of solute before dilution: $n=M_1V_1$.",
+      "marks": [
+       "$n=M_1V_1$"
+      ]
+     },
+     {
+      "text": "Adding solvent changes volume, not moles of solute.",
+      "marks": []
+     },
+     {
+      "text": "After dilution $n=M_2V_2$.",
+      "marks": [
+       "$n=M_2V_2$"
+      ]
+     },
+     {
+      "text": "Equate: $M_1V_1=M_2V_2$; mixing uses total moles over total volume.",
+      "marks": [
+       "$M_1V_1=M_2V_2$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/97_CHEMISTRY_GENERAL_TOPICS_AND_MOLE_CONCEPT_NOTES_BEST1_min/p33_1.png",
+     "page": 33
+    },
+    "assumptions": [
+     "No reaction or precipitation on dilution",
+     "Moles of solute unchanged"
+    ],
+    "traps": [
+     "$M_1V_1=M_2V_2$ only when solute amount is conserved",
+     "Volumes are not always additive on mixing — final volume is measured, not summed, in precise work"
+    ],
+    "conditions": "No reaction or precipitation on dilution."
+   }
   ]
  },
  "98 CHEMISTRY HYDROGEN AND ITS COMPOUNDS NOTES BEST1-min.pdf": {
@@ -110281,6 +112346,50 @@
       "Solid phase: O–H 0.98 Å, O–O 1.46 Å, bond angle $101.9^{\\circ}$, dihedral angle $90.2^{\\circ}$."
      ]
     }
+   }
+  ],
+  "derivations": [
+   {
+    "title": "Hardness of water counting",
+    "topic": "Hard and Soft Water: Temporary Hardness and Its Removal",
+    "resultTex": "\\text{hardness as ppm }CaCO_3\\text{ equivalent}",
+    "resultLabel": null,
+    "page": 23,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Hardness from Ca$^{2+}$/Mg$^{2+}$ expressed as equivalent CaCO$_3$ mass per litre.",
+      "marks": [
+       "$^{2+}$"
+      ]
+     },
+     {
+      "text": "Convert moles of divalent ion to same equivalents of CaCO$_3$ ($100$ g per mole divalent).",
+      "marks": [
+       "$100$"
+      ]
+     },
+     {
+      "text": "ppm $=$ mg/L as CaCO$_3$.",
+      "marks": [
+       "$_3$"
+      ]
+     },
+     {
+      "text": "Counting/conversion, not deep derivation.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Hardness expressed as equivalent ppm of $CaCO_3$",
+     "Temporary hardness from bicarbonates, permanent from chlorides/sulphates"
+    ],
+    "traps": [
+     "Equivalent basis: convert each salt by equivalent mass, not by its own mass directly",
+     "Boiling removes temporary hardness only, not permanent"
+    ],
+    "conditions": "Equivalent basis."
    }
   ]
  },
@@ -113240,6 +115349,270 @@
      "Stepwise formation constants multiply: $K_f = K_{f_1}K_{f_2}$ for $Ag^+ + 2NH_3 \\rightleftharpoons Ag(NH_3)_2^+$, and $K_{inst} = 1/K_f$.",
      "Ammonia is consumed by complexation: free $[NH_3] = z - 2y$, so $K_{SP}K_f = x^2/(z-2x)^2$ — the $2x$ term is where students lose marks."
     ]
+   }
+  ],
+  "derivations": [
+   {
+    "title": "pH and $K_w$",
+    "topic": "pH, pOH and the pH Scale",
+    "resultTex": "pH+pOH=14\\ (25^\\circ C),\\quad K_w=[H^+][OH^-]=10^{-14}",
+    "resultLabel": "pH of a dilute aqueous solution",
+    "page": 9,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Water autoionisation: $K_w=[H^+][OH^-]$ (activities).",
+      "marks": [
+       "$K_w=[H^+][OH^-]$"
+      ]
+     },
+     {
+      "text": "Take $-\\log$: $pK_w=pH+pOH$.",
+      "marks": [
+       "$pK_w=pH+pOH$"
+      ]
+     },
+     {
+      "text": "At $25^\\circ$C $K_w=10^{-14}$, so sum $=14$.",
+      "marks": [
+       "$K_w=10^{-14}$"
+      ]
+     },
+     {
+      "text": "At other temperatures $K_w$ changes; neutral pH is $pK_w/2$, not always $7$.",
+      "marks": [
+       "$pK_w/2$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Dilute aqueous solution",
+     "$K_w=10^{-14}$ at $25^\\circ$C specifically"
+    ],
+    "traps": [
+     "pH $+$ pOH $=14$ only at $25^\\circ$C; neutral pH shifts with temperature",
+     "pH of a strong acid diluted below $10^{-7}$ M tends to $7$, never crosses it"
+    ],
+    "conditions": "Dilute aqueous solution."
+   },
+   {
+    "title": "Weak acid pH",
+    "topic": "pH of a Weak Acid Solution",
+    "resultTex": "[H^+]\\approx\\sqrt{K_a c},\\quad pH=\\frac12(pK_a-\\log c)",
+    "resultLabel": "Degree of ionisation of a weak acid (alpha small)",
+    "page": 16,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$HA\\rightleftharpoons H^++A^-$, degree $\\alpha$: $K_a=c\\alpha^2/(1-\\alpha)$.",
+      "marks": [
+       "$HA\\rightleftharpoons H^++A^-$"
+      ]
+     },
+     {
+      "text": "If $\\alpha\\ll1$, $K_a\\approx c\\alpha^2$, so $\\alpha=\\sqrt{K_a/c}$.",
+      "marks": [
+       "$K_a\\approx c\\alpha^2$"
+      ]
+     },
+     {
+      "text": "$[H^+]=c\\alpha=\\sqrt{K_ac}$.",
+      "marks": [
+       "$[H^+]=c\\alpha=\\sqrt{K_ac}$"
+      ]
+     },
+     {
+      "text": "Take $-\\log$: $pH=\\frac12(pK_a-\\log c)$.",
+      "marks": [
+       "$pH=\\frac12(pK_a-\\log c)$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Weak acid, degree of dissociation small ($\\alpha\\ll1$)",
+     "No common ion present"
+    ],
+    "traps": [
+     "Approximation fails for very dilute or stronger weak acids — solve the quadratic",
+     "Formula uses concentration $c$; dilution raises $\\alpha$ but lowers $[H^+]$"
+    ],
+    "conditions": "$\\alpha$ small, no common ion."
+   },
+   {
+    "title": "Buffer Henderson–Hasselbalch",
+    "topic": "Buffer Solutions — Types",
+    "resultTex": "pH=pK_a+\\log\\frac{[salt]}{[acid]}",
+    "resultLabel": "Single-substance buffer (weak acid–weak base salt)",
+    "page": 36,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$K_a=[H^+][A^-]/[HA]$ rearranged: $[H^+]=K_a[HA]/[A^-]$.",
+      "marks": [
+       "$K_a=[H^+][A^-]/[HA]$"
+      ]
+     },
+     {
+      "text": "In buffer, $[A^-]\\approx[salt]$, $[HA]\\approx[acid]$ (common ion suppresses change).",
+      "marks": [
+       "$[A^-]\\approx[salt]$"
+      ]
+     },
+     {
+      "text": "Take $-\\log$: $pH=pK_a+\\log([salt]/[acid])$.",
+      "marks": [
+       "$pH=pK_a+\\log([salt]/[acid])$"
+      ]
+     },
+     {
+      "text": "Equal amounts give $pH=pK_a$, maximum buffer capacity region.",
+      "marks": [
+       "$pH=pK_a$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Acidic buffer: weak acid plus its salt",
+     "Concentrations of salt/acid approximate equilibrium values (buffer approximation)"
+    ],
+    "traps": [
+     "Log term is [salt]/[acid] for acidic buffer; base buffer uses pOH form",
+     "Buffer capacity is best near pH $=pK_a$ and fails on large additions"
+    ],
+    "conditions": "Acidic buffer; base form analogous with $pOH$."
+   },
+   {
+    "title": "Salt hydrolysis pH (weak acid–strong base)",
+    "topic": "Salts of Strong Acid and Strong Base — No Hydrolysis",
+    "resultTex": "pH=7+\\frac12(pK_a+\\log c)\\ (25^\\circ C)",
+    "resultLabel": "Complete dissociation, followed by no hydrolysis",
+    "page": 28,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Anion hydrolyses: $A^-+H_2O\\rightleftharpoons HA+OH^-$, $K_h=K_w/K_a$.",
+      "marks": [
+       "$A^-+H_2O\\rightleftharpoons HA+OH^-$"
+      ]
+     },
+     {
+      "text": "Like weak base: $[OH^-]=\\sqrt{K_hc}=\\sqrt{K_wc/K_a}$.",
+      "marks": [
+       "$[OH^-]=\\sqrt{K_hc}=\\sqrt{K_wc/K_a}$"
+      ]
+     },
+     {
+      "text": "Convert to pH using $pH+pOH=14$.",
+      "marks": [
+       "$pH+pOH=14$"
+      ]
+     },
+     {
+      "text": "Simplify to $7+\\frac12(pK_a+\\log c)$; solution basic as expected.",
+      "marks": [
+       "$7+\\frac12(pK_a+\\log c)$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Salt of weak acid and strong base, dilute, $25^\\circ$C form",
+     "Hydrolysis of the anion only"
+    ],
+    "traps": [
+     "Solution is basic (pH $>7$); the mirror salt (weak base–strong acid) is acidic",
+     "Formula carries $+\\log c$ here; the acidic-salt form carries $-\\log c$ pattern — do not swap"
+    ],
+    "conditions": "Dilute, $25^\\circ$C form."
+   },
+   {
+    "title": "Solubility product and solubility",
+    "topic": "Solubility and the Solubility Product $K_{SP}$",
+    "resultTex": "A_xB_y:\\ K_{sp}=(xs)^x(ys)^y",
+    "resultLabel": null,
+    "page": 57,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Saturated solution: solid $\\rightleftharpoons xA+yB$; solubility $s$ mol/L dissolves.",
+      "marks": [
+       "$\\rightleftharpoons xA+yB$"
+      ]
+     },
+     {
+      "text": "Then $[A]=xs$, $[B]=ys$.",
+      "marks": [
+       "$[A]=xs$"
+      ]
+     },
+     {
+      "text": "$K_{sp}=[A]^x[B]^y=(xs)^x(ys)^y$.",
+      "marks": [
+       "$K_{sp}=[A]^x[B]^y=(xs)^x(ys)^y$"
+      ]
+     },
+     {
+      "text": "Precipitation when ionic product $Q>K_{sp}$.",
+      "marks": [
+       "$Q>K_{sp}$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Saturated solution in equilibrium with solid",
+     "Activities approximated by concentrations, no common ion"
+    ],
+    "traps": [
+     "$K_{sp}=(xs)^x(ys)^y$ — stoichiometric powers and coefficients both matter",
+     "Comparing $K_{sp}$ alone across different stoichiometries does not rank solubility"
+    ],
+    "conditions": "No common ion; activities approximated by concentrations."
+   },
+   {
+    "title": "Common ion effect from $K_{sp}$/$K_a$",
+    "topic": "Common Ion Effect on Solubility",
+    "resultTex": "\\text{added common ion shifts equilibrium back (}Q>K\\text{)}",
+    "resultLabel": "Solubility x of AgCl in a solution holding C M of a common ion",
+    "page": 61,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Adding product ion raises $Q$ above $K$.",
+      "marks": [
+       "$Q$"
+      ]
+     },
+     {
+      "text": "System shifts backward to restore $Q=K$ (Le Chatelier).",
+      "marks": [
+       "$Q=K$"
+      ]
+     },
+     {
+      "text": "Solubility/dissociation falls; calculate with new ion concentration in $K$ expression.",
+      "marks": [
+       "$K$"
+      ]
+     },
+     {
+      "text": "Basis of group separation in qualitative analysis.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Constant temperature, so $K_{sp}$/$K_a$ fixed",
+     "Added ion is genuinely common to the equilibrium"
+    ],
+    "traps": [
+     "Common ion suppresses dissociation/solubility but $K$ itself does not change",
+     "Salt effect (non-common ion) can slightly increase solubility — opposite direction"
+    ],
+    "conditions": "Constant temperature."
    }
   ]
  },
@@ -117070,6 +119443,87 @@
      ]
     }
    }
+  ],
+  "derivations": [
+   {
+    "title": "Optical activity counting (simple cases)",
+    "topic": "Counting Total Stereoisomers",
+    "resultTex": "\\text{max stereoisomers}=2^n\\ (n\\text{ stereocentres, no symmetry})",
+    "resultLabel": "Total stereoisomers, unsymmetrical",
+    "page": 89,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Each stereocentre independently $R$ or $S$: $2$ choices.",
+      "marks": [
+       "$R$"
+      ]
+     },
+     {
+      "text": "Multiply over $n$ centres: $2^n$ combinations.",
+      "marks": [
+       "$2^n$"
+      ]
+     },
+     {
+      "text": "Symmetry/meso forms reduce count below maximum.",
+      "marks": []
+     },
+     {
+      "text": "Enantiomer pairs have equal opposite rotation; meso is inactive by internal compensation.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "$n$ stereocentres, no symmetry in the molecule",
+     "Maximum count $2^n$"
+    ],
+    "traps": [
+     "Meso forms from internal symmetry reduce the count below $2^n$",
+     "Pseudoasymmetric centres and E/Z elements change the counting"
+    ],
+    "conditions": "No symmetry assumed for maximum."
+   },
+   {
+    "title": "Specific rotation",
+    "topic": "Optical Activity, the Polarimeter and Specific Rotation",
+    "resultTex": "[\\alpha]=\\frac{\\alpha_{obs}}{l\\cdot c}",
+    "resultLabel": "Specific rotation",
+    "page": 73,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Observed rotation scales with path length $l$ and concentration $c$.",
+      "marks": [
+       "$l$"
+      ]
+     },
+     {
+      "text": "Normalising by both gives specific rotation, a compound constant at given $\\lambda,T$.",
+      "marks": [
+       "$\\lambda,T$"
+      ]
+     },
+     {
+      "text": "Enantiomeric excess from observed vs pure rotation ratio.",
+      "marks": []
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/100_CHEMISTRY_ISOMERISM_NOTES_BEST1_min/p72_1.png",
+     "page": 72
+    },
+    "assumptions": [
+     "Path length $l$ and concentration $c$ in the convention stated in notes",
+     "Monochromatic light, fixed temperature/solvent"
+    ],
+    "traps": [
+     "Specific rotation depends on solvent, temperature and wavelength — values are not universal constants",
+     "Racemic mixture rotation zero by cancellation, not because molecules are achiral"
+    ],
+    "conditions": "Units/convention as in notes."
+   }
   ]
  },
  "101 CHEMISTRY METALLURGY NOTES BEST1-min.pdf": {
@@ -120383,6 +122837,49 @@
      "Chromatography is a separation/refining method, not a reduction — no metal is won from ore by it."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "Ellingham diagram reading",
+    "topic": "Carbon's Three Lines: CO in the Cold Zone, C in the Hot Zone",
+    "resultTex": "\\Delta G^\\circ=\\Delta H^\\circ-T\\Delta S^\\circ\\ \\text{vs }T\\text{ lines}",
+    "resultLabel": "ΔS = 0 — flat Ellingham line",
+    "page": 28,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Oxide formation $\\Delta G^\\circ$ plotted vs $T$; slope $=-\\Delta S^\\circ$.",
+      "marks": [
+       "$=-\\Delta S^\\circ$"
+      ]
+     },
+     {
+      "text": "Lower line (more negative) can reduce oxide of higher line.",
+      "marks": []
+     },
+     {
+      "text": "Carbon line slopes down (gas moles increase), crossing metal lines at reduction temperature.",
+      "marks": []
+     },
+     {
+      "text": "Diagram is Gibbs-energy derivation applied graphically.",
+      "marks": []
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/101_CHEMISTRY_METALLURGY_NOTES_BEST1_min/p29_1.png",
+     "page": 29
+    },
+    "assumptions": [
+     "Standard states, $\\Delta G^\\circ$ vs $T$ lines for oxide formation",
+     "Lines compared per mole of $O_2$"
+    ],
+    "traps": [
+     "Lower line reduces the oxide of a higher line — reading direction is the trap",
+     "Ellingham shows thermodynamic feasibility, not rate; kinetics can block a favoured reduction"
+    ],
+    "conditions": "Standard states; kinetics not shown."
+   }
   ]
  },
  "102 CHEMISTRY NOMENCLATURE OF ORGANIC COMPOUNDS NOTES BEST1-min.pdf": {
@@ -123210,7 +125707,9 @@
     ],
     "bankTopic": "IUPAC Nomenclature"
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Naming rules. Honest none."
  },
  "103 CHEMISTRY P BLOCK ELEMENTS NOTES BEST1-min.pdf": {
   "topics": [
@@ -128204,6 +130703,48 @@
      "Helium fills balloons because it is light AND non-flammable; either property alone is an incomplete answer."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "Oxidation state / inert pair reasoning",
+    "topic": "Group 15: Oxidation States and the Missing d-Orbital",
+    "resultTex": "\\text{inert pair effect increases down group}",
+    "resultLabel": null,
+    "page": 5,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$ns^2$ electrons become less available for bonding down the group (poor shielding by d/f).",
+      "marks": [
+       "$ns^2$"
+      ]
+     },
+     {
+      "text": "Lower oxidation state (group valency $-2$) grows more stable: Tl(I), Pb(II), Bi(III).",
+      "marks": [
+       "$-2$"
+      ]
+     },
+     {
+      "text": "Qualitative trend explanation from shielding, not a derived formula.",
+      "marks": []
+     },
+     {
+      "text": "Honest marking: no mathematical derivation in this chapter.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Trend reasoning down the group",
+     "Inert pair effect: $ns^2$ electrons increasingly reluctant to bond"
+    ],
+    "traps": [
+     "It is a trend with exceptions, not an absolute rule",
+     "Lower oxidation state stabilised down the group (e.g. $Tl^+$, $Pb^{2+}$, $Bi^{3+}$)"
+    ],
+    "conditions": "Trend, with exceptions."
+   }
   ]
  },
  "104 CHEMISTRY PERIODIC TABLE NOTES BEST1-min.pdf": {
@@ -130780,6 +133321,90 @@
      "Density is non-monotonic across a period — first increases, then decreases."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "Effective nuclear charge idea",
+    "topic": "Effective Nuclear Charge and Screening",
+    "resultTex": "Z_{eff}=Z-\\sigma\\ \\text{(shielding)}",
+    "resultLabel": "Effective nuclear charge felt by an outer electron",
+    "page": 25,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Inner electrons shield outer electron from full nuclear charge.",
+      "marks": []
+     },
+     {
+      "text": "Effective charge felt is $Z$ minus shielding constant $\\sigma$ (Slater rules estimate it).",
+      "marks": [
+       "$\\sigma$"
+      ]
+     },
+     {
+      "text": "Across period $Z$ rises faster than $\\sigma$: $Z_{eff}$ up, radius down, IE up.",
+      "marks": [
+       "$Z_{eff}$"
+      ]
+     },
+     {
+      "text": "Down group new shell: radius up despite higher $Z$.",
+      "marks": [
+       "$Z$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Shielding approximated by Slater-type rules",
+     "$Z_{eff}=Z-\\sigma$ as an estimate"
+    ],
+    "traps": [
+     "Slater $Z_{eff}$ is empirical — do not treat it as an exact measured charge",
+     "Shielding by same-shell electrons is weaker than by inner shells"
+    ],
+    "conditions": "Slater rules are empirical estimates."
+   },
+   {
+    "title": "Ionisation energy trend reasoning",
+    "topic": "Ionisation Energy and Ionisation Enthalpy",
+    "resultTex": "\\text{IE rises with }Z_{eff},\\text{ falls with size/shielding}",
+    "resultLabel": "First ionisation: the process whose energy cost is $IE_1$",
+    "page": 42,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Removing electron against attraction $\\propto Z_{eff}/r$ roughly.",
+      "marks": [
+       "$\\propto Z_{eff}/r$"
+      ]
+     },
+     {
+      "text": "Smaller, higher $Z_{eff}$ atoms hold electrons tighter: IE higher.",
+      "marks": [
+       "$Z_{eff}$"
+      ]
+     },
+     {
+      "text": "Half/full-filled subshell stability causes exceptions (N>O, Be>B).",
+      "marks": []
+     },
+     {
+      "text": "Trend explanation, not exact derivation.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Qualitative trend: IE rises with $Z_{eff}$, falls with size/shielding",
+     "Comparing first ionisation energies"
+    ],
+    "traps": [
+     "Exceptions from half-filled/filled subshell stability (e.g. N $>$ O, Be $>$ B)",
+     "IE generally rises across a period and falls down a group — both trends together"
+    ],
+    "conditions": "Qualitative trend with known exceptions."
+   }
   ]
  },
  "105 CHEMISTRY PHENOLS NOTES BEST1-min.pdf": {
@@ -132393,7 +135018,9 @@
      "Diazotisation is run at $0$-$5^{\\circ}$C: warm the diazonium salt and it hydrolyses toward phenol instead of coupling"
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Acidity reasoning qualitative, reactions. Honest none."
  },
  "106 CHEMISTRY POLYMERS NOTES BEST1-min.pdf": {
   "topics": [
@@ -134173,7 +136800,9 @@
      "$\\bar{M}_n$ weights every molecule equally, while $\\bar{M}_w$ weights by mass contribution through the $N_iM_i^2$ term — the two averages answer different questions."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Polymer types and monomers — factual/classification. Honest none."
  },
  "107 CHEMISTRY PRACTICAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf": {
   "topics": [
@@ -137192,7 +139821,9 @@
      "Column order is an adsorption ranking read backwards — weakest adsorption out first."
     ]
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Tests and identification — factual. Honest none."
  },
  "108 CHEMISTRY QUALITATIVE ANALYSIS NOTES BEST1-min.pdf": {
   "topics": [
@@ -139940,7 +142571,9 @@
     ],
     "title": "Excess reagent is the trick: complexes dissolve, precipitates stay — know who does which"
    }
-  ]
+  ],
+  "derivations": [],
+  "derivationsNoneReason": "Salt analysis scheme; solubility-product basis is derived in Ionic Equilibrium chapter, not repeated. Honest none here."
  },
  "109 CHEMISTRY REDOX REACTIONS NOTES BEST1-min.pdf": {
   "topics": [
@@ -142451,6 +145084,128 @@
      "Permutit and ion-exchange resins swap ions rather than precipitate them: zeolite $Na_2Z$ takes $Mg^{2+}$ and releases $2Na^+$.",
      "Boiling removes only temporary (bicarbonate) hardness; permanent hardness needs carbonate, phosphate, resin, zeolite or Calgon."
     ]
+   }
+  ],
+  "derivations": [
+   {
+    "title": "Oxidation number sum rule",
+    "topic": "Fractional and Average Oxidation Numbers",
+    "resultTex": "\\sum\\text{oxidation numbers}=\\text{overall charge}",
+    "resultLabel": "Average oxidation number of sulphur in tetrathionate",
+    "page": 7,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Oxidation numbers assign bonding electrons to more electronegative atom.",
+      "marks": []
+     },
+     {
+      "text": "Total assigned charge must equal species charge (electrons conserved).",
+      "marks": []
+     },
+     {
+      "text": "So sum over atoms $=$ charge; solve for unknown atom.",
+      "marks": [
+       "$=$"
+      ]
+     },
+     {
+      "text": "Rules for O ($-2$ usually), H ($+1$ usually) are shortcuts from electronegativity.",
+      "marks": [
+       "$-2$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Oxidation numbers assigned by electronegativity rules",
+     "Sum equals overall charge of species"
+    ],
+    "traps": [
+     "Peroxides (O $=-1$), hydrides (H $=-1$), $OF_2$ (O $=+2$) break the default rules",
+     "Fractional oxidation number is an average over atoms, not a real charge on each"
+    ],
+    "conditions": "Exceptions: peroxides, hydrides, OF$_2$ etc."
+   },
+   {
+    "title": "Equivalents in redox titration",
+    "topic": "Gram Equivalent and Equivalent Mass",
+    "resultTex": "N_1V_1=N_2V_2\\text{ at equivalence}",
+    "resultLabel": "Counting equivalents",
+    "page": 32,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Equivalents count electrons transferred; oxidant gains what reductant loses.",
+      "marks": []
+     },
+     {
+      "text": "At equivalence electrons gained $=$ electrons lost.",
+      "marks": [
+       "$=$"
+      ]
+     },
+     {
+      "text": "Equivalents $=N\\times V$ (normality $\\times$ volume).",
+      "marks": [
+       "$=N\\times V$"
+      ]
+     },
+     {
+      "text": "Hence $N_1V_1=N_2V_2$ with reaction-specific $n$-factors.",
+      "marks": [
+       "$N_1V_1=N_2V_2$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "$n$-factor from the actual reaction taking place",
+     "Equivalence point: equivalents of acid/redox partners equal"
+    ],
+    "traps": [
+     "Same substance can have different $n$-factors in different reactions (e.g. $KMnO_4$ acidic vs alkaline)",
+     "Normality depends on reaction; molarity does not"
+    ],
+    "conditions": "$n$-factor from actual reaction."
+   },
+   {
+    "title": "Disproportionation check",
+    "topic": "Disproportionation",
+    "resultTex": "\\text{same element oxidised and reduced}",
+    "resultLabel": "Disproportionation of hydrogen peroxide",
+    "page": 23,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Find element with intermediate oxidation state in reactant.",
+      "marks": []
+     },
+     {
+      "text": "If products show both higher and lower states of same element, it disproportionates.",
+      "marks": []
+     },
+     {
+      "text": "Electron balance: electrons lost in oxidation branch $=$ gained in reduction branch.",
+      "marks": [
+       "$=$"
+      ]
+     },
+     {
+      "text": "That balance fixes product ratio.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Same element in one species both oxidised and reduced",
+     "Example $Cl_2$ in alkali"
+    ],
+    "traps": [
+     "Disproportionation needs an intermediate oxidation state with both higher and lower states accessible",
+     "Comproportionation is the reverse — two states converging to one"
+    ],
+    "conditions": "Example Cl$_2$ in alkali."
    }
   ]
  },
@@ -145374,6 +148129,44 @@
     ],
     "bankTopic": "Compounds of Alkali Metals"
    }
+  ],
+  "derivations": [
+   {
+    "title": "Lattice vs hydration enthalpy solubility reasoning",
+    "topic": "Reactivity Towards Air: Nitrides, Oxides, Peroxides and Superoxides",
+    "resultTex": "\\Delta H_{sol}\\approx\\Delta H_{lattice\\ diss}+\\Delta H_{hydration}",
+    "resultLabel": null,
+    "page": 10,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Dissolving: break lattice (endothermic) then hydrate ions (exothermic).",
+      "marks": []
+     },
+     {
+      "text": "Net sign/magnitude plus entropy decides solubility trend.",
+      "marks": []
+     },
+     {
+      "text": "Down group lattice and hydration both fall; balance shifts per salt family.",
+      "marks": []
+     },
+     {
+      "text": "Born–Haber style cycle is the derivation tool.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Enthalpy cycle: dissolution $\\approx$ lattice dissociation $+$ hydration",
+     "Comparing salts within a family"
+    ],
+    "traps": [
+     "Solubility is decided by $\\Delta G$, entropy included — enthalpy alone can mislead",
+     "Lattice enthalpy falls and hydration enthalpy falls down a group at different rates; the balance decides"
+    ],
+    "conditions": "Enthalpy cycle approximation."
+   }
   ]
  },
  "111 CHEMISTRY SOLID STATE NOTES BEST1-min.pdf": {
@@ -147948,6 +150741,180 @@
      "Paramagnetic needs at least one unpaired electron and loses magnetism without the field; diamagnetic has all electrons paired and is weakly repelled.",
      "Ferrimagnetic substances become paramagnetic on heating and lose ferrimagnetism; cobalt is ferromagnetic, not antiferromagnetic."
     ]
+   }
+  ],
+  "derivations": [
+   {
+    "title": "Density of unit cell",
+    "topic": "Density of a Crystal",
+    "resultTex": "\\rho=\\frac{ZM}{N_Aa^3}",
+    "resultLabel": "Density of a crystal in g/cm$^3$",
+    "page": 20,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Unit cell contains $Z$ formula units: mass $=ZM/N_A$.",
+      "marks": [
+       "$=ZM/N_A$"
+      ]
+     },
+     {
+      "text": "Cubic cell volume $=a^3$.",
+      "marks": [
+       "$=a^3$"
+      ]
+     },
+     {
+      "text": "Density $=$ mass/volume $=ZM/(N_Aa^3)$.",
+      "marks": [
+       "$=ZM/(N_Aa^3)$"
+      ]
+     },
+     {
+      "text": "Solve for $Z$, $a$, or $M$ as asked; $Z$ must come out near integer.",
+      "marks": [
+       "$Z$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Cubic unit cell edge $a$, $Z$ formula units per cell",
+     "Molar mass $M$ of the formula unit"
+    ],
+    "traps": [
+     "$Z$ values: simple cubic $1$, bcc $2$, fcc $4$ — using wrong $Z$ is the main trap",
+     "$a$ must be in cm for density in g cm$^{-3}$ (pm conversion)"
+    ],
+    "conditions": "Cubic cell edge $a$."
+   },
+   {
+    "title": "Packing efficiency (fcc/hcp, bcc, simple cubic)",
+    "topic": "Packing Fraction and Void Fraction",
+    "resultTex": "\\text{fcc }74\\%,\\ \\text{bcc }68\\%,\\ \\text{sc }52.4\\%",
+    "resultLabel": "Packing fraction in 3D",
+    "page": 21,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Simple cubic: atoms touch along edge $a=2r$, $Z=1$: fraction $=(4\\pi r^3/3)/a^3=\\pi/6\\approx52.4\\%$.",
+      "marks": [
+       "$=(4\\pi r^3/3)/a^3=\\pi/6\\approx52.4\\%$"
+      ]
+     },
+     {
+      "text": "Bcc: touch along body diagonal $\\sqrt3a=4r$, $Z=2$: fraction $=\\sqrt3\\pi/8\\approx68\\%$.",
+      "marks": [
+       "$=\\sqrt3\\pi/8\\approx68\\%$"
+      ]
+     },
+     {
+      "text": "Fcc: touch along face diagonal $\\sqrt2a=4r$, $Z=4$: fraction $=\\pi/(3\\sqrt2)\\approx74\\%$.",
+      "marks": [
+       "$=\\pi/(3\\sqrt2)\\approx74\\%$"
+      ]
+     },
+     {
+      "text": "Hcp same $74\\%$ as fcc (closest packing).",
+      "marks": [
+       "$74\\%$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Identical hard spheres touching along the stated direction",
+     "Packing fraction = sphere volume / cell volume"
+    ],
+    "traps": [
+     "fcc/hcp $74\\%$, bcc $68\\%$, simple cubic $52.4\\%$ — do not swap bcc and sc",
+     "Touching direction differs: face diagonal (fcc) vs body diagonal (bcc) vs edge (sc)"
+    ],
+    "conditions": "Identical hard spheres."
+   },
+   {
+    "title": "Radius ratio and voids",
+    "topic": "Packing Fraction and Void Fraction",
+    "resultTex": "r_{void}/R:\\ \\text{tetrahedral }0.225,\\ \\text{octahedral }0.414",
+    "resultLabel": "Void fraction from packing fraction",
+    "page": 21,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Octahedral void: anions touch along edge, cation touches all: geometry gives $r+R=\\sqrt2R$.",
+      "marks": [
+       "$r+R=\\sqrt2R$"
+      ]
+     },
+     {
+      "text": "So $r/R=\\sqrt2-1=0.414$.",
+      "marks": [
+       "$r/R=\\sqrt2-1=0.414$"
+      ]
+     },
+     {
+      "text": "Tetrahedral void geometry gives $r/R=0.225$; cubic void $0.732$.",
+      "marks": [
+       "$r/R=0.225$"
+      ]
+     },
+     {
+      "text": "Radius ratio predicts coordination number range.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Hard-sphere ionic model, ions touching",
+     "Radius ratio ranges for coordination geometry"
+    ],
+    "traps": [
+     "Limiting ratios $0.225$ tetrahedral, $0.414$ octahedral are minima for that geometry",
+     "Real ions are not hard spheres — covalency/polarisation cause exceptions"
+    ],
+    "conditions": "Hard-sphere ionic model."
+   },
+   {
+    "title": "NaCl-type edge from ionic radii",
+    "topic": "Rock Salt Structure: NaCl Type",
+    "resultTex": "a=2(r_++r_-)",
+    "resultLabel": "NaCl unit cell edge from ionic radii",
+    "page": 52,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "In NaCl structure ions touch along cell edge: corner anion, edge-centre cation, corner anion.",
+      "marks": []
+     },
+     {
+      "text": "Edge length $a=r_-+2r_++r_-=2(r_++r_-)$.",
+      "marks": [
+       "$a=r_-+2r_++r_-=2(r_++r_-)$"
+      ]
+     },
+     {
+      "text": "With $Z=4$, density formula then links $a$ to molar mass.",
+      "marks": [
+       "$Z=4$"
+      ]
+     },
+     {
+      "text": "CsCl-type touches along body diagonal instead: $\\sqrt3a=2(r_++r_-)$.",
+      "marks": [
+       "$\\sqrt3a=2(r_++r_-)$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "NaCl type: ions touch along cell edge",
+     "Edge $a=2(r_++r_-)$"
+    ],
+    "traps": [
+     "For CsCl type the touching direction is body diagonal, different relation",
+     "Radii must be for the correct coordination number"
+    ],
+    "conditions": "Touching-ion model, NaCl type."
    }
   ]
  },
@@ -150978,6 +153945,267 @@
      "Isotonic electrolytes match on $i_1C_1 = i_2C_2$, then $\\alpha$ follows from $i = 1 + (n-1)\\alpha$."
     ]
    }
+  ],
+  "derivations": [
+   {
+    "title": "Raoult's law",
+    "topic": "Raoult's law for volatile liquid mixtures",
+    "resultTex": "p=p^\\circ x_{solvent}",
+    "resultLabel": "Raoult's law for component A",
+    "page": 22,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Vapour pressure proportional to surface share of solvent molecules.",
+      "marks": []
+     },
+     {
+      "text": "That share is mole fraction $x_{solvent}$ for ideal solution.",
+      "marks": [
+       "$x_{solvent}$"
+      ]
+     },
+     {
+      "text": "So $p=p^\\circ x_{solvent}$; lowering $\\Delta p/p^\\circ=x_{solute}$.",
+      "marks": [
+       "$\\Delta p/p^\\circ=x_{solute}$"
+      ]
+     },
+     {
+      "text": "Basis of all colligative properties.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Non-volatile solute, ideal dilute solution",
+     "Solvent mole fraction in $p=p^\\circ x_{solvent}$"
+    ],
+    "traps": [
+     "Volatile solute needs both partial pressures (modified Raoult)",
+     "Positive/negative deviations signal non-ideal interactions"
+    ],
+    "conditions": "Non-volatile solute, ideal dilute solution."
+   },
+   {
+    "title": "Elevation of boiling point",
+    "topic": "Elevation in boiling point (ebullioscopy)",
+    "resultTex": "\\Delta T_b=K_b m",
+    "resultLabel": "Elevation in boiling point",
+    "page": 38,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Solute lowers vapour pressure (Raoult), so higher $T$ needed to reach atmospheric pressure.",
+      "marks": [
+       "$T$"
+      ]
+     },
+     {
+      "text": "For dilute solution lowering proportional to solute mole fraction $\\approx$ molality.",
+      "marks": [
+       "$\\approx$"
+      ]
+     },
+     {
+      "text": "Hence $\\Delta T_b=K_bm$ with solvent constant $K_b$.",
+      "marks": [
+       "$\\Delta T_b=K_bm$"
+      ]
+     },
+     {
+      "text": "Multiply by van't Hoff factor $i$ if solute dissociates/associates.",
+      "marks": [
+       "$i$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/112_CHEMISTRY_SOLUTIONS_AND_COLLIGATIVE_PROPERTIES_NOTES_BEST1_min/p38_1.png",
+     "page": 38
+    },
+    "assumptions": [
+     "Dilute solution, non-volatile solute",
+     "$K_b$ is a solvent constant, molality $m$ of solute"
+    ],
+    "traps": [
+     "$\\Delta T_b=K_b m$ uses molality, not molarity",
+     "Electrolyte solute needs van't Hoff factor $i$"
+    ],
+    "conditions": "Dilute, non-volatile solute."
+   },
+   {
+    "title": "Depression of freezing point",
+    "topic": "Depression in freezing point (cryoscopy)",
+    "resultTex": "\\Delta T_f=K_f m",
+    "resultLabel": "Depression in freezing point",
+    "page": 40,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Solute lowers liquid vapour pressure curve; intersection with solid curve shifts to lower $T$.",
+      "marks": [
+       "$T$"
+      ]
+     },
+     {
+      "text": "Shift proportional to solute mole fraction in dilute limit.",
+      "marks": []
+     },
+     {
+      "text": "Hence $\\Delta T_f=K_fm$ ($\\times i$ if needed).",
+      "marks": [
+       "$\\Delta T_f=K_fm$"
+      ]
+     },
+     {
+      "text": "Used for molar mass: $M=K_fw\\times1000/(\\Delta T_f W)$.",
+      "marks": [
+       "$M=K_fw\\times1000/(\\Delta T_f W)$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/112_CHEMISTRY_SOLUTIONS_AND_COLLIGATIVE_PROPERTIES_NOTES_BEST1_min/p40_2.png",
+     "page": 40
+    },
+    "assumptions": [
+     "Dilute solution, solute excluded from the solid that freezes",
+     "$K_f$ solvent constant"
+    ],
+    "traps": [
+     "Freezing point falls, so $\\Delta T_f$ is subtracted from pure solvent freezing point",
+     "$i$ factor for dissociating/associating solutes"
+    ],
+    "conditions": "Dilute solution, solute excluded from solid."
+   },
+   {
+    "title": "Osmotic pressure",
+    "topic": "Osmosis and osmotic pressure",
+    "resultTex": "\\pi=CRT",
+    "resultLabel": "Osmotic pressure from the rise in level",
+    "page": 44,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Osmosis stops when applied pressure balances solvent chemical potential difference.",
+      "marks": []
+     },
+     {
+      "text": "Dilute limit gives van't Hoff equation $\\pi V=nRT$, like ideal gas law.",
+      "marks": [
+       "$\\pi V=nRT$"
+      ]
+     },
+     {
+      "text": "So $\\pi=(n/V)RT=CRT$ ($\\times i$ if needed).",
+      "marks": [
+       "$\\pi=(n/V)RT=CRT$"
+      ]
+     },
+     {
+      "text": "Largest colligative effect for dilute solutions — best for polymer molar mass.",
+      "marks": []
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/112_CHEMISTRY_SOLUTIONS_AND_COLLIGATIVE_PROPERTIES_NOTES_BEST1_min/p44_1.png",
+     "page": 44
+    },
+    "assumptions": [
+     "Dilute solution, semipermeable membrane passes solvent only",
+     "$C$ molar concentration, $T$ in kelvin"
+    ],
+    "traps": [
+     "$\\pi=CRT$ looks like ideal gas law but $C$ is solution concentration",
+     "Reverse osmosis needs applied pressure greater than $\\pi$"
+    ],
+    "conditions": "Dilute, semipermeable membrane."
+   },
+   {
+    "title": "van't Hoff factor",
+    "topic": "van't Hoff factor and degree of dissociation",
+    "resultTex": "i=\\frac{\\text{observed colligative effect}}{\\text{calculated (no dissociation)}}",
+    "resultLabel": "van't Hoff factor",
+    "page": 49,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Colligative effects count particles, not formula units.",
+      "marks": []
+     },
+     {
+      "text": "Dissociation increases particle count: $i>1$; association decreases: $i<1$.",
+      "marks": [
+       "$i>1$"
+      ]
+     },
+     {
+      "text": "Ratio observed/calculated defines $i$.",
+      "marks": [
+       "$i$"
+      ]
+     },
+     {
+      "text": "For dissociation into $\\nu$ ions degree $\\alpha$: $i=1+(\\nu-1)\\alpha$.",
+      "marks": [
+       "$i=1+(\\nu-1)\\alpha$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Same concentration basis for observed vs calculated effect",
+     "$i$ from dissociation/association in solution"
+    ],
+    "traps": [
+     "$i>1$ dissociation, $i<1$ association (e.g. dimerisation in benzene)",
+     "$i$ is not always the ion count — incomplete dissociation gives intermediate values"
+    ],
+    "conditions": "Same concentration basis."
+   },
+   {
+    "title": "Relative lowering and molar mass",
+    "topic": "Relative lowering of vapour pressure",
+    "resultTex": "\\frac{\\Delta p}{p^\\circ}=x_{solute}\\approx\\frac{w/M}{W/M_{solvent}}",
+    "resultLabel": "Relative lowering of vapour pressure",
+    "page": 37,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "From Raoult: $\\Delta p/p^\\circ=x_{solute}$.",
+      "marks": [
+       "$\\Delta p/p^\\circ=x_{solute}$"
+      ]
+     },
+     {
+      "text": "Dilute: $x_{solute}\\approx n_{solute}/n_{solvent}$.",
+      "marks": [
+       "$x_{solute}\\approx n_{solute}/n_{solvent}$"
+      ]
+     },
+     {
+      "text": "Substitute $n=w/M$ and solve for solute molar mass $M$.",
+      "marks": [
+       "$n=w/M$"
+      ]
+     },
+     {
+      "text": "Approximation fails for concentrated solutions.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Dilute, non-volatile solute",
+     "Relative lowering equals solute mole fraction, approximated for dilute solutions"
+    ],
+    "traps": [
+     "Approximation $x_{solute}\\approx n_{solute}/n_{solvent}$ fails when not dilute",
+     "Molar mass from colligative data is abnormal if solute associates/dissociates"
+    ],
+    "conditions": "Dilute, non-volatile solute."
+   }
   ]
  },
  "113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf": {
@@ -152840,6 +156068,134 @@
      "Small gold number, strong protection: gelatin's 0.005–0.01 makes it the strongest protector here"
     ],
     "title": "A lyophilic colloid wrapped around a lyophobic one shields it — and the gold number measures how little shield is enough."
+   }
+  ],
+  "derivations": [
+   {
+    "title": "Freundlich isotherm log form",
+    "topic": "Freundlich adsorption isotherm",
+    "resultTex": "\\log(x/m)=\\log k+\\frac1n\\log P",
+    "resultLabel": "Freundlich adsorption isotherm",
+    "page": 8,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Empirical: extent adsorbed $x/m=kP^{1/n}$ ($n>1$).",
+      "marks": [
+       "$x/m=kP^{1/n}$"
+      ]
+     },
+     {
+      "text": "Take log both sides.",
+      "marks": []
+     },
+     {
+      "text": "Straight line in $\\log(x/m)$ vs $\\log P$: slope $1/n$, intercept $\\log k$.",
+      "marks": [
+       "$\\log(x/m)$"
+      ]
+     },
+     {
+      "text": "Empirical fit, valid over moderate pressure range only.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Gas adsorbed on solid at constant temperature",
+     "Freundlich empirical isotherm, middle pressure range"
+    ],
+    "traps": [
+     "It fails at high pressure (saturation) where Langmuir form is better",
+     "$1/n$ between $0$ and $1$; log–log plot slope is $1/n$, intercept $\\log k$"
+    ],
+    "conditions": "Adsorption of gas on solid, constant $T$."
+   },
+   {
+    "title": "Langmuir isotherm limits",
+    "topic": "Langmuir adsorption isotherm",
+    "resultTex": "\\frac{x}{m}=\\frac{ap}{1+bp}",
+    "resultLabel": "Langmuir adsorption isotherm",
+    "page": 9,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Monolayer model: fraction covered $\\theta=bp/(1+bp)$ from adsorption=desorption rates.",
+      "marks": [
+       "$\\theta=bp/(1+bp)$"
+      ]
+     },
+     {
+      "text": "Extent $x/m$ proportional to $\\theta$: $x/m=ap/(1+bp)$.",
+      "marks": [
+       "$x/m=ap/(1+bp)$"
+      ]
+     },
+     {
+      "text": "Low $p$: $x/m\\approx ap$ (linear); high $p$: $x/m\\to a/b$ (saturation).",
+      "marks": [
+       "$x/m\\approx ap$"
+      ]
+     },
+     {
+      "text": "Explains Freundlich-like curve with saturation cap.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Monolayer adsorption, uniform sites, no lateral interaction",
+     "Dynamic equilibrium between adsorption and desorption"
+    ],
+    "traps": [
+     "Low pressure limit: $x/m\\propto p$; high pressure: saturation constant",
+     "Chemisorption can violate monolayer/uniform-site assumptions"
+    ],
+    "conditions": "Monolayer, uniform sites, no lateral interaction."
+   },
+   {
+    "title": "Why adsorption is exothermic",
+    "topic": "Desorption, adsorption equilibrium, and adsorption vs absorption vs sorption",
+    "resultTex": "\\Delta G=\\Delta H-T\\Delta S<0,\\ \\Delta S<0\\Rightarrow\\Delta H<0",
+    "resultLabel": "The adsorption-desorption equilibrium",
+    "page": 4,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Adsorbed gas loses freedom: $\\Delta S<0$.",
+      "marks": [
+       "$\\Delta S<0$"
+      ]
+     },
+     {
+      "text": "Spontaneous adsorption needs $\\Delta G<0$.",
+      "marks": [
+       "$\\Delta G<0$"
+      ]
+     },
+     {
+      "text": "So $\\Delta H$ must be negative enough: adsorption exothermic.",
+      "marks": [
+       "$\\Delta H$"
+      ]
+     },
+     {
+      "text": "Raising $T$ therefore reduces adsorption (Le Chatelier).",
+      "marks": [
+       "$T$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Physical adsorption mainly",
+     "Adsorption spontaneous ($\\Delta G<0$) with entropy decrease ($\\Delta S<0$)"
+    ],
+    "traps": [
+     "Hence $\\Delta H<0$: adsorption exothermic, favoured by low temperature",
+     "Raising temperature favours desorption — opposite of many chemical reactions"
+    ],
+    "conditions": "Physical adsorption mainly."
    }
   ]
  },
@@ -155593,6 +158949,402 @@
      "Intercept sign follows the gas count through $\\Delta S^\\circ/R$: $CaCO_3$ dissociation has negative slope (endothermic) but positive intercept ($\\Delta n_g > 0$).",
      "Van't Hoff subtraction assumes $\\Delta H^\\circ$ and $\\Delta S^\\circ$ are temperature independent — state that assumption when using $\\ln(K_2/K_1)$."
     ]
+   }
+  ],
+  "derivations": [
+   {
+    "title": "First law and PV work",
+    "topic": "Zeroth law and first law: the sign convention",
+    "resultTex": "\\Delta U=q+w,\\quad w=-\\int P_{ext}dV",
+    "resultLabel": "First law for the overall process",
+    "page": 15,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Energy conservation: internal energy change $=$ heat in $+$ work done on system (chemistry sign).",
+      "marks": [
+       "$=$"
+      ]
+     },
+     {
+      "text": "Expansion work: force $\\times$ distance $=P_{ext}A\\cdot dx=P_{ext}dV$ done by system.",
+      "marks": [
+       "$=P_{ext}A\\cdot dx=P_{ext}dV$"
+      ]
+     },
+     {
+      "text": "Work done on system is negative of that: $w=-\\int P_{ext}dV$.",
+      "marks": [
+       "$w=-\\int P_{ext}dV$"
+      ]
+     },
+     {
+      "text": "Free expansion $P_{ext}=0$ gives $w=0$.",
+      "marks": [
+       "$P_{ext}=0$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/114_CHEMISTRY_THERMODYNAMICS_NOTES_BEST1_min/p16_1.png",
+     "page": 16
+    },
+    "assumptions": [
+     "Chemistry (IUPAC) sign convention: $w$ work done on system, $q$ heat absorbed",
+     "Only $PV$ work in $w=-\\int P_{ext}dV$"
+    ],
+    "traps": [
+     "Physics convention flips work sign: $\\Delta U=q-w$ there",
+     "Free expansion $P_{ext}=0$ gives $w=0$ even though volume changes"
+    ],
+    "conditions": "Chemistry sign convention stated in notes."
+   },
+   {
+    "title": "Isothermal reversible work (ideal gas)",
+    "topic": "Work in isobaric and isothermal processes",
+    "resultTex": "w=-nRT\\ln\\frac{V_2}{V_1}",
+    "resultLabel": "Reversible isothermal work",
+    "page": 19,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Reversible: $P_{ext}=P=nRT/V$ at each step, $T$ constant.",
+      "marks": [
+       "$P_{ext}=P=nRT/V$"
+      ]
+     },
+     {
+      "text": "$w=-\\int_{V_1}^{V_2}(nRT/V)dV=-nRT\\ln(V_2/V_1)$.",
+      "marks": [
+       "$w=-\\int_{V_1}^{V_2}(nRT/V)dV=-nRT\\ln(V_2/V_1)$"
+      ]
+     },
+     {
+      "text": "Ideal gas $\\Delta U=0$ isothermal, so $q=-w$.",
+      "marks": [
+       "$\\Delta U=0$"
+      ]
+     },
+     {
+      "text": "Expansion $V_2>V_1$ gives $w<0$ (work done by gas).",
+      "marks": [
+       "$V_2>V_1$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Ideal gas, reversible isothermal path",
+     "$P_{ext}=P_{gas}$ at every step"
+    ],
+    "traps": [
+     "Irreversible expansion against constant $P_{ext}$ gives different (smaller magnitude) work",
+     "Expansion $w<0$, compression $w>0$ in chemistry convention; $\\Delta U=0$ isothermal ideal gas"
+    ],
+    "conditions": "Ideal gas, reversible isothermal."
+   },
+   {
+    "title": "Enthalpy and $\\Delta H=\\Delta U+\\Delta n_gRT$",
+    "topic": "Enthalpy: H = U + PV and Delta H = qp",
+    "resultTex": "H=U+PV,\\quad \\Delta H=\\Delta U+\\Delta n_gRT",
+    "resultLabel": "Definition of enthalpy",
+    "page": 33,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Define $H=U+PV$; at constant $P$, $\\Delta H=\\Delta U+P\\Delta V=q_p$.",
+      "marks": [
+       "$\\Delta H=\\Delta U+P\\Delta V=q_p$"
+      ]
+     },
+     {
+      "text": "For reaction with ideal gases at constant $T$: $P\\Delta V=\\Delta n_gRT$ (solids/liquids negligible volume).",
+      "marks": [
+       "$P\\Delta V=\\Delta n_gRT$"
+      ]
+     },
+     {
+      "text": "Hence $\\Delta H=\\Delta U+\\Delta n_gRT$.",
+      "marks": [
+       "$\\Delta H=\\Delta U+\\Delta n_gRT$"
+      ]
+     },
+     {
+      "text": "$\\Delta n_g=$ gas moles products $-$ reactants.",
+      "marks": [
+       "$\\Delta n_g=$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "$H=U+PV$ definition",
+     "Constant temperature, ideal gases for $\\Delta n_gRT$ term"
+    ],
+    "traps": [
+     "$\\Delta n_g$ counts only gaseous species",
+     "$\\Delta H=\\Delta U$ when $\\Delta n_g=0$ (e.g. only solids/liquids)"
+    ],
+    "conditions": "Constant $T$, ideal gases."
+   },
+   {
+    "title": "Mayer relation $C_p-C_v=R$",
+    "topic": "Cp,m - Cv,m = R and the ratio gamma",
+    "resultTex": "C_{p,m}-C_{v,m}=R\\ \\text{(ideal gas)}",
+    "resultLabel": "Mayer's relation for ideal gases",
+    "page": 12,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$H=U+PV=U+nRT$ for ideal gas; differentiate at constant $P$ w.r.t. $T$.",
+      "marks": [
+       "$H=U+PV=U+nRT$"
+      ]
+     },
+     {
+      "text": "$C_p=C_v+nR$ since $U$ depends only on $T$.",
+      "marks": [
+       "$C_p=C_v+nR$"
+      ]
+     },
+     {
+      "text": "Per mole: $C_{p,m}-C_{v,m}=R$.",
+      "marks": [
+       "$C_{p,m}-C_{v,m}=R$"
+      ]
+     },
+     {
+      "text": "Hence $\\gamma=C_p/C_v$ gives $C_{v,m}=R/(\\gamma-1)$.",
+      "marks": [
+       "$C_{v,m}=R/(\\gamma-1)$"
+      ]
+     }
+    ],
+    "diagram": {
+     "path": "diagrams/114_CHEMISTRY_THERMODYNAMICS_NOTES_BEST1_min/p12_4.png",
+     "page": 12
+    },
+    "assumptions": [
+     "Ideal gas, per mole",
+     "$C_p$ at constant pressure includes expansion work"
+    ],
+    "traps": [
+     "$C_{p,m}-C_{v,m}=R$ is for ideal gas; solids/liquids difference is small, not $R$",
+     "$\\gamma=C_p/C_v>1$ always"
+    ],
+    "conditions": "Ideal gas."
+   },
+   {
+    "title": "Adiabatic reversible relation",
+    "topic": "Adiabatic change of an ideal gas: work and the reversible relations",
+    "resultTex": "TV^{\\gamma-1}=\\text{const},\\quad PV^\\gamma=\\text{const}",
+    "resultLabel": "Adiabatic work of an ideal gas, either path",
+    "page": 39,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Adiabatic $q=0$: $dU=w$, so $nC_vdT=-PdV=-nRTdV/V$.",
+      "marks": [
+       "$nC_vdT=-PdV=-nRTdV/V$"
+      ]
+     },
+     {
+      "text": "Separate: $C_vdT/T=-RdV/V$; integrate with $R/C_v=\\gamma-1$.",
+      "marks": [
+       "$C_vdT/T=-RdV/V$"
+      ]
+     },
+     {
+      "text": "Get $\\ln T+(\\gamma-1)\\ln V=$ const, i.e. $TV^{\\gamma-1}=$ const.",
+      "marks": [
+       "$\\ln T+(\\gamma-1)\\ln V=$"
+      ]
+     },
+     {
+      "text": "Replace $T=PV/(nR)$ for $PV^\\gamma=$ const.",
+      "marks": [
+       "$PV^\\gamma=$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Ideal gas, reversible adiabatic, $C_v$ constant",
+     "No heat exchange, $q=0$"
+    ],
+    "traps": [
+     "Irreversible adiabatic (free expansion) does not follow $PV^\\gamma=$ const",
+     "$\\gamma$ depends on gas type (monoatomic $5/3$, diatomic $7/5$ approx)"
+    ],
+    "conditions": "Ideal gas, reversible adiabatic, constant $C_v$."
+   },
+   {
+    "title": "Entropy change (reversible)",
+    "topic": "Entropy: meaning and comparisons",
+    "resultTex": "\\Delta S=\\int\\frac{dq_{rev}}{T},\\quad \\Delta S_{sys}+\\Delta S_{surr}\\ge0",
+    "resultLabel": "Molar entropy, an intensive property, in J/mol K",
+    "page": 64,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Entropy defined via reversible heat: $dS=dq_{rev}/T$; state function, path independent.",
+      "marks": [
+       "$dS=dq_{rev}/T$"
+      ]
+     },
+     {
+      "text": "Isothermal ideal gas: $\\Delta S=nR\\ln(V_2/V_1)$ from $q_{rev}=-w$.",
+      "marks": [
+       "$\\Delta S=nR\\ln(V_2/V_1)$"
+      ]
+     },
+     {
+      "text": "Second law: total entropy of universe never decreases.",
+      "marks": []
+     },
+     {
+      "text": "Equality only for reversible process.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Entropy change computed along any reversible path between the same states",
+     "$\\Delta S_{universe}\\ge0$"
+    ],
+    "traps": [
+     "Actual irreversible path heat cannot be put into $\\int dq/T$ directly",
+     "System entropy can decrease; universe entropy cannot"
+    ],
+    "conditions": "Compute via any reversible path between states."
+   },
+   {
+    "title": "Gibbs energy and spontaneity",
+    "topic": "Gibbs energy changes with pressure and temperature",
+    "resultTex": "\\Delta G=\\Delta H-T\\Delta S,\\quad \\Delta G<0\\ \\text{spontaneous (const }T,P)",
+    "resultLabel": "Fundamental Gibbs energy differential",
+    "page": 65,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "$G=H-TS$; at constant $T$: $\\Delta G=\\Delta H-T\\Delta S$.",
+      "marks": [
+       "$\\Delta G=\\Delta H-T\\Delta S$"
+      ]
+     },
+     {
+      "text": "$\\Delta G=-T\\Delta S_{universe}$ at constant $T,P$ (derive via surroundings entropy $-\\Delta H/T$).",
+      "marks": [
+       "$\\Delta G=-T\\Delta S_{universe}$"
+      ]
+     },
+     {
+      "text": "Second law $\\Delta S_{univ}\\ge0$ becomes $\\Delta G\\le0$.",
+      "marks": [
+       "$\\Delta S_{univ}\\ge0$"
+      ]
+     },
+     {
+      "text": "Equilibrium at $\\Delta G=0$.",
+      "marks": [
+       "$\\Delta G=0$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Constant $T$ and $P$ for the spontaneity criterion",
+     "$\\Delta G=\\Delta H-T\\Delta S$ at constant $T$"
+    ],
+    "traps": [
+     "$\\Delta G<0$ spontaneous, $=0$ equilibrium, $>0$ non-spontaneous (reverse spontaneous)",
+     "Spontaneous does not mean fast — kinetics separate"
+    ],
+    "conditions": "Constant $T,P$."
+   },
+   {
+    "title": "State-function cycle",
+    "topic": "Named processes: isothermal, isobaric, isochoric, adiabatic, cyclic",
+    "resultTex": "\\oint dX=0\\ \\text{for state function }X",
+    "resultLabel": "Net change of any state function around a cycle",
+    "page": 9,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "State function depends only on endpoints: $\\Delta X=X_f-X_i$.",
+      "marks": [
+       "$\\Delta X=X_f-X_i$"
+      ]
+     },
+     {
+      "text": "Around a closed cycle final equals initial, so net change is $0$.",
+      "marks": [
+       "$0$"
+      ]
+     },
+     {
+      "text": "Hence step changes around any cycle sum to zero; unknown step found by difference.",
+      "marks": []
+     },
+     {
+      "text": "This cycle logic sits behind enthalpy and entropy calculations in the sheet.",
+      "marks": []
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "State functions only: $U,H,S,G$",
+     "Cycle returns to the exact starting state"
+    ],
+    "traps": [
+     "$q$ and $w$ are path functions; cyclic integral of $dq$ need not be zero",
+     "Hess-type cycles work because $\\Delta H$ is path independent"
+    ],
+    "conditions": "State functions only ($U,H,S,G$), not $q,w$."
+   },
+   {
+    "title": "Carnot efficiency",
+    "topic": "Efficiency and the Carnot theorems",
+    "resultTex": "\\eta=1-\\frac{T_c}{T_h}",
+    "resultLabel": "Carnot efficiency from reservoir temperatures",
+    "page": 54,
+    "notesSlug": null,
+    "steps": [
+     {
+      "text": "Reversible Carnot cycle: entropy absorbed $q_h/T_h$ equals entropy rejected $|q_c|/T_c$ (net $\\Delta S=0$).",
+      "marks": [
+       "$\\Delta S=0$"
+      ]
+     },
+     {
+      "text": "So $|q_c|/q_h=T_c/T_h$.",
+      "marks": [
+       "$|q_c|/q_h=T_c/T_h$"
+      ]
+     },
+     {
+      "text": "Work $w=q_h-|q_c|$; efficiency $\\eta=w/q_h=1-|q_c|/q_h$.",
+      "marks": [
+       "$\\eta=w/q_h=1-|q_c|/q_h$"
+      ]
+     },
+     {
+      "text": "Hence $\\eta=1-T_c/T_h$, maximum possible between the reservoirs.",
+      "marks": [
+       "$\\eta=1-T_c/T_h$"
+      ]
+     }
+    ],
+    "diagram": null,
+    "assumptions": [
+     "Reversible Carnot engine between two reservoirs",
+     "Temperatures in kelvin"
+    ],
+    "traps": [
+     "Efficiency $1-T_c/T_h$ is the maximum possible; real engines fall short",
+     "Using Celsius temperatures in the ratio is a fatal trap"
+    ],
+    "conditions": "Reversible engine, Kelvin temperatures."
    }
   ]
  }
