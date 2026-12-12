@@ -15,10 +15,10 @@ redesign only on Suyash's word. Evidence: his 8 screenshots 2026-12-12
 and 14:35 IST (drill). Measured from master code, not screenshots alone:
 `web/src/index.css`, `web/src/components/shell/ConceptSheetDialog.tsx`,
 `web/src/components/concepts/ConceptsPage.tsx`,
-`ConceptMemoryToggle.tsx`, `SheetTeacherPlay.tsx`, `lib/sheetText.ts`,
+`ConceptMemoryToggle.tsx`, `SheetTeacherPlay.tsx`, `web/src/lib/sheetText.ts`,
 `DiagramFigure.tsx`. Tailwind 4, spacing unit 4px, `sm`=640px.
 
-## Tokens (`web/src/index.css:40-225,493-532`)
+## Tokens (`web/src/index.css` lines 40-225, 493-532)
 Dark default / light `.light` / premium `.scenery`:
 - canvas `--bg-0` `#1b2126` / `#f6f1e8`; panel `--bg-1` `#202a32` / `#fdfbf6`;
   raised `--bg-2` `#27333d` / `#efe8da`; overlay `--bg-3` `#3b4751` / `#e7ddcb`
@@ -47,7 +47,7 @@ Dark default / light `.light` / premium `.scenery`:
   "6. Linked PYQs"); core prose serif 17px/1.625 foreground/95;
   patterns/remember/recall/PYQ serif 15.5px/1.375; chips 11px/600 uppercase.
 
-## Highlight — the signature (`lib/sheetText.ts`, `.cs-mark`)
+## Highlight — the signature (`web/src/lib/sheetText.ts`, `.cs-mark`)
 - Author's key phrases in core ideas only, from data `marks[]`, exact
   substring, non-overlapping, mark touching `$…$` grows over whole formula.
 - Style: gold `--cs-mark` background, radius 3px, padding 0 2px,
@@ -129,7 +129,7 @@ Data must carry figure + notes file + page per idea; no figure = layer missing.
 
 ## Drill screen (screenshot 8)
 Top glass bar: ×, "Chapter · Topic" + "Question 1 of 159", timer, bookmark,
-report, counter pill `0/159`. Body max-w column: exam line semibold +
+report, counter pill 0/159. Body max-w column: exam line semibold +
 meta line (date · chapter · topic · difficulty · type · +4/−1);
 question card rounded-2xl panel p20+ serif prose; options A–D full-width
 rounded-xl panel rows, letter in raised circle, serif 15.5px; footer bar
